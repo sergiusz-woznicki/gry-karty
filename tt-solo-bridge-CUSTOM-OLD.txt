@@ -1,0 +1,104 @@
+Źródła
+
+[BFO] Bridge for One, Charles Goren, 1967 https://boardgamegeek.com/boardgame/5720/bridge-one
+
+[ABFO] Advanced Bridge for One, Charles Goren, 1967 https://boardgamegeek.com/boardgame/32533/charles-gorens-advanced-bridge-one
+
+[BSYPS] Bridge Solitaire (aka You People Suck), Stephen Rogers, 2017 https://www.pagat.com/invented/solitaire_bridge.html https://www.denexa.com/blog/bridge-solitaire/
+
+Setup i rozgrywka wzięte z BFO; licytacja i zapis - z BSYPS.
+
+
+
+* * *
+
+
+
+Setup
+
+Jak w BFO, ale początkowo bez segregowania kart w rękach partnera i przeciwników: każda ręka na 1 stosie.
+
+
+
+* * *
+
+
+
+Licytacja
+
+Faza I: z kartami nieposegregowanymi. Zawsze zaczyna E.
+
+(E) Licytuje jak w BSYPS, określając na podstawie ręki gracza:
+
+miano: wg rozkładu kolorów: najstarszy z najkrótszych - lub (inaczej niż w BSYPS) BA jeśli 4-3-3-3;
+
+liczbę: wg siły liczonej jak w BSYPS (6 - ilość "lew wygrywających").
+
+
+
+(S) Potem licytuje gracz, wciąż tylko na podstawie swojej ręki. Obowiązują zwykłe zasady licytaji brydżowej: może przebić/skontrować lub spasować (inaczej niż w BSYPS, może pasować nawet po pasie E).
+
+Faza II: segregujemy karty w ręce partnera jak w BFO: rozkładamy wg kolorów (koszulek).
+
+(W) Mając teraz nowe dane o rozkładzie kolorów (ale nie siły) połączonych rąk SN, W wybiera nowe miano i licytuje:
+
+nowe miano: j/w przy E - lub BA jeśli 7-7-6-6 na połączonych rękach SN;
+
+jeśli nowe miano jest takie samo jak aktualne (ostatnio licytowane): pas.
+
+jeśli jest inne: musi je zalicytować, ale bez przeskoku (najmniejszym możliwym krokiem wg zwykłych zasad brydżowych).
+
+[TODO]: reguła kontrowania?
+
+
+
+(N) Teraz licytuje N (wg zwykłych zasad brydżowych). Teraz kontrakt jest już ostateczny (tak, jakby potem padły już tylko 3 pasy).
+
+Na koniec segregujemy karty w rękach przeciwników (dopiero teraz, ale to ma znaczenie tylko w wersji zaawansowanej. W zwykłej - można od razu na początku Fazy II).
+
+
+
+* * *
+
+
+
+Rozgrywka
+
+Jak w BFO, z wyjątkiem wyboru wistującego (tam zawsze był S), ustalanego wg zwykłych zasad brydżowych: strona po lewej od rozgrywającego (czyli tego, który pierwszy zgłosił ostateczne miano).
+
+Przeciwnik musi dokładać do koloru, jeśli to możliwe. Zagraj kartę najbliżej środka planszy. Jeśli nie może dołożyć do koloru, musi zagrać kartę z koloru atutowego, jeśli to możliwe. Jeśli nie jest to możliwe, musi zagrać kartę koloru najdłuższego na OBU rękach przeciwnika. WYJĄTEK: jeśli przeciwnik gra jako 3-ci lub 4-ty w lewie, nie może przebijać karty swojego partnera, nawet jeśli kolor atutowy jest najdłuższym kolorem. Zagraj kartę z najdłuższego koloru lub, jeśli jest to kolor atutowy, z DRUGIEGO najdłuższego koloru.
+
+Kiedy przeciwnik wychodzi jako pierwszy w lewie, musi zagrać kartę koloru najstarszego z najdłuższych na OBU rękach przeciwnika.
+
+
+
+* * *
+
+
+
+Zapis
+
+Jak w BSYPS, czyli wg zwykłych zasad brydżowych.
+
+
+
+* * *
+
+
+
+Wersja zaawansowana
+
+Używamy innej talii kart, z kropkami na odwrocie wysokich kart: od 9 do asa.
+
+Gra przebiega tak samo, jak w grze podstawowej, z następującymi wyjątkami:
+
+Karty w rękach przeciwników segregujemy dopiero po zakończeniu licytacji. Umieść karty z kropkami bliżej środka.
+
+Kiedy przeciwnik zagrywa kartę, użyj reguł z gry podstawowej, ale zamiast zawsze zagrywać kartę najbliżej środka, możesz zagrać kartę wysoką (z kropką) lub niską (bez kropki). Pierwsza karta, którą zagra twój przeciwnik, będzie zwykle kartą niską, a drugą kartą wysoką. Na przykład, jeśli kolejność gry to SWNE, wtedy Zachód gra nisko, a Wschód gra wysoko (jeśli to możliwe). Jeśli kolejność to ESWN, wtedy Wschód gra nisko, a Zachód gra wysoko.
+
+WYJĄTKI od zasady low/high: Jeśli ręka nie ma wysokiej lub niskiej karty, zagraj to, co jest dostępne. Ponadto, jeśli przeciwnik nie może wygrać lewy, a dostępna jest niska karta, zagraj ją. Na przykład, jeśli gracz lub dziadek zagrał asa, a przeciwnik ma kolor, przeciwnik powinien zagrać niską kartę, jeśli taka istnieje.
+
+
+
+
+

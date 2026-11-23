@@ -1,0 +1,49 @@
+Solo lewowe: ściąga z _ref/tt+solo
+Skróty zasad gier, do których odsyła _notes.txt. The Emissary i For Northwood! są w _notes.txt, brydż solo w tt-solo-bridge-CUSTOM.txt, Regicide w tt-regicide.txt.
+Wspólne: zwykłe lewy (obowiązek koloru, bez obowiązku bicia), chyba że napisano inaczej.
+
+
+Oneonta Whist (R. Hutnik, 1993)
+
+ * 22 karty: 10-A w 4 kolorach i 2 jokery (najstarsze atuty, duży nad małym). Po 9 dla ciebie i zakrytej ręki; z 4 pozostałych odkryj jedną: jej kolor = atu (joker: bez atu, drugi joker bije wszystko).
+ * Zapowiadasz 1-9 lew albo null o wartości 1-9 (zero lew). Zakryta ręka zawsze wychodzi wierzchnią kartą.
+ * Dokładnie: + zapowiedź. Za mało: - zapowiedź. Za dużo: zapowiedź minus 1 za każdą nadróbkę (ostrzej: 0). Null: + lub - wartość.
+ * Wariant E. Allarda: 9 rozdań; zapowiedź dokładna + tyle, nadróbka -1, wpadka - cała zapowiedź; null +10, nieudany: lewy - 10. Wygrana: ponad 30.
+
+
+Gongor Whist (P.D. Magnus)
+
+ * W oryginale talia Decktet (karty dwukolorowe). Asy tasujesz osobno; wierzchni = atu. Po 7 kart dla ciebie i zakrytej ręki.
+ * Zapowiadasz liczbę lew 0-7; każdej liczby wolno użyć raz na grę. Zakryta ręka zawsze wychodzi.
+ * TWIDDLE: po swojej karcie, przed rozstrzygnięciem lewy, wolno odkryć następnego asa - nowe atu od zaraz. Asy się skończyły, a kręcisz dalej: bez atu do końca.
+ * Trafiona zapowiedź: grasz dalej. Potem AFT HAND: drugie rozdanie z reszty talii, bez tasowania i bez zmiany stosu asów. Następnie tasujesz wszystko.
+ * Wygrana: 4 pary rozdań = wszystkie zapowiedzi 0-7. Jedno pudło: przegrana.
+ * Na 32 karty [pomysł]: 4 asy osobno jako atuty, 28 pozostałych = dokładnie 4 x 7, czyli rozdanie i aft hand bez reszty.
+
+
+Wizard 2 os (i solo)
+
+ * 36 kart: 4 kolory 1-8, 2 czarodziejów, 2 błaznów (np. A-8, K jako czarodzieje, Q jako błazny, po 2). Po 11, trzecia ręka martwa; z 3 reszty odkryj atu.
+ * Zapowiadasz 0-11, trafić dokładnie: 20 + 10 za lewę; pudło: -10 za każdą różnicę.
+ * Martwa ręka: zawsze 3 karty odkryte, gra druga w lewie. Kartę wybiera zwycięzca poprzedniej lewy; on też wychodzi.
+ * 8 pik wolno zagrać zawsze; lewa z nią nie liczy się nikomu.
+ * Solo: 3 ręce po 11. Automa zawsze wychodzi wierzchnią kartą, ty prowadzisz martwą rękę. Automa i martwa: 10 za lewę, bez zapowiedzi. Wygrywasz, gdy masz najwięcej (trudniej: więcej niż oboje razem).
+
+
+Euchre Solitaire (N. Bumppo)
+
+ * 24 karty (9-A). Atu: J atu najstarszy, drugi J tej samej barwy po nim. Bierzesz 5, następną odkrywasz na talii.
+ * Przyjmujesz jej kolor jako atu (karta zakryta na wierzch) albo nazywasz inny (karta na spód). Wychodzisz.
+ * Gdy ty wychodzisz, talia odkrywa karty, aż trafi do koloru albo na atu; gdy ona, gra wierzchnią.
+ * 3+ lewy: 1 pkt dla ciebie, mniej: 2 pkt dla talii. "Sam" (wszystkie 5): 4 pkt w jedną lub drugą stronę. Do 10.
+ * Talia się skończyła: pozostałe lewy twoje.
+
+
+Gorus Maximus solo - sam mechanizm
+
+ * 3 kolory po 10 kart; ty 10, reszta = zakryty stos. Lewa: stos - ty - stos (stos zawsze wychodzi). Pierwsza karta rundy wyznacza atu.
+ * WYZWANIE: wolno nie dokładać do koloru, jeśli rangą równasz ostatnią zagraną kartę; jej kolor staje się wtedy atu, od zaraz i na następne lewy. Stos też tak zmienia atu.
+ * Punktują wybrane karty (dodatnio i ujemnie; 8 = -4, musisz wziąć choć jedną). Runda 1 pkt, do 3. Pełne wartości kart są tylko na ilustracjach w PDF w _ref.
+
+
+Solitaire Bridge i źródła do brydża solo: streszczone w tt-solo-bridge-CUSTOM.txt; pełne teksty w _ref/tt+solo/tt-solo-bridge.txt

@@ -1,4 +1,5 @@
-MINI-BRYDŻ
+PÓŁBRYDŻ
+Wciskany, Na styk
 
  1. Kompetytywny 2-4 os
  2. Solo / koop 1-3 os (zwykła talia)
@@ -176,7 +177,7 @@ Kompetytywnie na talii znaczonej (pomysł, niesprawdzone)
 4. SKĄD TE LICZBY
 ==============================================
 
-Symulator, zwykle 400-3000 rozdań na wariant (koop 3 os i talie znaczone mniej). "Mocny" = gracz liczący prawdopodobieństwa, "średni" = to samo, ale pobieżnie. Błąd rzędu 3-5 punktów proc., w koop 3 os większy. To komputer, nie ludzie: wartości bezwzględne orientacyjne, porównania wariantów pewniejsze.
+Symulator (katalog sim), zwykle 400-3000 rozdań na wariant (koop 3 os i talie znaczone mniej). "Mocny" = gracz liczący prawdopodobieństwa, "średni" = to samo, ale pobieżnie. Błąd rzędu 3-5 punktów proc., w koop 3 os większy. To komputer, nie ludzie: wartości bezwzględne orientacyjne, porównania wariantów pewniejsze.
 
 Kompetytywny: ile wygranych partii ma mocny z początkującym licytującym ostro
  * stara punktacja, pula zakryta 72%; stara, pula półotwarta 80%; nowa, pula półotwarta 91%.

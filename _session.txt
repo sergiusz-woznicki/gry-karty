@@ -1,0 +1,161 @@
+SESJA: WYJAŚNIENIA
+23.11.2026
+
+Odpowiedzi Claude'a po kolei, w oryginalnym brzmieniu. Na czytnik zmieniony jest tylko zapis (tabele jako listy, bez znaczników). Twoje prośby w nawiasach, w skrócie.
+
+Nazwy plików są takie, jak w chwili pisania. Dziś: mini-brydz.txt = tt-mini-brydz.txt = tt-polbrydz.txt; pliki z tt+solo leżą na górze albo w _ref/tt+solo.
+
+Spis:
+ 1. Mini-brydż: punktacja, automa, pozostałe pliki
+ 2. Kropki od 9, Regicide, linki
+ 3. Co wyciągnąć z _ref
+ 4. Jaka nazwa
+ 5. Półbrydż
+
+
+==============================================
+1. MINI-BRYDŻ: PUNKTACJA, AUTOMA, POZOSTAŁE PLIKI
+==============================================
+
+[Dopracuj mini-brydz.txt, automę i punktację; CUSTOM; sekcja na talię znaczoną; notatki.]
+
+Wszystkie cele są zrobione: mini-brydz.txt przepisany, sekcja na talię znaczoną dodana, tt-solo-bridge-CUSTOM.txt samowystarczalny, _notes.txt założony. Reguły mini-brydża sprawdziłem symulatorem, ale przy stole nikt ich jeszcze nie grał. Stare wersje są w mini-brydz-OLD-dyskusja.txt i tt-solo-bridge-CUSTOM-OLD.txt.
+
+CZY JESTEŚ GŁĄBEM?
+
+Nie. Stara punktacja nagradzała głównie siłę kart. Karała też ostrożność: ostrożny licytujący wygrywał z odważnym tylko 11-19% partii.
+
+Nowa punktacja, jedna dla wszystkich trybów:
+ * Dokładnie K lew: 2 x K dla rozgrywającego.
+ * Nadróbki: K dla rozgrywającego i po 2 dla przeciwnika za każdą.
+ * Wpadka: 4 dla przeciwnika za każdą brakującą lewę.
+
+Słaba ręka ma teraz drugi plan: wcisnąć rozgrywającemu nadróbki. Razem z półotwartą pulą (teraz domyślną) mocny gracz wygrywa z początkującym 91% partii zamiast 72%. Nadal licytuj odważniej.
+
+AUTOMA
+
+ * Podmianka i 5. kolumna: Twoje reguły działają świetnie. Bez podmianki gracz wygrywa o 20-30 punktów procentowych częściej, bez kolumny o około 20.
+ * Wychodzenie: najwyższe atu, potem najwyższa karta. Jako rozgrywająca bierze 6,0 lewy zamiast 4,4.
+ * Licytacja: obie tabele zastąpiła jedna reguła: widoczne karty koloru + wszystkie widoczne figury >= liczba lew. Twoje tabele miały błąd: wyższe poziomy wymagały 2-3 asów w jednym kolorze.
+ * Dokładanie: zawsze chce lewę. Wyjątek: gdy rozgrywacie Wy i macie już swój kontrakt, wciska nadróbki. Krótki czy długi kolor przy remisie: bez różnicy.
+ * Pula: 16 kart wystarcza, cała pula nic nie zmienia.
+ * Koop: automa gra 2 karty na lewę, bo z jedną była za słaba. Koop na 3 osoby wymaga talii 40 kart.
+
+Solo, % wygranych (gracz mocny / gracz średni):
+ * stara automa: 100 / -
+ * łatwy: 95 / 77
+ * średni: 85 / 67
+ * normalny: 57 / 29
+ * talia znaczona: 45 / 37
+
+Procenty są orientacyjne, a porównania między wariantami pewniejsze. Najsłabiej sprawdzony jest koop na 3 osoby. Lista rzeczy niesprawdzonych jest na końcu mini-brydz.txt.
+
+POZOSTAŁE PLIKI
+
+ * CUSTOM: są w nim teraz wszystkie reguły, także liczenie lew wygrywających. W miejsce Twojego TODO jest propozycja kontry W, oznaczona jako nietestowana. Zapis rozpisałem jako serię 4 rozdań bez robrów.
+ * _notes.txt: czemu brydż uchodzi za króla, inne gry lewowe, układowe i mieszane, kilka własnych prototypów i kolejność prób.
+ * Zgubiona gra z królem: najpewniej For Northwood!, rozpisałem ją na 52 karty. Jeśli biłeś figury kartami z ręki, to Regicide: koop z klimatem, więc dobry trop dla żony. W /tt+solo jej nie ma.
+
+PYTANIE DO CIEBIE
+
+Gdzie masz kropki na koszulkach: na figurach J-A czy od 9 w górę? Przyjąłem J-A; dla kropek od 9 podałem inne liczby w sekcji 3.
+
+
+==============================================
+2. KROPKI OD 9, REGICIDE, LINKI
+==============================================
+
+[Kropki są od 9; talia 5 6 7 8 J Q K A? Regicide po polsku. Przejrzyj _links.txt.]
+
+Twoja podmiana jest dobra, Regicide zapisane, a z linków wyłowiłem kilka naprawdę trafnych gier.
+
+TALIA ZNACZONA, KROPKI OD 9
+
+Masz rację, od 9 to za nisko na talię skatową. 5 6 7 8 J Q K A niczego nie zaburza: to dalej 8 kart w kolorze, liczy się tylko kolejność, a kropkę ma dokładnie połowa. Sekcję 3 w mini-brydz.txt przerobiłem pod Twoją talię:
+
+ * Solo: talia 5-8, J-A (32); X w licytacji automy 4; wygrane mocny / średni 45 / 37%
+ * Koop 2 os: talia 3-8, J-A (40); X = 11; 68 / 40%
+ * Koop 3 os: pełne 52; X = 17; 93 / 57%
+
+W koop na 3 osoby bez 9 i 10 automa była za słaba, stąd pełna talia. Tam kropkę mają też 9 i 10.
+
+REGICIDE
+
+Zasady są w tt+solo/tt-regicide.txt, wg oficjalnego PDF-a. Jedno miejsce jest niejasne: PDF nie mówi wprost o pasowaniu w solo. Przyjąłem zakaz, inne źródła podają to samo.
+
+CO ZNALAZŁEM W LINKACH (_notes.txt, punkty 0 i 7)
+
+ * Zgubiona gra z królem: teraz stawiam na The Emissary. To pierwowzór For Northwood! od razu na zwykłe 52 karty. Pełne zasady wpisałem do notatek. Drugi trop to Peasant's Revolt: zbierasz armię i pojmujesz króla, ale to nie gra lewowa.
+ * Open Whist / Open Bridge (Sackson): mój numer 1 dla Ciebie. Wszystkie ręce leżą odkryte w kolumnach i grasz tylko z wierzchu. Los jest wyłącznie w rozdaniu, a da się grać też koop.
+ * Slim Tricks / Slam!: dla 2 osób, 32 karty, z licytacją, czyli najbliższy krewny mini-brydża.
+ * Ninety-Nine: na trójkę.
+ * Cuttle: najbliżej Race for the Galaxy.
+ * Card Capture: solo, budowanie talii.
+
+CZEGO NIE PRZECZYTAŁEM
+
+ * BGG: zwykłe strony mnie blokowały. Pięć list przeczytałem przez publiczne API BGG, szóstą (solitaire na zwykłej talii) tylko po tytułach, a najdłuższe są obcięte. Pojedynczych wątków i listy mechanik nie czytałem.
+ * gry-planszowe.pl, Allegro, Reddit: zablokowane lub puste.
+ * Wikipedia i blog o Autobridge: pobrały się, ale ich nie przeglądałem.
+
+Bridge for One Player (wątek BGG 3099736) to brydż solo z dwoma botami na zwykłych kartach. Zasad nie pobrałem, a pasuje idealnie, więc zajrzyj sam. Jeśli wkleisz mi treść, dopracuję.
+
+
+==============================================
+3. CO WYCIĄGNĄĆ Z _REF
+==============================================
+
+[Katalog jest na gicie, materiały pod _ref w .gitignore; wyciągnij, co warto.]
+
+Tak, kilka rzeczy trzeba było wyciągnąć. Zrobiłem to i poprawiłem odwołania. Niczego nie commitowałem ani nie pushowałem.
+
+Przeniesione z _ref/tt+solo na górę:
+ * tt-regicide.txt
+ * tt-solo-bridge-CUSTOM.txt
+ * tt-solo-bridge-CUSTOM-OLD.txt (Twój oryginał, w repo go nie było)
+
+Dodane:
+ * tt-solo-lewowe.txt: skróty zasad gier, do których odsyłają notatki, żeby repo obyło się bez _ref: Oneonta, Gongor, Wizard 2 os i solo, Euchre Solitaire. Gorus tylko jako mechanizm, bo wartości jego kart są jedynie na ilustracjach w PDF.
+ * sim/: symulator, z którego są liczby w mini-brydz.txt, z krótkim README. Leżał w katalogu tymczasowym i pewnie by przepadł. Działa z nowego miejsca (wymaga Node).
+
+Zmienione: ścieżki w _notes.txt i wzmianka o sim w mini-brydz.txt.
+
+Zostaje w _ref: PDF-y i skopiowane teksty (tt-solo-bridge.txt, tt-solo-misc.txt, recenzja Gorusa, Follow-the-Suit). To cudze materiały. The Emissary i For Northwood! są już streszczone w _notes.txt.
+
+Uwaga na .gitignore: wymienia pliki z _ref po nazwie, a nie cały katalog. Sprawdziłem plikiem próbnym: nowy plik w _ref pojawia się w git status, więc przy git add . trafiłby do repo. Wystarczy zastąpić całą listę jedną linią _ref/. Nie ruszałem tego bez pytania.
+
+Poprawić .gitignore i zrobić commit z pushem?
+
+
+==============================================
+4. JAKA NAZWA
+==============================================
+
+[Zmień nazwę na tt-mini-brydz.txt. A jaka nazwa lepsza? Mini-skat? Coś z fantazją?]
+
+Plik nazywa się teraz tt-mini-brydz.txt. Odwołania w _notes.txt i sim/README.txt poprawiłem. mini-brydz-OLD-dyskusja.txt zostawiłem pod starą nazwą, bo o niej nie wspominałeś. Nic nie commitowałem; git pokaże zmianę nazwy, gdy dodasz oba pliki.
+
+JAKA NAZWA?
+
+ * Mini-skat: nie. Ze skata jest tylko talia 32 kart. Nie ma oczek, waletów-atutów ani talonu w bazie, więc kto zna skata, poczuje się oszukany.
+ * Mini-brydż: trafniej, ale koliduje. MiniBridge to istniejąca gra, i to akurat bez licytacji, czyli odwrotność Twojej. Kolega brydżysta może się pomylić. Do tego słowo "mini" zapowiada namiastkę, a wciskanie nadróbek to już własny pomysł.
+
+Z fantazją, najlepiej wokół tego, co w grze charakterystyczne, czyli trafić dokładnie i podrzucić nadróbki:
+
+ 1. Na styk: mój wybór. Krótko, po polsku, od razu mówi, o co chodzi: ani lewy mniej, ani więcej. Brzmi jak nazwa gry z dawnych przewodników.
+ 2. Ani lewy więcej: zabawniejsze i też oddaje sens, ale długie.
+ 3. Wciskany: od wciskania nadróbek. Swojskie, pewnie spodoba się 8-latkowi.
+ 4. Półbrydż: jeśli chcesz zachować brydża w nazwie, na przykład na zachętę dla kolegów. Bez kolizji z MiniBridge.
+
+Proponuję "Na styk" z podtytułem "półbrydż na 32 karty", plik tt-na-styk.txt. Czy taka gra już gdzieś istnieje, nie sprawdzałem. Jeśli pasuje, zmienię nazwę pliku, nagłówek i odwołania.
+
+
+==============================================
+5. PÓŁBRYDŻ
+==============================================
+
+[Nazwa Półbrydż, podtytuły Wciskany, Na styk; zapisz wyjaśnienia z sesji.]
+
+Gotowe: gra nazywa się Półbrydż, z podtytułami Wciskany i Na styk, plik tt-polbrydz.txt. Nazwę zmieniłem też w _notes.txt i sim/README.txt. Historia wyjaśnień jest w _session.txt.
+
+Bez zmian zostały mini-brydz-OLD-dyskusja.txt (zapis starej dyskusji) i .gitignore, który dalej wymienia pliki z _ref po nazwie. Przed git add . warto go zastąpić jedną linią _ref/. Commit zostawiam Tobie.

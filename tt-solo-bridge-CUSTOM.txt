@@ -1,0 +1,127 @@
+Brydż solo na talii znaczonej
+
+Wyrosło z: Bridge for One i Advanced Bridge for One (Ch. Goren, 1967) - setup i rozgrywka; Bridge Solitaire (S. Rogers, 2017) - licytacja i zapis. Wszystkie potrzebne reguły są poniżej.
+
+
+
+* * *
+
+
+
+Setup
+
+Talia 52 kart z kolorem widocznym na koszulce. Grasz jako S; N to twój partner, E i W - przeciwnicy. Rozdaj po 13.
+
+Swoje karty bierzesz na rękę. Ręce N, E, W leżą zakryte, każda na 1 stosie, nieposegregowane.
+
+Docelowy układ (segregujesz w trakcie licytacji, zawsze wg koszulek, bez oglądania kart):
+
+E i W: 4 poziome rzędy, każdy kolor osobno, karty na zakładkę; wierzch rzędu najbliżej środka stołu.
+
+N: 4 kolumny, atu z lewej (z twojej strony).
+
+
+
+* * *
+
+
+
+Licytacja
+
+Faza I: z kartami nieposegregowanymi. Zawsze zaczyna E.
+
+(E) Licytuje, określając na podstawie ręki gracza:
+
+miano: najstarszy z najkrótszych kolorów gracza (trefl < karo < kier < pik) - lub BA jeśli 4-3-3-3;
+
+liczbę: 6 - ilość "lew wygrywających" gracza. Wynik 0 lub mniej: pas.
+
+Lewy wygrywające: w każdym kolorze idź od asa w dół. Karta, którą masz: +1 lewa. Karta, której nie masz: zabiera ci najniższą kartę tego koloru. Koniec, gdy zabraknie kart. Przykłady: AQ109 = 2; AQ1032 = 3; K43 = 1; Q8 = 0; AKQJ108 = 5.
+
+(S) Potem licytuje gracz, wciąż tylko na podstawie swojej ręki. Obowiązują zwykłe zasady licytacji brydżowej: może przebić, skontrować lub spasować (także po pasie E).
+
+Faza II: segregujemy karty w ręce partnera (wciąż zakryte: widać rozkład, nie siłę).
+
+(W) Mając nowe dane o rozkładzie połączonych rąk SN, wybiera nowe miano i licytuje:
+
+nowe miano: najstarszy z najkrótszych kolorów na połączonych rękach SN - lub BA jeśli 7-7-6-6;
+
+jeśli nowe miano jest takie samo jak ostatnio licytowane: pas;
+
+jeśli jest inne: musi je zalicytować, ale bez przeskoku (najmniejszym możliwym krokiem).
+
+(N) Licytujesz za N (wg zwykłych zasad). Teraz kontrakt jest ostateczny (tak, jakby potem padły już tylko 3 pasy). Same pasy: nowe rozdanie.
+
+Rozgrywający to ta ręka strony, która pierwsza zgłosiła ostateczne miano.
+
+Na koniec segregujemy karty w rękach przeciwników (w wersji podstawowej można to zrobić już na początku Fazy II).
+
+
+
+Propozycja w miejsce dawnego TODO - hamulec i kontra W (nieprzetestowane):
+
+W nie wchodzi wyżej niż (poziom E wg wzoru, min. 0) + 1; +2, jeśli SN mają w nowym mianie najwyżej 5 kart. Jeśli musiałby wyżej: pas zamiast odzywki.
+
+Gdy W pasuje po twojej odzywce na wysokość k: kontruje, jeśli 6 + k - (twoje lewy wygrywające) >= 5, tzn. partner musiałby dołożyć co najmniej 5 lew. Przy najwyżej 7 atutach SN wystarczy 4.
+
+N może zrekontrować.
+
+
+
+* * *
+
+
+
+Rozgrywka
+
+Wistuje ręka po lewej od rozgrywającego. Ręka N zostaje odkryta po licytacji (gdy wistujesz ty - po twoim wiście) i grasz za nią zawsze, także w obronie.
+
+Ty i N: zwykłe zasady.
+
+Przeciwnik dokłada do koloru, jeśli to możliwe: kartę najbliżej środka stołu.
+
+Nie może dołożyć do koloru: musi zagrać atu. Nie ma atu (lub BA): kolor najdłuższy na OBU rękach przeciwnika (spośród tych, które ta ręka ma).
+
+WYJĄTEK: jeśli gra jako 3-ci lub 4-ty, a lewę bierze na razie jego partner, nie przebija. Gra kartę z najdłuższego koloru lub, jeśli jest to kolor atutowy, z DRUGIEGO najdłuższego.
+
+Wychodząc, przeciwnik gra kolor najdłuższy na OBU rękach przeciwnika (remis: najstarszy; spośród tych, które ta ręka ma).
+
+
+
+* * *
+
+
+
+Zapis
+
+Jak w brydżu. Każde rozdanie osobno; założenia po kolei: nikt, NS, EW, obie strony (4 rozdania = seria, wygrywa wyższa suma).
+
+Za wziętą lewę ponad 6 (do wysokości kontraktu): trefl, karo 20; kier, pik 30; BA 40 za pierwszą, 30 za następne. Kontra x2, rekontra x4.
+
+Premia za kontrakt: suma lew poniżej 100 - 50. Od 100 (dograna) - 300, po partii 500. Szlemik (12 lew) dodatkowo 500 / 750, szlem (13) 1000 / 1500.
+
+Wykonany z kontrą +50, z rekontrą +100.
+
+Nadróbki: jak za lewę w danym mianie. Z kontrą 100 / po partii 200 za każdą; rekontra x2.
+
+Wpadki: 50 / po partii 100 za każdą. Z kontrą przed partią 100, 300, 500, dalej +300; po partii 200, 500, 800, dalej +300. Rekontra x2.
+
+Zapis prosty (zamiast powyższego): 6 rozdań. Kontrakt wykonany: 1 pkt za każdą zalicytowaną lewę, -1 za każdą nadróbkę. Wpadka: przeciwnik 1 pkt za każdą brakującą lewę. Kontra x2 (nie dotyczy nadróbek), rekontra x4.
+
+
+
+* * *
+
+
+
+Wersja zaawansowana
+
+Na koszulkach kropki oznaczają wysokie karty: od 9 do asa.
+
+Gra przebiega tak samo, z następującymi wyjątkami:
+
+Karty w rękach przeciwników segregujemy dopiero po zakończeniu licytacji. W każdym rzędzie karty z kropkami bliżej środka.
+
+Przeciwnik wybiera kolor jak w grze podstawowej, ale w nim gra kartę wysoką (z kropką) lub niską (bez kropki): pierwszy przeciwnik w lewie gra nisko, drugi wysoko. Na przykład przy kolejności SWNE Zachód gra nisko, a Wschód wysoko; przy ESWN Wschód nisko, a Zachód wysoko.
+
+WYJĄTKI od zasady low/high: jeśli ręka nie ma wysokiej lub niskiej karty, gra to, co jest. Jeśli nie może wygrać lewy (np. gracz lub dziadek zagrał asa), a ma kartę niską - gra niską.

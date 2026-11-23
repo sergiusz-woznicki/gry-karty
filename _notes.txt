@@ -1,14 +1,14 @@
 KARTY: CO DALEJ
 
 Kryteria: 52 karty (lub mniej), prosto, min. losu, max. kombinowania, bez matematyki i bez premii za szczęście.
-Oznaczenia: [T] = jest w twoich plikach; [P] = mój pomysł, niesprawdzony; reszta to wiedza ogólna - zasady przed grą sprawdź (pagat.com).
+Oznaczenia: [T] = materiał w _ref/tt+solo (tylko lokalnie, poza gitem; skróty zasad w tt-solo-lewowe.txt); [P] = mój pomysł, niesprawdzony; reszta to wiedza ogólna - zasady przed grą sprawdź (pagat.com).
 
 
 ==============================================
 0. ZGUBIONA GRA "ATAKOWAŁO SIĘ KRÓLA"
 ==============================================
 
-Najmocniejszy kandydat z twoich linków: THE EMISSARY (Wil Su, 2021, ten sam autor i pierwowzór For Northwood!; od razu na zwykłe 52 karty, z klimatem królestw). W /tt+solo jest tylko For Northwood! [T], więc mogłeś znać którąś z nich.
+Najmocniejszy kandydat z twoich linków: THE EMISSARY (Wil Su, 2021, ten sam autor i pierwowzór For Northwood!; od razu na zwykłe 52 karty, z klimatem królestw). W _ref/tt+solo jest tylko For Northwood! [T], więc mogłeś znać którąś z nich.
 
 THE EMISSARY - całe zasady (https://rulespal.com/the-emissary/rulebook):
  * 9 i 10: 8 królestw, zakryte w rzędzie, cele od lewej 1, 2 ... 8 lew.   K i Q: losowo po jednej na każdym = władca, jego kolor to atu.   J: czterej doradcy.   A-8 (as = 1): 32 karty talii.
@@ -33,7 +33,7 @@ FOR NORTHWOOD! (rozwinięcie) na 52 kartach:
    J♦ dobierz 2, odrzuć 2.   Q♦ obejrzyj 3 z wierzchu, możesz przetasować.   K♦ nazwij kolor, dobierz 2, odrzuć wszystkie w tym kolorze.
    J♣ zamień władcę z innym neutralnym po tej samej stronie.   Q♣ zdolność obecnego władcy.   K♣ wymień kartę z wierzchem talii.
 
-Jeśli jednak "wojska" = biłeś J, Q, K kartami z ręki, a oni oddawali: Regicide, zasady w tt+solo/tt-regicide.txt.
+Jeśli jednak "wojska" = biłeś J, Q, K kartami z ręki, a oni oddawali: Regicide, zasady w tt-regicide.txt.
 Dosłownie "atak na króla wojskiem" ma Peasant's Revolt (lista BGG thematic solitaire): buntownicy Wata Tylera zbierają armię i szturmują Tower, żeby pojmać króla. Nie lewowa; zasady: https://boardgamegeek.com/thread/2516044
 Inni: Gorus Maximus solo [T] (gladiatorzy), Gridcannon (9 pól-dział, zabij 12 figur; https://www.pentadact.com).
 
@@ -56,12 +56,12 @@ Co go robi (od najważniejszego):
 
 Robry i dograne: tak, naprawdę dokładają strategii (f) - zmieniają, ile warto ryzykować przy danym stanie. Ale to przyprawa, nie mięso: a-e działają bez nich. Systemy licytacyjne też nie są konieczne; to specjalizacja (a).
 
-Mini-brydż ma d, e, kawałek b (półotwarta pula) i a (koop).
+Półbrydż ma d, e, kawałek b (półotwarta pula) i a (koop).
 
 Jak wziąć resztę bez balastu:
  * [P] (c) za darmo: FOTOREWANŻ. Zrób zdjęcie rozdania (wszystkie ręce i pula). Po tygodniu zagrajcie je z zamienionymi rękami; liczy się suma dwóch partii. Ostrożnie z pamięcią: lepiej zebrać 6-8 rozdań i odtwarzać losowo. Koop: to samo rozdanie za miesiąc, porównujecie się z sobą.
  * [P] (c) w 3-4 os: dwie drużyny grają to samo rozdanie przeciw automie.
- * (b) wariant "na cztery ręce" w mini-brydz.txt.
+ * (b) wariant "na cztery ręce" w tt-polbrydz.txt.
  * [P] (f) jedna linijka: kto ma 30+ pkt, płaci 6 zamiast 4 za brakującą lewę. Tylko jeśli zatęsknisz.
  * Most do prawdziwego brydża z kolegami: MiniBridge - bez licytacji. A4 K3 Q2 J1, więcej punktów = rozgrywa, partner odkrywa rękę, rozgrywający widząc obie wybiera kontrakt. Liczenia mało, znika 90% balastu. https://en.wikipedia.org/wiki/Minibridge
 
@@ -73,7 +73,7 @@ Jak wziąć resztę bez balastu:
  * POŁÓWKI (z Gongor Whist "aft hand" [T]). 2 os, 32 karty: rozdanie 1 po 8 kart. Rozdanie 2 z pozostałych 16, bez tasowania. Kto pamiętał, co zeszło, zna dokładnie rękę przeciwnika. Pamięć zamiast trafu.
  * DRAFT 16. Jak wyżej, ale przed rozdaniem 2 odkryj 16 kart i bierzcie na zmianę po jednej (zaczyna przegrywający). Los zero; bardziej szachowe, więc raczej od święta.
  * DRABINA. Gongor [T]: w partii każdy musi zrobić kontrakty 4, 5 i 6 w dowolnej kolejności; ta sama wysokość nie liczy się dwa razy. Wybór "kiedy" zamiast liczenia punktów.
- * 8 ZAMKÓW. Koop-kampania dla żony: 8 zakrytych zamków z celem 0-7 lew drużyny (jak For Northwood), wy wybieracie, który atakujecie z tą ręką. Przeciwnik: automa z mini-brydz.txt. Zdobyty zamek = jednorazowa moc (np. podejrzyj 2 karty automy, wymień kartę z partnerem).
+ * 8 ZAMKÓW. Koop-kampania dla żony: 8 zakrytych zamków z celem 0-7 lew drużyny (jak For Northwood), wy wybieracie, który atakujecie z tą ręką. Przeciwnik: automa z tt-polbrydz.txt. Zdobyty zamek = jednorazowa moc (np. podejrzyj 2 karty automy, wymień kartę z partnerem).
  * TAJNY KONTRAKT. Zamiast licytacji każdy kładzie zakrytą kartę 4-8 jako zapowiedź. Dobre dla 8-latka: przejście do licytacji.
 
 
@@ -93,14 +93,14 @@ Jak wziąć resztę bez balastu:
 
 4 os (koledzy)
  * Spades - pary, sztywne atu, zapowiedź bez przebijania. Najlepszy "niby-brydż na rozbieg".
- * 500 - licytacja jak w mini-brydżu, z talonem.
+ * 500 - licytacja jak w półbrydżu, z talonem.
  * Oh Hell / Wizard [T] - dokładna zapowiedź, 5 minut tłumaczenia.
 
 Koop
  * The Crew na zwykłej talii: A-9 w 4 kolorach (as = 1), J jako 4 rakiety (J♣ < J♦ < J♥ < J♠). Zadania losujesz z drugiej talii. Komunikat: raz na misję odsłoń kartę jako najwyższą / jedyną / najniższą w kolorze.
 
 Solo
- * Oneonta Whist, Gongor Whist [T] - zapowiedź, atut zmieniany w trakcie ("twiddle": przekręć asa na nowe atu). Samo to przekręcanie da się przeszczepić do mini-brydża.
+ * Oneonta Whist, Gongor Whist [T] - zapowiedź, atut zmieniany w trakcie ("twiddle": przekręć asa na nowe atu). Samo to przekręcanie da się przeszczepić do półbrydża.
  * Follow-the-Suit [T] - odpuść: talia zawsze wychodzi, mało decyzji (te same zarzuty w komentarzach w pliku).
 
 Bez lew, a blisko
@@ -137,8 +137,8 @@ Twoja diagnoza trafna: "dobieram - nie pasuje - odkładam" to ślepe dobieranie.
 6. SOLO BEZ LOSU
 ==============================================
 
- * Pasjanse otwarte (masz "Patiences - open" w /pijan+pasj): FreeCell, Eight Off, Baker's Game, Bisley. Cały los w tasowaniu, reszta to ty.
- * Mini-brydż z talią znaczoną: najkrótszy setup z twoich solo.
+ * Pasjanse otwarte (masz "Patiences - open" w _ref/pijan+pasj): FreeCell, Eight Off, Baker's Game, Bisley. Cały los w tasowaniu, reszta to ty.
+ * Półbrydż z talią znaczoną: najkrótszy setup z twoich solo.
 
 
 ==============================================
@@ -152,7 +152,7 @@ Pod twoje kryteria, najlepsze na górze. [Z] = czytałem zasady; reszta na podst
     Cały los w rozdaniu, potem czyste kombinowanie "co zakopać, co odsłonić". To kolumny twojej automy, tylko w pełnej grze. Koop [P]: jedna strona razem, wszystko widać, można się naradzać - dobre i dla żony, i dla 8-latka.
 
  2. SLIM TRICKS [Z] / SLAM! (Sackson, 7,0) - https://idiomdrottning.org/slim-tricks
-    2 os, 32 karty, licytacja + atu: najbliższy krewny mini-brydża. Licytujesz w trakcie rozdawania (po 10, 12, 14 kartach), na końcu cała talia rozdana: wiesz wszystko. 3 karty odkładasz na 3 ostatnie lewy; pierwsze 6 lew jest po 4 karty.
+    2 os, 32 karty, licytacja + atu: najbliższy krewny półbrydża. Licytujesz w trakcie rozdawania (po 10, 12, 14 kartach), na końcu cała talia rozdana: wiesz wszystko. 3 karty odkładasz na 3 ostatnie lewy; pierwsze 6 lew jest po 4 karty.
     Do podkradzenia: licytacja w trakcie rozdawania i odłożone "na finał".
 
  3. NINETY-NINE (Parlett, 7,2) [Z] - https://www.parlettgames.uk/oricards/ninety9.html
@@ -179,16 +179,16 @@ Pod twoje kryteria, najlepsze na górze. [Z] = czytałem zasady; reszta na podst
 
  Do pominięcia mimo ocen: Jo-Jotte, Klaberjass, Belote, Schafkopf (meldunki i oczka), Cribbage (los + liczenie), Durak (los).
 
- Cenna uwaga z Pagata: gry na 2 os z całą talią rozdaną tracą niepewność, dlatego dobre gry odkładają część kart albo są pomyślane jako w pełni otwarte. Pula w mini-brydżu to właśnie to; Open Whist - druga droga.
+ Cenna uwaga z Pagata: gry na 2 os z całą talią rozdaną tracą niepewność, dlatego dobre gry odkładają część kart albo są pomyślane jako w pełni otwarte. Pula w półbrydżu to właśnie to; Open Whist - druga droga.
 
 
 ==============================================
 8. KOLEJNOŚĆ, KTÓRĄ PROPONUJĘ
 ==============================================
 
- 1. Z 8-latkiem: nowa punktacja mini-brydża; obok German Whist, potem Open Whist.
- 2. Z żoną: Regicide; potem mini-brydż koop, łatwy, z odkrytą ręką; jeśli chwyci - 8 ZAMKÓW.
- 3. Solo: The Emissary; mini-brydż na talii znaczonej.
- 4. Z kolegami: Spades albo mini-brydż w parach -> MiniBridge -> brydż.
+ 1. Z 8-latkiem: nowa punktacja półbrydża; obok German Whist, potem Open Whist.
+ 2. Z żoną: Regicide; potem półbrydż koop, łatwy, z odkrytą ręką; jeśli chwyci - 8 ZAMKÓW.
+ 3. Solo: The Emissary; półbrydż na talii znaczonej.
+ 4. Z kolegami: Spades albo półbrydż w parach -> MiniBridge -> brydż.
  5. Rodzinnie układowe: Machiavelli.
  6. We trójkę: Ninety-Nine.
