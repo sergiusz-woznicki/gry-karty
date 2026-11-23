@@ -1,0 +1,273 @@
+Mini-brydż/skat: kompetytywny dla 2-4 os
+(+ solo/koop: zob. niżej)
+
+Cel gry i długość partii
+
+ * Gra dla 2 osób (z rozszerzeniami na 3–4 osoby). Wygrywa gracz (lub strona), który pierwszy osiągnie 50 punktów (krótkie rozdania, ok. 6–8 rozdań na partię).
+ * Celem pojedynczego rozdania jest wygranie licytacji i zrealizowanie zakontraktowanej liczby lew (lub obalenie kontraktu przeciwnika jako obrońca).
+
+Przygotowanie do rozdania (wersja bazowa: 2 graczy, talia 32 kart)
+
+ * Weź talię skatową (32 karty: 7–A w 4 kolorach, starszeństwo kart zwykłe: A > K > Q > J > 10 > 9 > 8 > 7).
+ * Rozdaj każdemu graczowi po 8 kart.
+ * Pozostałe 16 kart tworzy pulę nieaktywną (nie bierze udziału w lewach, ogranicza pełną wyliczalność talii).
+
+Licytacja (ustalenie kontraktu i atutu)
+
+ * Minimalny próg licytacji wynosi 4 lewy (połowa z 8 kart — walka o większość stołu, bez taniego licytowania pojedynczych lew).
+ * Licytuje się liczbę lew (4–8) oraz kolor atutowy (lub Bez Atu — BA).
+ * Starszeństwo odzywek (jak w brydżu):
+   * Liczba lew (4 do 8).
+   * Przy tej samej liczbie lew — kolor/tryb: Trefl < Karo < Kier < Pik < Bez Atu (np. 4 Pik przebija 4 Kier, 5 Trefl przebija 4 BA).
+ * Gracze licytują naprzemiennie: przebijają wyższą odzywką albo pasują. Dwa pasy z rzędu kończą licytację.
+ * Kto wygra licytację, zostaje rozgrywającym, a ostatnia wylicytowana odzywka określa kontrakt oraz atut. Drugi gracz jest obrońcą.
+ * Jeśli obaj gracze spasują od razu: rozdanie kończy się bez punktów i następuje nowe rozdanie.
+
+Rozgrywka w lewach (jak w brydżu)
+
+ * Rozgrywający wychodzi pierwszą kartą do pierwszej lewy.
+ * Drugi gracz ma obowiązek dorzucić do koloru, jeśli posiada kartę w tym kolorze.
+ * Jeśli nie ma karty w kolorze wyjścia, może zagrać dowolną kartę (w tym atut; brak obowiązku przebijania atutem).
+ * Lewę wygrywa:
+   * najwyższy atut (jeśli zagrano atuty),
+   * w przeciwnym razie najwyższa karta w kolorze wyjścia.
+ * Zwycięzca lewy wychodzi do kolejnej lewy. Rozgrywka trwa przez 8 lew.
+
+Punktacja rozdania (wersja bazowa)
+
+ * Rozgrywający trafia dokładnie (wziął tyle lew, ile zadeklarował):
+   * kontrakt * 2 + 3 pkt (np. za kontrakt 5 i dokładnie 5 lew: 13 pkt). Obrońca: 0 pkt.
+ * Rozgrywający ma nadróbki (wziął więcej lew niż kontrakt):
+   * kontrakt * 2 pkt (brak premii za precyzję — nadróbki nie dają dodatkowych punktów). Obrońca: 0 pkt.
+ * Rozgrywający wpada (wziął mniej lew niż kontrakt):
+   * Rozgrywający: 0 pkt.
+   * Obrońca: 5 + 3 * brakujące_lewy pkt.
+
+Warianty puli 16 kart i progu licytacji
+
+ * Wariant A — więcej kart na ręce (mniejsza pula nieaktywna):
+   * Po 10 kart (zostaje 12 kart w puli; próg: 5 lew, ew. 4) lub po 12 kart (zostaje 8 kart w puli; próg: 6 lew, ew. 5).
+   * Więcej planowania i dłuższe rozdania, mniejsza niepewność co do reszty talii.
+
+ * Wariant B — pół-otwarta pula 16 kart (rekomendowany):
+   * Przed licytacją wykładasz z puli 8 odkrytych kart na 8 zakrytych kartach (pula jest tylko podglądem/informacją, nie bierze udziału w lewach).
+   * B1 (4 odkryte karty): na wierzchu zakrytej puli leżą 4 odkryte karty (zamiast 8).
+   * B2 (wymiana do 2 kart ze stołu): na wierzchu leżą 4 odkryte karty; przed licytacją każdy gracz może wymienić do 2 kart z ręki na karty odkryte (odrzucone z ręki kładzie odkryte w ich miejsce).
+
+ * Wariant C — „Dziadek” (asymetryczny):
+   * Przed licytacją na stole leży pół-otwarta pula (8 odkrytych na 8 zakrytych).
+   * Kto wygra licytację, bierze dziadka (odkrywa zakrytą połowę tej puli) i wykorzystuje go jako dodatkowy układ/wsparcie w rozgrywce lew przeciw obrońcy o własnej ręce (asymetria ataku i obrony).
+
+ * Wariant D — 3-ci gracz / automa (pół-otwarta przed licytacją):
+   * Przed licytacją pula 16 kart leży jako 8 odkrytych na 8 zakrytych (połowa kart widoczna już przy licytacji).
+   * W lewach stos (lub jego aktywna część) gra według stałych reguł (stara się przebić; gdy nie może — najniższa karta; gdy wychodzi — najwyższa; po zrzuceniu otwartej karty odkrywamy tą spod spodu). Więcej kombinowania kosztem prostoty.
+
+Inne talie (24 / 32 / 52 karty)
+
+ * Talia 24 karty (9–A, 2 graczy): ręka 6 kart (12 w puli), próg 3 lewy, zakres 3–6. Bardzo szybkie partie, mało miejsca na manewr.
+ * Talia 32 karty (7–A, 2 graczy — baza): ręka 8 kart (16 w puli), próg 4 lewy, zakres 4–8.
+ * Talia 52 karty (2–A, 2 graczy): ręka 13 kart (26 w puli), próg 6 lub 7 lew, zakres 6–13 (lub 7–13). Więcej niskich kart i planowania, dłuższe partie.
+
+Więcej graczy i punktacja układów asymetrycznych
+
+ * 3 osoby (po 8 kart, 8 w puli z talii 32, próg 4):
+
+   * Każdy sobie (1 rozgrywający vs 2 obrońców):
+     * Trafienie dokładnie K: rozgrywający K * 2 + 4 pkt; obrońcy 0 pkt.
+     * Nadróbki (więcej niż K): rozgrywający K * 2 pkt; obrońcy 0 pkt.
+     * Wpadka (mniej niż K): rozgrywający 0 pkt; każdy obrońca 3 + 2 * brakujące_lewy pkt.
+
+   * Para vs 1 (2 graczy w parze wspólnie liczy lewy vs 1 samotny gracz):
+     * Gdy wygrywa licytację para (kontrakt K): dokładnie K -> para K * 2 + 2 pkt; nadróbki -> K * 2 pkt; wpadka -> samotny obrońca 6 + 3 * brakujące_lewy pkt.
+     * Gdy wygrywa licytację samotny gracz (kontrakt K): dokładnie K -> samotny K * 2 + 5 pkt; nadróbki -> K * 2 pkt; wpadka -> para obrońców 4 + 2 * brakujące_lewy pkt.
+
+ * 2 osoby z „Dziadkiem” (Wariant C, próg 4 lub 5):
+   * Trafienie dokładnie K: K * 2 + 2 pkt; nadróbki -> K * 2 pkt; wpadka -> obrońca 6 + 3 * brakujące_lewy pkt.
+
+ * 4 osoby (po 8 kart, brak puli z talii 32, próg 4):
+
+   * 2 pary (jak w brydżu): punktacja jak w wersji bazowej, ale liczą się wspólne lewy pary rozgrywającej oraz wspólne lewy pary broniącej.
+
+   * „Każdy sobie” (1 rozgrywający vs 3 obrońców):
+     * Trafienie dokładnie K: rozgrywający K * 2 + 4 pkt; obrońcy 0 pkt.
+     * Nadróbki (więcej niż K): rozgrywający K * 2 pkt; obrońcy 0 pkt.
+     * Wpadka (mniej niż K): rozgrywający 0 pkt; obrońcy dostają po 3 + 2 * brakujące_lewy pkt (lub ostrzej: tylko ci z co najmniej 1 wziętą lewą, a pozostali obrońcy po 1 pkt za udział).
+
+==============================================
+
+Mini-brydż/skat: solo/koop
+Solo/kooperacja 2-3 os
+
+Układ kart i licytacja (zwykła talia 32, pół-otwarta pula automy)
+
+ * Podział kart (np. na 32 kartach):
+
+   * Solo (1 gracz): Gracz 8 kart, Automa 8 kart (4 odkryte, 4 zakryte), reszta 16 kart — pula nieaktywna.
+
+   * Koop 2 os: Gracz 1 (8 kart), Gracz 2 (8 kart), Automa (8 kart: 4 odkryte, 4 zakryte), reszta 8 kart — pula nieaktywna.
+
+   * Koop 3 os: Gracz 1 (8 kart), Gracz 2 (8 kart), Gracz 3 (8 kart), Automa (8 kart: 4 odkryte, 4 zakryte). Pełna talia 32 kart w grze.
+
+ * Zasada wariantu „odsłonięcie w 2. rundzie”:
+   * Przed 1. rundą licytacji karty automy leżą zakryte.
+   * Po zakończeniu 1. rundy (gdy każdy wykonał po 1 ruchu — odzywka lub pas — i licytacja trwa dalej): odkrywasz 4 karty automy. Od tego momentu wszyscy widzą tę połowę jej kart przy podejmowaniu kolejnych decyzji licytacyjnych.
+
+Prosta matryca licytacyjna automy (bez losowości, zwykła talia)
+
+Automa podejmuje decyzję na podstawie najwyższej aktualnej odzywki oraz (jeśli jest po odkryciu) widocznych 4 odkrytych kart automy:
+ * Gdy automa ma otworzyć (brak odzywki):
+   * Wchodzi od 4 Trefl (lub 4 Karo), jeśli ma w odkrytych kartach co najmniej 1 figurę (J–A) lub w rundzie 1 „na ślepo” zawsze otwiera 4 Trefl, gdy jest pierwsza.
+ * Gdy gracz przebija automę:
+   * Jeśli najwyższa odzywka to 4 Trefl–4 Pik: automa przebija o 1 stopień wyżej (np. z 4 Kier na 4 Pik, z 4 Pik na 4 BA, z 4 BA na 5 Trefl), pod warunkiem, że w odkrytych kartach ma co najmniej 1 kartę w licytowanym kolorze (albo w rundzie 1, gdy jeszcze nie odkryto — robi to tylko raz na rozdanie).
+   * Jeśli gracz wejdzie na poziom 5 lub wyżej, a automa nie ma w odkrytych kartach asa/króla w proponowanym kolorze atutowym — automa pasuje.
+   * Dwa pasy z rzędu zamykają licytację (przy braku odzywek — rozdanie bez punktów).
+
+Przykład licytacji (Koop 2 os + Automa, odsłonięcie po 1. rundzie)
+ * Runda 1 (karty automy zakryte):
+   * Gracz 1: 4 Kier (ma 4 kiery z asem i królem, liczy na wsparcie partnera).
+   * Automa: 4 Pik (algorytm podbija o 1 stopień w 1. rundzie).
+   * Gracz 2: pas (nie ma pików ani wsparcia w kierach, nie chce podbijać w ciemno).
+ * Odsłonięcie po 1. rundzie: Odkrywamy 4 karty automy — wychodzi A♠, K♠, 9♦, 7♣.
+ * Runda 2:
+   * Gracz 1 widzi A♠ i K♠ u automy (piki automy są mocne, szansa na przebicie maleje) -> pas albo 5 Kier (jeśli ma pewny układ na 5 lew).
+   * Załóżmy: Gracz 1 pas, Automa widząc swoje A♠ K♠ wchodzi na 5 Pik (lub pas, jeśli matryca każe pasować przy 2. wejściu).
+
+Zasady gry w lewach dla automy (zwykła talia)
+
+ * Wyjście automy: zagrywa najwyższą kartę z odkrytych (lub z zakrytych, jeśli odkryte się skończyły/nie pasują), preferując kolor, w którym ma najwięcej kart.
+ * Dorzucanie do koloru: jeśli ma kartę w kolorze wyjścia — zagrywa najniższą (żeby nie przepalać honorów) lub najwyższą, gdy próbuje wziąć lewę na końcu.
+ * Brak koloru wyjścia: jeśli ma atut (w kontrakcie kolorowym) — przebija najniższym atutem; w przeciwnym razie zrzuca najniższą niepotrzebną kartę.
+
+---
+
+Odkrywanie połowy kart automy dopiero w 2. rundzie licytacji — czy warto?
+ * Plusy (dlaczego jest ciekawiej):
+   * Runda 1 w ciemno zmusza do oceny własnej ręki i licytacji „na czuja” — jak w brydżu, gdy nie znasz jeszcze układu stołu.
+   * Odkrycie 4 kart automy (z 8 w puli) przed 2. rundą nagle zmienia rachunek prawdopodobieństwa: widzisz, czy automa ma w tych 4 kartach np. 2–3 piki lub asy, co natychmiast podbija lub zbija wartość Twojego kontraktu.
+   * Tworzy realny punkt zwrotny w licytacji: ktoś, kto w ciemno zalicytował 4 Kier, po odkryciu 4 kart automy może spasować lub uciec wyżej, a automa może wejść na 4 Pik / 5 Trefl.
+ * Minusy (kiedy psuje tempo):
+   * W krótkich rozdaniach (8 lew, 6–8 rozdań na partię) dodatkowy krok „otwórz 4 karty przed 2. rundą” może rozciągać licytację, jeśli gracze często pasują już w 1. rundzie.
+   * Jeśli w 1. rundzie padnie np. 4 Trefl, a potem pas i pas — licytacja kończy się w 1. rundzie i odsłonięcie następuje dopiero przed rozgrywką lew (też działa, ale mniej zmienia samą licytację).
+ * Wniosek: Ciekawsze w koop 2–3 os, gdzie partnerzy muszą zinterpretować odkryte karty automy bez gadania. W solo lepszy jest wariant bazowy (pół-otwarta od razu), żeby nie dokładać mikro-kroków przy jednym graczu.
+
+===
+
+Przetestowałem solo: cala partia, 5 rozgrywek, wszystkie licyt wygrywalem na poziomie 5 lew kontraktu, z czego wszystko wygralem: 1 raz z nadrobką (10 pkt) i 4 x idealnie (4 x 13 pkt) = 62 do zera. Słaba automa: słabo licytuje i łatwo daje się rozpykać przez dużą widoczność.
+
+Propozycja wzmocnienia automy: powiększona ręka tylko dla niej. Dwa sposoby: wszerz i wgłąb. 
+
+Wszerz: zamiast 2x4 (4 odkryte na 4 zakrytych): 2x5, 2x6, 2x7 itd... (do 2x12? Teoretycznie mieści się w puli, ale chyba przegięcie).
+
+Wgłąb: 3x4 (kazda kolumna to 2 zakryte i trzecia odkryta), 4x4 (3 zakryte, czwarta odkryta), 4x4, 4x6 (to już chyba max: cała pula).
+
+No i można łączyć oba: np. 3x5, 3x6..., 4x5,  4x6, ...
+
+Przeanalizuj oba + mieszaną, w obu fazach: licyt i rozgrywki. Która ciekawsza, ktora bardziej wzmacnia automę?
+
+Cele: automa mocniej licytuje, ale bez nadmiernego random: sensownie. Plus lepiej gra. Więcej kart na ręce to lepsze wybory. Oba czynniki preferują szerokość otwartgo rzędu. Ale kosszt: przeluczalność. Więc skontrujmy dodaniem wgłąb.
+
+A może masz jeszcze zupełnie INNE pomysły poza większą ręką?
+
+Plus trzeba doprecyzować 3 reguły szczegółowe:
+1. Licyt: kiedy podbija na Bez Atu? Aktualna reguła mówi: "pod warunkiem, że w odkrytych kartach ma co najmniej 1 kartę w licytowanym kolorze" - nie stosuje się do b/a!
+2. No i kiedy pasuje? Piszesz: "Automa widząc swoje A♠ K♠ wchodzi na 5 Pik (lub pas, jeśli matryca każe pasować przy 2. wejściu)" - dopracuj.
+3. Rozgrywka: "Wyjście automy: zagrywa najwyższą kartę z odkrytych, preferując kolor, w którym ma najwięcej kart." - a nie kolor ATU? Przeanalizuj.
+
+---
+
+Wynik 62:0 dla Ciebie w solo pokazuje dwie wady obecnego modelu: automa za rzadko przebija do poziomu 5–6 (więc łatwo bierzesz kontrakt z nadróbką lub punktujesz dokładnie) oraz zbyt dużo jej kart leży jawnie, co pozwala Ci liczyć rozkład i przepuszczać/przebijać z pełną informacją.
+
+### 1. Analiza kształtów układu automy: wszerz, wgłąb i mieszany
+
+Przyjmijmy notację $G \times S$: $G$ = głębokość kolumny (np. $2$ = 1 zakryta + 1 odkryta; $3$ = 2 zakryte + 1 odkryta; $4$ = 3 zakryte + 1 odkryta), $S$ = szerokość / liczba kolumn (widocznych kart na wierzchu). W talii 32 kart sensowny limit łącznej liczby kart automy to max 12–16 (reszta to ręka gracza i pula).
+
+* **Wszerz (np. $2\times5$, $2\times6$, $2\times7$):**
+* **Licytacja:** więcej odkrytych kart daje automie więcej „dowodów” na figury i długości kolorów -> mocniejsze i częstsze podbicia.
+* **Rozgrywka:** więcej odkrytych kart na wierzchu = większy wachlarz opcji tu i teraz (np. wybór między zrzutką z krótkiego koloru a zachowaniem wysokiego honoru).
+* **Koszt:** wysoka przeliczalność dla gracza. Widzisz dużo kart automy naraz, więc łatwiej wydedukować, czego *nie* ma w ukrytej warstwie i w puli.
+
+
+* **Wgłąb (np. $3\times4$, $4\times4$):**
+* **Licytacja:** odkryty rząd pozostaje wąski (np. 4 karty), ale pod spodem w każdej kolumnie kryją się 2–3 karty. Pozwala to na mechanikę „odblokowania / presji”: gdy automa przebija lub gra dalej, odkrywa kartę ze spodu kolumny (albo traktuje głębokość kolumny jako ukryty zasób lew).
+* **Rozgrywka:** mocniejsze wsparcie w długiej grze — pod odkrytą kartą czai się kolejna, co zmniejsza sytuacje „automa zostaje z gołymi płotkami po 4 lewach”.
+* **Koszt:** w fazie licytacji na start widać mniej kart niż przy poszerzeniu wszerz, więc jeśli automa licytuje tylko z odkrytych, może licytować zbyt ostrożnie (chyba że doliczy premię za głębokość).
+
+
+* **Mieszany (np. $3\times5$, $3\times6$, $4\times5$):**
+* **Co daje:** łączy szeroki wybór w rozgrywce (5–6 kolumn) z ukrytym zapasem w głąb (1–2 karty zakryte pod spodem każdej kolumny).
+* **Werdykt — która ciekawsza i bardziej wzmacnia:**
+* **Najbardziej wzmacnia grę i licytację łącznie:** układ **mieszany ($3\times5$)** lub **średnio szeroki ($2\times6$)** z twardym progiem licytacyjnym automy (automa nie pasuje tak łatwo na 4–5).
+* **Najbardziej „brydżowy” i nieprzewidywalny dla liczenia kart:** **wgłąb ($3\times4$)**, pod warunkiem że odkrycie karty ze spodu kolumny jest powiązane z konkretną akcją (np. zagraniem karty z tej kolumny lub wejściem automy w licytacji). Przy $4\times6$ (24 karty) w 32-kartowej talii robi się zbyt ciasno dla reszty stołu — trzymaj się max **12–16 kart** łącznie w układzie automy.
+
+
+
+
+
+---
+
+### 2. Alternatywne sposoby wzmocnienia automy (poza powiększaniem ręki)
+
+* **Agresywniejsza matryca licytacyjna + „kontra/presja”:** automa wchodzi na poziom 5 częściej, gdy ma choć 1 asa/króla lub gdy gracz zalicytuje nisko (`4♣`/`4♦`). Nawet jeśli automa wpadnie (bo np. ma za mało lew), w wariancie z punktacją obrońcy/atomy może utrudnić graczowi dobicie do 50 pkt lub wymusić ryzykowny kontrakt `5` / `6`.
+* **Zasada „ukrytego atutu / impasu” automy:** w rozgrywce automa nie gra „najniższą możliwą kartą” przy każdej zrzutce, gdy ma szansę na lewę; jeśli widzi, że gracz nie może przebić lub że ostatnia karta w kolorze jest wysoka, bierze lewę i przejmuje inicjatywę.
+* **Częściowe zasłonięcie (zasłona / „mgła”):** w solo 2–3 karty z odkrytego rzędu automy leżą **odwrócone (lub w „kopercie/zakładce”)** i odkrywają się dopiero, gdy automa wygra lewę lub wejdzie w licytacji. Zmniejsza to Twój darmowy podgląd na starcie bez rozdmuchiwania liczby kart do 20+.
+
+---
+
+### 3. Doprecyzowanie 3 reguł szczegółowych
+
+1. **Podbicie na Bez Atu (BA):**
+* Nie wymaga karty w „licytowanym kolorze” (bo BA nie ma koloru atutowego).
+* **Reguła dla BA:** automa wchodzi na `4 BA` (lub wyższe BA), gdy w jej **odkrytych kartach** są **co najmniej 2 różne kolory z figurą (`J–A`)** (czyli zrównoważona siła w kolorach, bez wyraźnego dominującego atutu) **albo** gdy automa ma co najmniej **2 asy/króle** widoczne w odkrytym rzędzie. W przeciwnym razie wybiera kolor najdłuższy/najmocniejszy albo pasuje.
+
+
+2. **Kiedy automa pasuje (koniec jej udziału w licytacji):**
+* **Reguła 1 (limit wejść/podbić):** - [ODRZUCAM tą reułę: głupia, płaska, nudna] automa może wykonać **maksymalnie 2 przebicia/wejścia** w całym rozdaniu. Po 2. własnym przebiciu (lub gdy gracz przebije jej 2. odzywkę) przy kolejnej turze automa **zawsze pasuje**.
+* **Reguła 2 (brak pokrycia w odkrytych):** gdy aktualny kontrakt osiąga poziom **5 lub wyżej**, automa **pasuje**, jeśli w jej odkrytych kartach brak **asa lub króla** (przy kolorze: w tym kolorze lub w atucie; przy BA: w dowolnych dwóch kolorach).
+* **Reguła 3 (przebicie wyżej niż jej „pułap”):** jeśli gracz licytuje poziom równy lub wyższy niż `5` w kolorze, w którym automa ma **0 kart** w odkrytym rzędzie — automa **pasuje** (nie ma jak wesprzeć ani obronić tego poziomu).
+
+
+3. **Wyjście automy: kolor atutowy vs najdłuższy kolor / figury:**
+* **W kontrakcie kolorowym (np. Piki):** wyjście w **atut** ma sens tylko wtedy, gdy automa ma **atuty** i chce ściągnąć atuty przeciwnika lub chronić swoje figury w bocznych kolorach — ale gdy automa *broni* (przeciwko kontraktowi gracza), wyjście w atut często **pomaga** rozgrywającemu (ściąga mu atuty z ręki lub ułatwia impas). Dlatego w obronie automa powinna **unikać wyjścia w atut**, chyba że ma w nim sekwencję honorów (`A-K` / `K-Q`).
+* **Gdy automa rozgrywa (wygrała licytację):** powinna wychodzić w **swój najdłuższy kolor** (żeby wyrobić długie lewy) lub w **figurę wspieraną** (np. `K` z `Q` lub `A`), a nie w losowy singiel/krótki kolor, który łatwo przebić.
+* **Praktyczna reguła wyjścia automy:**
+1. Jeśli automa **rozgrywa** i ma w odkrytych/dostępnych kartach **3+ karty w kolorze** — wychodzi najwyższą z tego koloru (z wyłączeniem „samobójczego” rzucania `A` bez wsparcia, jeśli woli wyrobić lewy).
+2. Jeśli automa **broni** — **nie wychodzi w atut** (chyba że to jedyna opcja); wychodzi najwyższą kartą z najdłuższego koloru bocznego (nie-atutowego), żeby zmusić rozgrywającego do oddawania lew lub marnowania atutów.
+
+---
+
+Przetestowałem jeszcze jedną regułę, która świetnie podbija moc automy:
+Normalnie, kiedy wybieramy jej kartę do zagrania, zrzucamy właśnie ją i odkrywamy tą która leży pod nią zakryta (jeśli jakokolwiek jeszcze tam leży). Otóż po wybraniu należy sprawdzić, co leży pod nią i JEŚLI jest lepsza dla automy, należy zagrać właśnie ją zamaiast tej górnej; górna zostaje tam, gdzie była, nie zagrana. To rozwiązuje problem nadmiernej jawności automy: nigdy nie wiesz, czy automa nie ma czegoś lepszego, ukrytego pod kartą, którą normalnie by zagrała.
+
+Dodatkowo doprecyzowałem problem szerokość/głębokość jej ręki wraz z kontynuowaniem licytacji (pytanie czy automa dalej przebija):
+
+Default (przy bazowej talii 32k i 8 kartach na ręce każdego gracza): było: 4x2 (szer x głęb).
+Moja propozycja:
+- 4x2 na starcie licytacji (zatem usuwam regułę "start licyt w ciemno": od razu pierwszy rząd odkryty);
+- automa zawsze zaczyna (czy zawsze od 4 trefl? może niekoniecznie: teraz cos już wiemy, możemy sprytniej - TBD)
+- warunkowe (patrz niżej) dokładanie max +N kolumn w każdej kolejnej rundzie licytacji jeśli jeszcze nie skończona,
+gdzie N = ilość [prawdziwych] graczy, zatem: 1 dla solo (4 + max 1 = max 5 kol), 2 dla dwójki (4 + max 2 = max 6 kol), 3 dla trójki (4 + max 3 = max 7 kol).
+Po zakończeniu licytacji uzupełniamy WSZSYTKIE KOLUMNY WGŁĄB CAŁĄ RESZTĄ KART Z PULI MARTWEJ - najpierw pełnymi rzędami; ewentualną resztę dokładamy w niepełnym rzędzie. Czyli np. dla solo możemy skończyć z 4x6 (martwa pula wyczerpana bez reszty) albo 5x4 (wtedy zostają 4 karty martwe, które dokładamy jako piąty niepełny rząd zakryty pod pierwszymi 4 kolumnami jako ostatni zakryty rząd niepełny) [bazowa pula martwa to 24].
+Reguła dodawania kulumny to reguła decyzji podbicia stawki w licyt automy:
+kiedy wraca kolejka licytacji do automy, jeśli aktualnie widoczne karty nie determinują przebicia wg normalnych reguł (patrz wyżej oraz niżej: doprecyzowanie reguł przebijania licytacji, 
+
+Doprecyzowanie reguł przebijania licytacji:
+Automa przebija:
+- na 4 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to figura (J/Q/K/A);
+- na 5 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to K/A;
+- na 6 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to A;
+- na 7 kolor: jesli widać >= 2 X w tym kolorze; na 4BA: widać >= 3 różne kolory z X; gdzie X to A;
+- na 8 kolor: jesli widać >= 3 X w tym kolorze; na 4BA: widać >= 4 różne kolory z X; gdzie X to A;
+
+Alternatywa bardziej agresywna:
+Automa przebija:
+- na 4 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to figura (J/Q/K/A);
+- na 5 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to Q/K/A;
+- na 6 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to K/A;
+- na 7 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to A;
+- na 8 kolor: jesli widać >= 2 X w tym kolorze; na 4BA: widać >= 3 różne kolory z X; gdzie X to A;
+
+---
+
+Doprecyzowania wymaga natomiast wciąż reguły automy dla zagrywania w lewach, zwłaszcza wychodzenia.
+Dla dokładania chyba jest ok: zawsze chce przebić (chyba, że rozgrywa i już ugrała swój kontrakt - wtedy chce nie wziąć), najniższą możliwą. Kiedy remis w najniższych, wybiera (najkrótszy czy najdłuższy??? - to trzeba dookreślić) kolor; kiedy jeden z nich to atu/nie-atu, wybiera nie-atu. Jeszcze coś niedomknięte?
+Dla wychodzienia: ???
