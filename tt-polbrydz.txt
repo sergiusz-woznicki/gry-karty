@@ -134,8 +134,8 @@ Poziomy
 Koszulka pokazuje kolor, kropka na koszulce - wysoką kartę (talia jak w Advanced Bridge for One: kropki od 9). Nie ma kolumn ani podmianki: automa trzyma normalną zakrytą rękę, a wy widzicie jej rozkład.
 Reguły jak w sekcji 2, poza tym, co niżej.
 
-                 talia                     ręce       automa                    odejmij X
-   Solo          32: 5 6 7 8 J Q K A       8          12 (12 martwych)          4      (łatwiej: 5)
+                 talia                     ręce       automa                    odejmij X (zob. niżej: Licytacja automy)
+   Solo          32: 5-8 i J Q K A         8          12 (12 martwych)          4      (łatwiej: 5)
    Koop 2 os     40: 3-8 i J Q K A         8 + 8      24, gra 2 karty na lewę   11
    Koop 3 os     52: pełna                 8 + 8 + 8  28, gra 2 karty na lewę   17
 
