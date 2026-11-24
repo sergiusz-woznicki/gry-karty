@@ -32,6 +32,7 @@ Solo
  * Półbrydż z automą, najchętniej na talii znaczonej [tt-polbrydz]
  * Open Whist solo, Ninety-Nine solo [tt-open-whist, tt-ninety-nine]
  * MiniBridge solo na 8 rozdań [tt-minibridge]
+ * Lonely Hearts, Optrita [tt-lonely-hearts, tt-optrita]
 
 Z kolegami (4 os)
  * Spades albo półbrydż w parach, potem MiniBridge, potem brydż [tt-spades, tt-polbrydz, tt-minibridge]
@@ -92,6 +93,8 @@ E. LEWOWE BEZ LICYTACJI
  * Turnover Bridge [tt-turnover-bridge]: 2 os, 52k, szybka, K, S+. Stałe atu, odkrywanie.
  * Cross Purposes [tt-cross-purposes]: 2, 4 os, 52k, szybka, K. Jeden atu, drugi ranga.
  * Schnapsen / 66 [tt-schnapsen]: 2 os, 20k, szybka, K. Oczka, zamykanie talonu.
+ * Lonely Hearts [tt-lonely-hearts]: 1 os, 52k, szybka, S, C+ K+. Kierki przeciw botowi z piramidy; bez atu, unikanie kart. Próg wygranej z symulatora.
+ * Optrita: Lines [tt-optrita]: 1 os, 54k, średnia, S, C+ K+. Siatka 6x6, ryzyko, atu tylko dla siatki.
 
 
 ==============================================
@@ -166,7 +169,7 @@ L. CZEGO NIE MA
 ==============================================
 
  * Odradzane przeze mnie: Follow-the-Suit, Durak, Cribbage, Klaberjass, Jo-Jotte, Belote, Schafkopf.
- * Bez dostępnych zasad: Lonely Hearts, Optrita: Lines, pełne Slam!, reszta Isaludo, wartości kart Gorusa.
+ * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo, wartości kart Gorusa.
  * Brydż pełny (4 os): podręczniki w _ref/brydz.
 
 

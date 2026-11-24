@@ -1,0 +1,60 @@
+Lonely Hearts (Patrick Rael, 2022)
+Solo, talia 52 (as najwyższy), 15-20 min. Lewowa: Kierki przeciw botowi z piramidy kart.
+Wg https://boardgamegeek.com/thread/2944079. Progi wygranej: moje, z symulatora (autor gra na rekord).
+
+W skrócie: bierz lewy czyste, a kiery i damę pik zostaw botowi. Wychodzisz zawsze ty, bot dokłada trzy karty - po jednej za trzech przeciwników.
+
+
+Przygotowanie
+
+ * 13 kart na rękę. Wolno raz wymienić do 2 z nich: odkładasz, dobierasz tyle samo z talii, odłożone wtasowujesz w resztę.
+ * Reszta (39) w sześciu zakrytych rzędach na zakładkę: 7, 6, 7, 6, 7, 6. Każdy następny rząd bliżej ciebie, przesunięty o pół karty: karta przykrywa dwie sąsiednie z rzędu wyżej.
+ * Odkryj najbliższy rząd (6 kart). Ręka bota = wszystkie odkryte karty.
+ * Karta, na której nic już nie leży, odkrywa się od razu (także w środku lewy).
+
+
+Lewa (13 razy)
+
+ * Wychodzisz dowolną kartą. Kierem i damą pik dopiero wtedy, gdy ktoś (ty lub bot) już zrzucił albo zagrał kiera, albo gdy nie masz nic innego.
+ * Bot zagrywa trzy karty, jedna po drugiej, każdą według tych samych reguł:
+   Ma kolor wyjścia i może pobić: najwyższą w tym kolorze.
+   Ma kolor, nie może pobić: najniższą w tym kolorze.
+   Nie ma koloru: dama pik; jeśli jej nie ma, najwyższy kier; jeśli nie ma kierów, najniższa karta.
+   Remis: karta, pod którą (bezpośrednio i dalej) leży najwięcej kart; potem z rzędu bliżej ciebie; potem z lewej.
+ * Lewę bierze najwyższa w kolorze wyjścia. Atu nie ma. Lewy bota odkładasz, nie liczą się.
+
+
+Punkty (po 13 lewach)
+
+ * Lewa czysta (bez kierów i bez damy pik): 4.
+ * Każdy wzięty kier: -1. Dama pik: -13.
+ * Wszystkie kiery i dama pik (strzał w księżyc): 4 za każdą wziętą lewę + 13, bez kar.
+
+Wygrana (moje progi)
+
+ * Jedno rozdanie: łatwo 0, normalnie 4, trudno 8, mistrz 12.
+ * Seria trzech rozdań (mniej losu, polecam): łatwo 0, normalnie 10, trudno 20.
+
+
+Warianty
+
+ * Ostrzej (propozycja z wątku): 3 za czystą lewę. Progi bez zmian, trochę trudniej.
+ * Koop 2 os (pomysł, niesprawdzone): wspólna ręka odkryta, wyjścia na zmianę, naradzacie się. Nadaje się dla 8-latka, jeśli zna Kierki.
+ * Kompetytywnie (pomysł): dwie talie ułożone tak samo, kto ma więcej; albo to samo rozdanie z fotografii (tt-polbrydz-ext.txt, Fotorewanż).
+ * Dłużej: do 50 punktów, licząc rozdania.
+
+
+Podpowiedzi
+
+ * Zanim wyjdziesz, rozegraj w głowie wszystkie trzy karty bota: reguły są jawne, niewiadome są tylko karty, które odsłonią się po drodze. Zwykle to jedna-dwie na lewę.
+ * Wysoka karta w kolorze, w którym bot ma odkryte trzy karty, to czysta lewa. W kolorze, którego mu brakuje, zapraszasz kiery.
+ * Odkryta dama pik: gdy bot nie ma odkrytego K ani A pik, wyjdź pikiem niższym od niej: weźmie nią lewę sam; A i K pik trzymaj, póki nie zejdzie.
+ * Niskie karty są na końcówkę: gdy piramida się kończy, bot bierze cokolwiek. Nie zostań z samym starszym kierem.
+ * Przy wymianie najpierw oddaj damę pik z krótkim pikiem i wysokie kiery.
+
+Skąd te liczby (sim/samotne.js; gracz mocny / prosty, z wymianą)
+
+ * Jedno rozdanie: 0+ 74 / 59%, 4+ 58 / 45%, 8+ 38 / 26%, 12+ 18 / 10%. Średnio 4,0 i 0,7 pkt, najlepiej 24, najgorzej -21.
+ * Seria trzech: 0+ 81 / 59%, 10+ 57 / 32%, 20+ 32 / 12%.
+ * 3 za czystą: średnio 2,9 i -0,9.
+ * Wymiana: prostemu dała 2 pkt, mocnemu nic (w symulacji karty do wymiany wybierała prosta reguła; człowiek wybierze lepiej).

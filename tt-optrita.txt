@@ -1,0 +1,57 @@
+Optrita: Lines (Haymire)
+Solo, talia 52 + 2 jokery, 15-25 min, duży stół. Lewowa przeciw zakrytej siatce 6x6: strzelasz kartą w rząd i patrzysz, co odkryjesz.
+Wg zasad autora: https://www.scribd.com/document/695756889/Optrita-Lines-Ver1-0. Poziom średni i tryby dodatkowe: moje.
+
+W skrócie: wybierasz kartę i linię siatki. Odkrywasz ją od brzegu, aż trafi się twój kolor: starsza bierze. Każda lewa daje ci wiedzę i zabiera jedną kartę z siatki, a linii z dziurą już nie zaatakujesz.
+
+
+Przygotowanie
+
+ * Odłóż jokery i cztery dziesiątki (liczniki punktów; wystarczy też kartka). Zostaje 48 kart, as najwyższy.
+ * Ułóż zakrytą siatkę 6x6; przekątną od lewego dolnego do prawego górnego rogu odkryj. Reszta (12) to talia.
+ * Miejsce poniżej siatki na wzięte i oddane lewy.
+
+
+Runda
+
+ 1. Dobierz 7. Jedną odłóż odkrytą obok: jej kolor = ATU rundy. Atu pomaga tylko siatce, nigdy tobie.
+ 2. Sześć lew:
+    Wybierz kartę z ręki i pełną linię (rząd lub kolumna, wszystkie 6 kart), z dowolnego z dwóch brzegów.
+    Idź od brzegu po kolei, odkrywając zakryte. Pierwsza karta w kolorze twojej (także wcześniej odkryta) zatrzymuje atak: wyższa z dwóch bierze. Obie karty odpadają z gry na tę rundę: odkryte, gdy wygrałeś, zakryte, gdy przegrałeś.
+    Nie ma twojego koloru w całej linii: jeśli jest tam atu, przegrywasz z najniższym atu (odpada razem z twoją kartą). Nie ma też atu: wygrywasz i sam wybierasz, którą kartę z linii zabrać.
+    Grając kartą w kolorze atu, nie masz czym być przebity: brak atu w linii to po prostu wygrana.
+ 3. Punkty: 1 za każdą lewę, tobie albo siatce.
+ 4. Sprzątanie: talia, karta atu i wszystkie lewy razem; dołącz karty z każdej linii (rzędu, kolumny), w której nie ma już żadnej zakrytej. Przetasuj, uzupełnij dziury zakrytymi. Reszta siatki zostaje, jak leży.
+
+ * Wszystkie linie mają już dziury, a masz karty na ręce (rzadko): zostałe karty oddajesz siatce. (Moje doprecyzowanie, zasady tego nie mówią.)
+
+
+Koniec (sprawdzasz po całej rundzie; przegrana ma pierwszeństwo)
+
+ * Normalny: wygrywasz, mając 21, zanim siatka ma 21.
+ * Średni (mój): ty 31, siatka 14.
+ * Trudny: ty 31, siatka 11.
+ * Liczenie z zasad: dziesiątki i jokery przykrywające symbole; kartka jest prostsza.
+
+
+Inne tryby
+
+ * Koop 2 os (pomysł, niesprawdzone): ręka na stole odkryta, strzelacie na zmianę, kto chce, proponuje linię. Wybór atu razem.
+ * Kompetytywnie 2 os (pomysł, niesprawdzone): wspólna siatka, każdy 7 kart i własne atu, strzelacie na zmianę po jednej; kto po trzech rundach ma więcej. Odkryte karty są wspólną wiedzą, więc płacisz za zwiad, z którego korzysta drugi.
+ * Z dzieckiem: normalny, ręka odkryta. Dobra nauka "co może tam leżeć".
+ * Mały stół (pomysł, niesprawdzone): siatka 5x5 (25 kart), z talii wyrzuć 2, 3 i 10 (zostaje 40), ręka 6, pięć lew; normalny ty 18, siatka 18.
+
+
+Podpowiedzi
+
+ * Atu wybieraj tak, żeby nie było go w odkrytych kartach, a dużo siedziało u ciebie: twoje atu nie mogą cię przebić, a na siatce jest ich wtedy mniej.
+ * Asem strzelaj w linie, w których nic nie wiadomo: w swoim kolorze nikt go nie bije. Zostaw średnie na linie, gdzie widzisz już swój kolor niżej.
+ * Niska karta wygrywa na linii, gdzie pierwszy napotkany jej kolor jest jeszcze niższy albo wcale go nie ma i nie ma atu. Licz odkryte.
+ * Oddać lewę słabą kartą w linię pełną figur to też zagranie: zamyka tę linię i krzyżujący się z nią rząd albo kolumnę.
+ * Linia do ataku z obu stron: zajrzyj, z której bliżej do znanej, dobrej dla ciebie karty.
+ * Czasem opłaca się ostatnią kartą odkryć jak najmniej: odkryte linie bez zakrytych kart zostają w końcu przetasowane, ale dopiero na początku następnej rundy.
+
+Skąd te liczby (sim/samotne.js; gracz mocny / prosty, obaj liczą szanse dokładnie, więc człowiek zagra słabiej)
+
+ * Normalny: 100 / 100%. Średni (31 do 14): 59 / 47. Trudny: 36 / 21. Gdyby siatce dać 12-13: mocny 54-55, prosty 35-39; 15: 69 / 53.
+ * Z sześciu lew w rundzie bierze się średnio 4,4 / 4,2. Rund: normalny 5, średni 7, trudny 6.

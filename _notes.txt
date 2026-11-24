@@ -150,8 +150,8 @@ Pod twoje kryteria, najlepsze na górze. [Z] = czytałem zasady; reszta na podst
  Solo
  * CARD CAPTURE (7,3) [Z] - budowanie talii na 54 kartach; 4 karty wroga w rzędzie, bijesz sumą w kolorze, przegrywasz, gdy stracisz figurę lub asa. https://rulespal.com/card-capture/rulebook
  * ISALUDO (Wil Su) - darmowy zbiór 10 gier solo, m.in. Area 52; autor The Emissary. Szukaj na pagat.com.
- * LONELY HEARTS (7,9) - Kierki przeciw trzem automom. Brak progu wygranej.
- * OPTRITA: LINES - lewy przeciw zakrytej siatce kart; chwalona za pomysł, zajmuje cały stół.
+ * LONELY HEARTS (7,9) - Kierki przeciw botowi. Zasady i progi wygranej: tt-lonely-hearts.txt.
+ * OPTRITA: LINES - lewy przeciw zakrytej siatce kart; chwalona za pomysł, zajmuje cały stół. Zasady: tt-optrita.txt.
  * BRIDGE FOR ONE PLAYER (2 boty, zwykłe karty) - brydż solo bez talii znaczonej, boty jak w Wizard 2 os. Zasady: tt-bridge-for-one.txt.
  * SCOUNDREL (7,1), najpopularniejsza klimatyczna - ale sporo losu. Raczej dla żony lub 8-latka.
 

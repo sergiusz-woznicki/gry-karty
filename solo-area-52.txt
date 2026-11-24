@@ -13,5 +13,3 @@ Wg https://rulespal.com/area-52/rulebook
  * Wygrana: druga fala opróżniona. Zero obrońców: przegrana. Wynik: karty w talii obrońców + obrońcy na stole.
 
 Inne tryby: koop 2 os - naradzacie się (wszystko jawne); kompet - dwie talie i porównanie wyniku [pomysł].
-
-Z pozostałych gier Isaludo (Dead Center, Foursquare, Hide and Seek, Syndicate i inne) mam tylko opisy, bez pełnych zasad.
