@@ -15,6 +15,8 @@ Spis:
  7. README
  8. Gry bez spisanych zasad, co to Isaludo
  9. Lonely Hearts i Optrita
+ 10. The Crew: Deep Sea, solo
+ 11. Deck-builder, engine-builder, bitewniak: pomysły
 
 
 ==============================================
@@ -281,3 +283,57 @@ Symulator liczy w Optricie szanse dokładnie, więc człowiek wypadnie słabiej 
 Dopisałem też tryby koop i kompetytywny, oznaczone jako niesprawdzone. W Optricie doprecyzowałem jedną rzecz, której zasady nie mówią: karty, których nie ma już gdzie zagrać, idą na konto siatki.
 
 Zaktualizowałem _spis.txt, _notes.txt, solo-area-52.txt, sim/README.txt i README. Symulator obu gier to sim/samotne.js. Pełne Slam!, reszta Isaludo i wartości kart Gorusa są w spisie jako odpuszczone. Commit zostawiam Tobie.
+
+
+==============================================
+10. THE CREW: DEEP SEA, SOLO
+==============================================
+
+[Druga część The Crew: czy są zasady, jak zrobić jej losowanie misji na zwykłych kartach; sprawdź dwa warianty solo z BGG; nowy prompt do _todo.txt.]
+
+Mam pełne zasady drugiej części. System zadań z Deep Sea da się zrobić na zwykłych kartach i jest już w tt-crew.txt. Nikt jeszcze tego nie ograł na żywo.
+
+Jak to działa
+ * Misja to jedna liczba, CEL. Odkrywasz zadania, aż ich punkty dadzą dokładnie tyle, więc zestaw jest za każdym razem inny, a trudność podobna.
+ * Zadania to cała druga talia z jokerami: ranga mówi, jakie to zadanie, kolor czego dotyczy. Na przykład 2♥ to "dokładnie dwie kiery", 10♣ to "żadnego trefla", K dotyczy liczby lew.
+ * Zadania są moje, nie przepisane z pudełka. Pierwsza próba miała za dużo zadań, które wychodziły same, więc je wymieniłem.
+ * Punkty wyliczyłem symulatorem, osobno dla 2-3, 4 i 5 osób. Ten sam cel jest prawie równie trudny w każdym składzie: cel 3 ok. 80% wygranych, 5 ok. 60%, 7 ok. 37%, 9 ok. 21%.
+ * Symulowany gracz był prosty i bez meldunków, więc ludziom powinno iść lepiej.
+ * Dopisałem też pas, podanie karty sąsiadowi i utrudnienia z drugiej części.
+
+Kilku zadań nie da się odgadnąć z karty (3, 4, 7, 8, Q). Czytasz jednak tylko kilka odkrytych przed misją, a w trakcie gry nie musisz pamiętać reszty.
+
+Solo (oba wątki są dobre, zastąpiły mój niesprawdzony pomysł)
+ * Trzy drony: wszystko odkryte, trzy proste boty i 5 żetonów na wymuszenie karty. To łamigłówka bez losu poza rozdaniem. Cele 4 / 6 / 8 wygrywa prosty gracz w 65 / 29 / 9%, dużo liczący w 85 / 58 / 22%.
+ * Dwie ręce z kolumn: trochę dedukcji, bliżej zwykłej gry. Cele 4 / 6 / 8: 79 / 53 / 35%. Polecam na początek.
+ * Części żetonów w obu wariantach symulator nie używał, więc realnie będzie nieco łatwiej.
+
+Twój prompt o grach ze starszymi dziećmi jest dosłownie w nowym _todo.txt. Twoje warunki, zwłaszcza brak znaczeń typu "7 karo = weź 3", zapisałem też w pamięci.
+
+Zaktualizowałem _spis.txt, _notes.txt, README.md i sim/README.txt; symulator to sim/crew.js. Commit zostawiam Tobie.
+
+Źródła: rulespal.com/the-crew-deep-sea/rulebook, opinionatedgamers.com (recenzja Deep Sea), boardgamegeek.com/thread/2305592 (Solo Running), boardgamegeek.com/thread/2433466 (Another solo variant)
+
+
+==============================================
+11. DECK-BUILDER, ENGINE-BUILDER, BITEWNIAK: POMYSŁY
+==============================================
+
+[Opracuj wstępnie _todo: pomysły, bez symulacji.]
+
+Da się zrobić wszystkie trzy rodzaje gier. Pięć szkiców jest w _todo.txt (punkt 2); niczego nie symulowałem, liczby są na oko.
+
+Wspólna zasada: liczba znaczy tylko "ile" albo "jak wysoko", kolor "czego", figura to człowiek i J Q K działają tak samo. Najwyżej cztery znaczenia na grę, widoczne w symbolu (♠ pika, ♦ grot, ♣ koniczyna dla koni, ♥ serce).
+
+ * Rozkaz (bitewniak, 2 os): 4 na 3 pola bez planszy. Karta z ręki rusza oddział swojego koloru albo go wzmacnia i wtedy znika z talii rozkazów. Frakcja to tylko proporcje kolorów w 13 kartach.
+ * Sąsiedzi (silnik z draftem, 3-4 os): jedna talia, trzy epoki. Kartę n dokładasz, gdy masz w kolorze n-2 lub więcej, a brakującą pożyczasz od sąsiada za monetę. Kolory nic nie znaczą.
+ * Łańcuch (silnik, 2-4 os): każdy kolor płaci za następny, niskie karty to produkcja, wysokie to punkty. Dwie talie i monety.
+ * Zaciąg (deck-builder, 2-4 os): ♦ kupuje, ♠ bije, ♥ leczy, ♣ osłania; karta kosztuje tyle, ile ma na sobie. Jest wersja koop.
+ * Mgła (lekka wojna, 2 os): zakryte oddziały, wyższa bije. Także z 8-latkiem.
+
+Zacząłbym od Rozkazu dla 14-latka i Sąsiadów na komplet. Przy każdej grze zapisałem, co w niej może nie działać.
+
+Przed symulacją przydałyby się trzy odpowiedzi:
+ * Czy monety albo zapałki na stole są w porządku?
+ * Wojna średniowieczna czy nowsza?
+ * Czy 14-latek woli bić się z kimś, czy razem przeciw automie?
