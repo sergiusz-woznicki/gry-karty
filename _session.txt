@@ -12,6 +12,9 @@ Spis:
  4. Jaka nazwa
  5. Półbrydż
  6. Poprawki półbrydża, zasady wszystkich gier, teoria (24.11.2026)
+ 7. README
+ 8. Gry bez spisanych zasad, co to Isaludo
+ 9. Lonely Hearts i Optrita
 
 
 ==============================================
@@ -212,3 +215,69 @@ CO WYMAGA TWOJEJ UWAGI
  * Bezik oraz The Crew we dwoje spisałem z wiedzy ogólnej. Resztę ze stron autorów, pagat, rulespal, Wikipedii, BGG lub _ref; pomysły własne są oznaczone.
  * _notes.txt skróciłem: zasady przeniosłem do plików, zostały uwagi i odnośniki.
  * Skracałem cudze zasady, więc przy sporze przy stole rozstrzyga link z nagłówka pliku.
+
+
+==============================================
+7. README
+==============================================
+
+[Dopisz ładny README: ogólne założenia, przegląd zawartości.]
+
+Jest README.md. Zawiera:
+ * Założenia: minimum reguł i losu, zwykłe karty, tryby solo i koop z automą.
+ * Od czego zacząć: tabelka z kim i w co grać.
+ * Przegląd zawartości: pliki przeglądowe, znaczenie przedrostków (tt-, mix-, uk-...), własne gry, sim/ i _ref/.
+ * Oznaczenia: skróty i znaki używane w plikach.
+
+Wszystkie linki prowadzą do istniejących plików. Tabele zostawiłem tylko tutaj, bo README będzie czytany głównie na GitHubie. Commit zostawiam Tobie.
+
+
+==============================================
+8. GRY BEZ SPISANYCH ZASAD, CO TO ISALUDO
+==============================================
+
+[Zapisz do _todo.txt gry bez zasad, odsiej niewarte; co to "reszta Isaludo"?]
+
+Zapisałem _todo.txt. Przy okazji wyszło, że się myliłem: zasady większości tych gier są w sieci, tylko szukałem za słabo. Linki są w pliku.
+
+"Reszta Isaludo": Isaludo to darmowy PDF Wila Su (autora For Northwood!) z dziesięcioma grami solo na zwykłą talię. Dwie już mamy: The Emissary i Area 52. Reszta to osiem pozostałych, żadna nie jest lewowa.
+
+Wcześniej żadnej z tych gier wprost nie odradzałem. Odsiałem więc według Twoich kryteriów (los, trudność) i recenzji z BGG:
+
+Warto spisać
+ * Lonely Hearts: zasady są w całości na BGG, brakuje progu wygranej, który można ustalić symulatorem.
+ * Optrita: Lines: link do Scribd, nie otwierałem.
+ * Dead Center, Foursquare i Hide and Seek z Isaludo.
+
+Może
+ * Syndicate: zero losu poza rozdaniem, ale to raczej łamigłówka.
+ * Pełne Slam!: tylko w książce Sacksona "A Gamut of Games", podobno żmudne.
+ * Wartości kart Gorusa: do przepisania z obrazka w _ref.
+
+Odsiane (dużo losu): The Sandwich Guy, The First Boba Tea Shop, Loot the Loop, Skyway.
+
+Poprawiłem też wzmianki w _spis.txt i solo-area-52.txt oraz dodałem _todo.txt do README. W _session.txt zostało moje stare zdanie "nie znalazłem zasad", bo to zapis historii.
+
+
+==============================================
+9. LONELY HEARTS I OPTRITA
+==============================================
+
+[Isaludo i resztę odpuść; opracuj Lonely Hearts i Optritę, _todo wyrzuć.]
+
+Obie gry są spisane, a _todo.txt usunięty, bo nic w nim nie zostało.
+
+tt-lonely-hearts.txt: Kierki solo, w których bot gra z piramidy kart. Autor gra tylko na rekord, więc progi wygranej ustaliłem symulatorem. Procenty to wygrane mocnego i prostego gracza:
+ * Seria trzech rozdań (polecam, mniej losu): łatwo 0 pkt (81 / 59%), normalnie 10 (57 / 32%), trudno 20 (32 / 12%).
+ * Są też progi na jedno rozdanie: 0, 4, 8 i 12.
+
+tt-optrita.txt: lewy przeciw zakrytej siatce 6x6. Tu poziom normalny okazał się dla symulatora za łatwy, a trudny za ostry, więc dodałem średni (ty 31, siatka 14):
+ * normalny: 100 / 100%
+ * średni: 59 / 47%
+ * trudny: 36 / 21%
+
+Symulator liczy w Optricie szanse dokładnie, więc człowiek wypadnie słabiej i normalny może być dla Ciebie w sam raz na początek.
+
+Dopisałem też tryby koop i kompetytywny, oznaczone jako niesprawdzone. W Optricie doprecyzowałem jedną rzecz, której zasady nie mówią: karty, których nie ma już gdzie zagrać, idą na konto siatki.
+
+Zaktualizowałem _spis.txt, _notes.txt, solo-area-52.txt, sim/README.txt i README. Symulator obu gier to sim/samotne.js. Pełne Slam!, reszta Isaludo i wartości kart Gorusa są w spisie jako odpuszczone. Commit zostawiam Tobie.
