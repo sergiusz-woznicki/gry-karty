@@ -34,6 +34,7 @@ Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](_spis.txt
 - [_notes.txt](_notes.txt): notatki, rekomendacje, pomysły na dalej
 - [_session.txt](_session.txt): historia wyjaśnień z pracy nad grami
 - [_links.txt](_links.txt): źródła do przejrzenia
+- [_todo.txt](_todo.txt): do zrobienia
 
 ### Gry
 

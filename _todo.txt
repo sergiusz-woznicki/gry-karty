@@ -1,0 +1,7 @@
+DO ZROBIENIA
+24.11.2026. Zapis dosłowny, nic jeszcze nie opracowane.
+
+
+1. DECK-BUILDER, ENGINE-BUILDER, BITEWNIAK NA ZWYKŁYCH KARTACH
+
+dorzucam jeszcze do _todo.txt: grywamy czasem ze starszymi dzieciakami: 14-latek i 18-latka. 14-latek lubi botewne nawalanki w klimacie wojskowym: warchest lubimy bardzo: szachy luzniejsze z asymetr frakcjami, luzniejsze przez domieszke losowosci. Nieustraszeni: Normandia (oryg. Undaunted: Normandy) lubi za klimat, ale tam przeciazenie zasadami i dlugi setup (mapa z tiles wg rozpiski, zetony, rozne podzbiory talii wg rozpiski scenariusza). z kolei 18-latka dochodzi i wtedy gramy w komplecie 3 os (lub dodatkowo z 8-latkiem w 4 os): proste engine-buildery, ideał: Nowy Wspanialy Swiat, ale tez 7 cudow swiata. Gralismy swego czasu tez sporo w prosty szybki dynamiczny deck-builder: Star Realms / Hero Realms. zatem zastanawiam sie, co z tego da sie zrobic na kartach. deck builder? engine builder? bitewniak (mozliwe: z ukladem przestrzennym na niby-mapie, ale bez mapy: same pozycje)? warunek: zasady wciaz proste, w szczegolnosci bez nakladania znaczen specyficznych typu "7 karo" = "wez 3 dodatkowe, znizka na zakup" a "2 kier" = "leczysz sąsiada". zasady musza byc intuicyjnie wiązane z oznaczeniami geenrycznymi na kartach, zeby nie przeciazac pamięci ani zeby nie trzeba bylo konsultowac sciagaczki co chwila (co znaczyla ta karta?). - calosc tego prompta wrzuc teraz do _todo.txt i tyle bo juz chce konczyc a ty wisisz z poprzednimi jeszcze...

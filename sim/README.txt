@@ -14,6 +14,7 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  machi.js    Machiavelli solo/koop (solver przebudów)
  reszta.js   Ninety-Nine, Spades, MiniBridge, draft, połówki
  samotne.js  Lonely Hearts, Optrita: Lines
+ crew.js     The Crew: wycena zadań, misje za punkty, dwa warianty solo
  teoria.js, krok.js   dane do _teoria.txt
 
 Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średni, n ostrożny początkujący):
@@ -43,6 +44,7 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node reszta.js mini 150 X                        MiniBridge solo
  node samotne.js hearts 200 X 1                   Lonely Hearts (1 = z wymianą)
  node samotne.js optrita 200 X hard 14            Optrita: siatka wygrywa przy 14
+ node crew.js misja 4 600 80 3,5,7                The Crew: 4 os, cele (też: fit, drony, dwie)
  node teoria.js wycena 3000                       wycena ręki (też: kontrakt 1, wyjscia 500)
 
 Przykłady są dla Git Bash; PowerShell 5.1 inaczej traktuje cudzysłowy w JSON.

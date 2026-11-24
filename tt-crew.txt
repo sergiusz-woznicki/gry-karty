@@ -1,34 +1,113 @@
 The Crew na zwykłej talii
-Koop 2-5 os, dwie talie 52. Lewowa: zadania "to ty masz wziąć tę kartę", prawie bez rozmów.
-Za: The Crew (Thomas Sing, 2019); tu tylko mechanizm, misje ułożone samemu.
+Koop 1-5 os, dwie talie 52 (druga z jokerami). Lewowa: każdy ma swoje zadanie, prawie bez rozmów.
+Za: The Crew (Thomas Sing, 2019) i The Crew: Mission Deep Sea (2021); tu tylko mechanizm, misje i zadania ułożone samemu.
+Zasady drugiej części: https://rulespal.com/the-crew-deep-sea/rulebook
 
 
 Talia
 
  * Gra: A-9 w czterech kolorach (as = 1) i cztery J jako rakiety: J♣ < J♦ < J♥ < J♠. Rakiety to atu.
- * Zadania: A-9 z drugiej talii, zakryte.
+ * Zadania: z drugiej talii, zakryte. Wersja prosta: tylko A-9. Wersja za punkty: cała.
 
 Zasady
 
- * Rozdaj wszystko (40 kart). Kto ma J♠, jest dowódcą i wychodzi.
- * Odkryj tyle zadań, ile każe misja; biorą po jednym, po kolei od dowódcy. Zadanie 5♥ = ty musisz wziąć lewę, w której padła 5♥.
- * Zwykłe lewy, obowiązek koloru, atu tylko rakiety.
- * Ktoś inny weźmie twoją kartę: misja przegrana dla wszystkich, od nowa (nowe rozdanie).
- * Wszystkie zadania wykonane: wygrana od razu.
+ * Rozdaj wszystko (40 kart). Kto ma J♠, jest dowódcą i wychodzi. Przy 3 os jedna karta zostaje i nie gra.
+ * Odkryj zadania misji; biorą po jednym, po kolei od dowódcy.
+ * Zwykłe lewy, obowiązek koloru, atu tylko rakiety. Wychodzi, kto wziął.
+ * Jedno zadanie już nie do wykonania: misja przegrana dla wszystkich, od nowa (nowe rozdanie).
+ * Wszystkie wykonane i nie mogą się już zepsuć: wygrana od razu.
  * Meldunek: raz na misję, między lewami, odsłoń jedną swoją kartę (nie rakietę) jako najwyższą, jedyną albo najniższą w kolorze (położenie żetonu: góra, środek, dół). Zostaje na ręce.
+ * Druga część dodaje:
+   Pas: gdy zadań jest mniej niż graczy, wolno nie brać; po jednej kolejce wszystkie muszą być rozdane.
+   Pomoc: po rozdaniu zadań, przed meldunkami, każdy podaje jedną kartę (nie rakietę) sąsiadowi, wszyscy w tę samą stronę.
 
-Misje (moja drabina, podbijaj po każdej wygranej)
+
+Misje: wersja prosta (moja drabina, podbijaj po każdej wygranej)
+
+Zadanie = ty musisz wziąć lewę, w której padła ta karta (5♥ = weź 5♥).
 
  * 1: jedno zadanie. 2: dwa. 3: dwa w podanej kolejności. 4: trzy. 5: trzy, pierwsze wskazane musi być najpierw. 6: trzy, jedno na końcu.
  * 7: cztery. 8: cztery, dwa w kolejności. 9: ktoś (los) nie może wziąć żadnej lewy. 10: cztery bez meldunków. 11: pięć. 12: pięć, dwa pierwsze w kolejności. 13: rakietą wolno brać tylko ostatnią lewę. 14: sześć.
  * Licznik: ile prób do misji 14.
 
+
+Misje: wersja za punkty (system drugiej części, zadania moje)
+
+Zamiast scenariusza misja to jedna liczba: CEL. Odkrywaj zadania, aż ich punkty dadzą dokładnie CEL; kartę, która by przekroczyła, odłóż i ciągnij dalej. Za każdym razem inny zestaw o tej samej trudności.
+
+Zadania (K = kolor karty zadania; w nawiasie punkty przy 2-3 / 4 / 5 os, jedna liczba = zawsze tyle)
+
+ * A, 5, 9: wezmę tę kartę. (1)
+ * 7: wezmę lewę tą kartą, zagraną przeze mnie. (1/2/4)
+ * 4: wezmę lewę czwórką lub niższą w K, zagraną przeze mnie. (2/4/6)
+ * 2: wezmę dokładnie dwie karty K. (2/3/4)
+ * 6: wezmę co najmniej sześć kart K. (1/3/4)
+ * 10 (zero): nie wezmę żadnej karty K. (1)
+ * 8 (podwójne zero): nie wezmę żadnej karty tej barwy: ani czarnej, ani czerwonej. Rakiety się nie liczą. (3/1/1)
+ * 3 (kolejność): ♣ pierwsza lewa (1), ♦ ostatnia (1/2/2), ♥ dwie pierwsze (1/3/4), ♠ dwie ostatnie (1/2/4). Inne lewy też wolno brać.
+ * J (rakiety, licząc od najsłabszej): wezmę ich dokładnie ♣ 0 (1), ♦ 1 (2/1/1), ♥ 2 (2/3/3), ♠ 3 (2/3/3).
+ * Q (para): wezmę tyle samo kart K, ile następnego koloru (♣ ♦ ♥ ♠ ♣), co najmniej po jednej. (2/3/4)
+ * K (liczba lew): ♣ dokładnie jedna (4/1/1), ♦ dokładnie dwie (2/1/2), ♥ mniej niż każdy inny (2/1/2), ♠ więcej niż każdy inny (1/2/4).
+ * Joker: wezmę tyle lew, co gracz po mojej lewej. (3)
+
+Uwagi
+
+ * Nie trzeba się tego uczyć: czytasz tylko kilka odkrytych zadań przed misją. Na ściągę: A 5 9 ta karta, 2 dokładnie dwie, 6 sześć, 10 zero, K liczba lew.
+ * "Wezmę kartę" = padła w lewie, którą wziąłem, obojętnie kto ją zagrał.
+ * Sprzeczne zawsze, kto by nie wziął (np. J♥ i J♠, razem pięć rakiet): drugie odłóż, dobierz inne za tyle samo. Sprzeczne tylko u różnych osób (3♣ i 3♥): wymień tylko wtedy, gdy nie może ich wziąć jedna.
+ * Po przegranej: te same zadania albo nowe, jak chcecie.
+
+Drabina
+
+ * Zaczynacie od celu 2, po wygranej +1. Poziomy (dla każdej liczby graczy tak samo): łatwo 3, normalnie 5, trudno 7, mistrz 9.
+ * Krócej: jedna misja, cel 5. Licznik: ile prób do celu 8.
+ * Utrudnienia z drugiej części, gdy cel już nudzi: meldunek bez żetonu (karta odkryta, nie mówisz, czy najwyższa); meldunków razem o dwa mniej niż graczy, kto pierwszy; jeden ochotnik bierze wszystkie zadania.
+ * Ułatwienie: wolno swobodnie rozmawiać, kto weźmie które zadanie (nie o kartach).
+
+
 Tryby
 
- * 3-4 os: najlepiej. 5 os: zadania dzieli dowódca.
- * 2 os: trzecia ręka - 7 zakrytych, na nich 7 odkrytych (14 kart; resztę po 13 gracze). Gra nią dowódca; bierze też zadania. Zakryte odsłaniają się po lewie.
- * Solo (pomysł, niesprawdzone): dwie takie trzecie ręce, prowadzisz wszystkie; swoje 12 na ręce (40 = 12 + 14 + 14).
+ * 3-5 os: najlepiej 4. 5 os w wersji prostej: zadania dzieli dowódca.
+ * 2 os: J♠ na bok, trzecia ręka to 7 zakrytych i na nich 7 odkrytych; J♠ wtasuj do reszty, po 13 kart. Trzecią ręką gra dowódca, bierze też dla niej zadania. Zakryte odsłaniają się po lewie. Punkty jak dla trzech.
  * Kompetytywnie: nie ma.
- * 8-latek: tak, od misji 1 z odkrytymi rękami.
+ * 8-latek: tak, wersja prosta od misji 1 z odkrytymi rękami; potem cel 2.
 
-Podpowiedzi: zadania z 9 bierz sam, z 1 oddawaj (musi wziąć ktoś silniejszy); meldunek "jedyna" mówi najwięcej; renons u partnera to jego rakieta albo wrzutka potrzebnej karty.
+Solo 1: trzy drony (Tom, https://boardgamegeek.com/thread/2305592). Łamigłówka, wszystko odkryte.
+
+ * Cztery ręce po 10, odkryte. Po kolei od twojej lewej:
+   Kolejka: karty w kolejności rozdania, gra pierwszą dozwoloną.
+   Wysoki: gra najwyższą dozwoloną. Rakieta jest wyższa od każdej karty.
+   Niski: gra najniższą dozwoloną. Rakieta na końcu.
+   Remis: wybierasz ty. Tak samo, gdy dron wychodzi.
+ * Zadania rozdzielasz ty, ale zgodnie z zasadami (po kolei od dowódcy, pas, gdy mniej niż graczy).
+ * 5 żetonów na misję:
+   Przed grą: zamień J♠ ze swoją kartą i zostań dowódcą. Albo przestaw drony.
+   Zielony: dron gra inną dozwoloną kartę, jaką chcesz.
+   Czerwony: kładziesz na karcie, którą dron chciał zagrać; gra następną według reguły. Karta jest zablokowana, póki nie zdejmiesz żetonu albo nie zostanie jedyną dozwoloną.
+ * Na punkty (jak dla czterech): łatwo cel 4, normalnie 6, trudno 8. Prosty gracz wygrał 65 / 29 / 9%, dużo liczący 85 / 58 / 22%; bez zielonych żetonów cel 6: 24% (prosty).
+
+Solo 2: dwie ręce z kolumn (Nick, https://boardgamegeek.com/thread/2433466). Trochę dedukcji.
+
+ * Odłóż 4 karty odkryte (nie grają, ale wiesz, czego nie ma). Dla siebie 12; dwie ręce po 6 zakrytych i 6 odkrytych na nich. Zakryte odsłaniają się po lewie.
+ * Grasz za wszystkich i pierwszą lewę zaczynasz sam, obojętnie, kto ma J♠. Zadanie na kartę, która nie gra: wymień.
+ * Każda z trzech rąk ma jeden żeton na misję, używasz go przed lewą: zamień jedno jej zadanie z zadaniem innej ręki; albo odkryj jedną jej zakrytą; albo (gdy ona wychodzi) oddaj wyjście innej ręce.
+ * Misja autora: dziewięć zadań z wersji prostej w trzech stosach po trzy, każda ręka bierze cały stos. Trudniej (z wątku): stosy odkrywasz i przydzielasz po jednym.
+ * Na punkty (moje): zadania rozdzielasz po kolei od siebie, punkty jak dla trzech. Łatwo cel 4, normalnie 6, trudno 8: 79 / 53 / 35%, cel 10: 14%.
+
+Które solo: pierwsze, jeśli chcesz liczyć do końca bez losu; drugie bliższe zwykłej grze i szybsze do wyłożenia.
+
+
+Podpowiedzi
+
+ * Zadania z 9 bierz sam, z 1 oddawaj (musi wziąć ktoś silniejszy); łatwiej wziąć kartę, której sam nie masz.
+ * Meldunek "jedyna" mówi najwięcej; brak meldunku też coś mówi.
+ * Renons u partnera to jego rakieta albo wrzutka potrzebnej karty.
+ * Przy zadaniach "dokładnie" i "zero" pilnuj końcówki: ostatnie lewy bierze ten, kto musi. Niskie karty trzymaj na koniec.
+ * Dwa zadania jednej osoby, które załatwia ta sama lewa, są tańsze niż ich punkty.
+
+Skąd te liczby (sim/crew.js; gracz prosty, zadania rozdawane z pasem, bez meldunków, pomocy i bez wymiany sprzecznych zadań; ludzie powinni wypaść lepiej)
+
+ * Punkty: z 9000 losowych misji po cztery zadania dla każdej liczby graczy; 1 pkt to mniej więcej 18% ryzyka, najmniej 1.
+ * Szansa przy celu 3: 77-84%, 5: 56-62, 7: 33-43, 9: 17-26, 12: 7-11. Przy 2, 3, 4 i 5 os prawie to samo.
+ * Zadań w misji: cel 5 około trzech, cel 9 cztery do sześciu.
+ * Solo 1 i 2: wyżej. Czerwonych żetonów, zamiany J♠, przestawiania dronów i żetonów solo 2 symulator nie używał.

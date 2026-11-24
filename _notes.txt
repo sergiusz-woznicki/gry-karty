@@ -75,7 +75,7 @@ Jak wziąć resztę bez balastu:
  * Oh Hell / Wizard [T] - dokładna zapowiedź, 5 minut tłumaczenia.
 
 Koop
- * The Crew na zwykłej talii: A-9 w 4 kolorach (as = 1), J jako 4 rakiety (J♣ < J♦ < J♥ < J♠). Zadania losujesz z drugiej talii. Komunikat: raz na misję odsłoń kartę jako najwyższą / jedyną / najniższą w kolorze.
+ * The Crew na zwykłej talii: A-9 w 4 kolorach (as = 1), J jako 4 rakiety (J♣ < J♦ < J♥ < J♠). Zadania losujesz z drugiej talii. Komunikat: raz na misję odsłoń kartę jako najwyższą / jedyną / najniższą w kolorze. Druga część (Deep Sea): zadania za punkty, cel misji to liczba; tt-crew.txt.
 
 Solo
  * Oneonta Whist, Gongor Whist [T] - zapowiedź, atut zmieniany w trakcie ("twiddle": przekręć asa na nowe atu). Samo to przekręcanie da się przeszczepić do półbrydża.

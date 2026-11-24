@@ -81,7 +81,7 @@ D. LEWOWE Z CELEM Z GÓRY (bez licytacji)
  * 8 Zamków [tt-zamki]: 1-3 os, 52k, średnia, S* C*. CEL i atu na karcie zamku, kampania, moce, automa.
  * The Emissary [tt-the-emissary]: 1-2 os, 52k, średnia, S, C* (bez doradców w symulacji), K+. CEL dokładny, moce.
  * For Northwood! [tt-for-northwood]: 1-2 os, 52k, średnia, S, C*. CEL dokładny, moce 12 postaci.
- * The Crew [tt-crew]: 1-5 os, 2 x 52k, szybka, C, S+. Zadania: kto weźmie kartę; prawie bez rozmów.
+ * The Crew [tt-crew]: 1-5 os, 2 x 52k, szybka, C, S*. Zadania (proste albo za punkty); prawie bez rozmów.
 
 
 ==============================================
