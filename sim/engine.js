@@ -10,7 +10,7 @@ function beats(a, b, trump) { // does a beat current winner b
   return S(a) === trump;
 }
 // does the side want tricks? decl side made -> nobody wants
-function wants(st) { return st.tricks[st.declTeam] < st.K; }
+function wants(st, seat) { if (st.bids) { const t = st.team[seat]; return st.tricks[t] < st.bids[t]; } return st.tricks[st.declTeam] < st.K; }
 
 // ---- heuristic human ----
 function legal(hand, led) {
@@ -24,7 +24,7 @@ function low(cards, trump) { // least valuable: non trump first, lowest rank
 function high(cards, trump) { let b = -1, bv = -1; for (const c of cards) { const v = R(c) + (S(c) === trump ? 20 : 0); if (v > bv) { bv = v; b = c; } } return b; }
 
 function heur(st, seat) {
-  const hand = st.hands[seat], trump = st.trump, want = wants(st);
+  const hand = st.hands[seat], trump = st.trump, want = wants(st, seat);
   const trick = st.trick;
   if (!trick.length) { // lead
     const cnt = [0, 0, 0, 0]; for (const c of hand) cnt[S(c)]++;

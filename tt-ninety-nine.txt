@@ -1,0 +1,55 @@
+Ninety-Nine (David Parlett, 1967)
+3 os (baza), też 1-2 i 4. Talia 36 (6-A), 30-40 min. Lewowa: dokładna zapowiedź, którą składasz z własnych kart.
+Wg https://www.parlettgames.uk/oricards/ninety9.html. Solo i koop: mój pomysł, sprawdzony symulatorem.
+
+
+Baza (3 os)
+
+ * Po 12 kart. Każdy odkłada 3 zakryte: to zapowiedź, ile z 9 lew weźmie. Kolor odłożonej karty: ♦ 0, ♠ 1, ♥ 2, ♣ 3 - sumujesz trzy karty. Wartości nie mają znaczenia. (Kształty podpowiadają: karo to zero, pik ma jeden czubek, kier dwa garby, trefl trzy listki.)
+ * Atu: pierwsze rozdanie BA. Potem zależnie od tego, ilu trafiło w poprzednim: 0 - karo, 1 - pik, 2 - kier, 3 - trefl.
+ * Wychodzi lewy sąsiad rozdającego. Zwykłe lewy, bez obowiązku bicia.
+
+Punkty
+
+ * 1 za każdą lewę (zawsze).
+ * Trafiona zapowiedź: +10, gdy trafili wszyscy trzej; +20, gdy dwaj; +30, gdy tylko ty.
+ * 9 rozdań (albo do 100).
+
+Premie (opcjonalnie)
+
+ * Po odłożeniu jeden gracz może zagrać z odkrytą zapowiedzią (+30) albo z odkrytą zapowiedzią i ręką (+60); w razie pudła premię dostaje każdy przeciwnik. Odkryta ręka bije odkrytą zapowiedź, każdy odzywa się raz.
+
+
+2 os
+
+ * Z dziadkiem: 36 kart, trzy ręce po 12. Wierzch dziadka = atu (9: BA), następne 3 to jego zapowiedź, zakryte. Po waszych zapowiedziach dziadek odkryty. Prowadzi go ten, kto wychodzi; gra się jako trzecia karta. Dziadek wziął: ten, kto z niego grał, wychodzi z dziadka. Punkty jak wyżej (dziadek udany, gdy wziął mniej niż zapowiedział).
+ * Bez dziadka: joker + 32 karty (7-A), po 16, odkryta wyznacza atu (9 lub joker: BA). Zapowiedź 0, 1, 2, 3 może znaczyć też 10, 11, 12, 13. 1 pkt za lewę, premia 10 za trafienie, 20 za drugie z rzędu, 30 za trzecie... Do 99.
+
+4 os
+
+ * Talia 52 + joker, po 13, odłożyć 3 (grasz 10 lew); odkryta 53. karta = atu (9 lub joker: BA; joker zastępuje odkrytą kartę). Trzy kara = 0 albo 10 lew. Premia: sam 30, dwaj 20, trzej 10.
+
+
+Solo (pomysł, sprawdzony)
+
+ * Trzy ręce po 12. Automy A i B: 3 wierzchnie karty każdej odłóż bez oglądania (nie grają), 9 ułóż w 3 kolumny po 3, wierzchnie odkryte. Każda automa zapowiada 3.
+ * Odkładasz swoje 3 karty po obejrzeniu wierzchów.
+ * Automa CHCE, póki nie ma 3 lew, potem NIE CHCE. Gra wg półbrydża (sekcja 2), z PODMIANKĄ: chce - wychodzi najwyższym atu, bez atu najwyższą, dokłada najniższą, która bije; nie chce - wychodzi najniższą nie-atu, dokłada najwyższą, która nie bije.
+ * Punkty i atu jak w bazie, 9 rozdań. Wygrana: masz więcej niż każda automa. Trudniej: więcej niż obie razem.
+
+Koop (pomysł, sprawdzony)
+
+ * Zapowiedzi odkryte przed grą, bez rozmów o kartach. Liczycie wspólnie trafienia w 9 rozdaniach.
+ * 3 os: brąz 10, srebro 12, złoto 14 trafień (z 27).
+ * 2 os + automa (zapowiada 3, gra jak w solo): brąz 7, srebro 9, złoto 11 (z 18).
+ * Atu jak w bazie (trafienia automy też się liczą).
+
+Skąd te liczby (sim/reszta.js; mocny / słaby): solo, seria 9 rozdań 89 / 48% (trafienia gracza 69 / 42%, automy ok. 30%). Koop 3 os: mediana trafień 13 / 12. Koop 2 os: 11 / 7.
+
+
+Podpowiedzi (częściowo za Parlettem)
+
+ * W razie wątpliwości zapowiedz 3: trzech graczy, dziewięć lew.
+ * Odkładaj karty środkowe (9, 10, J), zostawiaj pewne w górę (A, K) i w dół (6, 7).
+ * Trefle i kiery rzadziej idą na zapowiedź, więc krążą pełne: ich A i K biorą. Asy karo często są przebijane.
+ * Środkową kartę, z którą nie wiadomo co, zagraj jak najwcześniej.

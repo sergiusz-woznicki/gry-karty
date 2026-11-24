@@ -1,0 +1,195 @@
+PÓŁBRYDŻ: ROZSZERZENIA
+Do tt-polbrydz.txt. Wszystko, o czym tu nie mowa, bez zmian.
+
+ 1. Drabina
+ 2. Tajny kontrakt (Przetarg / Dwie tajemnice)
+ 3. Drabina w ciemno (1 + 2)
+ 4. Połówki
+ 5. Draft 16
+ 6. Fotorewanż
+ 7. Co z czym łączyć
+ 8. Skąd te liczby
+
+Resztki: talia do gry ma 32 karty (7-A), więc 2-6 leżą odłogiem. Tu się przydają: na szczeble i zapowiedzi.
+
+
+==============================================
+1. DRABINA
+==============================================
+
+Zamiast punktów: kto pierwszy zrobi kontrakty 4, 5 i 6, w dowolnej kolejności. Nie "ile", tylko "kiedy".
+
+Przygotowanie
+
+ * Każdy bierze z resztek 4, 5 i 6 jednego koloru i kładzie przed sobą zakryte: to trzy szczeble.
+ * Szczebel zakryty = nic. Odkryty bokiem = pół. Odkryty prosto = zdobyty.
+
+Licytacja
+
+ * Jak w półbrydżu. Wolno licytować dowolną wysokość, także szczebel, który już masz (wtedy tylko blokujesz).
+
+Wynik rozdania
+
+ * Dokładnie K: szczebel K zdobyty (z pół też robi się cały).
+ * Nadróbki: pół szczebla K (dwa pół = cały). Przeciwnik nic.
+ * Wpadka: obrońca dostaje pół szczebla za każdą brakującą lewę, na dowolnych swoich szczeblach.
+ * Kontrakt 7 lub 8: jak wyżej, ale szczebel wybierasz dowolny.
+ * Na szczeblu już zdobytym nadwyżki przepadają.
+
+Koniec
+
+ * Trzy całe szczeble: wygrana, od razu. Zwykle 6-7 rozdań.
+
+Co z tego wynika
+
+ * Otwarcie wysoko zabiera przeciwnikowi niskie szczeble: po twoim 5 już nie zrobi 4.
+ * Słabą rękę opłaca się oddać w kontrakt, którego przeciwnik nie potrzebuje. Kto ma już 4 i 5, musi przyjść z 6: wszyscy o tym wiedzą.
+ * 4 to najtrudniejszy szczebel w późnej grze: z dobrą ręką trudno się zatrzymać na czterech, a przeciwnik chętnie wciśnie nadróbki.
+
+Tryby i talie
+
+ * 2 os, po 10 kart: szczeble 5, 6, 7 (8+ = dowolny). Dziadek: 6, 7, 8. 24 karty: 3, 4, 5.
+ * 3 os (1 na 2): 4, 5, 6; przy wpadce każdy obrońca dostaje swoje pół szczebla.
+ * 4 os (pary): 5, 6, 7, jedna drabina na parę.
+ * Solo / koop z automą: automa ma własną drabinę. Licytuje zwykle (SIŁA). Wykonany kontrakt, także z nadróbkami, to dla niej cały szczebel K. Za 7-8 i za wasze wpadki dostaje połówki (za 7-8 dwie): dokłada tam, gdzie już ma pół, potem na najwyższy wolny. Łatwiej: jej nadróbki to pół, jak u gracza.
+ * Długo: dwie drabiny z rzędu (druga: 5, 6, 7).
+ * Krótko / z 8-latkiem: bez połówek. Nadróbki też zaliczają szczebel; wpadka: obrońca zalicza dowolny swój szczebel. (Niesprawdzone. Czegoś za wpadkę dać trzeba, inaczej gra się ciągnie.)
+ * Ostro (na styk): nadróbki nic nie dają. Ok. 8 rozdań.
+
+
+==============================================
+2. TAJNY KONTRAKT
+==============================================
+
+Bez licytacji. Dwie gry na tym samym pomyśle: w Przetargu tajna jest tylko oferta, w Dwóch tajemnicach każdy ma własny kontrakt.
+
+
+2a. PRZETARG (2-4 os)
+
+ * Każdy bierze z resztek jeden kolor: 2 3 4 5 6. Znaczą: 4, 5, 6 dosłownie, 2 = siedem, 3 = osiem. (Dwójka podobna do siódemki, trójka to pół ósemki.)
+ * Wszyscy kładą po jednej zakrytej i odkrywają naraz. Wyższa liczba rozgrywa; teraz nazywa atu (albo BA).
+ * Remis: rozgrywa otwierający (na zmianę co rozdanie; przy 3-4 os ten z remisujących, kto siedzi bliżej niego po lewej).
+ * Pasować nie można: trzeba wyłożyć co najmniej 4.
+ * Dalej wszystko jak w półbrydżu: wychodzi rozgrywający, punktacja ta sama, gra do 50.
+
+ * Co innego niż w licytacji: nie wiesz, jak mocno ktoś przebija, więc łatwo przepłacić. Przeciwnika poznajesz z tego, co kładł wcześniej.
+ * Dla 8-latka: dobre przed prawdziwą licytacją. Uczy wyceny ręki bez odzywek.
+
+
+2b. DWIE TAJEMNICE (2 os)
+
+ * Każdy bierze z resztek jeden kolor: 2-6.
+ * Atu: na zmianę. Jeden nazywa atu (albo BA), drugi wychodzi do pierwszej lewy.
+ * Potem obaj kładą zakrytą zapowiedź: tyle lew wezmę dokładnie. 2-6, dosłownie.
+ * Odkrywacie je dopiero po ostatniej lewie. (Łagodniej, dla dziecka: od razu.)
+
+Punktacja: każdy jest rozgrywającym swojej zapowiedzi i obrońcą cudzej.
+
+ * Trafione dokładnie: 10.
+ * Za dużo lew: 5; przeciwnik 2 za każdą lewę ponad.
+ * Za mało: 0; przeciwnik 4 za każdą brakującą.
+   (To punktacja półbrydża, tylko K liczy się zawsze jak 5.)
+
+   Przykład: zapowiedzi 5 i 4, wyszło 5:3. Pierwszy 10 (trafił) + 4 (drugiemu brakło jednej) = 14, drugi 0.
+   Wyszło 4:4: pierwszy 0, drugi 10 + 4 = 14.
+   Zapowiedzi 5 i 3, wyszło 5:3: obaj po 10.
+
+ * Gra do 50 (ok. 6 rozdań).
+ * Suma zapowiedzi 8: można się dogadać bez słów. Więcej niż 8: ktoś na pewno wpadnie. Mniej: ktoś dostanie za dużo. Z zagrań zgadujesz, który to przypadek.
+ * Słaba ręka gra o to samo co mocna (10), więc los rozdania waży najmniej ze wszystkich wersji półbrydża.
+
+Warianty
+
+ * 3 os (32 karty, po 8, 8 odkrytych): zapowiedzi 0-5 na karteczkach (średnio wypada 2,7). Punkty za cudze pudła dostaje każdy przeciwnik.
+ * Skrajne ręce (0, 1, 7, 8 lew): karteczka zamiast karty; umowa na życzenie.
+ * 4 os w parach: suma dwóch zapowiedzi pary to jej kontrakt, odkryta po rozdaniu. Partner nie wie, ile dołożyłeś.
+ * Solo: zob. Drabina z automą; Dwie tajemnice przeciw automie nie mają sensu (automa nie zgaduje).
+
+
+==============================================
+3. DRABINA W CIEMNO
+==============================================
+
+Przetarg, w którym licytujesz własnymi szczeblami. Najmniej reguł z całego pliku.
+
+ * Każdy ma na ręce szczeble 4, 5, 6 (z resztek).
+ * Przed rozdaniem lew, po obejrzeniu kart, obaj kładą po jednym ze swoich pozostałych szczebli, zakrytym. Odkrywacie naraz.
+ * Wyższy rozgrywa swój kontrakt i nazywa atu. Remis: rozgrywa otwierający (na zmianę).
+ * Dokładnie: szczebel zdobyty, odkładasz go. Nadróbki: połóż go bokiem przed sobą (wolno nim dalej licytować; drugi taki wynik go zalicza). Wpadka: przeciwnik dostaje pół szczebla za każdą brakującą lewę.
+ * Szczebel niewygrany w przetargu wraca na rękę.
+ * Kto odłoży wszystkie: wygrywa. Ok. 7 rozdań.
+
+ * Zostało ci tylko 4? Przeciwnik z 5 lub 6 zawsze cię przelicytuje - ale musi z tym kontraktem grać.
+ * Szybciej: bez połówek; przy wpadce przeciwnik po prostu odkłada szczebel, który właśnie wyłożył. Ok. 6 rozdań.
+
+
+==============================================
+4. POŁÓWKI
+==============================================
+
+2 os, 32 karty. Jedno tasowanie na dwa rozdania: w drugim, jeśli uważałeś, znasz rękę przeciwnika co do karty.
+
+ * Pula cała zakryta. Rozdanie 1: po 8, zwykły półbrydż. Wzięte lewy zakryte, bez zaglądania.
+ * Rozdanie 2: z pozostałych 16, bez tasowania. Otwiera ten, kto w pierwszym dostał mniej punktów (remis: ten, kto nie otwierał).
+ * Liczy się suma obu. Potem tasowanie.
+
+ * Przewaga pamięci jest ogromna. Dla równych szans (dziecko!): lewy z pierwszego rozdania leżą odkryte, posortowane.
+ * Pośrednio: wolno raz w rozdaniu 2 przejrzeć odłożone.
+ * 3 os: 48 kart (3-A), po 8, dwa rozdania po 24. Drugie jest wtedy w pełni znane tylko co do zbioru, nie co do podziału.
+ * Solo: w każdym rozdaniu ty 8, automa 8 (4 kolumny po 2). Licytuje jak zwykle. Niesprawdzone; z krótszymi kolumnami automa będzie słabsza.
+
+
+==============================================
+5. DRAFT 16
+==============================================
+
+2 os, jak Połówki, ale zamiast rozdania 2: odkryj 16 kart i wybierajcie.
+
+ * Wybiera się "wężem": pierwszy bierze 1, drugi 2, pierwszy 2, drugi 2 ... pierwszy ostatnią. (Przy zwykłym "na zmianę" pierwszy ma wyraźną przewagę.)
+ * Zaczyna przegrywający pierwsze rozdanie. Karty leżą odkryte.
+ * Licytację otwiera drugi. Potem zwykły półbrydż z pełną wiedzą obu stron.
+
+ * Samodzielnie, bez pierwszego rozdania: 16 kart z przetasowanej talii, reszta nie gra. Gra szachowa, od święta.
+ * Lżej: draftujecie tylko po 4 karty z odkrytych 8, a po 4 dostajecie zakryte.
+ * Wskazówka: bierz długość w jednym kolorze, nie same asy. As bez swojego koloru to jedna lewa.
+
+
+==============================================
+6. FOTOREWANŻ
+==============================================
+
+Los kasuje się przez granie tych samych kart dwa razy.
+
+ * Zdjęcie całego rozdania (wszystkie ręce i pula) i wyniku. Po tygodniu gracie je z zamienionymi rękami. Liczy się suma.
+ * Żeby nikt nie pamiętał: zbierzcie 6-8 rozdań i odtwarzajcie losowe.
+ * Koop: to samo rozdanie po miesiącu, porównujecie się z sobą. Solo też.
+ * Dwie pary koop (4 os): to samo rozdanie przeciw automie przy dwóch stołach; kolejność stosu automy też ta sama.
+
+
+==============================================
+7. CO Z CZYM ŁĄCZYĆ
+==============================================
+
+ * Drabina + Połówki: dobrze, w drugiej połowie wiadomo, na który szczebel się zbiera.
+ * Drabina + Dziadek: tak (6, 7, 8).
+ * Dwie tajemnice + Połówki: tak, zapowiedź w drugim rozdaniu z pełną wiedzą jest już pojedynkiem blefu.
+ * Dwie tajemnice + Drabina: nie, obie zastępują punktację.
+ * Na początek: 8-latek - Przetarg; potem Drabina bez połówek. Dorośli - Drabina; Dwie tajemnice, gdy drażni los rozdania.
+
+
+==============================================
+8. SKĄD TE LICZBY
+==============================================
+
+Symulator sim/ext.js, gracze jak w tt-polbrydz.txt (sekcja 4): mocny, początkujący. Orientacyjnie.
+
+ * Drabina, dwaj mocni: średnio 6,4 rozdania, 9 na 10 partii w najwyżej 9. Mocny z początkującym: 86%. Nadróbki = nic, wpadka tylko pół raz: 10 rozdań; w ogóle bez nagrody za wpadkę: ponad 30, dlatego obrońca dostaje połówki.
+ * Drabina bez nadróbek (ostro): 7,7 rozdania, mocny wygrywa 97%.
+ * Drabina z automą, mocny / średni: solo 83 / 65%, koop 2 os 88 / 63%; gdy jej nadróbki to pół: solo 95 / 75, koop 90 / 68. Koop 3 os niesprawdzony.
+ * Przetarg: kontrakty 5-6 w ok. 80% rozdań, remisy w 30%, mocny z początkującym 91% (do 50, 9 rozdań).
+ * Dwie tajemnice: zapowiedzi 2-6 wszystkie w użyciu, najczęściej 4; suma zwykle 7-9. Związek siły kart z wynikiem ok. 0,2 (licytacja: 0,4), a mimo to mocny wygrywa 85%. Przy punktacji 2 x K jak w półbrydżu: związek 0,31 i tylko 80%, stąd stałe 10 / 5. W symulacji zapowiedzi były jawne w rozgrywce; przy stole są tajne, więc gra jest trudniejsza.
+ * Drabina w ciemno: 6,9 rozdania, mocny z początkującym ok. 70%; szybka: 5,8 i 75%.
+ * Połówki: kto pamięta, zyskuje w drugiej połowie średnio 9 pkt na rozdanie (z graczem bez pamięci), w pierwszej 3.
+ * Draft 16: na zmianę - pierwszy +2,4 pkt; wężem - różnica w granicach błędu.
+
+Nie sprawdzane: wersje 3-4 os, połączenia, lżejszy draft.

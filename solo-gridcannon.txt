@@ -1,0 +1,24 @@
+Gridcannon (Tom Francis, 2019)
+Solo, talia 54, 15 min. Siatka 3x3 z kart: zabijasz 12 figur ostrzałem z dwóch pól.
+Wg https://www.pentadact.com/2019-08-20-gridcannon-a-single-player-game-with-regular-playing-cards/
+
+
+Przygotowanie
+
+ * Wyłóż 3x3 kart 2-10 (odkryte figury, asy, jokery odłóż i uzupełniaj). Raz wolno jedną kartę siatki odłożyć na spód talii i dobrać inną.
+ * Odłożone figury stawiasz wokół siatki obok karty najbardziej podobnej: najwyższa w tym samym kolorze; w braku najwyższa w tej samej barwie; w braku najwyższa w ogóle. Remis albo róg: wybierasz.
+
+Gra: dociągaj kartę
+
+ * 2-10: musisz położyć na siatce, na karcie równej albo niższej (dowolny kolor).
+ * Figura: stawiasz jak wyżej, obok siatki. W miejsca po martwych figurach nie wolno.
+ * As i joker (zapas): as - zabierz cały stosik z siatki na spód talii; joker - przenieś wierzch stosiku w inne legalne miejsce. W każdej chwili, jednorazowo.
+ * Atak: gdy położysz kartę na polu naprzeciw figury (między nimi są dwie karty), te dwie strzelają; suma tych dwóch musi równać się co najmniej jej życiu: J 11 (dowolne kolory), Q 12 (barwa damy), K 13 (kolor króla). Zabita: odwróć, miejsce zajęte.
+ * Nie ma gdzie położyć: karta zostaje pancerzem figury najbardziej podobnej (najniższej w kolorze, potem barwie), dodaje jej życie. Razem 20+ (król 19+): przegrana, gdy nie masz zapasu.
+ * Nie ma żywych figur na stole: dociągaj, aż przyjdzie figura; odłożone po drodze na spód talii.
+
+ * Wygrana: 12 martwych. Talia pusta bez wygranej: przegrana. Wynik: niezużyte asy i jokery.
+
+Inne tryby: kompet [pomysł]: dwie talie, dwie siatki, kto pierwszy. Koop: naradzacie się przy tej samej siatce.
+
+Podpowiedzi: wolne pola trzymaj niskie, bo karta kładzie się na równą lub niższą; króla strzelaj dużą kartą swojego koloru z dwóch stron; asy i jokery na koniec.

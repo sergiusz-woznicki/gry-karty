@@ -1,0 +1,34 @@
+Brydż na dwoje (Honeymoon Bridge)
+2 os, talia 52. Pięć odmian tej samej rzeczy. Licytacja i zapis jak w brydżu albo punktacja półbrydża (próg 7).
+Wg https://www.pagat.com/auctionwhist/honeymoon.html
+
+
+ 1. Dobierany (Draw Bridge)
+
+ * Po 13, 26 w talonie. 13 lew w BA bez obowiązku koloru, nie liczą się; zwycięzca dobiera wierzch, przegrany następną. Potem licytacja i normalna rozgrywka; wistuje przeciwnik rozgrywającego.
+ * Kto pamięta, zna rękę przeciwnika. Lepiej: wierzch talonu odkryty (jak German Whist).
+
+ 2. Z odrzucaniem
+
+ * Talia na środku. Na zmianę: oglądasz wierzch - bierzesz (i następną oglądasz, odrzucasz) albo odrzucasz (i następną musisz wziąć). Po 13 kart; potem licytacja i gra. Każdy widział 13 z 26 odrzuconych.
+
+ 3. Dwa dziadki (Double Dummy)
+
+ * Siedzicie obok siebie, cztery ręce. Licytacja tylko z własnej ręki. Potem każdy ogląda dziadka naprzeciw siebie; po wiście oba odkryte. Każdy gra z ręki i ze swojego dziadka.
+ * Wariant: dziadek widoczny tylko dla właściciela (stojak). Wariant: po 12, po licytacji każdy dostaje 2 karty: jedna na rękę, jedna do dziadka.
+
+ 4. Jeden dziadek jawny (Single Dummy)
+
+ * Jedna z rąk dziadka odkryta przed licytacją. Rozgrywający wybiera po licytacji, którą z dwóch bierze za partnera. (Najbliżej Dziadka z półbrydża.)
+
+ 5. Półodkryte dziadki
+
+ * Dziadek: 6 zakrytych, na nich 6 odkrytych, siódma odkryta obok. Widać 7 przed licytacją, reszta odsłania się w grze.
+
+Który: do kombinowania 5, do nauki brydża 3, na szybko 1 z odkrytym wierzchem.
+
+Inne tryby
+
+ * 3 os: odmiana 4, pozostali dwaj razem w obronie.
+ * Koop / solo: zob. tt-minibridge.txt (solo) i tt-solo-bridge-CUSTOM.txt.
+ * 32 karty: po 8, próg 4; odmiana 3 to "na cztery ręce" z półbrydża.

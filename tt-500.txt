@@ -1,0 +1,40 @@
+500 (Five Hundred)
+4 os w parach (baza), też 2-3 os. Talia 43. Lewowa: licytacja jak w półbrydżu, z talonem i jokerem.
+Wg https://www.pagat.com/euchre/500.html (wersja australijska)
+
+
+Talia
+
+ * 4 os: 43 karty - A do 5 w czarnych, A do 4 w czerwonych, joker. 3 os: 33 (A-7 i joker). 2 os: 43.
+
+Starszeństwo
+
+ * Atu: joker, J atu (prawy), J tego samego koloru kart, tj. barwy (lewy, liczy się jako atu), A K Q 10 9 ...
+ * Poza atu i w BA: A K Q J 10 ...
+
+Zasady
+
+ * Po 10 kart, 3 w talonie.
+ * Licytacja: liczba lew 6-10 i atu. Starszeństwo: pik < trefl < karo < kier < BA. Pas jest ostateczny.
+ * Misera (zero lew, partner odkłada karty): ponad każdą siódemkę, poniżej ósemek; wolno dopiero, gdy ktoś zalicytował 7. Otwarta misera: między 10♦ a 10♥, w każdej chwili; po pierwszej lewie karty na stół.
+ * Rozgrywający bierze talon, odkłada 3, wychodzi. Obowiązek koloru.
+ * Joker w BA: najwyższa karta; wychodząc nim, nazywasz kolor (jeszcze niewychodzony); dokładasz tylko bez koloru. Rozgrywający może przed grą przypisać go do koloru.
+
+Punkty
+
+ * Szóstki: ♠ 40, ♣ 60, ♦ 80, ♥ 100, BA 120. Każda lewa wyżej +100. Misera 250, otwarta 500.
+ * Wykonane: + wartość (nadróbki nic; wszystkie 10 lew: co najmniej 250). Wpadka: - wartość. Obrońcy 10 za każdą swoją lewę.
+ * Wygrywa, kto dojdzie do 500 wygranym kontraktem; -500 przegrywa.
+
+ * Lżej (pomysł): punktacja półbrydża, próg 6, bez misery. Bez tabelki.
+
+3 os: 33 karty, po 10, samotny na dwóch, każdy osobno.
+
+2 os: po 10 na ręce i 5 stosików "odkryta na zakrytej" przed każdym. W lewie 4 karty: wychodzi ręka, przeciwnik z ręki, potem po karcie ze stolików (albo na odwrót, jeśli ostatnią lewę wzięła karta ze stolika). Bez misery.
+
+Inne tryby
+
+ * 5 os: talia 52 + joker; rozgrywający woła partnera kartą ("kto ma A♠").
+ * Koop 2 os / solo (pomysł, niesprawdzone): jak Spades w tt-spades.txt - automa dwie ręce po 10 w 4 kolumnach; licytuje wg SIŁY z półbrydża liczonej z obu rąk, od 6; talonu nie bierze (wy tak).
+
+Podpowiedzi: 7 z pięcioma atutami i dwoma waletami to norma; talon daje przeciętnie jedną lewę; misera lubi drobnicę w każdym kolorze.

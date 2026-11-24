@@ -1,0 +1,47 @@
+German Whist
+2 os, talia 52, 10-15 min. Lewowa bez licytacji, dwie fazy: zbierasz rękę, potem grasz nią finał.
+Wg https://www.pagat.com/whist/german_whist.html. Solo: mój pomysł, sprawdzony symulatorem.
+
+
+Zasady
+
+ * Po 13 kart. Reszta to zakryty talon; wierzchnią odkryj i połóż na nim. Jej kolor = atu do końca rozdania.
+ * Wychodzi nierozdający. Obowiązek koloru, bez obowiązku bicia; kto wziął, wychodzi.
+
+Faza 1 (13 lew)
+
+ * Zwycięzca lewy bierze na rękę odkrytą kartę, przegrany następną zakrytą (nie pokazuje). Lewy się nie liczą, odkładasz je zakryte. Odkryj następną kartę talonu.
+
+Faza 2 (13 lew)
+
+ * Bez dobierania. Kto weźmie 7 lub więcej z tych 13 lew, wygrywa rozdanie. Gra się np. do 3 wygranych rozdań.
+
+ * Lewę w fazie 1 bierz tylko wtedy, gdy odkryta karta jest lepsza od przeciętnej zakrytej. Pole do popisu: oddać asem tak, żeby nie wziąć byle czego.
+
+
+Warianty
+
+ * Bez obowiązku koloru w fazie 1 (tam i tak nie da się go sprawdzić).
+ * Liczą się wszystkie 26 lew.
+ * Wynik jak w półbrydżu zamiast "7+": przed fazą 2 każdy mówi, ile weźmie; trafione 10, pudło 0 (pomysł).
+ * Szybko: 32 karty (7-A), po 8, talon 16, faza 2 to 8 lew; remis 4:4 - nikt (pomysł).
+ * 3 os: 51 kart (bez 2♣), po 13, faza 1 ma 4 lewy (w talonie 12: zwycięzca odkrytą, pozostali po kolei zakryte), potem 13 lew, wygrywa najwięcej. Pomysł, słabszy: faza 1 za krótka.
+
+
+Solo (pomysł, sprawdzony)
+
+ * Automa: 13 kart w 4 kolumnach (4-3-3-3), w każdej odkryta tylko wierzchnia.
+ * Faza 1. Automa CHCE, gdy odkryta karta talonu to atu albo figura (J-A). Inaczej NIE CHCE.
+   Wychodzi, chce: najwyższa nie-atu. Ale gdy na stole leży atu lub as: najwyższa, choćby atutowa.
+   Wychodzi, nie chce: najniższa (atu na końcu).
+   Dokłada, chce: najniższa, która bije. Atutem przebija tylko wtedy, gdy na stole leży atu lub as. Nie ma czym: najniższa.
+   Dokłada, nie chce: najwyższa nie-atu, która nie bije; gdy każda bije - najwyższa.
+ * Faza 2. Zawsze chce: wychodzi najwyższym atu, bez atu najwyższą kartą; dokłada najniższą, która bije, albo najniższą.
+ * W obu fazach obowiązek koloru tylko z kart widocznych i PODMIANKA: po wybraniu karty zajrzyj pod nią; jeśli spodnia jest wg tych samych reguł lepsza (i legalna), zagraj spodnią.
+ * Dobrana karta idzie pod spód najkrótszej kolumny: odkryta przez ciebie oglądana (wiesz, gdzie leży), zakryta bez oglądania.
+ * Wychodzicie na zmianę co rozdanie.
+ * Cel w fazie 2: łatwy 7 lew, normalny 9, trudny 10.
+
+Koop: nie pasuje, gra stoi na podbieraniu sobie jednej karty.
+
+Skąd te liczby (sim/whist.js; mocny / słaby gracz): 7+ lew 86 / 61%, 9+ 65 / 31%, 10+ 48 / 17%. Bez reguły "chce / nie chce" (automa bije się o wszystko) gra jest o 5-20 punktów proc. łatwiejsza, bez PODMIANKI (mocny) o ok. 10. Ile kolumn (3, 4, 6): prawie bez różnicy.

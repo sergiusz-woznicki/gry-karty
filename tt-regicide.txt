@@ -8,18 +8,9 @@ W skrócie: królowie, damy i walety oszaleli. Bijecie je po kolei kartami z rę
 Przygotowanie
 
  * Zamek (zakryty stos): tasujesz osobno K, D, W; na spód króle, na nie damy, na wierzch walety. Odkryj pierwszego waleta: to wróg.
- * Karczma (talia do dobierania): 2-10, asy i jokery wg tabeli, przetasowane. Obok wspólny stos odrzuconych.
-
-                  jokery w karczmie     ręka (maks.)
-   1 os           0 (2 leżą obok)       8
-   2 os           0                     7
-   3 os           1                     6
-   4 os           2                     5
-
-   Wróg           atak                  życie
-   Walet          10                    20
-   Dama           15                    30
-   Król           20                    40
+ * Karczma (talia do dobierania): 2-10, asy i jokery wg listy niżej, przetasowane. Obok wspólny stos odrzuconych.
+ * Jokery w karczmie i ręka (maks.): 1 os - 0 jokerów (2 leżą obok), 8 kart; 2 os - 0, 7 kart; 3 os - 1, 6 kart; 4 os - 2, 5 kart.
+ * Wrogowie: walet atak 10, życie 20; dama 15 i 30; król 20 i 40.
 
 
 Tura (4 kroki)
@@ -90,3 +81,9 @@ Podpowiedzi (moje, nie z zasad)
  * Dobijaj dokładnie, zwłaszcza pierwsze walety: 10 z mocą koloru to najlepsza karta w grze.
  * Piki wcześnie (działają do śmierci wroga), kiery zanim karczma się skończy.
  * Z 8-latkiem: na początek odkryte ręce.
+
+
+Brakujące tryby
+
+ * Żadne: koop 1-4 os jest kompletny. Kompetytywnie nie ma sensu (wspólny wróg, wspólna karczma). Na dwa stoły [P]: dwie drużyny, dwie talie, kto dalej zajdzie.
+ * Łatwiej [P]: 1-2 jokery w karczmie także przy 2 os; ręka o 1 większa; pierwszy walet ma życie 15.

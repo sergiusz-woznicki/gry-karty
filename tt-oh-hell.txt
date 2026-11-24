@@ -1,0 +1,34 @@
+Oh Hell / Wizard
+2-7 os, talia 52 (Wizard: 60). Lewowa: zapowiadasz, ile dokładnie weźmiesz. 5 minut tłumaczenia.
+Wg https://www.pagat.com/exact/ohhell.html i zasad Wizarda z _ref.
+
+
+Oh Hell (3-7 os)
+
+ * Rozdania o rosnącej lub malejącej liczbie kart: np. 10, 9, ... 1 (3-5 os) albo 7 ... 1 ... 7. Odkryta następna karta = atu (przy pełnym rozdaniu BA).
+ * Od lewej rozdającego każdy mówi liczbę. Rozdający mówi ostatni i nie może powiedzieć tej, przy której suma równa się liczbie lew ("hak"): ktoś musi spudłować.
+ * Zwykłe lewy, wychodzi lewy sąsiad rozdającego.
+ * Trafione: 10 + liczba lew. Pudło: 0 (albo 1 za lewę).
+
+Wizard
+
+ * Talia 60: 52 + 4 czarodziejów (biją wszystko; w lewie pierwszy) i 4 błaznów (nie biją niczego). Zwykła talia: dwie talie razem, K drugiej = czarodzieje, 2 drugiej = błazny.
+ * 3-6 os; rozdania 1, 2, 3 ... aż do końca talii. Czarodziej i błazen nie zwalniają innych z koloru, ale można je zagrać zawsze.
+ * Trafione: 20 + 10 za lewę; pudło: -10 za każdą różnicę.
+
+Wizard 2 os (i solo)
+
+ * 36 kart: 4 kolory 1-8, 2 czarodziejów, 2 błaznów (np. A-8, K jako czarodzieje, Q jako błazny, po 2). Po 11, trzecia ręka martwa; z 3 reszty odkryj atu.
+ * Zapowiadasz 0-11, trafić dokładnie: 20 + 10 za lewę; pudło: -10 za każdą różnicę.
+ * Martwa ręka: zawsze 3 karty odkryte, gra druga w lewie. Kartę wybiera zwycięzca poprzedniej lewy; on też wychodzi.
+ * 8 pik wolno zagrać zawsze; lewa z nią nie liczy się nikomu.
+ * Solo: 3 ręce po 11. Automa zawsze wychodzi wierzchnią kartą, ty prowadzisz martwą rękę. Automa i martwa: 10 za lewę, bez zapowiedzi. Wygrywasz, gdy masz najwięcej (trudniej: więcej niż oboje razem).
+
+
+Warianty
+
+ * Dla 8-latka: zapowiedzi bez haka, rozdania 1-5, punkt za trafienie i tyle.
+ * Z wszystkimi tajnymi (pomysł): zapowiedzi zakryte, jak Dwie tajemnice w tt-polbrydz-ext.txt.
+ * Koop 2-5 os (pomysł, niesprawdzone): bez haka, zapowiedzi jawne; rozdania 1 ... 8; wygrywacie, jeśli w każdym rozdaniu trafili wszyscy, z trzema "życiami".
+
+Podpowiedzi: licz pewne; niska zapowiedź jest łatwiejsza do dopilnowania przy małej liczbie kart; gdy suma zapowiedzi jest za niska, inni będą ci lewy wciskać.

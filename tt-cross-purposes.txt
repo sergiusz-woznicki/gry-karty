@@ -1,0 +1,29 @@
+Cross Purposes (David Parlett)
+2 lub 4 os, talia 52, 15 min. Jeden wybiera atu, drugi najstarszą rangę.
+Wg https://www.parlettgames.uk/oricards/crosspur.html
+
+Starszeństwo
+
+ * Wybrana ranga jest najwyższa, dalej w dół i w koło. Najstarsze ósemki: 8 7 6 5 4 3 2 A K Q J 10 9.
+
+2 os
+
+ * Po 13, reszta zakryta. Nierozdający mówi: albo atu ("piki"), albo rangę ("ósemki"). Rozdający dodaje drugą rzecz.
+ * Nierozdający wychodzi, 13 lew, zapisujecie lewy.
+ * Faza 2: drugi gracz rozdaje niegrane dotąd 26 kart. Nierozdający mówi teraz to, czego sam nie wybierał poprzednio (kto wybierał atu, ten teraz rangę); drugi uzupełnia. 13 lew.
+ * Wynik: lewy z fazy 2 x (lewy z fazy 1 + 1). Do 100.
+ * Prościej (pomysł): suma lew z obu faz, do 3 wygranych rozdań. Bez mnożenia.
+
+4 os
+
+ * Po 13. Od lewej rozdającego każdy proponuje atu albo rangę, bez pasowania. Gdy ktoś powtórzy cudzą propozycję, tych dwóch to para z tą rzeczą; pozostali dwaj licytują dalej, aż zgodzą się co do drugiej rzeczy. (Stałe pary: muszą się zgodzić partnerzy.)
+ * Wynik pary: (lewy jednego + 1) x (lewy drugiego + 1).
+
+Do półbrydża (pomysł): wygrywasz licytację - ty nazywasz atu, obrońca rangę najstarszą w całym rozdaniu. Dużo blefu, ani odrobiny liczenia. Uwaga: wtedy asy nic nie są warte w licytacji, licz długość.
+
+Inne tryby
+
+ * Połówki (tt-polbrydz-ext.txt) to ten sam pomysł "druga połowa talii znana".
+ * Solo: nie ma sensu (kto wybierze rangę?). Można: automa rangę = jej najczęstsza widoczna; niesprawdzone.
+
+Podpowiedzi: długi kolor - atu; równy układ z grupą sąsiednich rang (7 6 5 w trzech kolorach) - ranga; rangi nad najstarszą nic nie są warte, więc patrz, co masz tuż poniżej.

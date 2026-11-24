@@ -1,0 +1,30 @@
+Pasjanse otwarte: FreeCell, Baker's Game, Eight Off, Bisley
+Solo, talia 52. Wszystko leży na widoku: cały los w tasowaniu, reszta to ty. Bez żadnych ukrytych kart.
+Wg artykułów w Wikipedii i "Patiences - open" w _ref/pijan+pasj.
+
+
+FreeCell
+
+ * 8 kolumn: cztery po 7 kart, cztery po 6, odkryte. 4 wolne pola (po jednej karcie), 4 bazy od asa do króla w kolorze.
+ * Układ w dół, kolory czerwony-czarny na przemian. Przenosisz jedną kartę (wierzch kolumny lub z wolnego pola) na kolumnę, wolne pole, bazę lub pustą kolumnę. Przenosić kilka kart wolno tylko tyle, ile da się ręcznie przez puste pola: (wolne + 1) x 2 za każdą pustą kolumnę.
+ * Wygrana: wszystko na bazach. Prawie każde rozdanie da się rozwiązać.
+
+Baker's Game
+
+ * Jak FreeCell, ale w dół tym samym kolorem. Trudniejszy: rozwiązywalne ok. 74% rozdań (10 mln rozdań komputerem). Ostrzej: na pustą kolumnę tylko król.
+
+Eight Off
+
+ * 8 kolumn po 6, 4 karty od razu na wolnych polach, których jest 8. W dół tym samym kolorem, na pustą kolumnę tylko król. Łagodniejszy wstęp.
+
+Bisley
+
+ * Asy na stół jako bazy. Pod nimi 4 kolumny po 3, obok 9 kolumn po 4, na zakładkę. Gra się wierzchem, po jednej, w kolorze w górę lub w dół. Puste kolumny zostają puste.
+ * Gdy odsłoni się król, staje się drugą bazą danego koloru (schodzi w dół). Kto dojdzie do końca kolorów, wygrał: bazy od asa i od króla mogą się spotkać gdziekolwiek.
+
+Tryby
+
+ * Kompetytywnie / koop: to samo rozdanie (te same karty z drugiej talii) dwojgu, kto dalej; koop jako zagadka: ustalacie ruch razem.
+ * Z 8-latkiem: FreeCell z 6 wolnymi polami.
+
+Podpowiedzi (dla wszystkich): nie zapełniaj wolnych pól wcześnie; najpierw odkop asy i dwójki; pusta kolumna jest warta więcej niż cztery wolne pola; planuj serię do opróżnienia jednej krótkiej kolumny, a nie kartę po karcie.

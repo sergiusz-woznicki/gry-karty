@@ -1,0 +1,25 @@
+Card Capture
+Solo, talia 54 (52 + 2 jokery), 20-30 min. Budowanie talii: zbijasz karty wroga, wchodzą do twojej talii.
+Wg https://rulespal.com/card-capture/rulebook
+
+
+ * Twoja talia startowa: wszystkie 2, 3, 4 i dwa jokery. Wroga: reszta, tasujesz osobno. Cztery karty wroga w rzędzie; z początkowych figury i asy na spód talii wroga (rzędu się wtedy nie uzupełnia, tylko w następnej fazie).
+ * Rząd: pozycja 1 (najdalej w prawo) - 4. Gdy zwolni się miejsce, karty przesuwają się ku pozycji 1, a nowe dokładają się na końcu.
+
+Runda
+
+ 1. Wróg: uzupełnij rząd.
+ 2. Odrzuć dowolnie wiele kart z ręki.
+ 3. Dobierz do 4 (talia pusta: przetasuj odrzucone).
+ 4. Walka, jedno z trzech:
+    Zdobądź kartę z rzędu: wyrzuć z ręki karty tego samego koloru o sumie co najmniej jej wartości (J 11, Q 12, K 13, A 14; joker udaje kopię innej karty z ręki). Obie trafiają do odrzuconych (wroga też, teraz jest twoja).
+    Daj się złapać: karta z pozycji 1 i jedna twoja z ręki wypadają z gry do stosu wroga. Jeśli była tam twoja figura lub as - koniec, przegrana (karta J, Q, K, A w tym stosie zawsze przegrywa).
+    Poświęć dwie karty z ręki do stosu wroga (nie figury, nie asa): wybrana karta z rzędu idzie na spód talii wroga.
+
+ * Wygrana: wróg nie ma kart, żadna J-A nie została złapana. (Talia wroga pusta: pomijasz krok 1.)
+
+Inne tryby
+
+ * Kompet / koop: brak. Wariant na dwoje: dwie talie, ten sam rząd, na zmianę [pomysł, niesprawdzone].
+
+Podpowiedzi: buduj talię z dwóch kolorów na raz; nie bierz 5-7 bez planu na 10; jokerów pilnuj do wysokich kart; usuwaj śmieci poświęceniem, dopóki rząd niski.

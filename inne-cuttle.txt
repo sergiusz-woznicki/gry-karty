@@ -1,0 +1,45 @@
+Cuttle
+2 os, talia 52, 10-20 min. Pojedynek: każda karta to punkty albo działanie. Najbliżej ducha Race for the Galaxy.
+Wg https://www.pagat.com/combat/cuttle.html
+
+
+Cel: 21 punktów z kart na stole. Rozdający 6 kart, przeciwnik 5 i zaczyna.
+
+W turze jedno z: dobierz kartę; zagraj kartę punktową; zagraj działanie; zagraj kartę trwałą.
+
+Punkty
+
+ * A 1, 2-10 wartość. Karta punktowa: na stół jako punkty albo ZATOPIENIE: wyrzuć punktową przeciwnika, wyższą kartą (równą rangą tylko starszym kolorem: ♣ < ♦ < ♥ < ♠). Obie odpadają.
+
+Działania (karta idzie na odrzucone)
+
+ * A: odrzuć wszystkie karty punktowe na stole, obu graczy.
+ * 2: odrzuć jedną trwałą; ALBO w dowolnej chwili skontruj działanie przeciwnika (dwójkę też można dwójką).
+ * 3: weź dowolną kartę z odrzuconych na rękę.
+ * 4: przeciwnik odrzuca 2 wybrane przez siebie karty.
+ * 5: dobierz 2.
+ * 6: odrzuć wszystkie trwałe, obu graczy.
+ * 7: odkryj wierzch talii i od razu go zagraj (jak chcesz).
+ * 9: jedną trwałą na stole weź z powrotem na rękę właściciela. (Lepiej: nie wolno jej zagrać w następnej turze.)
+ * 8 i 10: bez działań.
+
+Trwałe
+
+ * 8: (bokiem, "okulary") przeciwnik gra z odkrytą ręką.
+ * J: przejmujesz kartę punktową przeciwnika (położony na niej; można nałożyć kolejnego).
+ * Q: chroni twoje pozostałe karty (nie królowe) przed działaniami na pojedynczą kartę: 2, 9, J. Nie przed A, 6 ani zatopieniem.
+ * K: obniża cel: 1 król 14, 2 - 10, 3 - 7, 4 - 5.
+
+Koniec: kto pierwszy osiągnie cel. Talia pusta: zamiast dobrać, pas; trzy pasy z rzędu - remis.
+
+Warianty
+
+ * 4: dwie odrzucane losowe (mocniejsza).
+ * Łagodny start: bez J i 8.
+ * 4 os w parach: każdy osobna ręka, punkty pary wspólnie, cel 30. (pomysł)
+
+Inne tryby
+
+ * Solo: brak sensownego (karty trzymane na rękach), poza grą obiema stronami. Koop: nie ma.
+
+Podpowiedzi: nie kładź punktów bez osłony, gdy przeciwnik ma dużą rękę; dwójki trzymaj na królowe i kontry; król + szybkie punkty wygrywa częściej niż zbieranie do 21; asa graj, gdy ty masz mniej na stole.

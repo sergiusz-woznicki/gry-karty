@@ -1,0 +1,65 @@
+8 ZAMKÓW
+Koop 1-3 os, talia 52 (zwykła). Lewowa, klimat, wspólna kampania na jeden wieczór (8 rozdań). Pomysł własny, sprawdzony symulatorem, nie przy stole.
+Silnik: automa z tt-polbrydz.txt, sekcja 2.
+
+W skrócie: osiem zamków, każdy z własnym atutem i liczbą lew do zdobycia. Oglądacie karty i decydujecie, który dziś szturmować. Wszystkie trzeba zaatakować po razie; wygrywacie, gdy padnie dość wiele.
+
+
+Przygotowanie
+
+ * Talia gry: 32 karty (7-A). Koop 3 os: 40 (5-A).
+ * Zamki: z resztek weź 3, 4, 5, 6 (16 kart), przetasuj, 8 wyłóż odkrytych w rzędzie. Reszta nie gra.
+   Koop 3 os: zamki z 2, 3, 4 (12 kart), cel = liczba + 2.
+ * Karta zamku = cel (tyle lew wziąć co najmniej) i atu (jej kolor). 5♥: pięć lew, atu kier.
+
+
+Szturm (8 razy)
+
+ 1. Tasowanie. Każdy gracz po 8 kart. Automa 16: 4 odkryte kolumny, reszta zakryta; resztę talii odłóż.
+ 2. Wódz (zmienia się co szturm) ogląda swoją rękę i kolumny i wskazuje zamek. O kartach się nie rozmawia; wolno radzić ogólnie ("wolałbym niski").
+ 3. Stos automy rozdaj pod kolumny. Gracie 8 lew; wychodzi wódz. Koop: kolejność i miejsca automy jak w półbrydżu (G1 - A1 - G2 - A2; 3 os z G3 na końcu).
+ 4. Automa gra jak w półbrydżu, gdy rozgrywają gracze: chce lewę, póki nie macie celu; potem wciska nadróbki. Z PODMIANKĄ.
+
+ * Lew równo tyle, ile cel: zamek zdobyty i daje moc (połóż go odkrytego przed sobą, wspólny).
+ * Lew więcej: zamek zdobyty, bez mocy (odwróć).
+ * Mniej: zamek przepada.
+
+
+Moce (każdy zdobyty na styk zamek: raz, potem odwróć)
+
+ * ♣ Taran: po wyborze zamku zmień jego cel o 1 w dół (albo w górę, po moc).
+ * ♠ Zwiad: po rozdaniu stosu podejrzyj drugą kartę w każdej kolumnie.
+ * ♥ Posłaniec: po wyborze zamku dwaj gracze wymieniają się po 1 karcie. Solo: wymień 1 kartę z wierzchnią odłożoną (w ciemno).
+ * ♦ Przekupstwo: gdy automa ma wyjść, ty wskazujesz, którą z widocznych kart.
+
+
+Wygrana
+
+ * Solo i koop 2 os: 5 zamków - giermek; 6 - rycerz (normalny); 7 - hetman; 8 - król.
+ * Koop 3 os: o jeden więcej (normalny = 7).
+ * Krótka gra: 5 zamków, wygrana od 4.
+
+
+Podpowiedzi
+
+ * Trójki i czwórki zostaw na słabe ręce, szóstki bierz, gdy masz długi kolor z figurą w ich atu. Szóstki padają najrzadziej.
+ * Moc z niskiego zamku jest tak samo dobra jak z wysokiego, a na styk trafia się cele 3-5 równie często.
+ * Taran na szóstkę to zwykle najlepsze użycie.
+
+
+Inne tryby
+
+ * Łagodnie (8-latek, pierwszy raz): odkryte ręce, wolno się naradzać.
+ * Kampania z fabułą dla żony: nadajcie zamkom nazwy; nieudany szturm = strata jednej mocy zamiast zamku (zamek zostaje, limit 10 szturmów). Niesprawdzone.
+ * Kompetytywnie 2 os: po prostu półbrydż; albo na zmianę szturmujecie przeciw automie wspólny rząd, kto zdobędzie więcej zamków (niesprawdzone).
+ * Talia znaczona: automa z sekcji 3 półbrydża; niesprawdzone.
+
+
+Skąd te liczby (sim/zamki.js; gracz mocny / słaby)
+
+ * Solo: 5+ zamków 74 / 33%, 6+ 50 / 14%, 7+ 20 / 9%.
+ * Koop 2 os: 74 / 54, 55 / 26, 25 / 8.
+ * Koop 3 os: 6+ 71 / 41, 7+ 47 / 14.
+ * Według celu (solo, mocny): 3 - 88%, 4 - 87, 5 - 67, 6 - 30.
+ * Gdyby trzeba było trafiać dokładnie: ok. 40% szturmów i mniej niż 4 zamki na partię, dlatego wystarcza "co najmniej", a na styk daje moc. Z celami 0-7 lew byłoby jeszcze gorzej.
+ * Wszystkie moce liczone w symulacji jak Taran; Zwiad, Posłaniec i Przekupstwo są niesprawdzone.

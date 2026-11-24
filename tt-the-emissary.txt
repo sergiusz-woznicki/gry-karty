@@ -1,0 +1,74 @@
+The Emissary (Wil Su, 2021)
+Solo, talia 52, 20-30 min. Lewowa z klimatem; pierwowzór For Northwood!
+Wg: https://rulespal.com/the-emissary/rulebook. Tryb koop i kompetytywny: mój pomysł.
+
+W skrócie: jesteś posłem. Odwiedzasz osiem królestw i w każdym musisz wygrać dokładnie tyle debat, ile wynosi jego numer. Jedno pudło kończy grę.
+
+
+Przygotowanie
+
+ * 9 i 10: osiem królestw, zakryte w rzędzie, numery od lewej 1-8.
+ * K i Q przetasuj i połóż po jednej odkrytej na każdym: to władcy. Kolor władcy = atu w jego królestwie.
+ * Cztery J: doradcy, odkryte przed tobą.
+ * A-8 (as = 1): 32 karty, przetasuj. To talia debat.
+
+
+Wizyta
+
+ 1. Dobierz 8 kart. Obejrzyj i wybierz nieodwiedzone królestwo.
+ 2. Debata: odkryj wierzch talii (mówi władca), odpowiedz kartą z ręki. Obowiązek koloru. Bierzesz lewę starszą kartą w kolorze albo atutem na nie-atu. Twoja karta z wygranej debaty idzie na stos wygranych, wszystko inne na odrzucone.
+ 3. Grasz do wyczerpania ręki.
+
+ * Wygrane = numer królestwa: władca jest twój (połóż pod doradcami).
+ * Inaczej: koniec gry.
+ * Po wizycie wszystko (wygrane, odrzucone, talia) przetasuj, doradców odkryj.
+ * Talia się skończyła w trakcie: przetasuj odrzucone.
+
+
+Doradcy
+
+Między debatami (przed odkryciem karty władcy) wolno użyć dowolnych, każdego raz na wizytę: odwróć J.
+
+ * ♥ Odrzuć z ręki wszystkie karty w kolorze atu.
+ * ♣ Dobierz tyle kart, ile masz trefli.
+ * ♠ Zamień władcę z władcą nieodwiedzonego królestwa (zmienia się atu tu i tam).
+ * ♦ Dobierz 2, potem odrzuć 2.
+
+ * Kier i trefl zmieniają liczbę debat, cel zostaje.
+ * Zdobyty K lub Q: moc swojego koloru, ale raz na całą grę.
+
+
+Koniec
+
+ * Wszystkie osiem: wygrana.
+ * Wynik: zdobyte królestwa + niewykorzystane K i Q (maks. 16).
+ * Łagodniej: wolno raz spudłować (królestwo przepada). Jeszcze łagodniej: dwa razy.
+
+
+Koop 2 os (pomysł, częściowo sprawdzony)
+
+ * Każdy dobiera 8. Na każdą kartę władcy odpowiadają obaj, zaczynają na zmianę. Debata wygrana, jeśli bije choć jedna odpowiedź; liczy się jako jedna wygrana.
+ * O kartach się nie rozmawia. Królestwo wybiera na zmianę jeden z was; drugi może raz powiedzieć "wyżej" albo "niżej".
+ * Doradcy wspólni; działają na rękę tego, kto ich użył. Komu skończą się karty, ten nie odpowiada; wizyta trwa, aż obaj skończą.
+ * Cele bez zmian, tylko odwrotnie trudne: we dwoje łatwo o dużo, trudno o mało. Zaczynajcie od 4-6, jedynkę zostawcie na czas, gdy macie już mocnych sojuszników.
+ * Zasady łagodne (wolno raz spudłować) przyjmijcie za normalne.
+
+Kompetytywnie 2 os (pomysł, niesprawdzone)
+
+ * Wspólny rząd, wizyty na zmianę. Trafienie: władca i królestwo twoje. Pudło: królestwo zostaje. Po 12 wizytach albo gdy wezmą wszystkie: wygrywa, kto ma więcej; remis rozstrzyga suma numerów.
+
+
+Skąd te liczby (sim/zamki.js, bez doradców, atu lepsze z dwóch)
+
+ * Solo, trafienia celu 1-8: 37, 45, 51, 47, 40, 19, 3, 2%. Średnio 31%.
+ * Koop 2 os: 4, 17, 33, 35, 39, 36, 28, 20%. Średnio 27%.
+ * Gdyby grać po 4 karty i odpowiadać na zmianę: 17%, dlatego odpowiadają obaj.
+ * Doradców nie symulowałem. To oni robią grę, więc trafień całej partii nie podaję.
+
+
+Podpowiedzi
+
+ * Środkowe numery są najłatwiejsze; skrajne odwiedzaj z sojusznikami w zapasie i z ręką, która sama się prosi.
+ * Cel 6-8 wymaga więcej niż 8 debat: trefl (dobieranie).
+ * Cel 1-2: kier przy długim atu, dużo niskich kart.
+ * Kolejność: najpierw pozbądź się z ręki kart niepewnych (4-6 w zwykłych kolorach), pewniaki w obie strony zostaw na koniec.

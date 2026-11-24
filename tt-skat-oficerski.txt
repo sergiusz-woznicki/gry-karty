@@ -1,0 +1,32 @@
+Skat oficerski (Offiziersskat)
+2 os, talia 32 (7-A), 15 min. Lewowa na odkrytych kolumnach. Bez oczek: twój "wariant D" dla dwojga ludzi.
+Wg https://en.wikipedia.org/wiki/Officers%27_Skat
+
+
+Baza
+
+ * Każdy ma przed sobą 2 rzędy po 4 stosy: na każdej zakrytej karcie leży odkryta. Razem po 16.
+ * Rozdanie: rząd 4 zakrytych dla obu; 4 odkryte na nich dla nierozdającego - teraz on nazywa atu (tylko z czterech własnych kart); potem 4 odkryte dla rozdającego i druga połowa obu.
+ * Gra się kartami odkrytymi. Zagrana karta odsłania spodnią (po lewie). Obowiązek koloru z kart widocznych. Wychodzi ten, kto nazwał atu.
+ * 16 lew.
+
+Starszeństwo jak w skacie
+
+ * Walety to najwyższe atuty: ♣ ♠ ♥ ♦. Potem atu: A 10 K Q 9 8 7. Poza atu: A 10 K Q 9 8 7.
+ * Oczka: A 11, 10 10, K 4, Q 3, J 2. Wygrywa 61+; przy 60:60 ten, kto nie nazywał atu.
+ * Wynik: wygrana 2, poniżej 30 oczek u przegranego 3, bez lewy 4.
+ * Grand: atu tylko walety. Pas obu: Ramsch, wygrywa mniej oczek.
+
+
+Pod twoje kryteria (pomysł)
+
+ * Zwykłe starszeństwo (A K Q J 10...), atu bez waletów, liczą się lewy: rozdajecie wszystko, licytacja jak w półbrydżu (próg 8 z 16 lew), gdy widać po 8 odkrytych kart obu stron. Punktacja półbrydża, gra do 100.
+ * Arlekin: każda druga karta stoi na ręce tyłem do ciebie (widzi ją tylko przeciwnik). Grać wolno widzianymi; zagrana odwraca swoją parę.
+ * Admirał: po 5 zakrytych, 5 odkrytych na nich i 5 na ręce; 2 w skacie; licytacja.
+
+Inne tryby
+
+ * Solo: przeciwnik gra z układu wg automy półbrydża (chce zawsze, z PODMIANKĄ), atu wybierasz na zmianę z nią (ona: kolor najczęstszy w czterech odkrytych). Niesprawdzone.
+ * 4 os: prawie to samo to Open Whist (tt-open-whist.txt).
+
+Podpowiedzi: odkrywaj to, co zaraz zagrasz; nie odsłaniaj przeciwnikowi renonsu; asa poza atu bierz, zanim przeciwnik odkryje atu do przebicia.

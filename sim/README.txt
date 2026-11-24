@@ -1,4 +1,4 @@
-Symulator, z którego są liczby w tt-polbrydz.txt (sekcja 4). Wymaga tylko Node.
+Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria.txt i sekcjach "Skąd te liczby" innych plików. Wymaga tylko Node.
 
  engine.js   silnik lew, gracz heurystyczny i Monte Carlo
  solo.js     automa z kolumnami (podmianka, wychodzenie)
@@ -7,6 +7,13 @@ Symulator, z którego są liczby w tt-polbrydz.txt (sekcja 4). Wymaga tylko Node
  game.js     całe partie solo/koop, zwykła talia
  marked.js   całe partie solo/koop, talia znaczona
  exp1, exp2  pomocnicze: kształt ręki automy, wychodzenie, SIŁA
+ ext.js      dziadek, drabina, tajny kontrakt (przetarg, dwie tajemnice), drabina w ciemno
+ drabsolo.js drabina przeciw automie
+ zamki.js    8 Zamków; wizyty z The Emissary (solo, koop)
+ whist.js    German Whist solo, Open Whist solo/koop
+ machi.js    Machiavelli solo/koop (solver przebudów)
+ reszta.js   Ninety-Nine, Spades, MiniBridge, draft, połówki
+ teoria.js, krok.js   dane do _teoria.txt
 
 Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średni, n ostrożny początkujący):
 
@@ -19,6 +26,21 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node marked.js '{"nA":12,"minus":4}'                                                   znaczona solo
  node marked.js '{"minus":11,"nH":2,"seats":["H","A","H","A"],"low":5,"nA":24,"D":500}' znaczona koop 2 os
  node marked.js '{"minus":17,"dot":9,"low":2,"nH":3,"seats":["H","A","H","A","H"],"nA":28,"D":500}'  znaczona koop 3 os
+
+ node ext.js dziadek 500 jawny 0 6 XX             dziadek (jawny / ukryty; wychodzi 0 rozgrywający, 1 obrońca; próg)
+ node ext.js drabina 120 a XX                     drabina; a-h to nagrody za nadróbki i wpadki (lista w pliku)
+ node ext.js tajny 800 flat XX                    dwie tajemnice
+ node ext.js przetarg 600 XX                      przetarg; z half / one na końcu: drabina w ciemno
+ node drabsolo.js 60 solo X 2                     drabina z automą
+ GE=1 node zamki.js zamki 80 solo X 1 3,4,5,6     8 Zamków (GE=1: co najmniej tyle lew)
+ node zamki.js wizyta 150 obaj                    The Emissary koop
+ node whist.js german 300 X 4 1 1                 German Whist solo
+ node whist.js open 100 b 2                       Open Whist
+ node machi.js 100 5 99 1                         Machiavelli: partie, ręka, limit, graczy
+ node reszta.js nn 300 solo X 3                   Ninety-Nine (solo, koop2, koop3)
+ node reszta.js spades 150 koop2 X 2 .5           Spades
+ node reszta.js mini 150 X                        MiniBridge solo
+ node teoria.js wycena 3000                       wycena ręki (też: kontrakt 1, wyjscia 500)
 
 Przykłady są dla Git Bash; PowerShell 5.1 inaczej traktuje cudzysłowy w JSON.
 

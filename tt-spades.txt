@@ -1,0 +1,50 @@
+Spades
+4 os w parach (baza), też 1-3 os. Talia 52, 30-45 min. Lewowa: stałe atu, zapowiedź pary, kara za nadróbki.
+Wg https://www.pagat.com/auctionwhist/spades.html. Solo i koop: mój pomysł, sprawdzony symulatorem.
+
+
+Baza (4 os, partnerzy naprzeciw)
+
+ * Po 13 kart. Piki są zawsze atu.
+ * Zapowiedź: każdy po kolei (od lewej rozdającego) mówi, ile lew weźmie. Bez przebijania, bez rozmów. Suma zapowiedzi pary = jej kontrakt.
+ * NULL: "zero lew" - osobna zapowiedź jednego gracza.
+ * Wychodzi lewy sąsiad rozdającego. Obowiązek koloru, bez obowiązku przebijania.
+ * Pikiem wolno wyjść dopiero, gdy ktoś wcześniej zrzucił pika na inny kolor (albo masz same piki).
+
+Punkty pary
+
+ * Kontrakt wykonany: 10 za każdą zapowiedzianą lewę + 1 za nadróbkę. Każde 10 uzbieranych nadróbek: -100.
+ * Niewykonany: -10 za każdą zapowiedzianą.
+ * Null udany +100, nieudany -100 (lewy nulla nie pomagają partnerowi, liczą się jako nadróbki). Partner gra swoją zapowiedź normalnie.
+ * Do 500 (krótko: 300).
+
+ * Prościej, bez setek: wykonany = tyle punktów, ile zapowiedziane; nadróbka -1; wpadka minus zapowiedź; null 10. Do 40. (pomysł)
+
+
+3 os
+
+ * Po 17, jedna karta odpada. Każdy sobie. Pierwszą lewę wychodzi się najniższym treflem (kto ma 2♣, w razie braku 3♣); pozostali trefl, a bez trefla dowolną. Reszta jak wyżej.
+
+2 os
+
+ * Bez rozdania: na zmianę ciągniecie z talii. Oglądasz kartę: bierzesz ją - następną oglądasz i odrzucasz; nie bierzesz - odrzucasz, a następną musisz wziąć. Po 13 kart, potem normalnie.
+ * Dobry trening wyceny: widziałeś 13 odrzuconych.
+
+
+Koop 2 os / solo (pomysł, sprawdzony)
+
+ * Automa: dwie ręce po 13, każda w 4 kolumnach (4-3-3-3), wierzchnie odkryte. Siedzą między wami. Solo: trzecia automa jest twoim partnerem, gra sama.
+ * Zapowiedź pary automa: 4 + połowa (w górę) wszystkich jej widocznych A, K i pików (u obu rąk razem). Zapowiada pierwsza. Solo: twój partner-automa dokłada do twojej zapowiedzi 2 + połowę widocznych A, K i pików u siebie (w górę).
+ * Automa CHCE, póki nie ma swojego kontraktu albo póki wy nie macie swojego. Inaczej wciska.
+ * Gra wg półbrydża (sekcja 2): wychodzi najwyższym atu, bez atu najwyższą; dokłada najniższą, która bije; lewa już jej pary - najniższą; PODMIANKA. Ograniczenia wyjścia w piki nie ma: ani dla niej, ani dla was.
+ * Null: gracze mogą, automa nigdy.
+ * Do 300. Trudniej: automa zaczyna ze 100 pkt.
+
+Skąd te liczby (sim/reszta.js; mocny / słaby): koop 2 os 86 / 43%, solo 79 / 31%. Automa wykonuje 69-88% kontraktów. Nulla w symulacji nie było.
+
+
+Podpowiedzi
+
+ * Wycena: A i K (w kolorze 2-5 kart) po lewie, Q w trójce pół, każdy pik od czwartego po lewie, krótki kolor przy 3+ pikach: lewa za przebitkę.
+ * Zapowiadaj razem o 1 mniej niż suma nadziei: wpadka kosztuje dziesięć razy więcej niż nadróbka... ale worki (10 nadróbek) się zbierają.
+ * Null: bez A i K, bez dłuższych figur, najwyżej trzy niskie piki.

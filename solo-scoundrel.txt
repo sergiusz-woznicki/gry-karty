@@ -1,0 +1,16 @@
+Scoundrel (Z. Gage, K. Bieg)
+Solo, talia 44 (bez jokerów, czerwonych figur i czerwonych asów), 10 min. Klimat lochu. Sporo losu: dla żony lub 8-latka, nie dla wymagających.
+Wg https://rulespal.com/scoundrel/rulebook
+
+
+ * Trefle i piki: potwory (A 14, K 13 ...). Karo 2-10: broń. Kier 2-10: mikstury. Życie 20.
+ * Pokój: odkryj do 4 kart. Wolno pominąć pokój (cztery na spód talii), ale nie dwa razy z rzędu.
+ * Zmierz się z trzema z czterech kart, po kolei; czwarta zostaje na następny pokój.
+   Broń: bierzesz, stara wraz z zabitymi na niej odpada.
+   Mikstura: +wartość, do 20; jedna na turę, druga przepada.
+   Potwór: gołymi rękami (tracisz całą jego wartość) albo bronią: tracisz różnicę; potwór leży na broni i następny na niej musi być równy albo niższy niż ten ostatni.
+ * Talia przejdziona: wygrana, wynik = życie (albo życie + ostatnia mikstura, gdy masz 20). Zero: przegrana.
+
+Inne tryby: koop - wspólnie decydujecie; kompet - kolejno przez tę samą talię (kto dalej).
+
+Podpowiedzi: pierwszą broń bierz wcześnie na słabe potwory; mikstur nie marnuj, gdy masz 20; pomijaj pokój z dwoma dużymi potworami.

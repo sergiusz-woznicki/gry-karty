@@ -1,0 +1,27 @@
+Peasant's Revolt (autor: wątek BGG 2516044, 2020)
+Solo, talia 52, ok. 60 min. Klimat: Wat Tyler zbiera armię chłopów i szturmuje Tower. Nie lewowa: budowanie talii i sekwencje.
+Wg zasad autora (Google Docs z wątku). As = 1.
+
+
+Przygotowanie
+
+ * 7 kart na "poparcie" (tableau): karty liczbowe w kolumnach wg kolorów, w kolejności wyciągania. Figury idą do Tower i dociągasz dalej. 10 kart liczbowych (znów figury do Tower) to twoja armia: zakryta, przetasowana. Dobierz 5 na rękę. Reszta to talia wyzwań.
+
+Wyzwanie
+
+ * Odkryj wierzch. Karta liczbowa: chłopi do zwerbowania. Figura: wojsko królewskie, dokładaj karty aż na każdą figurę przypadnie karta liczbowa.
+ * Raz na wyzwanie, przed zagraniem: odrzuć dowolnie wiele z ręki i dobierz tyle samo (talia pusta: przetasuj odrzucone).
+ * W każdej chwili wolno brać karty ze swojego poparcia na rękę (od dołu kolumny).
+ * Sekwens: zaczyna karta wyzwania; dokładasz karty z ręki, każda różna od poprzedniej najwyżej o 1 (w górę, w dół lub równa, może zygzakiem). Wszystkie karty wyzwania muszą się w nim zmieścić (kolejność dowolna).
+ * Zagrywając kartę z ręki, dobierasz tyle kart, ile masz w poparciu tej samej rangi.
+ * Cel: liczba TWOICH kart w sekwencie >= ranga najwyższej karty liczbowej + premie: Q +1, K +2 (J 0).
+ * Chłopów wolno porzucić (karty z ręki i chłop na odrzucone). Wojska porzucić nie wolno: nie udało się - przegrana.
+ * Po sukcesie: karty ze środka sekwensu na odrzucone; pierwszą i ostatnią wybierasz: do poparcia (na dół swojej kolumny) albo do szturmu na Tower (odkryta, na bok).
+
+Szturm na Tower: gdy talia wyzwań pusta, figury i odłożone karty liczbowe łączą się w jedno wojsko (musi być co najmniej tyle liczbowych, ile figur). Pobij: wygrana.
+
+Łatwiej: 10 kart poparcia. Trudniej: 5. Warianty autora: stałe przygotowanie (7+10 kart liczbowych, 6 figur w Tower), jokery życzliwe (5 bez koloru) i wrogie (figura +3).
+
+Inne tryby: kompet / koop brak. Dla dwojga [pomysł]: jeden prowadzi poparcie, drugi rękę.
+
+Podpowiedzi: wcześnie buduj poparcie (par tej samej rangi), przed Towerem oszczędzaj karty do szturmu; chłopów niskich rang bierz łatwo, wysokie sekwensy zostaw na koniec; licz karty do końca talii wyzwań.

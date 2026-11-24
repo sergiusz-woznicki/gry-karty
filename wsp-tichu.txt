@@ -1,0 +1,31 @@
+Tichu
+4 os w parach, talia 52 + 4 jokery, 60 min. Wspinaczkowa, pary, zakłady.
+Wg https://en.wikipedia.org/wiki/Tichu
+
+
+Karty specjalne (na jokerach napisz)
+
+ * Mahjong (1): kto ma, wychodzi do pierwszej lewy. Zagrywając go, możesz zażyczyć rangę: kto może ją legalnie zagrać, musi, aż padnie.
+ * Pies: tylko na wyjście; oddaje wyjście partnerowi.
+ * Feniks: pojedynczo o pół wyższy od poprzedniej karty (nie bije Smoka; na wyjściu 1,5); w kombinacji dzika karta. -25 pkt.
+ * Smok: najwyższa pojedyncza. 25 pkt, ale wziętą nim lewę oddajesz wybranemu przeciwnikowi.
+
+Przebieg
+
+ * Po 8 kart: wolno zgłosić Wielkie Tichu (+200/-200: wyjdę pierwszy). Potem do 14.
+ * Wymiana: każdy daje po 1 karcie każdemu z trójki, jednocześnie.
+ * Do swojej pierwszej zagranej karty wolno zgłosić Tichu (+100/-100).
+ * Bije się tym samym typem i liczbą kart, wyżej: pojedyncza, para, trójka, full, pary kolejne (2+), strit (5+). Bomby: czwórka, poker (5+ w kolorze) - w każdej chwili, także poza kolejką. Trzy pasy kończą lewę.
+
+Punkty
+
+ * K i 10 po 10, 5 po 5, Smok 25, Feniks -25 (razem 100).
+ * Ostatni oddaje: rękę przeciwnikom, wzięte lewy temu, kto wyszedł pierwszy.
+ * Para wyszła 1. i 2.: 200 i bez liczenia kart.
+ * Do 1000. Bez dużych liczb (pomysł): para wyszła 1. i 2.: 3; pierwszy i trzeci: 2; pierwszy i ostatni: 1; Tichu +/-1; do 15.
+
+3 os: dziadek leży odkryty, gra nim rozdający; liczy się każdemu osobno, liczba rozdań podzielna przez 3. 2 os: nie polecam, weź Haggis.
+
+Solo / koop: nie ma.
+
+Podpowiedzi: dawaj partnerowi dobrą kartę, przeciwnikom nieparzyste śmieci (jednemu parzyste, drugiemu nieparzyste); Tichu zgłaszaj przy asach, Smoku i krótkiej liczbie wyjść; partnerowi, który zgłosił Tichu, nie przebijaj.

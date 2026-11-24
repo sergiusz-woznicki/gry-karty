@@ -1,0 +1,19 @@
+Conquian
+2 os (też 3), talia 40 (bez 8, 9, 10), 10 min. Remik bez "na rękę": każda dobrana karta od razu idzie w układ albo odpada.
+Wg https://www.pagat.com/rummy/conquian.html
+
+
+Zasady
+
+ * Starszeństwo w kolorze: A 2 3 4 5 6 7 J Q K (7 sąsiaduje z J). Po 9 kart (2 os; 3 os: po 8). Cel: wyłożyć jedną kartę więcej niż się ma na ręce na starcie, czyli 10 (3 os: 9).
+ * Na początku każdy podaje jedną zbędną kartę w prawo (2 os: drugiemu), jednocześnie.
+ * Nierozdający (3 os: prawy sąsiad rozdającego) odkrywa wierzch stosu. Zabiera go tylko, jeśli zaraz wykłada z nim układ; wtedy odrzuca kartę. Inaczej pasuje i oferta przechodzi dalej; gdy nikt nie chce, następny odkrywa kolejną kartę, tak samo. Karty ze środka nigdy nie biorą się na rękę.
+ * Układy: 3-4 takie same, ciągi 3+ w kolorze. Karty wolno przekładać między własnymi układami, byle wszystkie zostały poprawne. Do cudzych nie dokłada się.
+ * Wymuszenie: jeśli środkowa karta pasuje do czyjegoś wyłożonego układu bez dopłaty z ręki, wolno ją temu graczowi narzucić (musi dołożyć i odrzucić kartę z ręki). Na swojej turze ktoś inny może narzucić ją tobie.
+ * Wygrana: cała liczba kart wyłożona. Stos się skończył: remis.
+
+Warianty: po 10 kart, cel 11; 52 karty z 8-10 włączonymi (mniej losu); zamiast remisu po stosie wygrywa, kto wyłożył więcej (pomysł).
+
+Inne tryby: solo, koop - nie ma.
+
+Podpowiedzi: pamiętaj, które karty już nie wrócą (odrzucone karty są martwe); wymuszenie potrafi zabić przeciwnikowi plan: patrz, jaka karta psuje mu liczbę kart na ręce; trzymaj otwarte dwa kierunki.

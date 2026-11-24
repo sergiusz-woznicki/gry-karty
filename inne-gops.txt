@@ -1,0 +1,25 @@
+GOPS (Goofspiel)
+2 os (też 3+), talia 52, 5-10 min. Licytacja w ciemno bez losu na ręce: czyste przechytrzanie.
+Wg https://www.pagat.com/misc/gops.html
+
+
+Zasady
+
+ * Kara to nagrody: przetasuj, zakryj. Ty wszystkie piki (A-K), drugi wszystkie trefle. Wartość: as 1, 2-10, J 11, Q 12, K 13.
+ * Odkryj nagrodę. Obaj kładą zakrytą kartę, odkrywacie naraz. Wyższa bierze nagrodę; obie karty licytacji przepadają.
+ * Remis: nagroda zostaje, następna dokłada się do niej. Ostatnie przy remisie: nikogo.
+ * Kto uzbiera więcej punktów (nagrody).
+
+Warianty
+
+ * Z dzieckiem: krócej, A-7 w każdym kolorze (7 nagród).
+ * Odkryte karty licytacji po każdej turze (domyślnie tak leżą): łatwiej śledzić.
+ * 3 os: trzeci bierze kiery. Remis najwyższych: wygrywa najwyższa jedyna (pomysł).
+ * GOPS z mocami (pomysł): J nagroda bez wartości, za to zwycięzca odzyskuje jedną zagraną kartę.
+
+Inne tryby
+
+ * Solo [słabe]: przeciwnik losuje z talii; wygrana prawie pewna, bo gra w ciemno.
+ * Koop: nie ma.
+
+Podpowiedzi: przebijaj o 1; słabe nagrody oddawaj najniższą kartą; jeśli przeciwnik kładzie po prostu kartę równą nagrodzie, bij go zawsze o 1 wyższą, a króla oddaj mu asem.

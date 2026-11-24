@@ -1,0 +1,19 @@
+Bezik i Pinochle na dwoje
+2 os. Lewy z dobieraniem, po każdej wziętej lewie wolno meldować układ. Punkty z meldunków, dużo szczęścia rozdania.
+Bezik: z wiedzy ogólnej (pagat ma tylko odnośniki), wartości sprawdź; Pinochle wg https://www.pagat.com/marriage/pin2hand.html
+
+
+Bezik (64 karty: dwie talie 7-A)
+
+ * Po 8. Następna odkryta = atu, reszta talonu na niej. Starszeństwo: A 10 K Q J 9 8 7.
+ * Faza 1: bez obowiązku koloru. Zwycięzca dobiera pierwszy, może zameldować jedną rzecz i wychodzi. Karty meldunku leżą odkryte i dalej grają.
+ * Meldunki: para K+Q 20 (atu 40), sekwens A 10 K Q J w atu 250, bezik (Q♠ J♦) 40, podwójny 500, 4 asy 100, 4 króle 80, 4 damy 60, 4 walety 40, 7 atu 10 (wymiana na odkryte atu).
+ * Ostatnie 8 lew: ścisły obowiązek koloru, bicia, przebijania, bez meldunków. Ostatnia lewa 10. A i 10 wzięte po 10. Do 1000.
+
+Pinochle 2 os (48 kart: dwie talie 9-A)
+
+ * Po 12, odkryta = atu. Meldunki po wziętej lewie: ciąg atu 150, para 20 (atu 40), 4 asy różnych kolorów 100, króle 80, damy 60, walety 40, pinochle (J♦ Q♠) 40, podwójne 300, 9 atu 10. Faza 2 jak wyżej. Oczka: A 11, 10 10, K 4, Q 3, J 2, ostatnia 10. Do 1200.
+
+Pod twoje kryteria (pomysł): meldunków nie punktować, tylko policzyć, ile ich było różnych; lewy po 1. Albo nie grać: to raczej źródło mechanizmu "wziąłeś lewę, więc możesz coś zrobić" (mix-remik-lewowy.txt).
+
+Inne tryby: 4 os Pinochle w parach z licytacją; solo, koop nie ma.

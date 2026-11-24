@@ -1,0 +1,20 @@
+Machiavelli + lewy
+2-4 os, dwie talie (2 os: jedna), 25 min. Kto bierze lewę, ten może przebudować stół. Pomysł własny, niesprawdzony.
+
+
+Zasady
+
+ * Po 8 kart, reszta zakryty stos. Atu losowe: wierzch stosu (leży obok).
+ * Lewa: wszyscy dokładają po jednej (kolor, atu wg wyjścia). Zagrane karty leżą na stole jako nowe, jeszcze nieułożone.
+ * Zwycięzca lewy: dobiera, potem ma pełną turę Machiavelli, czyli może użyć zagranych w lewie kart, dołożyć z ręki i przebudować cały stół (zasady w uk-machiavelli.txt). Karty lewy, których nie użyje, odpadają na odrzucone.
+ * Pozostali mogą tylko dołożyć z ręki do istniejących układów (bez przebudowy), a kto nie może nic dołożyć, dobiera kartę.
+ * Ręka pusta: wygrana.
+
+ * Więc: słaba karta, dobry moment. Czasem dajesz wysokie atu tylko po to, żeby dostać turę z przebudową.
+
+Warianty
+
+ * Bez atu: wygrywa najwyższa karta danego wyjścia.
+ * Tura zwycięzcy tylko "dokładanie", a przebudowa co trzecią lewę.
+
+Inne tryby: solo [pomysł]: zakryta automa-talia (Oneonta) wychodzi, ty odpowiadasz; wygrywasz lewę - pełna tura; limit: opróżnij rękę, zanim stos zejdzie. Koop: 2 os na zmianę z tym samym celem. Niesprawdzone.

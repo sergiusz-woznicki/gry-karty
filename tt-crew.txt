@@ -1,0 +1,34 @@
+The Crew na zwykłej talii
+Koop 2-5 os, dwie talie 52. Lewowa: zadania "to ty masz wziąć tę kartę", prawie bez rozmów.
+Za: The Crew (Thomas Sing, 2019); tu tylko mechanizm, misje ułożone samemu.
+
+
+Talia
+
+ * Gra: A-9 w czterech kolorach (as = 1) i cztery J jako rakiety: J♣ < J♦ < J♥ < J♠. Rakiety to atu.
+ * Zadania: A-9 z drugiej talii, zakryte.
+
+Zasady
+
+ * Rozdaj wszystko (40 kart). Kto ma J♠, jest dowódcą i wychodzi.
+ * Odkryj tyle zadań, ile każe misja; biorą po jednym, po kolei od dowódcy. Zadanie 5♥ = ty musisz wziąć lewę, w której padła 5♥.
+ * Zwykłe lewy, obowiązek koloru, atu tylko rakiety.
+ * Ktoś inny weźmie twoją kartę: misja przegrana dla wszystkich, od nowa (nowe rozdanie).
+ * Wszystkie zadania wykonane: wygrana od razu.
+ * Meldunek: raz na misję, między lewami, odsłoń jedną swoją kartę (nie rakietę) jako najwyższą, jedyną albo najniższą w kolorze (położenie żetonu: góra, środek, dół). Zostaje na ręce.
+
+Misje (moja drabina, podbijaj po każdej wygranej)
+
+ * 1: jedno zadanie. 2: dwa. 3: dwa w podanej kolejności. 4: trzy. 5: trzy, pierwsze wskazane musi być najpierw. 6: trzy, jedno na końcu.
+ * 7: cztery. 8: cztery, dwa w kolejności. 9: ktoś (los) nie może wziąć żadnej lewy. 10: cztery bez meldunków. 11: pięć. 12: pięć, dwa pierwsze w kolejności. 13: rakietą wolno brać tylko ostatnią lewę. 14: sześć.
+ * Licznik: ile prób do misji 14.
+
+Tryby
+
+ * 3-4 os: najlepiej. 5 os: zadania dzieli dowódca.
+ * 2 os: trzecia ręka - 7 zakrytych, na nich 7 odkrytych (14 kart; resztę po 13 gracze). Gra nią dowódca; bierze też zadania. Zakryte odsłaniają się po lewie.
+ * Solo (pomysł, niesprawdzone): dwie takie trzecie ręce, prowadzisz wszystkie; swoje 12 na ręce (40 = 12 + 14 + 14).
+ * Kompetytywnie: nie ma.
+ * 8-latek: tak, od misji 1 z odkrytymi rękami.
+
+Podpowiedzi: zadania z 9 bierz sam, z 1 oddawaj (musi wziąć ktoś silniejszy); meldunek "jedyna" mówi najwięcej; renons u partnera to jego rakieta albo wrzutka potrzebnej karty.

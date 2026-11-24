@@ -1,0 +1,27 @@
+Kanasta (i odchudzona)
+4 os w parach (baza), też 2 i 3. Dwie talie + 4 jokery. Zbieranie siódemek takich samych rang.
+Wg https://www.pagat.com/rummy/canasta.html (klasyczna, skrócona)
+
+
+Klasyczna, w skrócie (4 os)
+
+ * 108 kart, po 11. Dzikie: 2 i jokery. Tura: dobierz ze stosu albo weź cały odrzucony (gdy wierzch pasuje do pary z ręki); wykładaj; odrzuć.
+ * Układ: 3+ karty tej samej rangi, w tym co najmniej 2 naturalne, najwyżej 3 dzikie. Siedem: KANASTA (czysta bez dzikich 500, mieszana 300). Karty liczą 5-50 pkt, trójki czerwone 100 każda. Zamknąć wolno z co najmniej jedną kanastą.
+ * Pierwsze wyłożenie pary zależy od wyniku, 50-120 pkt. Stos zamrożony, gdy leży w nim dzika karta albo gdy para nic nie wyłożyła: bierze się go tylko parą naturalną.
+ * Do 5000.
+
+Odchudzona (twoje kryteria; pomysł)
+
+ * Bez oczek, bez progu pierwszego wyłożenia. Stosu nigdy się nie zamraża; trójki zwykłe karty. Dzikie tylko jokery (4 na 108) albo wcale (wtedy 104).
+ * Wynik: kanasta 1, czysta kanasta 2. Reszta kart nic. Kto zamknie, +1. Trzy rozdania.
+ * Rynek: zamiast stosu odrzuconych 5 odkrytych kart (jak w uk-remik-rynek.txt). Kanasty są wtedy planem, nie szczęściem.
+ * Mniej: kanasta z 5 takich samych, jeśli talia jedna (wystarczy 2 os).
+
+2 os: klasycznie po 15, ciągniesz 2, odrzucasz 1, zamknięcie z dwiema kanastami. 3 os: kto pierwszy weźmie stos, gra sam na dwóch; w odchudzonej po prostu każdy sobie.
+
+Inne tryby
+
+ * Koop 2-4 os (pomysł, niesprawdzone): dwie talie bez dzikich, po 8 kart, wspólne układy, rynek 5, tury po kolei (weź 1, wykładaj, ręka najwyżej 8 na koniec tury - nadmiar odrzuć). Wygrana: 8 kanast, zanim stos się skończy.
+ * Solo: to samo, samemu; wygrana od 6 kanast.
+
+Podpowiedzi: zbieraj najmniej popularne rangi; w klasycznej bierz stos, kiedy jest duży; w odchudzonej kontroluj, ile kart rangi jeszcze krąży (8 na rangę w dwóch taliach).

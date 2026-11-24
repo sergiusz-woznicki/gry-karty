@@ -1,7 +1,9 @@
 KARTY: CO DALEJ
 
+Zasady każdej wymienionej tu gry są w osobnych plikach; spis z grupami, trybami i taliami: _spis.txt. Strategia: _teoria.txt. Tu zostaje rozmowa o tym, co i dlaczego.
+
 Kryteria: 52 karty (lub mniej), prosto, min. losu, max. kombinowania, bez matematyki i bez premii za szczęście.
-Oznaczenia: [T] = materiał w _ref/tt+solo (tylko lokalnie, poza gitem; skróty zasad w tt-solo-lewowe.txt); [P] = mój pomysł, niesprawdzony; reszta to wiedza ogólna - zasady przed grą sprawdź (pagat.com).
+Oznaczenia: [T] = materiał w _ref/tt+solo (tylko lokalnie, poza gitem; zasady w osobnych plikach, zob. _spis.txt); [P] = mój pomysł, niesprawdzony; reszta to wiedza ogólna - zasady przed grą sprawdź (pagat.com).
 
 
 ==============================================
@@ -10,31 +12,10 @@ Oznaczenia: [T] = materiał w _ref/tt+solo (tylko lokalnie, poza gitem; skróty 
 
 Najmocniejszy kandydat z twoich linków: THE EMISSARY (Wil Su, 2021, ten sam autor i pierwowzór For Northwood!; od razu na zwykłe 52 karty, z klimatem królestw). W _ref/tt+solo jest tylko For Northwood! [T], więc mogłeś znać którąś z nich.
 
-THE EMISSARY - całe zasady (https://rulespal.com/the-emissary/rulebook):
- * 9 i 10: 8 królestw, zakryte w rzędzie, cele od lewej 1, 2 ... 8 lew.   K i Q: losowo po jednej na każdym = władca, jego kolor to atu.   J: czterej doradcy.   A-8 (as = 1): 32 karty talii.
- * Wizyta: 8 kart na rękę, potem wybierasz nieodwiedzone królestwo. Talia wychodzi wierzchnią kartą, dokładasz (obowiązek koloru). Bierzesz starszą w kolorze albo atu na nie-atu. Do końca ręki.
- * DOKŁADNIE tyle lew, ile cel: władca twój. Pudło: koniec gry. Po wizycie wszystko przetasuj.
- * Doradcy, między lewami, każdy raz na wizytę (odwróć J):  ♥ odrzuć całą rękę w kolorze atu.  ♣ dobierz tyle, ile masz trefli.  ♠ zamień władcę z władcą nieodwiedzonego królestwa.  ♦ dobierz 2, odrzuć 2.
- * Zdobyte K i Q: moc swojego koloru raz na całą grę.
- * Wygrana: wszystkie 8. Wynik: królestwa + niewykorzystane K i Q (maks. 16).
- Cztery moce zamiast dwunastu, więc na początek ta. Łagodniej [P]: wolno raz spudłować.
-
-FOR NORTHWOOD! (rozwinięcie) na 52 kartach:
-
- * A-8 (as = 1): 32 karty dialogów.   J, Q, K: 12 postaci.   9 i 10: 8 włości.
- * Włości: przetasuj, zakryte w rzędzie; cele od lewej 0,1,2...7 lew. Gwiazdki: trzy dziesiątki (np. bez trefl).
- * Cztery J = sojusznicy. Na każdej włości losowa Q lub K: władca, jego kolor = atu tej wizyty.
- * Wizyta jak w The Emissary. Przed każdą lewą możesz użyć 1 sojusznika (każdy raz na wizytę). Trafiony cel: władca zaprzyjaźniony, może raz w grze zastąpić sojusznika. Pudło: wrogi.
- * Wizyta kończy się z ręką lub talią; gra po 8 wizytach. Wygrana: gwiazdki nie leżą u wrogich.
-
- Zdolności (♠ pazury, ♥ kwiaty, ♦ oczy, ♣ liście; dobierz = z talii na rękę):
-   J♠ dobierz do 8 kart.   Q♠ dobierz po 1 z talii, odrzuconych i wziętych.   K♠ najwyższą (najwyższe) z ręki odłóż do wziętych.
-   J♥ odrzuć wszystkie w kolorze władcy.   Q♥ wierzch wziętych wraca na talię.   K♥ odrzuć 2 karty o sumie 9.
-   J♦ dobierz 2, odrzuć 2.   Q♦ obejrzyj 3 z wierzchu, możesz przetasować.   K♦ nazwij kolor, dobierz 2, odrzuć wszystkie w tym kolorze.
-   J♣ zamień władcę z innym neutralnym po tej samej stronie.   Q♣ zdolność obecnego władcy.   K♣ wymień kartę z wierzchem talii.
+Zasady: tt-the-emissary.txt i tt-for-northwood.txt. The Emissary ma cztery moce zamiast dwunastu, więc na początek ta.
 
 Jeśli jednak "wojska" = biłeś J, Q, K kartami z ręki, a oni oddawali: Regicide, zasady w tt-regicide.txt.
-Dosłownie "atak na króla wojskiem" ma Peasant's Revolt (lista BGG thematic solitaire): buntownicy Wata Tylera zbierają armię i szturmują Tower, żeby pojmać króla. Nie lewowa; zasady: https://boardgamegeek.com/thread/2516044
+Dosłownie "atak na króla wojskiem" ma Peasant's Revolt (lista BGG thematic solitaire): buntownicy Wata Tylera zbierają armię i szturmują Tower, żeby pojmać króla. Nie lewowa; zasady: solo-peasants-revolt.txt
 Inni: Gorus Maximus solo [T] (gladiatorzy), Gridcannon (9 pól-dział, zabij 12 figur; https://www.pentadact.com).
 
 Dla żony (koop + klimat) zacząć od Regicide; dla ciebie solo od The Emissary.
@@ -70,11 +51,8 @@ Jak wziąć resztę bez balastu:
 2. WŁASNE POMYSŁY NA TYCH CZYNNIKACH [P]
 ==============================================
 
- * POŁÓWKI (z Gongor Whist "aft hand" [T]). 2 os, 32 karty: rozdanie 1 po 8 kart. Rozdanie 2 z pozostałych 16, bez tasowania. Kto pamiętał, co zeszło, zna dokładnie rękę przeciwnika. Pamięć zamiast trafu.
- * DRAFT 16. Jak wyżej, ale przed rozdaniem 2 odkryj 16 kart i bierzcie na zmianę po jednej (zaczyna przegrywający). Los zero; bardziej szachowe, więc raczej od święta.
- * DRABINA. Gongor [T]: w partii każdy musi zrobić kontrakty 4, 5 i 6 w dowolnej kolejności; ta sama wysokość nie liczy się dwa razy. Wybór "kiedy" zamiast liczenia punktów.
- * 8 ZAMKÓW. Koop-kampania dla żony: 8 zakrytych zamków z celem 0-7 lew drużyny (jak For Northwood), wy wybieracie, który atakujecie z tą ręką. Przeciwnik: automa z tt-polbrydz.txt. Zdobyty zamek = jednorazowa moc (np. podejrzyj 2 karty automy, wymień kartę z partnerem).
- * TAJNY KONTRAKT. Zamiast licytacji każdy kładzie zakrytą kartę 4-8 jako zapowiedź. Dobre dla 8-latka: przejście do licytacji.
+ * POŁÓWKI, DRAFT 16, DRABINA, TAJNY KONTRAKT: dopracowane w tt-polbrydz-ext.txt (razem z Drabiną w ciemno i Fotorewanżem).
+ * 8 ZAMKÓW: koop-kampania dla żony, zasady w tt-zamki.txt.
 
 
 ==============================================
@@ -174,7 +152,7 @@ Pod twoje kryteria, najlepsze na górze. [Z] = czytałem zasady; reszta na podst
  * ISALUDO (Wil Su) - darmowy zbiór 10 gier solo, m.in. Area 52; autor The Emissary. Szukaj na pagat.com.
  * LONELY HEARTS (7,9) - Kierki przeciw trzem automom. Brak progu wygranej.
  * OPTRITA: LINES - lewy przeciw zakrytej siatce kart; chwalona za pomysł, zajmuje cały stół.
- * BRIDGE FOR ONE PLAYER (2 boty, zwykłe karty) - brydż solo bez talii znaczonej, boty jak w Wizard 2 os. Wątek BGG 3099736, zasad nie mogłem pobrać - zajrzyj sam.
+ * BRIDGE FOR ONE PLAYER (2 boty, zwykłe karty) - brydż solo bez talii znaczonej, boty jak w Wizard 2 os. Zasady: tt-bridge-for-one.txt.
  * SCOUNDREL (7,1), najpopularniejsza klimatyczna - ale sporo losu. Raczej dla żony lub 8-latka.
 
  Do pominięcia mimo ocen: Jo-Jotte, Klaberjass, Belote, Schafkopf (meldunki i oczka), Cribbage (los + liczenie), Durak (los).

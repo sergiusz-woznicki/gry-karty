@@ -30,9 +30,9 @@ Rozgrywka
 
 Punktacja (jedna dla wszystkich trybów)
 
- * Dokładnie K lew:   rozgrywający 2 x K.
- * Nadróbki:          rozgrywający K; przeciwnik 2 za każdą nadróbkę.
- * Wpadka:            rozgrywający 0; przeciwnik 4 za każdą brakującą lewę.
+ * Dokładnie K lew: rozgrywający 2 x K.
+ * Nadróbki: rozgrywający K; przeciwnik 2 za każdą nadróbkę.
+ * Wpadka: rozgrywający 0; przeciwnik 4 za każdą brakującą lewę.
 
    Kontrakt 5: 5 lew = 10:0; 6 lew = 5:2; 7 lew = 5:4; 4 lewy = 0:4; 3 lewy = 0:8.
 
@@ -44,9 +44,13 @@ Warianty 2 os
  * Po 10 kart: 6 odkrytych, 6 zakrytych, próg 5, skala 5-10, gra do 60. Dłużej i nieco mniej losowo.
  * Pula całkiem zakryta: szybciej i bardziej losowo.
  * Wymiana: odkryte 4 zamiast 8; przed licytacją każdy może zamienić do 2 kart z ręki na odkryte (na zmianę po 1).
- * Dziadek: rozgrywający bierze po licytacji 4 zakryte karty i odrzuca 4. Próg 5.
+ * Talon: rozgrywający bierze po licytacji 4 zakryte karty z puli i odrzuca 4. Próg 5. (Mocniejsza Wymiana, tylko dla rozgrywającego.)
+ * Dziadek: 8 odkrytych kart puli to dziadek, o którego się licytuje. Kto wygra licytację, gra nim jako drugą ręką: widać go cały czas, prowadzi go rozgrywający. W lewie 3 karty: rozgrywający - obrońca - dziadek (po wygranej lewie wychodzi ta ręka, która ją wzięła). Pierwszy wychodzi rozgrywający. Próg 6, skala 6-8. Punktacja bez zmian.
+   To dwie ręce na jedną, jak "para na 1" przy 3 os, tylko że o drugą rękę trzeba się wylicytować. Druga połowa puli zostaje zakryta, więc obrońca nadal ma tajemnice.
+ * Dziadek w ciemno: dziadkiem jest zakryta ósemka, odkrywana dopiero po licytacji; odkryta ósemka nie gra. Próg 6. Więcej ryzyka w licytacji, za to potem obaj wiedzą wszystko (8 odkrytych + 8 dziadka + własne 8, więc i ręka drugiego znana).
  * Trzecia ręka: automa z sekcji 2 gra w lewach jako trzecia, zawsze chce lewę; jej lewy nie liczą się nikomu. Próg 3.
  * Na cztery ręce: pełne 4x8, każdy prowadzi dwie naprzeciwległe. Swoją drugą rękę odkrywa po licytacji jak dziadka w brydżu. Próg 5. (Krok do prawdziwego brydża.)
+ * Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż: osobny plik tt-polbrydz-ext.txt.
 
 Inne talie (2 os)
 
@@ -70,12 +74,13 @@ Inne talie (2 os)
 
 Gracze = jedna strona, automa = druga. Reguły, punktacja i cel (50 pkt) jak w sekcji 1, poza tym, co niżej.
 
-                 talia        ręce       automa    kolejność w lewie (od G1)
-   Solo          32 (7-A)     8          16        G1 - A           (8 kart martwych, zakrytych)
-   Koop 2 os     32 (7-A)     8 + 8      16        G1 - A - G2 - A
-   Koop 3 os     40 (5-A)     8 + 8 + 8  16        G1 - A - G2 - A - G3
+ * Solo: talia 32 (7-A). Ręka 8, automa 16, 8 kart martwych (zakrytych). Kolejność w lewie: G1 - A.
+ * Koop 2 os: talia 32 (7-A). Ręce po 8, automa 16. Kolejność: G1 - A1 - G2 - A2.
+ * Koop 3 os: talia 40 (5-A). Ręce po 8, automa 16. Kolejność: G1 - A1 - G2 - A2 - G3.
 
- * W koop automa gra z tych samych kolumn po 2 karty na lewę. Wychodzi zawsze z miejsca za G1; jeśli wzięła lewę, z miejsca, z którego ją wzięła.
+ * W koop automa ma jeden zestaw kolumn, ale dwa miejsca przy stole: A1 (za G1) i A2 (za G2). W każdej lewie dokłada z nich dwa razy, raz z każdego miejsca, gdy przyjdzie jego kolej.
+ * Lewę bierze konkretne miejsce i ono wychodzi do następnej; dalej po kolei w prawo po liście (po ostatnim znów G1). Przykład (2 os): lewę wzięła karta zagrana z A2, więc kolejność następnej: A2 - G1 - A1 - G2.
+ * Pierwsza lewa: gdy rozgrywa gracz, wychodzi on; gdy rozgrywa automa, wychodzi A1.
  * Koop: o kartach się nie rozmawia; językiem jest licytacja i zagrania.
    Wariant łagodny (dziecko, pierwsze partie): po licytacji partner rozgrywającego odkrywa karty, naradzacie się.
 
@@ -104,11 +109,11 @@ Automa w lewach
  * CHCE lewę - zawsze, z jednym wyjątkiem:
    WCISKA (nie chce) - gdy rozgrywają gracze i mają już swoje K lew.
 
- * Wychodzi, chce:     najwyższe atu; bez atu najwyższa karta (remis: kolumna z lewej).
- * Wychodzi, wciska:   najniższa karta nie-atu.
+ * Wychodzi, chce: najwyższe atu; bez atu najwyższa karta (remis: kolumna z lewej).
+ * Wychodzi, wciska: najniższa karta nie-atu.
 
- * Dokłada, chce:      najniższą, która bije; gdy żadna nie bije (albo lewa już jest automy) - najniższą.
- * Dokłada, wciska:    najwyższą, która nie bije; gdy każda bije - najwyższą.
+ * Dokłada, chce: najniższą, która bije; gdy żadna nie bije (albo lewa już jest automy) - najniższą.
+ * Dokłada, wciska: najwyższą, która nie bije; gdy każda bije - najwyższą.
 
    Obowiązek koloru dotyczy tylko kart widocznych. Bez koloru: chce - najniższe atu, które bije; nie ma takiego - najniższa nie-atu.
    Remis: kolor krótszy w widocznych, potem kolumna z lewej.
@@ -121,10 +126,11 @@ Punkty automy
 
 Poziomy
 
- * Łatwy:     automa punktuje jak gracz (nadróbki szkodzą, więc po wykonaniu swojego kontraktu też oddaje lewy).
- * Średni:    punkty automy normalnie, bez PODMIANKI.
- * Normalny:  wszystko jak wyżej.
- * Trudny:    normalny, automa zaczyna z 10 pkt (potem 15, 20...).
+ * Łatwy: z PODMIANKĄ, ale automa punktuje jak gracz (nadróbki jej szkodzą, więc po wykonaniu swojego kontraktu też oddaje lewy).
+ * Średni: bez PODMIANKI; punkty automy normalnie.
+ * Normalny: z PODMIANKĄ; punkty automy normalnie.
+ * Trudny: jak normalny, a automa zaczyna z 10 pkt (potem 15, 20...).
+ * Najłatwiejszy (niesprawdzony): jak łatwy i bez PODMIANKI.
 
 
 ==============================================
@@ -134,11 +140,12 @@ Poziomy
 Koszulka pokazuje kolor, kropka na koszulce - wysoką kartę (talia jak w Advanced Bridge for One: kropki od 9). Nie ma kolumn ani podmianki: automa trzyma normalną zakrytą rękę, a wy widzicie jej rozkład.
 Reguły jak w sekcji 2, poza tym, co niżej.
 
-                 talia                     ręce       automa                    odejmij X (zob. niżej: Licytacja automy)
-   Solo          32: 5-8 i J Q K A         8          12 (12 martwych)          4      (łatwiej: 5)
-   Koop 2 os     40: 3-8 i J Q K A         8 + 8      24, gra 2 karty na lewę   11
-   Koop 3 os     52: pełna                 8 + 8 + 8  28, gra 2 karty na lewę   17
+ * Solo: talia 32 (5 6 7 8 J Q K A). Ręka 8, automa 12 (12 martwych). X = 4 (łatwiej: 5). Kolejność: G1 - A.
+ * Koop 2 os: talia 40 (3-8 i J Q K A). Ręce po 8, automa 24. X = 11. Kolejność: G1 - A1 - G2 - A2.
+ * Koop 3 os: talia 52. Ręce po 8, automa 28. X = 17. Kolejność: G1 - A1 - G2 - A2 - G3.
 
+ * X: ile odjąć przy licytacji automy (zob. niżej: Licytacja automy).
+ * Koop: wszystko o miejscach A1 i A2 jak w sekcji 2, tylko zamiast z kolumn automa gra z jednej wspólnej ręki.
  * Bez 9 i 10 kropka = figura, czyli połowa talii w solo. Starszeństwo bez zmian (8 tuż pod J).
  * W koop 3 os kropki mają też 9 i 10, stąd inne X.
 
@@ -156,11 +163,11 @@ Licytacja automy
 
 Automa w lewach (chce / wciska jak w sekcji 2; w obrębie grupy zawsze karta z brzegu)
 
- * Wychodzi, chce:     atu (najpierw kropka); bez atu kropka; bez kropki cokolwiek. Remis: kolor dłuższy.
- * Wychodzi, wciska:   bez kropki, nie-atu. Remis: kolor dłuższy.
- * Do koloru, chce:    kropkę. Bez kropki, gdy nie ma szans (leży as tego koloru, lewa przebita atutem) albo lewa już jest automy.
- * Do koloru, wciska:  bez kropki. Kropkę, gdy i tak nie weźmie.
- * Bez koloru, chce:   atu bez kropki; gdy lewa już przebita przez was - atu z kropką. Gdy lewa automy lub nie ma atu: nie-atu bez kropki.
+ * Wychodzi, chce: atu (najpierw kropka); bez atu kropka; bez kropki cokolwiek. Remis: kolor dłuższy.
+ * Wychodzi, wciska: bez kropki, nie-atu. Remis: kolor dłuższy.
+ * Do koloru, chce: kropkę. Bez kropki, gdy nie ma szans (leży as tego koloru, lewa przebita atutem) albo lewa już jest automy.
+ * Do koloru, wciska: bez kropki. Kropkę, gdy i tak nie weźmie.
+ * Bez koloru, chce: atu bez kropki; gdy lewa już przebita przez was - atu z kropką. Gdy lewa automy lub nie ma atu: nie-atu bez kropki.
  * Bez koloru, wciska: kropka nie-atu.
    Remis przy zrzutkach: kolor krótszy. Nie ma właściwej grupy - bierz drugą.
 
@@ -185,8 +192,8 @@ Kompetytywny: ile wygranych partii ma mocny z początkującym licytującym ostro
  * Dlaczego przegrywasz z 8-latkiem: w starej wersji ostrożny licytujący wygrywa z odważnym tylko 11-19% partii. Kto wziął licytację na poziomie 4-5, zwykle brał też punkty. Licytuj odważniej; nowa punktacja zmniejsza, ale nie kasuje tej różnicy (22-26%).
 
 Automa solo: % wygranych partii mocny / średni
- * stara (4x2, wychodzi z długiego koloru, stara punktacja):  100 / -     (zgadza się z Twoim 62:0)
- * łatwy 95 / 77;   średni 85 / 67;   normalny 57 / 29
+ * stara (4x2, wychodzi z długiego koloru, stara punktacja): 100 / - (zgadza się z Twoim 62:0)
+ * łatwy 95 / 77; średni 85 / 67; normalny 57 / 29
  * Bez podmianki: +20-30. Bez 5. kolumny: +20. Wyjście z najdłuższego koloru zamiast atu: +40-55. Twoja podmianka i dokładanie kolumny to świetne reguły.
  * Wyjście: atu od góry daje automie rozgrywającej 6,0 lewy, z długiego koloru 4,4. Przy tym broni też najlepiej.
  * Cała pula (24 karty) pod kolumnami vs 16 kart: bez różnicy, stąd 16. Druga dodatkowa kolumna: też bez różnicy.
@@ -201,4 +208,6 @@ Talia znaczona: solo 45 / 37 (X = 5: 63 / 58; łatwy 97 / 95); koop 2 os 68 / 40
  * 5 6 7 8 J Q K A zamiast 7-A: gra identyczna (8 kart w kolorze, liczy się tylko kolejność), kropka dalej na 4 z 8.
  * Koop 3 os na 44 kartach (bez 9 i 10): automa za słaba (91-100%), więc pełna talia. Próbowane X = 14-22; 17 daje automie ok. 20% kontraktów.
 
-Nie sprawdzane: 10 kart z nową punktacją (z podobną tak), 10 pkt forów dla gracza lub automy, wymiana, dziadek, trzecia ręka, cztery ręce, para na 1, 24 karty, wariant łagodny koop.
+Dziadek (dwaj mocni, 500 rozdań): kontrakty 6 / 7 / 8 w 15 / 51 / 34%, średnio 6 pkt rozgrywający, 4 obrońca. Próg 5 nic nie zmienia (na 5 nikt nie gra). Licytuje się ostro: wpada około połowa kontraktów. Mocny z początkującym: 95%. Dziadek w ciemno: 6-7 najczęściej, wpada ok. 63%. Kto wychodzi (rozgrywający czy obrońca): bez różnicy.
+
+Nie sprawdzane: 10 kart z nową punktacją (z podobną tak), 10 pkt forów dla gracza lub automy, wymiana, talon, trzecia ręka, cztery ręce, para na 1, 24 karty, wariant łagodny koop.

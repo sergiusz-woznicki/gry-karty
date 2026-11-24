@@ -1,0 +1,17 @@
+Area 52 (Wil Su, z Isaludo)
+Solo, talia 52, 15 min. Klimat: obcy atakują, obrońcy oddają. Nie lewowa.
+Wg https://rulespal.com/area-52/rulebook
+
+
+ * Czarne karty (26) to twoi obrońcy: zakryta talia, 6 odkrytych na stole. Czerwone to obcy: zakryta talia. A 1, J 11, Q 12, K 13.
+ * Tura: odkryj trzech obcych w kolejności. Po kolei, każdego:
+   Podwójny atak: dwaj obrońcy o sumie dokładnie równej wartości obcego; obcy odpada, obrońcy zostają.
+   Pojedynczy: obrońca wyższy i przeciwnej barwy; obcy zastępuje go na stole (obrońca na odrzucone).
+   Ofiara: odrzuć obrońcę; obcy wraca na spód talii.
+ * Gdy masz mniej niż 6 obrońców, dobieraj z talii (aż się skończy).
+ * Po opróżnieniu talii obcych: druga fala - przetasuj odrzucone jako nową talię obcych (już dwubarwną). W drugiej fali przy podwójnym ataku odpadają obrońcy tej barwy co obcy.
+ * Wygrana: druga fala opróżniona. Zero obrońców: przegrana. Wynik: karty w talii obrońców + obrońcy na stole.
+
+Inne tryby: koop 2 os - naradzacie się (wszystko jawne); kompet - dwie talie i porównanie wyniku [pomysł].
+
+Z pozostałych gier Isaludo (Dead Center, Foursquare, Hide and Seek, Syndicate i inne) mam tylko opisy, bez pełnych zasad.

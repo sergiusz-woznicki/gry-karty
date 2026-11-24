@@ -1,0 +1,24 @@
+Gin
+2 os, talia 52, 15 min. Klasyczny remik o największym udziale umiejętności, na serię rozdań.
+Wg https://www.pagat.com/rummy/ginrummy.html
+
+
+Zasady
+
+ * Po 10 kart. Następna odkryta. Nierozdający może ją wziąć, inaczej rozdający; żaden - nierozdający bierze ze stosu.
+ * Tura: weź kartę (stos albo odkryty odrzucony) i odrzuć jedną.
+ * Układy na ręce: 3-4 takie same; ciągi 3+ w kolorze (as tylko niski). Nie wykłada się w trakcie.
+ * Pukanie: po dobraniu, odrzucając zakrytą, gdy luźne karty są warte najwyżej 10 (figury 10, as 1, reszta wartość). Przeciwnik wykłada swoje układy i dokłada luźne do twoich (nie po ginie).
+ * Gin: zero luźnych; premia 20.
+ * Punkty: różnica luźnych; gdy ty nie masz mniej - przeciwnik dostaje różnicę + 10. Do 100.
+ * Stos zszedł do 2 kart bez pukania: rozdanie nieważne.
+
+Bez oczek (pomysł): pukasz, mając najwyżej 2 luźne karty. Wynik: różnica liczby luźnych; gin +3; przegrane pukanie: przeciwnik 2 + różnica. Do 15.
+
+Warianty: pula 5 odkrytych kart zamiast stosu odrzuconych (jak Remik z rynkiem); Oklahoma: pierwsza odkryta wyznacza próg pukania.
+
+Inne tryby
+
+ * 3 os: trzeci pauzuje. Solo, koop: nie ma (przeciwnik musi wybierać, co odrzuca).
+
+Podpowiedzi: we wczesnej grze odrzucaj wysokie, środek kart zbieraj (5-9 łączy się najłatwiej); patrz, czego przeciwnik nie bierze; pukaj wcześnie, nie czekaj na gina; odrzucone karty przeciwnika mówią, jakich rang nie zbiera.

@@ -1,0 +1,34 @@
+Bridge for One Player (dwa boty, zwykłe karty; BGG, 2023)
+Solo, talia 52. Brydż bez znaczonej talii: boty grają "z wierzchu", do czterech kart odkrytych.
+Wg https://boardgamegeek.com/thread/3099736. Licytacja: autor sam pisze, że nie wyszła; podaję jego poprawkę i swoją.
+
+
+Zasady
+
+ * Cztery ręce po 13. Twoja S. N dziadek, E i W: zakryte stosiki. Zawsze jesteś rozgrywającym.
+ * Obejrzyj S, odkryj 7 z 13 kart N i zgłoś jeden, ostateczny kontrakt (poziom i atu). Potem cały N na stół.
+ * Zła ręka: jeśli nie chcesz grać, po prostu nie: -50 i nowe rozdanie. (pomysł)
+ * Pierwszy wychodzi bot z lewej wierzchem stosiku. Dziadek dokłada, potem drugi bot, potem ty.
+
+Dokładanie bota
+
+ * Najpierw patrzy w swoje odkryte karty (przy stosiku, do 3).
+ * Ma w nich kolor: lewa partnera-bota już wygrywa - niską; może bić - najniższą bijącą; inaczej najniższą.
+ * Nie ma koloru, ma atu: jak wyżej, z atutem.
+ * Nie ma nic: odkrywa z wierzchu kolejno, aż trafi kolor albo atu (gra ją od razu); gdy odkrytych jest cztery i dalej nic - zrzuca najniższą (remis: z najdłuższego koloru).
+ * Nie pasujące odkryte zostają przy stosiku.
+
+Wychodzenie bota
+
+ * Odkryta karta może wziąć lewę: tą. Inaczej odkryta w kolorze, w którym drugi bot może wziąć swoją odkrytą; inaczej wierzch stosiku.
+
+Punkty: jak w brydżu albo MiniBridge (tt-minibridge.txt): częściówka 7, dograna, 8 rozdań.
+
+Warianty autora: boty mają zawsze 3 odkryte (bardziej łamigłówka); po każdej lewie odkryte wtasować z powrotem (bardziej losowo, łatwiej prowadzić).
+
+Inne tryby
+
+ * Kto chce, żeby bot licytował: tt-solo-bridge-CUSTOM.txt (znaczona talia) albo półbrydż z automą (tt-polbrydz.txt).
+ * Koop 2 os: jeden rozgrywa, drugi dziadek. Dobre na wspólną rozgrywkę z dzieckiem.
+
+Uwaga: zasady bota znam z wątku; siły i punktów nie sprawdzałem symulatorem.

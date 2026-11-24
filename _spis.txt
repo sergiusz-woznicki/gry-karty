@@ -1,0 +1,177 @@
+SPIS GIER
+Wstępny, do przejrzenia. Jedna gra może być w kilku grupach. Plik gry w nawiasie kwadratowym.
+
+Skróty
+ * os: ilu graczy. 32k: talia. Czas: szybka (do 15 min), średnia (15-40), długa.
+ * K kompetytywnie, S solo, C koop. Gwiazdka przy literze (S*): tryb dopisany przeze mnie i przepuszczony przez symulator. Krzyżyk (S+): dopisany, niesprawdzony. Bez znaku: tryb z oryginału (albo twój).
+ * Licytacja: KONTRAKT (przebijanie, jeden gra przeciw reszcie), ZAPOWIEDŹ (każdy mówi, ile weźmie), DOKŁADNA (trafić na styk), W CIEMNO (karty naraz), CEL (z góry dany), brak.
+ * Przedrostki plików: tt lewowe, mix lewy + układy, uk układowe, wsp wspinaczkowe, inne, solo.
+
+
+==============================================
+A. DLA KOGO (REKOMENDACJE)
+==============================================
+
+Z 8-latkiem
+ * Półbrydż, potem Przetarg i Drabina bez połówek [tt-polbrydz, tt-polbrydz-ext]
+ * German Whist [tt-german-whist]
+ * Open Whist, także razem przeciw automie [tt-open-whist]
+ * The Crew, 8 Zamków z odkrytymi rękami [tt-crew, tt-zamki]
+ * GOPS, Skitgubbe, Scopa [inne-gops, mix-skitgubbe, mix-kasyno-scopa]
+
+Z żoną (koop, klimat)
+ * Regicide [tt-regicide]
+ * Półbrydż koop, łatwy, odkryte ręce [tt-polbrydz]
+ * 8 Zamków [tt-zamki]
+ * The Emissary / For Northwood! we dwoje [tt-the-emissary, tt-for-northwood]
+ * The Crew we dwoje [tt-crew]
+ * Machiavelli koop [uk-machiavelli]
+
+Solo
+ * The Emissary [tt-the-emissary]
+ * Półbrydż z automą, najchętniej na talii znaczonej [tt-polbrydz]
+ * Open Whist solo, Ninety-Nine solo [tt-open-whist, tt-ninety-nine]
+ * MiniBridge solo na 8 rozdań [tt-minibridge]
+
+Z kolegami (4 os)
+ * Spades albo półbrydż w parach, potem MiniBridge, potem brydż [tt-spades, tt-polbrydz, tt-minibridge]
+
+We trójkę
+ * Ninety-Nine [tt-ninety-nine]
+
+Rodzinnie, układowe
+ * Machiavelli [uk-machiavelli]
+
+
+==============================================
+B. LEWOWE Z LICYTACJĄ O KONTRAKT
+==============================================
+
+Przebijanie, jeden (strona) gra przeciw reszcie.
+
+ * Półbrydż [tt-polbrydz]: 1-4 os, 32k (24-52), średnia, K S C. Atu, KONTRAKT, nadróbki szkodzą, automa. Warianty: dziadek, talon, 3. ręka.
+ * Półbrydż, rozszerzenia [tt-polbrydz-ext]: 2-4 os, 32k, K, S*, C*. Drabina (KONTRAKT, cel 4-5-6), Przetarg i Drabina w ciemno (W CIEMNO), Dwie tajemnice (DOKŁADNA, tajna), Połówki (pamięć), Draft 16 (bez losu), Fotorewanż.
+ * Brydż na dwoje [tt-honeymoon-bridge]: 2 os, 52k, średnia, K. KONTRAKT; pięć odmian, dziadki, dobieranie.
+ * 500 [tt-500]: 2-5 os, 43k, średnia, K, C+ S+. KONTRAKT, talon, joker, misera.
+ * Skat [tt-skat]: 3 os, 32k, średnia, K, S+. KONTRAKT (liczby), 1 na 2, oczka; wersja odchudzona.
+ * Skat oficerski [tt-skat-oficerski]: 2 os, 32k, szybka, K, S+. Atu, kolumny; oczka lub lewy.
+ * Slim Tricks [tt-slim-tricks]: 2 os, 32k, średnia, K. KONTRAKT w trakcie rozdawania, odłożone 3 karty.
+ * MiniBridge [tt-minibridge]: 1-4 os, 52k, szybka, K, S*, C+. Bez licytacji: siła rąk wyznacza rozgrywającego, potem on wybiera kontrakt; dziadek.
+ * Brydż solo: znaczona talia [tt-solo-bridge-CUSTOM], dwa boty [tt-bridge-for-one]: 1 os, 52k, średnia, S. KONTRAKT.
+
+
+==============================================
+C. LEWOWE Z ZAPOWIEDZIĄ ILE WEZMĘ
+==============================================
+
+Każdy zapowiada za siebie; zwykle dokładnie.
+
+ * Ninety-Nine [tt-ninety-nine]: 1-4 os, 36k, średnia, K, S*, C*. DOKŁADNA, zapowiedź z odłożonych kart.
+ * Oh Hell / Wizard [tt-oh-hell]: 1-7 os, 52k (36k przy dwojgu), średnia, K S, C+. DOKŁADNA.
+ * Spades [tt-spades]: 1-4 os, 52k, średnia, K, S*, C*. ZAPOWIEDŹ pary, stałe atu pik, kara za nadróbki.
+ * Dwie tajemnice [tt-polbrydz-ext]: 2 os, 32k, K. DOKŁADNA, zakryta do końca.
+ * Oneonta, Gongor, Euchre Solitaire [tt-solo-lewowe]: 1 os, 20-32k, szybkie, S. ZAPOWIEDŹ; Gongor: zmiana atu w trakcie.
+
+
+==============================================
+D. LEWOWE Z CELEM Z GÓRY (bez licytacji)
+==============================================
+
+ * 8 Zamków [tt-zamki]: 1-3 os, 52k, średnia, S* C*. CEL i atu na karcie zamku, kampania, moce, automa.
+ * The Emissary [tt-the-emissary]: 1-2 os, 52k, średnia, S, C* (bez doradców w symulacji), K+. CEL dokładny, moce.
+ * For Northwood! [tt-for-northwood]: 1-2 os, 52k, średnia, S, C*. CEL dokładny, moce 12 postaci.
+ * The Crew [tt-crew]: 1-5 os, 2 x 52k, szybka, C, S+. Zadania: kto weźmie kartę; prawie bez rozmów.
+
+
+==============================================
+E. LEWOWE BEZ LICYTACJI
+==============================================
+
+ * German Whist [tt-german-whist]: 1-3 os, 52k, szybka, K, S*. Zbieranie ręki, finał.
+ * Open Whist / Open Bridge [tt-open-whist]: 1-4 os, 52k, średnia, K, S*, C*. Wszystko odkryte, kolumny.
+ * Turnover Bridge [tt-turnover-bridge]: 2 os, 52k, szybka, K, S+. Stałe atu, odkrywanie.
+ * Cross Purposes [tt-cross-purposes]: 2, 4 os, 52k, szybka, K. Jeden atu, drugi ranga.
+ * Schnapsen / 66 [tt-schnapsen]: 2 os, 20k, szybka, K. Oczka, zamykanie talonu.
+
+
+==============================================
+F. LEWY + UKŁADY
+==============================================
+
+ * Remik lewowy [mix-remik-lewowy]: 2-4 os, 32k, szybka, K, S+. Lewa decyduje, kto którą kartę bierze do układów.
+ * Machiavelli + lewy [mix-machiavelli-lewy]: 2-4 os, 52-104k, średnia, K, S+ C+. Zwycięzca lewy przebudowuje stół.
+ * Pikieta [mix-pikieta]: 2 os, 32k, długa, K. Wymiana, deklaracje, lewy bez atu.
+ * Bezik / Pinochle [mix-bezik-pinochle]: 2 os, 64k / 48k, średnia, K. Meldunki po lewach.
+ * Skitgubbe [mix-skitgubbe]: 2-4 os, 52k, szybka, K. Dwie fazy: lewy, pozbywanie.
+ * Kasyno / Scopa [mix-kasyno-scopa]: 2-4 os, 40-52k, szybka, K, S+. Zbieranie ze stołu, pamięć.
+
+
+==============================================
+G. UKŁADOWE
+==============================================
+
+ * Machiavelli [uk-machiavelli]: 1-5 os, 104k (S, C: 52k), średnia, K, S*, C*. Przebudowa stołu.
+ * Remik z rynkiem [uk-remik-rynek]: 1-5 os, 52-104k, średnia, K, S+. Odkryte 5 kart zamiast ślepego dobierania.
+ * Conquian [uk-conquian]: 2-3 os, 40k, szybka, K. Wymuszanie.
+ * Gin [uk-gin]: 2 os, 52k, średnia, K. Pukanie.
+ * Kanasta, odchudzona [uk-kanasta]: 2-4 os, 104-108k, średnia, K, C+ S+. Siódemki tych samych rang.
+
+
+==============================================
+H. WSPINACZKOWE, POJEDYNKI, LICYTACJA W CIEMNO
+==============================================
+
+ * Haggis [wsp-haggis]: 2-3 os, 52k (2 os: 36 + figury), średnia, K. Kombinacje, bomby, zakłady.
+ * Tichu [wsp-tichu]: 4 os (3), 56k, długa, K w parach. Kombinacje, zakład o pierwsze wyjście.
+ * Big Two [wsp-big-two]: 2-4 os, 52k, szybka, K.
+ * Cuttle [inne-cuttle]: 2 os, 52k, szybka, K. Każda karta: punkty albo działanie.
+ * Duel 52 [inne-duel-52]: 2 os (1, 3, 4), 52k, średnia, K S. Tory, akcje, moce.
+ * GOPS [inne-gops]: 2-3 os, 52k, szybka, K. W CIEMNO, bez losu.
+
+
+==============================================
+I. KOOP / KLIMAT
+==============================================
+
+ * Regicide [tt-regicide]: 1-4 os, 52k + jokery, średnia, C S. Nie lewowa: bicie figur sumą kart.
+ * 8 Zamków, The Emissary, For Northwood!, The Crew: zob. D.
+ * Półbrydż koop, Spades koop, Ninety-Nine koop, Machiavelli koop: zob. B, C, G.
+
+
+==============================================
+J. SOLO NIELEWOWE
+==============================================
+
+ * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S, K+. Budowanie talii.
+ * Gridcannon [solo-gridcannon]: 1 os, 54k, szybka, S. Siatka 3x3.
+ * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. Klimat, sekwencje.
+ * Area 52 [solo-area-52]: 1 os, 52k, szybka, S. Klimat, obrona.
+ * Scoundrel [solo-scoundrel]: 1 os, 44k, szybka, S. Klimat, dużo losu.
+ * Pasjanse otwarte [solo-pasjanse-otwarte]: FreeCell, Baker's Game, Eight Off, Bisley. 1 os, 52k, S. Bez ukrytych kart.
+
+
+==============================================
+K. PODŁUG TALII
+==============================================
+
+ * 20-24: Schnapsen, Oneonta, Euchre Solitaire, półbrydż 24k.
+ * 32: półbrydż i rozszerzenia, skaty, Slim Tricks, Remik lewowy, pikieta.
+ * 36-43: Ninety-Nine, Conquian (40), Scopa (40), The Crew (40 z dwóch talii), 500 (43), Wizard 2 os (36).
+ * 52: pozostałe.
+ * Dwie talie: Machiavelli K, kanasta, bezik, Wizard 3-6, The Crew (zadania).
+
+
+==============================================
+L. CZEGO NIE MA
+==============================================
+
+ * Odradzane przeze mnie: Follow-the-Suit, Durak, Cribbage, Klaberjass, Jo-Jotte, Belote, Schafkopf.
+ * Bez dostępnych zasad: Lonely Hearts, Optrita: Lines, pełne Slam!, reszta Isaludo, wartości kart Gorusa.
+ * Brydż pełny (4 os): podręczniki w _ref/brydz.
+
+
+==============================================
+M. DO POŁĄCZENIA (propozycja)
+==============================================
+
+Teraz każda gra ma osobny plik, poza grupami: solo lewowe krótkie, pasjanse otwarte, pary pokrewnych (Bezik/Pinochle, Kasyno/Scopa). Jeśli scalać, to: The Emissary + For Northwood!; GOPS, Conquian i Gin zostają krótkie; Card Capture + Gridcannon + Scoundrel + Area 52 + Peasant's Revolt razem jako "solo nielewowe". Klimat/koop proponuję w jednym zeszycie: Regicide, 8 Zamków, The Emissary, For Northwood!, The Crew.

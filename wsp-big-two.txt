@@ -1,0 +1,22 @@
+Big Two (Wielka dwójka)
+4 os (też 2-3), talia 52, 10 min na rozdanie. Wspinaczkowa, najprostsza z dobrych.
+Wg https://www.pagat.com/climbing/bigtwo.html
+
+
+Zasady
+
+ * Starszeństwo: 2 najwyższa, potem A K ... 3. Kolory przy remisie: pik > kier > trefl > karo.
+ * Po 13. Zaczyna ten, kto ma 3♦, i musi ją zagrać (sama albo w kombinacji).
+ * Kombinacje: pojedyncza, para, trójka, piątka. Piątki rosnąco: strit, kolor, full, czwórka + karta, poker. Strit liczy 2 nisko, więc najwyższy to A K Q J 10.
+ * Bijesz tyloma kartami wyżej albo pas (pas nie zamyka drogi w tej lewie). Wszyscy pas: wychodzi ostatni, który zagrał.
+ * Pierwszy bez kart wygrywa. Reszta: po 1 karnym za kartę, po 2 przy 10-12, po 3 przy 13.
+
+Warianty
+
+ * 3 os: po 17, ostatnia karta dla tego, kto ma 3♦ (sprawdź u siebie, umowy są różne). 2 os: po 17, reszta nie gra; zaczyna najniższa karta.
+ * Rozdanie sprawiedliwe: 4 rozdania w różnych układach foteli, suma.
+ * Karne bez progów: 1 za kartę.
+
+Inne tryby: solo, koop - nie ma.
+
+Podpowiedzi: każde "odzyskanie wyjścia" planuj (dwójki i asy); piątki wygrywa się wyjściem, nie biciem; liczba kart przeciwnika w końcówce decyduje, czym wychodzić (zostaje mu jedna - wychodź parami).

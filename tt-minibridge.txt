@@ -1,0 +1,49 @@
+MiniBridge (Minibrydż)
+4 os w parach (baza), też 1-3 os. Talia 52, 10 min na rozdanie. Brydż bez licytacji: most do brydża.
+Wg https://en.wikipedia.org/wiki/Minibridge. Solo: mój pomysł, sprawdzony symulatorem.
+
+
+Baza
+
+ * Po 13 kart. Każdy liczy i ogłasza punkty honorowe: A 4, K 3, Q 2, J 1 (razem 40).
+ * Rozgrywa para, która ma więcej (20:20 - nowe rozdanie). Rozgrywający: ten z pary, kto ma więcej; drugi to dziadek i odkrywa rękę.
+ * Rozgrywający ogląda dziadka i wybiera: atu albo BA, oraz wysokość: częściówka (7 lew) albo dograna (BA 9, kier i pik 10, trefl i karo 11). Wolno też szlem (12) i szlem wielki (13).
+ * Wychodzi (wistuje) gracz po lewej od rozgrywającego. Rozgrywający gra obiema rękami. Zwykłe lewy.
+
+Punkty
+
+ * Za lewę ponad 6: trefl, karo 20; kier, pik 30; BA 30 (pierwsza 40).
+ * Premia: częściówka 50, dograna 300, szlem dodatkowo 500, wielki 1000. (Jeśli punkty za lewy nie dają dogranej, dogranej się nie zgłasza.)
+ * Wpadka: przeciwnicy 50 za każdą brakującą.
+
+Prosta pomoc
+
+ * 25+ punktów na obu rękach: dograna. 20-24: częściówka. 33+: pomyśl o szlemie.
+ * 8+ kart kier lub pik razem: ten kolor atu. Inaczej BA.
+
+Bez liczenia (pomysł)
+
+ * Punktacja półbrydża: rozgrywający deklaruje K = 7-13; dokładnie 2 x K, nadróbki K i po 2 dla obrońców, wpadka 4 za lewę. Znika tabela, zostaje wycena.
+
+
+Warianty
+
+ * Dziadek podaje najpierw tylko rozkład (ile w kolorach); kartę odkrywa po wiście. Bliżej brydża.
+ * Krótko: 32 karty (7-A), po 8. Częściówka 5, dograna 6 (BA) albo 7 (kolor) lew. Punkty jak w półbrydżu. (pomysł)
+ * 3 os: czwartą rękę dostaje ten, kto ma najwięcej punktów; odkrywa ją po ogłoszeniu punktów trzech graczy i wybiera kontrakt. Pozostali to obrona.
+ * 2 os: cztery ręce, każdy ma dwie naprzeciwległe, siedzicie pod kątem. Obie swoje oglądasz; rozgrywa strona z większą liczbą punktów. Po wiście wszystkie dziadki odkryte.
+
+
+Solo i koop (pomysł, sprawdzony)
+
+ * Cztery ręce. Obejrzyj S i N, policz punkty; jeśli macie mniej niż 20, zamień się miejscami z E-W (zakryte, obejrzyj tamte). Grasz więc zawsze mocniejszą parą. 20:20 - rozdaj jeszcze raz.
+ * E i W: każda w 4 kolumnach (4-3-3-3), wierzchnie odkryte zanim wybierzesz kontrakt.
+ * Wybierz atu i wysokość. Wistuje automa po twojej lewej.
+ * Automa zawsze chce lewę, gra wg półbrydża (sekcja 2): wychodzi najwyższym atu, bez atu najwyższą; dokłada najniższą, która bije, albo najniższą; lewa partnera - najniższą. PODMIANKA.
+ * 8 rozdań, suma punktów: brąz 1200, srebro 1800, złoto 2300.
+ * Koop 2 os: jeden rozgrywa, drugi prowadzi dziadka; naradzacie się przy wyborze kontraktu, potem bez słów. Na zmianę.
+
+Skąd te liczby (sim/reszta.js): mocny średnio 283 pkt na rozdanie, mediana ośmiu 2280 (co czwarta seria ponad 2600); zachłanny 187 i 1490. Szlemów w symulacji nie było. Koop i 2-3 os niesprawdzone.
+
+
+Dalej: z kolegami po kilku wieczorach zwykła licytacja. Solo z licytacją: tt-solo-bridge-CUSTOM.txt, boty bez znaczonej talii: tt-bridge-for-one.txt.

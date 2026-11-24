@@ -1,0 +1,41 @@
+Schnapsen (i 66)
+2 os, talia 20 (A 10 K Q J; w 66: 24, z dziewiątkami), 5 min na rozdanie. Lewowa na oczka, z dobieraniem i zamykaniem talonu.
+Wg https://www.pagat.com/marriage/schnaps.html
+
+
+Zasady (Schnapsen)
+
+ * Starszeństwo i oczka: A 11, 10 10, K 4, Q 3, J 2. Razem 120. Cel rozdania: 66 oczek.
+ * Po 5 kart. Następna odkryta pod stosem = atu. Reszta talonu zakryta na niej.
+ * Wychodzi nierozdający. Dopóki talon otwarty: bez obowiązku koloru. Kto wziął, dobiera pierwszy i wychodzi.
+ * Kto ma J atu, przed swoim wyjściem może wymienić go na odkryte atu (póki talon otwarty).
+ * Para K+Q: przy wyjściu pokazujesz i wychodzisz jedną z nich: 20 oczek, w atu 40. Liczą się dopiero, gdy weźmiesz choć jedną lewę.
+ * ZAMKNIĘCIE: przed swoim wyjściem, z 5 kartami na ręce, odwróć odkryte atu na wierzch talonu. Nikt nie dobiera; od teraz ścisłe reguły. Zobowiązujesz się dojść do 66.
+ * Talon pusty albo zamknięty: obowiązek koloru, bicia i przebijania.
+ * Oczka liczysz w pamięci. Masz 66? Mówisz po wziętej lewie albo po meldunku.
+
+Punkty (gra do 7)
+
+ * Doszedłeś: 1; przeciwnik poniżej 33: 2; bez lewy: 3.
+ * Fałszywe "66" albo zamknięcie bez dojścia: przeciwnik 2 (3, gdy nie miał lewy).
+ * Po zamknięciu liczy się stan przeciwnika z chwili zamknięcia.
+ * Nikt nie doszedł, talon pusty: ostatnia lewa wygrywa, 1.
+
+66 (różnice): 24 karty, po 6; po zamknięciu nie ma meldunków; ostatnia lewa przy pustym talonie to 10 oczek.
+
+
+Pod twoje kryteria (pomysł)
+
+ * Bez meldunków, bez oczek: liczą się tylko asy i dziesiątki (jest ich 8): kto weźmie 5, wygrywa; 4:4 rozstrzyga ostatnia lewa. Zostaje sedno: kiedy zamknąć.
+ * Oczka zapisywać wolno: z 8-latkiem tak.
+
+Inne tryby
+
+ * 3-4 os: są osobne odmiany (Dreierschnapsen, Bauernschnapsen); tu pominięte.
+ * Solo / koop: nie pasuje. Cała gra to czytanie drugiego człowieka.
+
+Podpowiedzi
+
+ * Zamykaj, gdy z twoich pięciu kart w ścisłej grze policzysz 66 (albo prawie), a przeciwnik może jeszcze dobrać lepsze.
+ * Trzymaj K lub Q, póki druga jest w talonie. Nie oddawaj dziesiątek pod asy; w otwartej fazie wychodź kartami, których przeciwnik nie chce bić.
+ * Pamiętaj oczka i atu: przy pięciu ostatnich kartach talonu wiesz prawie wszystko.

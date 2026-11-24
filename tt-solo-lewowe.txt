@@ -1,5 +1,5 @@
-Solo lewowe: ściąga z _ref/tt+solo
-Skróty zasad gier, do których odsyła _notes.txt. The Emissary i For Northwood! są w _notes.txt, brydż solo w tt-solo-bridge-CUSTOM.txt, Regicide w tt-regicide.txt.
+Solo lewowe: krótkie
+Pięć małych gier solo, każda na kilka minut. Wizard solo jest w tt-oh-hell.txt; The Emissary, For Northwood! i 8 Zamków mają własne pliki; brydż solo: tt-solo-bridge-CUSTOM.txt, tt-bridge-for-one.txt.
 Wspólne: zwykłe lewy (obowiązek koloru, bez obowiązku bicia), chyba że napisano inaczej.
 
 
@@ -9,6 +9,7 @@ Oneonta Whist (R. Hutnik, 1993)
  * Zapowiadasz 1-9 lew albo null o wartości 1-9 (zero lew). Zakryta ręka zawsze wychodzi wierzchnią kartą.
  * Dokładnie: + zapowiedź. Za mało: - zapowiedź. Za dużo: zapowiedź minus 1 za każdą nadróbkę (ostrzej: 0). Null: + lub - wartość.
  * Wariant E. Allarda: 9 rozdań; zapowiedź dokładna + tyle, nadróbka -1, wpadka - cała zapowiedź; null +10, nieudany: lewy - 10. Wygrana: ponad 30.
+ * 2+ os (wg autora): bez zakrytej ręki, każdy zapowiada, gra do uzgodnionej liczby punktów; ręce po co najmniej 7, w razie potrzeby dokładasz 9, 8...
 
 
 Gongor Whist (P.D. Magnus)
@@ -19,15 +20,7 @@ Gongor Whist (P.D. Magnus)
  * Trafiona zapowiedź: grasz dalej. Potem AFT HAND: drugie rozdanie z reszty talii, bez tasowania i bez zmiany stosu asów. Następnie tasujesz wszystko.
  * Wygrana: 4 pary rozdań = wszystkie zapowiedzi 0-7. Jedno pudło: przegrana.
  * Na 32 karty [pomysł]: 4 asy osobno jako atuty, 28 pozostałych = dokładnie 4 x 7, czyli rozdanie i aft hand bez reszty.
-
-
-Wizard 2 os (i solo)
-
- * 36 kart: 4 kolory 1-8, 2 czarodziejów, 2 błaznów (np. A-8, K jako czarodzieje, Q jako błazny, po 2). Po 11, trzecia ręka martwa; z 3 reszty odkryj atu.
- * Zapowiadasz 0-11, trafić dokładnie: 20 + 10 za lewę; pudło: -10 za każdą różnicę.
- * Martwa ręka: zawsze 3 karty odkryte, gra druga w lewie. Kartę wybiera zwycięzca poprzedniej lewy; on też wychodzi.
- * 8 pik wolno zagrać zawsze; lewa z nią nie liczy się nikomu.
- * Solo: 3 ręce po 11. Automa zawsze wychodzi wierzchnią kartą, ty prowadzisz martwą rękę. Automa i martwa: 10 za lewę, bez zapowiedzi. Wygrywasz, gdy masz najwięcej (trudniej: więcej niż oboje razem).
+ * Koop 2 os [pomysł, niesprawdzone]: ręce po 7, zakryta ręka wychodzi, obaj odpowiadacie (lewa wasza, gdy bije choć jeden), wspólne zapowiedzi, jedno pudło na grę wolno.
 
 
 Euchre Solitaire (N. Bumppo)
@@ -44,6 +37,9 @@ Gorus Maximus solo - sam mechanizm
  * 3 kolory po 10 kart; ty 10, reszta = zakryty stos. Lewa: stos - ty - stos (stos zawsze wychodzi). Pierwsza karta rundy wyznacza atu.
  * WYZWANIE: wolno nie dokładać do koloru, jeśli rangą równasz ostatnią zagraną kartę; jej kolor staje się wtedy atu, od zaraz i na następne lewy. Stos też tak zmienia atu.
  * Punktują wybrane karty (dodatnio i ujemnie; 8 = -4, musisz wziąć choć jedną). Runda 1 pkt, do 3. Pełne wartości kart są tylko na ilustracjach w PDF w _ref.
+ * Na zwykłej talii [pomysł]: 3 kolory A-10; liczą się lewy (cel 6 z 10), bez oczek. Samo wyzwanie wystarczy na zabawę.
 
 
-Solitaire Bridge i źródła do brydża solo: streszczone w tt-solo-bridge-CUSTOM.txt; pełne teksty w _ref/tt+solo/tt-solo-bridge.txt
+Solitaire Bridge (S. Rogers)
+
+ * Talia 52 + 2 jokery. Bierzesz 7 zakrytych, z 13 odkrytych wybierasz 6 (joker obowiązkowo); razem 13. Reszta to talon-przeciwnik. Pełne zasady: https://www.pagat.com/invented/solitaire_bridge.html; moje streszczenie wersji na talię znaczoną: tt-solo-bridge-CUSTOM.txt, tekst w _ref/tt+solo/tt-solo-bridge.txt.

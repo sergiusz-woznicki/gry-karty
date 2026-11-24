@@ -1,0 +1,33 @@
+Haggis (Sean Ross)
+2 os na jednej talii (3 os z dodatkowymi kartami), 30-40 min. Wspinaczkowa: pozbywasz się kart kombinacjami.
+Wg https://rulespal.com/haggis/rulebook
+
+
+2 os
+
+ * Talia: 2-10 w czterech kolorach (36). Każdy dodatkowo J, Q, K odkryte przed sobą (należą do ręki, razem 17). 8 kart zakrytych na bok: haggis. Po 14 na rękę.
+ * Zakład: przed swoją pierwszą zagraną kartą wolno założyć, że wyjdziesz pierwszy: 5, 15 albo 30.
+ * Wychodzisz kombinacją; przeciwnik bije taką samą (typ i liczba kart), tylko wyższą, albo bombą, albo pasuje. Pas kończy lewę; zwycięzca bierze karty i wychodzi.
+
+Kombinacje
+
+ * Pojedyncza.
+ * Grupa: 2+ kart tej samej rangi.
+ * Ciąg: 3+ kolejne w jednym kolorze.
+ * Schody: 2+ kolejne grupy w tych samych kolorach (4♥4♣5♥5♣).
+ * J, Q, K: pojedynczo albo jako dzika zamiast niższej od siebie, byle obok choć jednej zwykłej karty.
+
+Bomby (od najsłabszej): 3-5-7-9 w czterech kolorach; J-Q; J-K; Q-K; J-Q-K; 3-5-7-9 w jednym kolorze. Lewę wygraną bombą bierze do punktów PRZECIWNIK (wychodzi ten, kto zbombił).
+
+Koniec rozdania: ktoś pozbył się kart
+
+ * On: 5 za każdą kartę na ręce przeciwnika, a te karty i haggis zabiera do swoich lew.
+ * Obaj: 3, 5, 7, 9 po 1; J 2, Q 3, K 5. (Prościej: 1 za każdą wziętą kartę.)
+ * Zakład: udany - sobie, nieudany - przeciwnikowi.
+ * Do 250. Następne rozdanie zaczyna ten, kto ma mniej.
+
+3 os: 45 kart (5 kolorów po 2-10) i 9 figur; po 14, haggis 3. Lewa kończy się po dwóch pasach z rzędu; gra się do wyjścia drugiego. Na jednej talii (pomysł): 36 kart, po 11, haggis 3, figury jak zwykle.
+
+Inne tryby: 4 os - Tichu. Solo / koop: nie ma, sens gry to tempo przeciwnika.
+
+Podpowiedzi: figury rozdzielaj oszczędnie, często każda to jedno odzyskanie wyjścia; zanim wyjdziesz długą kombinacją, policz, czy dojdziesz z reszty; bomba oddaje karty, więc używaj jej po wyjście, nie po punkty.

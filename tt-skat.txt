@@ -1,0 +1,27 @@
+Skat
+3 os, talia 32 (7-A). Lewowa na oczka: jeden przeciw dwóm, po licytacji. Wersja skrócona, żeby dało się zagrać.
+Wg https://www.pagat.com/schafk/skat.html
+
+Uwaga: najlepsza gra trójosobowa wg wielu, ale pełna oczek i mnożenia. Na dole wersja odchudzona.
+
+Zasady
+
+ * Po 10 kart, 2 w skacie. Wychodzi lewy sąsiad rozdającego.
+ * Atuty: walety ♣ ♠ ♥ ♦ (najwyższe), potem kolor atu A 10 K Q 9 8 7. Poza atu A 10 K Q 9 8 7. Grand: atu tylko walety. Null: bez atu, A K Q J 10 9 8 7, cel: zero lew.
+ * Oczka: A 11, 10 10, K 4, Q 3, J 2 (120). Samotny wygrywa, gdy ma 61+ (skat liczy się jemu).
+ * Licytacja: liczby. Drugi pyta pierwszego ("18?" "tak"), aż ktoś spasuje; zwycięzcę pyta trzeci. Wygrywający może wziąć skat i odłożyć 2 karty albo grać z ręki; potem nazywa grę.
+ * Wartość gry = baza x mnożnik. Bazy: ♦ 9, ♥ 10, ♠ 11, ♣ 12, Grand 24. Mnożnik: 1 + liczba szczytów (kolejnych najwyższych atutów od J♣, które masz albo których ci brak) + 1 za rękę + 1 za 90+ oczek + 1 za wszystkie lewy. Null 23 (z ręki 35, odkryty 46, odkryty z ręki 59).
+ * Wygrana: + wartość; przegrana albo wartość poniżej licytacji: -2 x.
+
+Odchudzony (pomysł)
+
+ * Bez oczek: samotny musi wziąć co najmniej 6 z 10 lew; kolejność atutów jak wyżej.
+ * Licytacja jak w półbrydżu: 6-10, trefl < karo < kier < pik < Grand; Null między 8 a 9. Zwycięzca bierze skat, odkłada 2.
+ * Punktacja półbrydża; obaj obrońcy dostają punkty obrońcy. Null: 15 albo 10 dla obrońców.
+
+Inne tryby
+
+ * 2 os: tt-skat-oficerski.txt. 4 os: rozdający pauzuje.
+ * Solo: dwie automy-obrończynie w kolumnach wg półbrydża, zawsze grasz samotnego; niesprawdzone.
+
+Podpowiedzi: graj z 5+ atutami (walety liczone) i asem z boku; jako obrońca nie wychodź w kolor, w którym samotny może zrzucić; partnerowi dorzucaj pełne karty (A, 10), gdy jego lewa pewna.

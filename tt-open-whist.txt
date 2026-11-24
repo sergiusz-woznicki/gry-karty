@@ -1,0 +1,55 @@
+Open Whist / Open Bridge (Sid Sackson, 1985)
+1-4 os, talia 52, 20-30 min. Lewowa bez ukrytych kart: cały los w rozdaniu.
+Wg https://www.pagat.com/docs/OpenWhist.pdf. Solo i koop: mój pomysł, sprawdzony symulatorem.
+
+
+Układ
+
+ * Cztery ręce po 13. Każdą wykładasz odkrytą, po jednej karcie, bez przekładania, w kolumny 1 - 2 - 3 - 4 - 3 kart, na zakładkę.
+ * Grać wolno tylko kartą z wierzchu kolumny (całą odsłoniętą), czyli najwyżej pięć do wyboru.
+ * Atu: kolor pojedynczej karty rozdającego (tej z kolumny 1).
+
+
+Gra
+
+ * Wychodzi ręka po lewej od rozdającego. Zwykłe lewy; obowiązek koloru dotyczy tylko kart z wierzchu. Zagrana karta odsłania następną - dostępna od razu w następnej lewie.
+ * Ręce naprzeciw siebie to para. 1 pkt za każdą lewę powyżej 6. Gra do 7 pkt.
+
+Tryby podstawowe
+
+ * 4 os: para na parę.
+ * 2 os: siedzicie pod kątem prostym, każdy prowadzi swoją rękę i przeciwległą. (Najlepsze.)
+ * 3 os: po 17 kart, ostatnia wyznacza atu i nie gra; kolumny 1-2-3-4-5-2. Każdy sobie, 1 pkt za lewę ponad 5, do 7.
+
+Open Bridge
+
+ * To samo z licytacją, wszystkie ręce widoczne. Kontrakt jak w brydżu (albo punktacja półbrydża: dokładnie 2 x K, nadróbki K i po 2 dla przeciwnika, wpadka 4 za lewę; próg 7).
+ * 3 os: kto wygra licytację, dostaje czwartą rękę jako dziadka.
+
+
+Solo i koop (pomysł, sprawdzony)
+
+ * Wy: ręce N i S. Solo prowadzisz obie, koop 2 os po jednej. Automa: E i W.
+ * Rozdający po kolei, wszystkie cztery ręce.
+ * Automa wychodzi: najniższą kartą BEZPIECZNĄ, czyli taką, której żadna ręka przeciwna nie może teraz pobić (ani w kolorze, ani atutem - patrz karty z wierzchu). Nie ma takiej: najniższą nie-atu. "Najniższa": atu liczą się za najwyższe.
+ * Automa dokłada: gdy lewa na razie jest jej pary albo nie ma czym bić - najniższą legalną; inaczej najniższą, która bije.
+ * Remis: kolumna z lewej (twojej).
+ * Cel na rozdanie: łatwy 7 lew, normalny 8, trudny 9, mistrz 10. Albo seria 5 rozdań, zliczasz zdobyte poziomy.
+
+ * Koop: wszystko widać, więc naradzajcie się do woli. Dla wprawnych: bez rozmów, każdy rządzi swoją ręką.
+ * Z 8-latkiem: najlepsza lewowa na naukę, można razem palcem pokazać, "co się odsłoni".
+
+
+Warianty (pomysły)
+
+ * 32 karty (7-A): kolumny 1-2-3-2, próg 4 lewy. 10 minut.
+ * Półotwarta: trzecia kolumna od lewej zakryta poza wierzchem. Odrobina niepewności.
+
+
+Podpowiedzi
+
+ * Zanim zagrasz, sprawdź dwie rzeczy: co odsłaniasz sobie i czego nie chcesz odsłonić. Zakopany singel to renons, póki leży.
+ * Atu na wierzchu warto trzymać, póki przeciwnik ma co bić; zakopane wysokie atu odkopuj przed końcem.
+ * Krótkie kolumny (1 i 2) opróżniaj świadomie: mniej wierzchów = mniej wyboru i łatwiej o przymus.
+
+Skąd te liczby (sim/whist.js; gracz liczący o dwie karty w przód / zachłanny): 7+ lew 83 / 50%, 8+ 73 / 32%, 9+ 52 / 18%, 10+ 34 / 9%.

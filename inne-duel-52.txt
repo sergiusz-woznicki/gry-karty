@@ -1,0 +1,25 @@
+Duel 52
+2 os (też solo, 3, 2x2), talia 52, 15-40 min. Bitwa na trzech torach, każda ranga ma moc.
+Wg https://rulespal.com/duel-52/rulebook
+
+Zasady
+
+ * Trzy tory. Każdemu po jednej zakrytej karcie bazowej na tor, po 5 na rękę. 10 kart z talii odpada (szybko 16, długo 0).
+ * Tura: dobierz 1, potem dokładnie 3 akcje z czterech (pierwszy gracz w pierwszej turze: 2):
+   Zagraj kartę zakrytą na tor (swoją wolno oglądać). Odkryj swoją zakrytą (moc działa, może atakować). Atakuj: 1 obrażenie karcie na tym torze, każda karta raz na turę. Para: dwie odkryte tej samej rangi na torze łączą się i atakują razem za 2 (jednej karcie, nie dzieli się).
+ * Każda karta ma 2 życia (przekręcona = ranna).
+ * Bazowe ruszają dopiero, gdy talia się skończy; wtedy są jak zwykłe, tylko nieoglądane.
+ * Tor wygrywasz, gdy zabijesz tam wszystkie karty przeciwnika i już nie może dołożyć. Dwa tory: wygrana.
+
+Moce
+
+ * 2: dobierz i odrzuć.   3: zabita zakryta wraca odkryta.   4: podejrzyj zakrytą.   5: odkryj wszystkie swoje zakryte na torze.   6: karty wroga na torze nie atakują i nie odkrywają się przez turę (9 odporne).   7: ulecz całą swoją stronę.   8: (stała) kto ją atakuje, dostaje 1.   9: (stała) ignoruje 6, 8, cios 10; waletowi zadaje 2.   10: (stała) atak rani dwie karty (nie obok J, nie 9 z drugą).   J: (stała) 3 życia, najpierw trzeba zabić jego.   Q: przenieś swoją kartę z innego toru na jej tor.   K: jeszcze raz działają moce twoich odkrytych na torze (nie stałe, nie K).   A: +1 akcja, w pierwszej turze atakuje dwa razy.
+
+Tryby
+
+ * Solo (wg zasad): grasz obie strony najlepiej, jak umiesz; wybierz rękę, która twoim zdaniem wygra. 3 i 4 wtedy leczą się o 1, gdy zabiją.
+ * 3 os: cztery trójkąty, bez baz, po 6, nic nie odpada; wygrywa, kto po skończeniu talii opanuje dwa trójkąty.
+ * 2x2: po 6, jeden zestaw torów, partnerzy naprzeciw; każdy gra po kolei.
+ * Koop: nie ma.
+
+Podpowiedzi: nie pchaj wszystkiego na jeden tor (5 jest mocne, ale odsłania plan); waleta lecz siódemką; królową trzymaj na koniec, gdy bazy ożyją.

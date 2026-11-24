@@ -1,0 +1,24 @@
+Kasyno i Scopa (i Scopone)
+2-4 os. Zbieranie kart ze stołu, dużo pamięci, łatwe dla 8-latka; dodawanie w małych liczbach.
+Wg https://www.pagat.com/fishing/scopa.html i casino.html
+
+
+Scopa (2 os, 40 kart: bez 8, 9, 10; J 8, Q 9, K 10)
+
+ * Po 3 na rękę, 4 odkryte na stół. Grasz kartę: równą jednej na stole albo sumie kilku - zabierasz (pojedyncza ma pierwszeństwo); inaczej zostaje na stole. Po trzech kartach następne 3.
+ * Zbicie wszystkiego ze stołu: scopa, 1 punkt (nie ostatnią kartą rozdania).
+ * Koniec: najwięcej kart 1, najwięcej karo 1, 7♦ 1, "primiera" 1 (najlepsza po jednej w kolorze: 7 = 21, 6 = 18, A = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12, figury 10). Do 11.
+ * Pod twoje kryteria: pomiń primierę (arytmetyka). Scopa, karty, karo, 7♦.
+ * Scopone (4 os w parach): wszystkie karty rozdane na początku, po 10 (bez stołu) albo po 9 i 4 na stole. Mniej losu, więcej pamięci.
+ * 3 os: po 3, każdy sobie.
+
+Kasyno (2-4 os, 52)
+
+ * Po 4 karty i 4 na stole. Figura zabiera jedną figurę tej samej rangi. Karty A-10 biorą równe i sumy. Wolno budować: dołóż kartę do kart ze stołu i zapowiedz sumę, jeśli masz na ręce kartę, która ją weźmie (np. 3 na 5 "buduję 8").
+ * Punkty: najwięcej kart 3, najwięcej pik 1, 10♦ 2, 2♠ 1, każdy as 1. Do 21 (krótko: 11).
+
+Inne tryby
+
+ * Solo [pomysł, niesprawdzone]: talia odkrywa po jednej karcie na stół między twoimi; gracz 2 to automa biorąca, co może najwięcej, inaczej kładąca najwyższą z dwóch odkrytych kart. Koop: nie ma.
+
+Podpowiedzi: nie zostawiaj przeciwnikowi sum 7 i 10; pamiętaj siódemki i dwójki; zostawiaj na stole sumę większą niż jego największa możliwa karta.

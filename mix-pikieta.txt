@@ -1,0 +1,31 @@
+Pikieta (Piquet)
+2 os, talia 32 (7-A), 6 rozdań (partia), 40 min. Klasyk: wymiana, deklaracje z ręki i lewy bez atu.
+Wg https://www.pagat.com/notrump/piquet.html
+
+
+Rozdanie
+
+ * Po 12, talon 8. Nierozdający (starszy) wymienia 1-5, rozdający do tego, co zostało (zwykle 3). Odrzucone każdy ma przy sobie.
+ * Bez figur na ręce (carte blanche): 10.
+
+Deklaracje (starszy pierwszy, tylko najlepszy w kategorii; "dobre", "niedobre" lub "równe")
+
+ * Kolor: najwięcej kart w jednym kolorze: tyle punktów.
+ * Sekwens w kolorze: 3 karty 3, 4 - 4, 5 - 15, 6 - 16, 7 - 17, 8 - 18.
+ * Grupa (10 i wyżej): trójka 3, czwórka 14.
+ * Kto wygra kategorię, liczy też swoje pozostałe sekwensy albo grupy.
+ * Remis: kolor wg wartości kart, sekwens wg najwyższej, grupy wg rangi; dokładny remis: nikomu.
+
+Premie
+
+ * Repik (30 z samych deklaracji, gdy przeciwnik nie ma nic): +60. Pik (30 w deklaracjach i grze, zanim drugi coś zdobędzie): +30 (tylko starszy).
+
+Lewy: bez atu, obowiązek koloru. 1 za każde wyjście, 1 za wzięcie lewy z wyjścia przeciwnika, 1 za ostatnią. Więcej lew: 10; wszystkie 12: 40.
+
+Partia: 6 rozdań na zmianę. Przegrany ma ponad 100: wygrany dostaje różnicę + 100; mniej niż 100: suma + 100 ("rubikon").
+
+Pod twoje kryteria (pomysł): bez piku, repiku i rubikonu; wynik = suma punktów w 6 rozdaniach. Deklaracje zostają, bo one są decyzją przy wymianie; ale 2/3 wyniku to rozdanie. Głównie źródło mechanizmów: wymiana przed grą, deklaracja jednej najlepszej rzeczy.
+
+Inne tryby: 3-4 os istnieją odmiany historyczne; solo, koop nie ma.
+
+Podpowiedzi: starszy wymienia prawie zawsze 5, zachowując najdłuższy kolor i szansę na grupę; młodszy pilnuje zatrzymania (Q-x-x) w najdłuższym kolorze przeciwnika; nie pokazuj niczego, co i tak nie wygra kategorii.

@@ -1,0 +1,294 @@
+TEORIA KARCIANYCH
+Strategia i taktyka: najpierw zasady wspólne, potem rodziny gier, potem półbrydż i rekomendowane. Na końcu: co robią mechaniki i skąd się bierze los.
+
+Znaki: [S] wyszło z symulatora (sim/); [L] policzone; bez znaku: wiedza ogólna albo rozumowanie.
+Pomysł na poziomy (zasada ogólna, zasada rodziny, zasada jednej gry) za F. Pingaudem, pagat.com/strategy.html.
+
+ 1. Siedem zasad, które działają prawie wszędzie
+ 2. Lewowe
+ 3. Lewowe z dokładną zapowiedzią
+ 4. Układowe
+ 5. Wspinaczkowe, pojedynki, licytacja w ciemno
+ 6. Półbrydż
+ 7. Rekomendowane
+ 8. Mechaniki: co zmieniają
+ 9. Los i umiejętność
+ 10. Jak uczyć (8-latek)
+ 11. Ściąga do wymyślania gier
+
+
+==============================================
+1. SIEDEM ZASAD, KTÓRE DZIAŁAJĄ PRAWIE WSZĘDZIE
+==============================================
+
+ 1. Wybór jest walutą. Zagranie, które zostawia ci więcej możliwości, jest lepsze od równie dobrego, które je zamyka. I odwrotnie: zabieraj wybór przeciwnikowi. (Pingaud nazywa to mobilnością.) Renons w lewowych, otwarty ciąg w remiku, puste pole w FreeCellu, odzyskanie wyjścia w Haggis: to jedno i to samo.
+ 2. Licz to, co zeszło. Nie wszystko: najpierw jeden kolor (atu) albo jedną rangę, potem drugą. Połowa przewagi mocnego gracza to pamięć dwóch rzeczy naraz.
+ 3. Płać najmniej. Wygrywaj najniższą kartą, która wystarcza; przegrywaj najniższą w ogóle. Wyjątek: gdy następny gracz jeszcze może przebić.
+ 4. Brak działania to też informacja. Pas, nieprzebita lewa, niewzięta z rynku karta mówią tyle, co zagranie.
+ 5. Graj pod wynik, nie pod lewę. Zanim zagrasz, zapytaj, co ci daje ta lewa przy tej punktacji. Czasem najlepiej ją oddać.
+ 6. Średnia klasa jest najgorsza. Karty pewne w górę i pewne w dół mają cenę; środek (9, 10, J) to niepewność. Pozbywaj się go wcześnie, póki nie kosztuje.
+ 7. Ryzyko zależy od stanu. Prowadząc, zmniejszaj rozrzut; przegrywając, zwiększaj. To samo zagranie może być dobre i złe.
+
+
+==============================================
+2. LEWOWE
+==============================================
+
+Zanim zagrasz pierwszą kartę
+
+ * Policz lewy pewne (A, K przy asie, szczyt atutów), potem prawdopodobne (K bez asa, Q w trójce, przebitki). Plan rób z tego, czego brakuje do celu.
+ * Określ, skąd ma przyjść brakująca lewa: z długości (wyrobić kolor), z figury (impas), z przebitki, z wciśnięcia przeciwnikowi wyjścia.
+
+Wyjście
+
+ * Bez planu wychodź w kolor, w którym nic nie tracisz: długi, bez pustej figury (nie spod K, nie spod A w atu).
+ * Z sekwensem figur (K Q J) wychodź najwyższą. Spod samotnej figury nie wychodź.
+ * Wyjście w kolor, którego przeciwnik nie ma, daje mu przebitkę albo zrzutkę: rób to tylko, gdy chcesz mu zabrać atuty.
+ * Atuty wyciągaj, gdy masz ich przewagę i boczne pewniaki do ochrony. Nie wyciągaj, gdy sam żyjesz z przebitek.
+ * [S] W półbrydżu mocny rozgrywający w czasie walki tylko w 3 przypadkach na 10 wychodził atutem. Częściej niskim bocznym (39%) albo bocznym asem / królem (24%).
+
+Dokładanie
+
+ * Ostatni w lewie: bij najtaniej albo oddaj najniższą. Nie ma innych pomysłów.
+ * W grze na 2 osoby dokładający jest zawsze ostatni, więc jedyne pytanie: brać czy oddać, a nie czym. Figurę trzymaj tam, gdzie niższa karta przeciwnika musi jeszcze wyjść.
+ * Nie zawsze bij. [S] Mocny obrońca, mogąc pobić w kolorze, nie bił w 22% przypadków, a mogąc przebić atutem, nie przebijał w 40%. Trzyma figurę nad kartą, która jeszcze wyjdzie.
+ * Przebitka krótkim atu w ręce, która ma ich mało: dobra. Przebitka długim atutem: często tylko zamienia lewę na lewę.
+
+Zrzutki
+
+ * Zrzucaj z koloru, w którym nie masz szans, zostawiając zabezpieczenie: K z jedną małą i Q z dwiema to lewa, sam K lub Q-x to nie.
+ * Renons to wolność: pozbywaj się krótkiego koloru, gdy masz atuty.
+
+Wspólnie z partnerem
+
+ * Pierwsza karta partnera coś mówi; nie bij partnera, którego lewa jest pewna.
+ * Oddaj lewę temu z was, kto ma gdzie iść dalej.
+
+Końcówka
+
+ * Trzy lewy przed końcem policz ręce przeciwników. W dwuosobowych przy 4 kartach na ręce zwykle wiesz prawie wszystko.
+ * Wpuść przeciwnika do wyjścia: kto musi wyjść z dwóch złych kolorów, oddaje lewę.
+
+
+==============================================
+3. LEWOWE Z DOKŁADNĄ ZAPOWIEDZIĄ
+==============================================
+
+(Ninety-Nine, Oh Hell, Dwie tajemnice, The Emissary, Drabina, 8 Zamków)
+
+ * Wartość karty to jej jednoznaczność. A i 2 są warte tyle samo, dziewiątka nic.
+ * Zapowiadaj z pewnych, resztę reguluj zrzutkami. Przy równych szansach wybierz tę liczbę, na którą masz więcej sposobów dojścia.
+ * Zostaw sobie regulator: średnią kartę, atut o niewielkiej sile, renons. Regulator trzyma się na koniec.
+ * Nadmiar lew oddawaj wcześnie, gdy inni jeszcze chcą brać. Pod koniec wszyscy mają za dużo.
+ * Patrz na sumę zapowiedzi: powyżej liczby lew walka, poniżej wciskanie.
+ * Wyjście niską kartą jest bronią; wyjście asem to najczęściej strata regulatora.
+
+
+==============================================
+4. UKŁADOWE
+==============================================
+
+ * Trzymaj otwarte ciągi z dwóch stron (5 6), nie z jednej (K A). Środkowe rangi łączą się najłatwiej, skrajne najrzadziej.
+ * Para rangi ma do 2 sposobów uzupełnienia, sąsiednie w kolorze też 2, z dziurą (5 7) tylko 1.
+ * Zmieniaj plan, gdy karty się kończą: policz, ile potrzebnych jeszcze żyje. Martwa karta na ręce to twój przeciwnik, nie zapas.
+ * Odrzucaj to, czego przeciwnik nie zbiera (patrz, co bierze), a najpierw najwyższe luźne, jeśli na końcu płaci się za rękę.
+ * Nie wykładaj tego, co pomoże innym, póki możesz jeszcze dobrać coś lepszego; wykładaj, gdy inni są blisko końca.
+ * Tempo: każda tura bez dołożenia karty jest stratą. W Machiavelli przebudowa, która dokłada jedną kartę, bywa warta więcej niż nowy układ.
+ * Ślepe dobieranie to los: im mniej go w grze (rynek, odkryte karty), tym więcej decydują plany. Dlatego Remik z rynkiem.
+ * Dokładanie do cudzych: zostaw sobie karty, które pasują do dwóch istniejących układów.
+
+
+==============================================
+5. WSPINACZKOWE, POJEDYNKI, LICYTACJA W CIEMNO
+==============================================
+
+ * Wspinaczkowe: policz, ile razy stracisz wyjście, zanim zejdzie ręka; każda kombinacja, której nikt nie bije, to jedno odzyskanie. Krótka ręka z jedną mocną kartą wygrywa z długą średnią. Bomby trzymaj na odzyskanie wyjścia.
+ * Pojedynki (Cuttle, Duel 52): przewaga liczby kart na ręce wygrywa dłuższe gry; działaj wtedy, gdy przeciwnik musi reagować, nie wtedy, gdy możesz.
+ * Licytacja w ciemno (GOPS, Przetarg): nie ma idealnej oferty. Mieszaj: co jakiś czas licytuj inaczej, niż wynika z wyceny. Przeciwnik, którego da się przewidzieć, przegrywa.
+
+
+==============================================
+6. PÓŁBRYDŻ
+==============================================
+
+Wszystkie liczby: 2 os, 32 karty po 8, 8 odkrytych w puli, nowa punktacja.
+
+
+6a. Wycena ręki
+
+Reguła na 10 sekund (z najdłuższym kolorem jako atu) [S]:
+
+ * 1 + pół za każdy atut
+ * + pół za A i za K atutowe (Q atutowa: ćwierć)
+ * + 1 za każdego asa bocznego, 2/3 za króla, 1/3 za damę
+ * + 1 za renons, 1/3 za singla
+ * Błąd takiej wyceny to ok. 1,1 lewy; nie ufaj ułamkom.
+
+   Przykład: A K 10 8 pik, A 9 kier, K 7 karo, bez trefli. 1 + 2 + 1 + 1 + 2/3 + 1 = 6,7. Licytuj 6.
+
+ * Ile bierze rozgrywający w zależności od liczby atutów (średnia) [S]: 2 atuty 4,0; 3 - 4,8; 4 - 5,7; 5 - 6,2; 6 - 6,8.
+ * BA: 1,2 + 1,2 za asa, 0,75 za króla, 0,55 za damę, 0,3 za waleta. Dokładność gorsza (błąd 1,8) i średnio niżej niż z atu (4,1 wobec 5,1). BA bierz z asami w kilku kolorach, nie z długością.
+ * Asa atutowego nie przeceniaj: razem z samym atutem wart 1,06, mniej więcej tyle co boczny as (0,90). Liczy się długość.
+
+
+6b. Wysokość kontraktu
+
+Jeśli znasz swoją średnią liczbę lew (wycena), netto punktów przy kontrakcie 4 / 5 / 6 / 7 / 8, rozrzut 1,3 [L]:
+
+ * średnia 4,5: 1,4 / 0,2 / -4,2 / -9,2 / -13,8 - licytuj 4
+ * 5,0: 1,5 / 1,7 / -1,4 / -6,6 / -11,6 - 4 lub 5
+ * 5,5: 1,0 / 2,6 / 0,9 / -3,7 / -9,0 - 5
+ * 6,0: 0,1 / 2,7 / 2,7 / -0,9 / -6,1 - 5 lub 6
+ * 6,5: -0,7 / 2,2 / 3,6 / 1,8 / -2,6 - 6
+ * 7,0: -1,6 / 1,5 / 3,9 / 3,9 / 1,1 - 6 lub 7
+ * 7,5: -2,4 / 0,8 / 3,7 / 5,2 / 4,7 - 7
+
+Wnioski
+
+ * Zaokrąglaj średnią w dół.
+ * [S] Za nisko o 1 kosztuje mało (2,7 zamiast 3,4 pkt), za wysoko o 1 dużo (0,3), o 2 katastrofalnie (-6,5). 4 pkt za brakującą lewę bolą przeciwnika bardziej niż utracone 2.
+ * Ale: kontrakt to też odebranie go przeciwnikowi. Jeśli jego kontrakt da mu dużo, przebij nawet o jeden za wysoko: strata 4 zamiast jego 10.
+ * [S] Licytuj odważnie na poziomie 4-5. Ostrożny gracz z początku wygrywa z odważnym tylko 22-26% partii; wartość oddawania licytacji jest mniejsza, niż się zdaje.
+ * Przed licytacją spójrz na odkrytą ósemkę: figury, których nie ma tam ani u ciebie, są po połowie u niego i w zakrytej puli. Kolor, którego dużo leży w puli, jest u obu krótki: słaby na atu, dobry na przebitki.
+
+
+6c. Wiedza o kartach [L]
+
+ * Pula odkryta: 16 kart nie widzisz, 8 u przeciwnika. Każdą brakującą kartę ma z szansą 1/2. Brakuje ci w kolorze: 1 karta - ma renons z szansą 50%; 2 - 23%; 3 - 10%; 4 - 4%.
+ * Pula zakryta: 24 nie widzisz. Kartę ma z szansą 1/3. Brakuje 2 - renons 43%; 3 - 28%; 4 - 17%; 5 - 10%.
+ * Wychodząc w kolor, w którym brakuje 3-4 kart, prawie zawsze przeciwnik musi dołożyć. W kolor, w którym brakuje 1-2, licz się z przebitką.
+
+
+6d. Rozgrywający
+
+ * Cel: dokładnie K. Po wykonaniu oddawaj, i to od razu. [S] Mocny po wykonaniu wychodził niską kartą w 7 przypadkach na 10.
+ * Wcześniej licz swoje lewy i zastanów się, której karty się pozbyć później. Najlepsze na styk: zostawić sobie niskie w kilku kolorach.
+ * Nie wyciągaj atutów odruchowo. Wyciągaj, gdy masz 4+ i boczne pewniaki. Atut to też regulator.
+ * Gdy brak 1 lewy do K przy dwóch kartach: graj na pewną, nie na nadróbki; nadróbka warta jest dla przeciwnika 2, wpadka 4.
+
+
+6e. Obrońca
+
+Dwa plany: obalić (4 za lewę) albo wcisnąć (2 za nadróbkę i połowa premii rozgrywającego).
+
+ * Wybierz plan po pierwszych dwóch lewach. Do obalenia trzeba 9 - K lew. Brakuje ci do tego jednej, a masz skąd ją wziąć: walcz. Brakuje dwóch: wciskaj.
+ * Wciskanie: pozbądź się figur, zanim rozgrywający zrobi swoje, a niskie karty zostaw na koniec; gdy ma już K, wychodź niskimi w kolory, w których musi brać. [S] Mocny obrońca po wykonaniu kontraktu wychodził niską boczną w 68% (mała próba, 37 wyjść).
+ * Nie bij wcześnie: zatrzymaj figurę nad wyjściem, które się jeszcze powtórzy.
+ * Atut trzymaj na pewniak przeciwnika, nie na jego blotkę.
+
+
+6f. Granie z automą
+
+ * Automa zawsze bierze, jeśli może (poza wciskaniem), i nigdy nie blefuje. Bierze też to, co warto by było oddać: wychodź blotką w kolor, w którym na wierzchu ma tylko figurę, a ją wydasz.
+ * Wychodzi najwyższym atu: gdy ona jest przy wyjściu, jej atuty szybko schodzą same. Zachowaj wtedy długość w atu na koniec.
+ * PODMIANKA: jedna widoczna karta w kolorze to naprawdę karta albo to, co pod nią, jeśli lepsze i w tym kolorze. Przy dwóch kartach koloru na wierzchu zgadujesz mniej.
+ * Licytacja: jej SIŁĘ widzisz, więc wiesz dokładnie, do jakiej wysokości pójdzie. Niezależnie od SIŁY może raz odkryć piątą kolumnę. Przebijaj wprost ponad jej próg albo wcale.
+ * Piąta kolumna daje jej w kolorze +1 (karta w kolorze albo figura) lub +2 (figura w kolorze), a często nic.
+ * [S] Bez podmianki wygrywasz o 20-30 punktów proc. częściej, więc jeśli automa wydaje się za trudna, wyłącz najpierw ją.
+
+
+6g. Rozszerzenia
+
+ * Drabina: 4 na początku łatwe, na końcu trudne; licz, czego przeciwnik jeszcze potrzebuje, i blokuj go (przebij, nawet jeśli tobie ten szczebel nic nie daje). Otwarcie 5 zabiera mu 4.
+ * Przetarg: kładź o 1 niżej niż wycena, gdy przeciwnik zwykle kładzie wyżej; przy remisach decyduje otwierający, więc otwierając, możesz być skromniejszy.
+ * Dwie tajemnice: zapowiedz 4 bez wyraźnej ręki; 2-3, gdy przeciwnik prawie na pewno nie zbierze twoich wszystkich; licz z zagrań, jaką ma zapowiedź (kto chce oddać po czterech lewach, ten ma mniej).
+ * Połówki: zapamiętaj najpierw wszystkie asy i atuty.
+ * Dziadek: kto nie ma krótkiego koloru, nie licytuje wysoko; dziadek wzmacnia długość, nie wymienia braków.
+
+
+==============================================
+7. REKOMENDOWANE
+==============================================
+
+German Whist. Faza 1 to wybór kart, nie lew. Bierz, gdy odkryta jest atutem lub figurą, i oddaj, gdy przeciętna. Oddając, oddawaj blotką w kolorze wyjścia: nic nie kosztuje, a zakryta karta jest średnio lepsza od słabej odkrytej. Faza 2: policz atuty i długość koloru; jeśli widziałeś, które karty brał przeciwnik, znasz jego rękę. [S] Z automą, która bije się o wszystko, wygrywa się o 5-20 punktów proc. częściej niż z tą, która wybiera; dotyczy to i ludzi.
+
+Open Whist. Wszystko widać, więc tylko dwie myśli: co odsłonisz sobie i czego nie odsłonisz przeciwnikowi. Krótkie kolumny opróżniaj świadomie; zakopana karta w kolorze chroni przed przymusem. [S] Głębokość myślenia: kto patrzy o dwie karty w przód, bierze o dwie lewy więcej niż ten, kto gra zachłannie (8,4 wobec 6,3).
+
+Regicide. Piki od razu (działają aż do śmierci wroga), kiery zanim karczma się wyczerpie. Trafiaj dokładnie: 10 (walet) z koloru to najlepsza karta. Licz, ile kart płacisz razem, a nie ile zabijasz.
+
+8 Zamków. Trójki i czwórki na słabe ręce. Nie bierz szóstki bez długiego koloru w jej atu. [S] Na styk trafia się cele 3-5 mniej więcej tak samo (45-47%), szóstkę rzadziej (33%). Moce zostaw na ostatnie dwa zamki, kiedy nie ma już wyboru.
+
+The Emissary, For Northwood! Najpierw ustal, ile kart jesteś w stanie na pewno wygrać i na pewno przegrać; cel wybierz tak, by leżał między nimi. Środek rzędu (4-5) na początek. Doradców zużywaj pod koniec wizyty jako korektę o 1-2 wygrane. [S] Bez doradców cele 2-4 udają się najczęściej (ok. 45-50%), 7-8 prawie nigdy.
+
+Spades. Wycena: as i król (w krótszym kolorze) po lewie, dama w trójce pół, pik od czwartego, krótkość z atutami. Zapowiadaj mniej niż suma nadziei; null tylko z rękami bez figur. Kiedy para ma swój kontrakt, obniżaj: nadróbki zbierają się do -100.
+
+MiniBridge. Najpierw licz lewy pewne na obu rękach; dopiero potem ile brakuje. BA przy wyrównanych kolorach, atu przy 8 kartach wspólnych. Dograna, gdy punktów 25+. [S] Solo z automą mocny gracz wpada w 5 na 150 rozdań, zachłanny w 34; dograną robią w 71 i 55.
+
+Ninety-Nine. W razie wątpliwości zapowiadaj 3. Odkładaj środkowe (9, 10, J), zatrzymaj skrajne. Trefle i kiery krążą pełniej niż kara i piki (bo rzadziej są odkładane). [S] Solo: automa trafia w 30%, słaby gracz w 42, mocny w 69.
+
+Machiavelli. Szukaj układów, których skraje są do ruszenia (czwórki, ciągi 4+). Trzymaj pary i sąsiadów. Solo i koop: wykładaj wszystko, co się da (solver tak robi) [S]; w kompet opłaca się czasem zatrzymać dwie karty na następną przebudowę.
+
+
+==============================================
+8. MECHANIKI: CO ZMIENIAJĄ
+==============================================
+
+ * Obowiązek koloru. Robi pamięć i dedukcję: renons jest informacją. Bez obowiązku gra robi się swobodniejsza i mniej logiczna (Faza 1 Schnapsena). Obowiązek bicia (nie ma go tutaj) zabiera wybór.
+ * Atu. Daje drugi wymiar wartości (kolor) i równoważy długość z figurami. Stałe atu (Spades) = mniej decyzji, szybka nauka. Wybierane = licytacja ma treść. Zmieniane w trakcie (Gongor) = planowanie na zapas. BA = więcej wagi figur, mniej pracy.
+ * Pula nierozdana. Niewiadoma, która robi licytację ciekawą. Odkryta częściowo: niepewność zostaje, ślepy los maleje. [S] W półbrydżu odkrycie połowy puli przy starej punktacji podniosło wygrane mocnego z początkującym z 72 do 80%, a razem z nową punktacją do 91%.
+ * Dobieranie po lewie (German Whist, Schnapsen). Przenosi ciężar na ocenę wartości kart. Zmniejsza dedukcję w fazie 1, zwiększa w fazie 2.
+ * Dziadek. Zwiększa informację jawną i robi asymetrię 2 na 1. Im wcześniej widoczny, tym mniej losu i tym ostrzejsza licytacja.
+ * Licytacja o kontrakt (przebijanie): silna ręka decyduje, słaba nie ma głosu. Zapowiedź każdego: wszyscy grają o swoje. W ciemno: nie masz informacji, masz blef.
+ * Punktacja "dokładnie" zamiast "co najmniej". Odwraca wartość nadróbki z nagrody w karę; słaba ręka ma plan. To największa zmiana na rzecz umiejętności w półbrydżu [S].
+ * Kara za wpadkę. Zbyt mała: wszyscy przebijają, zbyt duża: nikt nie licytuje. Dobrze: stała za lewę, nie za kontrakt. [S] Drabina bez kary trwa ponad 30 rozdań zamiast 6.
+ * Oczka na kartach. Wprowadzają drugi wynik i liczenie; dają znaczenie kartom, którymi i tak się wygrywa. Wolno wyciąć; gra zwykle zostaje.
+ * Meldunki. Wynik z szczęścia rozdania, chyba że wymagają poświęcenia w grze (Schnapsen: para tylko z wyjścia).
+ * Partner. Największe źródło umiejętności, bo przekazujesz informację zagraniami (a dziadek ją pokazuje).
+ * Ręce odkryte / półodkryte. Los spada, myślenie rośnie, a gra zwalnia. Dobre na rozdanie, męczące na wieczór.
+ * Seria. [S] Ten sam mocny gracz przeciw odważnemu wygrywa 6 rozdań w 83%, 8 w 87%, 12 w 91%. Granica między "losowe" a "umiejętnościowe" to zwykle liczba rozdań.
+ * Rewanż tych samych rozdań (Fotorewanż) kasuje los rozdania najskuteczniej ze wszystkich, bez zmiany reguł.
+
+
+==============================================
+9. LOS I UMIEJĘTNOŚĆ
+==============================================
+
+Jak mierzyć
+
+ * Ile wygrywa mocny z początkującym? (90% = gra umiejętności w tej długości.)
+ * Jak wynik zależy od siły kart (korelacja)? 0 = losuje się to, co robicie; 0,6 = gra rozdania.
+ * Ile rozdań trzeba, żeby mocny wygrał w 90% partii?
+
+Wyniki [S] (mocny - początkujący, przy jednej partii do 50 pkt; korelacja siły kart z wynikiem)
+
+ * Półbrydż (pula odkryta): mocny - odważny początkujący 91%, mocny - ostrożny 99%; korelacja 0,36-0,42.
+ * Ten sam z zakrytą pulą, mocny - ostrożny: 98%, ale przewaga na rozdanie mniejsza (0,55 zamiast 0,65 odchylenia).
+ * Przetarg 91%; Drabina 86%; Drabina ostro 97%; Drabina w ciemno ok. 70%; Dwie tajemnice 85% (korelacja 0,13-0,2, najmniejsza).
+ * Dziadek odkryty: mocny - początkujący 95%, dwaj mocni: korelacja ok. 0,5 (siła ręki liczy się mocno, bo dziadek ją wzmacnia).
+ * Stara punktacja: 72%. Tu właśnie los i siła rozdania rządziły.
+
+Co rozcieńcza los (od najtańszego do najdroższego)
+
+ 1. Gracie więcej rozdań.
+ 2. Zamienicie strony przy tych samych kartach.
+ 3. Odkryjecie część kart.
+ 4. Zmniejszycie premię za dobre rozdanie.
+ 5. Wprowadzicie dokładną zapowiedź albo drugi plan dla słabej ręki.
+ 6. Zmienicie licytację na wspólną (koop).
+
+
+==============================================
+10. JAK UCZYĆ (8-LATEK)
+==============================================
+
+ 1. Wygrywanie lewy najniższą kartą, która wystarcza. German Whist, faza 2.
+ 2. "Co on ma?": które kolory przeciwnik przestał dokładać. Odkryte lewy.
+ 3. Cel zamiast lewy: Open Whist, potem półbrydż z najniższym kontraktem.
+ 4. Wycena ręki na palcach: 1 + pół za atut + as.
+ 5. Licytacja w ciemno (Przetarg), potem prawdziwa.
+ 6. Plan B: wciskanie nadróbek. To jest właśnie Półbrydż.
+
+Zawsze: zła decyzja z dobrym wynikiem to nadal zła decyzja; dobrą z pechem chwalić.
+
+
+==============================================
+11. ŚCIĄGA DO WYMYŚLANIA GIER
+==============================================
+
+ * Zapytaj: jaka jest decyzja w każdej turze? Jeśli "dobierz i zobacz", gra jest o losie.
+ * Każda reguła musi dodawać wybór albo informację. Jeśli tylko zmienia liczby, skreśl.
+ * Sprawdź: czy słaba ręka ma co robić? Czy prowadzący ma powód ryzykować?
+ * Ile rzeczy trzeba pamiętać? Więcej niż dwie naraz to koniec zabawy.
+ * Mała talia = szybko, dużo pewności. Duża = planowanie, ale rozcieńczone decyzje.
+ * Koop lepiej sprawdzać na odsetku wygranych, kompet na zrównoważeniu pierwszego gracza (wąż zamiast naprzemiennego wyboru).
+ * Test końcowy: czy po trzech partiach chce się mówić o zagraniach, czy o kartach?

@@ -1,0 +1,27 @@
+Skitgubbe
+3 os (też 2-4), talia 52, 15 min. Dwie fazy: najpierw zbierasz rękę lewami, potem się jej pozbywasz. Przegrywa ostatni z kartami.
+Wg https://www.pagat.com/beating/skitgubbe.html
+
+
+Faza 1
+
+ * Po 3 karty, reszta talon. Lewa dwukartowa: jeden wychodzi, sąsiad z lewej dokłada; starsza ranga bierze (kolory bez znaczenia, as najwyższy). Wychodzi dalej zwycięzca, zawsze z następnym po lewej.
+ * Po każdej zagranej karcie dobierasz do 3. Zamiast z ręki wolno zagrać wierzch talonu (trzeba go zagrać).
+ * Remis: karty zostają, oboje dobierają, ten sam gracz wychodzi ponownie; kto wygra, bierze wszystko. Nie musisz bić: słabą kartę lepiej oddać i dać lewę komu innemu.
+ * Ostatnia karta talonu wyznacza atu; kto ją dociągnie, trzyma ją zakrytą.
+ * Talon pusty: gracie do końca kart; reszty na rękach zostają na fazę 2.
+
+Faza 2 (dostajesz wszystko, co zebrałeś)
+
+ * Wychodzi ten, kto ma kartę atu. Po kolei: pobij ostatnią kartę (wyższą w kolorze albo atutem) lub weź ją na rękę. Wziąłeś: następny bije kartę pod spodem.
+ * Gdy lewa liczy tyle kart, ilu graczy jej zaczęło, odpada; wychodzi ten, kto zagrał ostatni. Lewa wyczerpana braniem: wychodzi następny gracz.
+ * Bez kart: wypadasz z gry (dobrze). Ostatni z kartami: skitgubbe.
+
+Warianty
+
+ * Dwie albo trzy karty tej samej rangi naraz w fazie 1 (wszyscy grają do każdej lewy; 2-6 os).
+ * 2 os: 52 karty, faza 1 jak wyżej; atu po fazie 1 od zaraz. (Przy dwojgu rozstrzyga łatwo pamięć.)
+
+Inne tryby: solo, koop nie ma. Z 8-latkiem tak: prosto i śmiesznie.
+
+Podpowiedzi: zbieraj wysokie atu i dziesiątki+, ale nie cały śmietnik (karta niska w fazie 2 to kara); pamiętaj, co kto wziął; w fazie 2 bij najniższą bijącą, atuty trzymaj na karty, których nie przebijesz.

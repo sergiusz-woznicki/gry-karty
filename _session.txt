@@ -11,6 +11,7 @@ Spis:
  3. Co wyciągnąć z _ref
  4. Jaka nazwa
  5. Półbrydż
+ 6. Poprawki półbrydża, zasady wszystkich gier, teoria (24.11.2026)
 
 
 ==============================================
@@ -159,3 +160,55 @@ Proponuję "Na styk" z podtytułem "półbrydż na 32 karty", plik tt-na-styk.tx
 Gotowe: gra nazywa się Półbrydż, z podtytułami Wciskany i Na styk, plik tt-polbrydz.txt. Nazwę zmieniłem też w _notes.txt i sim/README.txt. Historia wyjaśnień jest w _session.txt.
 
 Bez zmian zostały mini-brydz-OLD-dyskusja.txt (zapis starej dyskusji) i .gitignore, który dalej wymienia pliki z _ref po nazwie. Przed git add . warto go zastąpić jedną linią _ref/. Commit zostawiam Tobie.
+
+
+==============================================
+6. POPRAWKI PÓŁBRYDŻA, ZASADY WSZYSTKICH GIER, TEORIA
+==============================================
+
+[24.11.2026. Uwagi do tt-polbrydz.txt (dziadek, tabele, A1/A2, poziomy, kolejność); zasady każdej gry z _notes.txt w osobnych plikach, brakujące tryby, symulator; _spis.txt; tt-polbrydz-ext.txt; _teoria.txt.]
+
+Wszystko gotowe: poprawki w półbrydżu, 42 nowe pliki z zasadami, _spis.txt, tt-polbrydz-ext.txt i _teoria.txt. Przy stole nikt tego jeszcze nie grał. Niczego nie commitowałem.
+
+TT-POLBRYDZ.TXT
+
+ 1. Dziadek: miałeś rację, to była wymiana. Teraz nazywa się Talon. Prawdziwy Dziadek wrócił: 8 odkrytych kart puli to druga ręka, o którą się licytuje, a druga połowa puli zostaje zakryta. Próg 6: w symulacji kontrakty to 6, 7 lub 8, najczęściej 7. Twój pierwotny wariant (zakryta ósemka) jest jako "Dziadek w ciemno".
+ 2. Tabel nie ma, także w tt-regicide.txt.
+ 3. Linia 78: automa ma dwa miejsca, A1 i A2, grające z tych samych kolumn. Lewę bierze konkretne miejsce i ono wychodzi. Jest przykład.
+ 4. Łatwy poziom jest z podmianką (tak był symulowany).
+ 5. Sekcja 3: kolejność taka sama, dopisana.
+
+TT-POLBRYDZ-EXT.TXT
+
+ * Drabina: kontrakty 4, 5, 6 zamiast punktów. Nadróbki dają pół szczebla, a obrońca dostaje pół za każdą lewę wpadki. Bez tej kary gra trwała ponad 30 rozdań, z nią 6-7.
+ * Tajny kontrakt ma dwie wersje. Przetarg: zakryte oferty zamiast licytacji, dobry dla 8-latka. Dwie tajemnice: obaj mają własną zakrytą zapowiedź; tu los rozdania waży najmniej.
+ * Drabina w ciemno łączy obie: licytujesz własnymi szczeblami. Najmniej reguł.
+ * Draft 16: wybór wężem, bo zwykły "na zmianę" faworyzował pierwszego.
+ * Dołożyłem też Fotorewanż.
+
+BRAKUJĄCE TRYBY
+
+Dla każdej gry sprawdziłem, jakie tryby mają sens. Dopisane w grach rekomendowanych przeszły przez symulator i mają progi trudności:
+ * German Whist solo
+ * Open Whist solo i koop
+ * Spades solo i koop
+ * MiniBridge solo
+ * Ninety-Nine solo i koop
+ * Machiavelli solo i koop
+ * 8 Zamków solo i koop
+ * The Emissary koop (tylko bez doradców)
+
+For Northwood! koop korzysta z wyników The Emissary. W Regicide niczego nie brakowało. W 8 Zamkach zmieniłem zasadę: wystarczy "co najmniej tyle lew", bo dokładne trafianie udawało się tylko w ok. 40%. Na styk daje moc.
+
+W _spis.txt gwiazdka oznacza tryb sprawdzony symulatorem, krzyżyk dopisany i niesprawdzony.
+
+_TEORIA.TXT
+
+Zasady wspólne, potem lewowe, układowe, półbrydż (wycena ręki, wysokość kontraktu, wciskanie), rekomendowane, mechaniki i los. Najważniejsze z symulatora: kontrakt o 1 za niski kosztuje mało (2,7 zamiast 3,4 pkt), o 1 za wysoki dużo (0,3), o 2 to katastrofa (-6,5).
+
+CO WYMAGA TWOJEJ UWAGI
+
+ * Bez zasad: Lonely Hearts, Optrita, pełne Slam! i reszta Isaludo. Nie znalazłem ich.
+ * Bezik oraz The Crew we dwoje spisałem z wiedzy ogólnej. Resztę ze stron autorów, pagat, rulespal, Wikipedii, BGG lub _ref; pomysły własne są oznaczone.
+ * _notes.txt skróciłem: zasady przeniosłem do plików, zostały uwagi i odnośniki.
+ * Skracałem cudze zasady, więc przy sporze przy stole rozstrzyga link z nagłówka pliku.
