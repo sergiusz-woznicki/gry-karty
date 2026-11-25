@@ -1,5 +1,5 @@
 DO ZROBIENIA
-Punkt 1: zapis dosłowny (starsze dzieci). 2: wstępne pomysły do niego. 3: All In: Predictions (zrobione). 4: koop dla żony (zrobione). 5: NA POTEM, redakcja i pdf-y. 6: nazwy do półbrydża.
+Punkt 1: zapis dosłowny (starsze dzieci). 2: wstępne pomysły do niego. 3: All In: Predictions (zrobione). 4: koop dla żony (zrobione). 5: redakcja i pdf-y (zrobione, czeka druk). 6: nazwy do półbrydża (zrobione). Katalogi: gry, info, pdf, sim.
 
 
 1. DECK-BUILDER, ENGINE-BUILDER, BITEWNIAK NA ZWYKŁYCH KARTACH
@@ -225,18 +225,24 @@ Stan (25.11.2026): zrobione, po symulatorze, przed stołem. Spis i obrazki kart:
 Do sprawdzenia przy stole albo do decyzji
 
  * Wszystko przesymulowane, także rozmowy (oko, Włóczykij) i ogród doskonały. Czeka stół.
- * Pomysły na później: "Kapelusz Czarodzieja" (krótka, z 8-latkiem; joker z kapeluszem zamienia karty), "Kometa" (wyścig w stylu wspólnego układania rosnących rzędów), łączenie Muminków w kampanię na rok: wiosna Bukiety, lato Teatr, wakacje Wyspy, jesień Zielnik, zima Słońce.
+ * Pomysły na później: zrobione 25.11.2026. Kapelusz Czarodzieja, Kometa, Rok w Dolinie (kampania z dziewięciu gier), Melodia Włóczykija (taktyczna, cztery postacie, sześć scenariuszy), List w butelce (paragrafowa, 68 paragrafów).
+ * Melodia: w 2 os najtrudniejsze Grań (4) i Kamień pod gwiazdami (6). Jeśli przy stole za trudno: dwie karty zmierzchu więcej.
+ * Lista do ogrania, od góry: Randki, List w butelce, Kapelusz (z 8-latkiem), Melodia scenariusz 1, Słońce wraca, Kometa.
 
 
-5. NA POTEM: SCALENIE I REDAKCJA CAŁOŚCI
+5. SCALENIE I REDAKCJA CAŁOŚCI (25.11.2026, zrobione)
 
- * Redakcja: jeden styl, powtórzenia, pliki do scalenia (propozycja: _spis.txt, sekcja M).
- * PDF 1: półbrydż na jednej kartce A4 złożonej podwójnie, najważniejsze pomoce na okładkach.
- * PDF 2: cała kolekcja, z dobrym spisem i podziałem na kategorie.
- * PDF 3: muminkowe i all-in-one'owe dla żony, dopieszczone wizualnie, jako prezent. Zdjęcia kart z _ref/_foto: do wydruku dla siebie w porządku, do repozytorium raczej nie (cudze ilustracje).
+ * a) pdf/muminki.pdf: gry na talie muminkowe i All In, kolor, 25 stron, na końcu karty pomocy po 8 na A4. Rysunki własne, proste; zdjęć kart nie ma.
+ * b) pdf/gry-zwykle-karty.pdf: wszystko na zwykłe karty, 62 strony: spis z symbolami, dwie strony indeksów, gra na stronę, na końcu skąd liczby.
+ * c) pdf/polbrydz-a4.pdf: półbrydż na jednej kartce, druk dwustronny (krótka krawędź), zgiąć na pół. Na okładkach pomoce.
+ * Zbudowanie od nowa po poprawkach w plikach gier: python pdf/src/muminki.py, zbior.py, polbrydz.py (wymaga Chrome; czcionki muminkowe z internetu).
+ * Nie na jednej stronie: półbrydż (trzy strony, po jednej na tryb), rozszerzenia (dwie), Melodia (zasady i scenariusze), List w butelce (zasady i cztery strony historii).
+ * Ciasno: The Crew (8 pt). Jeśli za drobno: wariant solo 2 na osobną stronę.
+ * Poza pdf: _teoria, _notes, stare wersje.
+ * Zostało: proponowane łączenie plików (_spis.txt, sekcja M), po testach.
 
 
-6. PÓŁBRYDŻ: LUŹNE SKOJARZENIA Z NAZWĄ (nic nie zmieniać)
+6. PÓŁBRYDŻ: LUŹNE SKOJARZENIA Z NAZWĄ (dopisane w nawiasach przy definicjach, 25.11.2026)
 
  * Twoje: automa = półmózg, półmóżdżek, półgłówek; gra = półbrydżyk, półbrydżek.
  * Poziomy automy: półgłówek (łatwy), półmózg (średni), półinteligent (normalny), półbóg (trudny). Pechowiec: półanalfabeta.
@@ -245,3 +251,4 @@ Do sprawdzenia przy stole albo do decyzji
  * Rozmowy w koop: półgębkiem. Singiel: półsierota. Nadróbki: półtora kontraktu.
  * Wersja na 24 karty: półgodzinka. Partia do 25: na pół gwizdka. Rozstrzygające rozdanie: półfinał, bo finału nie ma.
  * Najlepszy podtytuł: "Półbrydż. Gra na poły poważna."
+ * Nieużyte: półbrydżyk, półbrydżek, "na pół gwizdka" (nie ma partii do 25). Blef jest tylko w jednym zdaniu rozszerzeń (półprawda).

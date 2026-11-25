@@ -42,3 +42,5 @@ _ref/_foto/IMG_20261125_073649.jpg
 _ref/_foto/IMG_20261125_073657.jpg
 _ref/_foto/IMG_20261125_073706.jpg
 _ref/_foto/IMG_20261125_073714.jpg
+pdf/src/*.html
+__pycache__/

@@ -1,5 +1,5 @@
 PÓŁBRYDŻ
-Wciskany, Na styk
+Gra na poły poważna. (Wciskany, Na styk)
 
  1. Kompetytywny 2-4 os
  2. Solo / koop 1-3 os (zwykła talia)
@@ -15,13 +15,13 @@ W całym pliku: figura = J Q K A; K = liczba lew w kontrakcie; "strona" = gracz,
 
 Baza: 2 os, talia 32 (7-A, A najstarszy)
 
- * Po 8 kart. Z reszty 8 odkryj na stole (tylko informacja, nie grają), 8 zostaje zakrytych.
- * Gra do 50 pkt (ok. 9 rozdań). Licytację otwierają gracze na zmianę; gra się do końca pary rozdań.
+ * Po 8 kart. Z reszty (pula, "półmisek") 8 odkryj na stole (tylko informacja, nie grają), 8 zostaje zakrytych.
+ * Gra do 50 pkt (ok. 9 rozdań; ostatnie to "półfinał", bo finału nie ma). Licytację otwierają gracze na zmianę; gra się do końca pary rozdań.
 
-Licytacja
+Licytacja ("półsłówka")
 
  * Jak w brydżu, ale liczy się lewy ogółem (4-8), nie nadwyżkę. Starszeństwo: trefl < karo < kier < pik < BA.
- * Po odzywce: koniec, gdy wszyscy pozostali spasują. Same pasy: nowe rozdanie, 0 pkt.
+ * Po odzywce: koniec, gdy wszyscy pozostali spasują (pas: "półpas"). Same pasy ("półpasiec"): nowe rozdanie, 0 pkt.
  * Ostatnia odzywka = kontrakt i atu; jej autor = rozgrywający.
 
 Rozgrywka
@@ -31,7 +31,7 @@ Rozgrywka
 Punktacja (jedna dla wszystkich trybów)
 
  * Dokładnie K lew: rozgrywający 2 x K.
- * Nadróbki: rozgrywający K; przeciwnik 2 za każdą nadróbkę.
+ * Nadróbki ("półtora kontraktu"): rozgrywający K; przeciwnik 2 za każdą nadróbkę.
  * Wpadka: rozgrywający 0; przeciwnik 4 za każdą brakującą lewę.
 
    Kontrakt 5: 5 lew = 10:0; 6 lew = 5:2; 7 lew = 5:4; 4 lewy = 0:4; 3 lewy = 0:8.
@@ -45,7 +45,7 @@ Warianty 2 os
  * Pula całkiem zakryta: szybciej i bardziej losowo.
  * Wymiana: odkryte 4 zamiast 8; przed licytacją każdy może zamienić do 2 kart z ręki na odkryte (na zmianę po 1).
  * Talon: rozgrywający bierze po licytacji 4 zakryte karty z puli i odrzuca 4. Próg 5. (Mocniejsza Wymiana, tylko dla rozgrywającego.)
- * Dziadek: 8 odkrytych kart puli to dziadek, o którego się licytuje. Kto wygra licytację, gra nim jako drugą ręką: widać go cały czas, prowadzi go rozgrywający. W lewie 3 karty: rozgrywający - obrońca - dziadek (po wygranej lewie wychodzi ta ręka, która ją wzięła). Pierwszy wychodzi rozgrywający. Próg 6, skala 6-8. Punktacja bez zmian.
+ * Dziadek ("półdziadek", bo widać go cały czas): 8 odkrytych kart puli to dziadek, o którego się licytuje. Kto wygra licytację, gra nim jako drugą ręką: widać go cały czas, prowadzi go rozgrywający. W lewie 3 karty: rozgrywający - obrońca - dziadek (po wygranej lewie wychodzi ta ręka, która ją wzięła). Pierwszy wychodzi rozgrywający. Próg 6, skala 6-8. Punktacja bez zmian.
    To dwie ręce na jedną, jak "para na 1" przy 3 os, tylko że o drugą rękę trzeba się wylicytować. Druga połowa puli zostaje zakryta, więc obrońca nadal ma tajemnice.
  * Dziadek w ciemno: dziadkiem jest zakryta ósemka, odkrywana dopiero po licytacji; odkryta ósemka nie gra. Próg 6. Więcej ryzyka w licytacji, za to potem obaj wiedzą wszystko (8 odkrytych + 8 dziadka + własne 8, więc i ręka drugiego znana).
  * Trzecia ręka: automa z sekcji 2 gra w lewach jako trzecia, zawsze chce lewę; jej lewy nie liczą się nikomu. Próg 3.
@@ -54,7 +54,7 @@ Warianty 2 os
 
 Inne talie (2 os)
 
- * 24 karty (9-A): po 6, próg 3, odkrytych 6. Błyskawiczna.
+ * 24 karty ("półgodzinka", 9-A): po 6, próg 3, odkrytych 6. Błyskawiczna.
  * 52 karty: po 13, próg 7, odkrytych 13.
 
 3 os (32 karty: po 8, pozostałe 8 odkryte, próg 4)
@@ -72,16 +72,16 @@ Inne talie (2 os)
 2. SOLO / KOOP 1-3 os (zwykła talia)
 ==============================================
 
-Gracze = jedna strona, automa = druga. Reguły, punktacja i cel (50 pkt) jak w sekcji 1, poza tym, co niżej.
+Gracze = jedna strona, automa ("półmóżdżek") = druga. Reguły, punktacja i cel (50 pkt) jak w sekcji 1, poza tym, co niżej.
 
- * Solo: talia 32 (7-A). Ręka 8, automa 16, 8 kart martwych (zakrytych). Kolejność w lewie: G1 - A.
+ * Solo ("półsierota"): talia 32 (7-A). Ręka 8, automa 16, 8 kart martwych (zakrytych, "półka"). Kolejność w lewie: G1 - A.
  * Koop 2 os: talia 32 (7-A). Ręce po 8, automa 16. Kolejność: G1 - A1 - G2 - A2.
  * Koop 3 os: talia 40 (5-A). Ręce po 8, automa 16. Kolejność: G1 - A1 - G2 - A2 - G3.
 
  * W koop automa ma jeden zestaw kolumn, ale dwa miejsca przy stole: A1 (za G1) i A2 (za G2). W każdej lewie dokłada z nich dwa razy, raz z każdego miejsca, gdy przyjdzie jego kolej.
  * Lewę bierze konkretne miejsce i ono wychodzi do następnej; dalej po kolei w prawo po liście (po ostatnim znów G1). Przykład (2 os): lewę wzięła karta zagrana z A2, więc kolejność następnej: A2 - G1 - A1 - G2.
  * Pierwsza lewa: gdy rozgrywa gracz, wychodzi on; gdy rozgrywa automa, wychodzi A1.
- * Koop: o kartach się nie rozmawia; językiem jest licytacja i zagrania.
+ * Koop: o kartach się nie rozmawia (najwyżej "półgębkiem"); językiem jest licytacja i zagrania.
    Wariant łagodny (dziecko, pierwsze partie): po licytacji partner rozgrywającego odkrywa karty, naradzacie się.
 
 Karty automy
@@ -126,11 +126,11 @@ Punkty automy
 
 Poziomy
 
- * Łatwy: z PODMIANKĄ, ale automa punktuje jak gracz (nadróbki jej szkodzą, więc po wykonaniu swojego kontraktu też oddaje lewy).
- * Średni: bez PODMIANKI; punkty automy normalnie.
- * Normalny: z PODMIANKĄ; punkty automy normalnie.
- * Trudny: jak normalny, a automa zaczyna z 10 pkt (potem 15, 20...).
- * Najłatwiejszy (niesprawdzony): jak łatwy i bez PODMIANKI.
+ * Łatwy ("półgłówek"): z PODMIANKĄ, ale automa punktuje jak gracz (nadróbki jej szkodzą, więc po wykonaniu swojego kontraktu też oddaje lewy).
+ * Średni ("półmózg"): bez PODMIANKI; punkty automy normalnie.
+ * Normalny ("półinteligent"): z PODMIANKĄ; punkty automy normalnie.
+ * Trudny ("półbóg"): jak normalny, a automa zaczyna z 10 pkt (potem 15, 20...).
+ * Najłatwiejszy ("półanalfabeta", niesprawdzony): jak łatwy i bez PODMIANKI.
 
 
 ==============================================

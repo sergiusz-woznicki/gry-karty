@@ -1,0 +1,25 @@
+# c) polbrydz na jednej kartce A4 (dwustronnie, zgiac na pol): python polbrydz.py
+import re
+from common import *
+s = '\n' + read('tt-polbrydz')
+q = re.split(r'\n=+\n(\d+)\. ([^\n]+)\n=+\n', s)
+d = {int(q[i]): q[i + 2].strip('\n') for i in range(1, len(q), 3)}
+a = d[1].replace('osobny plik tt-polbrydz-ext.txt', 'zob. duży zbiór')
+front = '''<h1>Półbrydż</h1><p class="sub">Gra na poły poważna.</p><p class="sub2">(Wciskany, Na styk)</p>
+<h3>Skala</h3><p class="big">♣ &lt; ♦ &lt; ♥ &lt; ♠ &lt; BA</p><p>Lewy ogółem, 4-8 (z dziadkiem 6-8).</p>
+<h3>Punkty (K = kontrakt)</h3><table><tr><td>dokładnie</td><td><b>2 × K</b></td><td>przeciwnik 0</td></tr><tr><td>nadróbki</td><td><b>K</b></td><td>przeciwnik 2 za każdą</td></tr><tr><td>wpadka</td><td><b>0</b></td><td>przeciwnik 4 za każdą brakującą</td></tr></table>
+<p>Kontrakt 5: 5 lew = 10:0; 6 = 5:2; 7 = 5:4; 4 = 0:4; 3 = 0:8. Do 50.</p>
+<h3>Progi</h3><table><tr><td>2 os, po 8</td><td>4</td></tr><tr><td>2 os, po 10 (do 60)</td><td>5</td></tr><tr><td>2 os, 24 karty, po 6</td><td>3</td></tr><tr><td>2 os, 52 karty, po 13</td><td>7</td></tr><tr><td>talon, cztery ręce</td><td>5</td></tr><tr><td>dziadek</td><td>6</td></tr><tr><td>trzecia ręka, 4 os 1 na 3</td><td>3</td></tr><tr><td>3 os 1 na 2</td><td>4</td></tr><tr><td>3 os para na 1, 4 os pary</td><td>5</td></tr></table>'''
+back = '''<h2>Automa na jeden rzut oka</h2><h3>Licytacja</h3><p><b>SIŁA koloru</b> = widoczne karty tego koloru + wszystkie widoczne figury.</p><p>Najniższa legalna odzywka kolorowa, gdzie SIŁA ≥ liczba lew. Zawsze otwiera (nic nie pasuje: 4 w najsilniejszym, remis młodszy). Nie może przebić: raz 5. kolumna, potem pas.</p>
+<h3>Lewy</h3><table><tr><th></th><th>chce</th><th>wciska*</th></tr><tr><td>wychodzi</td><td>najwyższe atu, bez atu najwyższa</td><td>najniższa nie-atu</td></tr><tr><td>dokłada</td><td>najniższa bijąca, inaczej najniższa</td><td>najwyższa niebijąca, inaczej najwyższa</td></tr><tr><td>bez koloru</td><td>najniższe bijące atu, inaczej najniższa nie-atu</td><td>jak dokłada</td></tr></table>
+<p>* Gdy rozgrywacie wy i macie już swoje K lew. PODMIANKA: spodnia lepsza i legalna? Gra spodnią. Remis: kolor krótszy w widocznych, potem kolumna z lewej.</p><p>Lewa już automy: najniższa.</p>
+<h3>Punkty automy</h3><p>Jej nadróbki jej nie szkodzą: 2 × K. Wpadka: 4 dla was za każdą.</p>
+<h3>Poziomy</h3><p><b>Łatwy</b> (półgłówek): z podmianką, punktuje jak gracz. <b>Średni</b> (półmózg): bez podmianki. <b>Normalny</b> (półinteligent): z podmianką. <b>Trudny</b> (półbóg): normalny, zaczyna z 10 pkt.</p>
+<h3>Kolejność</h3><p>Solo G - A. Koop 2 os: G1 - A1 - G2 - A2. 3 os: i G3 na końcu. Wychodzi miejsce, które wzięło.</p>
+<h3>Talia znaczona</h3><p>PUŁAP = jej karty w kolorze + wszystkie kropki - X. Solo 4 (łatwiej 5), koop 2 os 11, 3 os 17.</p>'''
+def pan(n, h, c=1, mx=10.5): return '<div class="pan"><div class="fit" style="column-count:%d" data-max="%s" data-min="5.5" data-bal="0" data-name="%s">%s</div></div>' % (c, mx, n, h)
+CSS = '''@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;line-height:1.24;color:#000}.page{width:297mm;height:209.8mm;display:flex;page-break-after:always;overflow:hidden}.pan{width:148.5mm;padding:8mm 8mm;display:flex;min-height:0}.fit{flex:1;min-width:0;min-height:0;overflow:hidden;column-gap:4mm}
+h1{font-size:2.6em;margin:0}.sub{font-size:1.25em;font-style:italic;margin:0}.sub2{margin:0 0 .6em}.big{font-size:1.5em;margin:.1em 0}h2{font-size:1.2em;margin:0 0 .3em;border-bottom:.6pt solid #000}h3{font-size:1em;margin:.6em 0 .12em;break-after:avoid}h3 span{font-weight:400}p{margin:.18em 0}ul{margin:.1em 0;padding-left:1.2em}li{margin:.1em 0}.sub{margin-left:0}li .sub{font-size:1em;font-style:normal;margin-left:.5em}table{border-collapse:collapse;width:100%}td,th{border:.4pt solid #777;padding:.12em .4em;text-align:left;vertical-align:top}i{font-style:normal}'''
+h = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>%s</style></head><body><section class="page">%s%s</section><section class="page">%s%s</section>%s</body></html>' % (CSS, pan('tył', back, 1, 10), pan('okładka', front, 1, 12), pan('kompetytywny', '<h2>Kompetytywny 2-4 os</h2>' + to_html(a), 2, 10), pan('solo/koop', '<h2>Solo i koop 1-3 os (zwykła talia)</h2>' + to_html(d[2]), 2, 10), FIT_JS)
+if __name__ == '__main__':
+    render(h, 'polbrydz-a4')

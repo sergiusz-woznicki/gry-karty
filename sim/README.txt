@@ -23,6 +23,9 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  lancuch.js  Łańcuch                 mgla.js     Mgła
  rozkaz2v2.js  Rozkaz 2 na 2     gabinet2.js  Gabinet snów, gracz planujący i oko
  sasiedzi.js Sąsiedzi                rozkaz.js   Rozkaz
+ kapelusz.js Kapelusz Czarodzieja    kometa.js   Kometa
+ list.js     List w butelce (czyta plik gry)   melodia.js  Melodia Włóczykija
+ rok.js      Rok w Dolinie
  teoria.js, krok.js   dane do _teoria.txt
 
 Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średni, n ostrożny początkujący):
@@ -64,6 +67,10 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node sasiedzi.js 400 MGGG                        Sąsiedzi
  node gabinet2.js 400 2 40 1 9                    Gabinet planujący: graczy, MC, oko (0 1 2), cierpliwość; EL=1 oko na kolejkę
  node bukiety.js 80 5 13 2 1 '{"per":1}'          ogród doskonały
+ node kapelusz.js 1000 2                          Kapelusz: graczy
+ node kometa.js 150 2 '{"hand":5,"lens":[5,5,4,4]}' Kometa
+ node list.js 3000 2                              List w butelce; lights, hand, up, wl, ry
+ node melodia.js 60 2 '{"goal":"back","L":5,"hi":8,"figs":2,"items":3,"fr":3,"maxR":10}'  Melodia: scenariusz 4
  node wyspy.js 120 koop2 X '{"ros":3,"ry":1,"wl":1}'   Wyspy
  node zaciag.js 2000 1315 r                       Zaciąg: priorytety ♣♦♥♠ albo r
  node zaciag.js koop 2000 2 1315 '{"ev":1,"elife":60}'

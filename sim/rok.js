@@ -1,0 +1,4 @@
+// Rok w Dolinie: ile pamiatek z dziewieciu wieczorow. node rok.js (szanse 2 os z symulatorow poszczegolnych gier, poziom normalny)
+const E = require('./engine.js'); E.setSeed(2);
+const P = { mocni: { kap: .95, buk: .72, ran: .97, tea: .84, kom: .52, wys: .63, zie: .51, lis: .74 }, sredni: { kap: .6, buk: .4, ran: .6, tea: .6, kom: .4, wys: .6, zie: .35, lis: .45 } }, Z = { 6: .56, 7: .63, 8: .68, 9: .70 };
+for (const k in P) { const p = P[k], h = {}; let z = 0; const N = 20000; for (let i = 0; i < N; i++) { const g = {}; for (const x in p) g[x] = E.rnd() < p[x]; let n = Object.values(g).filter(x => x).length; const sn = 6 + g.kap + g.zie + g.lis; const w = E.rnd() < Z[sn] * (k === 'mocni' ? 1 : .6); z += w; n += w; h[n] = (h[n] || 0) + 1; } let c = 0; console.log(k, 'slonce', (100 * z / N).toFixed(0) + '%', [9, 8, 7, 6, 5, 4, 3].map(n => { c += h[n] || 0; return n + '+ ' + (100 * c / N).toFixed(0) + '%'; }).join(', ')); }

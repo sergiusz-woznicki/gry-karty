@@ -1,0 +1,48 @@
+ROK W DOLINIE
+Muminki, obie talie. Koop 1-3 os (najlepiej 2), dziewięć wieczorów i epilog. Kampania łącząca pozostałe gry muminkowe. Pomysł własny, szanse policzone z symulacji poszczególnych gier.
+
+W skrócie: gracie po kolei dziewięć gier, jak leci rok. Wygrana daje pamiątkę, pamiątka pomaga później. Zimą okazuje się, ile się uzbierało.
+
+
+Zasady
+
+ * Każda gra na poziomie normalnym, bez zmian w zasadach. Przegraną można powtórzyć raz; druga przegrana: idziecie dalej bez pamiątki.
+ * Pamiątka to wpis w pamiętniku. Daje to, co napisane, raz w podanej grze.
+ * Słoiki: za każdy wieczór (wygrany czy nie) Mamusia daje słoik konfitur. W dowolnej grze wolno zjeść słoik: cofnijcie ostatnią zagraną kartę. Najwyżej jeden na wieczór. Pełne słoiki przydadzą się zimą.
+ * Po każdej grze jedno zdanie do pamiętnika. Piszecie na zmianę.
+
+Kalendarz
+
+ 1. Przedwiośnie, KAPELUSZ CZARODZIEJA. Coś czarnego leżało na wzgórzu i czekało, aż ktoś wstanie pierwszy.
+    Pamiątka CYLINDER: w Słońcu jedna zaspa więcej do przegranej.
+ 2. Wiosna, BUKIETY MAMUSI. Ogród zarósł sam, trzeba mu tylko wytłumaczyć, gdzie co.
+    Pamiątka KONEWKA: w Zielniku na początku trzech towarzyszy zamiast dwóch.
+ 3. Noc świętojańska, RANDKI W DOLINIE (16 serc). Kto zerwie siedem kwiatów, temu się coś przyśni.
+    Pamiątka WIANEK: w Liście jeszcze raz Ryjek.
+ 4. Lato, TEATR (zestaw na jeden wieczór, najwyżej trzy próby). Przyszła woda, a z wodą scena.
+    Pamiątka PROGRAM: w Wyspach Włóczykij dwa razy.
+ 5. Sierpień, KOMETA. Na niebie jest o jedną gwiazdę za dużo.
+    Pamiątka LUNETA: w Zielniku przez dwie wycieczki widać całą ścieżkę.
+ 6. Wakacje, WYSPY TATUSIA (krótko: 5 wysp, wygrana od 4). Tatuś mówi, że to dla zdrowia rodziny.
+    Pamiątka LATARNIA: w Liście jedno światło więcej.
+ 7. Jesień, ZIELNIK PASZCZAKA (6 roślin; w 3 os dwoje gra, trzeci wybiera rośliny). Zanim spadnie śnieg, wszystko musi mieć łacińską nazwę.
+    Pamiątka ZIELNIK: w Słońcu jedna zaspa więcej.
+ 8. Listopad, LIST W BUTELCE, wygrana to zakończenie 64. Czasem coś dopływa.
+    Pamiątka KAGANEK: w Słońcu jedna zaspa więcej. A jeśli macie BUKĘ: w Słońcu Hatifnatowie nic nie gaszą.
+ 9. Zima, SŁOŃCE WRACA. Cztery pełne słoiki można na początku zamienić na jedną zaspę więcej.
+
+Koniec roku: pamiątki (wygrane Słońce to też pamiątka)
+
+ * 8-9: to był rok, o którym Tatuś napisze całą książkę. 6-7: rozdział. 4-5: pół strony, ale czule. 0-3: "lało". Też prawda.
+
+Epilog, następna wiosna: MELODIA WŁÓCZYKIJA, sześć scenariuszy. Za każde dwie pamiątki w jednym wybranym scenariuszu zmierzch o kartę dłuższy. Zanim zaczniecie, przeczytajcie na głos cały pamiętnik.
+
+Krócej: pięć wieczorów 2, 4, 6, 7, 9 (wiosna, lato, wakacje, jesień, zima). Pamiątki tylko te, które się przydają.
+
+Pamiętnik (karta do wydruku w pdf/muminki.pdf): data, gra, kto grał, pamiątka, słoik, jedno zdanie.
+
+
+Skąd te liczby (sim/rok.js; szanse z symulacji gier dla 2 os, bez powtórek i słoików; Wyspy na krótko i gracze średni oszacowani)
+
+ * Gracze mocni: 5+ pamiątek 94%, 6+ 80, 7+ 54, 8+ 24, wszystkie 5. Średni: 4+ 72, 5+ 46, 6+ 23.
+ * Słońce z zerem / jedną / dwiema / trzema dodatkowymi zaspami: 56, 63, 68, 70%.

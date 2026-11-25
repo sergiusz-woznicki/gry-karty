@@ -129,7 +129,7 @@ Przetarg, w którym licytujesz własnymi szczeblami. Najmniej reguł z całego p
 
 2 os, 32 karty. Jedno tasowanie na dwa rozdania: w drugim, jeśli uważałeś, znasz rękę przeciwnika co do karty.
 
- * Pula cała zakryta. Rozdanie 1: po 8, zwykły półbrydż. Wzięte lewy zakryte, bez zaglądania.
+ * Pula cała zakryta. Rozdanie 1: po 8, zwykły półbrydż. Wzięte lewy zakryte ("półka"), bez zaglądania.
  * Rozdanie 2: z pozostałych 16, bez tasowania. Otwiera ten, kto w pierwszym dostał mniej punktów (remis: ten, kto nie otwierał).
  * Liczy się suma obu. Potem tasowanie.
 
@@ -172,7 +172,7 @@ Los kasuje się przez granie tych samych kart dwa razy.
 
  * Drabina + Połówki: dobrze, w drugiej połowie wiadomo, na który szczebel się zbiera.
  * Drabina + Dziadek: tak (6, 7, 8).
- * Dwie tajemnice + Połówki: tak, zapowiedź w drugim rozdaniu z pełną wiedzą jest już pojedynkiem blefu.
+ * Dwie tajemnice + Połówki: tak, zapowiedź w drugim rozdaniu z pełną wiedzą jest już pojedynkiem blefu ("półprawd").
  * Dwie tajemnice + Drabina: nie, obie zastępują punktację.
  * Na początek: 8-latek - Przetarg; potem Drabina bez połówek. Dorośli - Drabina; Dwie tajemnice, gdy drażni los rozdania.
 

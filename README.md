@@ -2,7 +2,7 @@
 
 Zbiór gier na zwykłą talię: własne pomysły, adaptacje i krótkie zasady gier wartych grania. Wszystko po polsku, w zwykłych plikach `.txt`, czytelnych na czytniku i w druku.
 
-Główna gra to **[Półbrydż](tt-polbrydz.txt)** (*Wciskany, Na styk*): licytacja i lewy jak w brydżu, ale na małej talii i bez systemów licytacyjnych. Liczy się trafienie dokładnie w kontrakt, a słaba ręka może wcisnąć przeciwnikowi nadróbki.
+Główna gra to **[Półbrydż](gry/tt-polbrydz.txt)** (*Wciskany, Na styk*): licytacja i lewy jak w brydżu, ale na małej talii i bez systemów licytacyjnych. Liczy się trafienie dokładnie w kontrakt, a słaba ręka może wcisnąć przeciwnikowi nadróbki.
 
 ## Założenia
 
@@ -16,26 +16,28 @@ Główna gra to **[Półbrydż](tt-polbrydz.txt)** (*Wciskany, Na styk*): licyta
 
 | Z kim | W co |
 |---|---|
-| Ośmiolatek | [Półbrydż](tt-polbrydz.txt), [German Whist](tt-german-whist.txt), [Open Whist](tt-open-whist.txt) |
-| Koop i klimat | [Muminki i All In: spis](coop-klimat-karty.txt), [Regicide](tt-regicide.txt), [8 Zamków](tt-zamki.txt), [The Emissary](tt-the-emissary.txt) |
-| Solo | [The Emissary](tt-the-emissary.txt), [Półbrydż z automą](tt-polbrydz.txt), [For Northwood!](tt-for-northwood.txt) |
-| Cztery osoby | [Spades](tt-spades.txt), Półbrydż w parach, [MiniBridge](tt-minibridge.txt) |
-| Trzy osoby | [Ninety-Nine](tt-ninety-nine.txt) |
-| 14-latek, komplet | [Rozkaz](inne-rozkaz.txt), [Łańcuch](inne-lancuch.txt), [Sąsiedzi](inne-sasiedzi.txt), [Zaciąg](inne-zaciag.txt) |
-| Rodzinnie | [Machiavelli](uk-machiavelli.txt) |
+| Ośmiolatek | [Półbrydż](gry/tt-polbrydz.txt), [German Whist](gry/tt-german-whist.txt), [Open Whist](gry/tt-open-whist.txt) |
+| Koop i klimat | [Muminki i All In: spis](gry/coop-klimat-karty.txt), [Regicide](gry/tt-regicide.txt), [8 Zamków](gry/tt-zamki.txt), [The Emissary](gry/tt-the-emissary.txt) |
+| Solo | [The Emissary](gry/tt-the-emissary.txt), [Półbrydż z automą](gry/tt-polbrydz.txt), [For Northwood!](gry/tt-for-northwood.txt) |
+| Cztery osoby | [Spades](gry/tt-spades.txt), Półbrydż w parach, [MiniBridge](gry/tt-minibridge.txt) |
+| Trzy osoby | [Ninety-Nine](gry/tt-ninety-nine.txt) |
+| 14-latek, komplet | [Rozkaz](gry/inne-rozkaz.txt), [Łańcuch](gry/inne-lancuch.txt), [Sąsiedzi](gry/inne-sasiedzi.txt), [Zaciąg](gry/inne-zaciag.txt) |
+| Rodzinnie | [Machiavelli](gry/uk-machiavelli.txt) |
 
-Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](_spis.txt)**.
+Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis, indeksy, gra na stronę), [gry muminkowe i All In](pdf/muminki.pdf) (kolor, karty pomocy), [półbrydż na jednej kartce](pdf/polbrydz-a4.pdf).
+
+Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spis.txt)**.
 
 ## Zawartość
 
 ### Przeglądowe
 
-- [_spis.txt](_spis.txt): wszystkie gry pogrupowane według mechanik i okazji
-- [_teoria.txt](_teoria.txt): strategia i taktyka, wpływ mechanik na los i decyzje
-- [_notes.txt](_notes.txt): notatki, rekomendacje, pomysły na dalej
-- [_session.txt](_session.txt): historia wyjaśnień z pracy nad grami
-- [_links.txt](_links.txt): źródła do przejrzenia
-- [_todo.txt](_todo.txt): do zrobienia
+- [_spis.txt](info/_spis.txt): wszystkie gry pogrupowane według mechanik i okazji
+- [_teoria.txt](info/_teoria.txt): strategia i taktyka, wpływ mechanik na los i decyzje
+- [_notes.txt](info/_notes.txt): notatki, rekomendacje, pomysły na dalej
+- [_session.txt](info/_session.txt): historia wyjaśnień z pracy nad grami
+- [_links.txt](info/_links.txt): źródła do przejrzenia
+- [_todo.txt](info/_todo.txt): do zrobienia
 
 ### Gry
 
@@ -53,16 +55,17 @@ Przedrostek mówi, co to za gra:
 
 Własne gry i rozwinięcia:
 
-- [Półbrydż](tt-polbrydz.txt): 2–4 osoby, solo i koop, także na talii znaczonej
-- [Rozszerzenia](tt-polbrydz-ext.txt): Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż
-- [8 Zamków](tt-zamki.txt): kampania koop na jeden wieczór
-- [Koop z klimatem](coop-klimat-karty.txt): sześć gier muminkowych i trzy na talii All In
-- [Rozkaz](inne-rozkaz.txt) i [Mgła](inne-mgla.txt) (bitewniaki), [Sąsiedzi](inne-sasiedzi.txt) i [Łańcuch](inne-lancuch.txt) (draft i silnik), [Zaciąg](inne-zaciag.txt) (budowanie talii, też koop)
-- [Brydż solo na talii znaczonej](tt-solo-bridge-CUSTOM.txt)
-- [Remik lewowy](mix-remik-lewowy.txt), [Machiavelli + lewy](mix-machiavelli-lewy.txt), [Remik z rynkiem](uk-remik-rynek.txt)
+- [Półbrydż](gry/tt-polbrydz.txt): 2–4 osoby, solo i koop, także na talii znaczonej
+- [Rozszerzenia](gry/tt-polbrydz-ext.txt): Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż
+- [8 Zamków](gry/tt-zamki.txt): kampania koop na jeden wieczór
+- [Koop z klimatem](gry/coop-klimat-karty.txt): jedenaście gier muminkowych (z przygodą paragrafową, grą taktyczną i kampanią) i trzy na talii All In
+- [Rozkaz](gry/inne-rozkaz.txt) i [Mgła](gry/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/inne-sasiedzi.txt) i [Łańcuch](gry/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/inne-zaciag.txt) (budowanie talii, też koop)
+- [Brydż solo na talii znaczonej](gry/tt-solo-bridge-CUSTOM.txt)
+- [Remik lewowy](gry/mix-remik-lewowy.txt), [Machiavelli + lewy](gry/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/uk-remik-rynek.txt)
 
 ### Reszta
 
+- `gry/`: opisy gier; `info/`: spis, teoria, notatki; `pdf/`: wersje do druku (źródła: `pdf/src`)
 - [sim/](sim/README.txt): symulator (Node.js), z którego pochodzą liczby w plikach
 - `_ref/`: cudze materiały, tylko lokalnie, poza repozytorium
 - `*-OLD*`: starsze wersje, zachowane dla historii
