@@ -1,0 +1,52 @@
+WYSPY TATUSIA
+Muminki, obie talie. Koop 1-3 os, wieczór (8 wypraw). Lewowa, kampania. To 8 Zamków (tt-zamki.txt) z automą z półbrydża, w nowym klimacie; osobno dodane rośliny i jeden rodzaj pomocy zamiast czterech.
+
+W skrócie: Tatuś Muminka zabiera rodzinę na morze. Osiem wysp, każda z własną pogodą. Grają z wami fale: Morze wykłada karty samo.
+
+
+Przygotowanie
+
+ * Karty gry: talia z roślinami, 7-A (32). 3 os: 5-A (40).
+ * Wyspy: z fioletowej 3, 4, 5, 6 (16 kart), potasuj, osiem odkrytych w rzędzie. 3 os: z 2, 3, 4, a cel = liczba + 2.
+ * Wyspa = ile lew wziąć co najmniej (liczba) i atu (kolor).
+ * Jokery z roślinami obok: Włóczykij, Ryjek.
+
+Wyprawa
+
+ 1. Każdy 8 kart. Morze 16: cztery odkryte kolumny, reszta zakryta; co zostało, nie gra.
+ 2. Sternik (co wyprawa inny) ogląda swoją rękę i kolumny i wybiera wyspę. O kartach cisza, wolno ogólnie ("wolałbym niską").
+ 3. Zakryte karty Morza rozdaj pod kolumny. Osiem lew, wychodzi sternik. Kolejność: G1 - Morze - G2 - Morze (3 os: G3 na końcu); lewę bierze konkretne miejsce i ono wychodzi, dalej po kolei.
+
+ * Równo tyle lew, ile wyspa: zdobyta i muszla (połóż odkrytą). Więcej: zdobyta, bez muszli (odwróć). Mniej: wyspa tonie we mgle.
+ * Muszla (każda raz): po wyborze wyspy zmień jej cel o 1 w dół albo w górę.
+
+Morze gra
+
+ * Chce lewę, póki nie macie celu. Potem cofa się: wciska wam nadróbki.
+ * Wychodzi, chce: najwyższe atu, bez atu najwyższa karta. Cofa się: najniższa nie-atu.
+ * Dokłada, chce: najniższą, która bije; gdy nie może (albo lewa już jest jego): najniższą. Cofa się: najwyższą, która nie bije; gdy każda bije: najwyższą.
+ * Obowiązek koloru tylko z widocznych kart. Bez koloru, chce: najniższe bijące atu, a bez niego najniższa nie-atu.
+ * Fala: wybrał kartę, zajrzyj pod nią. Jeśli spodnia jest wg tych samych reguł lepsza (i dozwolona), gra spodnią. Jeśli nie, gra wierzchnią.
+ * Remis: kolor krótszy w widocznych, potem kolumna z lewej. Dokładniej: tt-polbrydz.txt, sekcja 2.
+
+Rośliny (niesprawdzone)
+
+ * W kartach gry są trzy: 7♥ 8♦ 9♣. Weźmiecie w jednej udanej wyprawie wszystkie trzy w swoich lewach: Mamusia sadzi ogródek, dodatkowa muszla. 3 os: jest ich pięć (też 5♥ 6♠), wystarczą dowolne trzy.
+
+ * Włóczykij (raz na wieczór): jedną wyprawę gracie, rozmawiając otwarcie. Niesprawdzone.
+ * Ryjek (raz na wieczór): zawracamy! Po obejrzeniu rąk i kolumn rozdajcie tę wyprawę od nowa. Niesprawdzone.
+
+Wygrana: solo i 2 os 5 wysp rozbitkowie, 6 żeglarze (normalny), 7 kapitanowie, 8 latarnia świeci. 3 os o jedną więcej. Krótko: 5 wysp, wygrana od 4.
+
+Klimat (nieobowiązkowo): nazwijcie każdą wyspę i po wyprawie niech sternik powie jednym zdaniem, co na niej było.
+
+Łagodnie: odkryte ręce, wolno się naradzać.
+
+
+Podpowiedzi
+
+ * Trójki i czwórki na słabe ręce, szóstki z długim kolorem z figurą w ich atu.
+ * Muszlę najlepiej zużyć na szóstkę.
+
+
+Skąd te liczby (sim/zamki.js; mocny / słaby): solo 5+ wysp 74 / 33%, 6+ 50 / 14. 2 os 74 / 54, 55 / 26, 7+ 25 / 8. 3 os 6+ 71 / 41, 7+ 47 / 14. Bez roślin i jokerów, czyli realnie trochę łatwiej.

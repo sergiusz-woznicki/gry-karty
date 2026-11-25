@@ -1,0 +1,36 @@
+BUKIETY MAMUSI
+Muminki, talia z roślinami, 52 karty. Koop 1-3 os, ok. 30 min. Układowa: Machiavelli (uk-machiavelli.txt) z ogrodem.
+
+W skrócie: Mamusia Muminka chce mieć osiem rabat, w każdej inną roślinę. Dokładacie karty i przesadzacie wszystko, jak się da.
+
+
+Zasady
+
+ * Każdy 5 kart, reszta to zakryta talia.
+ * Tura: dobierz 1, potem wyłóż, ile chcesz (albo nic).
+ * Bukiet: 3-4 karty tej samej rangi w różnych kolorach. Ścieżka: 3 lub więcej kolejnych w jednym kolorze. As (Mała Mi wszędzie się wciśnie) niski A-2-3 albo wysoki Q-K-A, nie w środku.
+ * Wykładając, wolno dowolnie przebudować cały stół. Na końcu tury wszystko musi leżeć poprawnie i nic nie wraca na rękę.
+ * Rąk nie pokazujecie, o stole wolno rozmawiać. Z dzieckiem: ręce odkryte.
+
+Koniec
+
+ * Wygrana od razu, gdy na stole leży wszystkie osiem roślin (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣), każda w innym układzie.
+ * Przegrana, gdy ktoś po swojej turze ma więcej kart niż limit. 2 os 14 / 13 / 12 (łatwy / normalny / trudny), 3 os 13 / 12 / 11, solo 17 / 15 / 13.
+ * Ocena: ile kart zostało w talii. 0: ładnie. 1-4: pięknie. Od 5: Mamusia kładzie torebkę i patrzy.
+
+Pomoc (niesprawdzona, na pierwsze razy)
+
+ * Włóczykij: raz na grę zastępuje brakującą kartę w jednym układzie. Kto ma tę kartę, może ją podłożyć; Włóczykij wraca i można go użyć znowu. Na koniec musi być wolny: odchodzi, jak zawsze jesienią.
+ * Ryjek chowa skarby: raz na grę wsuń jedną kartę z ręki pod talię.
+
+Trudniej: ogród doskonały. Każdy układ na stole w chwili wygranej ma mieć dokładnie jedną roślinę. (Całą talią zawsze się da: osiem ścieżek. Sztuka w tym, żeby wcześniej.)
+
+
+Podpowiedzi
+
+ * Dwie rośliny w jednej ścieżce trzeba rozciąć. Rośliny jednego koloru: ♣ 2 i 9, ♦ 4 i 8, ♠ 3 i 6, ♥ 5 i 7.
+ * Najłatwiej zmienić ścieżki w bukiety: każda roślina ma inną liczbę, więc osiem czwórek zawsze jest rozłącznych.
+ * Wykładajcie wszystko, co się da, każda karta na stole pomaga obojgu.
+
+
+Skąd te liczby (sim/bukiety.js, gracz bezbłędny w przebudowach): 2 os limit 14: 87%, 13: 72, 12: 43. 3 os 12: 80. Solo 17: 98, 15: 83. Rozdzielenie roślin prawie nic nie kosztuje, kto przebudowuje bezbłędnie; człowiek odczuje. Wygrana zwykle przy 0-7 kartach w talii.

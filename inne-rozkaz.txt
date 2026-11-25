@@ -1,0 +1,55 @@
+ROZKAZ
+2 os (2 na 2), dwie talie o różnych rewersach, ok. 30 min. Bitewniak bez planszy. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę War Chest i Nieustraszonych, ale jedna zasada na kolor i krótkie rozstawianie.
+
+W skrócie: oddziały to karty, rozkazy to też karty, te same. Im więcej wystawisz, tym mniej masz czym dowodzić.
+
+
+Przygotowanie
+
+ * Pole 4 kolumny na 3 rzędy: twój rząd, środek, rząd wroga. Środek wyznaczają cztery zakryte karty: cele.
+ * Armia: 13 kart ze swojej talii, dwie ♥, reszta dowolnie. W najdłuższym kolorze jedna figura, poza tym po kolei 2 4 6 8 10 3 5 7 9 (każdy kolor od dwójki).
+   Mur: 6♠ 4♦ 1♣ 2♥.   Artyleria: 5♠ 5♦ 1♣ 2♥.   Jazda: 3♠ 2♦ 6♣ 2♥.
+ * Potasuj, dobierz 4. Zużyte karty idą na twój stos, pusty tasujesz.
+
+Tura: zagraj jedną kartę, dobierz do 4
+
+ * Rozstaw: karta (nie ♥) staje się oddziałem swojego koloru na pustym polu twojego rzędu.
+ * Wzmocnij: dołóż ją do oddziału tego samego koloru, najwyżej trzy karty. Tyle ma życia.
+ * Rozkaz: odrzuć ją, a jeden oddział tego koloru działa. ♥ i figura (oficer) rozkazują każdemu.
+ * Albo odrzuć kartę i nic.
+
+Oddziały (pola sąsiadują bokami)
+
+ * ♠ piechota: ruch o jedno albo uderzenie w sąsiednie pole. Kto uderzy w nią z sąsiedztwa (poza ♦), sam traci kartę.
+ * ♦ działa: ruch o jedno albo strzał dokładnie o dwa pola w linii prostej, nad czymkolwiek. W zwarciu nie biją.
+ * ♣ jazda: ruch do dwóch pól, potem może uderzyć w sąsiednie.
+ * ♥ nie ma oddziałów, tylko zapał.
+
+Trafienie
+
+ * Oddział traci jedną kartę, wraca ona na stos zużytych właściciela. Bez kart oddział znika.
+ * Odparcie: obrońca może odrzucić z ręki kartę koloru zaatakowanego oddziału wyższą od karty rozkazu (i od razu dobiera). Nic się nie dzieje.
+
+Wygrana: na początku swojej tury stoisz na trzech z czterech celów.
+
+
+Warianty
+
+ * Klimat: średniowiecze (pikinierzy, kusznicy, konie) albo nowsze czasy (saperzy, działa, pojazdy). Zasady te same.
+ * 2 na 2: partnerzy dzielą armię i grają na zmianę, każdy swoją ręką po 3. Niesprawdzone.
+ * Składanie armii: po kolei wybieracie kolor każdej karty. Bez ♥ albo z czterema jest wyraźnie gorzej; zostańcie przy dwóch.
+ * Fory: słabszy dobiera do 5 (niesprawdzone).
+
+
+Podpowiedzi
+
+ * Trafiona karta wraca do ciebie, więc strata to czas i miejsce, nie karta. Oddział trzykartowy to karty, którymi nie rozkazujesz.
+ * Wysokie karty trzymaj na odpieranie, niskimi rozkazuj nie w ten kolor, który wróg ma na ręce.
+ * ♣ uderza z drugiego rzędu: cel trzeba nie tylko zająć, ale utrzymać do swojej tury.
+
+
+Skąd te liczby (sim/rozkaz.js)
+
+ * Gracz liczący kilka ruchów wygrywa z zachłannym 95%: decyzje, nie los. Zaczynający 50-60%. Ok. 28 tur na gracza, 15 ataków, 8% odpartych, pat poniżej 1%.
+ * Mur - Artyleria 53:48, Mur - Jazda 55:45, Artyleria - Jazda 55:44.
+ * Poprawione po symulacji: sanitariusz ♥ był bezużyteczny (armia bez ♥ wygrywała 80%), a karty zdejmowane na zawsze kończyły co piątą partię patem.

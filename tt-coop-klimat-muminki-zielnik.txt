@@ -1,0 +1,52 @@
+ZIELNIK PASZCZAKA
+Muminki, talia z roślinami. Koop 1-2 os, ok. 40 min. Lewowa. Punkt wyjścia: wizyty z celem co do lewy (tt-the-emissary.txt, tt-for-northwood.txt, Wil Su); tu inne karty, ścieżka, towarzysze i dwie ręce.
+
+W skrócie: Paszczak zbiera do zielnika osiem roślin. Na każdą wycieczkę bierzecie po dziewięć kart i musicie trafić dokładnie tyle lew, ile pokazuje roślina.
+
+
+Przygotowanie
+
+ * Rośliny: 2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣. Wyłóż odkryte w rzędzie. Liczba = ile lew, kolor = atu na tej wycieczce.
+ * Pozostałe liczby 2-10 (28 kart): talia wycieczek.
+ * Figury i asy (16): towarzysze, potasuj zakryte. Jokery odkryte obok.
+
+Wycieczka (8 razy)
+
+ 1. Odkryj dwóch towarzyszy, dołącz do wspólnych.
+ 2. Potasuj talię: po 9 kart na rękę, 9 na ścieżkę (rząd, pierwsze trzy odkryte, reszta zakryta), jedna zakryta do kapelusza Tatusia.
+ 3. Jeden z was (na zmianę) wybiera roślinę. Drugi może powiedzieć raz "wyżej" albo "niżej". Poza tym o kartach cisza.
+ 4. Lewa: pierwsza karta ścieżki to wyjście lasu. Odpowiadacie obaj, zaczynacie na zmianę, do koloru. Lewa wasza, jeśli bije choć jedna karta (wyższa w kolorze albo atu na nie-atu). Potem odkryj kolejną kartę ścieżki; widać zawsze trzy naprzód.
+ 5. Dziewięć lew. Dokładnie tyle, ile na roślinie: do zielnika. Inaczej zostaje nieznaleziona (odwróć).
+
+Towarzysze (przed dowolną lewą, każdy raz, potem wypada; niewykorzystani zostają na następne wycieczki)
+
+ * Mała Mi (A) psoci: ta lewa liczy się na odwrót, wzięta jako oddana i odwrotnie.
+ * Muminek (K) przyjaźni się: wymieniacie po jednej karcie, obaj naraz, zakryte.
+ * Panna Migotka (Q) ma lusterko, widać nawet za zakrętem: odkryj całą ścieżkę.
+ * Tatuś (J) zdejmuje cylinder: wymień jedną swoją kartę z tą w kapeluszu, w ciemno.
+
+ * Włóczykij i Ryjek: każdy raz na grę po nieudanej wycieczce. Jeden zna inną drogę, drugi ucieka, ale wraca: roślina nie przepada.
+
+Wynik (tyle roślin)
+
+ * 2 os: 4 bukiecik, 5 zielnik (normalny), 6 wystawa, 7 Paszczak wzruszony, 8 nowy gatunek.
+ * Solo: o jedną wyżej.
+
+Łatwiej: cała ścieżka odkryta (wtedy Q pozwala podejrzeć kapelusz). Najłatwiej: ręce też odkryte.
+
+Solo: 9 kart, ścieżka 9, reszta nie gra; w kapeluszu wierzchnia z reszty. Muminek: wymień jedną kartę z następną zakrytą na ścieżce.
+
+
+Podpowiedzi
+
+ * Talia to 28 kart, a w grze jest 27. Po liczeniu kolorów wiesz prawie wszystko o ręce partnera.
+ * We dwoje łatwo o dużo lew, trudno o mało: dwójkę i trójkę zostawcie na komplet towarzyszy.
+ * Mała Mi na sam koniec, gdy brakuje albo zbywa jednej.
+ * Kto odpowiada pierwszy, niech oszczędza; drugi widzi już, czy lewa wzięta.
+
+
+Skąd te liczby (sim/zielnik.js; Muminek, Panna Migotka i Tatuś nie liczeni)
+
+ * Bez pomocy trafienia według celu 2-9, 2 os: 17, 27, 40, 38, 45, 30, 33, 12%. Z całą ścieżką: 12, 25, 43, 52, 63, 53, 27, 15. Widać tylko jedną kartę: średnio 24 zamiast 30%.
+ * Cała gra z Małą Mi i dwoma jokerami, 2 os: 4+ 85%, 5+ 59, 6+ 29, 7+ 12. Solo: 5+ 89, 6+ 56, 7+ 16. Odkryte ręce: 6+ 89, 7+ 64.
+ * Cała ścieżka odkryta, ale bez jokerów: 5+ 72, 6+ 33, 7+ 9.

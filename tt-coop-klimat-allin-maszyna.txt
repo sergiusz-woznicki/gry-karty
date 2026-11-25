@@ -1,0 +1,43 @@
+MASZYNA CZASU
+Talia All In: Predictions. Koop 1-4 os, ok. 25 min. Tury jak w pudełku (Phil Walker-Harding), cel inny: wspólny plan zamiast rywalizacji i zakładów. Sprawdzona symulatorem, nie przy stole. (Dawniej Kalendarz.)
+
+W skrócie: maszyna potrzebuje siedmiu części. Każda to inny układ. W połowie skoku każdy mówi, co przywiezie, i musi to przywieźć.
+
+
+Przygotowanie
+
+ * Ściąga z układami (strona B) na środku: 1 para, 2 dwie pary, 3 trójka, 4 ful, 5 kolor, 6 strit, 7 kareta. Część zdobyta: połóż na niej runę.
+ * Skoki (rozdania): 2 os 4, 3 os 3, 4 os 2. Łatwiej o jeden więcej.
+ * Każdy skok: potasuj wszystko, po 5 kart, ramka na 4 miejsca (2 os), 5 (3 os), 6 (4 os), dwie odkryte karty na ekspozycji.
+
+Tura (jak w pudełku)
+
+ * Zagraj kartę: zrób jej symbole od góry (pierwszy obowiązkowy), odrzuć do 5, zagraną dołóż na ekspozycję. Albo pas: dołóż na nią wierzch talii.
+ * Symbole: fioletowa dobierz z talii, biała weź z ekspozycji, biała ze strzałkami wymień z ekspozycją, ręka z liczbą odkryj tyle i weź jedną, moneta runa.
+ * Spirala: partner mówi, jaki najwyższy układ ma. Oko: pokazuje ci cztery karty. Poza tym o kartach cisza.
+ * Runy są wspólne. 2 runy, w każdej chwili: zdejmij z ekspozycji ostatnio dołożoną kartę (cofnięcie czasu).
+
+Zapowiedź
+
+ * Gdy zapełni się pierwszy rząd, gracze po kolei kładą swoje oko na części, którą przywiozą: każdy na innej, jeszcze niezdobytej.
+ * Dwa rzędy pełne: koniec skoku. Ręka zawiera zapowiedziany układ (może być lepsza): część zdobyta. Nie zawiera: nic, choćby miała coś innego.
+
+Koniec: 6 części: maszyna rusza (normalny). 7: dojeżdża tam, gdzie chciała. 5: utknęliście w zeszłym wtorku.
+
+Solo: ramka na 4 miejsca, jedna ręka, 8 skoków. Po każdej turze dołóż jeszcze jedną kartę z talii. Spirala i oko: podejrzyj dwie karty z wierzchu talii.
+
+Klimat: po każdym skoku ktoś mówi, dokąd polecieliście. Zegary na kartach same podpowiadają.
+
+
+Podpowiedzi
+
+ * Kareta wychodzi najrzadziej. Próbujcie jej pierwsi, gdy ktoś ma trójkę przed zapowiedzią; parę i dwie pary zostawcie na złe rozdanie.
+ * Biała karta nie zbliża końca skoku (zabierasz jedną, dokładasz jedną). Pas i "gotowe" zbliżają.
+ * Monety zbierajcie w pierwszym rzędzie, cofajcie w drugim.
+
+
+Skąd te liczby (sim/maszyna.js; gracz mocny, bez spirali i oka)
+
+ * 2 os, 4 skoki: 6+ 75%, 7 29%. 5 skoków: 93, 57. 3 os, 3 skoki: 92, 44. 4 os, 2 skoki: 91, 23. Solo 8 skoków: 5+ 77, 6+ 43, 7 13.
+ * Bez run 6+ spada do 55%. Zapowiedź zaraz po rozdaniu: wyraźnie trudniej (5 skoków: 85 i 46).
+ * Trafienia zapowiedzi: para i dwie pary 100%, kolor i strit 90, ful 80, trójka 72, kareta 28.

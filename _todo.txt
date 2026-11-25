@@ -1,5 +1,5 @@
 DO ZROBIENIA
-24.11.2026. Punkt 1: zapis dosłowny. Punkt 2: wstępne pomysły. Punkt 3: All In: Predictions.
+Punkt 1: zapis dosłowny (starsze dzieci). 2: wstępne pomysły do niego. 3: All In: Predictions (zrobione). 4: koop dla żony (zrobione). 5: NA POTEM, redakcja i pdf-y. 6: nazwy do półbrydża.
 
 
 1. DECK-BUILDER, ENGINE-BUILDER, BITEWNIAK NA ZWYKŁYCH KARTACH
@@ -8,7 +8,7 @@ dorzucam jeszcze do _todo.txt: grywamy czasem ze starszymi dzieciakami: 14-latek
 
 
 2. WSTĘPNE POMYSŁY (do punktu 1)
-24.11.2026. Same szkice: nic nie symulowane ani nie grane, liczby na oko.
+24.11.2026. Szkice, liczby na oko. 25.11.2026: A i D po symulatorze mają własne pliki (inne-sasiedzi.txt, inne-rozkaz.txt) i tam są aktualne zasady. B, C, E nadal tylko szkice.
 
 
 Wspólna zasada: co wolno karcie
@@ -20,7 +20,7 @@ Wspólna zasada: co wolno karcie
  * Lepiej jeszcze: kolor nie znaczy nic, liczy się tylko, że jest ten sam.
 
 
-A. SĄSIEDZI (w stronę 7 Cudów)
+A. SĄSIEDZI (w stronę 7 Cudów) -> inne-sasiedzi.txt
 3-4 os, jedna talia 52, ok. 20 min. Kolory nie znaczą nic, jest jedna reguła budowy.
 
  * Trzy epoki, każda to osobna kupka: I A-5, II 6-10, III figury (J Q K = 11 12 13). Talia dzieli się sama: 4 os po 5, 5 i 3 karty; 3 os po 6, 6 i 4 (w epokach I i II zostają dwie karty).
@@ -64,7 +64,7 @@ C. ZACIĄG (w stronę Star Realms)
  * Wątpliwość: kto pierwszy kupi 9 albo 10, może uciec. Lek: rynek ułożony, najpierw 3-6, potem reszta.
 
 
-D. ROZKAZ (w stronę War Chest, Nieustraszonych)
+D. ROZKAZ (w stronę War Chest, Nieustraszonych) -> inne-rozkaz.txt
 2 os (2 na 2: partnerzy dzielą armię), każdy ma talię o innym rewersie, ok. 30 min. Bez planszy: 4 kolumny na 3 rzędy, wyznaczają je cztery zakryte karty w środkowym rzędzie (cele).
 
  * Frakcja = proporcje 13 kart, bez osobnych zasad. Przykłady: Mur 6♠ 3♦ 1♣ 3♥. Jazda 6♣ 3♠ 2♦ 2♥. Artyleria 5♦ 4♠ 2♣ 2♥. Albo składacie sami. Liczby w kolorze: co druga, figura jedna w najdłuższym.
@@ -124,11 +124,11 @@ Co jest w pudełku: 2-A w czterech klanach (zegar, maska, skarabeusz, drzewo), 2
  * Słabość oryginału, na którą narzekają na BGG: każdy składa swoje, blef się nie opłaca, pula jest mała. Koop tego nie potrzebuje, a symbole podglądania dostają w nim lepszą rolę: stają się rozmową.
  * Wniosek: koop tak, solo ujdzie. Warunek: nie "kto wyżej", tylko trafienie w zapowiedziane.
 
-Koop 2-4 os: KALENDARZ
+Koop 2-4 os: KALENDARZ -> tt-coop-klimat-allin-maszyna.txt
 
  * Cel: przez całą grę odhaczyć na jednej ściądze siedem układów 1-7, każdy raz (na polu kładziecie runę). Strit w kolorze (10) zastępuje dowolny brakujący.
  * 2 os: 5 rozdań (10 rąk na 7 pól). 3 os: 3 rozdania (9 rąk). 4 os: 3 rozdania (12 rąk, trudniej: najwyżej jedno pudło).
- * O kartach nie rozmawiacie. Oko: partner mówi głośno swój układ. Spirala: pokazuje ci cztery karty. Wymień: jak w oryginale.
+ * O kartach nie rozmawiacie. Spirala: partner mówi głośno swój układ. Oko: pokazuje ci cztery karty. Wymień: jak w oryginale.
  * Przewidywanie: w chwili, gdy zapełni się pierwszy rząd, każdy kładzie swój żeton oka na układzie, który zrobi (każdy na innym, jeszcze wolnym). Trafił: odhaczone. Zrobił inny wolny: odhaczone tylko za 3 runy. Zajęty: nic.
  * Runy z kart zbieracie wspólnie: 2 runy = dołóż do ekspozycji jedną kartę mniej (pomiń dokładanie na końcu tury).
  * All in: kto skończył, kładzie rękę zakrytą i dalej tylko dokłada karty; gra robi się szybsza, więc mówi to partnerowi dużo.
@@ -139,7 +139,7 @@ Solo: jak koop, jedna ręka, ramka na 4 miejsca. Po każdej twojej turze dołó�
  * Wątpliwość: kareta i kolor mogą być za trudne na zamówienie; do policzenia.
 
 
-3.2. Nowa gra na tych kartach: SZEŚĆ OKIEN (koop 1-4, dla żony)
+3.2. Nowa gra na tych kartach: SZEŚĆ OKIEN (koop 1-4, dla żony) -> tt-coop-klimat-allin-gabinet.txt
 
 Nocą do domu zaglądają duchy czterech klanów. Każdy czegoś szuka i trzeba mu to przypomnieć, zanim zgaśnie ostatnia świeca. Koop, ograniczona rozmowa, ok. 40 min.
 
@@ -190,9 +190,58 @@ Dlaczego to może działać
 Wątpliwości: rosnąco 4 karty jednego klanu dla króla może być za trudne; spirala jest na wielu kartach i może być za mocna. Solo: dwie ręce (wtedy oko bez znaczenia) albo jedna, 7 kart.
 
 
-3.3. Drobiazg: LEWY Z WIZJĄ (koop, do The Crew)
+3.3. Drobiazg: LEWY Z WIZJĄ (koop, do The Crew) -> tt-coop-klimat-allin-sen.txt
 
  * Zwykłe misje The Crew na tej talii (2-10 i A, figury poza A jako atu albo wyrzucone), ale bez meldunków. Kto weźmie lewę, robi symbole z jednej wybranej karty w niej: oko = partner pokazuje jedną kartę, strzałki = wymiana karty, spirala = wskazujesz, kto wychodzi, ręka z liczbą = mówisz, ile kart tego koloru masz, moneta = runa (runa = jeden zwykły meldunek).
  * Zaleta: ładne karty, prawie zero nowych zasad. Do spisania dopiero po ograniu The Crew.
 
 Do zrobienia: zdjęcia albo spis symboli na wszystkich 54 kartach (masz pudełko), bez tego nie da się policzyć Sześciu okien. Potem symulacja: świece, liczba duchów, siła spirali.
+
+
+4. KOOP DLA ŻONY: MUMINKI I ALL IN (25.11.2026)
+
+Zapis dosłowny:
+
+zdjecia All In One masz w _ref\_foto, tam również zdjęcia kart dwóch talii muminkowych.
+
+1. all in one, koop dla żony: zamień nieco tematykę: zamiast duchów coś innego, chce uniknac ezoteryki. to trudne, bo to jest aktualny temat gry pudelkowej. jak ezoteryke zamienisz na magie, zwlaszcza białą (nie czarną), bedzie ok. alternatywa: bardziej "naukowo", nie-magicznie: przewidywanie przyszlosci, jakas maszyna czasu? albo zupelnie bez magii: sen, podswiadomosc, psychoanaliza, psychoterapia.
+
+2. muminki: żona jest wielbiocielką muminków, ma wszystkie książki, zbiera sprzęty muminkowe, pełny odlot. zatem zbiez wszystkie opracowane "koop dla żony" z generycznych kart (emisary, for north, 8 zamków, regicide, coś jeszcze???), zostaw oryginalne wersje jak są (nie zmieniaj plików), ale dodaj nowe w kategorii tt-coop-klimat (taki prefix): opracuj je wszystkie w nowym klimacie muminkowym, ewentualnie dodaj nowe. zauwaz, ze na kartach masz nieco wiecej elementów, wiec mozesz na nich oprzec nowe mechaniki. talie są dwie: "fioletowa" (z Bobkiem i Hatifnatami jako jokery) i "roślinna" (jokery: Włóczykij i Ryjek). "fiolet" jest miłosny: Q/K to zawsze Slicznotka/Muminek; A to zawsze ich para; J to Mała Mi. w "roślinnej" J to Tatuś, Q/K j/w, A to Mała Mi; dodatkowo w tej talii masz roślinki na dwóch blotkach w każdym kolorze, w każdym na innej parze. "fiolet", "miłosna", "roślinnna" - to tylko tymczasowe nazwy do tej dyskusji, nie musisz na tym opierać tematu, ale rośliny warto uratować - i oczywiście koniecznie wszystkie inne obrazki.
+
+zbierz te wszystkie uwagi, dodaj do _todo i potem zacznij realizować wszystko z todo. priorytet: gry koop dla żony. prefix tt-coop-klimat zastosuj też do tych gier/wariantow na talii all in one, wlacznie z tej z puktu 1 powyzej.
+
+do todo dodaj tez osobna pozycje NA POTEM: scalenie/redakcja calosci. jakies pdf-y: polbrydz na 1 A4 do złożenia podwójnego, z najwazniejszymi pomocami na okladkach; cala kolekcja do zbiorczego pdf z dobrym spisem i kategoryzacja; muminkowe i "all-in-one"-owe dla żony na ładnych pdf dopieszczonymi wizualnie, jako prezent.
+
+(ostatnia uwaga: w polbrydz: automa moglaby sie nazywac półmózg/półmóżdżek/półgłówek (a sam półbrydź - półbrydżyk/półbrydżek). ale to juz taka luzna uwaga. nie zmieniaj tu nic. tak mi sie skojarzylo: polbrydz - polmózg. mozesz to co najwyzej pociągnąć dalszymi skojarzeniami i zapisac w _todo - nic wiecej)
+
+
+Stan (25.11.2026): zrobione, po symulatorze, przed stołem. Spis i obrazki kart: tt-coop-klimat-karty.txt.
+
+ * All In bez ezoteryki: Sześć okien -> GABINET SNÓW (psychoterapia). Kalendarz -> MASZYNA CZASU. Lewy z wizją -> WSPÓLNY SEN. Klany same pasują: zegar, maska, korzenie, a skarabeusz to znana anegdota Junga o zbiegu okoliczności.
+ * Z dawnych koop: The Emissary i For Northwood! -> ZIELNIK PASZCZAKA. 8 Zamków i półbrydż koop -> WYSPY TATUSIA. Regicide -> SŁOŃCE WRACA (prawie nowa gra: bez sumowania i bez bicia). The Crew -> TEATR (z aktami). Machiavelli -> BUKIETY MAMUSI.
+ * Nowe: RANDKI W DOLINIE.
+ * Nieprzerobione (koop, ale nie klimat): Spades, Ninety-Nine, Open Whist.
+
+Do sprawdzenia przy stole albo do decyzji
+
+ * Niesymulowane drobiazgi: rośliny i jokery w Wyspach, jokery w Bukietach, jokery w Randkach, symbole poza monetą we Wspólnym śnie.
+ * Pomysły na później: "Kapelusz Czarodzieja" (krótka, z 8-latkiem; joker z kapeluszem zamienia karty), "Kometa" (wyścig w stylu wspólnego układania rosnących rzędów), łączenie Muminków w kampanię na rok: wiosna Bukiety, lato Teatr, wakacje Wyspy, jesień Zielnik, zima Słońce.
+
+
+5. NA POTEM: SCALENIE I REDAKCJA CAŁOŚCI
+
+ * Redakcja: jeden styl, powtórzenia, pliki do scalenia (propozycja: _spis.txt, sekcja M).
+ * PDF 1: półbrydż na jednej kartce A4 złożonej podwójnie, najważniejsze pomoce na okładkach.
+ * PDF 2: cała kolekcja, z dobrym spisem i podziałem na kategorie.
+ * PDF 3: muminkowe i all-in-one'owe dla żony, dopieszczone wizualnie, jako prezent. Zdjęcia kart z _ref/_foto: do wydruku dla siebie w porządku, do repozytorium raczej nie (cudze ilustracje).
+
+
+6. PÓŁBRYDŻ: LUŹNE SKOJARZENIA Z NAZWĄ (nic nie zmieniać)
+
+ * Twoje: automa = półmózg, półmóżdżek, półgłówek; gra = półbrydżyk, półbrydżek.
+ * Poziomy automy: półgłówek (łatwy), półmózg (średni), półinteligent (normalny), półbóg (trudny). Pechowiec: półanalfabeta.
+ * Licytacja = półsłówka. Blef = półprawda. Pas = półpas, a dwa pasy = półpasiec.
+ * Pula = półmisek. Odłożone karty = półka. Dziadek = półdziadek (bo widać go cały czas).
+ * Rozmowy w koop: półgębkiem. Singiel: półsierota. Nadróbki: półtora kontraktu.
+ * Wersja na 24 karty: półgodzinka. Partia do 25: na pół gwizdka. Rozstrzygające rozdanie: półfinał, bo finału nie ma.
+ * Najlepszy podtytuł: "Półbrydż. Gra na poły poważna."

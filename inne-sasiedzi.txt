@@ -1,0 +1,41 @@
+SĄSIEDZI
+3-4 os, talia 52, ok. 20 min, kilka monet albo zapałek. Draft i silnik. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę 7 Cudów, ale jedna zasada budowy i zero znaczeń kart.
+
+
+Przygotowanie
+
+ * Trzy epoki, osobne kupki: I A-5, II 6-10, III J Q K (11 12 13). As = 1.
+ * 4 os: 5, 5 i 3 karty na rękę. 3 os: 6, 6 i 4 (w I i II zostają dwie karty, nie grają).
+ * Każdy dwie monety.
+
+Tura
+
+ * Każdy wybiera kartę, odkrywacie naraz, resztę ręki oddajecie sąsiadowi: w epoce I w lewo, w II w prawo, w III w lewo.
+ * Buduj: przed tobą cztery kolumny, po jednej na kolor. Kartę n kładziesz na swojej kolumnie, jeśli jej wierzch to n-3 lub więcej (i mniej niż n). A, 2 i 3 zawsze można położyć na pustej.
+ * Nie masz takiego wierzchu, ale w kolumnie sąsiada leży karta n-3, n-2 albo n-1: daj mu monetę i buduj, jakby była twoja.
+ * Albo odrzuć kartę i weź dwie monety.
+
+Koniec epoki
+
+ * Każdy kolor, z każdym z dwóch sąsiadów: masz dłuższą kolumnę, bierzesz punkty. Epoka I 1, II 2, III 3.
+
+Koniec gry: do tego 1 za każdą kartę w kolumnach i 1 za dwie monety.
+
+
+Podpowiedzi
+
+ * Niskie karty to drzwi: A, potem od razu 4 oszczędza kartę, ale krótsza kolumna przegra z sąsiadem.
+ * Kolor, którego nie ma nikt obok, trzyma się jedną kartą przez trzy epoki.
+ * Kupujesz od sąsiada, którego i tak nie dogonisz; moneta wraca do gry u niego.
+
+
+Tryby
+
+ * 2 os, solo, koop: nie ma. Pomysł: trzecia ręka losowa (niesprawdzony).
+
+
+Skąd te liczby (sim/sasiedzi.js)
+
+ * Gracz liczący wygrywa 39% z trzema rozsądnymi (zamiast 25), 66% z dwoma; rozsądny 78% z trzema losowymi. Los jest, ale mniejszy niż decyzje.
+ * Odrzucanych kart 4, 9 i 15% w epokach, kupowanych 12, 30 i 29. Między pierwszym a drugim ok. 3 punkty z 34.
+ * Krok 3, nie 2 jak w szkicu: przy 2 w trzeciej epoce odrzucano 45% kart. Przy 1 nie da się grać.

@@ -1,0 +1,45 @@
+TEATR
+Muminki, talia z roślinami (i osiem kart z fioletowej). Koop 2-5 os, ok. 15 min za przedstawienie. Lewowa. Pomysł własny, sprawdzony symulatorem, nie przy stole. Krewny tt-crew.txt, ale z aktami.
+
+W skrócie: woda zalała Dolinę, a Muminki gdzieś na wodzie znalazły teatr. Tatuś pisze sztukę. Rośliny to rekwizyty: każdy musi trafić do właściwej osoby i we właściwym akcie.
+
+
+Karty
+
+ * Gra: z talii z roślinami A-9 w czterech kolorach (A = 1, Mała Mi, najmniejsza) i cztery J. Razem 40.
+ * Tatuś (J) to atu: J♣ < J♦ < J♥ < J♠.
+ * Program: z talii fioletowej 2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣, te same, które w grze są roślinami. Potasuj zakryte.
+ * Jokery obok: Włóczykij, Ryjek.
+
+Przygotowanie
+
+ * Rozdaj wszystko. 3 os: jedna karta nie gra (odkryj ją: jeśli to roślina, odłóż jej kartę programu; jeśli J♠, dyrektorem jest gracz po lewej rozdającego).
+ * 2 os: trzecia ręka leży odkryta, prowadzi ją rozdający; też bierze rekwizyty. Jedna karta nie gra, jak przy trzech.
+ * Odkryj z programu tyle rekwizytów, ile na poziomie, i rozłóż po kolei pod akty I, II, III, I, II... (dwa rekwizyty: II i III).
+ * Dyrektor (ma J♠) wybiera jeden i bierze do siebie, dalej po kolei, aż się skończą; nikt nie bierze drugiego, póki ktoś nie ma żadnego.
+
+Przedstawienie
+
+ * Wychodzi dyrektor. Jak w brydżu: obowiązek koloru, Tatuś bije wszystko.
+ * Akty: 4 os lewy 1-3, 4-7, 8-10. 2 i 3 os 1-4, 5-9, 10-13. 5 os 1-3, 4-5, 6-8.
+ * Rekwizyt gotowy, gdy roślina padła w lewie, którą wziął jego właściciel, w jego akcie. Padła inaczej: klapa, od nowa.
+ * Szept: raz na przedstawienie, między lewami, każdy może położyć odkrytą jedną kartę ze swojej ręki (nie Tatusia). Gra nią potem normalnie. Poza tym o kartach cisza.
+ * Włóczykij gra w przerwie: raz na wieczór po pierwszym albo drugim akcie wolno minutę rozmawiać o wszystkim.
+ * Ryjek nie przyszedł na próbę: raz na wieczór zamieńcie miejscami dwa rekwizyty (właścicieli albo akty).
+
+Drabina: od dwóch rekwizytów, po brawach o jeden więcej. Licznik: ile prób do premiery.
+
+ * Premiera: 2 os wszystkie osiem, 3 os sześć, 4 os pięć, 5 os cztery.
+ * Na jeden wieczór: 2 os pięć, 3 os cztery, 4 os trzy, 5 os dwa.
+
+
+Podpowiedzi
+
+ * Roślina w ręce właściciela: wystarczy wziąć nią albo kimś wyżej. U innych: muszą ją wrzucić, gdy właściciel bierze.
+ * Na rekwizyt z trzeciego aktu trzeba czekać. Nie wychodź w jego kolor, bo ktoś będzie musiał go wyrzucić.
+ * Niskie rośliny (2, 3, 4) bierze się cudzą lewą albo Tatusiem; 8 i 9 same biorą.
+
+
+Skąd te liczby (sim/teatr.js; gracz średni, bez szeptów, jokerów i przydział po prostu; ludziom pójdzie lepiej). Szansa jednej próby przy 2 / 3 / 4 / 5 / 6 / 8 rekwizytach:
+
+ * 2 os: 95, 79, 65, 65, 47, 31%. 3 os: 77, 59, 49, 33, 22, 15. 4 os: 59, 36, 14, 17, 11, 3. 5 os: 44, 20, 12, 4, 0, 0.

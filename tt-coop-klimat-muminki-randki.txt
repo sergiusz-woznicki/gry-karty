@@ -1,0 +1,57 @@
+RANDKI W DOLINIE
+Muminki, talia fioletowa. Koop 1-4 os, 4 rozdania, ok. 25 min. Lewowa. Nowa gra (pomysł własny), sprawdzona symulatorem, nie przy stole.
+
+W skrócie: Muminek i Panna Migotka co wieczór umawiają się na spacer, a Mała Mi za każdym razem chce wszystko zepsuć. Gracie razem tak, żeby ich karty spadły w jednej lewie.
+
+
+Karty
+
+ * 32 karty: 7 8 9 10 J Q K A. As najstarszy.
+ * K Muminek, Q Panna Migotka, J Mała Mi, A oni oboje razem. Jokery obok, odkryte: pomoc.
+
+Przygotowanie
+
+ * Cztery ręce po 8 kart. Każdy ma swoją zakrytą; brakujące ręce leżą odkryte.
+ * 2 os: naprzeciw każdego leży jedna odkryta, on za nią gra. 3 os: jedna odkryta, prowadzi ją siedzący naprzeciw. Solo: wszystkie odkryte.
+ * Liścik: na początku każdy kładzie przed sobą odkrytego jednego K albo jedną Q z ręki (jeśli ma). Dalej to jego karta, gra nią normalnie.
+ * Wychodzi gracz po lewej rozdającego.
+
+Lewy
+
+ * Jak w brydżu: obowiązek koloru, bez atu, najwyższa w kolorze bierze i wychodzi. O kartach się nie rozmawia.
+
+Randka
+
+ * W lewie są K i Q tego samego koloru: jedno serce. Także gdy to wrzutki.
+ * Jest też as tego koloru: dwa serca (pocałunek).
+ * Jest też J tego koloru: zero, Mała Mi ich nakryła. Zawsze, nawet z asem.
+
+   ♥: K, A, Q, 9 = dwa serca. ♥: K, J, Q, 9 = nic.
+
+Pomoc (każdy joker raz na całą grę, przed lewą, za zgodą wszystkich)
+
+ * Hatifnatowie idą zawsze razem i bez słowa: wszystkie ręce naraz podają jedną kartę w lewo. Z odkrytych rąk wybiera ten, kto je prowadzi.
+ * Bobek kradnie: zamień dowolną kartę ręki odkrytej z kartą z wziętej już lewy (nie figurą). 4 os: dwóch graczy wymienia się jedną kartą w ciemno.
+
+Cztery rozdania: wiosna, lato, jesień, zima. Serca się sumują (najwięcej 32).
+
+ * 8: nieśmiali. 12: zakochani. 16: zaręczyny (normalny). 20: ślub. 24: bajka.
+
+Łatwiej (8-latek, pierwszy raz)
+
+ * Bilecik: przed rozdaniem lew każda ręka podaje w lewo jedną kartę (zakrytą; odkryte też podają). Progi o 6 wyżej.
+ * Ręce odkryte, wolno radzić.
+
+
+Podpowiedzi
+
+ * K i Q w jednej ręce nigdy się nie spotkają. Takiej parze pomogą tylko Hatifnatowie.
+ * Kolor najpewniej spotka się, gdy wychodzisz w niego nisko, a każdy ma już tylko jedną.
+ * Pozbądź się Małej Mi, póki się nic nie dzieje: wrzuć ją, gdy nie masz koloru.
+ * Spóźniona randka też się liczy: renons pozwala wrzucić Q pod cudzego K.
+
+
+Skąd te liczby (sim/randki.js, bez jokerów)
+
+ * Średnio serc na rozdanie: gracz mocny 4,6 (2 os), 4,3 (3 i 4 os), 4,5 (solo); prosty 1,8. Z bilecikiem 5,8 i 2,4. Dużo zależy od gracza, mało od talii.
+ * Suma czterech rozdań, 2 os, mocny: 12+ 99%, 16+ 83, 20+ 34, 24+ 4. 4 os: 95, 68, 22, 2. Prosty: 8+ 47%, 12+ 5.

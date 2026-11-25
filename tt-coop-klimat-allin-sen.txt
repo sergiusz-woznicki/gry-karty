@@ -1,0 +1,37 @@
+WSPÓLNY SEN
+Talia All In: Predictions. Koop 1-4 os, ok. 15 min. Lewowa, krótka. Pomysł własny, sprawdzony symulatorem, nie przy stole. (Dawniej Lewy z wizją.)
+
+W skrócie: śnicie ten sam sen. Na środku leży scena, a wy razem zbieracie lewę, która do niej pasuje.
+
+
+Przygotowanie
+
+ * Sceny: 12 figur, potasuj zakryte, odkryj jedną.
+ * 2-10 i asy (40): cztery ręce po 10, jak w Randkach: każdy ma swoją zakrytą, brakujące leżą odkryte (2 os: po jednej naprzeciw każdego, 3 os: jedna, solo: wszystkie). Karty run nie grają.
+
+Lewy
+
+ * Jak w brydżu: obowiązek koloru (klanu), bez atu. As najstarszy. O kartach cisza.
+ * Scena się przyśni, jeśli lewę wzięła karta jej klanu i w lewie było co najmniej: walet 1, dama 2, król 3 karty tego klanu. Odłóż ją, odkryj następną. Inaczej scena zostaje.
+
+Symbole z lewy: kto ją wziął, może użyć jednego symbolu z jednej karty w tej lewie.
+
+ * Moneta: runa (wspólna). Dwie runy: scenie wystarczy o jedną kartę klanu mniej.
+ * Spirala: przewracacie się na drugi bok. Scena idzie na spód, odkryj następną.
+ * Strzałki: wymień z wybranym graczem po jednej karcie, w ciemno (z odkrytą ręką: jawnie).
+ * Ręka z liczbą: obejrzyj wszyscy tyle następnych scen i ułóż je dowolnie.
+ * Oko: do następnej lewy mówicie otwarcie.
+ * Białe i fioletowe karty nic nie robią.
+
+Dziesięć lew. Sceny: 6 drzemka, 7 spokojna noc (normalny), 8 piękny sen, 9 świadomy sen, 10 nie chce się wstawać.
+
+Łatwiej: widać dwie sceny, lewa może spełnić jedną z nich.
+
+
+Podpowiedzi
+
+ * Król wymaga wyjścia w jego klan, gdy mają go jeszcze trzy ręce: na początku. Walet jest łatwy zawsze.
+ * Wychodzi ten, kto wziął. Kto ma dużo kart klanu ze sceny, niech bierze wcześniej.
+
+
+Skąd te liczby (sim/sen.js, z symboli tylko monety): średnio scen mocny 7,5, słabszy 6,0, niezależnie od liczby graczy. Mocny we dwoje 7+ 82%, 8+ 57, 9+ 24; słabszy 41, 20, 5. Z dwiema widocznymi scenami (bez monet): 8,9. Z trzema prawie zawsze komplet, dlatego jedna.

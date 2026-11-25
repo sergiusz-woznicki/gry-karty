@@ -1,0 +1,57 @@
+SŁOŃCE WRACA
+Muminki, talia fioletowa. Koop 1-3 os, ok. 30 min. Nie lewowa. Pomysł własny, sprawdzony symulatorem, nie przy stole. Punkt wyjścia: figury po kolei, jak w tt-regicide.txt, ale nikt nikogo nie bije i nic się nie sumuje.
+
+W skrócie: Dolina śpi pod śniegiem. Palicie cztery ogniska, żeby obudzić najpierw Małą Mi, potem Pannę Migotkę, na końcu Muminka, a z nim wróci słońce. Zima co turę próbuje coś zgasić.
+
+
+Przygotowanie
+
+ * Cztery kolumny, po jednej na kolor: K na spodzie, na nim Q, na wierzchu J. To śpiący.
+ * Pod każdą kolumną jej dwójka: żar. Tu będzie ognisko.
+ * Reszta (3-10, asy; 36 kart): talia. Każdy dostaje 5, potem wtasuj jokery. Solo: 6.
+
+Tura
+
+ 1. Zagraj 0, 1 albo 2 karty.
+    Drewno: połóż liczbę na ognisku swojego koloru, wyżej niż wierzchnia. Puste ognisko przyjmie każdą.
+    As (przytuleni): połóż obok dowolnego palącego się ogniska, jeden na ognisko. Ogrzeje je raz.
+ 2. Budzenie, od razu, gdy w ognisku jest dość kart: Mała Mi 2, Panna Migotka 3, Muminek 4. Tyle zdejmij z wierzchu na odrzucone; śpiący wstaje i idzie przed was.
+ 3. Wolno odrzucić jedną kartę, której nie da się już nigdzie dołożyć. Dobierz do 5 (solo 6).
+ 4. Zima: odkryj kartę z talii.
+    Ognisko tego koloru ma wyższy wierzch: nic, karta na odrzucone.
+    Niższy albo ogniska nie ma: przepada as, jeśli leży obok. Jeśli nie leży: wierzchnie drewno na odrzucone, a gdy nie ma i drewna, przybywa zaspa (zapałka albo moneta).
+    As albo kolor, w którym Muminek już wstał: nic.
+
+Jokery (gdy się odkryją; potem na odrzucone. Przy dobieraniu dobierz następną kartę; odkryty przez zimę zastępuje jej ruch)
+
+ * Hatifnatowie niosą burzę: każde ognisko traci asa, a kto go nie ma, wierzchnie drewno.
+ * Bobek kradnie: z ręki tego, kto go odkrył, najwyższą kartę (as najwyższy).
+
+Obudzeni pomagają, każdy raz (odwróć)
+
+ * Mała Mi warczy na zimę: pomiń właśnie odkrytą kartę.
+ * Panna Migotka przynosi kwiat: na początku swojej tury weź na rękę dowolną kartę z odrzuconych.
+ * Muminek ze słońcem: w tym kolorze już jest wiosna, zima go nie rusza. Kolor skończony, ognisko na odrzucone.
+
+Koniec
+
+ * Cztery słońca: wygrana.
+ * Zasp tyle, ile na poziomie: przegrana. Łatwy 8, normalny 6, trudny 5.
+ * Talia się kończy: przetasuj odrzucone (zaspy zostają). Wolno trzy razy; za czwartym zima została na zawsze.
+
+Rozmowy: wolno mówić o kolorach i planach, nie o liczbach. Z 8-latkiem wszystko odkryte.
+
+
+Podpowiedzi
+
+ * Dziesiątka na wierzchu chroni ognisko, ale zamyka je na dokładanie. Najpierw niskie.
+ * Nie palcie czterech ognisk równo: skończony kolor to mniej celów dla zimy.
+ * Po obudzeniu ognisko bywa puste. Miejcie wtedy asa albo Małą Mi.
+ * Kto liczy, co już zeszło, wie, czego zima jeszcze może użyć.
+
+
+Skąd te liczby (sim/zima.js; gracz rozsądny, bez rozmów)
+
+ * 2 os: łatwy 67%, normalny 56, trudny 44. 3 os: 66, 53, 41. Solo: 61, 48. 4 os: 16 przy normalnym, dlatego nie ma.
+ * Gracz, który kładzie byle co: prawie nigdy. Bez Małej Mi i kwiatów: 4%. Bez jokerów: 62% zamiast 44.
+ * Ok. 27 krótkich tur.
