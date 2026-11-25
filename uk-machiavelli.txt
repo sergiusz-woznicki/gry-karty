@@ -1,6 +1,7 @@
 Machiavelli
 1-5 os. Dwie talie 52 bez jokerów (solo i koop: jedna), 20-40 min. Remik, w którym wolno przebudować cały stół.
 Wg https://en.wikipedia.org/wiki/Machiavelli_(Italian_card_game). Solo i koop: mój pomysł, sprawdzony symulatorem.
+Wersja tematyczna (Muminki): Bukiety Mamusi, coop-klimat-muminki-bukiety.txt
 
 
 Zasady (2-5 os)

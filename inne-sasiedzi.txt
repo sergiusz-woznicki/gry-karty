@@ -1,5 +1,5 @@
 SĄSIEDZI
-3-4 os, talia 52, ok. 20 min, kilka monet albo zapałek. Draft i silnik. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę 7 Cudów, ale jedna zasada budowy i zero znaczeń kart.
+2-4 os, talia 52, ok. 20 min, kilka monet albo zapałek. Draft i silnik. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę 7 Cudów, ale jedna zasada budowy i zero znaczeń kart.
 
 
 Przygotowanie
@@ -31,11 +31,13 @@ Podpowiedzi
 
 Tryby
 
- * 2 os, solo, koop: nie ma. Pomysł: trzecia ręka losowa (niesprawdzony).
+ * 2 os: dobierzcie trzeciego, Włóczęgę. Karty jak na trzech; jego rękę trzymacie zakrytą i wędruje z innymi, co turę odkrywa z niej losową kartę, buduje ją, jeśli może (kupuje od was jak każdy), inaczej odrzuca.
+ * Solo, koop: nie ma, gra stoi na porównaniu z sąsiadami.
 
 
 Skąd te liczby (sim/sasiedzi.js)
 
  * Gracz liczący wygrywa 39% z trzema rozsądnymi (zamiast 25), 66% z dwoma; rozsądny 78% z trzema losowymi. Los jest, ale mniejszy niż decyzje.
+ * 2 os z Włóczęgą: liczący - rozsądny 71:28, dwóch rozsądnych 54:45, Włóczęga 1-2%.
  * Odrzucanych kart 4, 9 i 15% w epokach, kupowanych 12, 30 i 29. Między pierwszym a drugim ok. 3 punkty z 34.
  * Krok 3, nie 2 jak w szkicu: przy 2 w trzeciej epoce odrzucano 45% kart. Przy 1 nie da się grać.

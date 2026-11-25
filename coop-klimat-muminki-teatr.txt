@@ -1,5 +1,5 @@
 TEATR
-Muminki, talia z roślinami (i osiem kart z fioletowej). Koop 2-5 os, ok. 15 min za przedstawienie. Lewowa. Pomysł własny, sprawdzony symulatorem, nie przy stole. Krewny tt-crew.txt, ale z aktami.
+Muminki, talia z roślinami (i osiem kart z fioletowej). Koop 2-5 os, ok. 15 min za przedstawienie. Lewowa. Pomysł własny, sprawdzony symulatorem, nie przy stole. Na podst. The Crew (tt-crew.txt), ale z aktami.
 
 W skrócie: woda zalała Dolinę, a Muminki gdzieś na wodzie znalazły teatr. Tatuś pisze sztukę. Rośliny to rekwizyty: każdy musi trafić do właściwej osoby i we właściwym akcie.
 
@@ -30,7 +30,7 @@ Przedstawienie
 Drabina: od dwóch rekwizytów, po brawach o jeden więcej. Licznik: ile prób do premiery.
 
  * Premiera: 2 os wszystkie osiem, 3 os sześć, 4 os pięć, 5 os cztery.
- * Na jeden wieczór: 2 os pięć, 3 os cztery, 4 os trzy, 5 os dwa.
+ * Na jeden wieczór: 2 os pięć, 3 os cztery, 4 os trzy, 5 os dwa. Z szeptem i jokerami jedna próba udaje się w 50-85%.
 
 
 Podpowiedzi
@@ -40,6 +40,9 @@ Podpowiedzi
  * Niskie rośliny (2, 3, 4) bierze się cudzą lewą albo Tatusiem; 8 i 9 same biorą.
 
 
-Skąd te liczby (sim/teatr.js; gracz średni, bez szeptów, jokerów i przydział po prostu; ludziom pójdzie lepiej). Szansa jednej próby przy 2 / 3 / 4 / 5 / 6 / 8 rekwizytach:
+Skąd te liczby (sim/teatr.js; gracz średni, bez szeptów i jokerów, przydział po prostu; ludziom pójdzie lepiej). Szansa jednej próby przy 2 / 3 / 4 / 5 / 6 / 8 rekwizytach:
 
  * 2 os: 95, 79, 65, 65, 47, 31%. 3 os: 77, 59, 49, 33, 22, 15. 4 os: 59, 36, 14, 17, 11, 3. 5 os: 44, 20, 12, 4, 0, 0.
+ * Zestaw na jeden wieczór (2 / 3 / 4 / 5 os) bez pomocy: 62, 50, 40, 41%. Z samym szeptem: 59, 52, 40, 53, czyli coś tylko przy pięciu. Z samym Ryjkiem: 83, 57, 39, 44 (najwięcej we dwoje, gdzie widać jedną rękę).
+ * Włóczykij, gdy po rozmowie pamiętacie wszystko: 62, 59, 54, 66. Gdy pamiętacie tylko rekwizyty, Tatusiów i dziewiątki: 60, 53, 47, 50.
+ * Wszystko razem, pamiętając tylko tyle: 84, 67, 47, 51. Pamiętając wszystko: 89, 68, 67, 60. Premiera we dwoje 30, ze wszystkim 57. Dokładność 4-5 punktów.

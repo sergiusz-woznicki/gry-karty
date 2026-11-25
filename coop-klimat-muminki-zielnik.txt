@@ -1,5 +1,5 @@
 ZIELNIK PASZCZAKA
-Muminki, talia z roślinami. Koop 1-2 os, ok. 40 min. Lewowa. Punkt wyjścia: wizyty z celem co do lewy (tt-the-emissary.txt, tt-for-northwood.txt, Wil Su); tu inne karty, ścieżka, towarzysze i dwie ręce.
+Muminki, talia z roślinami. Koop 1-2 os, ok. 40 min. Lewowa. Na podst. The Emissary i For Northwood! (tt-the-emissary.txt, tt-for-northwood.txt, Wil Su); tu inne karty, ścieżka, towarzysze i dwie ręce.
 
 W skrócie: Paszczak zbiera do zielnika osiem roślin. Na każdą wycieczkę bierzecie po dziewięć kart i musicie trafić dokładnie tyle lew, ile pokazuje roślina.
 
@@ -29,8 +29,7 @@ Towarzysze (przed dowolną lewą, każdy raz, potem wypada; niewykorzystani zost
 
 Wynik (tyle roślin)
 
- * 2 os: 4 bukiecik, 5 zielnik (normalny), 6 wystawa, 7 Paszczak wzruszony, 8 nowy gatunek.
- * Solo: o jedną wyżej.
+ * 4 bukiecik, 5 zielnik (łatwy), 6 wystawa (normalny), 7 Paszczak wzruszony, 8 nowy gatunek.
 
 Łatwiej: cała ścieżka odkryta (wtedy Q pozwala podejrzeć kapelusz). Najłatwiej: ręce też odkryte.
 
@@ -45,8 +44,9 @@ Podpowiedzi
  * Kto odpowiada pierwszy, niech oszczędza; drugi widzi już, czy lewa wzięta.
 
 
-Skąd te liczby (sim/zielnik.js; Muminek, Panna Migotka i Tatuś nie liczeni)
+Skąd te liczby (sim/zielnik.js)
 
  * Bez pomocy trafienia według celu 2-9, 2 os: 17, 27, 40, 38, 45, 30, 33, 12%. Z całą ścieżką: 12, 25, 43, 52, 63, 53, 27, 15. Widać tylko jedną kartę: średnio 24 zamiast 30%.
- * Cała gra z Małą Mi i dwoma jokerami, 2 os: 4+ 85%, 5+ 59, 6+ 29, 7+ 12. Solo: 5+ 89, 6+ 56, 7+ 16. Odkryte ręce: 6+ 89, 7+ 64.
- * Cała ścieżka odkryta, ale bez jokerów: 5+ 72, 6+ 33, 7+ 9.
+ * Cała gra ze wszystkimi towarzyszami i jokerami, 2 os: 4+ 91%, 5+ 78, 6+ 51, 7+ 22, 8 6. Solo: 5+ 97, 6+ 74, 7+ 21, 8 1.
+ * Cała ścieżka odkryta: 2 os 6+ 69, 7+ 36, 8 13; solo nic to nie daje. Odkryte ręce (2 os): 6+ 96, 7+ 75, 8 39.
+ * Z towarzyszy tylko Mała Mi: 5+ 59, 6+ 29. Wszyscy, ale bez jokerów: 5+ 40, 6+ 12.

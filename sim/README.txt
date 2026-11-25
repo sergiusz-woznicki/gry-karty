@@ -19,6 +19,9 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  zielnik.js  Zielnik Paszczaka       teatr.js    Teatr
  bukiety.js  Bukiety Mamusi          gabinet.js  Gabinet snów
  maszyna.js  Maszyna czasu           sen.js      Wspólny sen
+ wyspy.js    Wyspy Tatusia           zaciag.js   Zaciąg (i koop)
+ lancuch.js  Łańcuch                 mgla.js     Mgła
+ rozkaz2v2.js  Rozkaz 2 na 2     gabinet2.js  Gabinet snów, gracz planujący i oko
  sasiedzi.js Sąsiedzi                rozkaz.js   Rozkaz
  teoria.js, krok.js   dane do _teoria.txt
 
@@ -50,16 +53,24 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node samotne.js hearts 200 X 1                   Lonely Hearts (1 = z wymianą)
  node samotne.js optrita 200 X hard 14            Optrita: siatka wygrywa przy 14
  node crew.js misja 4 600 80 3,5,7                The Crew: 4 os, cele (też: fit, drony, dwie)
- node randki.js 300 7 HHOO X 0                    Randki: od siódemek, ręce (H zakryta, O odkryta), z bilecikiem 1
+ node randki.js 600 7 HHOO X 0 '{"kamp":1,"hat":1,"bob":1}'                    Randki: od siódemek, ręce (H zakryta, O odkryta), z bilecikiem 1
  node zima.js 3000 2 '{"snow":6,"months":3}'      Słońce wraca
- node zielnik.js gra 200 2 3 20 '{"mi":1,"retry":2}'   Zielnik: graczy, widocznych kart ścieżki
+ node zielnik.js gra 200 2 3 20 '{"mi":1,"retry":2,"comp":1}'   Zielnik: graczy, widocznych kart ścieżki
  node teatr.js 150 4 3 20                         Teatr: graczy, rekwizytów
  node bukiety.js 60 5 13 2 1                      Bukiety: ręka, limit, graczy
  node gabinet.js 3000 2 '{"seats":4,"kick":1,"candles":10}'   Gabinet snów
- node maszyna.js 300 2 4                          Maszyna czasu: graczy, skoków
- node sen.js 200 HHOO 25 1 1                      Wspólny sen
+ node maszyna.js 300 2 4 '{"info":1}'                          Maszyna czasu: graczy, skoków
+ node sen.js 200 HHOO 25 1 2                      Wspólny sen
  node sasiedzi.js 400 MGGG                        Sąsiedzi
- node rozkaz.js 120 M M 1426 6223 '{"heart":2}'   Rozkaz: frakcje ♣♦♥♠
+ node gabinet2.js 400 2 40 1 9                    Gabinet planujący: graczy, MC, oko (0 1 2), cierpliwość; EL=1 oko na kolejkę
+ node bukiety.js 80 5 13 2 1 '{"per":1}'          ogród doskonały
+ node wyspy.js 120 koop2 X '{"ros":3,"ry":1,"wl":1}'   Wyspy
+ node zaciag.js 2000 1315 r                       Zaciąg: priorytety ♣♦♥♠ albo r
+ node zaciag.js koop 2000 2 1315 '{"ev":1,"elife":60}'
+ node lancuch.js 200 GRRR '{"start":3}'           Łańcuch
+ node mgla.js 150 M g '{"adv":0}'                  Mgła
+ node rozkaz2v2.js 100 M M 1426 6223 '{"hand":2}'
+ node rozkaz.js 120 M M 1426 6223   Rozkaz: frakcje ♣♦♥♠
  node teoria.js wycena 3000                       wycena ręki (też: kontrakt 1, wyjscia 500)
 
 Przykłady są dla Git Bash; PowerShell 5.1 inaczej traktuje cudzysłowy w JSON.

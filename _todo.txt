@@ -8,7 +8,7 @@ dorzucam jeszcze do _todo.txt: grywamy czasem ze starszymi dzieciakami: 14-latek
 
 
 2. WSTĘPNE POMYSŁY (do punktu 1)
-24.11.2026. Szkice, liczby na oko. 25.11.2026: A i D po symulatorze mają własne pliki (inne-sasiedzi.txt, inne-rozkaz.txt) i tam są aktualne zasady. B, C, E nadal tylko szkice.
+24.11.2026. Szkice, liczby na oko. 25.11.2026: wszystkie pięć ma po symulatorze własne pliki i tam są aktualne zasady (różnią się od szkiców niżej).
 
 
 Wspólna zasada: co wolno karcie
@@ -33,7 +33,7 @@ A. SĄSIEDZI (w stronę 7 Cudów) -> inne-sasiedzi.txt
  * Wątpliwość: czy w epoce II kto nie ma 4 ani 5, nie utknie. Wtedy krok 3 zamiast 2.
 
 
-B. ŁAŃCUCH (w stronę Nowego Wspaniałego Świata)
+B. ŁAŃCUCH (w stronę Nowego Wspaniałego Świata) -> inne-lancuch.txt
 2-4 os, dwie talie bez 8, 9, 10 (80 kart), monety albo zapałki, ok. 40 min. Każdy kolor żywi następny: ♣ las, potem ♦ złoto, ♥ ludzie, ♠ miecze.
 
  * Cztery rundy. Draft: 4 os po 5 kart, 3 os po 6, 2 os po 7.
@@ -46,7 +46,7 @@ B. ŁAŃCUCH (w stronę Nowego Wspaniałego Świata)
  * Wątpliwość: czy ♣ nie jest za mocne; trochę liczenia na końcu.
 
 
-C. ZACIĄG (w stronę Star Realms)
+C. ZACIĄG (w stronę Star Realms) -> inne-zaciag.txt
 2 os (3-4: atakujesz sąsiada z lewej), dwie talie, ok. 25 min.
 
  * Talia startowa: A i 2 każdego koloru (8 kart). Reszta to rynek, pięć odkrytych.
@@ -83,7 +83,7 @@ D. ROZKAZ (w stronę War Chest, Nieustraszonych) -> inne-rozkaz.txt
  * Wątpliwość: czy odpieranie nie zabija ataków i czy ♥ się opłaca.
 
 
-E. MGŁA (lżejsza wojna, także z 8-latkiem)
+E. MGŁA (lżejsza wojna, także z 8-latkiem) -> inne-mgla.txt
 2 os, jedna talia: czerwone kontra czarne, ok. 15 min. Pola jak wyżej (4 na 3).
 
  * Każdy układa zakryte 8 ze swoich 26 kart, po jednej na pole, w dwóch warstwach na swoim rzędzie. Reszta to posiłki.
@@ -124,7 +124,7 @@ Co jest w pudełku: 2-A w czterech klanach (zegar, maska, skarabeusz, drzewo), 2
  * Słabość oryginału, na którą narzekają na BGG: każdy składa swoje, blef się nie opłaca, pula jest mała. Koop tego nie potrzebuje, a symbole podglądania dostają w nim lepszą rolę: stają się rozmową.
  * Wniosek: koop tak, solo ujdzie. Warunek: nie "kto wyżej", tylko trafienie w zapowiedziane.
 
-Koop 2-4 os: KALENDARZ -> tt-coop-klimat-allin-maszyna.txt
+Koop 2-4 os: KALENDARZ -> coop-klimat-allin-maszyna.txt
 
  * Cel: przez całą grę odhaczyć na jednej ściądze siedem układów 1-7, każdy raz (na polu kładziecie runę). Strit w kolorze (10) zastępuje dowolny brakujący.
  * 2 os: 5 rozdań (10 rąk na 7 pól). 3 os: 3 rozdania (9 rąk). 4 os: 3 rozdania (12 rąk, trudniej: najwyżej jedno pudło).
@@ -139,7 +139,7 @@ Solo: jak koop, jedna ręka, ramka na 4 miejsca. Po każdej twojej turze dołó�
  * Wątpliwość: kareta i kolor mogą być za trudne na zamówienie; do policzenia.
 
 
-3.2. Nowa gra na tych kartach: SZEŚĆ OKIEN (koop 1-4, dla żony) -> tt-coop-klimat-allin-gabinet.txt
+3.2. Nowa gra na tych kartach: SZEŚĆ OKIEN (koop 1-4, dla żony) -> coop-klimat-allin-gabinet.txt
 
 Nocą do domu zaglądają duchy czterech klanów. Każdy czegoś szuka i trzeba mu to przypomnieć, zanim zgaśnie ostatnia świeca. Koop, ograniczona rozmowa, ok. 40 min.
 
@@ -190,7 +190,7 @@ Dlaczego to może działać
 Wątpliwości: rosnąco 4 karty jednego klanu dla króla może być za trudne; spirala jest na wielu kartach i może być za mocna. Solo: dwie ręce (wtedy oko bez znaczenia) albo jedna, 7 kart.
 
 
-3.3. Drobiazg: LEWY Z WIZJĄ (koop, do The Crew) -> tt-coop-klimat-allin-sen.txt
+3.3. Drobiazg: LEWY Z WIZJĄ (koop, do The Crew) -> coop-klimat-allin-sen.txt
 
  * Zwykłe misje The Crew na tej talii (2-10 i A, figury poza A jako atu albo wyrzucone), ale bez meldunków. Kto weźmie lewę, robi symbole z jednej wybranej karty w niej: oko = partner pokazuje jedną kartę, strzałki = wymiana karty, spirala = wskazujesz, kto wychodzi, ręka z liczbą = mówisz, ile kart tego koloru masz, moneta = runa (runa = jeden zwykły meldunek).
  * Zaleta: ładne karty, prawie zero nowych zasad. Do spisania dopiero po ograniu The Crew.
@@ -215,7 +215,7 @@ do todo dodaj tez osobna pozycje NA POTEM: scalenie/redakcja calosci. jakies pdf
 (ostatnia uwaga: w polbrydz: automa moglaby sie nazywac półmózg/półmóżdżek/półgłówek (a sam półbrydź - półbrydżyk/półbrydżek). ale to juz taka luzna uwaga. nie zmieniaj tu nic. tak mi sie skojarzylo: polbrydz - polmózg. mozesz to co najwyzej pociągnąć dalszymi skojarzeniami i zapisac w _todo - nic wiecej)
 
 
-Stan (25.11.2026): zrobione, po symulatorze, przed stołem. Spis i obrazki kart: tt-coop-klimat-karty.txt.
+Stan (25.11.2026): zrobione, po symulatorze, przed stołem. Spis i obrazki kart: coop-klimat-karty.txt.
 
  * All In bez ezoteryki: Sześć okien -> GABINET SNÓW (psychoterapia). Kalendarz -> MASZYNA CZASU. Lewy z wizją -> WSPÓLNY SEN. Klany same pasują: zegar, maska, korzenie, a skarabeusz to znana anegdota Junga o zbiegu okoliczności.
  * Z dawnych koop: The Emissary i For Northwood! -> ZIELNIK PASZCZAKA. 8 Zamków i półbrydż koop -> WYSPY TATUSIA. Regicide -> SŁOŃCE WRACA (prawie nowa gra: bez sumowania i bez bicia). The Crew -> TEATR (z aktami). Machiavelli -> BUKIETY MAMUSI.
@@ -224,7 +224,7 @@ Stan (25.11.2026): zrobione, po symulatorze, przed stołem. Spis i obrazki kart:
 
 Do sprawdzenia przy stole albo do decyzji
 
- * Niesymulowane drobiazgi: rośliny i jokery w Wyspach, jokery w Bukietach, jokery w Randkach, symbole poza monetą we Wspólnym śnie.
+ * Wszystko przesymulowane, także rozmowy (oko, Włóczykij) i ogród doskonały. Czeka stół.
  * Pomysły na później: "Kapelusz Czarodzieja" (krótka, z 8-latkiem; joker z kapeluszem zamienia karty), "Kometa" (wyścig w stylu wspólnego układania rosnących rzędów), łączenie Muminków w kampanię na rok: wiosna Bukiety, lato Teatr, wakacje Wyspy, jesień Zielnik, zima Słońce.
 
 

@@ -2,7 +2,7 @@
 // node maszyna.js N graczy rozdan [opcje JSON]   tury jak w pudelku: zagraj karte (symbole), odrzuc do 5, karta na ekspozycje
 const E = require('./engine.js'); const { IC } = require('./gabinet.js'); const S = c => c >> 4, R = c => c & 15;
 const ROW = { 1: 4, 2: 4, 3: 5, 4: 6 };
-const DEF = { when: 'row', contain: 1, MC: 5, extra: 0, skip: 2 };
+const DEF = { info: -1, when: 'row', contain: 1, MC: 5, extra: 0, skip: 2 };
 const cnt = h => { const a = new Uint8Array(16); for (const c of h) if (c < 90) a[R(c)]++; return a; };
 // ile kart brakuje do ukladu T (reka dowolnej dlugosci, uklad ma sie zmiescic w 5)
 function dist(h, T) {
@@ -35,6 +35,7 @@ function playCard(w, h, c, T, other) {
 }
 const cl = w => ({ n: w.n, deck: w.deck.slice(), disc: w.disc.slice(), disp: w.disp.slice() });
 function best(w, h, T, MC, others) { let b = h[0], bv = 1e9; for (const c of h) { let v = 0; for (let m = 0; m < MC; m++) { const x = cl(w); x.deck = E.shuffle(w.deck.slice()); const hh = h.slice(); const r = playCard(x, hh, c, T); v += soft(hh, T) - r * .05 - (w.disp.length + 1 - x.disp.length) * .12; } if (v < bv) { bv = v; b = c; } } return b; }
+let NI = 0;
 function game(nP, deals, o) {
   const n = ROW[nP]; const free = new Set([1, 2, 3, 4, 5, 6, 7]); let runes = 0, hit = 0, miss = 0; const st = {};
   for (let d = 0; d < deals && free.size; d++) {
@@ -42,14 +43,18 @@ function game(nP, deals, o) {
     const H = []; for (let p = 0; p < nP; p++) H.push(deck.splice(0, 5)); const w = { n, deck, disc: [], disp: deck.splice(0, 2) };
     const T = H.map(() => 0); let dec = false, turns = 0;
     const choose = () => { const used = new Set(); H.forEach((h, p) => { let b = 0, bv = 1e9; for (const t of free) if (!used.has(t)) { const v = dist(h, t) * 1 + (dist(h, t) ? 0 : -.0) - BASE[t] * (o.hardFirst || 1) ; if (v < bv) { bv = v; b = t; } } T[p] = b; if (b) used.add(b); }); };
-    choose(); if (o.when === 'start') dec = true;
+    const know = H.map(() => -1); // know[p] = ostatnio poznany cel partnera
+    const solo = (p, ban) => { let b = 0, bv = 1e9; for (const t of free) if (!ban.has(t)) { const v = dist(H[p], t) - BASE[t]; if (v < bv) { bv = v; b = t; } } return b; };
+    const indep = () => H.forEach((h, p) => { const ban = new Set(); if (o.info && know[p] > 0 && free.size > 1) ban.add(know[p]); T[p] = solo(p, ban); });
+    const declare = () => { const used = new Set(); for (let i = 0; i < nP; i++) { const p = (d + i) % nP; T[p] = solo(p, used); if (T[p]) used.add(T[p]); } };
+    if (o.info >= 0) indep(); else choose(); if (o.when === 'start') dec = true;
     for (let p = d % nP; w.disp.length < 2 * n && turns < 60; p = (p + 1) % nP) {
-      turns++; if (!dec) choose(); const t = T[p] || 1;
+      turns++; if (!dec) { if (o.info >= 0) indep(); else choose(); } const t = T[p] || 1;
       if (H[p] && T[p] && dist(H[p], t) === 0 && dec) { const x = pop(w); if (x >= 0) w.disp.push(x); } // pas: gotowe
-      else if (H[p]) runes += playCard(w, H[p], best(w, H[p], t, o.MC), t);
+      else if (H[p]) { const c0 = best(w, H[p], t, o.MC); if (o.info > 0 && !dec && nP > 1 && (c0 >= 90 || /[SEO]/.test(IC[S(c0)][R(c0)]))) { const q = (p + 1) % nP; know[p] = T[q]; NI++; } runes += playCard(w, H[p], c0, t); }
       for (let q = 0; q < o.extra && w.disp.length < 2 * n; q++) { const x = pop(w); if (x >= 0) w.disp.push(x); }
       if (runes >= o.skip && dec && H.some((h, q) => T[q] && dist(h, T[q])) && w.disp.length === 2 * n) { runes -= o.skip; w.disc.push(w.disp.pop()); }
-      if (!dec && w.disp.length >= n) { choose(); dec = true; }
+      if (!dec && w.disp.length >= n) { if (o.info >= 0) declare(); else choose(); dec = true; }
     }
     H.forEach((h, p) => { if (!T[p]) return; st[T[p]] = st[T[p]] || [0, 0]; st[T[p]][1]++; if (dist(h, T[p]) === 0 && free.has(T[p])) { free.delete(T[p]); hit++; st[T[p]][0]++; } else miss++; });
     if (nP === 1 && 0) break;

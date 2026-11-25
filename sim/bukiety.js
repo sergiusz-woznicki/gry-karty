@@ -44,6 +44,8 @@ function game(nP, start, limit, hold, draw) {
   while (true) {
     const h = hands[turn]; let drew = 0; for (let i = 0; i < draw && d.length; i++) { h.push(d.pop()); drew = 1; }
     const may = new Uint8Array(52); for (const c of h) may[c] = 1; const r = solve(must, may);
+    if (o.per && o.hold) { // sprawdz, czy wylozenie ktoregos podzbioru reki daje juz ogrod
+      const n = h.length; if (n <= 12) for (let m = 0; m < 1 << n; m++) { const t = must.slice(); for (let i = 0; i < n; i++) if (m >> i & 1) t[h[i]] = 1; if (!PLI.every(x => t[x])) continue; if (solve(t, new Uint8Array(52)) && perfect(t)) return { w: 1, left: d.length, wu, ru }; } }
     if (r && r.n) { for (const c of r.used) { must[c] = 1; h.splice(h.indexOf(c), 1); } onT += r.n; stuck = 0; } else stuck++;
     maxh = Math.max(maxh, h.length);
     if (onT === 52) return { w: 1, left: 0, maxh };
@@ -73,12 +75,34 @@ function sep(must) { // czy da sie ulozyc caly stol tak, by kazdy uklad mial naj
     c[r - 1][s] = 1; return false; };
   return rec(1);
 }
-function bgame(nP, start, limit, sp) {
+// ogrod doskonaly: kazdy uklad na stole ma dokladnie jedna rosline (czyli jest ich dokladnie osiem)
+let LIM = 0;
+function perfect(must) { const c = []; for (let r = 1; r <= 14; r++) c.push([0, 0, 0, 0]); let left = 0; for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) if (must[s * 13 + r - 1]) { c[r - 1][s] = 1; left++; } let nd = 0; const pl = (r, s) => r <= 13 && isP[s * 13 + r - 1]; const bad = new Set();
+  const key = r => { let k = r + ':'; for (let q = r; q <= 14; q++) k += c[q - 1][0] | c[q - 1][1] << 1 | c[q - 1][2] << 2 | c[q - 1][3] << 3, k += ','; return k; };
+  // kazdy uklad budowany od najnizszej karty; w chwili zamkniecia musi miec jedna rosline
+  const rec = r => { while (r <= 14 && !c[r - 1].some(x => x)) r++; if (r > 14) return true; const k = key(r); if (bad.has(k)) return false; if (++nd > 400000) { LIM++; return false; } const s = c[r - 1].findIndex(x => x); c[r - 1][s] = 0;
+    let np = pl(r, s) ? 1 : 0, l = 1; const tk = []; let ok = false; for (let q = r + 1; q <= 14 && c[q - 1][s]; q++) { if (pl(q, s)) np++; if (np > 1) break; c[q - 1][s] = 0; tk.push(q); l++; if (l >= 3 && np === 1 && rec(r)) { ok = true; break; } } if (ok) return true; tk.forEach(q => c[q - 1][s] = 1);
+    if (r === 1) { c[13][s] = 1; if (rec(r)) return true; c[13][s] = 0; }
+    const oth = [0, 1, 2, 3].filter(x => x !== s && c[r - 1][x]); const sets = oth.length === 3 ? [oth, [oth[0], oth[1]], [oth[0], oth[2]], [oth[1], oth[2]]] : oth.length === 2 ? [oth] : [];
+    for (const g of sets) { if ((pl(r, s) ? 1 : 0) + g.filter(x => pl(r, x)).length !== 1) continue; g.forEach(x => c[r - 1][x] = 0); if (rec(r)) return true; g.forEach(x => c[r - 1][x] = 1); }
+    c[r - 1][s] = 1; bad.add(k); return false; };
+  return rec(1); }
+// wl: Wloczykij (dzika karta), ry: Ryjek (jedna karta pod talie)
+function bgame(nP, start, limit, sp, o) {
   const d = []; for (let i = 0; i < 52; i++) d.push(i); E.shuffle(d); const hands = []; for (let p = 0; p < nP; p++) hands.push(d.splice(0, start));
-  const must = new Uint8Array(52); let turn = 0, stuck = 0;
-  while (true) { const h = hands[turn]; if (d.length) h.push(d.pop()); const may = new Uint8Array(52); for (const c of h) may[c] = 1; const r = solve(must, may); if (r && r.n) { for (const c of r.used) { must[c] = 1; h.splice(h.indexOf(c), 1); } stuck = 0; } else stuck++;
-    if (PLI.every(x => must[x]) && (!sp || sep(must))) return { w: 1, left: d.length };
-    if (h.length > limit) return { w: 0, left: d.length, pl: PLI.filter(x => must[x]).length }; if (!d.length && stuck > nP) return { w: 0, left: 0, pl: PLI.filter(x => must[x]).length }; turn = (turn + 1) % nP; }
+  const must = new Uint8Array(52); let turn = 0, stuck = 0, ry = o.ry, wl = o.wl, wc = -1, wu = 0, ru = 0; const seps = [];
+  const lay = h => { const may = new Uint8Array(52); for (const c of h) may[c] = 1; const r = solve(must, may); return r; };
+  while (true) { const h = hands[turn]; if (d.length) h.push(d.pop());
+    if (wc >= 0 && h.includes(wc)) { h.splice(h.indexOf(wc), 1); wc = -1; } // prawdziwa karta wchodzi za Wloczykija
+    let r = lay(h), got = r ? r.n : 0;
+    if (wc < 0 && wl && h.length - got > limit - o.ostr) { // dzika karta: najlepsza nieobecna na stole
+      let b = -1, bn = got; for (let x = 0; x < 52; x++) if (!must[x] && !h.includes(x)) { must[x] = 1; const q = lay(h); if (q && q.n > bn) { bn = q.n; b = x; } must[x] = 0; }
+      if (b >= 0 && bn >= got + 2) { must[b] = 1; wc = b; r = lay(h); got = r.n; wu++; } }
+    if (r && r.n) { for (const c of r.used) { must[c] = 1; h.splice(h.indexOf(c), 1); } stuck = 0; } else stuck++;
+    if (wc >= 0) { must[wc] = 0; const q = solve(must, new Uint8Array(52)); if (q) wc = -1; else must[wc] = 1; }
+    if (wc < 0 && PLI.every(x => must[x]) && (!sp || (o.per ? perfect(must) : sep(must)))) return { w: 1, left: d.length, wu, ru };
+    if (h.length > limit && ry && d.length) { ry--; ru++; d.unshift(h.splice(0, 1)[0]); }
+    if (h.length > limit) return { w: 0, left: d.length, wu, ru }; if (!d.length && stuck > nP) return { w: 0, left: 0, wu, ru, st: 1 }; turn = (turn + 1) % nP; }
 }
-const [, , N, start, limit, nP, sp] = process.argv; E.setSeed(5); let w = 0; const L = {}; for (let i = 0; i < +N; i++) { const r = bgame(+nP || 1, +start, +limit, sp === undefined ? 1 : +sp); w += r.w; if (r.w) { const k = Math.floor(r.left / 4) * 4; L[k] = (L[k] || 0) + 1; } }
-console.log('bukiety', nP, 'os start', start, 'limit', limit, 'separacja', sp, 'wygrane', (100 * w / N).toFixed(0) + '%', 'kart w talii przy wygranej', JSON.stringify(L));
+const [, , N, start, limit, nP, sp, oo] = process.argv; E.setSeed(5); const o = { wl: 0, ry: 0, ostr: 1, ...(oo ? JSON.parse(oo) : {}) }; let w = 0, wu = 0, ru = 0; const L = {}; for (let i = 0; i < +N; i++) { const r = bgame(+nP || 1, +start, +limit, sp === undefined ? 1 : +sp, o); w += r.w; wu += r.wu; ru += r.ru; if (r.w) { const k = Math.floor(r.left / 4) * 4; L[k] = (L[k] || 0) + 1; } }
+console.log(o.per ? 'OGROD DOSKONALY przerwane ' + LIM : '', 'bukiety', nP, 'os start', start, 'limit', limit, oo || '', 'wygrane', (100 * w / N).toFixed(0) + '%', 'uzyto Wloczykija', (wu / N).toFixed(2), 'Ryjka', (ru / N).toFixed(2), 'kart w talii przy wygranej', JSON.stringify(L));

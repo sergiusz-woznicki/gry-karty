@@ -1,14 +1,14 @@
 // Rozkaz (bitewniak, 2 os, 4 kolumny x 3 rzedy). node rozkaz.js N typ1 typ2 frakcja1 frakcja2 [opcje]
 // typ: g zachlanny, M Monte Carlo ; frakcja: liczba kart c d h s np. 3343 (suma 13) ; opcje: hand 4, rep 1 (odpieranie), act 1 (kart na ture), cap 3, win 3, pik 1
 const E = require('./engine.js');
-const DEF = { hand: 4, rep: 1, act: 1, cap: 3, win: 3, pik: 1, MC: 10, deep: 10, first: 1, heart: 1, shuf: 99, back: 1 };
+const DEF = { hand: 4, rep: 1, act: 1, cap: 3, win: 3, pik: 1, MC: 10, deep: 10, first: 1, heart: 2, hA: 0, hB: 0, shuf: 99, back: 1 };
 // karta: s*16+r ; figura r>=11 ; pola 0..11 (rzad*4+kol), rzad 0 = baza gracza 0, rzad 2 = baza gracza 1
 function mkDeck(f) { const d = []; const L = Math.max(...f); const ls = f.indexOf(L); for (let s = 0; s < 4; s++) { const rs = [2, 4, 6, 8, 10, 3, 5, 7, 9]; for (let i = 0; i < f[s]; i++) d.push(s * 16 + (s === ls && i === 0 ? 13 : rs[(i - (s === ls ? 1 : 0)) % 9])); } return d; }
 const adj = (a, b) => Math.abs((a >> 2) - (b >> 2)) + Math.abs((a & 3) - (b & 3)) === 1;
 const line2 = (a, b) => ((a >> 2) === (b >> 2) && Math.abs(a - b) === 2) || ((a & 3) === (b & 3) && Math.abs(a - b) === 8);
 const ADJ = [], L2 = []; for (let a = 0; a < 12; a++) { ADJ.push([]); L2.push([]); for (let b = 0; b < 12; b++) { if (adj(a, b)) ADJ[a].push(b); if (line2(a, b)) L2[a].push(b); } }
 const clone = S => ({ ...S, b: S.b.map(u => u && { p: u.p, s: u.s, n: u.n, c: u.c.slice() }), h: S.h.map(x => x.slice()), d: S.d.map(x => x.slice()), x: S.x.map(x => x.slice()), sh: S.sh.slice() });
-function refill(S, p, o) { while (S.h[p].length < o.hand) { if (!S.d[p].length) { if (!S.x[p].length || S.sh[p] >= o.shuf) return; S.sh[p]++; S.d[p] = E.shuffle(S.x[p]); S.x[p] = []; } S.h[p].push(S.d[p].pop()); } }
+function refill(S, p, o) { const H = (p ? o.hB : o.hA) || o.hand; while (S.h[p].length < H) { if (!S.d[p].length) { if (!S.x[p].length || S.sh[p] >= o.shuf) return; S.sh[p]++; S.d[p] = E.shuffle(S.x[p]); S.x[p] = []; } S.h[p].push(S.d[p].pop()); } }
 function acts(S, p, o) { const A = []; const home = p === 0 ? 0 : 8; const seen = new Set();
   for (const c of S.h[p]) { const s = c >> 4, fig = (c & 15) >= 11 || (o.heart && s === 2);
     for (let k = home; k < home + 4; k++) if (!S.b[k] && !(o.heart === 2 && s === 2)) { A.push([0, c, k]); }

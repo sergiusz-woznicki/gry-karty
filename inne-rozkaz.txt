@@ -36,9 +36,9 @@ Wygrana: na początku swojej tury stoisz na trzech z czterech celów.
 Warianty
 
  * Klimat: średniowiecze (pikinierzy, kusznicy, konie) albo nowsze czasy (saperzy, działa, pojazdy). Zasady te same.
- * 2 na 2: partnerzy dzielą armię i grają na zmianę, każdy swoją ręką po 3. Niesprawdzone.
+ * 2 na 2: partnerzy dzielą armię, każdy ma rękę po 2, grają na zmianę (A, B, A, B); odpiera ten, kto ma kartę. O kartach cisza.
  * Składanie armii: po kolei wybieracie kolor każdej karty. Bez ♥ albo z czterema jest wyraźnie gorzej; zostańcie przy dwóch.
- * Fory: słabszy dobiera do 5 (niesprawdzone).
+ * Fory: słabszy dobiera do 5 (ok. 12 punktów procentowych).
 
 
 Podpowiedzi
@@ -52,4 +52,5 @@ Skąd te liczby (sim/rozkaz.js)
 
  * Gracz liczący kilka ruchów wygrywa z zachłannym 95%: decyzje, nie los. Zaczynający 50-60%. Ok. 28 tur na gracza, 15 ataków, 8% odpartych, pat poniżej 1%.
  * Mur - Artyleria 53:48, Mur - Jazda 55:45, Artyleria - Jazda 55:44.
+ * Zaczynający z ręką 5: 67% zamiast 55; 6: 73; 3: 37. 2 na 2 z rękami po 2: Mur - Jazda 48:52, ok. 12 tur na osobę; z rękami po 3 Jazda jest za mocna (39:61).
  * Poprawione po symulacji: sanitariusz ♥ był bezużyteczny (armia bez ♥ wygrywała 80%), a karty zdejmowane na zawsze kończyły co piątą partię patem.

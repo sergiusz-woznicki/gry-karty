@@ -1,5 +1,5 @@
 BUKIETY MAMUSI
-Muminki, talia z roślinami, 52 karty. Koop 1-3 os, ok. 30 min. Układowa: Machiavelli (uk-machiavelli.txt) z ogrodem.
+Muminki, talia z roślinami, 52 karty. Koop 1-3 os, ok. 30 min. Układowa. Na podst. Machiavelli (uk-machiavelli.txt), z ogrodem.
 
 W skrócie: Mamusia Muminka chce mieć osiem rabat, w każdej inną roślinę. Dokładacie karty i przesadzacie wszystko, jak się da.
 
@@ -18,12 +18,12 @@ Koniec
  * Przegrana, gdy ktoś po swojej turze ma więcej kart niż limit. 2 os 14 / 13 / 12 (łatwy / normalny / trudny), 3 os 13 / 12 / 11, solo 17 / 15 / 13.
  * Ocena: ile kart zostało w talii. 0: ładnie. 1-4: pięknie. Od 5: Mamusia kładzie torebkę i patrzy.
 
-Pomoc (niesprawdzona, na pierwsze razy)
+Pomoc (do wyboru, osobno albo razem)
 
- * Włóczykij: raz na grę zastępuje brakującą kartę w jednym układzie. Kto ma tę kartę, może ją podłożyć; Włóczykij wraca i można go użyć znowu. Na koniec musi być wolny: odchodzi, jak zawsze jesienią.
+ * Włóczykij zastępuje jedną brakującą kartę w jednym układzie. Wraca do was, gdy ktoś podłoży prawdziwą albo gdy po przebudowie nie jest potrzebny, i można go użyć znowu. W chwili wygranej musi być wolny: odchodzi, jak zawsze jesienią. To mocna pomoc; z nim limit o dwa niżej.
  * Ryjek chowa skarby: raz na grę wsuń jedną kartę z ręki pod talię.
 
-Trudniej: ogród doskonały. Każdy układ na stole w chwili wygranej ma mieć dokładnie jedną roślinę. (Całą talią zawsze się da: osiem ścieżek. Sztuka w tym, żeby wcześniej.)
+Dla układaczy: ogród doskonały. Każdy układ na stole w chwili wygranej ma mieć dokładnie jedną roślinę, czyli układów jest osiem. Całą talią zawsze się da (osiem ścieżek), sztuka w tym, żeby wcześniej. Ocena: ile kart w talii.
 
 
 Podpowiedzi
@@ -33,4 +33,4 @@ Podpowiedzi
  * Wykładajcie wszystko, co się da, każda karta na stole pomaga obojgu.
 
 
-Skąd te liczby (sim/bukiety.js, gracz bezbłędny w przebudowach): 2 os limit 14: 87%, 13: 72, 12: 43. 3 os 12: 80. Solo 17: 98, 15: 83. Rozdzielenie roślin prawie nic nie kosztuje, kto przebudowuje bezbłędnie; człowiek odczuje. Wygrana zwykle przy 0-7 kartach w talii.
+Skąd te liczby (sim/bukiety.js, gracz bezbłędny w przebudowach): 2 os limit 14: 87%, 13: 72, 12: 43. 3 os 12: 80. Solo 17: 98, 15: 83. Rozdzielenie roślin prawie nic nie kosztuje, kto przebudowuje bezbłędnie; człowiek odczuje. Wygrana zwykle przy 0-7 kartach w talii. Z Ryjkiem: 2 os limit 13 80%, 12 69; solo 13 58. Z Włóczykijem: 2 os 12 90%, 11 79, 10 69; 3 os 10 96; solo 13 79, 12 65, 11 46. Ogród doskonały: szanse te same (2 os limit 13 73%, solo 15 81), ale prawie zawsze dopiero przy 0-3 kartach w talii; od czterech w górę udaje się raz na 15 wygranych. Wstrzymywanie kart pod ogród nie pomaga.

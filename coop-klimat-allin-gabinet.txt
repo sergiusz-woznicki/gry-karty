@@ -1,20 +1,20 @@
 GABINET SNÓW
 Talia All In: Predictions. Koop 1-4 os, ok. 35 min. Nie lewowa. Pomysł własny, sprawdzony symulatorem z prawdziwymi symbolami kart, nie przy stole. (Dawniej Sześć okien: zamiast duchów sny i psychoterapia, bez ezoteryki.)
 
-W skrócie: prowadzicie gabinet. Przychodzi dwanaście osób, każda z tym samym snem co noc. Słuchacie, układacie wspomnienia po kolei, aż sen się wyjaśni. Macie na to dziesięć godzin cierpliwości.
+W skrócie: prowadzicie gabinet. Przychodzi dwanaście osób, każda z tym samym snem co noc. Słuchacie, układacie wspomnienia po kolei, aż sen się wyjaśni. Macie na to dziewięć godzin cierpliwości.
 
 
 Co jest czym
 
  * Figury (12): pacjenci. Klan mówi, o czym śnią: zegar o przemijaniu, maska o tym, co udają, skarabeusz o dziwnych zbiegach okoliczności, drzewo o korzeniach i rodzinie.
  * Liczby 2-10: wspomnienia. Asy: przełomy. Karty run: notatki.
- * Ramka na 4 miejsca: cztery fotele w poczekalni. Runy ze stosu: olśnienia. Dziesięć run osobno: cierpliwość.
+ * Ramka na 4 miejsca: cztery fotele w poczekalni. Runy ze stosu: olśnienia. Osobny stos run: cierpliwość.
  * Żeton oka: "ten pacjent jest mój".
 
 Przygotowanie
 
  * Pacjenci: walety na wierzchu, pod nimi damy, na spodzie króle (każda grupa potasowana). Trzej pierwsi siadają w fotelach.
- * Reszta (36 liczb, asy, karty run) to talia. Każdy 5 kart. Cierpliwość: łatwo 12, normalnie 10, trudno 9.
+ * Reszta (36 liczb, asy, karty run) to talia. Każdy 5 kart. Cierpliwość: pierwszy raz 12, łatwo 10, normalnie 9, trudno 8.
 
 Tura
 
@@ -36,7 +36,7 @@ Symbole
  * Ręka z liczbą, swobodne skojarzenia: odkryj tyle kart z talii, weź jedną, resztę odrzuć.
  * Moneta: olśnienie (weź runę).
  * Spirala: pacjent zasypia (obróć kartę), najbliższy dzwonek go nie liczy.
- * Oko, wgląd: do końca następnej tury mówicie o kartach otwarcie.
+ * Oko, wgląd: do końca twojej następnej tury mówicie o kartach otwarcie.
 
  * Dwa olśnienia: dołożone wspomnienie może być niższe albo z innego klanu.
 
@@ -57,8 +57,9 @@ Podpowiedzi
  * Wspomnienie odrzucone przez skojarzenia może wziąć partner białą kartą.
 
 
-Skąd te liczby (sim/gabinet.js, gracz zachłanny, bez rozmów)
+Skąd te liczby (sim/gabinet.js gracz zachłanny, sim/gabinet2.js planujący)
 
- * 2 os: cierpliwość 12 92%, 10 59, 9 33. Przy 10: solo 44, 3 os 56, 4 os 46, więc bez zmian dla wszystkich.
- * Bez symboli na pożegnanie 21% zamiast 59. Z pięcioma fotelami 79. Około 19 tur.
- * Interpretacji gracz z symulatora robi ok. 7 na partię, wspomnień 25.
+ * Planujący, cierpliwość 10 / 9 / 8: 2 os 97, 90, 59%. 3 os 98, 90, 60. 4 os 95, 77, 49. Solo przy 9 75, przy 8 50. Zachłanny 2 os: 12 92, 10 58, 9 33. Planowanie waży więcej niż karty.
+ * Oko (cierpliwość 8): 2 os 64 zamiast 59, 3 os 61 zamiast 59, 4 os 53 zamiast 48. Gdyby rozmawiać otwarcie przez całą grę: 71, 72, 68; to dobry poziom na pierwszy raz i z dzieckiem.
+ * Dłuższe działanie oka (dwie, trzy kolejki) już nic nie dodaje. Dla grup 3-4 os działało wcześniej krócej i nie dawało nic, dlatego teraz do twojej następnej tury.
+ * Bez symboli na pożegnanie zachłanny wygrywa 21% zamiast 58, z pięcioma fotelami 79.

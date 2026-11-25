@@ -1,5 +1,5 @@
 WYSPY TATUSIA
-Muminki, obie talie. Koop 1-3 os, wieczór (8 wypraw). Lewowa, kampania. To 8 Zamków (tt-zamki.txt) z automą z półbrydża, w nowym klimacie; osobno dodane rośliny i jeden rodzaj pomocy zamiast czterech.
+Muminki, obie talie. Koop 1-3 os, wieczór (8 wypraw). Lewowa, kampania. Na podst. 8 Zamków (tt-zamki.txt) z automą z półbrydża; dodane rośliny i jeden rodzaj pomocy zamiast czterech.
 
 W skrócie: Tatuś Muminka zabiera rodzinę na morze. Osiem wysp, każda z własną pogodą. Grają z wami fale: Morze wykłada karty samo.
 
@@ -29,12 +29,12 @@ Morze gra
  * Fala: wybrał kartę, zajrzyj pod nią. Jeśli spodnia jest wg tych samych reguł lepsza (i dozwolona), gra spodnią. Jeśli nie, gra wierzchnią.
  * Remis: kolor krótszy w widocznych, potem kolumna z lewej. Dokładniej: tt-polbrydz.txt, sekcja 2.
 
-Rośliny (niesprawdzone)
+Rośliny
 
- * W kartach gry są trzy: 7♥ 8♦ 9♣. Weźmiecie w jednej udanej wyprawie wszystkie trzy w swoich lewach: Mamusia sadzi ogródek, dodatkowa muszla. 3 os: jest ich pięć (też 5♥ 6♠), wystarczą dowolne trzy.
+ * W kartach gry są trzy: 7♥ 8♦ 9♣ (3 os pięć, też 5♥ 6♠). Weźmiecie ich w swoich lewach dość w jednej udanej wyprawie: Mamusia sadzi ogródek, dodatkowa muszla. Dość to: solo 2, 2 os 3, 3 os 4.
 
- * Włóczykij (raz na wieczór): jedną wyprawę gracie, rozmawiając otwarcie. Niesprawdzone.
- * Ryjek (raz na wieczór): zawracamy! Po obejrzeniu rąk i kolumn rozdajcie tę wyprawę od nowa. Niesprawdzone.
+ * Włóczykij (raz na wieczór): jedną wyprawę gracie, rozmawiając otwarcie.
+ * Ryjek (raz na wieczór): zawracamy! Po obejrzeniu rąk i kolumn rozdajcie tę wyprawę od nowa.
 
 Wygrana: solo i 2 os 5 wysp rozbitkowie, 6 żeglarze (normalny), 7 kapitanowie, 8 latarnia świeci. 3 os o jedną więcej. Krótko: 5 wysp, wygrana od 4.
 
@@ -49,4 +49,8 @@ Podpowiedzi
  * Muszlę najlepiej zużyć na szóstkę.
 
 
-Skąd te liczby (sim/zamki.js; mocny / słaby): solo 5+ wysp 74 / 33%, 6+ 50 / 14. 2 os 74 / 54, 55 / 26, 7+ 25 / 8. 3 os 6+ 71 / 41, 7+ 47 / 14. Bez roślin i jokerów, czyli realnie trochę łatwiej.
+Skąd te liczby (sim/wyspy.js; z roślinami i jokerami, mocny / słaby)
+
+ * Solo 5+ wysp 79 / 51%, 6+ 56 / 21, 7+ 19 / 5. 2 os 87 / 67, 6+ 68 / 41, 7+ 39 / 14, 8 11 / 3. 3 os 6+ 82 / 59, 7+ 53 / 29, 8 19 / 9.
+ * Bez roślin i jokerów mocny: solo 6+ 48, 2 os 6+ 59, 3 os 7+ 46.
+ * Na styk ok. trzech wypraw na wieczór, ogródków jeden (3 os trzy).

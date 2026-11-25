@@ -1,6 +1,7 @@
 The Emissary (Wil Su, 2021)
 Solo, talia 52, 20-30 min. Lewowa z klimatem; pierwowzór For Northwood!
 Wg: https://rulespal.com/the-emissary/rulebook. Tryb koop i kompetytywny: mój pomysł.
+Wersja tematyczna (Muminki): Zielnik Paszczaka, coop-klimat-muminki-zielnik.txt
 
 W skrócie: jesteś posłem. Odwiedzasz osiem królestw i w każdym musisz wygrać dokładnie tyle debat, ile wynosi jego numer. Jedno pudło kończy grę.
 

@@ -30,11 +30,18 @@ function det(st, me, open, vo) {
     if (ok) return c; }
   return clone(st);
 }
-function deal(low, mode, type, bil, o) {
+const J = { hat: 0, bob: 0 };
+function deal(low, mode, type, bil, o, last) {
   const n = mode.length, d = E.shuffle(E.deck(low)), per = d.length / n | 0; const open = mode.map(x => x === 'O');
   const st = { n, h: [], tr: [], seen: new Set(), hearts: 0, turn: 0, known: [] }; for (let i = 0; i < n; i++) st.h.push(d.slice(i * per, (i + 1) * per));
   // bilecik: kazda reka (odkryta tez) podaje w lewo jedna karte: gdy ma K i Q razem, oddaje jedno z nich; inaczej blotke
   if (bil) { const g = st.h.map(h => { for (let s = 0; s < 4; s++) if (h.includes(s * 16 + 13) && h.includes(s * 16 + 12)) return s * 16 + 12; const lo = h.filter(c => R(c) < 11); return (lo.length ? lo : h).reduce((a, b) => R(a) < R(b) ? a : b); }); st.h.forEach((h, i) => h.splice(h.indexOf(g[i]), 1)); g.forEach((c, i) => { const to = (i + 1) % n; st.h[to].push(c); st.known[to] = [c]; }); }
+  const pair = h => { for (let s = 0; s < 4; s++) if (h.includes(s * 16 + 13) && h.includes(s * 16 + 12)) return s; return -1; };
+  const lowc = h => { const lo = h.filter(c => R(c) < 11); return (lo.length ? lo : h).reduce((a, b) => R(a) < R(b) ? a : b); };
+  // Bobek: prowadzacy odkryta reke zamienia karte swojej z karta z niej
+  if (J.bob > 0) for (let i = 0; i < n && J.bob > 0; i++) if (open[i]) { const j = (i + n / 2) % n; if (open[j] && o.solo !== 1) continue; const a = pair(st.h[i]), b = pair(st.h[j]); let x = -1, y = -1; if (a >= 0) { x = a * 16 + 12; y = lowc(st.h[j]); } else if (b >= 0) { y = b * 16 + 12; x = lowc(st.h[i]); } if (a >= 0 && b >= 0) { x = a * 16 + 12; y = b * 16 + 12; } if (x >= 0) { J.bob--; st.h[i].splice(st.h[i].indexOf(x), 1, y); st.h[j].splice(st.h[j].indexOf(y), 1, x); } }
+  // Hatifnatowie: wszyscy w lewo, gdy ktos (wlasna reka glosujacego lub odkryta) ma pare
+  if (J.hat > 0 && (st.h.filter(h => pair(h) >= 0).length >= 2 || (last && st.h.some(h => pair(h) >= 0)))) { J.hat--; const g = st.h.map(h => { const s = pair(h); return s >= 0 ? s * 16 + 12 : lowc(h); }); st.h.forEach((h, i) => h.splice(h.indexOf(g[i]), 1)); g.forEach((c, i) => { const to = (i + 1) % n; st.h[to].push(c); st.known[to] = [c]; }); }
   // liscik: kazdy zakryty odslania jedna figure (K lub Q)
   if (o.list) st.h.forEach((h, i) => { if (open[i]) return; const f = h.filter(c => R(c) === 13 || R(c) === 12); if (f.length) st.known[i] = (st.known[i] || []).concat(f[0]); });
   const vo = st.h.map(() => [0, 0, 0, 0]);
@@ -51,8 +58,9 @@ function deal(low, mode, type, bil, o) {
 }
 if (require.main === module) {
   const a = process.argv; E.setSeed(5); const N = +a[2], low = +a[3], mode = a[4].split(''), type = a[5] || 'X', bil = +(a[6] || 0), o = { ...DEF, ...(a[7] ? JSON.parse(a[7]) : {}) };
-  const hist = {}; let t = 0; const xs = []; for (let i = 0; i < N; i++) { const v = deal(low, mode, type, bil, o); xs.push(v); hist[v] = (hist[v] || 0) + 1; t += v; }
-  const four = []; for (let i = 0; i < 4000; i++) { let s = 0; for (let k = 0; k < 4; k++) s += xs[E.rnd() * N | 0]; four.push(s); }
-  const ge = k => (four.filter(x => x >= k).length / 40).toFixed(0);
+  const hist = {}; let t = 0; const xs = []; for (let i = 0; i < (o.kamp ? 0 : N); i++) { const v = deal(low, mode, type, bil, o); xs.push(v); hist[v] = (hist[v] || 0) + 1; t += v; }
+  let ge, sumd = [];
+  if (o.kamp) { const M = N >> 2, K = []; for (let g = 0; g < M; g++) { J.hat = o.hat; J.bob = o.bob || 0; let t4 = 0; for (let r = 0; r < 4; r++) t4 += deal(low, mode, type, bil, o, r >= 2); K.push(t4); } ge = k => (100 * K.filter(x => x >= k).length / M).toFixed(0); t = K.reduce((a, b) => a + b, 0) / M / 4 * N; }
+  else { const four = []; for (let i = 0; i < 4000; i++) { let s = 0; for (let k = 0; k < 4; k++) s += xs[E.rnd() * N | 0]; four.push(s); } ge = k => (four.filter(x => x >= k).length / 40).toFixed(0); }
   console.log('randki od', low, mode.join(''), type, 'bilecik', bil, JSON.stringify(o), 'sr.', (t / N).toFixed(2), JSON.stringify(hist), 'suma 4 rozdan >=', [8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28].map(k => k + ':' + ge(k)).join(' '));
 }

@@ -1,0 +1,37 @@
+MGŁA
+2 os, 26 kart (♥ i ♠), ok. 15 min. Lekka wojna z blefem, także z 8-latkiem. Pomysł własny, sprawdzony symulatorem, nie przy stole.
+
+W skrócie: masz trzynaście zakrytych oddziałów. Wróg wie, jakie, tylko nie wie, gdzie.
+
+
+Przygotowanie
+
+ * Każdy cały kolor, A-K. Pole 4 kolumny na 3 rzędy; środkowy rząd to cele (zaznacz czterema zakrytymi kartami z reszty talii).
+ * Cztery karty zakryte w swoim rzędzie, wybrane. Dziewięć na ręce.
+
+Tura: jedna rzecz
+
+ * Posiłki: połóż kartę z ręki zakrytą na pustym polu swojego rzędu.
+ * Ruch: przesuń swój oddział o jedno pole (bokiem) na puste.
+ * Atak: na oddział wroga obok. Odkryjcie oba. Wyższy zostaje na swoim polu, niższy wypada, równe oba. As (=1) bije figury, z resztą przegrywa. Odkryte zostają odkryte.
+
+Wygrana: na początku swojej tury masz trzy z czterech celów. Pat, bo nikt nie chce ruszyć: wygrywa, kto ma więcej celów.
+
+
+Warianty
+
+ * 8-latek: wszystko odkryte albo tylko 2-10.
+ * Ostrzej: wygrany wchodzi na pole pokonanego (częściej pat).
+
+
+Podpowiedzi
+
+ * Asa wystaw obok figury, o której już wiadomo.
+ * Odkryty król jest najsilniejszy i najłatwiejszy do złapania asem.
+ * Dwa pola środka zajmuje się łatwo, trzecie to zasadzka.
+
+
+Skąd te liczby (sim/mgla.js; w symulacji pierwsze cztery karty losowe)
+
+ * Gracz liczący wygrywa z losowym 99%, z zachłannym 77. Zaczynający 54. Ok. 25 tur na gracza, 13 starć, pat 2% (z wchodzeniem na pole 5).
+ * W szkicu każdy miał 26 kart; po jednym kolorze strony są równe i wystarczy pamiętać trzynaście.

@@ -31,7 +31,7 @@ Randka
 Pomoc (każdy joker raz na całą grę, przed lewą, za zgodą wszystkich)
 
  * Hatifnatowie idą zawsze razem i bez słowa: wszystkie ręce naraz podają jedną kartę w lewo. Z odkrytych rąk wybiera ten, kto je prowadzi.
- * Bobek kradnie: zamień dowolną kartę ręki odkrytej z kartą z wziętej już lewy (nie figurą). 4 os: dwóch graczy wymienia się jedną kartą w ciemno.
+ * Bobek kradnie: kto prowadzi odkrytą rękę, zamienia jedną jej kartę z jedną swoją (solo: z rąk naprzeciw). 4 os: Bobka nie ma.
 
 Cztery rozdania: wiosna, lato, jesień, zima. Serca się sumują (najwięcej 32).
 
@@ -45,13 +45,15 @@ Cztery rozdania: wiosna, lato, jesień, zima. Serca się sumują (najwięcej 32)
 
 Podpowiedzi
 
- * K i Q w jednej ręce nigdy się nie spotkają. Takiej parze pomogą tylko Hatifnatowie.
+ * K i Q w jednej ręce nigdy się nie spotkają. Takiej parze pomogą tylko Hatifnatowie albo Bobek.
  * Kolor najpewniej spotka się, gdy wychodzisz w niego nisko, a każdy ma już tylko jedną.
  * Pozbądź się Małej Mi, póki się nic nie dzieje: wrzuć ją, gdy nie masz koloru.
  * Spóźniona randka też się liczy: renons pozwala wrzucić Q pod cudzego K.
 
 
-Skąd te liczby (sim/randki.js, bez jokerów)
+Skąd te liczby (sim/randki.js)
 
- * Średnio serc na rozdanie: gracz mocny 4,6 (2 os), 4,3 (3 i 4 os), 4,5 (solo); prosty 1,8. Z bilecikiem 5,8 i 2,4. Dużo zależy od gracza, mało od talii.
- * Suma czterech rozdań, 2 os, mocny: 12+ 99%, 16+ 83, 20+ 34, 24+ 4. 4 os: 95, 68, 22, 2. Prosty: 8+ 47%, 12+ 5.
+ * Średnio serc na rozdanie bez jokerów: gracz mocny 4,6 (2 os), 4,3 (3 i 4 os), 4,5 (solo); prosty 1,8. Z bilecikiem 5,8 i 2,4. Dużo zależy od gracza, mało od talii.
+ * Suma czterech rozdań z jokerami, mocny, progi 16 / 20 / 24: 2 os 97, 80, 25%. 3 os 96, 64, 14. 4 os 91, 39, 6. Solo 100, 75, 23. Prosty we dwoje: 8+ 68%, 12+ 16.
+ * Bez jokerów 2 os: 83, 33, 4. Hatifnatowie dają więcej niż Bobek.
+ * Symulator używa Hatifnatów, gdy w dwóch rękach siedzą pary K-Q; wie o tym trochę więcej niż ludzie.

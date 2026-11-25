@@ -36,8 +36,9 @@ Podpowiedzi
  * Monety zbierajcie w pierwszym rzędzie, cofajcie w drugim.
 
 
-Skąd te liczby (sim/maszyna.js; gracz mocny, bez spirali i oka)
+Skąd te liczby (sim/maszyna.js; gracz mocny)
 
  * 2 os, 4 skoki: 6+ 75%, 7 29%. 5 skoków: 93, 57. 3 os, 3 skoki: 92, 44. 4 os, 2 skoki: 91, 23. Solo 8 skoków: 5+ 77, 6+ 43, 7 13.
+ * Spirala i oko dają niewiele: 6+ 75 zamiast 71% (2 os), 88 zamiast 82 (4 os). Służą do tego, żeby nie celować w to samo.
  * Bez run 6+ spada do 55%. Zapowiedź zaraz po rozdaniu: wyraźnie trudniej (5 skoków: 85 i 46).
  * Trafienia zapowiedzi: para i dwie pary 100%, kolor i strit 90, ful 80, trójka 72, kareta 28.

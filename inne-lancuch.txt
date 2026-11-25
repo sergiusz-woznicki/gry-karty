@@ -1,0 +1,36 @@
+ŁAŃCUCH
+2-4 os, dwie talie bez 8, 9, 10 (80 kart), monety albo zapałki, ok. 40 min. Draft i silnik. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę Nowego Wspaniałego Świata, ale bez tekstu na kartach.
+
+W skrócie: każdy kolor żywi następny. ♣ las, potem ♦ złoto, ♥ ludzie, ♠ miecze.
+
+
+Runda (cztery)
+
+ 1. Draft: 2 os 7 kart, 3 os 6, 4 os 5. Bierzesz jedną, resztę w lewo (rundy II i IV w prawo).
+ 2. Każdą wziętą kartę albo zacznij budować (połóż przed sobą), albo przerób: odrzuć i weź monetę jej koloru. Kładziesz ją od razu na budowie, która takiej potrzebuje; inaczej przepada.
+ 3. Produkcja po kolei ♣ ♦ ♥ ♠, wszyscy razem: za każdą ukończoną kartę tego koloru jedna moneta, obojętnie jaka liczba. Do tego trzy darmowe ♣. Monety od razu na budowy, reszta przepada.
+
+Budowa
+
+ * Karta n kosztuje n monet poprzedniego koloru: ♦ płacisz ♣, ♥ płacisz ♦, ♠ płacisz ♥, a ♣ płacisz ♣. As = 1. Figura 4.
+ * Ukończona działa od razu: jeśli jej kolor jest w tej produkcji jeszcze przed nami, już produkuje.
+ * Budowy czekają z monetami na następne rundy.
+
+Punkty
+
+ * Liczba na ukończonej karcie. Każda moneta ♠ (z produkcji i z przerobu, odkładaj): 1. Figura: 1 za każdą twoją ukończoną kartę jej koloru, z nią samą.
+
+
+Podpowiedzi
+
+ * Niskie to silnik (as produkuje tyle co siódemka), wysokie to punkty.
+ * Ponad połowa kart idzie do przerobu. Nie bierz na siłę kart, których nie skończysz.
+ * Wąskim gardłem jest zwykle kolor przed najdroższymi budowami.
+
+
+Skąd te liczby (sim/lancuch.js; trzy darmowe ♣, 4 os)
+
+ * Gracz planujący z trzema losowymi wygrywa 96%: prawie bez losu. Między równymi pierwszy i drugi różnią się o 4 punkty z 31.
+ * Ukończonych kart ok. 8 na gracza: 2,3 ♣, 2,5 ♦, 1,9 ♥, 1,3 ♠. Budowanych 66, 50, 37 i 32% wziętych kart w kolejnych rundach.
+ * Upieranie się przy jednym kolorze (liczone przy dwóch darmowych) nic nie daje (♣ 22%, ♦ 25) albo szkodzi (♥ 19, ♠ 17). Obawa ze szkicu, że ♣ jest za mocne: nie.
+ * Trzy darmowe ♣ zamiast dwóch: o jedną ukończoną więcej na gracza, mniej jałowego początku.

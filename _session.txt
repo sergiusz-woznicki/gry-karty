@@ -3,7 +3,7 @@ SESJA: WYJAŚNIENIA
 
 Odpowiedzi Claude'a po kolei, w oryginalnym brzmieniu. Na czytnik zmieniony jest tylko zapis (tabele jako listy, bez znaczników). Twoje prośby w nawiasach, w skrócie.
 
-Nazwy plików są takie, jak w chwili pisania. Dziś: mini-brydz.txt = tt-mini-brydz.txt = tt-polbrydz.txt; pliki z tt+solo leżą na górze albo w _ref/tt+solo.
+Nazwy plików są takie, jak w chwili pisania. Dziś: mini-brydz.txt = tt-mini-brydz.txt = tt-polbrydz.txt; pliki z tt+solo leżą na górze albo w _ref/tt+solo; tt-coop-klimat-... = coop-klimat-...
 
 Spis:
  1. Mini-brydż: punktacja, automa, pozostałe pliki
@@ -17,6 +17,10 @@ Spis:
  9. Lonely Hearts i Optrita
  10. The Crew: Deep Sea, solo
  11. Deck-builder, engine-builder, bitewniak: pomysły
+ 12. All In: Predictions, solo i koop
+ 13. Muminki i All In: koop dla żony (25.11.2026)
+ 14. Nazwy, odnośniki, pozostałe szkice i symulacje
+ 15. Oko, ogród doskonały, Włóczykij
 
 
 ==============================================
@@ -337,3 +341,126 @@ Przed symulacją przydałyby się trzy odpowiedzi:
  * Czy monety albo zapałki na stole są w porządku?
  * Wojna średniowieczna czy nowsza?
  * Czy 14-latek woli bić się z kimś, czy razem przeciw automie?
+
+
+==============================================
+12. ALL IN: PREDICTIONS, SOLO I KOOP
+==============================================
+
+[Czy All In: Predictions da się sensownie rozszerzyć na solo/koop; nowa gra z tych kart dla żony, z ich symbolami. Wrzutka do _todo.]
+
+Przeczytałem całą instrukcję i wątki na BGG. Odpowiedzi i Twój prompt są w _todo.txt (punkt 3). To szkice: nic nie grane ani nie symulowane.
+
+1. Solo i koop: koop tak, solo ujdzie.
+ * Masz rację co do losu. Co turę sam wybierasz, skąd wziąć kartę, i oddajesz za to swoją, więc to bliżej remika niż pokera.
+ * Na BGG narzekają, że blef się nie opłaca i pula jest za mała. W koopie to znika, a symbole podglądania stają się rozmową między partnerami.
+ * Kalendarz (koop): przez całą grę odhaczacie na ściądze układy 1-7, każdy raz. W połowie rozdania każdy zapowiada żetonem oka, który układ zrobi. O kartach nie rozmawiacie, chyba że pozwala symbol. Liczy się więc trafienie w zapowiedziane, nie wyższa ręka.
+ * Solo: to samo jedną ręką, ale po każdej turze dochodzi jeszcze jedna karta z talii jako upływ czasu.
+
+2. Nowa gra dla żony: Sześć okien (koop 1-4, ok. 40 min).
+ * Figury (najładniejsze ilustracje) to duchy, które zaglądają do sześciu okien, czyli ramki z pudełka. Liczby to wspomnienia, asy to klucze, a runy to zaklęcia.
+ * Każdą kartę grasz na jeden z dwóch sposobów: jako wspomnienie (klan i liczba, rosnąco przy duchu) albo jako wizję (symbole na niej).
+ * Walet potrzebuje dwóch wspomnień, dama trzech, król czterech. Razem wychodzi 36, dokładnie tyle, ile jest kart z liczbami.
+ * Symbole mają znaczenie widoczne na obrazku, więc ściągawka jest zbędna. Na przykład oko pozwala mówić otwarcie o kartach, spirala usypia ducha, a ręka z liczbą podgląda talię.
+ * Gdy nie ma wolnego okna, gaśnie świeca. Są trzy.
+ * Dla klimatu, jeśli chcecie: kto uspokoi ducha, mówi jednym zdaniem, kim był.
+
+Dorzuciłem też drobiazg: The Crew na tej talii, gdzie zamiast meldunków działają symbole z wziętej lewy.
+
+Czego potrzebuję przed symulacją: symboli ze wszystkich 54 kart. Na zdjęciach z BGG widać tylko część, a Ty masz pudełko, więc wystarczą Twoje zdjęcia.
+
+Źródła: cdn.svc.asmodee.net (EN_All_in_Rulebook_lowres.pdf), boardgamegeek.com/boardgame/457436, boardgamegeek.com/thread/3685478 (czego brakuje w grze), boardgamegeek.com/thread/3717301 (wariant z zakładami)
+
+
+==============================================
+13. MUMINKI I ALL IN: KOOP DLA ŻONY
+==============================================
+
+[Zdjęcia kart w _ref/_foto. All In bez ezoteryki. Wszystkie koop dla żony w klimacie muminkowym na dwóch taliach, z wykorzystaniem obrazków. Realizuj wszystko z _todo. Na potem: redakcja i pdf-y. Skojarzenia z półmózgiem.]
+
+Gotowe są gry koop dla żony (sześć muminkowych, trzy na All In) i dwie gry ze starszej części _todo. Wszystkie przeszły przez symulator, ale żadna nie była na stole, a część drobnych zasad nie była nawet symulowana (lista niżej). Oryginalnych plików gier nie ruszałem.
+
+Twoje uwagi, zapis NA POTEM (redakcja i pdf-y) i skojarzenia z półmózgiem są w _todo.txt, punkty 4-6. Spis nowych gier i opis kart wszystkich trzech talii, z symbolami All In, jest w tt-coop-klimat-karty.txt.
+
+Muminki. Rośliny to po jednej karcie na każdą liczbę od 2 do 9, więc wyszło z nich osiem gotowych celów.
+ * Randki w Dolinie (1-4 os, fioletowa, nowa): Muminek i Panna Migotka mają spaść w jednej lewie; as to pocałunek, Mała Mi psuje.
+ * Słońce wraca (1-3, fioletowa, z Regicide): bez bicia i sumowania; ogniska budzą śpiących, a Muminek wstaje ze słońcem.
+ * Zielnik Paszczaka (1-2, z roślinami, z Emissary i Northwood): roślina to cel i atu; figury to towarzysze wycieczki.
+ * Teatr (2-5, z roślinami i osiem kart fioletowych, z The Crew): rośliny jako rekwizyty, każdy we właściwym akcie.
+ * Bukiety Mamusi (1-3, z roślinami, z Machiavelli): osiem roślin w ośmiu osobnych układach.
+ * Wyspy Tatusia (1-3, obie talie, z 8 Zamków i półbrydża koop): automą jest Morze, a pomocą muszle.
+
+All In
+ * Gabinet snów zastąpił Sześć okien: psychoterapia zamiast duchów. Klany pasują: zegar to przemijanie, maska to udawanie, drzewo to korzenie, a skarabeusz to zbiegi okoliczności (anegdota Junga). Grają wszystkie symbole z kart.
+ * Maszyna czasu to dawny Kalendarz, a Wspólny sen to dawny Lewy z wizją.
+
+Starsze dzieci
+ * Rozkaz (bitewniak) ma dwie poprawki po symulacji: sanitariusz nic nie dawał, a zabierane karty kończyły co piątą partię patem. Teraz trzy armie są wyrównane.
+ * Sąsiedzi (silnik z draftem): budujesz z przeskokiem do 3, nie do 2, bo inaczej w trzeciej epoce odrzucało się prawie połowę kart.
+ * Łańcuch, Zaciąg i Mgła to nadal tylko szkice.
+
+Zacząłbym od Randek: najkrótsze zasady i widać wszystkie obrazki. Na drugi wieczór Słońce wraca albo Gabinet snów.
+
+Niesymulowane: rośliny i jokery w Wyspach; jokery w Randkach, Bukietach i Teatrze oraz szepty w Teatrze; trójka z czterech towarzyszy w Zielniku (poza Małą Mi); symbole poza monetą we Wspólnym śnie; spirala i oko w Maszynie czasu.
+
+[Panna Migotka, masz rację; stworek w lilii na A♣ to Ryjek.]
+
+Panna Migotka zostaje we wszystkich grach, a w liście kart A♣ jest teraz "w lilii wodnej, z Ryjkiem". Na zasady to nie wpływa.
+
+
+==============================================
+14. NAZWY, ODNOŚNIKI, POZOSTAŁE SZKICE I SYMULACJE
+==============================================
+
+[Powiąż odnośnikami gry i ich wersje tematyczne; przedrostek coop-klimat zamiast tt-coop-klimat; dopracuj i przesymuluj szkice i to, co niesymulowane.]
+
+Zrobione: przedrostek zmieniony, odnośniki są we wszystkich parach, a szkice i niesymulowane zasady przeszły przez symulator. Nic nie grane przy stole.
+
+Nazwy i odnośniki
+ * Przedrostek to teraz coop-klimat-. Zmieniłem go w plikach, _spis, README i _todo, oprócz Twoich dosłownych promptów.
+ * W oryginałach jest jedna linia "Wersja tematyczna: ...": The Crew, 8 Zamków, Regicide, The Emissary, For Northwood!, Machiavelli. W muminkowych jest "Na podst. ...". Bukiety wskazują na uk-machiavelli, a Zielnik na obie gry Wila Su.
+ * To samo powiązanie jest w _spis.txt i w coop-klimat-karty.txt.
+
+Szkice są teraz grami
+ * Łańcuch (inne-lancuch.txt): planujący gracz wygrywa z losowymi 96%, czyli prawie bez losu. Na start trzy darmowe ♣ zamiast dwóch.
+ * Zaciąg (inne-zaciag.txt): szkic nie działał, bo przez 40 tur kupowało się 6 kart i połowa partii kończyła się patem. Teraz nieużyty kolor to złoto, a palisada się zużywa. Jest też koop 1-3 os.
+ * Mgła (inne-mgla.txt): każdy ma cały jeden kolor, 13 kart. Pat tylko w 2% partii.
+ * Rozkaz: doszły 2 na 2 (ręce po 2 karty) i fory. Sąsiedzi: gra we dwoje z losowym trzecim.
+
+Co wyszło z zaległych symulacji
+ * Zielnik: wszyscy towarzysze razem dużo pomagają, więc normalny poziom to teraz 6 roślin zamiast 5.
+ * Wspólny sen: z symbolami jest łatwiej, więc normalny poziom to 8 scen zamiast 7. Strzałki wypadły z zasad.
+ * Bukiety: Włóczykij jest bardzo mocny, więc z nim limit kart jest o dwa niższy.
+ * Wyspy: ogródek wymaga 2 roślin solo, 3 we dwoje i 4 we troje.
+ * Randki: Bobek był bezużyteczny, dostał nową zasadę. We czworo go nie ma.
+ * Teatr: sam szept prawie nic nie daje. Wyraźnie pomaga Ryjek we dwoje, a Włóczykij w trzy osoby i więcej.
+ * Maszyna czasu: spirala i oko dają niewiele, ok. 4-6 punktów procentowych.
+
+Niesprawdzone zostały rozmowy na słowo w Gabinecie snów (oko) oraz "ogród doskonały" w Bukietach. Włóczykija policzyłem w uproszczeniu, jako odkryte ręce.
+
+
+==============================================
+15. OKO, OGRÓD DOSKONAŁY, WŁÓCZYKIJ
+==============================================
+
+[Czemu niesprawdzone, nie możesz przesymulować?]
+
+Mogłem i powinienem był od razu. Oko wymagało gracza planującego z ręką partnera, a doskonały ogród osobnego solvera, więc je odłożyłem. Teraz wszystkie trzy są policzone, a liczby i poprawki wpisane do plików.
+
+Gabinet snów (oko)
+ * Dałem symulatorowi gracza, który planuje naprzód. Przy okazji wyszło ważniejsze: normalny poziom był dla niego za łatwy.
+ * Wygrane we dwoje, gracz planujący / prosty: cierpliwość 10 97 / 58%, 9 90 / 33%, 8 59% / nie liczyłem.
+ * Nowe poziomy: pierwszy raz 12, łatwo 10, normalnie 9, trudno 8.
+ * Oko daje od 2 do 5 punktów procentowych (2 os 64 zamiast 59%), czyli na granicy szumu. W 3-4 osoby wcześniejsza wersja nie dawała prawie nic, więc teraz działa do twojej następnej tury. Dłuższe działanie już nic nie dodaje.
+ * Rozmowa otwarta przez całą grę podnosi szanse z 48-59% do ok. 70%. Wpisałem to jako tryb na pierwszy raz i z dzieckiem.
+
+Bukiety (ogród doskonały)
+ * Nie obniża szans na wygraną (2 os 73%, solo 81%).
+ * Udaje się jednak prawie zawsze dopiero przy 0-3 kartach w talii, a wcześniej mniej więcej raz na 15 wygranych. Wstrzymywanie kart pod ogród nie pomaga.
+ * Nie jest to więc wyższy poziom trudności, tylko zadanie dla układaczy, z oceną według kart pozostałych w talii.
+
+Włóczykij
+ * W Wyspach odkryte ręce odpowiadają dokładnie zasadzie, bo rozmawiacie otwarcie przez całą wyprawę. Tam niczego nie zmieniałem.
+ * W Teatrze uproszczenie zawyżało wynik. Policzyłem wersję, w której po rozmowie pamięta się tylko rekwizyty, Tatusiów i dziewiątki.
+ * Bez Włóczykija / pamięć częściowa / pamięć pełna: 2 os 62 / 60 / 62%, 3 os 50 / 53 / 59, 4 os 40 / 47 / 54, 5 os 41 / 50 / 66.
+ * Cały zestaw pomocy w Teatrze daje więc realnie 47-84%, nie 60-89%. Dokładność to 4-5 punktów.

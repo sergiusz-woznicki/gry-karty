@@ -18,12 +18,11 @@ Symbole z lewy: kto ją wziął, może użyć jednego symbolu z jednej karty w t
 
  * Moneta: runa (wspólna). Dwie runy: scenie wystarczy o jedną kartę klanu mniej.
  * Spirala: przewracacie się na drugi bok. Scena idzie na spód, odkryj następną.
- * Strzałki: wymień z wybranym graczem po jednej karcie, w ciemno (z odkrytą ręką: jawnie).
  * Ręka z liczbą: obejrzyj wszyscy tyle następnych scen i ułóż je dowolnie.
  * Oko: do następnej lewy mówicie otwarcie.
- * Białe i fioletowe karty nic nie robią.
+ * Strzałki, białe i fioletowe karty nic nie robią.
 
-Dziesięć lew. Sceny: 6 drzemka, 7 spokojna noc (normalny), 8 piękny sen, 9 świadomy sen, 10 nie chce się wstawać.
+Dziesięć lew. Sceny: 6 drzemka, 7 spokojna noc, 8 piękny sen (normalny), 9 świadomy sen, 10 nie chce się wstawać.
 
 Łatwiej: widać dwie sceny, lewa może spełnić jedną z nich.
 
@@ -34,4 +33,8 @@ Podpowiedzi
  * Wychodzi ten, kto wziął. Kto ma dużo kart klanu ze sceny, niech bierze wcześniej.
 
 
-Skąd te liczby (sim/sen.js, z symboli tylko monety): średnio scen mocny 7,5, słabszy 6,0, niezależnie od liczby graczy. Mocny we dwoje 7+ 82%, 8+ 57, 9+ 24; słabszy 41, 20, 5. Z dwiema widocznymi scenami (bez monet): 8,9. Z trzema prawie zawsze komplet, dlatego jedna.
+Skąd te liczby (sim/sen.js, ze wszystkimi symbolami)
+
+ * Mocny, 7+ / 8+ / 9+ / 10: 2 os 97, 80, 52, 18%. 3 os 94, 77, 43, 15. 4 os 91, 75, 41, 8. Solo 97, 86, 52, 13. Słabszy (2 os): 6+ 80, 7+ 57, 8+ 36, 9+ 12.
+ * Same monety: 8+ 57, 9+ 25. Bez symboli: 8+ 38, 9+ 18.
+ * Z trzema widocznymi scenami prawie zawsze komplet, dlatego jedna.

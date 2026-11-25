@@ -1,0 +1,48 @@
+ZACIĄG
+2 os, koop 1-3 os, dwie talie, ok. 30 min. Budowanie talii. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę Star Realms, ale karta znaczy tylko "ile" i "czego".
+
+W skrócie: kupujesz karty z rynku do swojej talii. Liczba to siła, kolor to rodzaj siły.
+
+
+Przygotowanie
+
+ * Każdy: A (=1) i 2 w czterech kolorach (8 kart), potasowane. Życie 25 (krócej 20).
+ * Rynek: reszta obu talii bez A i 2. 7-K potasuj, na wierzch potasowane 3-6. Pięć odkrytych.
+
+Tura
+
+ 1. Dobierz pięć (zaczynający w pierwszej turze cztery). Za każdy kolor, w którym masz co najmniej dwie karty: dobierz jedną, raz na kolor.
+ 2. Siła koloru = najwyższa liczba + 1 za każdą następną liczbę tego koloru. Figura podwaja siłę swojego koloru; sama jest warta 1.
+    ♦ złoto: tyle wydasz na rynku, na ile chcesz kart. Karta kosztuje swoją liczbę, figura 6.
+    ♠ obrażenia.
+    ♥ leczenie, do początkowego życia.
+    ♣ palisada: nie sumuje się, najwyższa liczba zostaje przed tobą (3 lub więcej, jedna naraz; gdy masz wyższą, stara na zużyte).
+ 3. Kolor, którego w tej turze nie używasz: każda jego karta to jedno złoto.
+ 4. Wolno jedną zagraną kartę wyrzucić na zawsze. Reszta i kupione na zużyte. Zużyte tasujesz, gdy talia pusta.
+
+ * Atak na palisadę: obrażenia mniejsze o jej liczbę, a ona idzie na zużyte właściciela.
+ * Życie 0: koniec. Skończyła się talia rynku: dokończcie kolejkę, wygrywa, kto ma więcej życia.
+
+
+Koop 1-3 os (wspólne życie 30)
+
+ * Każdy ma swoją talię i palisadę, reszta jak wyżej.
+ * Po każdej turze wróg odkrywa kartę z talii rynku (figura = 10), potem wypada ona z gry:
+   ♠ rani was o tyle (minus palisada grającego, która się zużywa). ♥ leczy wroga. ♣ mur: zostaje wyższy z odkrytych. ♦ zabiera najdroższą kartę z rynku.
+ * Atak silniejszy od muru burzy go, rani nadwyżka.
+ * Życie wroga: solo 80, 2 os 60, 3 os 40. Trudniej o 20 więcej (3 os o 10).
+ * Przegrana: życie 0 albo koniec talii rynku.
+
+
+Podpowiedzi
+
+ * Na początku ♦ i wszystko, co nieużyte, w złoto. Wyrzucaj dwójki i asy, gdy są już słabe.
+ * Kolorów szukaj po dwa: drugi w ręce to dobranie. Samo ♠ przegrywa.
+ * Palisada zatrzymuje tylko słabe ataki; nie kupuj samych ♣.
+
+
+Skąd te liczby (sim/zaciag.js)
+
+ * Kupujący z planem wygrywa z losowym 91%. Samo ♠ albo ♠ ze złotem: 10-20% przeciw kupującemu wszystko po trochu. Różne proporcje wszystkich kolorów: prawie po równo, byle nie przesadzić z ♣ (35%). Zaczynający 49-53%. Ok. 22 tury na gracza, z życiem 20 17.
+ * Koop: solo 80 67%, 100 52. 2 os 60 71, 80 57. 3 os 40 72, 50 62.
+ * Poprawione po symulacji: w szkicu złoto było tylko z ♦ i przez 40 tur kupowało się 6 kart, a palisada i ♥ dawały pat w połowie partii.

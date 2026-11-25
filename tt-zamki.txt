@@ -1,6 +1,7 @@
 8 ZAMKÓW
 Koop 1-3 os, talia 52 (zwykła). Lewowa, klimat, wspólna kampania na jeden wieczór (8 rozdań). Pomysł własny, sprawdzony symulatorem, nie przy stole.
 Silnik: automa z tt-polbrydz.txt, sekcja 2.
+Wersja tematyczna (Muminki): Wyspy Tatusia, coop-klimat-muminki-wyspy.txt
 
 W skrócie: osiem zamków, każdy z własnym atutem i liczbą lew do zdobycia. Oglądacie karty i decydujecie, który dziś szturmować. Wszystkie trzeba zaatakować po razie; wygrywacie, gdy padnie dość wiele.
 
