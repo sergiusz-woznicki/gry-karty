@@ -27,6 +27,7 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  list.js     List w butelce (czyta plik gry)   melodia.js  Melodia Włóczykija
  rok.js      Rok w Dolinie           tysiac.js   Tysiąc (meldunek, los, bez oczek)
  teoria.js, krok.js   dane do _teoria.txt
+ lewowe.js   358 i Kierki (partia, rozdanie; opcje np, v proste, seq, swap 0)
  dd.js       półbrydż w otwarte karty: zasady kolejności, zadania i partie do _teoria-polbrydz.txt (stat, kryt, szukaj, partie)
 
 Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średni, n ostrożny początkujący):
@@ -79,6 +80,9 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node mgla.js 150 M g '{"adv":0}'                  Mgła
  node rozkaz2v2.js 100 M M 1426 6223 '{"hand":2}'
  node rozkaz.js 120 M M 1426 6223   Rozkaz: frakcje ♣♦♥♠
+ node tysiac.js partia 200 '{"np":2}'           Tysiąc we dwoje (fit: wycena ręki)
+ node lewowe.js 358 partia 300 '{"swap":0}'      358 bez wymiany
+ node lewowe.js kierki partia 200 '{"np":3,"v":"proste"}'   Kierki 3 os bez oczek
  node teoria.js wycena 3000                       wycena ręki (też: kontrakt 1, wyjscia 500)
 
 Przykłady są dla Git Bash; PowerShell 5.1 inaczej traktuje cudzysłowy w JSON.

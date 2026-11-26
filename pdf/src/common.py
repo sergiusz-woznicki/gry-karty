@@ -122,3 +122,26 @@ def render(html_text, pdf_name, show=True):
         for k, v in sorted(rep.items(), key=lambda t: float(t[1].rstrip('!')))[:14]:
             print('  ', v, k)
     return rep
+
+
+def impose_a5(src_pdf, out_pdf):
+    """strony A5 (kolejno 1..L) -> arkusze A4 poziomo do druku dwustronnego (odwracanie po krotkiej krawedzi), zgiac na pol.
+    Arkusz i: przod L-2i | 1+2i, tyl 2+2i | L-1-2i. Brakujace strony na koncu zostaja puste."""
+    import pypdfium2 as pdfium
+    src = pdfium.PdfDocument(str(src_pdf))
+    n = len(src)
+    L = (n + 3) // 4 * 4
+    dst = pdfium.PdfDocument.new()
+    W, H = 841.89, 595.28
+    for i in range(L // 4):
+        for a, b in ((L - 2 * i, 1 + 2 * i), (2 + 2 * i, L - 1 - 2 * i)):
+            pg = dst.new_page(W, H)
+            for k, x in ((a, 0), (b, W / 2)):
+                if k > n: continue
+                po = src.page_as_xobject(k - 1, dst)
+                o = po.as_pageobject()
+                o.transform(pdfium.PdfMatrix().translate(x, 0))
+                pg.insert_obj(o)
+            pg.gen_content()
+    dst.save(str(out_pdf))
+    return n, L

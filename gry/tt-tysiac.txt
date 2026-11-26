@@ -1,5 +1,5 @@
 TYSIĄC
-3 os (4 os: rozdający pauzuje), talia 24 (9-A), ok. 30 rozdań, 60-90 min. Lewowa z licytacją i meldunkami. Klasyka polska w wersji podstawowej (bez beczki, bomb i innych dodatków), sprawdzona symulatorem. Niżej wersja bez liczenia oczek.
+2-4 os (4 os: rozdający pauzuje), talia 24 (9-A), ok. 30 rozdań (2 os: ok. 15), 45-90 min. Lewowa z licytacją i meldunkami. Klasyka polska w wersji podstawowej (bez beczki, bomb i innych dodatków), sprawdzona symulatorem. Niżej wersja bez liczenia oczek.
 
 W skrócie: kto zalicytuje najwięcej, bierze musik i musi tyle zebrać. Meldunek (król z damą) daje dużo punktów i zmienia atu.
 
@@ -57,7 +57,10 @@ Podpowiedzi
 Inne tryby
 
  * 4 os: rozdający nie dostaje kart; reszta bez zmian.
- * 2 os, solo, koop: nie ma. Gra stoi na licytacji i musiku przeciw dwóm osobnym przeciwnikom.
+ * 2 os: po 10 kart, dwa musiki po 2 zakryte. Pierwszy po rozdającym musi powiedzieć 100, dalej na zmianę. Rozgrywający bierze jeden z musików w ciemno, pokazuje go, bierze do ręki i odkłada 2 dowolne karty zakryte (ich oczka liczą się jemu). Drugi musik leży zakryty do końca rozdania i nie liczy się nikomu. 10 lew, reszta bez zmian; działa też bez oczek.
+   We dwoje meldunek można przytrzymać: późny wychodzi tu nie gorzej niż wczesny (liczby niżej).
+   Wycena przed musikiem (2 os): 28, za asa 18, za dziesiątkę 7, karta najdłuższego koloru 2, meldunek prawie cały (0,7); błąd ok. 48.
+ * Solo, koop: nie ma. Potrzebny byłby automat licytujący i rozgrywający przeciw tobie; nie sprawdzałem.
 
 
 Skąd te liczby (sim/tysiac.js; gracz mocny liczy rozgrywkę Monte Carlo i licytuje z wyceny, średni gra regułami albo licytuje bez marginesu)
@@ -65,3 +68,5 @@ Skąd te liczby (sim/tysiac.js; gracz mocny liczy rozgrywkę Monte Carlo i licyt
  * Mocny z dwoma średnimi wygrywa partię do 1000 w 92% (73%, gdy średni grają dobrze, a tylko licytują za wysoko; 71%, gdy licytują dobrze, a grają regułami). Los rozdania: związek siły ręki z wynikiem 0,32 (półbrydż 0,36-0,42). W długiej partii decyduje gracz.
  * Bez oczek: 84% i 70%, związek 0,36, ok. 24 rozdania. Gra zostaje ta sama.
  * Meldunek (1500 rozdań): kontrakt wykonany 36%, gdy obrona wie o drugiej karcie, 36%, gdy nie wie; meldując dopiero przy czterech kartach 30%; bez meldunków 1%.
+ * 2 os: mocny ze średnim wygrywa partię w 100% (średni licytuje zgrubnie i gra regułami), 95% (gra dobrze, licytuje za wysoko), 82% (licytuje dobrze, gra regułami). Bez oczek 98% i 75%. Związek siły ręki z wynikiem 0,22 (bez oczek 0,33): mniej losu niż we troje.
+ * 2 os, meldunek: od razu 60% wykonanych, przy czterech kartach 65%, bez meldunków 1%.

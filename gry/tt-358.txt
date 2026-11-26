@@ -1,0 +1,52 @@
+358 (TRZY-PIĘĆ-OSIEM, Sergeant Major)
+3 os, talia 52, 9 rozdań, ok. 45 min. Lewowa z normami: każdy ma inną liczbę lew do zrobienia, a nadwyżka daje wymianę kart w następnym rozdaniu. Sprawdzona symulatorem.
+
+W skrócie: rozdający musi wziąć 8 lew, następny 5, ostatni 3. Każda lewa ponad normę to punkt, każda brakująca to minus. Kto był na plusie, w następnym rozdaniu wyciąga od przegranego dobre karty.
+
+
+Rozdanie
+
+ * Po 16 kart, 4 zakryte to talon. As najwyższy.
+ * Normy: rozdający 8, gracz po jego lewej 5, po prawej 3 (razem 16, tyle jest lew). Rozdaje się po kolei w lewo, więc normy krążą.
+ * Rozdający bierze talon, odkłada 4 dowolne karty zakryte i ogłasza kolor atu.
+
+Wymiana (od drugiego rozdania, przed talonem)
+
+ * Kto w poprzednim rozdaniu zrobił więcej lew niż norma, za każdą lewę nadwyżki wymienia jedną kartę z tym, kto zrobił mniej.
+ * Wymiana: podajesz mu dowolną kartę, a on musi oddać swoją najwyższą w tym samym kolorze. Nie ma tego koloru (poza kartą od ciebie): oddaje dowolną.
+ * Na minusie dwóch: najpierw wymieniasz z tym, kto ma większy minus.
+
+Rozgrywka
+
+ * Wychodzi gracz po lewej rozdającego.
+ * Do koloru, jeśli możesz. Nie musisz bić ani przebijać. Lewę bierze najwyższe atu, a bez atu najwyższa karta koloru wyjścia.
+ * Kto wziął lewę, wychodzi.
+
+Punkty
+
+ * Lewy minus norma: 10 lew przy normie 8 to +2; 3 lewy przy normie 5 to -2. Suma z rozdania zawsze 0.
+ * Po 9 rozdaniach (każdy rozdaje 3 razy) wygrywa najwyższa suma.
+
+
+Bez wymiany (prościej)
+
+ * Pomiń wymianę. Gra krótsza w tłumaczeniu, umiejętności liczą się prawie tak samo.
+
+
+Podpowiedzi
+
+ * Liczy się każda lewa: norma to tylko wyrównanie, bo rozdający ma talon i wybiera atu. Nie odpuszczaj lew po zrobieniu normy.
+ * Rozdający: odłóż krótkie kolory bez asów i zostań bez koloru (renons), żeby przebijać. Atu zwykle najdłuższy kolor z figurami.
+ * Wymiana: podawaj kartę z koloru, w którym przegrany pewnie ma asa albo króla, a ty go nie potrzebujesz. Najlepiej najniższą z krótkiego koloru, wtedy wracają ci figury, a zostaje renons.
+ * Dwaj pozostali grają przeciw rozdającemu tylko pozornie: każdy liczy swoje.
+
+
+Inne tryby
+
+ * 2 os, 4 os, solo, koop: nie ma. Trzy normy są dla trzech osób; innych wersji nie sprawdzałem.
+
+
+Skąd te liczby (sim/lewowe.js; mocny liczy Monte Carlo, średni gra regułami jak wyżej)
+
+ * Mocny z dwoma średnimi wygrywa partię w 67% (los 33%), średnio o 10 lew na partię lepiej niż średni na tym samym miejscu. Bez wymiany 63%.
+ * Wymiana podwaja rozrzut wyników (kto raz wygra, dostaje lepsze karty), ale przewaga mocnego rośnie razem z nim.

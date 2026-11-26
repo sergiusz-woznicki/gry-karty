@@ -20,3 +20,14 @@ i{font-style:normal}i.s1,i.s2{color:#c00}b.nr{display:inline-block;min-width:1.4
 doc = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Półbrydż: teoria</title><style>%s</style></head><body><h1>%s</h1><p class="st">%s</p>%s</body></html>' % (CSS, esc(title), esc(sub), h)
 if __name__ == '__main__':
     render(doc, 'polbrydz-teoria')
+
+
+# polbrydz-teoria-ksiazka.pdf: ta sama tresc na stronach A5, zlozona w ksiazeczke (arkusze A4 poziomo, druk dwustronny po krotkiej krawedzi, zgiac na pol, zszyc)
+CSS5 = CSS.replace('@page{size:A4;margin:16mm 17mm 16mm 19mm}', '''@page{size:A5;margin:11mm 9mm 12mm 9mm;@bottom-center{content:counter(page);font:700 8pt "Segoe UI",Arial,sans-serif}}
+@page :right{margin-left:13mm}@page :left{margin-right:13mm}@page :first{@bottom-center{content:none}}''').replace('font-size:10.3pt', 'font-size:9pt').replace('font-size:9.6pt;margin-left:2.2em', 'font-size:8.3pt;margin-left:1.2em')
+doc5 = doc.replace(CSS, CSS5)
+if __name__ == '__main__':
+    render(doc5, 'polbrydz-teoria-a5', show=False)
+    n, L = impose_a5(OUT / 'polbrydz-teoria-a5.pdf', OUT / 'polbrydz-teoria-ksiazka.pdf')
+    os.remove(OUT / 'polbrydz-teoria-a5.pdf')
+    print('polbrydz-teoria-ksiazka: stron A5', n, '->', L, 'arkuszy', L // 4)

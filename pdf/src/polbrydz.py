@@ -40,3 +40,23 @@ h4 = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>%s</styl
     '<h2>Kompetytywny 2-4 os</h2>' + to_html(a) + '<h2>Solo i koop 1-3 os (zwykła talia)</h2>' + to_html(d[2]), INSTR, FIT_JS)
 if __name__ == '__main__':
     render(h4, 'polbrydz-a4-na4')
+
+
+# c'') ksiazeczka A6 z jednej kartki A4: zlozyc dwa razy na krzyz, rozciac gorne zgiecie. 8 stron: 1 okladka (punkty, progi), 2-7 opis, 8 cala automa.
+# Strona A: gora (do gory nogami) 5 | 4, dol 8 | 1. Strona B: gora 3 | 6, dol 2 | 7. Druk dwustronny, odwracanie po dluzszej krawedzi.
+PW, PH = 105.0, 148.4
+FLOW = '<h2>Kompetytywny 2-4 os</h2>' + to_html(a) + '<h2>Solo i koop 1-3 os (zwykła talia)</h2>' + to_html(d[2]) + '<p class="ins">Druk: dwustronnie, odwracanie po dłuższej krawędzi. Strona z okładką do siebie, okładka w prawym dolnym rogu. Górną połowę zegnij do tyłu, potem lewą połowę do tyłu. Rozetnij górne zgięcie.</p>'
+CSS8 = CSS4 + '''.sl{width:%smm;height:%smm;overflow:hidden;position:relative}.sl>.in{position:absolute;top:0;height:%smm;display:flex}
+.pg{width:%smm;height:%smm;padding:8mm 6.5mm 6mm;display:flex}.flow{width:%smm;height:%smm;padding:8mm 6.5mm 6mm;display:flex}.flow .fit{column-gap:13mm}
+.pn{position:absolute;bottom:2.2mm;width:100%%;text-align:center;font-size:7pt;font-weight:700}''' % (PW, PH, PH, PW, PH, 6 * PW, PH)
+def flowpage(k):
+    return '<div class="sl"><div class="in" style="left:-%smm"><div class="flow"><div class="fit" style="column-count:6" data-max="12" data-min="5" data-bal="0" data-name="opis">%s</div></div></div><div class="pn">%d</div></div>' % (k * PW, FLOW, k + 2)
+def onepage(n, h, mx):
+    return '<div class="sl"><div class="pg"><div class="fit" data-max="%s" data-min="5" data-bal="0" data-name="%s">%s</div></div></div>' % (mx, n, h)
+P8 = {1: onepage('okładka', front, 13), 8: onepage('automa', back, 10)}
+for k in range(6): P8[k + 2] = flowpage(k)
+def row(l, r, rot): return '<div class="half%s">%s%s</div>' % (' rot' if rot else '', P8[l], P8[r])
+h8 = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>%s</style></head><body><section class="page">%s%s</section><section class="page">%s%s</section>%s</body></html>' % (
+    CSS8, row(4, 5, 1), row(8, 1, 0), row(6, 3, 1), row(2, 7, 0), FIT_JS)
+if __name__ == '__main__':
+    render(h8, 'polbrydz-a4-ksiazka')

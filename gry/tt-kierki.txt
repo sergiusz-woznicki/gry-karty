@@ -1,0 +1,60 @@
+KIERKI
+2-4 os, talia 52, 11 rozdań, ok. 60-75 min. Lewowa z kontraktami: siedem rozdań, w których unikasz kar, potem cztery z atu, w których zbierasz lewy. Polska klasyka (wg pagat.com/compendium/kierki.html) bez loteryjki, sprawdzona symulatorem. Niżej wersja bez liczenia oczek.
+
+W skrócie: w każdym rozdaniu wiadomo, czego nie brać (lew, kierów, dam...). Na koniec rozbójnik, w którym kara jest za wszystko naraz, i cztery rozdania na plus.
+
+
+Rozdanie
+
+ * 4 os: po 13 kart. 3 os: bez 2♣, po 17. 2 os: po 13, reszta zakryta na bok do końca rozdania.
+ * As najwyższy. Do koloru, jeśli możesz; nie musisz bić ani przebijać.
+ * Rozdaje się po kolei w lewo. Wychodzi gracz po lewej rozdającego, potem ten, kto wziął lewę.
+
+Rozdania 1-7: bez atu, za karę (minus)
+
+ 1. Bez lew: 20 za każdą lewę.
+ 2. Bez kierów: 20 za każdego kiera w twoich lewach.
+ 3. Bez dam: 60 za każdą damę.
+ 4. Bez panów: 30 za każdego króla i waleta.
+ 5. Bez króla kier: 150 za K♥.
+ 6. Bez siódmej i ostatniej: 75 za siódmą lewę i 75 za ostatnią.
+ 7. Rozbójnik: wszystkie kary z 1-6 naraz.
+ * W 2, 5 i 7 nie wolno wychodzić w kiera, chyba że masz same kiery.
+
+Rozdania 8-11: z atu (plus)
+
+ * Rozdający patrzy na pierwsze 5 swoich kart (3 os: 6), ogłasza atu, potem dostaje resztę. Wychodzi rozdający.
+ * 25 za każdą lewę.
+
+Koniec
+
+ * Po 11 rozdaniach wygrywa najwyższa suma.
+
+
+Bez oczek (bez arytmetyki)
+
+ * Kary: lewa 1, kier 1, dama 3, pan 2, K♥ 8, siódma i ostatnia po 4. W rozdaniach z atu lewa 1.
+ * Reszta bez zmian. Liczysz na palcach: ile kar wziąłem w tym rozdaniu.
+
+
+Podpowiedzi
+
+ * Pozbądź się wysokich kart wcześnie, póki ktoś inny może bić wyżej. Najgroźniejsze są wysokie karty w krótkim kolorze.
+ * Bez koloru zrzucaj to, co najbardziej boli: damę, K♥, wysokiego kiera. W 5 trzymaj K♥ do pierwszej okazji zrzutu.
+ * Wychodź najniższą kartą długiego koloru: ktoś inny musi wziąć.
+ * W 6 licz lewy: siódma i ostatnia to jedyne, które bolą; pozostałe możesz brać, żeby kontrolować, kto wychodzi.
+ * W rozbójniku kar jest najwięcej: to rozdanie zwykle rozstrzyga partię.
+
+
+Inne tryby
+
+ * 3 os i 2 os: wyżej, w rozdaniu. We dwoje zakryta połowa talii robi niewiadomą zamiast trzeciego gracza.
+ * Solo: Lonely Hearts (tt-lonely-hearts.txt). Koop: nie ma, to gra każdy na każdego.
+ * Loteryjka (oryginalnie 12. rozdanie, karty dokłada się w rzędy od siódemek) pominięta: to nie lewowa, nie sprawdzałem jej.
+
+
+Skąd te liczby (sim/lewowe.js; mocny liczy Monte Carlo, średni gra regułami z podpowiedzi)
+
+ * Mocny ze średnimi wygrywa partię: 4 os 53-55% (los 25%), 3 os 81% (33%), 2 os 84% (50%). Bez oczek: 46-48%, 75%, 83%.
+ * Przewaga mocnego na tym samym miejscu to 0,6-1,1 typowego rozrzutu wyniku partii: karty mieszają, ale decyduje gracz.
+ * Krótsze wersje (sam rozbójnik i atu, albo cztery rozbójniki) wypadają gorzej: 41-46% przy 4 os. Lepiej grać całość.
