@@ -24,7 +24,7 @@ Główna gra to **[Półbrydż](gry/tt-polbrydz.txt)** (*Wciskany, Na styk*): li
 | 14-latek, komplet | [Rozkaz](gry/inne-rozkaz.txt), [Łańcuch](gry/inne-lancuch.txt), [Sąsiedzi](gry/inne-sasiedzi.txt), [Zaciąg](gry/inne-zaciag.txt) |
 | Rodzinnie | [Machiavelli](gry/uk-machiavelli.txt) |
 
-Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis, indeksy, gra na stronę), [gry muminkowe i All In](pdf/muminki.pdf) (kolor, karty pomocy), [półbrydż na jednej kartce](pdf/polbrydz-a4.pdf).
+Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf); [gry muminkowe](pdf/muminki.pdf), [All In](pdf/allin.pdf), [karty pomocy do wycięcia](pdf/pomoce.pdf); półbrydż na jednej kartce: [zgiętej raz](pdf/polbrydz-a4.pdf), [zgiętej na krzyż](pdf/polbrydz-a4-na4.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf).
 
 Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spis.txt)**.
 

@@ -22,7 +22,7 @@ Bomby (od najsłabszej): 3-5-7-9 w czterech kolorach; J-Q; J-K; Q-K; J-Q-K; 3-5-
 Koniec rozdania: ktoś pozbył się kart
 
  * On: 5 za każdą kartę na ręce przeciwnika, a te karty i haggis zabiera do swoich lew.
- * Obaj: 3, 5, 7, 9 po 1; J 2, Q 3, K 5. (Prościej: 1 za każdą wziętą kartę.)
+ * Potem obaj liczą karty ze swoich lew: 3, 5, 7, 9 po 1; J 2, Q 3, K 5. (Prościej: 1 za każdą wziętą kartę.)
  * Zakład: udany - sobie, nieudany - przeciwnikowi.
  * Do 250. Następne rozdanie zaczyna ten, kto ma mniej.
 

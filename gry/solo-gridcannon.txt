@@ -13,7 +13,7 @@ Gra: dociągaj kartę
  * 2-10: musisz położyć na siatce, na karcie równej albo niższej (dowolny kolor).
  * Figura: stawiasz jak wyżej, obok siatki. W miejsca po martwych figurach nie wolno.
  * As i joker (zapas): as - zabierz cały stosik z siatki na spód talii; joker - przenieś wierzch stosiku w inne legalne miejsce. W każdej chwili, jednorazowo.
- * Atak: gdy położysz kartę na polu naprzeciw figury (między nimi są dwie karty), te dwie strzelają; suma tych dwóch musi równać się co najmniej jej życiu: J 11 (dowolne kolory), Q 12 (barwa damy), K 13 (kolor króla). Zabita: odwróć, miejsce zajęte.
+ * Atak: kładziesz kartę na brzegowym polu siatki, a na drugim końcu tego rzędu lub kolumny stoi figura. Dwie karty pomiędzy (środkowa i ta przy figurze) strzelają: ich suma musi wynosić co najmniej jej życie: J 11 (dowolne kolory), Q 12 (barwa damy), K 13 (kolor króla). Zabita: odwróć, miejsce zajęte.
  * Nie ma gdzie położyć: karta zostaje pancerzem figury najbardziej podobnej (najniższej w kolorze, potem barwie), dodaje jej życie. Razem 20+ (król 19+): przegrana, gdy nie masz zapasu.
  * Nie ma żywych figur na stole: dociągaj, aż przyjdzie figura; odłożone po drodze na spód talii.
 

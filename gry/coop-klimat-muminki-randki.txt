@@ -12,8 +12,8 @@ Karty
 Przygotowanie
 
  * Cztery ręce po 8 kart. Każdy ma swoją zakrytą; brakujące ręce leżą odkryte.
- * 2 os: naprzeciw każdego leży jedna odkryta, on za nią gra. 3 os: jedna odkryta, prowadzi ją siedzący naprzeciw. Solo: wszystkie odkryte.
- * Liścik: na początku każdy kładzie przed sobą odkrytego jednego K albo jedną Q z ręki (jeśli ma). Dalej to jego karta, gra nią normalnie.
+ * 2 os: siedzicie obok siebie, naprzeciw każdego leży odkryta ręka; tę naprzeciw siebie prowadzisz ty. 3 os: jedna odkryta, prowadzi ją siedzący naprzeciw. Solo: wszystkie odkryte.
+ * Liścik: na początku każdy z zakrytą ręką kładzie przed sobą odkrytego jednego K albo jedną Q z ręki (jeśli ma). Dalej to jego karta, gra nią normalnie.
  * Wychodzi gracz po lewej rozdającego.
 
 Lewy
@@ -26,7 +26,7 @@ Randka
  * Jest też as tego koloru: dwa serca (pocałunek).
  * Jest też J tego koloru: zero, Mała Mi ich nakryła. Zawsze, nawet z asem.
 
-   ♥: K, A, Q, 9 = dwa serca. ♥: K, J, Q, 9 = nic.
+   Lewa K♣ A♣ Q♣ 9♣ = dwa serca. Lewa K♣ J♣ Q♣ 9♣ = nic.
 
 Pomoc (każdy joker raz na całą grę, przed lewą, za zgodą wszystkich)
 

@@ -18,13 +18,13 @@ Przygotowanie
 
 Tura
 
- 1. Zagraj dwie karty, każdą dowolnie:
+ 1. Zagraj dwie karty, każdą na jeden z trzech sposobów:
     Wspomnienie: połóż przy pacjencie z tego samego klanu, wyżej niż poprzednie przy nim.
     Interpretacja: zrób symbole z karty od góry (każdy wolno pominąć), odrzuć ją.
-    As, przełom: kończy dowolnego waleta albo damę swojego klanu.
+    As, przełom: kończy dowolnego waleta albo damę z klanu tego asa.
  2. Dość wspomnień (walet 2, dama 3, król 4): sen wyjaśniony. Wspomnienia na odrzucone, pacjent odchodzi, a ty na pożegnanie robisz symbole z jego karty.
  3. Dobierz dwie. Na ręce najwyżej 7.
- 4. Dzwonek: siada następny pacjent. Wszystkie fotele zajęte (śpiący się nie liczy): minus 1 cierpliwość, najdłużej czekający wychodzi na spód kolejki, jego wspomnienia na odrzucone, a w jego miejsce siada następny. Nie ma już kolejki: minus 1 cierpliwość.
+ 4. Dzwonek: siada następny pacjent z kolejki. Śpiący nie zajmuje fotela (obok niego wolno posadzić następnego), po dzwonku się budzi. Wszystkie fotele zajęte przez niespiących: minus 1 cierpliwość, najdłużej czekający wychodzi na spód kolejki, jego wspomnienia na odrzucone, a w jego miejsce siada następny. Nie ma już kolejki: minus 1 cierpliwość.
 
 Talia pusta: przetasuj odrzucone.
 
@@ -35,7 +35,7 @@ Symbole
  * Biała ze strzałkami, konsultacja: wymień z partnerem po jednej karcie, w ciemno.
  * Ręka z liczbą, swobodne skojarzenia: odkryj tyle kart z talii, weź jedną, resztę odrzuć.
  * Moneta: olśnienie (weź runę).
- * Spirala: pacjent zasypia (obróć kartę), najbliższy dzwonek go nie liczy.
+ * Spirala: wybrany pacjent zasypia (obróć kartę), najbliższy dzwonek go nie liczy.
  * Oko, wgląd: do końca twojej następnej tury mówicie o kartach otwarcie.
 
  * Dwa olśnienia: dołożone wspomnienie może być niższe albo z innego klanu.

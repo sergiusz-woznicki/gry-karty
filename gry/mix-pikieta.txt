@@ -5,7 +5,7 @@ Wg https://www.pagat.com/notrump/piquet.html
 
 Rozdanie
 
- * Po 12, talon 8. Nierozdający (starszy) wymienia 1-5, rozdający do tego, co zostało (zwykle 3). Odrzucone każdy ma przy sobie.
+ * Po 12, talon 8. Nierozdający (starszy) wymienia 1-5, rozdający bierze tyle, ile zostało w talonie (zwykle 3), i tyle samo odrzuca. Odrzucone każdy ma przy sobie.
  * Bez figur na ręce (carte blanche): 10.
 
 Deklaracje (starszy pierwszy, tylko najlepszy w kategorii; "dobre", "niedobre" lub "równe")

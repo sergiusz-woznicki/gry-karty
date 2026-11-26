@@ -14,7 +14,7 @@ Przygotowanie
 Wyprawa
 
  1. Każdy 8 kart. Morze 16: cztery odkryte kolumny, reszta zakryta; co zostało, nie gra.
- 2. Sternik (co wyprawa inny) ogląda swoją rękę i kolumny i wybiera wyspę. O kartach cisza, wolno ogólnie ("wolałbym niską").
+ 2. Sternik (co wyprawa inny) ogląda swoją rękę i kolumny i wybiera jedną z niezagranych wysp. O kartach cisza, wolno ogólnie ("wolałbym niską").
  3. Zakryte karty Morza rozdaj pod kolumny. Osiem lew, wychodzi sternik. Kolejność: G1 - Morze - G2 - Morze (3 os: G3 na końcu); lewę bierze konkretne miejsce i ono wychodzi, dalej po kolei.
 
  * Równo tyle lew, ile wyspa: zdobyta i muszla (połóż odkrytą). Więcej: zdobyta, bez muszli (odwróć). Mniej: wyspa tonie we mgle.
@@ -36,7 +36,7 @@ Rośliny
  * Włóczykij (raz na wieczór): jedną wyprawę gracie, rozmawiając otwarcie.
  * Ryjek (raz na wieczór): zawracamy! Po obejrzeniu rąk i kolumn rozdajcie tę wyprawę od nowa.
 
-Wygrana: solo i 2 os 5 wysp rozbitkowie, 6 żeglarze (normalny), 7 kapitanowie, 8 latarnia świeci. 3 os o jedną więcej. Krótko: 5 wysp, wygrana od 4.
+Wynik (wyspy zdobyte z ośmiu): solo i 2 os 5 rozbitkowie, 6 żeglarze (normalny), 7 kapitanowie, 8 latarnia świeci. 3 os o jedną więcej. Krótko: w rzędzie 5 wysp, wygrana od 4 zdobytych.
 
 Klimat (nieobowiązkowo): nazwijcie każdą wyspę i po wyprawie niech sternik powie jednym zdaniem, co na niej było.
 

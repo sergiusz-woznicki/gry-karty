@@ -25,8 +25,9 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  sasiedzi.js Sąsiedzi                rozkaz.js   Rozkaz
  kapelusz.js Kapelusz Czarodzieja    kometa.js   Kometa
  list.js     List w butelce (czyta plik gry)   melodia.js  Melodia Włóczykija
- rok.js      Rok w Dolinie
+ rok.js      Rok w Dolinie           tysiac.js   Tysiąc (meldunek, los, bez oczek)
  teoria.js, krok.js   dane do _teoria.txt
+ dd.js       półbrydż w otwarte karty: zasady kolejności, zadania i partie do _teoria-polbrydz.txt (stat, kryt, szukaj, partie)
 
 Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średni, n ostrożny początkujący):
 

@@ -12,7 +12,8 @@ Oh Hell (3-7 os)
 
 Wizard
 
- * Talia 60: 52 + 4 czarodziejów (biją wszystko; w lewie pierwszy) i 4 błaznów (nie biją niczego). Zwykła talia: dwie talie razem, K drugiej = czarodzieje, 2 drugiej = błazny.
+ * Talia 60: 52 + 4 czarodziejów (biją wszystko; dwóch w lewie: bierze pierwszy zagrany) i 4 błaznów (nie biją niczego).
+ * Ze zwykłych kart: dwie jednakowe talie (ten sam rewers, ok. 10-15 zł sztuka). Czarodzieje: 4 jokery z obu talii (zwykle po 2-3 w talii). Błazny: cztery dwójki z drugiej talii z wyraźną kropką flamastrem na licu, w obu rogach. Rewersy zostają nietknięte, więc nic nie zdradzają.
  * 3-6 os; rozdania 1, 2, 3 ... aż do końca talii. Czarodziej i błazen nie zwalniają innych z koloru, ale można je zagrać zawsze.
  * Trafione: 20 + 10 za lewę; pudło: -10 za każdą różnicę.
 

@@ -4,7 +4,7 @@ Wg https://rulespal.com/area-52/rulebook
 
 
  * Czarne karty (26) to twoi obrońcy: zakryta talia, 6 odkrytych na stole. Czerwone to obcy: zakryta talia. A 1, J 11, Q 12, K 13.
- * Tura: odkryj trzech obcych w kolejności. Po kolei, każdego:
+ * Tura: odkryj trzech obcych w kolejności. Każdego po kolei załatw jednym z trzech sposobów:
    Podwójny atak: dwaj obrońcy o sumie dokładnie równej wartości obcego; obcy odpada, obrońcy zostają.
    Pojedynczy: obrońca wyższy i przeciwnej barwy; obcy zastępuje go na stole (obrońca na odrzucone).
    Ofiara: odrzuć obrońcę; obcy wraca na spód talii.

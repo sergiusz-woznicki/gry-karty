@@ -1,0 +1,378 @@
+PÓŁBRYDŻ: TEORIA, ZADANIA, ANALIZY
+Wyjęte z _teoria.txt i rozbudowane. Źródło do pdf/polbrydz-teoria.pdf (python pdf/src/teoria.py).
+
+Znaki: [S] wyszło z symulatora, [L] policzone, [DD] policzone w otwarte karty (sim/dd.js: obie strony widzą wszystko i grają najlepiej). Bez znaku: rozumowanie.
+Wszystkie liczby: 2 os, 32 karty po 8, 8 odkrytych w puli, punktacja półbrydża. W zapisie rąk: R rozgrywający, O obrońca.
+
+ 0. Czy to się opłaca poza półbrydżem
+ 1. Wycena ręki
+ 2. Wysokość kontraktu
+ 3. Wiedza o kartach
+ 4. Gra na styk: zasady
+ 5. Obrońca
+ 6. Automa
+ 7. Rozszerzenia
+ 8. Zadania
+ 9. Rozwiązania
+ 10. Analizy trzech partii
+ 11. Jak to liczono
+
+
+==============================================
+0. CZY TO SIĘ OPŁACA POZA PÓŁBRYDŻEM
+==============================================
+
+Tak, w dwóch trzecich. Gra na styk składa się z trzech umiejętności i tylko jedna jest półbrydżowa.
+
+ * Liczenie i plan przed pierwszą kartą (ile lew pewnych, ile oddań, skąd reszta). To jest brydż od pierwszej lekcji, a także każda lewowa z kontraktem: 500, Skat, Tysiąc, MiniBridge.
+ * Kolejność (timing): kiedy brać pewniaki, kiedy oddawać, kiedy wyciągać atuty, co zostawić na koniec. W brydżu nazywa się to tak samo i decyduje o połowie rozgrywek: wyrabianie koloru, przebitki w krótszej ręce, wpuszczenie przeciwnika na końcu. W półbrydżu ćwiczy się to szybciej, bo kart jest 16, nie 52, a błąd kolejności od razu widać w punktach.
+ * Unikanie nadróbek. To jest typowe dla gier z dokładną zapowiedzią: Oh Hell / Wizard, Ninety-Nine, The Emissary, 8 Zamków, Zielnik. W brydżu nadróbka nic nie kosztuje, więc tego się nie przeniesie; przeniesie się za to nawyk "najpierw kontrakt, potem reszta", czyli rozgrywka bezpieczna.
+
+Obrona przenosi się w całości: "ile lew brakuje mi do obalenia" i "którą kartę przeciwnik musi jeszcze zagrać" to ten sam rachunek w każdej grze z kontraktem.
+
+Wniosek: rozdziały 1-4 i zadania z grupy pierwszej i trzeciej warto robić z myślą o brydżu. Grupa druga (oddawanie nadmiaru) jest półbrydżowa i "zapowiedziowa".
+
+
+==============================================
+1. WYCENA RĘKI
+==============================================
+
+Reguła na 10 sekund (z najdłuższym kolorem jako atu) [S]:
+
+ * 1 + pół za każdy atut
+ * + pół za A i za K atutowe (Q atutowa: ćwierć)
+ * + 1 za każdego asa bocznego, 2/3 za króla, 1/3 za damę
+ * + 1 za renons, 1/3 za singla
+ * Błąd takiej wyceny to ok. 1,1 lewy; nie ufaj ułamkom.
+
+   Przykład: A K 10 8 pik, A 9 kier, K 7 karo, bez trefli. 1 + 2 + 1 + 1 + 2/3 + 1 = 6,7. Licytuj 6.
+
+ * Ile bierze rozgrywający w zależności od liczby atutów (średnia) [S]: 2 atuty 4,0; 3 - 4,8; 4 - 5,7; 5 - 6,2; 6 - 6,8.
+ * BA: 1,2 + 1,2 za asa, 0,75 za króla, 0,55 za damę, 0,3 za waleta. Dokładność gorsza (błąd 1,8) i średnio niżej niż z atu (4,1 wobec 5,1). BA bierz z asami w kilku kolorach, nie z długością.
+ * Asa atutowego nie przeceniaj: razem z samym atutem wart 1,06, mniej więcej tyle co boczny as (0,90). Liczy się długość.
+
+Dlaczego to działa w brydżu: tam wycena idzie w punktach honorowych (A 4, K 3, Q 2, J 1) i za rozkład. Proporcje są podobne: as wart półtora króla, długość w atu waży tyle co figury. Kto umie wycenić rękę na półbrydż, ten zrozumie, czemu brydżyści dodają punkty za krótkość.
+
+
+==============================================
+2. WYSOKOŚĆ KONTRAKTU
+==============================================
+
+Jeśli znasz swoją średnią liczbę lew (wycena), netto punktów przy kontrakcie 4 / 5 / 6 / 7 / 8, rozrzut 1,3 [L]:
+
+ * średnia 4,5: 1,4 / 0,2 / -4,2 / -9,2 / -13,8 - licytuj 4
+ * 5,0: 1,5 / 1,7 / -1,4 / -6,6 / -11,6 - 4 lub 5
+ * 5,5: 1,0 / 2,6 / 0,9 / -3,7 / -9,0 - 5
+ * 6,0: 0,1 / 2,7 / 2,7 / -0,9 / -6,1 - 5 lub 6
+ * 6,5: -0,7 / 2,2 / 3,6 / 1,8 / -2,6 - 6
+ * 7,0: -1,6 / 1,5 / 3,9 / 3,9 / 1,1 - 6 lub 7
+ * 7,5: -2,4 / 0,8 / 3,7 / 5,2 / 4,7 - 7
+
+Wnioski
+
+ * Zaokrąglaj średnią w dół.
+ * [S] Za nisko o 1 kosztuje mało (2,7 zamiast 3,4 pkt), za wysoko o 1 dużo (0,3), o 2 katastrofalnie (-6,5). 4 pkt za brakującą lewę bolą przeciwnika bardziej niż utracone 2.
+ * Ale: kontrakt to też odebranie go przeciwnikowi. Jeśli jego kontrakt da mu dużo, przebij nawet o jeden za wysoko: strata 4 zamiast jego 10.
+ * [S] Licytuj odważnie na poziomie 4-5. Ostrożny gracz z początku wygrywa z odważnym tylko 22-26% partii; wartość oddawania licytacji jest mniejsza, niż się zdaje.
+ * Przed licytacją spójrz na odkrytą ósemkę: figury, których nie ma tam ani u ciebie, są po połowie u niego i w zakrytej puli. Kolor, którego dużo leży w puli, jest u obu krótki: słaby na atu, dobry na przebitki.
+
+Ćwiczenia (rozwiązania w rozdziale 9)
+
+ W1. ♠ K Q 9 8 7   ♥ A 10   ♦ 9   ♣ K 8. Ile licytujesz?
+ W2. ♠ A 9   ♥ K J 8 7   ♦ A K 8   ♣ Q. Kier czy BA, i ile?
+ W3. ♠ 10 9 8   ♥ Q 9   ♦ J 8 7   ♣ 9. Przeciwnik otworzył 5♥. Co robisz i jaki masz plan na rozgrywkę?
+
+
+==============================================
+3. WIEDZA O KARTACH [L]
+==============================================
+
+ * Pula odkryta: 16 kart nie widzisz, 8 u przeciwnika. Każdą brakującą kartę ma z szansą 1/2. Brakuje ci w kolorze: 1 karta - ma renons z szansą 50%; 2 - 23%; 3 - 10%; 4 - 4%.
+ * Pula zakryta: 24 nie widzisz. Kartę ma z szansą 1/3. Brakuje 2 - renons 43%; 3 - 28%; 4 - 17%; 5 - 10%.
+ * Wychodząc w kolor, w którym brakuje 3-4 kart, prawie zawsze przeciwnik musi dołożyć. W kolor, w którym brakuje 1-2, licz się z przebitką.
+ * Po każdej lewie aktualizuj: przeciwnik nie dołożył do koloru, więc nie ma go wcale. W 2 os przy czterech kartach na ręce zwykle wiesz prawie wszystko, dlatego zadania z rozdziału 8 są w otwarte karty: tak naprawdę wygląda końcówka, jeśli liczysz.
+
+   Ćwiczenie W4: w puli odkryte są A♠ i 7♠, ty masz K Q 9 8 pik. Brakuje dwóch pików (J, 10). Jaka szansa, że przeciwnik nie ma ani jednego? Ile, gdy pula jest cała zakryta?
+
+
+==============================================
+4. GRA NA STYK: ZASADY
+==============================================
+
+4a. Trzy rodzaje kart
+
+Zanim zagrasz pierwszą kartę, podziel rękę:
+
+ * Pewne lewy: karta, której przeciwnik nie pobije ani nie przebije. Atut najwyższy, as w kolorze, w którym przeciwnik ma karty.
+ * Pewne oddania (wyjścia): karta, która przegra, bo przeciwnik ma wyższą w tym kolorze albo atut na nią.
+ * Karty zmienne: wszystko pomiędzy.
+
+Kontrakt na styk robisz z pewnych lew i tylu oddań, ile trzeba, żeby nie wziąć więcej. Najważniejsza obserwacja całej gry:
+
+ * Oddanie jest pewne tylko tak długo, jak przeciwnik ma czym je wziąć. Obrońca, który chce ci wcisnąć nadróbkę, wyrzuci właśnie tę kartę, która miała pobić twoją blotkę. [DD] To jest temat połowy zadań z rozdziału 8.
+ * Pewniak boczny też jest nietrwały: przeciwnik może się z koloru wyzbyć i przebić.
+ * Trwałe są tylko atuty. Wysoki atut weźmie zawsze, kiedy zechcesz; niski atut odda się zawsze wyższemu atutowi przeciwnika, póki ten go ma.
+
+4b. Kolejność: najpierw pewniaki czy na koniec?
+
+Częste pytanie: "najpierw zgarnij pewniaki, zostaw trochę z K niedorobionego i dorób na końcu?". Albo odwrotnie: "najpierw oddaj, co masz oddać, a potem bierz?". [DD] Żadna stała kolejność nie działa: na rozdaniach, w których kontrakt da się zrobić dokładnie, "zawsze najpierw pewniaki" trafia w 11% przypadków, "zawsze najpierw oddawaj" w 4% (obrona najlepsza). Za to wiadomo, które karty grać wcześnie, a które późno. W rozstrzygających wyjściach rozgrywającego (tam, gdzie jedna karta trafia, a inna już nie) [DD]:
+
+ * Boczny pewniak był dobrym wyjściem w 80% przypadków: bierz boczne lewy wcześnie, zanim przeciwnik się z koloru wyzbędzie.
+ * Niski atut tylko w 17%: wychodzenie małym atutem zwykle psuje. Wyjątek, ważny: gdy chcesz oddać lewę jego wyższemu atutowi (zadania Z7, Z8, partia 3).
+ * Wysoki atut w 64%, niska karta boczna w 52%: to zależy od rozdania i tu właśnie jest myślenie.
+
+Stąd reguła na kolejność:
+
+ 1. Boczne pewniaki wcześnie.
+ 2. Oddania wcześnie, póki przeciwnik ma czym je wziąć.
+ 3. Atuty na koniec, jako regulator: nimi dorabiasz brakujące lewy (przebitką albo z góry), a niskim atutem oddajesz nadmiar.
+ 4. Atutów nie wyciągaj do zera. Każdy wyciągnięty atut przeciwnika to jego zrzutka, a każdy twój zagrany atut to jedna kontrola mniej. Wyciągaj tylko te, które mogą ci przebić pewniaki.
+
+Odpowiedź na pytanie: "zostaw trochę niedorobionego i dorób na końcu" jest dobre, jeśli to "na końcu" robisz atutami. Kto zostawia na koniec boczne figury albo blotki do oddania, ten zostanie z kartami, którymi nic już nie zrobi.
+
+4c. Po wykonaniu K
+
+ * Od tej chwili każda lewa to -2 dla ciebie. Wychodź kartą, którą przeciwnik musi pobić: w kolor, w którym ma wyższe. [S] Mocny gracz po wykonaniu wychodził niską kartą w 7 przypadkach na 10.
+ * Jeśli nie masz takiej karty, wcześniej popełniłeś błąd z 4b. W końcówce zostaw sobie zawsze jedno wyjście.
+
+4d. Gdy nie da się trafić
+
+ * Nadróbka kosztuje 2 za lewę, wpadka 4. Gdy musisz wybierać, idź w nadróbki.
+ * Brak 1 lewy do K przy dwóch kartach: graj na pewną, nie na zgadywanie nadróbek.
+
+4e. Co z tego jest brydżem
+
+Punkty 1, 3 i 4 z 4b to dosłownie brydżowe "najpierw boczne lewy, potem przebitki w krótkiej ręce, atuty wyciągaj tylko te, które szkodzą". Punkt 2 w brydżu nazywa się "oddaj lewę, którą i tak musisz oddać, póki masz kontrolę w innych kolorach". Brydżysta robi to, żeby nie stracić więcej, ty, żeby nie wziąć za dużo; ruch ten sam.
+
+
+==============================================
+5. OBROŃCA
+==============================================
+
+Dwa plany: obalić (4 za lewę) albo wcisnąć (2 za nadróbkę i połowa premii rozgrywającego).
+
+ * Wybierz plan po pierwszych dwóch lewach. Do obalenia trzeba 9 - K lew. Brakuje ci do tego jednej, a masz skąd ją wziąć: walcz. Brakuje dwóch: wciskaj.
+ * Wciskanie: pozbądź się figur, zanim rozgrywający zrobi swoje, a niskie karty zostaw na koniec; gdy ma już K, wychodź niskimi w kolory, w których musi brać. [S] Mocny obrońca po wykonaniu kontraktu wychodził niską boczną w 68% (mała próba, 37 wyjść).
+ * Zrzucaj karty, które pobiłyby jego blotki. To lustro zasady 4a: jego oddanie jest pewne tylko, póki ty masz czym je wziąć (zadanie Z13).
+ * Wyciągaj jego atuty, gdy chcesz mu wcisnąć lewy: rozgrywający bez atutów nie ma czym oddać nadmiaru (zadania Z12, Z14).
+ * Nie bij wcześnie: zatrzymaj figurę nad wyjściem, które się jeszcze powtórzy.
+ * Atut trzymaj na pewniak przeciwnika, nie na jego blotkę.
+ * [DD] Dla obrońcy nie ma prostej reguły kolejności (każdy rodzaj wyjścia bywał dobry i zły mniej więcej po równo). Obrona to liczenie: ile lew rozgrywający już ma, ile musi jeszcze oddać i którą kartą.
+
+
+==============================================
+6. AUTOMA
+==============================================
+
+ * Automa zawsze bierze, jeśli może (poza wciskaniem), i nigdy nie blefuje. Bierze też to, co warto by było oddać: wychodź blotką w kolor, w którym na wierzchu ma tylko figurę, a ją wyda.
+ * Wychodzi najwyższym atu: gdy ona jest przy wyjściu, jej atuty szybko schodzą same. Zachowaj wtedy długość w atu na koniec.
+ * PODMIANKA: jedna widoczna karta w kolorze to naprawdę karta albo to, co pod nią, jeśli lepsze i w tym kolorze. Przy dwóch kartach koloru na wierzchu zgadujesz mniej.
+ * Licytacja: jej SIŁĘ widzisz, więc wiesz dokładnie, do jakiej wysokości pójdzie. Niezależnie od SIŁY może raz odkryć piątą kolumnę. Przebijaj wprost ponad jej próg albo wcale.
+ * Piąta kolumna daje jej w kolorze +1 (karta w kolorze albo figura) lub +2 (figura w kolorze), a często nic.
+ * [S] Bez podmianki wygrywasz o 20-30 punktów proc. częściej, więc jeśli automa wydaje się za trudna, wyłącz najpierw ją.
+
+
+==============================================
+7. ROZSZERZENIA
+==============================================
+
+ * Drabina: 4 na początku łatwe, na końcu trudne; licz, czego przeciwnik jeszcze potrzebuje, i blokuj go (przebij, nawet jeśli tobie ten szczebel nic nie daje). Otwarcie 5 zabiera mu 4.
+ * Przetarg: kładź o 1 niżej niż wycena, gdy przeciwnik zwykle kładzie wyżej; przy remisach decyduje otwierający, więc otwierając, możesz być skromniejszy.
+ * Dwie tajemnice: zapowiedz 4 bez wyraźnej ręki; 2-3, gdy przeciwnik prawie na pewno nie zbierze twoich wszystkich; licz z zagrań, jaką ma zapowiedź (kto chce oddać po czterech lewach, ten ma mniej).
+ * Połówki: zapamiętaj najpierw wszystkie asy i atuty.
+ * Dziadek: kto nie ma krótkiego koloru, nie licytuje wysoko; dziadek wzmacnia długość, nie wymienia braków.
+
+
+==============================================
+8. ZADANIA
+==============================================
+
+Końcówki w otwarte karty (tak wygląda gra, gdy policzysz). Wychodzi rozgrywający, chyba że napisano inaczej. "Trzeba dokładnie n": tyle lew z pozostałych musisz jeszcze wziąć. Każde zadanie ma jedno dobre wyjście. Najpierw spróbuj sam; rozwiązania w rozdziale 9.
+
+Grupa 1: oddaj, póki ma czym wziąć
+
+ Z1. Atu ♥, trzeba dokładnie 2 z 4.
+     R: ♠ -   ♥ A 10   ♦ A 8   ♣ -
+     O: ♠ J 9   ♥ -   ♦ K   ♣ 10
+ Z2. To samo, ale trzeba dokładnie 3.
+ Z3. Atu ♠, trzeba dokładnie 3 z 4.
+     R: ♠ J 8 7   ♥ 8   ♦ -   ♣ -
+     O: ♠ -   ♥ J   ♦ K 7   ♣ K
+ Z4. Atu ♦, trzeba dokładnie 2 z 5.
+     R: ♠ -   ♥ 10   ♦ K 9 8   ♣ 8
+     O: ♠ 7   ♥ J 7   ♦ Q 10   ♣ -
+ Z5. Atu ♣, trzeba dokładnie 3 z 5.
+     R: ♠ 7   ♥ 10   ♦ -   ♣ K 9 8
+     O: ♠ -   ♥ K 7   ♦ Q J   ♣ 10
+ Z6. To samo, ale trzeba dokładnie 4.
+
+Grupa 2: mały atut na jego wyższy
+
+ Z7. Atu ♠, trzeba dokładnie 2 z 4.
+     R: ♠ Q 9   ♥ -   ♦ J   ♣ J
+     O: ♠ J   ♥ J 8   ♦ -   ♣ 10
+ Z8. Atu ♠, trzeba dokładnie 2 z 4.
+     R: ♠ J 7   ♥ J   ♦ -   ♣ Q
+     O: ♠ 8   ♥ Q   ♦ -   ♣ A 8
+
+Grupa 3: bez atu, weź teraz, żeby potem oddawać
+
+ Z9. BA, trzeba dokładnie 1 z 4.
+     R: ♠ A K   ♥ -   ♦ 10   ♣ 8
+     O: ♠ -   ♥ -   ♦ 9 8 7   ♣ K
+ Z10. To samo, ale trzeba dokładnie 3.
+ Z11. BA, trzeba dokładnie 1 z 4.
+     R: ♠ A K   ♥ -   ♦ 7   ♣ Q
+     O: ♠ -   ♥ -   ♦ A Q J   ♣ 7
+
+Grupa 4: obrońca wciska (wychodzi O, rozgrywającemu trzeba dokładnie n; ty jesteś O)
+
+ Z12. Atu ♥, rozgrywającemu trzeba dokładnie 1 z 4.
+     R: ♠ 9   ♥ 10 8   ♦ 9   ♣ -
+     O: ♠ -   ♥ Q   ♦ A 7   ♣ J
+ Z13. Atu ♥, rozgrywającemu trzeba dokładnie 3 z 4.
+     R: ♠ 9   ♥ A J   ♦ -   ♣ A
+     O: ♠ -   ♥ -   ♦ A 9 7   ♣ 8
+ Z14. Atu ♣, rozgrywającemu trzeba dokładnie 1 z 4.
+     R: ♠ 10   ♥ 7   ♦ -   ♣ K 7
+     O: ♠ K 7   ♥ -   ♦ J   ♣ 9
+
+
+==============================================
+9. ROZWIĄZANIA
+==============================================
+
+Zapis lewy: najpierw karta wychodzącego, potem drugiego; w nawiasie, kto wziął. Wszystkie linie policzone w otwarte karty, obrońca broni najlepiej (dla rozgrywającego: najgorzej).
+
+Ćwiczenia z wyceny
+
+ W1. Atu ♠: 1 + 2,5 (pięć atutów) + 0,5 (K) + 0,25 (Q) = 4,25; A♥ +1, K♣ +2/3, singiel ♦ +1/3. Razem 6,25: licytuj 6 (z tabeli: 5 lub 6; 6, gdy chcesz zabrać kontrakt przeciwnikowi).
+ W2. Kier: 1 + 2 + 0,5 (K) = 3,5; asy ♠ ♦ +2, K♦ +2/3, Q♣ +1/3, singiel ♣ +1/3 = 6,8. BA: 1,2 + 2,4 (dwa asy) + 1,5 (dwa króle) + 0,55 (Q) + 0,3 (J) = 5,95, i to przy gorszej dokładności. Kier, licytuj 6 (7 tylko, żeby przebić przeciwnika).
+ W3. Pas. Wycena ok. 3, nie ma czego licytować. Plan: przeciwnikowi brakuje do obalenia 9 - 5 = 4 lew, tyle nie weźmiesz. Wciskaj: pozbywaj się wcześnie Q♥ i J♦, zachowaj niskie piki na koniec, żeby po wykonaniu kontraktu móc go nimi zmusić do brania.
+ W4. Pula odkryta: brakuje dwóch kart, renons 23%. Pula zakryta (brakuje czterech: A, 7, J, 10): 17%.
+
+Grupa 1
+
+ Z1. 8♦! Lewy: 8♦ K♦ (O); 9♠ A♦ (O; zrzucasz asa, bo nie masz pika); J♠ 10♥ (R, przebijasz); A♥ 10♣ (R). Dwie.
+     Odruch A♥: A♥ K♦ (R; obrońca wyrzuca króla!), A♦ 9♠ (R), 10♥ J♠ (R), 8♦ 10♣ (R). Cztery, dwie nadróbki. Ósemka karo była oddaniem tylko póki O trzymał króla.
+ Z2. Też 8♦: 8♦ K♦ (O); 9♠ 10♥ (R); A♦ J♠ (R); A♥ 10♣ (R). Trzy. Ta sama karta, tylko potem przebijasz, zamiast zrzucać.
+ Z3. 8♥: 8♥ J♥ (O); 7♦ J♠ (R); 7♠ K♣ (R); 8♠ K♦ (R). Trzy. Zaczynając od atu, dajesz mu czas na wyrzucenie J♥ i 8♥ wygrywa jako czwarta.
+ Z4. 10♥: 10♥ J♥ (O); 10♦ 9♦ (O); 7♥ 8♣ (O, zrzucasz trefla zamiast przebić); Q♦ K♦ (R); 8♦ 7♠ (R). Dwie. Zaczynając od K♦, bierzesz trzy.
+ Z5. 10♥: 10♥ K♥ (O); J♦ 8♣ (R, przebitka); 9♣ 10♣ (O); 7♥ K♣ (R); 7♠ Q♦ (R). Trzy. Odruch K♣ (wyciąga jedyny atut przeciwnika): pięć.
+ Z6. Znów 10♥, ale potem bierzesz więcej: 10♥ K♥ (O); J♦ 8♣ (R); K♣ 10♣ (R); 9♣ 7♥ (R); 7♠ Q♦ (R). Cztery. Różnica z Z5: tam oddajesz 9♣ jego dziesiątce, tu wyciągasz ją królem.
+
+ Morał grupy: blotka jest oddaniem tylko, póki przeciwnik trzyma wyższą. Oddawaj na początku, zanim ją wyrzuci. To samo w brydżu: "oddaj lewę, póki masz kontrolę gdzie indziej".
+
+Grupa 2
+
+ Z7. J♣: J♣ 10♣ (R); 9♠ J♠ (O); J♥ J♦ (O, zrzucasz); 8♥ Q♠ (R). Dwie. Odruch Q♠ wyciąga mu jedynego atuta i zostajesz z czterema pewnymi.
+ Z8. Q♣ (oddanie asowi): Q♣ A♣ (O); Q♥ J♥ (O); 8♣ 7♠ (R, przebitka); J♠ 8♠ (R). Dwie. Odruch J♠ (wyciąga atut): trzy.
+
+ Morał: niski atut to najtrwalsze oddanie, ale tylko póki przeciwnik ma wyższy atut. Nie wyciągaj mu go, jeśli masz coś do oddania.
+
+Grupa 3
+
+ Z9. 10♦!: 10♦ 9♦ (R, jedyna lewa); 8♣ K♣ (O); 8♦ K♠ (O, zrzucasz); 7♦ A♠ (O, zrzucasz). Jedna. Bez atu nie przebijesz, ale też nie odzyskasz wyjścia: kiedy O wychodzi karami, zrzucasz piki. Odruch A♠: cztery, bo nigdy nie oddasz prowadzenia.
+ Z10. 8♣: 8♣ K♣ (O); 9♦ 10♦ (R); K♠ 8♦ (R); A♠ 7♦ (R). Trzy. Najpierw oddaj, potem weź resztę.
+ Z11. Q♣: Q♣ 7♣ (R); 7♦ A♦ (O); J♦ K♠ (O); Q♦ A♠ (O). Jedna. Odruch A♠ daje dwie: O zrzuca asa karo i nie masz już jak oddać.
+
+ Morał: w BA wyjście jest wszystkim. Kto prowadzi, ten decyduje, a kto ma same wysokie karty w kolorze, którego przeciwnik nie ma, nie odda prowadzenia nigdy.
+
+Grupa 4 (obrońca)
+
+ Z12. Q♥ (wyciągnij mu atut): Q♥ 10♥ (O); 7♦ 9♦ (R); 9♠ A♦ (R; zrzucasz asa pod jego dziewiątkę); 8♥ J♣ (R). Trzy lewy przy kontrakcie na jedną: dwie nadróbki. Zagrasz A♦ albo J♣: rozgrywający trafia.
+ Z13. 8♣ (zmuś do brania teraz): 8♣ A♣ (R); 9♠ A♦ (R; zrzucasz asa!); A♥ 9♦ (R); J♥ 7♦ (R). Cztery, nadróbka. Każde wyjście w karo pozwala mu oddać pika.
+ Z14. 9♣ (atut w atut): 9♣ 7♣ (O); 7♠ 10♠ (R); 7♥ K♠ (R; zrzucasz króla); K♣ J♦ (R). Trzy. Wyjście K♠ albo J♦: trafia; 7♠: tylko jedna nadróbka.
+
+ Morał: obrońca robi to samo co rozgrywający, tylko w lustrze. Zabiera mu oddania (atuty, wysokie karty pod jego blotki) i zostawia mu same pewniaki.
+
+
+==============================================
+10. ANALIZY TRZECH PARTII
+==============================================
+
+Całe rozdania 8 na 8, w otwarte karty. Kontrakt wybrany tak, jak wybrałby go rozgrywający, który zna obie ręce: najwyższy, który da się zrobić dokładnie. Przy stole ręki przeciwnika nie znasz, ale po licytacji, puli i dwóch-trzech lewach zwykle wiesz dość.
+
+
+Partia 1: atuty to kontrola, nie pewniaki
+
+ R: ♠ 8 7   ♥ A K J 8   ♦ Q J   ♣ -
+ O: ♠ 10   ♥ 10   ♦ A 10 9 7   ♣ A J
+ Atu ♥, kontrakt 6. [DD] 5 i 6 da się zrobić dokładnie, 7 już nie.
+
+ Plan: pewne lewy to cztery atuty, oddania to ♠ 8 7 i ♦ J (pod asa). Sześć lew: cztery atuty i dwie z kolorów pobocznych. Skąd? Q♦ stanie się pewna po oddaniu asa, a piki można przebić... tylko jeśli zostanie czym.
+
+ Najlepiej:
+ 1. A♥ 10♥ (R). Jeden atut wystarczy: O miał jednego.
+ 2. J♦ A♦ (O). Oddajesz od razu, Q♦ jest teraz najwyższa.
+ 3. 7♦ Q♦ (R).
+ 4. 7♠ 10♠ (O). Drugie oddanie.
+ 5. A♣ 8♥ (R, przebitka).
+ 6. K♥ 9♦ (R).
+ 7. 8♠ 10♦ (R; O nie ma pików, zrzuca).
+ 8. J♥ J♣ (R). Sześć.
+
+ Odruch (najpierw wszystkie pewniaki):
+ 1-4. A♥, K♥, J♥, 8♥: cztery lewy. O zrzuca 7♦, A♣ (!) i 9♦.
+ 5. 7♠ 10♠ (O). 6. A♦ Q♦ (O). 7. J♣ J♦ (O). 8. 10♦ 8♠ (O).
+ Cztery lewy, wpadka bez dwóch: -8 zamiast +12. Obrońca wyrzucił asa trefl, bo trefle były dla ciebie przebitkami, a nie dla niego lewami.
+
+ Wnioski: wyciągasz tylko tyle atutów, ile ma przeciwnik (tu jeden). Oddania (J♦, 7♠) robisz wcześnie. Ostatnie lewy bierzesz atutami i przebitką.
+
+
+Partia 2: ostatni atut na przebitkę
+
+ R: ♠ -   ♥ Q J 7   ♦ Q J   ♣ K J 7
+ O: ♠ A K 9   ♥ 9   ♦ 7   ♣ A 10 8
+ Atu ♥, kontrakt 6. [DD] Na 4, 5 i 6 trafiasz dokładnie, na 7 nie.
+
+ Plan: O ma trzy piki, a ty żadnego: każdy jego pik to twoja przebitka, jeśli będziesz miał atut. Masz trzy atuty, O jednego.
+
+ Najlepiej:
+ 1. Q♥ 9♥ (R).
+ 2. 7♥ 10♣ (R; O nie ma już atutów, zrzuca).
+ 3. K♣ 8♣ (R).
+ 4. Q♦ 7♦ (R).
+ 5. J♣ A♣ (O). Oddanie.
+ 6. K♠ 7♣ (O). Drugie oddanie: zrzucasz trefla, nie przebijasz.
+ 7. A♠ J♥ (R, przebitka ostatnim atutem).
+ 8. J♦ 9♠ (R). Sześć.
+
+ Odruch (atuty do końca):
+ 1-3. Q♥, J♥, 7♥ (R). 4. Q♦ K♠ (R; O zrzuca króla pik). 5. J♦ A♠ (R; i asa). Pięć lew.
+ 6. 7♣ 8♣ (O). 7. 9♠ K♣ (O; nie masz pika ani atutu, zrzucasz króla). 8. A♣ J♣ (O).
+ Pięć, wpadka bez jednej. Przeciwnik pozbył się pików, kiedy jeszcze nic nie kosztowały, a na końcu wziął treflami.
+
+ Wniosek: ostatni atut zostaw na kolor, w którym przeciwnik jest długi. "Dorobić na końcu" znaczy: dorobić przebitką.
+
+
+Partia 3: nadmiar oddaj małym atutem
+
+ R: ♠ J   ♥ Q   ♦ K Q J 9 7   ♣ 7
+ O: ♠ Q 7   ♥ J 8   ♦ 10   ♣ A K 9
+ Atu ♦, kontrakt 6. [DD] 6 dokładnie; 7 i 8 kończą się wpadką, a 4 i 5 nadróbkami (mniej niż sześć nie weźmiesz).
+
+ Plan: atutów masz pięć, O jeden (10♦). Bierzesz za dużo: pięć atutów i figury. Trzeba oddać dwie lewy, a oddań masz mało: 7♣ (pod asa lub króla) i... siódemkę atu pod jego dziesiątkę.
+
+ Najlepiej:
+ 1. J♠ 7♠ (R). O nie bije damą: chce ci wcisnąć lewę.
+ 2. 7♦ 10♦ (O). Mały atut na jego jedyny, większy.
+ 3. 8♥ Q♥ (R).
+ 4. J♦ 9♣ (R). 5. K♦ Q♠ (R). 6. Q♦ A♣ (R).
+ 7. 7♣ K♣ (O). Drugie oddanie, póki O ma trefla.
+ 8. J♥ 9♦ (R). Sześć.
+
+ Odruch (od góry): K♦, Q♦, J♦, 9♦, 7♦ zgarniają wszystko, O pozbywa się kolejno 10♦, 8♥, 9♣, A♣, K♣. Potem Q♥ J♥, J♠ 7♠, 7♣ Q♠: wszystkie twoje. Osiem lew: 6 - 4 = 2 punkty zamiast 12.
+
+ Wniosek: przy długich atutach najlepsze oddanie to najmniejszy atut na jego wyższy. Zrób to, zanim go wyciągniesz.
+
+
+==============================================
+11. JAK TO LICZONO
+==============================================
+
+ * sim/dd.js przelicza każdą pozycję półbrydża 2 os do końca (minimaks z pamięcią), z punktacją półbrydża: dokładnie 2 x K, nadróbka K - 2 za każdą, wpadka -4 za każdą (wynik rozgrywającego minus obrońcy).
+ * "W otwarte karty" znaczy: obaj widzą wszystko. To przesadza siłę obrońcy (zawsze wie, co wyrzucić) i rozgrywającego (zawsze wie, gdzie są karty). Zadania z rozdziału 8 są więc zadaniami z końcówek, w których policzyłeś karty.
+ * Statystyki z 4b: 120-150 losowych rozdań, kontrakt najwyższy do zrobienia dokładnie, wzdłuż najlepszej gry każdy ruch rozgrywającego, przy którym jedna karta trafia, a inna nie. "Dobre" = karta tego rodzaju była wśród najlepszych.
+ * Zadania znalezione automatycznie: pozycja, w której dokładnie jedno wyjście trafia, a odruchowe (najwyższy pewniak) nie. Rozwiązania to główne linie z solvera.
+ * Liczby [S] z rozdziałów 1-2 i 5-6 pochodzą z symulatora gracza (Monte Carlo, sim/comp.js i pozostałe), opis w tt-polbrydz.txt.

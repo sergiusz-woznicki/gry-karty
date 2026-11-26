@@ -1,4 +1,4 @@
-# a) gry na talie muminkowe i All In, kolorowo. python muminki.py
+# a) gry na talie muminkowe i All In, kolorowo: muminki.pdf, allin.pdf, pomoce.pdf (karty pomocy). python muminki.py
 import re
 from common import *
 from sceny import scene, ico, cover_scene
@@ -63,10 +63,13 @@ def allin():
     h = re.sub(r'MM, B, O\.', lambda m: sym('MM') + ', ' + sym('B') + ', ' + sym('O') + '.', h)
     h = re.sub(r'Symbole od góry:.*?oko\.', 'Symbole na kartach, od góry: ' + ', '.join(ico(k) + ' ' + n for k, n in [('F', 'fioletowa karta'), ('B', 'biała'), ('W', 'biała ze strzałkami'), ('n', 'ręka z liczbą'), ('M', 'moneta'), ('S', 'spirala'), ('O', 'oko')]) + '.', h, flags=re.S)
     return h
-inner = '<div class="deck df"><h3>Muminki, talia fioletowa</h3>%s</div><div class="deck dr"><h3>Muminki, talia z roślinami</h3>%s</div><div class="deck da"><h3>All In: Predictions</h3>%s</div>' % (to_html(sec(2), True), to_html(sec(3), True), allin())
+inner = '<div class="deck df"><h3>Muminki, talia fioletowa</h3>%s</div><div class="deck dr"><h3>Muminki, talia z roślinami</h3>%s</div>' % (to_html(sec(2), True), to_html(sec(3), True))
 page('okladka', 'Co jest na kartach', 'i jak je odróżnić po ciemku', '#6b5a3a', 'x', inner, name='karty', cols=2)
 
-for x in GRY_:
+
+def games(sel):
+  for x in GRY_:
+    if not sel(x): continue
     key, f, t, sub, deck, os_, cz, rodz, lev, col = x
     NR[key] = len(PAGES) + 1
     b = body(f)
@@ -108,6 +111,10 @@ for x in GRY_:
         tb += '<div class="row"><div class="rk"><b>Epilog: Melodia Włóczykija</b><span>scenariusze &nbsp; ☐ 1 &nbsp; ☐ 2 &nbsp; ☐ 3 &nbsp; ☐ 4 &nbsp; ☐ 5 &nbsp; ☐ 6</span></div><div class="rp">pamiątek razem: ......</div><div class="rl"></div></div>'
         page('rok', 'Pamiętnik', 'rok ............ w Dolinie', col, deck, tb, name='pamietnik', cols=1, maxf=11, cls='story pam')
 
+
+games(lambda x: x[4] != 'a')
+MUM = PAGES
+
 # karty pomocy
 def card(deck, col, t, h): return '<div class="card d%s" style="--c:%s"><h4>%s</h4><div class="fit" style="column-count:1" data-bal="0" data-max="12.5" data-min="6" data-name="karta %s">%s</div></div>' % (deck, col, esc(t), esc(t), h)
 def ul(*xs): return '<ul>' + ''.join('<li>%s</li>' % re.sub(r'^([^:<]{1,34}):', r'<b>\1:</b>', esc(x)) for x in xs) + '</ul>'
@@ -133,18 +140,29 @@ C.append(card('a', '#3f4580', 'Wspólny sen', '<ul><li><b>Scena:</b> lewę bierz
 C.append(card('r', '#2f7a8a', 'List: próba', ul('Do koloru, jeśli masz. Pobija tylko wyższa w kolorze. As najwyższy', 'Nikt / jeden / dwoje: czytaj numer', '3-4 os: próba o 1 wyższa', 'Zgaś światło: odłóż monetę (na początku cztery)', 'Włóczykij, raz: wynik jeden. Ryjek, raz: po wyniku nikt zagrajcie inne', '♥ rozmowa, ♦ spryt, ♣ las i ręce, ♠ odwaga')))
 for t_ in ('Melodia: runda i czyny', 'Melodia: zagrożenia', 'Gabinet snów: symbole', 'Słońce wraca: tura', 'Zielnik: towarzysze', 'Wyspy: jak gra Morze'):  # drugie egzemplarze
     C.append(next(c for c in C if '<h4>%s</h4>' % t_ in c))
-first_help = len(PAGES) + 1
+PAGES = []
 for i in range(0, len(C), 8):
     n = len(PAGES) + 1
-    PAGES.append('<section class="page cards" id="p%d"><div class="grid">%s</div><footer><span>Karty pomocy: wyciąć, można zalaminować. Komplet postaci do Melodii i po karcie do każdej gry; na trzeciej stronie drugie egzemplarze najpotrzebniejszych.</span><span>%d</span></footer></section>' % (n, ''.join(C[i:i + 8]), n))
+    PAGES.append('<section class="page cards" id="p%d"><div class="grid">%s</div><footer><span>Karty pomocy: wyciąć, można zalaminować. Komplet postaci do Melodii i po karcie do każdej gry; na trzeciej stronie drugie egzemplarze najpotrzebniejszych. Zasady: muminki.pdf i allin.pdf.</span><span>%d</span></footer></section>' % (n, ''.join(C[i:i + 8]), n))
+
+POM = PAGES
+# All In: strona o kartach ze spisem, potem gry
+PAGES = ['ALLIN']
+games(lambda x: x[4] == 'a')
+AL = PAGES
+lst = ''.join('<tr><td><a href="#p%d" style="color:%s">%s</a><small>%s</small></td><td>%s os</td><td>%s</td><td>%s</td><td>%s</td><td class="n">%d</td></tr>' % (NR[x[0]], x[9], esc(x[2]), esc(x[3]), x[5], x[6], x[7], '●' * x[8] + '○' * (3 - x[8]), NR[x[0]]) for x in GRY_ if x[4] == 'a')
+PAGES = []
+page('gabinet', 'All In: Predictions', 'trzy gry wspólne na talię z symbolami', '#6d5a9c', 'a', '<div class="cover"><table>%s</table></div><div class="deck da"><h3>Co jest na kartach</h3>%s</div>' % (lst, allin()), name='allin', cols=1, maxf=12.5)
+AL[0] = PAGES[0]
+PAGES = MUM
 
 # okladka
 def toc_row(x): return '<tr><td><a href="#p%d" style="color:%s">%s</a><small>%s</small></td><td>%s os</td><td>%s</td><td>%s</td><td>%s</td><td class="n">%d</td></tr>' % (NR[x[0]], x[9], esc(x[2]), esc(x[3]), x[5], x[6], x[7], '●' * x[8] + '○' * (3 - x[8]), NR[x[0]])
 grp = [('f', 'Talia fioletowa'), ('r', 'Talia z roślinami'), ('o', 'Obie talie'), ('a', 'All In: Predictions')]
-t = ''.join('<tr class="g"><th colspan="6">%s</th></tr>%s' % (n, ''.join(toc_row(x) for x in GRY_ if x[4] == d)) for d, n in grp)
+t = ''.join('<tr class="g"><th colspan="6">%s</th></tr>%s' % (n, ''.join(toc_row(x) for x in GRY_ if x[4] == d)) for d, n in grp if d != 'a')
 PAGES[0] = '''<section class="page cover" id="p1" style="--c:#5d8f58"><div class="big">%s<div class="tt"><h1>Gry z Doliny</h1><em>we dwoje, po tej samej stronie stołu</em></div></div>
-<table>%s<tr class="g"><th colspan="6">Dodatki</th></tr><tr><td><a href="#p2">Co jest na kartach</a></td><td></td><td></td><td></td><td></td><td class="n">2</td></tr><tr><td><a>Karty pomocy do wycięcia</a></td><td></td><td></td><td></td><td></td><td class="n">%d</td></tr></table>
-<p class="od">Od czego zacząć: Randki w Dolinie. Na lekko: Kapelusz Czarodzieja. Na zimowy wieczór: Słońce wraca. Na długi: List w butelce. Gdy chce się kombinować: Melodia Włóczykija. Kółka mówią, ile trzeba myśleć. Wszystkie gry są wspólne: wygrywa się albo przegrywa razem.</p></section>''' % (cover_scene(), t, first_help)
+<table>%s<tr class="g"><th colspan="6">Dodatki</th></tr><tr><td><a href="#p2">Co jest na kartach</a></td><td></td><td></td><td></td><td></td><td class="n">2</td></tr></table>
+<p class="od">Od czego zacząć: Randki w Dolinie. Na lekko: Kapelusz Czarodzieja. Na zimowy wieczór: Słońce wraca. Na długi: List w butelce. Gdy chce się kombinować: Melodia Włóczykija. Kółka mówią, ile trzeba myśleć. Wszystkie gry są wspólne: wygrywa się albo przegrywa razem.</p></section>''' % (cover_scene(), t)
 
 CSS = '''@import url("https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Alegreya:ital,wght@0,400;0,700;1,400&display=swap");
 @page{size:A4;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -172,6 +190,8 @@ i{font-style:normal;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
 .cards{padding:6mm 8mm 4mm}.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);min-height:0}
 .card{border:.5pt dashed #999;padding:3mm 4mm 2mm;display:flex;flex-direction:column;min-height:0;overflow:hidden}.card h4{font-family:"Amatic SC",cursive;font-size:19pt;line-height:1;margin:0 0 1mm;color:#fff;background:var(--c);border-radius:2mm;padding:.5mm 3mm .8mm}.card .fit{margin:0;column-rule:none}
 .ico{width:1.35em;height:1.35em;vertical-align:-.3em}.ic{list-style:none;padding-left:.2em}.lines div{border-bottom:.5pt solid #bbb;height:6mm}'''
-html_text = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Gry z Doliny</title><style>%s</style></head><body>%s%s</body></html>' % (CSS, '\n'.join(PAGES), FIT_JS)
+def doc(title, P): return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s%s</body></html>' % (title, CSS, chr(10).join(P), FIT_JS)
 if __name__ == '__main__':
-    render(html_text, 'muminki')
+    render(doc('Gry z Doliny', MUM), 'muminki')
+    render(doc('All In: Predictions', AL), 'allin')
+    render(doc('Karty pomocy', POM), 'pomoce')

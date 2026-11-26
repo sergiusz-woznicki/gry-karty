@@ -13,14 +13,14 @@ Przygotowanie
 Tura
 
  1. Zagraj 0, 1 albo 2 karty.
-    Drewno: połóż liczbę na ognisku swojego koloru, wyżej niż wierzchnia. Puste ognisko przyjmie każdą.
+    Drewno: połóż liczbę na ognisku jej koloru, wyższą niż wierzchnia. Puste ognisko przyjmie każdą.
     As (przytuleni): połóż obok dowolnego palącego się ogniska, jeden na ognisko. Ogrzeje je raz.
  2. Budzenie, od razu, gdy w ognisku jest dość kart: Mała Mi 2, Panna Migotka 3, Muminek 4. Tyle zdejmij z wierzchu na odrzucone; śpiący wstaje i idzie przed was.
  3. Wolno odrzucić jedną kartę, której nie da się już nigdzie dołożyć. Dobierz do 5 (solo 6).
  4. Zima: odkryj kartę z talii.
-    Ognisko tego koloru ma wyższy wierzch: nic, karta na odrzucone.
-    Niższy albo ogniska nie ma: przepada as, jeśli leży obok. Jeśli nie leży: wierzchnie drewno na odrzucone, a gdy nie ma i drewna, przybywa zaspa (zapałka albo moneta).
-    As albo kolor, w którym Muminek już wstał: nic.
+    Ognisko jej koloru ma wierzch wyższy niż ona: nic, karta na odrzucone.
+    Niższy albo ogniska nie ma: przepada as leżący obok tego ogniska. Nie ma asa: wierzchnie drewno na odrzucone. Nie ma też drewna: przybywa zaspa (zapałka albo moneta).
+    Zima odkryła asa albo kartę koloru, w którym Muminek już wstał: nic.
 
 Jokery (gdy się odkryją; potem na odrzucone. Przy dobieraniu dobierz następną kartę; odkryty przez zimę zastępuje jej ruch)
 

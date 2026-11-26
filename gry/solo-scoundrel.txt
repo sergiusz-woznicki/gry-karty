@@ -4,7 +4,7 @@ Wg https://rulespal.com/scoundrel/rulebook
 
 
  * Trefle i piki: potwory (A 14, K 13 ...). Karo 2-10: broń. Kier 2-10: mikstury. Życie 20.
- * Pokój: odkryj do 4 kart. Wolno pominąć pokój (cztery na spód talii), ale nie dwa razy z rzędu.
+ * Pokój: dołóż odkryte karty z talii, aż leżą 4 (z tą, która została z poprzedniego). Wolno pominąć pokój (cztery na spód talii), ale nie dwa razy z rzędu.
  * Zmierz się z trzema z czterech kart, po kolei; czwarta zostaje na następny pokój.
    Broń: bierzesz, stara wraz z zabitymi na niej odpada.
    Mikstura: +wartość, do 20; jedna na turę, druga przepada.

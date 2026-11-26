@@ -7,8 +7,8 @@ W skrócie: każdy kolor żywi następny. ♣ las, potem ♦ złoto, ♥ ludzie,
 Runda (cztery)
 
  1. Draft: 2 os 7 kart, 3 os 6, 4 os 5. Bierzesz jedną, resztę w lewo (rundy II i IV w prawo).
- 2. Każdą wziętą kartę albo zacznij budować (połóż przed sobą), albo przerób: odrzuć i weź monetę jej koloru. Kładziesz ją od razu na budowie, która takiej potrzebuje; inaczej przepada.
- 3. Produkcja po kolei ♣ ♦ ♥ ♠, wszyscy razem: za każdą ukończoną kartę tego koloru jedna moneta, obojętnie jaka liczba. Do tego trzy darmowe ♣. Monety od razu na budowy, reszta przepada.
+ 2. Każdą wziętą kartę albo zacznij budować (połóż przed sobą), albo przerób: odrzuć i weź monetę jej koloru. Monetę kładziesz od razu na swojej budowie, która takiej potrzebuje; inaczej przepada.
+ 3. Produkcja po kolei ♣ ♦ ♥ ♠, wszyscy razem: za każdą ukończoną kartę tego koloru jedna moneta, obojętnie jaka liczba. Do tego każdy dostaje trzy darmowe ♣. Monety od razu na budowy, reszta przepada.
 
 Budowa
 

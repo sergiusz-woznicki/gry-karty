@@ -12,8 +12,8 @@ Przygotowanie
 Tura: jedna rzecz
 
  * Posiłki: połóż kartę z ręki zakrytą na pustym polu swojego rzędu.
- * Ruch: przesuń swój oddział o jedno pole (bokiem) na puste.
- * Atak: na oddział wroga obok. Odkryjcie oba. Wyższy zostaje na swoim polu, niższy wypada, równe oba. As (=1) bije figury, z resztą przegrywa. Odkryte zostają odkryte.
+ * Ruch: przesuń swój oddział o jedno pole w dowolną stronę, nie po skosie, na puste.
+ * Atak: na oddział wroga na sąsiednim polu (nie po skosie). Odkryjcie oba. Wyższy zostaje na swoim polu, niższy wypada; równe wypadają oba. As (=1) bije figury, z resztą przegrywa. Odkryte zostają odkryte.
 
 Wygrana: na początku swojej tury masz trzy z czterech celów. Pat, bo nikt nie chce ruszyć: wygrywa, kto ma więcej celów.
 

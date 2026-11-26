@@ -46,6 +46,7 @@ g('tt-ninety-nine', 'Ninety-Nine', '1-4', '36', 2, 'K S* C*', 'LEW ZAP', 0, 'K',
 g('tt-oh-hell', 'Oh Hell i Wizard', '1-7', '52-60', 2, 'K S C+', 'LEW ZAP', 0, 'K', 'N8S')
 g('tt-500', '500', '2-5', '43', 2, 'K S+ C+', 'LEW LIC DZI', 0, 'K', 'D')
 g('tt-skat', 'Skat', '3', '32', 2, 'K S+', 'LEW LIC DZI OCZ', 0, 'K', '')
+g('tt-tysiac', 'Tysiąc', '3-4', '24', 3, 'K', 'LEW LIC UKŁ DZI OCZ', 0, 'K', 'N')
 g('wsp-tichu', 'Tichu', '3-4', '56', 3, 'K', 'WSP MOC', 0, 'K', 'N')
 g('uk-kanasta', 'Kanasta', '2-4', '108', 2, 'K S+ C+', 'UKŁ DOB', 0, 'K', 'N')
 g('tt-honeymoon-bridge', 'Brydż na dwoje', '2', '52', 2, 'K', 'LEW LIC DZI DOB', 0, 'D', '')
@@ -102,10 +103,10 @@ def body_of(x):
         d = {int(secs[i]): (secs[i + 1], secs[i + 2]) for i in range(1, len(secs), 3)}
         meta = ''
         if x['f'] == 'tt-polbrydz':
-            meta = 'Figura = J Q K A; K = liczba lew w kontrakcie; "strona" = gracz, para, drużyna lub automa.' if x['parts'] == (1,) else 'Punktacja i reguły bazowe: strona %d.' % FIRST
-            if x['parts'] == (3,): meta = 'Punktacja: strona %d. Automa z kolumnami: strona %d.' % (FIRST, FIRST + 1)
+            meta = 'Figura = J Q K A; K = liczba lew w kontrakcie; "strona" = gracz, para, drużyna lub automa.' if x['parts'] == (1,) else 'Punktacja i reguły bazowe: strona %d.' % G[0]['s']
+            if x['parts'] == (3,): meta = 'Punktacja: strona %d. Automa z kolumnami: strona %d.' % (G[0]['s'], G[1]['s'])
         else:
-            meta = 'Wszystko, o czym tu nie mowa, jak w półbrydżu (od strony %d). Resztki: talia do gry ma 32 karty (7-A), więc 2-6 leżą odłogiem. Tu się przydają: na szczeble i zapowiedzi.' % FIRST
+            meta = 'Wszystko, o czym tu nie mowa, jak w półbrydżu (od strony %d). Resztki: talia do gry ma 32 karty (7-A), więc 2-6 leżą odłogiem. Tu się przydają: na szczeble i zapowiedzi.' % G[0]['s']
         parts = x['parts']
         if len(parts) == 1: b = d[parts[0]][1].strip('\n')
         else: b = '\n\n'.join('====\n%d. %s\n====\n\n%s' % (k, d[k][0], d[k][1].strip('\n')) for k in parts)
@@ -118,20 +119,16 @@ def body_of(x):
     return meta, '\n'.join(rest)
 
 
-stats = []
 def page_game(x):
     meta, b = body_of(x)
     b, st = split_stats(b)
-    if not x['parts'] or x['parts'] in ((1,), (1, 2)):
-        if x['parts']: _, st = split_stats(read(x['f']))
-        if st: stats.append((x, st))
     ml = meta if isinstance(meta, str) else ' '.join(meta)
     ml = re.sub(r'\s*Wersja tematyczna \(Muminki[^\n]*?\.txt', '', ml)
     # odnosniki do plikow -> strony
     pg = {}
     for y in G: pg.setdefault(y['f'], y['s'])
     def lk(t):
-        t = re.sub(r'\[?([a-z]+-[A-Za-z0-9-]+)\.txt\]?(, sekcja \d| \(sekcja \d\))?', lambda m: ('s. %d' % (pg[m[1]] + (int(m[2].strip(' ,()').split()[-1]) - 1 if m[2] and m[1] == 'tt-polbrydz' else 0))) if m[1] in pg else m[0], t)
+        t = re.sub(r'\[?([a-z]+-[A-Za-z0-9-]+)\.txt\]?(, sekcja \d| \(sekcja \d\))?', lambda m: ('s. %d' % (next(y['s'] for y in G if y['f'] == 'tt-polbrydz' and y['parts'] == (int(m[2].strip(' ,()').split()[-1]),)) if m[2] and m[1] == 'tt-polbrydz' else pg[m[1]])) if m[1] in pg else m[0], t)
         return t
     b = lk(b); ml = lk(ml)
     kn = [k for k in KAT if k[0] == x['kat']][0]
@@ -149,7 +146,7 @@ def toc():
                 h.append('<tr><td class="n"><a href="#p%d">%s</a></td><td>%s</td><td>%sk</td><td>%s</td><td>%s</td><td class="m">%s</td><td>%s</td><td class="ok">%s</td><td class="s">%d</td></tr>' % (x['s'], esc(x['t']), x['os'], x['k'], CZAS[x['cz']], ' '.join(x['tr']), me, '✿' if x['kl'] else '', ('+' + x['ok']) if x['ok'] else '', x['s']))
         h.append('</table></div>')
     leg = '''<div class="leg"><b>Symbole.</b> Osoby, talia (k = kart), czas: ◔ do 15 min, ◑ 15-40, ● dłużej. <b>K</b> kompetytywnie, <b>S</b> solo, <b>C</b> koop; * tryb dopisany i symulowany, + dopisany, niesprawdzony. ✿ klimat. Okazje po plusie: ''' + ', '.join('<b>%s</b> %s' % (a, b) for a, b in OKA.items()) + '.<br><b>Mechaniki.</b> ' + ', '.join('<b>%s</b> %s' % (a, b) for a, b in MECH.items()) + '.</div>'
-    return '<section class="page" id="spis"><header><div class="t">GRY NA ZWYKŁE KARTY</div><div class="kat">spis</div><div class="k">Indeksy: strony 2-3. Skąd liczby (symulacje): od strony %d. Gry na talie muminkowe i All In są w osobnym zbiorze.</div><div class="nr">1</div></header>%s<div class="fit toc" data-max="9.5" data-name="spis">%s</div></section>' % (NP, leg, '\n'.join(h))
+    return '<section class="page" id="spis"><header><div class="t">GRY NA ZWYKŁE KARTY</div><div class="kat">spis</div><div class="k">Indeksy: strony 2-3, alfabetyczny na końcu (s. %d). Gry na talie muminkowe i All In są w osobnym zbiorze.</div><div class="nr">1</div></header>%s<div class="fit toc" data-max="9.5" data-name="spis">%s</div></section>' % (NP, leg, '\n'.join(h))
 
 
 def ref(xs):
@@ -174,22 +171,27 @@ def idx():
     sec(B, 'KLIMAT', [('✿ z klimatem', [x for x in G if x['kl']])])
     sec(B, 'CZAS', [('◔ do 15 min', [x for x in G if x['cz'] == 1]), ('● długie', [x for x in G if x['cz'] == 3])])
     def dk(x): return x['k']
-    sec(B, 'TALIA', [('20-32 karty', [x for x in G if x['k'] in ('20', '32', '26', '32-40', '2×13')]), ('36-48', [x for x in G if x['k'] in ('36', '40', '43', '44', '40-52', '48-64')]), ('z jokerami', [x for x in G if x['k'] in ('54', '56', '108', '20-54', '52-60')]), ('dwie talie', [x for x in G if x['k'] in ('2×52', '52-104', '108', '80', '48-64')])])
+    sec(B, 'TALIA', [('20-32 karty', [x for x in G if x['k'] in ('20', '24', '32', '26', '32-40', '2×13')]), ('36-48', [x for x in G if x['k'] in ('36', '40', '43', '44', '40-52', '48-64')]), ('z jokerami', [x for x in G if x['k'] in ('54', '56', '108', '20-54', '52-60')]), ('dwie talie', [x for x in G if x['k'] in ('2×52', '52-104', '108', '80', '48-64')])])
     out = ''
     for n, L, t in ((2, A, 'INDEKS: OKAZJE, GRACZE, TRYB'), (3, B, 'INDEKS: MECHANIKI, KLIMAT, CZAS, TALIA')):
         out += '<section class="page"><header><div class="t">%s</div><div class="kat"></div><div class="k">Liczba przy nazwie to strona.</div><div class="nr">%d</div></header><div class="fit idx" data-max="10" data-name="indeks%d">%s</div></section>' % (t, n, n, ''.join(L))
     return out
 
 
-def appendix():
-    # skad te liczby: male, kilka stron
-    chunks, cur, size = [], [], 0
-    for x, st in stats:
-        h = '<h3>%s (s. %d)</h3>%s' % (esc(x['t']).split(':')[0] if x['parts'] else esc(x['t']), x['s'], to_html(st))
-        if size + len(st) > 8800 and cur: chunks.append(cur); cur, size = [], 0
-        cur.append(h); size += len(st) + 120
-    chunks.append(cur)
-    return ''.join('<section class="page"><header><div class="t">SKĄD TE LICZBY</div><div class="kat">dodatek</div><div class="k">Symulacje. Przy stole niepotrzebne.</div><div class="nr">%d</div></header><div class="fit" data-max="9.5" data-name="liczby%d">%s</div></section>' % (NP + i, i + 1, ''.join(c)) for i, c in enumerate(chunks))
+PL = 'aąbcćdeęfghijklłmnńoóprsśtuvwxyzźż'
+def plkey(t):
+    return [PL.index(c) if c in PL else ord(c) for c in t.lower()]
+
+
+def alpha():
+    xs = sorted(G, key=lambda x: plkey(x['t']))
+    rows, last = [], ''
+    for x in xs:
+        l = x['t'][0].upper()
+        if not l.isalpha(): l = '#'
+        if l != last: rows.append('<h2>%s</h2>' % l); last = l
+        rows.append('<p><a href="#p%d"><b>%s</b></a> <span class="ok">%s os · %s · %s</span> <span class="pg">%d</span></p>' % (x['s'], esc(x['t']), x['os'], CZAS[x['cz']], ' '.join(x['tr']), x['s']))
+    return '<section class="page" id="alfa"><header><div class="t">INDEKS ALFABETYCZNY</div><div class="kat"></div><div class="k">Liczba po prawej to strona.</div><div class="nr">%d</div></header><div class="fit idx alfa" data-max="10.5" data-name="alfa">%s</div></section>' % (NP, ''.join(rows))
 
 
 CSS = '''@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#000;line-height:1.28}
@@ -203,8 +205,8 @@ h3{font-size:1em;margin:.65em 0 .15em;break-after:avoid}h3 span{font-weight:400}
 i{font-style:normal}.skrot{font-style:italic}a{color:inherit;text-decoration:none}
 .toc{column-count:1;line-height:1.14}.ct{break-inside:avoid}.toc table{border-collapse:collapse;width:100%;table-layout:fixed}.toc td{padding:.03em .22em;vertical-align:top;white-space:nowrap;border-bottom:.3pt dotted #bbb}.toc td.n{font-weight:600;white-space:normal}.toc td.m{white-space:normal}.toc td.s{text-align:right;font-weight:700}
 .leg{font-size:7.6pt;line-height:1.25;margin-bottom:1.5mm;border-bottom:.5pt solid #999;padding-bottom:1mm}
-.idx p{margin:.25em 0 .35em}.idx p b:first-child{display:inline-block;margin-right:.3em}'''
+.idx p{margin:.25em 0 .35em}.idx p b:first-child{display:inline-block;margin-right:.3em}.alfa h2{margin:.4em 0 .1em;break-after:avoid}.alfa p{margin:.08em 0;display:flex;gap:.4em}.alfa .ok{flex:1;font-size:.8em;align-self:center}.alfa .pg{font-weight:700}'''
 pages = [page_game(x) for x in G]
-html_text = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Gry na zwykłe karty</title><style>%s</style></head><body>%s%s%s%s%s</body></html>' % (CSS, toc(), idx(), ''.join(pages), appendix(), FIT_JS)
+html_text = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Gry na zwykłe karty</title><style>%s</style></head><body>%s%s%s%s%s</body></html>' % (CSS, toc(), idx(), ''.join(pages), alpha(), FIT_JS)
 if __name__ == '__main__':
     render(html_text, 'gry-zwykle-karty')

@@ -10,7 +10,7 @@ Zasady
  * Układy na ręce: 3-4 takie same; ciągi 3+ w kolorze (as tylko niski). Nie wykłada się w trakcie.
  * Pukanie: po dobraniu, odrzucając zakrytą, gdy luźne karty są warte najwyżej 10 (figury 10, as 1, reszta wartość). Przeciwnik wykłada swoje układy i dokłada luźne do twoich (nie po ginie).
  * Gin: zero luźnych; premia 20.
- * Punkty: różnica luźnych; gdy ty nie masz mniej - przeciwnik dostaje różnicę + 10. Do 100.
+ * Punkty: pukający dostaje różnicę wartości luźnych (po dołożeniu). Gdy przeciwnik ma tyle samo albo mniej: to on dostaje różnicę + 10. Do 100.
  * Stos zszedł do 2 kart bez pukania: rozdanie nieważne.
 
 Bez oczek (pomysł): pukasz, mając najwyżej 2 luźne karty. Wynik: różnica liczby luźnych; gin +3; przegrane pukanie: przeciwnik 2 + różnica. Do 15.

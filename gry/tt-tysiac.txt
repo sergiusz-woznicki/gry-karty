@@ -1,0 +1,67 @@
+TYSIĄC
+3 os (4 os: rozdający pauzuje), talia 24 (9-A), ok. 30 rozdań, 60-90 min. Lewowa z licytacją i meldunkami. Klasyka polska w wersji podstawowej (bez beczki, bomb i innych dodatków), sprawdzona symulatorem. Niżej wersja bez liczenia oczek.
+
+W skrócie: kto zalicytuje najwięcej, bierze musik i musi tyle zebrać. Meldunek (król z damą) daje dużo punktów i zmienia atu.
+
+
+Karty
+
+ * Starszeństwo i oczka: A 11, 10 10, K 4, Q 3, J 2, 9 0. Razem 120.
+ * Meldunek: K i Q jednego koloru. ♠ 40, ♣ 60, ♦ 80, ♥ 100.
+
+Rozdanie i licytacja
+
+ * Po 7 kart, 3 zakryte to musik.
+ * Pierwszy po rozdającym musi powiedzieć 100. Dalej po kolei: o 10 więcej albo pas; pas jest ostateczny. Powyżej 120 wolno tylko z meldunkiem na ręce (nie pokazujesz go).
+ * Kto powiedział ostatni, rozgrywa. Odkrywa musik (wszyscy widzą), bierze go i oddaje po jednej karcie zakrytej każdemu przeciwnikowi. Teraz wszyscy mają po 8. Wolno mu jeszcze podwyższyć kontrakt.
+
+Rozgrywka
+
+ * Wychodzi rozgrywający. Na początku nie ma atu.
+ * Do koloru i wyżej niż najwyższa karta tego koloru w lewie, jeśli możesz (chyba że lewa jest już przebita atutem). Nie masz koloru: atu (wyżej niż leżące atu, jeśli możesz). Nie masz i atu: dowolna.
+ * Meldunek: tylko wychodząc, nie w pierwszej lewie rozdania i mając już wziętą lewę. Wychodzisz K albo Q, mówisz "meldunek" i pokazujesz drugą. Punkty są twoje, a ten kolor jest atu od tej lewy, aż do następnego meldunku.
+ * Kto wziął lewę, wychodzi.
+
+Punkty
+
+ * Każdy liczy oczka ze swoich lew i swoje meldunki.
+ * Rozgrywający: ma co najmniej kontrakt: + kontrakt. Mniej: - kontrakt.
+ * Obrońcy: tyle, ile zebrali, zaokrąglone do 10.
+ * Kto pierwszy przekroczy 1000, wygrywa (przekroczy kilku: najwięcej).
+
+
+Bez oczek (jak w półbrydżu: bez arytmetyki)
+
+ * Liczą się tylko pełne karty: A i 10 w twoich lewach, po 1 (razem 8). Meldunki: ♠ 3, ♣ 4, ♦ 5, ♥ 7.
+ * Licytacja od 7, o 1. Powyżej 8 tylko z meldunkiem na ręce.
+ * Rozgrywający ± kontrakt, obrońcy swoje. Do 60.
+ * Reszta bez zmian. Liczysz na palcach: ile asów i dziesiątek wziąłem, plus meldunek.
+
+
+Meldunek: pokazać czy nie?
+
+ * Meldując, zdradzasz drugą kartę pary i oddajesz wyjście w króla albo damę. Symulator nie widzi tu kosztu: obrona, która wie o drugiej karcie, gra tak samo skutecznie jak taka, która nie wie. Meldunek jest wart kilkadziesiąt oczek, wiedza o jednej karcie prawie nic.
+ * Prawdziwe pytania są dwa: ile zalicytować z meldunkiem w ręce i kiedy meldować. Wcześnie: atu zmienia się, póki ty masz jego długość, a przeciwnicy jeszcze nie wiedzą, czego się pozbywać.
+ * Gra, w której pokazanie naprawdę kosztuje: Pikieta (mix-pikieta.txt): tam deklaracje ujawniają całe układy i bywa, że lepiej zamilczeć.
+
+
+Podpowiedzi
+
+ * Wycena przed musikiem (ile rozgrywający zbierze, oczka + meldunki): -50, za każdego asa 26, za dziesiątkę 8, za każdą kartę najdłuższego koloru 10, meldunek prawie w całości. Licytuj do wyceny minus 15; błąd wyceny ok. 35.
+   Bez oczek: -3, as 2, dziesiątka pół, karta najdłuższego koloru 2/3, meldunek prawie cały; licytuj do wyceny minus 1.
+ * Musik daje średnio mniej, niż się wydaje. Przymusowe 100 bez meldunku zwykle wpada; to normalne.
+ * Obrońcy: dorzucajcie sobie pełne (A, 10), gdy lewa partnera jest pewna. Króla i damę z pary trzymaj, póki możesz zameldować.
+ * Asy pierwsze, dziesiątki dopiero po swoim asie.
+
+
+Inne tryby
+
+ * 4 os: rozdający nie dostaje kart; reszta bez zmian.
+ * 2 os, solo, koop: nie ma. Gra stoi na licytacji i musiku przeciw dwóm osobnym przeciwnikom.
+
+
+Skąd te liczby (sim/tysiac.js; gracz mocny liczy rozgrywkę Monte Carlo i licytuje z wyceny, średni gra regułami albo licytuje bez marginesu)
+
+ * Mocny z dwoma średnimi wygrywa partię do 1000 w 92% (73%, gdy średni grają dobrze, a tylko licytują za wysoko; 71%, gdy licytują dobrze, a grają regułami). Los rozdania: związek siły ręki z wynikiem 0,32 (półbrydż 0,36-0,42). W długiej partii decyduje gracz.
+ * Bez oczek: 84% i 70%, związek 0,36, ok. 24 rozdania. Gra zostaje ta sama.
+ * Meldunek (1500 rozdań): kontrakt wykonany 36%, gdy obrona wie o drugiej karcie, 36%, gdy nie wie; meldując dopiero przy czterech kartach 30%; bez meldunków 1%.

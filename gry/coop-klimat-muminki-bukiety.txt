@@ -14,7 +14,7 @@ Zasady
 
 Koniec
 
- * Wygrana od razu, gdy na stole leży wszystkie osiem roślin (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣), każda w innym układzie.
+ * Wygrana od razu, gdy na stole leży wszystkich osiem roślin (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣), każda w innym układzie.
  * Przegrana, gdy ktoś po swojej turze ma więcej kart niż limit. 2 os 14 / 13 / 12 (łatwy / normalny / trudny), 3 os 13 / 12 / 11, solo 17 / 15 / 13.
  * Ocena: ile kart zostało w talii. 0: ładnie. 1-4: pięknie. Od 5: Mamusia kładzie torebkę i patrzy.
 

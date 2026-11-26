@@ -20,7 +20,7 @@ Wizyta
  2. Debata: odkryj wierzch talii (mówi władca), odpowiedz kartą z ręki. Obowiązek koloru. Bierzesz lewę starszą kartą w kolorze albo atutem na nie-atu. Twoja karta z wygranej debaty idzie na stos wygranych, wszystko inne na odrzucone.
  3. Grasz do wyczerpania ręki.
 
- * Wygrane = numer królestwa: władca jest twój (połóż pod doradcami).
+ * Wygranych debat dokładnie tyle, ile numer królestwa: władca jest twój (połóż pod doradcami).
  * Inaczej: koniec gry.
  * Po wizycie wszystko (wygrane, odrzucone, talia) przetasuj, doradców odkryj.
  * Talia się skończyła w trakcie: przetasuj odrzucone.

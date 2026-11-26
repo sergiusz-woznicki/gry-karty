@@ -6,18 +6,18 @@ W skrócie: czytacie na głos i wybieracie drogę. Każda próba to jedna lewa p
 
 Zasady
 
- * Potasujcie 52 karty. Każdy dostaje 9 (3 os 8, 4 os 7) i na całą podróż nic nie dobiera. Solo: dwie ręce, obie widać. Jokery odkryte obok.
+ * Potasujcie 52 karty. Każdy dostaje 9 (3 os 8, 4 os 7) i na całą podróż nic nie dobiera. Solo: dwie ręce, obie widać. Jokery (Włóczykij i Ryjek) połóżcie odkryte obok: to dwie jednorazowe pomoce, niżej.
  * Światła: cztery monety. To lampa, która na was czeka.
- * Próba ♥8: historia zagrała ósemkę kier. Każdy po kolei dokłada jedną kartę, do koloru, jeśli ma. Pobija każda wyższa kierowa, inny kolor nie bije nigdy. As najwyższy. Zaczyna za każdym razem kto inny, po kolei.
- * Wynik: nikt, jeden albo dwoje (3-4 os: dwoje lub więcej). Czytajcie wskazany numer.
+ * Próba to lewa przeciw karcie z tekstu. Np. "Próba: ♥8": historia zagrała ósemkę kier. Każdy po kolei dokłada jedną kartę z ręki, do koloru, jeśli ma. Pobija ją każda wyższa kierowa, inny kolor nie bije nigdy. As najwyższy. Zaczyna za każdym razem kto inny, po kolei.
+ * Wynik: ile kart pobiło kartę próby: nikt, jeden albo dwoje (3-4 os: dwoje lub więcej). Czytajcie numer podany przy wyniku.
  * 3 i 4 os: próba jest o 1 wyższa (♥8 to ♥9, 10 to J).
  * Zagrane karty odpadają. Kto nie ma już kart, pomaga dobrym słowem.
- * O kartach cisza, o wyborach rozmawiajcie do woli. Kolor przy wyborze mówi, jaka będzie próba.
+ * O kartach cisza, o wyborach rozmawiajcie do woli. Karta w nawiasie przy wyborze to zapowiedź: taka próba czeka w paragrafie, do którego prowadzi. Gracie ją dopiero tam. Wybór bez nawiasu: bez próby.
    ♥ serce i rozmowa, ♦ spryt, ♣ las i praca rąk, ♠ odwaga i ciemność.
- * Zapisz: słowo wielkimi literami na kartkę. Próba ♣J (LINA ♣7): kto ma linę, ma łatwiej. Pasuje kilka słów: wybieracie.
+ * "Zapisz": słowo wielkimi literami na kartkę. Słowo w nawiasie próby ją zmienia: "♣J (LINA ♣7)" znaczy: macie zapisaną LINĘ, gracie przeciw ♣7, inaczej przeciw ♣J. Pasuje kilka słów: najniższa z prób. Słowo, które próbę podnosi (BALAST, GŁÓD), działa tylko wtedy, gdy żadne inne jej nie obniża.
  * Zgaś światło: odłóż monetę. Nie ma już żadnej: idźcie dalej, historia też to zna.
- * Włóczykij (raz): po próbie czytajcie wynik "jeden", jakkolwiek wyszło.
- * Ryjek (raz): wynik "nikt" nieważny, weźcie karty z powrotem i zagrajcie inne.
+ * Włóczykij (raz na podróż): po próbie czytajcie wynik "jeden", jakkolwiek wyszło.
+ * Ryjek (raz na podróż): wynik "nikt" nieważny, weźcie karty z powrotem na ręce i zagrajcie próbę jeszcze raz, innymi kartami.
  * Kto chce, gra kimś: K to Muminek, Q Panna Migotka, J Tatuś, A Mała Mi. Próbę pobiła figura: niech jej właściciel powie jednym zdaniem, jak to zrobił.
 
 
@@ -253,15 +253,15 @@ Próba ostatnia: ♥J (KONFITURY ♥9, GŁÓD ♥Q). Jeden albo dwoje: zapalcie 
 64. Lampa paliła się jasno. Wlaliście do niej wszystko, co się dało, nawet olejek od Mamusi na kaszel, i zaczęła pachnieć domem.
 - Wie pan - powiedziała Panna Migotka - przywieźlibyśmy więcej oliwy, gdyby pan napisał, że jej brak.
 - Oliwy? - zdziwił się Kaganek. - Nie. Oliwa się zawsze jakoś znajdzie. Ja tylko chciałem, żeby było komu powiedzieć dobranoc.
-Więc mówiliście dobranoc po kolei, wszyscy wszystkim, i nikt nie poszedł spać aż do rana. Koniec. Macie BUKĘ: 67. KONFITURY i nie ma BUKI: 68.
+Więc mówiliście dobranoc po kolei, wszyscy wszystkim, i nikt nie poszedł spać aż do rana. Koniec, chyba że macie BUKĘ: 67, albo KONFITURY i nie ma BUKI: 68.
 
 65. Światło było już nie większe od paznokcia. Pochyliliście się nad nim ze wszystkich stron, żeby nie wiało, i tak zostaliście, głowa przy głowie.
 - Z bliska ono wystarcza - zauważył Kaganek ze zdziwieniem. - Zawsze patrzyłem, czy widać je z daleka.
-Nad ranem zgasło, ale wtedy świeciło już słońce i nikt nie zauważył kiedy. Koniec. Macie BUKĘ: 67. KONFITURY i nie ma BUKI: 68.
+Nad ranem zgasło, ale wtedy świeciło już słońce i nikt nie zauważył kiedy. Koniec, chyba że macie BUKĘ: 67, albo KONFITURY i nie ma BUKI: 68.
 
 66. Lampa zgasła, kiedy staliście w drzwiach. Zrobiło się zupełnie cicho.
 - Nic nie szkodzi - powiedział po chwili Kaganek. - Paliła się po to, żebyście trafili.
-Znaleźliście się po głosie. Opowiadaliście w ciemności o Dolinie, o formularzu i o tym, co kto myślał we mgle. A potem zaczęło świtać i okazało się, że Kaganek jest niebieski. Nikt tego wcześniej nie mógł wiedzieć, nawet on. Koniec. Macie BUKĘ: 67. KONFITURY i nie ma BUKI: 68.
+Znaleźliście się po głosie. Opowiadaliście w ciemności o Dolinie, o formularzu i o tym, co kto myślał we mgle. A potem zaczęło świtać i okazało się, że Kaganek jest niebieski. Nikt tego wcześniej nie mógł wiedzieć, nawet on. Koniec, chyba że macie BUKĘ: 67, albo KONFITURY i nie ma BUKI: 68.
 
 67. Na dole, na skale, stała Buka. Kaganek zszedł po stu schodach i postawił obok niej filiżankę. Nic nie powiedział, bo nie był pewien, czy to wypada.
 Trawa wokół zmarzła, ale filiżanka parowała aż do południa. Odtąd na trzecią wyspę trafiało się jeszcze łatwiej: trzeba było płynąć tam, gdzie na dwa listy ktoś odpisał, chociaż napisano jeden.

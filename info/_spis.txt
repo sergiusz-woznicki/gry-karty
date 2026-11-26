@@ -61,6 +61,7 @@ Przebijanie, jeden (strona) gra przeciw reszcie.
  * Brydż na dwoje [tt-honeymoon-bridge]: 2 os, 52k, średnia, K. KONTRAKT; pięć odmian, dziadki, dobieranie.
  * 500 [tt-500]: 2-5 os, 43k, średnia, K, C+ S+. KONTRAKT, talon, joker, misera.
  * Skat [tt-skat]: 3 os, 32k, średnia, K, S+. KONTRAKT (liczby), 1 na 2, oczka; wersja odchudzona.
+ * Tysiąc [tt-tysiac]: 3-4 os, 24k, długa, K. KONTRAKT (liczby), musik, meldunki zmieniają atu; wersja bez oczek. Symulowany: mimo musiku w długiej partii decyduje gracz.
  * Skat oficerski [tt-skat-oficerski]: 2 os, 32k, szybka, K, S+. Atu, kolumny; oczka lub lewy.
  * Slim Tricks [tt-slim-tricks]: 2 os, 32k, średnia, K. KONTRAKT w trakcie rozdawania, odłożone 3 karty.
  * MiniBridge [tt-minibridge]: 1-4 os, 52k, szybka, K, S*, C+. Bez licytacji: siła rąk wyznacza rozgrywającego, potem on wybiera kontrakt; dziadek.

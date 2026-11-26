@@ -13,9 +13,9 @@ Karty specjalne (na jokerach napisz)
 Przebieg
 
  * Po 8 kart: wolno zgłosić Wielkie Tichu (+200/-200: wyjdę pierwszy). Potem do 14.
- * Wymiana: każdy daje po 1 karcie każdemu z trójki, jednocześnie.
+ * Wymiana: każdy daje po 1 karcie każdemu z pozostałych trojga, jednocześnie.
  * Do swojej pierwszej zagranej karty wolno zgłosić Tichu (+100/-100).
- * Bije się tym samym typem i liczbą kart, wyżej: pojedyncza, para, trójka, full, pary kolejne (2+), strit (5+). Bomby: czwórka, poker (5+ w kolorze) - w każdej chwili, także poza kolejką. Trzy pasy kończą lewę.
+ * Bije się tym samym typem i liczbą kart, wyżej: pojedyncza, para, trójka, full, pary kolejne (2+), strit (5+). Bomby: czwórka, poker (5+ w kolorze) - w każdej chwili, także poza kolejką. Trzy pasy z rzędu kończą lewę; bierze ją ten, kto zagrał ostatni, i wychodzi.
 
 Punkty
 

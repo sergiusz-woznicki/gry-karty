@@ -10,11 +10,11 @@ Przygotowanie
  * Pozostałe liczby 2-10 (28 kart): talia wycieczek.
  * Figury i asy (16): towarzysze, potasuj zakryte. Jokery odkryte obok.
 
-Wycieczka (8 razy)
+Wycieczka (aż skończą się rośliny w rzędzie)
 
  1. Odkryj dwóch towarzyszy, dołącz do wspólnych.
  2. Potasuj talię: po 9 kart na rękę, 9 na ścieżkę (rząd, pierwsze trzy odkryte, reszta zakryta), jedna zakryta do kapelusza Tatusia.
- 3. Jeden z was (na zmianę) wybiera roślinę. Drugi może powiedzieć raz "wyżej" albo "niżej". Poza tym o kartach cisza.
+ 3. Jeden z was (na zmianę) wybiera roślinę z rzędu. Przedtem drugi może raz powiedzieć "wyżej" albo "niżej" (wolałbym większą / mniejszą liczbę). Poza tym o kartach cisza.
  4. Lewa: pierwsza karta ścieżki to wyjście lasu. Odpowiadacie obaj, zaczynacie na zmianę, do koloru. Lewa wasza, jeśli bije choć jedna karta (wyższa w kolorze albo atu na nie-atu). Potem odkryj kolejną kartę ścieżki; widać zawsze trzy naprzód.
  5. Dziewięć lew. Dokładnie tyle, ile na roślinie: do zielnika. Inaczej zostaje nieznaleziona (odwróć).
 
@@ -25,7 +25,7 @@ Towarzysze (przed dowolną lewą, każdy raz, potem wypada; niewykorzystani zost
  * Panna Migotka (Q) ma lusterko, widać nawet za zakrętem: odkryj całą ścieżkę.
  * Tatuś (J) zdejmuje cylinder: wymień jedną swoją kartę z tą w kapeluszu, w ciemno.
 
- * Włóczykij i Ryjek: każdy raz na grę po nieudanej wycieczce. Jeden zna inną drogę, drugi ucieka, ale wraca: roślina nie przepada.
+ * Włóczykij i Ryjek: każdy raz na grę po nieudanej wycieczce. Jeden zna inną drogę, drugi ucieka, ale wraca: roślina nie przepada, zostaje w rzędzie (będzie o wycieczkę więcej).
 
 Wynik (tyle roślin)
 

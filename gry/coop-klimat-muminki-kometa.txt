@@ -9,13 +9,13 @@ Przygotowanie
  * Wędrowcy w rzędzie: Muminek (K♥), Włóczykij, Panna Migotka (Q♥), Ryjek. Nad każdym będzie jego droga.
  * Reszta figur nie gra. 2-10 i asy (40 kart) potasuj. Ręka 5, solo 6.
 
-Tura
+Tura (gracie po kolei)
 
- 1. Drogi: połóż z ręki tyle kart, ile chcesz (może być zero), na dowolne drogi. Pierwsza karta dowolna, każda następna wyższa i innego koloru niż poprzednia.
+ 1. Drogi: połóż z ręki tyle kart, ile chcesz (może być zero), na dowolne drogi. Pierwsza karta drogi dowolna, każda następna wyższa i innego koloru niż ostatnia na tej drodze.
  2. Kometa: połóż na niej jedną kartę równą albo niższą niż poprzednia (pierwsza dowolna). Nie masz jak: kometa uderza, przegrana.
  3. Dobierz do pełnej ręki.
 
- * Roślina na drodze (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣): wędrowiec odpoczywa, w tej turze kometa czeka (pomiń punkt 2).
+ * Położysz w punkcie 1 na drogę roślinę (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣): wędrowiec odpoczywa, w tej turze kometa czeka (pomiń punkt 2).
  * As, Mała Mi: tylko na kometę. Gryzie ją w ogon, kometa odskakuje: następna karta na niej dowolna.
  * Włóczykij (raz na grę) gra komecie na harmonijce: pomiń punkt 2.
 

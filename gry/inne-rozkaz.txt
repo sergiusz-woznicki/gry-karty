@@ -7,9 +7,9 @@ W skrócie: oddziały to karty, rozkazy to też karty, te same. Im więcej wysta
 Przygotowanie
 
  * Pole 4 kolumny na 3 rzędy: twój rząd, środek, rząd wroga. Środek wyznaczają cztery zakryte karty: cele.
- * Armia: 13 kart ze swojej talii, dwie ♥, reszta dowolnie. W najdłuższym kolorze jedna figura, poza tym po kolei 2 4 6 8 10 3 5 7 9 (każdy kolor od dwójki).
+ * Armia: 13 kart ze swojej talii, dwie ♥, reszta dowolnie. Liczba przy kolorze mówi, ile kart: po kolei 2 4 6 8 10 3 5 7 9, a w najdłuższym kolorze pierwsza to figura (K). Np. 6♠ = K 2 4 6 8 10, 1♣ = 2♣.
    Mur: 6♠ 4♦ 1♣ 2♥.   Artyleria: 5♠ 5♦ 1♣ 2♥.   Jazda: 3♠ 2♦ 6♣ 2♥.
- * Potasuj, dobierz 4. Zużyte karty idą na twój stos, pusty tasujesz.
+ * Potasuj, dobierz 4. Zagrane i trafione karty idą na twój stos zużytych; gdy talia się skończy, potasuj go.
 
 Tura: zagraj jedną kartę, dobierz do 4
 

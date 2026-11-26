@@ -16,9 +16,9 @@ Lewy
 
 Symbole z lewy: kto ją wziął, może użyć jednego symbolu z jednej karty w tej lewie.
 
- * Moneta: runa (wspólna). Dwie runy: scenie wystarczy o jedną kartę klanu mniej.
+ * Moneta: runa (wspólna). Dwie runy oddane: scenie wystarczy o jedną kartę klanu mniej (raz).
  * Spirala: przewracacie się na drugi bok. Scena idzie na spód, odkryj następną.
- * Ręka z liczbą: obejrzyj wszyscy tyle następnych scen i ułóż je dowolnie.
+ * Ręka z liczbą: obejrzyjcie tyle następnych scen i ułóżcie je z powrotem w dowolnej kolejności.
  * Oko: do następnej lewy mówicie otwarcie.
  * Strzałki, białe i fioletowe karty nic nie robią.
 

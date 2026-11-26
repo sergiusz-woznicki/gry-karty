@@ -12,8 +12,8 @@ Przygotowanie
 Tura
 
  1. Dobierz pięć (zaczynający w pierwszej turze cztery). Za każdy kolor, w którym masz co najmniej dwie karty: dobierz jedną, raz na kolor.
- 2. Siła koloru = najwyższa liczba + 1 za każdą następną liczbę tego koloru. Figura podwaja siłę swojego koloru; sama jest warta 1.
-    ♦ złoto: tyle wydasz na rynku, na ile chcesz kart. Karta kosztuje swoją liczbę, figura 6.
+ 2. Siła koloru = najwyższa liczba wśród zagranych kart tego koloru + 1 za każdą inną jego kartę. Figura podwaja siłę swojego koloru; sama jest warta 1.
+    ♦ złoto: tyle możesz wydać na rynku, na dowolnie wiele kart. Karta kosztuje swoją liczbę, figura 6.
     ♠ obrażenia.
     ♥ leczenie, do początkowego życia.
     ♣ palisada: nie sumuje się, najwyższa liczba zostaje przed tobą (3 lub więcej, jedna naraz; gdy masz wyższą, stara na zużyte).

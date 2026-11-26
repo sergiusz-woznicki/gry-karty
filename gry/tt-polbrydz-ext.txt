@@ -115,7 +115,7 @@ Przetarg, w którym licytujesz własnymi szczeblami. Najmniej reguł z całego p
  * Każdy ma na ręce szczeble 4, 5, 6 (z resztek).
  * Przed rozdaniem lew, po obejrzeniu kart, obaj kładą po jednym ze swoich pozostałych szczebli, zakrytym. Odkrywacie naraz.
  * Wyższy rozgrywa swój kontrakt i nazywa atu. Remis: rozgrywa otwierający (na zmianę).
- * Dokładnie: szczebel zdobyty, odkładasz go. Nadróbki: połóż go bokiem przed sobą (wolno nim dalej licytować; drugi taki wynik go zalicza). Wpadka: przeciwnik dostaje pół szczebla za każdą brakującą lewę.
+ * Dokładnie: wyłożony szczebel zdobyty, odkładasz go. Nadróbki: połóż go bokiem przed sobą (wolno nim dalej licytować; drugi taki wynik go zalicza). Wpadka: przeciwnik za każdą brakującą lewę dostaje pół szczebla: kładzie bokiem jeden swój szczebel z ręki albo zalicza leżący już bokiem.
  * Szczebel niewygrany w przetargu wraca na rękę.
  * Kto odłoży wszystkie: wygrywa. Ok. 7 rozdań.
 

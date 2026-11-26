@@ -4,7 +4,7 @@ Muminki, obie talie. Koop 1-4 os, sześć scenariuszy po ok. 30-40 min. Taktyczn
 W skrócie: co rundę grasz dwie karty. Jedna mówi, jak szybko ruszysz, druga, co zrobisz. Karty to także twoje siły: kto się wyczerpie, zasypia.
 
 
-Postacie (karty z talii z roślinami; 2-10 i figury: tyle, ile podaje scenariusz, w podanej kolejności)
+Postacie (talia z roślinami; ręka: swoje dziewięć liczb 2-10 i tyle swoich figur, ile podaje scenariusz, od pierwszej z listy)
 
  * Mała Mi: 4 6 8 10♠, 2 7♥, 3 9♦, 5♣. Figury A♠ A♥ A♦ A♣. Wszędzie się wciśnie: gąszcz jej nie zatrzymuje.
  * Muminek: 4 6 8 10♥, 2 7♦, 3 9♣, 5♠. Figury K♥ K♦ K♣ K♠. Dobry przyjaciel: cios w kogoś na swoim albo sąsiednim polu może wziąć na siebie.
@@ -15,22 +15,23 @@ Solo: dwie postacie. Każdy ma swoje karty zakryte.
 
 Plansza (z talii fioletowej)
 
- * Trzy kolumny. Pierwszy rząd to start, bez kart. Dalej trzy albo cztery rzędy zakrytych kart: znaleziska (figury) i zagrożenia (liczby), razem potasowane.
- * Zmierzch: zakryty stos z pozostałych liczb scenariusza, tyle kart, ile rund.
+ * Weź liczby podane w scenariuszu (we wszystkich kolorach, chyba że podano inaczej) i potasuj.
+ * Trzy kolumny. Pierwszy rząd to start, bez kart. Dalej trzy albo cztery rzędy (wg scenariusza) zakrytych kart: tyle figur, ile znalezisk, a reszta pól to liczby z wierzchu, razem potasowane. Figury to znaleziska, liczby to zagrożenia.
+ * Zmierzch: z pozostałych liczb odlicz zakryty stos, tyle kart, ile podaje scenariusz. Tyle będzie rund.
  * Postacie (pionki, monety) na dowolnych polach startu, kilka na jednym wolno. Pola obok nich odkryj. I tak zawsze: stajesz na polu, odkryj je i cztery sąsiednie (bez skosów).
 
 Runda
 
  1. Każdy wybiera z ręki dwie karty, zakryte: krok i czyn. Mówicie "szybko", "późno", "idę do krzaków", ale nie liczby.
     Albo odpoczynek: weź wszystkie zużyte, jedną z ręki odrzuć na zawsze. Nic nie robisz.
- 2. Odkryjcie. Liczcie od 1 do 10. Na swojej liczbie (krok) działa najpierw gracz, potem zagrożenia o tej liczbie.
+ 2. Odkryjcie. Liczcie od 1 do 10. Na każdej liczbie działa najpierw gracz, którego krok ją ma, potem zagrożenia o tej liczbie.
     Gracz: przesuń się o pole albo nie, potem czyn (też wolno nic). Figura jako krok: liczba 1.
  3. Karty na zużyte, figury wypadają do końca scenariusza.
- 4. Wierzch zmierzchu odkryj i połóż w lewym górnym rogu planszy: nowe zagrożenie.
+ 4. Wierzch zmierzchu odkryj i połóż na lewym polu ostatniego rzędu (najdalej od startu): nowe zagrożenie.
 
 Czyny
 
- * ♠ odwaga: zagrożenie na twoim albo sąsiednim polu. Karta równa lub wyższa: znika. Niższa: obróć je bokiem, następna dowolna je przegoni.
+ * ♠ odwaga: wybierz zagrożenie na twoim albo sąsiednim polu. Karta czynu równa jego liczbie lub wyższa: znika. Niższa: obróć je bokiem, następny dowolny czyn ♠ lub ♦ je przegoni.
  * ♦ pomysł: tak samo, ale na zagrożenie dokładnie dwa pola dalej w linii prostej.
  * ♥ serce: ty albo ktoś obok bierze z powrotem zużytą kartę niższą od tej.
  * ♣ droga: idź do dwóch pól.
