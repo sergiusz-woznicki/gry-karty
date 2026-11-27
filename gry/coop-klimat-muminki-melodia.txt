@@ -41,7 +41,7 @@ Czyny
 Zagrożenia (fioletowe)
 
  * ♣ gąszcz: stoi, nie da się na to pole wejść.
- * ♦ iskra: stoi, uderza każdego w linii prostej do dwóch pól.
+ * ♦ iskra: stoi, uderza każdego na swoim polu i w linii prostej do dwóch pól.
  * ♥ smutek: idzie o pole do najbliższego (jeśli nie jest już u niego albo obok). Gdy jest, ten ktoś odkłada jedną kartę z ręki na zużyte.
  * ♠ chłód: idzie tak samo. Gdy jest u niego albo obok: cios.
  * Cios: odrzuć z ręki na zużyte kartę nie niższą niż zagrożenie (gdy masz co najmniej dwie) albo strać na zawsze jedną dowolną, z ręki lub zużytych.

@@ -1,7 +1,7 @@
 // Mgla (2 os, 4x3, zakryte karty). Kazdy 13 kart jednego koloru (A-K). node mgla.js N typ1 typ2 [opcje]   M Monte Carlo, g zachlanny, r losowy
-// opcje: win 3, adv 1 (zwyciezca wchodzi na pole), start 4 (kart na poczatku w rzedzie), hid 1 (wygrany obronca zostaje odkryty)
+// opcje: win 3, adv 0 (1: zwyciezca wchodzi na pole, wariant), start 4 (kart na poczatku w rzedzie), hid 1 (wygrany obronca zostaje odkryty)
 const E = require('./engine.js');
-const DEF = { win: 3, adv: 1, start: 4, MC: 20, deep: 14, n: 13, back: 0 };
+const DEF = { win: 3, adv: 0, start: 4, MC: 20, deep: 14, n: 13, back: 0 };
 const ADJ = []; for (let a = 0; a < 12; a++) { ADJ.push([]); for (let b = 0; b < 12; b++) if (Math.abs((a >> 2) - (b >> 2)) + Math.abs((a & 3) - (b & 3)) === 1) ADJ[a].push(b); }
 const beat = (x, y) => x === y ? 0 : x === 1 && y >= 11 ? 1 : y === 1 && x >= 11 ? -1 : x > y ? 1 : -1;
 const clone = S => ({ b: S.b.map(u => u && { p: u.p, r: u.r, o: u.o }), h: S.h.map(x => x.slice()), dead: S.dead, n: S.n });

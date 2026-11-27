@@ -8,12 +8,13 @@ Przygotowanie
 
  * Ściąga z układami (strona B) na środku: 1 para, 2 dwie pary, 3 trójka, 4 ful, 5 kolor, 6 strit, 7 kareta. Część zdobyta: połóż na niej runę.
  * Skoki (rozdania): 2 os 4, 3 os 3, 4 os 2. Łatwiej o jeden więcej.
- * Każdy skok: potasuj wszystko, po 5 kart, ramka na 4 miejsca (2 os), 5 (3 os), 6 (4 os), dwie odkryte karty na ekspozycji.
+ * Ramka (ekspozycja): dwa rzędy po 4 miejsca (2 os), po 5 (3 os), po 6 (4 os).
+ * Każdy skok: potasuj wszystko, po 5 kart, dwie karty z talii odkryte na pierwszych dwóch miejscach ramki.
 
 Tura (jak w pudełku)
 
  * Zagraj kartę z ręki: zrób jej symbole od góry (pierwszy obowiązkowy, reszta do wyboru), potem odrzuć z ręki nadmiar do 5 kart, a zagraną dołóż na ekspozycję (pierwsze wolne miejsce ramki). Albo pas: dołóż tam wierzch talii.
- * Symbole: fioletowa dobierz z talii, biała weź z ekspozycji, biała ze strzałkami wymień z ekspozycją, ręka z liczbą odkryj tyle i weź jedną, moneta runa.
+ * Symbole: fioletowa dobierz z talii, biała weź z ekspozycji, biała ze strzałkami wymień z ekspozycją, ręka z liczbą odkryj tyle i weź jedną, moneta: weź żeton runy.
  * Spirala: wybrany partner mówi, jaki najwyższy układ ma. Oko: wybrany partner pokazuje ci cztery swoje karty. Poza tym o kartach cisza.
  * Runy są wspólne. 2 runy, w każdej chwili: zdejmij z ekspozycji ostatnio dołożoną kartę (cofnięcie czasu).
 
@@ -32,7 +33,7 @@ Klimat: po każdym skoku ktoś mówi, dokąd polecieliście. Zegary na kartach s
 Podpowiedzi
 
  * Kareta wychodzi najrzadziej. Próbujcie jej pierwsi, gdy ktoś ma trójkę przed zapowiedzią; parę i dwie pary zostawcie na złe rozdanie.
- * Biała karta nie zbliża końca skoku (zabierasz jedną, dokładasz jedną). Pas i "gotowe" zbliżają.
+ * Biała karta nie zbliża końca skoku (zabierasz jedną, dokładasz jedną). Pas zbliża: kto ma już zapowiedziany układ, pasuje.
  * Monety zbierajcie w pierwszym rzędzie, cofajcie w drugim.
 
 

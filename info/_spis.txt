@@ -4,7 +4,7 @@ Ułożony wg rodzin (istota gry: dominująca mechanika, pochodzenie albo klimat)
 Skróty
  * os: ilu graczy. 32k: talia. Czas: szybka (do 15 min), średnia (15-40), długa.
  * K kompetytywnie, S solo, C koop. Gwiazdka (S*): tryb dopisany przeze mnie i sprawdzony symulatorem. Bez znaku: z oryginału albo z gry własnej. Tryby niesprawdzone usunięte.
- * Mechaniki: LEW lewy, LIC licytacja o kontrakt (przebijanie), ZAP zapowiedź, ile lew wezmę, CEL cel z góry dany, CIE w ciemno, naraz, MEL meldunki (układy z ręki, pokazane), UKŁ układy wykładane na stół (remik), PRZ przebudowa stołu, TAB tableau: własny obszar kart przed sobą, DOB dobieranie w trakcie, RYN rynek: odkryte karty do wyboru, WSP wspinaczka (pozbywanie się kombinacji), ZBI zbieranie ze stołu, DRA draft (wybierasz i podajesz dalej), SIL silnik (karty napędzają następne), TAL budowa talii, BIT bitwa na polach albo torach, SIA siatka, piramida, MOC moce kart, DZI dziadek, talon albo automa, ODK wszystko (prawie) odkryte, KAM kampania (wynik przechodzi na następne rozdania), OCZ oczka (liczenie), PAS pasjans.
+ * Mechaniki: LEW lewy, LIC licytacja o kontrakt (przebijanie), ZAP zapowiedź, ile lew wezmę, CEL cel z góry dany, CIE w ciemno, naraz, MEL meldunki (układy z ręki, pokazane), UKŁ układy wykładane na stół (remik), PRZ przebudowa stołu, TAB tableau: własny obszar kart przed sobą, DOB dobieranie w trakcie, RYN rynek: odkryte karty do wyboru, WSP wspinaczka (pozbywanie się kombinacji), ZBI zbieranie ze stołu, DRA draft (wybierasz i podajesz dalej), SIL silnik (karty napędzają następne), TAL budowa talii, BIT bitwa na polach albo torach, MAP mapa: oddziały albo pionki chodzą po polach, SIA siatka, piramida, MOC moce kart, DZI dziadek, talon albo automa, ODK wszystko (prawie) odkryte, KAM kampania (wynik przechodzi na następne rozdania), OCZ oczka (liczenie), PAS pasjans.
  * Okazje: Ż z żoną (koop, klimat), 8 z ośmiolatkiem, N ze starszymi dziećmi (14, 18), K z kolegami (3 i więcej), D pojedynek we dwoje, S sam.
 
 
@@ -168,8 +168,8 @@ L. KLIMATYCZNE (klimat jest trzonem gry)
  * The Emissary [tt-the-emissary]: 1-2 os, 52k, średnia, S C* K*. LEW CEL MOC KAM. Okazje: ŻDS.
  * For Northwood! [tt-for-northwood]: 1-2 os, 52k, średnia, S C*. LEW CEL MOC KAM. Okazje: ŻS.
  * Regicide [tt-regicide]: 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS.
- * Mgła [inne-mgla]: 2 os, 26k, szybka, K. BIT CIE. Okazje: 8ND.
- * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT. Okazje: ND.
+ * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE. Okazje: 8ND.
+ * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP. Okazje: ND.
  * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC. Okazje: ND.
  * Zaciąg [inne-zaciag]: 1-3 os, 2×52k, średnia, K S* C*. TAL RYN. Okazje: ŻND.
  * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS.
@@ -216,7 +216,7 @@ Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
    Kapelusz Czarodzieja [coop-klimat-muminki-kapelusz]: 2-4 os, 32k, szybka, bez S. Wymiana i zbieranie. Nowa.
    Kometa [coop-klimat-muminki-kometa]: 1-4 os, 40k, średnia. Nie lewowa; rosnące drogi, malejąca kometa. Nowa.
    List w butelce [coop-klimat-muminki-list]: 1-4 os, 52k, długa. Paragrafowa; próby to lewy. Nowa.
-   Melodia Włóczykija [coop-klimat-muminki-melodia]: 1-4 os, dwie talie, 6 scenariuszy. Taktyczna, ręka to siły. Nowa.
+   Melodia Włóczykija [coop-klimat-muminki-melodia]: 1-4 os, dwie talie, 6 scenariuszy. Taktyczna, MAP, ręka to siły. Nowa.
    Rok w Dolinie [coop-klimat-muminki-rok]: kampania z dziewięciu gier muminkowych.
    Gabinet snów [coop-klimat-allin-gabinet]: 1-4 os, 54k All In, średnia. Nie lewowa; karta to wspomnienie albo symbole.
    Maszyna czasu [coop-klimat-allin-maszyna]: 1-4 os, All In, średnia. Układy pokerowe, DOKŁADNA zapowiedź.

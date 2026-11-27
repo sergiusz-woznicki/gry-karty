@@ -15,7 +15,7 @@ Wyprawa
 
  1. Każdy 8 kart. Morze 16: cztery odkryte kolumny, reszta zakryta; co zostało, nie gra.
  2. Sternik (co wyprawa inny) ogląda swoją rękę i kolumny i wybiera jedną z niezagranych wysp. O kartach cisza, wolno ogólnie ("wolałbym niską").
- 3. Zakryte karty Morza rozdaj pod kolumny. Osiem lew, wychodzi sternik. Kolejność: G1 - Morze - G2 - Morze (3 os: G3 na końcu); lewę bierze konkretne miejsce i ono wychodzi, dalej po kolei.
+ 3. Zakryte karty Morza rozdaj pod kolumny. Osiem lew, wychodzi sternik. Kolejność: G1 - Morze - G2 - Morze (solo: G1 - Morze; 3 os: G3 na końcu); lewę bierze konkretne miejsce i ono wychodzi, dalej po kolei.
 
  * Równo tyle lew, ile wyspa: zdobyta i muszla (połóż odkrytą). Więcej: zdobyta, bez muszli (odwróć). Mniej: wyspa tonie we mgle.
  * Muszla (każda raz): po wyborze wyspy zmień jej cel o 1 w dół albo w górę.

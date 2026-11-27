@@ -26,7 +26,7 @@ Tura
 
 Koop 1-3 os (wspólne życie 30)
 
- * Każdy ma swoją talię i palisadę, reszta jak wyżej.
+ * Każdy ma swoją talię i palisadę, reszta jak wyżej. 3 os: trzeci gracz bierze A i 2 z trzeciej talii (w dwóch starcza ich dla dwóch).
  * Po każdej turze wróg odkrywa kartę z talii rynku (figura = 10), potem wypada ona z gry:
    ♠ rani was o tyle (minus palisada grającego, która się zużywa). ♥ leczy wroga. ♣ mur: zostaje wyższy z odkrytych. ♦ zabiera najdroższą kartę z rynku.
  * Atak silniejszy od muru burzy go, rani nadwyżka.

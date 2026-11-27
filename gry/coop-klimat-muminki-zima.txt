@@ -7,7 +7,7 @@ W skrócie: Dolina śpi pod śniegiem. Palicie cztery ogniska, żeby obudzić na
 Przygotowanie
 
  * Cztery kolumny, po jednej na kolor: K na spodzie, na nim Q, na wierzchu J. To śpiący.
- * Pod każdą kolumną jej dwójka: żar. Tu będzie ognisko.
+ * Pod każdą kolumną jej dwójka: żar, pierwsza karta ogniska (liczy się do budzenia, może zejść jak drewno).
  * Reszta (3-10, asy; 36 kart): talia. Każdy dostaje 5, potem wtasuj jokery. Solo: 6.
 
 Tura
@@ -19,7 +19,7 @@ Tura
  3. Wolno odrzucić jedną kartę, której nie da się już nigdzie dołożyć. Dobierz do 5 (solo 6).
  4. Zima: odkryj kartę z talii.
     Ognisko jej koloru ma wierzch wyższy niż ona: nic, karta na odrzucone.
-    Niższy albo ogniska nie ma: przepada as leżący obok tego ogniska. Nie ma asa: wierzchnie drewno na odrzucone. Nie ma też drewna: przybywa zaspa (zapałka albo moneta).
+    Niższy albo ognisko puste: przepada as leżący obok tego ogniska. Nie ma asa: wierzchnie drewno na odrzucone. Nie ma też drewna: przybywa zaspa (zapałka albo moneta).
     Zima odkryła asa albo kartę koloru, w którym Muminek już wstał: nic.
 
 Jokery (gdy się odkryją; potem na odrzucone. Przy dobieraniu dobierz następną kartę; odkryty przez zimę zastępuje jej ruch)

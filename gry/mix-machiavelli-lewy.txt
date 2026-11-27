@@ -7,9 +7,9 @@ W skrócie: zwycięzca lewy dostaje turę Machiavelli: kartami z lewy i z ręki 
 Zasady
 
  * Po 8 kart, reszta zakryty stos. Atu losowe: wierzch stosu (leży obok).
- * Lewa: wszyscy dokładają po jednej (kolor, atu wg wyjścia). Zagrane karty leżą na stole jako nowe, jeszcze nieułożone.
- * Zwycięzca lewy: dobiera, potem ma pełną turę Machiavelli, czyli może użyć zagranych w lewie kart, dołożyć z ręki i przebudować cały stół (zasady w uk-machiavelli.txt). Karty lewy, których nie użyje, odpadają na odrzucone.
- * Pozostali mogą tylko dołożyć z ręki do istniejących układów (bez przebudowy), a kto nie może nic dołożyć, dobiera kartę.
+ * Lewa: wychodzi rozdający, potem ten, kto wziął poprzednią. Każdy po jednej karcie: trzeba do koloru wyjścia, bez niego dowolna. Bierze najwyższe atu, a gdy w lewie go nie ma, najwyższa w kolorze wyjścia. Zagrane karty leżą na stole jako nowe, jeszcze nieułożone.
+ * Zwycięzca lewy: dobiera jedną kartę, potem ma pełną turę Machiavelli, czyli może użyć zagranych w lewie kart, dołożyć z ręki i przebudować cały stół (zasady w uk-machiavelli.txt). Karty lewy, których nie użyje, odpadają na odrzucone.
+ * Potem pozostali, po kolei: tylko dokładają z ręki do istniejących układów (bez przebudowy); kto nic nie dołoży, dobiera kartę.
  * Ręka pusta: wygrana.
 
 Warianty

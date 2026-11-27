@@ -5,7 +5,7 @@ from common import *
 MECH = {'LEW': 'lewy', 'LIC': 'licytacja o kontrakt (przebijanie)', 'ZAP': 'zapowiedź, ile lew wezmę', 'CEL': 'cel z góry dany', 'CIE': 'w ciemno, naraz',
         'MEL': 'meldunki (układy z ręki, pokazane)', 'UKŁ': 'układy wykładane na stół (remik)', 'PRZ': 'przebudowa stołu', 'TAB': 'tableau: własny obszar kart przed sobą',
         'DOB': 'dobieranie w trakcie', 'RYN': 'rynek: odkryte karty do wyboru', 'WSP': 'wspinaczka (pozbywanie się kombinacji)', 'ZBI': 'zbieranie ze stołu',
-        'DRA': 'draft (wybierasz i podajesz dalej)', 'SIL': 'silnik (karty napędzają następne)', 'TAL': 'budowa talii', 'BIT': 'bitwa na polach albo torach', 'SIA': 'siatka, piramida',
+        'DRA': 'draft (wybierasz i podajesz dalej)', 'SIL': 'silnik (karty napędzają następne)', 'TAL': 'budowa talii', 'BIT': 'bitwa na polach albo torach', 'MAP': 'mapa: oddziały albo pionki chodzą po polach', 'SIA': 'siatka, piramida',
         'MOC': 'moce kart', 'DZI': 'dziadek, talon albo automa', 'ODK': 'wszystko (prawie) odkryte', 'KAM': 'kampania (wynik przechodzi na następne rozdania)', 'OCZ': 'oczka (liczenie)', 'PAS': 'pasjans'}
 OKA = {'Ż': 'z żoną (koop, klimat)', '8': 'z ośmiolatkiem', 'N': 'ze starszymi dziećmi (14, 18)', 'K': 'z kolegami (3 i więcej)', 'D': 'pojedynek we dwoje', 'S': 'sam'}
 CZAS = {1: '◔', 2: '◑', 3: '●'}
@@ -78,8 +78,8 @@ g('tt-zamki', '8 Zamków', '1-3', '52', 3, 'S* C*', 'LEW CEL DZI MOC KAM', 'K', 
 g('tt-the-emissary', 'The Emissary', '1-2', '52', 2, 'S C* K*', 'LEW CEL MOC KAM', 'K', 'ŻDS')
 g('tt-for-northwood', 'For Northwood!', '1-2', '52', 2, 'S C*', 'LEW CEL MOC KAM', 'K', 'ŻS')
 g('tt-regicide', 'Regicide', '1-4', '54', 2, 'S C', 'MOC', 'K', 'ŻNS')
-g('inne-mgla', 'Mgła', '2', '26', 1, 'K', 'BIT CIE', 'K', '8ND')
-g('inne-rozkaz', 'Rozkaz', '2, 4', '2×13', 2, 'K', 'BIT', 'K', 'ND')
+g('inne-mgla', 'Mgła', '2', '2×13', 1, 'K', 'BIT MAP CIE', 'K', '8ND')
+g('inne-rozkaz', 'Rozkaz', '2, 4', '2×13', 2, 'K', 'BIT MAP', 'K', 'ND')
 g('inne-duel-52', 'Duel 52', '1-4', '52', 2, 'K S', 'BIT MOC', 'K', 'ND')
 g('inne-zaciag', 'Zaciąg', '1-3', '2×52', 2, 'K S* C*', 'TAL RYN', 'K', 'ŻND')
 g('solo-card-capture', 'Card Capture', '1', '54', 2, 'S', 'TAL RYN', 'K', 'NS')
@@ -268,7 +268,7 @@ def idx():
     sec(B, 'MECHANIKI', [('%s %s' % (m, n), [x for x in I if m in x['me']]) for m, n in MECH.items()])
     sec(B, 'CZAS', [('◔ do 15 min', [x for x in I if x['cz'] == 1]), ('● długie', [x for x in I if x['cz'] == 3])])
     sec(B, 'TALIA', [('20-32 karty', [x for x in I if x['k'] in ('20', '22', '24', '30', '32', '26', '32-40', '2×13', '20-32')]), ('36-48', [x for x in I if x['k'] in ('36', '40', '43', '44', '40-52', '48', '36-60')]),
-                     ('z jokerami', [x for x in I if x['k'] in ('54', '56', '108', '52-60', '36-60')]), ('dwie talie', [x for x in I if x['k'] in ('2×52', '52-104', '108', '80', '64', '48')])])
+                     ('z jokerami', [x for x in I if x['k'] in ('54', '56', '108', '52-60', '36-60')]), ('dwie talie', [x for x in I if x['k'] in ('2×52', '2×13', '52-104', '108', '80', '64', '48')])])
     out = ''
     for n, L, t in ((1 + NSPIS, A, 'INDEKS: OKAZJE, GRACZE, TRYB'), (2 + NSPIS, B, 'INDEKS: MECHANIKI, CZAS, TALIA')):
         out += '<section class="page"><header><div class="t">%s</div><div class="kat"></div><div class="k">Liczba przy nazwie to strona.</div><div class="nr">%d</div></header><div class="fit idx" data-max="10" data-name="indeks%d">%s</div></section>' % (t, n, n, ''.join(L))
