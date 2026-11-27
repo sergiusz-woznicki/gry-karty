@@ -46,12 +46,11 @@ Koop (pomysł, sprawdzony)
  * 2 os + automa (zapowiada 3, gra jak w solo): brąz 7, srebro 9, złoto 11 (z 18).
  * Atu jak w bazie (trafienia automy też się liczą).
 
-Skąd te liczby (sim/reszta.js; mocny / słaby): solo, seria 9 rozdań 89 / 48% (trafienia gracza 69 / 42%, automy ok. 30%). Koop 3 os: mediana trafień 13 / 12. Koop 2 os: 11 / 7.
-
-
 Podpowiedzi (częściowo za Parlettem)
 
  * W razie wątpliwości zapowiedz 3: trzech graczy, dziewięć lew.
  * Odkładaj karty środkowe (9, 10, J), zostawiaj pewne w górę (A, K) i w dół (6, 7).
  * Trefle i kiery rzadziej idą na zapowiedź, więc krążą pełne: ich A i K biorą. Asy karo często są przebijane.
  * Środkową kartę, z którą nie wiadomo co, zagraj jak najwcześniej.
+
+Skąd te liczby (sim/reszta.js; mocny / słaby): solo, seria 9 rozdań 89 / 48% (trafienia gracza 69 / 42%, automy ok. 30%). Koop 3 os: mediana trafień 13 / 12. Koop 2 os: 11 / 7.

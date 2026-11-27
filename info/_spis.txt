@@ -3,7 +3,7 @@ Ułożony wg rodzin (istota gry: dominująca mechanika, pochodzenie albo klimat)
 
 Skróty
  * os: ilu graczy. 32k: talia. Czas: szybka (do 15 min), średnia (15-40), długa.
- * K kompetytywnie, S solo, C koop. Gwiazdka (S*): tryb dopisany przeze mnie i sprawdzony symulatorem. Bez znaku: z oryginału (albo twój). Tryby niesprawdzone usunięte.
+ * K kompetytywnie, S solo, C koop. Gwiazdka (S*): tryb dopisany przeze mnie i sprawdzony symulatorem. Bez znaku: z oryginału albo z gry własnej. Tryby niesprawdzone usunięte.
  * Mechaniki: LEW lewy, LIC licytacja o kontrakt (przebijanie), ZAP zapowiedź, ile lew wezmę, CEL cel z góry dany, CIE w ciemno, naraz, MEL meldunki (układy z ręki, pokazane), UKŁ układy wykładane na stół (remik), PRZ przebudowa stołu, TAB tableau: własny obszar kart przed sobą, DOB dobieranie w trakcie, RYN rynek: odkryte karty do wyboru, WSP wspinaczka (pozbywanie się kombinacji), ZBI zbieranie ze stołu, DRA draft (wybierasz i podajesz dalej), SIL silnik (karty napędzają następne), TAL budowa talii, BIT bitwa na polach albo torach, SIA siatka, piramida, MOC moce kart, DZI dziadek, talon albo automa, ODK wszystko (prawie) odkryte, KAM kampania (wynik przechodzi na następne rozdania), OCZ oczka (liczenie), PAS pasjans.
  * Okazje: Ż z żoną (koop, klimat), 8 z ośmiolatkiem, N ze starszymi dziećmi (14, 18), K z kolegami (3 i więcej), D pojedynek we dwoje, S sam.
 
@@ -123,7 +123,7 @@ G. LEWOWE Z MELDUNKAMI (układy z ręki dają punkty)
 H. INNE LEWOWE (bez licytacji i zapowiedzi)
 ==============================================
 
- * German Whist [tt-german-whist]: 1-3 os, 52k, szybka, K S*. LEW DOB. Okazje: 8DS.
+ * German Whist [tt-german-whist]: 1-2 os, 52k, szybka, K S*. LEW DOB. Okazje: 8DS.
  * Open Whist [tt-open-whist]: 1-4 os, 52k, średnia, K S* C*. LEW ODK DZI. Okazje: Ż8DS.
  * Open Bridge [tt-open-whist]: 1-4 os, 52k, średnia, K. LEW LIC ODK. Okazje: Ż8DS.
  * Turnover Bridge [tt-turnover-bridge]: 1-2 os, 52k, szybka, K S*. LEW ODK. Okazje: 8DS.
@@ -197,7 +197,7 @@ N. POZOSTAŁE (zbieranie, licytacja w ciemno, draft, pojedynki)
  * Scopa [mix-kasyno-scopa]: 2-3 os, 40k, szybka, K. ZBI. Okazje: 8KD.
  * Scopone [mix-kasyno-scopa]: 4 os, 40k, szybka, K. ZBI. Okazje: 8KD.
  * GOPS [inne-gops]: 2-3 os, 52k, szybka, K. CIE. Okazje: 8D.
- * Cuttle [inne-cuttle]: 2 os, 52k, szybka, K. MOC TAB. Okazje: ND.
+ * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND.
  * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK.
  * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK.
 
@@ -227,6 +227,6 @@ Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
 P. CZEGO NIE MA
 ==============================================
  * Odradzane przeze mnie: Follow-the-Suit, Durak, Cribbage, Klaberjass, Jo-Jotte, Belote, Schafkopf.
- * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo, Gorus Maximus (na zwykłej talii za mało do zrobienia).
- * Odrzucone w symulacji: Remik lewowy (prawie wszystkie karty wykładki układają się same, przy równych graczach 75% remisów), kompet w Area 52 i Gridcannon, Cross Purposes do półbrydża, kanasta z 5 na jednej talii.
+ * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo.
+ * Odrzucone w symulacji: Remik lewowy (prawie wszystkie karty wykładki układają się same, przy równych graczach 75% remisów), kompet w Area 52 (i z tego samego powodu w Gridcannon), Cross Purposes do półbrydża, Gorus Maximus na zwykłej talii (za mało do zrobienia), kanasta z 5 na jednej talii (niemożliwa: rangi mają po 4 karty).
  * Brydż pełny (4 os): podręczniki w _ref/brydz.

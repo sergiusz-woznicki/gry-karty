@@ -42,6 +42,6 @@ Podpowiedzi
  * Trzymaj K lub Q, póki druga jest w talonie. Nie oddawaj dziesiątek pod asy; w otwartej fazie wychodź kartami, których przeciwnik nie chce bić.
  * Pamiętaj oczka i atu: przy pięciu ostatnich kartach talonu wiesz prawie wszystko.
 
-Skąd te liczby o wariantach (sim/pom-lew.js schnapsen; mocny gracz / prosty, partie)
+Skąd te liczby (sim/pom-lew.js schnapsen; mocny / prosty, partie)
 
  * Mocny wygrywa do 7: zwykłe zasady 93%, bez oczek (A i 10, kto 5) 97%; partia 9 rozdań zamiast 6.

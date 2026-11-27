@@ -30,6 +30,6 @@ Punkty
 
 Solo / koop: nie ma.
 
-Podpowiedzi: dawaj partnerowi dobrą kartę, przeciwnikom nieparzyste śmieci (jednemu parzyste, drugiemu nieparzyste); Tichu zgłaszaj przy asach, Smoku i krótkiej liczbie wyjść; partnerowi, który zgłosił Tichu, nie przebijaj.
+Podpowiedzi: dawaj partnerowi dobrą kartę, przeciwnikom niskie śmieci (jednemu parzystą, drugiemu nieparzystą); Tichu zgłaszaj przy asach, Smoku i krótkiej liczbie wyjść; partnerowi, który zgłosił Tichu, nie przebijaj.
 
 Skąd te liczby (sim/pom-wsp.js tichu, model bez kart specjalnych i zakładów): mocna para wygrywa do 1000: 79% (12 rozdań), bez dużych liczb do 15: 81% (11 rozdań).

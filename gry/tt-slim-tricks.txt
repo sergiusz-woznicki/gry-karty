@@ -33,7 +33,7 @@ Inne tryby
 
 Podpowiedzi: na finał odkładaj nie asy, tylko karty, które będą brać, gdy reszta zejdzie (długi kolor!); pamiętaj, że przeciwnik też trzyma trzy, których nie zobaczysz wcześniej.
 
-Skąd te liczby o wariantach (sim/pom-lew.js slim, pom-pb.js etapy; mocny gracz / prosty, partie)
+Skąd te liczby (sim/pom-lew.js slim, pom-pb.js etapy; mocny / prosty, partie)
 
  * Mocny wygrywa 4 rozdania: zwykła punktacja 95%, półbrydża 95%.
  * Półbrydż z licytacją w trakcie rozdawania: przewaga mocnego 0,34 odchylenia na rozdanie (zwykły półbrydż 0,29), do 50 wygrywa 88% (zwykły 84%).

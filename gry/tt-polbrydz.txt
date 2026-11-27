@@ -191,14 +191,14 @@ Symulator (katalog sim), zwykle 400-3000 rozdań na wariant (koop 3 os i talie z
 Kompetytywny: ile wygranych partii ma mocny z początkującym licytującym ostro
  * stara punktacja, pula zakryta 72%; stara, pula półotwarta 80%; nowa, pula półotwarta 91%.
  * Stara punktacja: strona z lepszymi kartami niemal zawsze brała punkty (dwaj początkujący: korelacja siły kart z wynikiem ok. 0,6). Nowa: ok. 0,0-0,1 u początkujących, 0,4 u mocnych (stara: 0,5).
- * Dlaczego przegrywasz z 8-latkiem: w starej wersji ostrożny licytujący wygrywa z odważnym tylko 11-19% partii. Kto wziął licytację na poziomie 4-5, zwykle brał też punkty. Licytuj odważniej; nowa punktacja zmniejsza, ale nie kasuje tej różnicy (22-26%).
+ * Dlaczego dorosły przegrywał z 8-latkiem: w starej wersji ostrożny licytujący wygrywa z odważnym tylko 11-19% partii. Kto wziął licytację na poziomie 4-5, zwykle brał też punkty. Licytuj odważniej; nowa punktacja zmniejsza, ale nie kasuje tej różnicy (22-26%).
 
 Automa solo: % wygranych partii mocny / średni
- * stara (4x2, wychodzi z długiego koloru, stara punktacja): 100 / - (zgadza się z Twoim 62:0)
+ * stara (4x2, wychodzi z długiego koloru, stara punktacja): 100 / - (zgadza się z wynikiem 62:0 przy stole)
  * Obecne poziomy (automa punktuje jak gracz, zaczyna z punktami): najłatwiejszy 92 / 74; łatwy 86 / 67; normalny 65 / 43; trudny 51 / 31.
  * Automa punktująca jak gracz, bez forów: 95 / 83. Rozgrywając, trafia dokładnie tylko w 6-9% kontraktów (nadróbki 71%), bo nie zna swoich kart pod spodem; stąd fory zamiast zmiany jej gry. Niższy próg licytacji ani licytowanie skokiem nie pomagają (93 / 74).
  * Dawniej (nadróbki automy jej nie szkodziły): łatwy 95 / 77, średni 85 / 67, normalny 57 / 29. Zmienione, bo w obronie nie było po co wciskać i gra solo różniła się od gry z człowiekiem.
- * Bez podmianki: +20-30. Bez 5. kolumny: +20. Wyjście z najdłuższego koloru zamiast atu: +40-55. Twoja podmianka i dokładanie kolumny to świetne reguły.
+ * Bez podmianki: +20-30. Bez 5. kolumny: +20. Wyjście z najdłuższego koloru zamiast atu: +40-55. Podmianka i dokładanie kolumny zostają.
  * Wyjście: atu od góry daje automie rozgrywającej 6,0 lewy, z długiego koloru 4,4. Przy tym broni też najlepiej.
  * Cała pula (24 karty) pod kolumnami vs 16 kart: bez różnicy, stąd 16. Druga dodatkowa kolumna: też bez różnicy.
  * Zrzutki z krótkiego czy długiego koloru: bez różnicy.

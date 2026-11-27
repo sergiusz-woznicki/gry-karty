@@ -12,12 +12,12 @@ Zasady
  * Pozostali mogą tylko dołożyć z ręki do istniejących układów (bez przebudowy), a kto nie może nic dołożyć, dobiera kartę.
  * Ręka pusta: wygrana.
 
- * Więc: słaba karta, dobry moment. Czasem dajesz wysokie atu tylko po to, żeby dostać turę z przebudową.
-
 Warianty
 
  * Bez atu: wygrywa najwyższa karta danego wyjścia.
 
 Inne tryby: solo, koop: nie ma.
 
-Skąd te liczby (sim/pom-machi.js lewy; 2 os, jedna talia): gracz, który dobiera kartę do lewy z myślą o przebudowie, wygrywa z grającym najniższą 64% (obaj przebudowują); z graczem bez przebudowy 84%. Bez atu: 61% (z atu 63%), więc oba warianty grają tak samo. Partia ok. 16 lew. 3-4 os niesprawdzone.
+Podpowiedzi: liczy się dobry moment, nie silna karta. Czasem dajesz wysokie atu tylko po to, żeby dostać turę z przebudową.
+
+Skąd te liczby (sim/pom-machi.js lewy; 2 os, jedna talia): gracz, który dobiera kartę do lewy z myślą o przebudowie, wygrywa z grającym najniższą 64% (obaj przebudowują); z graczem bez przebudowy 84%. Bez atu: 61%, czyli tak samo. Partia ok. 16 lew. 3-4 os niesprawdzone.

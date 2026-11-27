@@ -31,5 +31,4 @@ Podpowiedzi: graj z 5+ atutami (walety liczone) i asem z boku; jako obrońca nie
 Skąd te liczby (sim/tryby.js; mocny / prosty)
 
  * Solo: 5+ lew 77 / 55%, 6+ 61 / 35%, 7+ 40 / 19%.
-
  * Odchudzony 3 os (sim/pom-lew.js skat3, 9 rozdań): mocny wygrywa 47% (losowo 33%); 61% kontraktów wykonanych, 27% rozdań wszyscy pasują; null prawie się nie zdarza.

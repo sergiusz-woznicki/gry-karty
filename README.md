@@ -72,6 +72,6 @@ Własne gry i rozwinięcia:
 - **J Q K A**: figury; **BA**: bez atu; **K** przy liczbach w Półbrydżu: liczba lew w kontrakcie
 - **pomysł** lub **[P]**: nie z oryginalnych zasad
 - **sprawdzone**: przepuszczone przez symulator; **niesprawdzone**: ani symulator, ani stół
-- w `_spis.txt`: **K** kompetytywnie, **S** solo, **C** koop; `*` tryb dopisany i symulowany, `+` dopisany i niesprawdzony
+- w `_spis.txt`: **K** kompetytywnie, **S** solo, **C** koop; `*` tryb dopisany i symulowany, bez znaku z oryginału albo z gry własnej
 
 Zasady cudzych gier są streszczone własnymi słowami. Przy sporze rozstrzyga źródło podane w pliku.

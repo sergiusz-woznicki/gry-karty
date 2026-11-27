@@ -54,7 +54,7 @@ g('tt-schnapsen', 'Schnapsen i 66', '2', '20', 1, 'K', 'LEW MEL DOB OCZ', 'F', '
 g('mix-bezik-pinochle', 'Bezik i Pinochle', '2', '48-64', 2, 'K', 'LEW MEL DOB OCZ', 'F', 'D', names=[('Bezik', dict(k='64')), ('Pinochle', dict(k='48'))])
 g('mix-pikieta', 'Pikieta', '2', '32', 3, 'K', 'LEW MEL DOB', 'F', 'D')
 
-g('tt-german-whist', 'German Whist', '1-3', '52', 1, 'K S*', 'LEW DOB', 'G', '8DS')
+g('tt-german-whist', 'German Whist', '1-2', '52', 1, 'K S*', 'LEW DOB', 'G', '8DS')
 g('tt-open-whist', 'Open Whist', '1-4', '52', 2, 'K S* C*', 'LEW ODK DZI', 'G', 'Ż8DS', names=['Open Whist', ('Open Bridge', dict(tr=['K'], me='LEW LIC ODK'.split()))])
 g('tt-turnover-bridge', 'Turnover Bridge', '1-2', '52', 1, 'K S*', 'LEW ODK', 'G', '8DS')
 g('tt-skat-oficerski', 'Skat oficerski', '1-2', '32', 1, 'K S*', 'LEW ODK OCZ', 'G', '8DS')
@@ -92,7 +92,7 @@ g('solo-pasjanse-otwarte', 'Pasjanse otwarte', '1', '52', 2, 'S', 'PAS ODK', 'L'
 
 g('mix-kasyno-scopa', 'Kasyno i Scopa', '2-4', '40-52', 1, 'K', 'ZBI', 'M', '8KD', names=[('Kasyno', dict(k='52')), ('Scopa', dict(os='2-3', k='40')), ('Scopone', dict(os='4', k='40', tr=['K']))])
 g('inne-gops', 'GOPS', '2-3', '52', 1, 'K', 'CIE', 'M', '8D')
-g('inne-cuttle', 'Cuttle', '2', '52', 1, 'K', 'MOC TAB', 'M', 'ND')
+g('inne-cuttle', 'Cuttle', '2, 4', '52', 1, 'K', 'MOC TAB', 'M', 'ND')
 g('inne-sasiedzi', 'Sąsiedzi', '2-4', '52', 2, 'K', 'DRA SIL TAB', 'M', 'NK')
 g('inne-lancuch', 'Łańcuch', '2-4', '80', 2, 'K', 'DRA SIL TAB', 'M', 'NK')
 

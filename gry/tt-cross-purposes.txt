@@ -28,7 +28,7 @@ Inne tryby
 
 Podpowiedzi: długi kolor - atu; równy układ z grupą sąsiednich rang (7 6 5 w trzech kolorach) - ranga; rangi nad najstarszą nic nie są warte, więc patrz, co masz tuż poniżej.
 
-Skąd te liczby o wariantach (sim/pom-lew.js cross, pom-pb.js rank; mocny gracz / prosty, partie)
+Skąd te liczby (sim/pom-lew.js cross, pom-pb.js rank; mocny / prosty, partie)
 
  * Mocny wygrywa: iloczyn 90%, suma lew 94% (4-5 rozdań).
  * Wariant do półbrydża (obrońca nazywa rangę) odrzucony: przewaga mocnego spada o 40% (0,17 zamiast 0,29 odchylenia na rozdanie), 45% kontraktów pada.

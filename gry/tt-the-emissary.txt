@@ -1,6 +1,6 @@
 The Emissary (Wil Su, 2021)
 Solo, talia 52, 20-30 min. Lewowa z klimatem; pierwowzór For Northwood!
-Wg: https://rulespal.com/the-emissary/rulebook. Tryb koop i kompetytywny: mój pomysł.
+Wg https://rulespal.com/the-emissary/rulebook. Tryb koop i kompetytywny: mój pomysł.
 Wersja tematyczna (Muminki): Zielnik Paszczaka, coop-klimat-muminki-zielnik.txt
 
 W skrócie: jesteś posłem. Odwiedzasz osiem królestw i w każdym musisz wygrać dokładnie tyle debat, ile wynosi jego numer. Jedno pudło kończy grę. Debata to lewa przeciw wierzchowi talii, doradcy (walety) to moce.
@@ -58,6 +58,8 @@ Kompetytywnie 2 os
 
  * Wspólny rząd, wizyty na zmianę. Trafienie: władca i królestwo twoje. Pudło: królestwo zostaje. Po 12 wizytach albo gdy wezmą wszystkie: wygrywa, kto ma więcej; remis rozstrzyga suma numerów.
 
+Podpowiedzi: środkowe numery są najłatwiejsze, skrajne odwiedzaj z sojusznikami w zapasie; cel 6-8 potrzebuje więcej niż 8 debat (trefl), cel 1-2 kiera przy długim atu; najpierw pozbywaj się kart niepewnych (4-6 w zwykłych kolorach), pewniaki w obie strony zostaw na koniec.
+
 
 Skąd te liczby (sim/zamki.js i sim/tryby.js, bez doradców, atu lepsze z dwóch)
 
@@ -66,11 +68,3 @@ Skąd te liczby (sim/zamki.js i sim/tryby.js, bez doradców, atu lepsze z dwóch
  * Gdyby grać po 4 karty i odpowiadać na zmianę: 17%, dlatego odpowiadają obaj.
  * Kompetytywnie (bez doradców): mocny z prostym 74%, równi 53:47; po 12 wizytach średnio 2-3 królestwa na gracza.
  * Doradców nie symulowałem. To oni robią grę, więc trafień całej partii nie podaję.
-
-
-Podpowiedzi
-
- * Środkowe numery są najłatwiejsze; skrajne odwiedzaj z sojusznikami w zapasie i z ręką, która sama się prosi.
- * Cel 6-8 wymaga więcej niż 8 debat: trefl (dobieranie).
- * Cel 1-2: kier przy długim atu, dużo niskich kart.
- * Kolejność: najpierw pozbądź się z ręki kart niepewnych (4-6 w zwykłych kolorach), pewniaki w obie strony zostaw na koniec.

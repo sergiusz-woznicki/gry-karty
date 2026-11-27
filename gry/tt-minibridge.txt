@@ -45,8 +45,9 @@ Solo i koop (pomysł, sprawdzony)
  * 8 rozdań, suma punktów: brąz 1200, srebro 1800, złoto 2300.
  * Koop 2 os: jeden rozgrywa, drugi prowadzi dziadka; naradzacie się przy wyborze kontraktu, potem bez słów. Na zmianę. Progi niższe: brąz 1100, srebro 1700, złoto 2100.
 
-Skąd te liczby (sim/reszta.js): mocny średnio 283 pkt na rozdanie, mediana ośmiu 2280 (co czwarta seria ponad 2600); zachłanny 187 i 1490. Szlemów w symulacji nie było. Koop 2 os (dziadka prowadzi drugi gracz, nie widzi ręki rozgrywającego): mocni 257 pkt na rozdanie, mediana 2050; zachłanni 164 i 1310. 2-3 os kompetytywnie niesprawdzone.
- * Warianty solo (sim/reszta.js, MB_SC=pb, MB_LOW=7): różnica mocny - zachłanny w odchyleniach na rozdanie: zwykła punktacja 0,69, punktacja półbrydża 0,99, krótko na 32 kartach 0,57.
-
-
 Dalej: z kolegami po kilku wieczorach zwykła licytacja. Solo z licytacją: tt-solo-bridge-CUSTOM.txt, boty bez znaczonej talii: tt-bridge-for-one.txt.
+
+Skąd te liczby (sim/reszta.js)
+
+ * Mocny średnio 283 pkt na rozdanie, mediana ośmiu 2280 (co czwarta seria ponad 2600); zachłanny 187 i 1490. Szlemów w symulacji nie było. Koop 2 os (dziadka prowadzi drugi gracz, nie widzi ręki rozgrywającego): mocni 257 pkt na rozdanie, mediana 2050; zachłanni 164 i 1310. 2-3 os kompetytywnie niesprawdzone.
+ * Warianty solo (sim/reszta.js, MB_SC=pb, MB_LOW=7): różnica mocny - zachłanny w odchyleniach na rozdanie: zwykła punktacja 0,69, punktacja półbrydża 0,99, krótko na 32 kartach 0,57.

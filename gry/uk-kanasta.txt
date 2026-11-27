@@ -12,7 +12,7 @@ Klasyczna, w skrócie (4 os)
  * Pierwsze wyłożenie pary zależy od wyniku, 50-120 pkt. Stos zamrożony, gdy leży w nim dzika karta albo gdy para nic nie wyłożyła: bierze się go tylko parą naturalną.
  * Do 5000.
 
-Odchudzona (twoje kryteria)
+Odchudzona (pod założenia zbioru)
 
  * Dwie talie bez jokerów (104), bez dzikich kart, bez oczek, bez progu pierwszego wyłożenia; trójki zwykłe karty.
  * Zamiast stosu odrzuconych: rynek 5 odkrytych kart, uzupełnianych z talii (jak w uk-remik-rynek.txt). Bierzesz jedną, wykładasz, odrzucasz jedną (odrzucone przepadają).

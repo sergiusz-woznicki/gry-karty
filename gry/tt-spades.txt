@@ -42,12 +42,13 @@ Koop 2 os / solo (pomysł, sprawdzony)
  * Null: gracze mogą, automa nigdy.
  * Do 300. Trudniej: automa zaczyna ze 100 pkt.
 
-Skąd te liczby (sim/reszta.js; mocny / słaby): koop 2 os 86 / 43%, solo 79 / 31%. Automa wykonuje 69-88% kontraktów. Nulla w symulacji nie było.
- * Kompetytywnie 4 os (sim/pom-lew.js spades): mocna para (licytuje z rozkładu, gra z losowaniem rąk) wygrywa do 500: 50%, prościej do 40: 56%, krótsza partia. Zwykła heurystyka gra Spades prawie tak dobrze jak liczący gracz.
-
-
 Podpowiedzi
 
  * Wycena: A i K (w kolorze 2-5 kart) po lewie, Q w trójce pół, każdy pik od czwartego po lewie, krótki kolor przy 3+ pikach: lewa za przebitkę.
  * Zapowiadaj razem o 1 mniej niż suma nadziei: wpadka kosztuje dziesięć razy więcej niż nadróbka... ale worki (10 nadróbek) się zbierają.
  * Null: bez A i K, bez dłuższych figur, najwyżej trzy niskie piki.
+
+Skąd te liczby (sim/reszta.js; mocny / słaby)
+
+ * Koop 2 os 86 / 43%, solo 79 / 31%. Automa wykonuje 69-88% kontraktów. Nulla w symulacji nie było.
+ * Kompetytywnie 4 os (sim/pom-lew.js spades): mocna para (licytuje z rozkładu, gra z losowaniem rąk) wygrywa do 500: 50%, prościej do 40: 56%, krótsza partia. Zwykła heurystyka gra Spades prawie tak dobrze jak liczący gracz.

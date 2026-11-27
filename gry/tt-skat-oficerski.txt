@@ -1,5 +1,5 @@
 Skat oficerski (Offiziersskat)
-2 os, talia 32 (7-A), 15 min. Lewowa na odkrytych kolumnach. Bez oczek: twój "wariant D" dla dwojga ludzi.
+2 os, talia 32 (7-A), 15 min. Lewowa na odkrytych kolumnach. Niżej też wersja bez oczek, na lewy.
 Wg https://en.wikipedia.org/wiki/Officers%27_Skat
 
 W skrócie: skat we dwoje bez ręki: każdy gra z ośmiu stosików "odkryta na zakrytej" przed sobą, zagrana karta odsłania następną. Wygrywa 61 oczek.
@@ -36,5 +36,4 @@ Podpowiedzi: odkrywaj to, co zaraz zagrasz; nie odsłaniaj przeciwnikowi renonsu
 Skąd te liczby (sim/tryby.js; mocny / prosty)
 
  * Solo: 9+ lew 70 / 39%, 10+ 52 / 24%, 11+ 34 / 13%.
-
  * Kompetytywnie (sim/pom-lew.js stosiki, do 100): na lewy z licytacją mocny wygrywa 100% (76% kontraktów wykonanych), Arlekin 100% (97%), Admirał 100% (69%).

@@ -41,6 +41,6 @@ Inne tryby
 
 Podpowiedzi: 7 z pięcioma atutami i dwoma waletami to norma; talon daje przeciętnie jedną lewę; misera lubi drobnicę w każdym kolorze.
 
-Skąd te liczby o wariantach (sim/pom-lew.js f500; mocny gracz / prosty, partie)
+Skąd te liczby (sim/pom-lew.js f500; mocny / prosty, partie)
 
  * Mocna para wygrywa: do 500 66%, lżej do 60 67% (ok. 10 rozdań; do 100 byłoby 18 rozdań). Misery w symulacji nie było.

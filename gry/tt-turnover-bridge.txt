@@ -28,5 +28,4 @@ Podpowiedzi: najpierw odkrywaj (graj z wierzchów mniej ważnych kolorów), śre
 Skąd te liczby (sim/tryby.js; mocny / prosty)
 
  * Solo: 14+ lew 78 / 45%, 15+ 62 / 31%, 16+ 50 / 18%. Gdy atu wybierasz ty (najdłuższy kolor z figurami): 14+ 85 / 60%.
-
  * Kompetytywnie (sim/pom-lew.js stosiki): mocny wygrywa pojedyncze rozdanie 66%, serię do 5 wygranych 98%. Atu z wyboru 64 / 97%, 32 karty 62 / 95%, z kontraktem (do 100) 100%, kontrakty wykonane 65%.

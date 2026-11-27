@@ -38,13 +38,13 @@ Koop (pomysł, sprawdzony)
  * Limit: 2 os 14 / 13 / 12 (łatwy / normalny / trudny), 3 os 13 / 12 / 11.
  * Rąk nie pokazujecie; stół budujecie razem i przy nim wolno rozmawiać. Z dzieckiem: ręce odkryte.
 
-Skąd te liczby (sim/machi.js, gracz bezbłędny w przebudowach, wykłada zawsze wszystko, co się da): solo 15 - 81%, 13 - 46%, 17 - 96%. Koop 2 os 14 - 87%, 13 - 72, 12 - 43. Koop 3 os 13 - 93, 12 - 80, 11 - 55. Człowiek przegapi część przebudów, więc będzie trudniej. Bez limitu zawsze się udaje.
-
-
 Podpowiedzi
 
  * Szukaj czwórek i ciągów dłuższych niż 3: ich skrajne karty są do wzięcia za darmo.
  * Dwie karty z ręki łatwiej wcisnąć niż jedną: pary rangi i sąsiedzi w kolorze czekają na trzecią ze stołu.
  * Nie wykładaj układów, które nic ci nie dają, jeśli przeciwnik ma mało kart: każda karta na stole pomaga i jemu. (Solo i koop: wykładaj wszystko.)
 
-Rynek (sim/pom-machi.js): dwóch graczy z pełną przebudową; ten, który wybiera z rynku z głową, wygrywa 59%; przy zakrytym stosie 49% (nie ma czego wybierać).
+Skąd te liczby (sim/machi.js, gracz bezbłędny w przebudowach, wykłada zawsze wszystko, co się da)
+
+ * Solo 15 - 81%, 13 - 46%, 17 - 96%. Koop 2 os 14 - 87%, 13 - 72, 12 - 43. Koop 3 os 13 - 93, 12 - 80, 11 - 55. Człowiek przegapi część przebudów, więc będzie trudniej. Bez limitu zawsze się udaje.
+ * Rynek (sim/pom-machi.js): dwóch graczy z pełną przebudową; ten, który wybiera z rynku z głową, wygrywa 59%; przy zakrytym stosie 49% (nie ma czego wybierać).

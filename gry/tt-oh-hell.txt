@@ -38,5 +38,4 @@ Podpowiedzi: licz pewne; niska zapowiedź jest łatwiejsza do dopilnowania przy 
 Skąd te liczby
 
  * Koop (bez haka, zapowiedzi jawne, rozdania 1-8, wspólne życia) wyrzucony: w symulacji 4 os mocni mają średnio 11,4 pudła na partię, słabi 12,5. Za trudne i prawie bez wpływu gry.
-
- * Tajne zapowiedzi (sim/pom-lew.js ohhell, 4 os, rozdania 10..1): mocny wygrywa 43% (jawne z hakiem: 40%, losowo byłoby 25%); trafia 65% zapowiedzi, prości 56%.
+ * Tajne zapowiedzi (sim/pom-lew.js ohhell, 4 os, rozdania od 10 do 1): mocny wygrywa 43% (jawne z hakiem: 40%, losowo byłoby 25%); trafia 65% zapowiedzi, prości 56%.
