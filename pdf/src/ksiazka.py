@@ -1,4 +1,5 @@
-# b') ten sam zbior jako ksiazeczka A5: arkusze A4 poziomo, druk dwustronny (odwracanie po krotkiej krawedzi), zgiac na pol, zszyc.
+# b') ten sam zbior jako ksiazeczka A5: arkusze A4 poziomo, druk dwustronny (odwracanie po krotkiej krawedzi). Arkusze ida zeszytami
+# po ok. ZESZYT: kazdy zeszyt zgiac na pol i zszyc osobno, zeszyty polozyc jeden za drugim (i ew. skleic grzbietem).
 # Gra na stronie A5; gdy sie nie miesci (czcionka < MIN1), na rozkladowce. Rozdzialy (rodziny) sie nie mieszaja: w obrebie rozdzialu
 # wolno zamienic kolejnosc, zeby rozkladowka zaczela sie na lewej stronie; inaczej strona zostaje pusta. python ksiazka.py
 import re, copy
@@ -6,6 +7,7 @@ import zbior as Z
 from common import *
 
 MIN1 = 7.4   # najmniejsza czcionka na pojedynczej stronie
+ZESZYT = 7   # arkuszy w zeszycie (ok.)
 W, H = 148.5, 210.0  # strona A5 w mm
 OUT_M, IN_M = 7.0, 10.0  # margines zewnetrzny i wewnetrzny (przy grzbiecie)
 
@@ -122,16 +124,30 @@ def build():
             f, w, off = e; h = f(w)
         pad = '' if not h else '<div class="pn">%d</div>' % n
         return '<div class="slot %s"><div class="in" style="left:%smm">%s</div>%s</div>' % (side, -W if off else 0, h, pad)
-    sheets = []
-    for i in range(L // 4):
-        a, b, c, d = L - 2 * i, 1 + 2 * i, 2 + 2 * i, L - 1 - 2 * i
-        sheets.append('<div class="sheet">%s%s</div>' % (slot(a, 'L'), slot(b, 'R')))
-        sheets.append('<div class="sheet">%s%s</div>' % (slot(c, 'L'), slot(d, 'R')))
-    return doc(''.join(sheets)), L, [(n, w) for n, f, w in pages], blanks
+    # zeszyty po ok. ZESZYT arkuszy, kazdy zlozony i zszyty osobno; ulozone jeden za drugim daja cala ksiazke
+    n = L // 4; k = max(1, round(n / ZESZYT)); sizes = [n // k + (1 if i < n % k else 0) for i in range(k)]
+    sheets, s0, zesz = [], 1, []
+    for m in sizes:
+        e = s0 + 4 * m - 1; zesz.append((m, s0, e))
+        for i in range(m):
+            a, b, c, d = e - 2 * i, s0 + 2 * i, s0 + 1 + 2 * i, e - 1 - 2 * i
+            sheets.append('<div class="sheet">%s%s</div>' % (slot(a, 'L'), slot(b, 'R')))
+            sheets.append('<div class="sheet">%s%s</div>' % (slot(c, 'L'), slot(d, 'R')))
+        s0 = e + 1
+    # rozkladowka na styku zeszytow (lewa polowa na koncu jednego, prawa na poczatku nastepnego)
+    styk, q = [], 1
+    for nm, f, w in pages:
+        if w and any(q == e for _, _, e in zesz[:-1]): styk.append(nm)
+        q += 2 if w else 1
+    return doc(''.join(sheets)), L, [(n, w) for n, f, w in pages], blanks, zesz, styk
 
 
 if __name__ == '__main__':
-    h, L, pl, blanks = build()
+    h, L, pl, blanks, zesz, styk = build()
     rep = render(h, 'gry-zwykle-karty-ksiazka')
     print('stron A5:', L, 'arkuszy:', L // 4, 'pustych w srodku:', blanks)
+    a = 1
+    for i, (m, s0, e) in enumerate(zesz):
+        print('zeszyt %d: arkusze %d-%d (%d), strony %d-%d' % (i + 1, a, a + m - 1, m, s0, e)); a += m
+    if styk: print('rozkladowki na styku zeszytow:', styk)
     print('rozkladowki:', [n for n, w in pl if w])
