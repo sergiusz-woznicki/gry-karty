@@ -14,4 +14,4 @@ W skrócie: obcy (czerwone) przychodzą po trzech, czarni obrońcy ich odpieraj�
  * Po opróżnieniu talii obcych: druga fala - przetasuj odrzucone jako nową talię obcych (już dwubarwną). W drugiej fali przy podwójnym ataku odpadają obrońcy tej barwy co obcy.
  * Wygrana: druga fala opróżniona. Zero obrońców: przegrana. Wynik: karty w talii obrońców + obrońcy na stole.
 
-Inne tryby: koop 2 os - naradzacie się (wszystko jawne); kompet - dwie talie i porównanie wyniku [pomysł].
+Inne tryby: koop 2 os - naradzacie się (wszystko jawne). Kompet na dwóch taliach odrzucony: pasjans wygrywa się rzadko (w symulacji ok. 13%), więc w ponad 80% partii obaj mają 0.

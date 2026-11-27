@@ -14,14 +14,12 @@ Starszeństwo
  * Nierozdający wychodzi, 13 lew, zapisujecie lewy.
  * Faza 2: drugi gracz rozdaje niegrane dotąd 26 kart. Nierozdający mówi teraz to, czego sam nie wybierał poprzednio (kto wybierał atu, ten teraz rangę); drugi uzupełnia. 13 lew.
  * Wynik: lewy z fazy 2 x (lewy z fazy 1 + 1). Do 100.
- * Prościej (pomysł): suma lew z obu faz, do 3 wygranych rozdań. Bez mnożenia.
+ * Prościej: suma lew z obu faz, do 3 wygranych rozdań. Bez mnożenia.
 
 4 os
 
  * Po 13. Od lewej rozdającego każdy proponuje atu albo rangę, bez pasowania. Gdy ktoś powtórzy cudzą propozycję, tych dwóch to para z tą rzeczą; pozostali dwaj licytują dalej, aż zgodzą się co do drugiej rzeczy. (Stałe pary: muszą się zgodzić partnerzy.)
  * Wynik pary: (lewy jednego + 1) x (lewy drugiego + 1).
-
-Do półbrydża (pomysł): wygrywasz licytację - ty nazywasz atu, obrońca rangę najstarszą w całym rozdaniu. Dużo blefu, ani odrobiny liczenia. Uwaga: wtedy asy nic nie są warte w licytacji, licz długość.
 
 Inne tryby
 
@@ -29,3 +27,8 @@ Inne tryby
  * Solo: nie ma (kto wybierze rangę?).
 
 Podpowiedzi: długi kolor - atu; równy układ z grupą sąsiednich rang (7 6 5 w trzech kolorach) - ranga; rangi nad najstarszą nic nie są warte, więc patrz, co masz tuż poniżej.
+
+Skąd te liczby o wariantach (sim/pom-lew.js cross, pom-pb.js rank; mocny gracz / prosty, partie)
+
+ * Mocny wygrywa: iloczyn 90%, suma lew 94% (4-5 rozdań).
+ * Wariant do półbrydża (obrońca nazywa rangę) odrzucony: przewaga mocnego spada o 40% (0,17 zamiast 0,29 odchylenia na rozdanie), 45% kontraktów pada.

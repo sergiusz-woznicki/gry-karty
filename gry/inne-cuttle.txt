@@ -38,10 +38,12 @@ Warianty
 
  * 4: dwie odrzucane losowe (mocniejsza).
  * Łagodny start: bez J i 8.
- * 4 os w parach: każdy osobna ręka, punkty pary wspólnie, cel 30. (pomysł)
+ * 4 os w parach: każdy osobna ręka, punkty pary wspólnie, cel 30 (królowie obniżają go jak przy 21).
 
 Inne tryby
 
  * Solo: brak sensownego (karty trzymane na rękach), poza grą obiema stronami. Koop: nie ma.
 
 Podpowiedzi: nie kładź punktów bez osłony, gdy przeciwnik ma dużą rękę; dwójki trzymaj na królowe i kontry; król + szybkie punkty wygrywa częściej niż zbieranie do 21; asa graj, gdy ty masz mniej na stole.
+
+Skąd te liczby (sim/pom-inne.js cuttle): mocni wygrywają 2 os 70%, 4 os w parach 72%; partia ok. 7-8 kolejek na gracza w obu.

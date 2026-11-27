@@ -20,7 +20,7 @@ Starszeństwo jak w skacie
  * Grand: atu tylko walety. Pas obu: Ramsch, wygrywa mniej oczek.
 
 
-Pod twoje kryteria (pomysł)
+Na lewy, bez oczek
 
  * Zwykłe starszeństwo (A K Q J 10...), atu bez waletów, liczą się lewy: rozdajecie wszystko, licytacja jak w półbrydżu (próg 8 z 16 lew), gdy widać po 8 odkrytych kart obu stron. Punktacja półbrydża, gra do 100.
  * Arlekin: każda druga karta stoi na ręce tyłem do ciebie (widzi ją tylko przeciwnik). Grać wolno widzianymi; zagrana odwraca swoją parę.
@@ -36,3 +36,5 @@ Podpowiedzi: odkrywaj to, co zaraz zagrasz; nie odsłaniaj przeciwnikowi renonsu
 Skąd te liczby (sim/tryby.js; mocny / prosty)
 
  * Solo: 9+ lew 70 / 39%, 10+ 52 / 24%, 11+ 34 / 13%.
+
+ * Kompetytywnie (sim/pom-lew.js stosiki, do 100): na lewy z licytacją mocny wygrywa 100% (76% kontraktów wykonanych), Arlekin 100% (97%), Admirał 100% (69%).

@@ -16,8 +16,8 @@ Warianty
 
  * Z dzieckiem: krócej, A-7 w każdym kolorze (7 nagród).
  * Odkryte karty licytacji po każdej turze (domyślnie tak leżą): łatwiej śledzić.
- * 3 os: trzeci bierze kiery. Remis najwyższych: wygrywa najwyższa jedyna (pomysł).
- * GOPS z mocami (pomysł): J nagroda bez wartości, za to zwycięzca odzyskuje jedną zagraną kartę.
+ * 3 os: trzeci bierze kiery. Remis najwyższych: wygrywa najwyższa jedyna.
+ * GOPS z mocami: J nagroda bez wartości, za to zwycięzca odzyskuje jedną zagraną kartę.
 
 Inne tryby
 
@@ -25,3 +25,5 @@ Inne tryby
  * Koop: nie ma.
 
 Podpowiedzi: przebijaj o 1; słabe nagrody oddawaj najniższą kartą; jeśli przeciwnik kładzie po prostu kartę równą nagrodzie, bij go zawsze o 1 wyższą, a króla oddaj mu asem.
+
+Skąd te liczby (sim/pom-inne.js gops; gracz liczący przeciw grającemu "karta = nagroda"): 2 os 97%, z mocami 97%; 3 os 98%, z "najwyższą jedyną" 95%. Remisów o pierwsze miejsce prawie nie ma.

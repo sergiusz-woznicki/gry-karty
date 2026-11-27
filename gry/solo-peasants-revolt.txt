@@ -24,6 +24,6 @@ Szturm na Tower: gdy talia wyzwań pusta, figury i odłożone karty liczbowe ł�
 
 Łatwiej: 10 kart poparcia. Trudniej: 5. Warianty autora: stałe przygotowanie (7+10 kart liczbowych, 6 figur w Tower), jokery życzliwe (5 bez koloru) i wrogie (figura +3).
 
-Inne tryby: kompet / koop brak. Dla dwojga [pomysł]: jeden prowadzi poparcie, drugi rękę.
+Inne tryby: kompet / koop brak.
 
 Podpowiedzi: wcześnie buduj poparcie (par tej samej rangi), przed Towerem oszczędzaj karty do szturmu; chłopów niskich rang bierz łatwo, wysokie sekwensy zostaw na koniec; licz karty do końca talii wyzwań.

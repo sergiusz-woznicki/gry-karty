@@ -12,12 +12,11 @@ Klasyczna, w skrócie (4 os)
  * Pierwsze wyłożenie pary zależy od wyniku, 50-120 pkt. Stos zamrożony, gdy leży w nim dzika karta albo gdy para nic nie wyłożyła: bierze się go tylko parą naturalną.
  * Do 5000.
 
-Odchudzona (twoje kryteria; pomysł)
+Odchudzona (twoje kryteria)
 
- * Bez oczek, bez progu pierwszego wyłożenia. Stosu nigdy się nie zamraża; trójki zwykłe karty. Dzikie tylko jokery (4 na 108) albo wcale (wtedy 104).
- * Wynik: kanasta 1, czysta kanasta 2. Reszta kart nic. Kto zamknie, +1. Trzy rozdania.
- * Rynek: zamiast stosu odrzuconych 5 odkrytych kart (jak w uk-remik-rynek.txt). Kanasty są wtedy planem, nie szczęściem.
- * Mniej: kanasta z 5 takich samych, jeśli talia jedna (wystarczy 2 os).
+ * Dwie talie bez jokerów (104), bez dzikich kart, bez oczek, bez progu pierwszego wyłożenia; trójki zwykłe karty.
+ * Zamiast stosu odrzuconych: rynek 5 odkrytych kart, uzupełnianych z talii (jak w uk-remik-rynek.txt). Bierzesz jedną, wykładasz, odrzucasz jedną (odrzucone przepadają).
+ * Wynik: kanasta 1. Reszta kart nic. Kto zamknie (pusta ręka i co najmniej jedna kanasta), +1. Trzy rozdania.
 
 2 os: klasycznie po 15, ciągniesz 2, odrzucasz 1, zamknięcie z dwiema kanastami. 3 os: kto pierwszy weźmie stos, gra sam na dwóch; w odchudzonej po prostu każdy sobie.
 
@@ -26,3 +25,5 @@ Inne tryby
  * Koop, solo: nie ma. Sprawdzony wspólny wariant (rynek, wspólne kanasty) odpadł: prosta reguła "bierz rangę, której masz najwięcej" robi tyle samo co gracz liczący, więc nie ma czego kombinować.
 
 Podpowiedzi: zbieraj najmniej popularne rangi; w klasycznej bierz stos, kiedy jest duży; w odchudzonej kontroluj, ile kart rangi jeszcze krąży (8 na rangę w dwóch taliach).
+
+Skąd te liczby (sim/pom-inne.js kanasta; 2 os, mocny / prosty): z rynkiem mocny wygrywa 67%, ze stosem odrzuconych (brany w całości) 46%, czyli o stosie decyduje los. Kanasta z 5 na jednej talii odpadła: w jednej talii są tylko 4 karty rangi.

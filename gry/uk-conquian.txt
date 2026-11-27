@@ -14,8 +14,10 @@ Zasady
  * Wymuszenie: jeśli środkowa karta pasuje do czyjegoś wyłożonego układu bez dopłaty z ręki, wolno ją temu graczowi narzucić (musi dołożyć i odrzucić kartę z ręki). Na swojej turze ktoś inny może narzucić ją tobie.
  * Wygrana: cała liczba kart wyłożona. Stos się skończył: remis.
 
-Warianty: po 10 kart, cel 11; 52 karty z 8-10 włączonymi (mniej losu); zamiast remisu po stosie wygrywa, kto wyłożył więcej (pomysł).
+Warianty: po 10 kart, cel 11; 52 karty z 8-10 włączonymi (mniej losu); zamiast remisu po stosie wygrywa, kto wyłożył więcej.
 
 Inne tryby: solo, koop - nie ma.
 
 Podpowiedzi: pamiętaj, które karty już nie wrócą (odrzucone karty są martwe); wymuszenie potrafi zabić przeciwnikowi plan: patrz, jaka karta psuje mu liczbę kart na ręce; trzymaj otwarte dwa kierunki.
+
+Skąd te liczby (sim/pom-inne.js conquian): stos kończy się bez zwycięzcy w ok. 7% partii; rozstrzyganie "kto wyłożył więcej" daje wynik w 3/4 z nich.

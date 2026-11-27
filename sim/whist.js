@@ -39,7 +39,7 @@ function german(N, type, ncol, peek, stakeRule, fast) {
   console.log('german', type, 'kolumn', ncol, 'podmianka', peek, 'stawka', stakeRule, o.join(' '));
 }
 // ---------- OPEN WHIST: 4 rece w kolumnach 1-2-3-4-3; czlowiek N-S (0,2), automa 1,3
-const SH = [1, 2, 3, 4, 3];
+const SH = process.env.OW_SH ? process.env.OW_SH.split(',').map(Number) : [1, 2, 3, 4, 3]; const OT = +(process.env.OW_T || 13), OLOW = +(process.env.OW_LOW || 2), OHALF = +(process.env.OW_HALF || 0);
 function openW(N, lr, depth, humanAll) {
   const hist = Array(14).fill(0), ah = Array(14).fill(0);
   const clone = s => ({ c: s.c.map(h => h.map(x => x.slice())), t: s.t.slice(), tr: s.trump !== undefined ? s.tr.slice() : s.tr.slice(), trump: s.trump, turn: s.turn, done: s.done });
@@ -65,11 +65,16 @@ function openW(N, lr, depth, humanAll) {
     const L = lg(s, s.turn); let best = L[0], bv = -1e9;
     for (const c of L) { const x = clone(s); ap(x, s.turn, c); const z = val(x, me, d - 1); if (z > bv) { bv = z; best = c; } } return [best, bv];
   };
-  const val = (s, me, d) => { if (s.done === 13) return s.t[0]; if (s.turn % 2 === 1) { const x = s; ap(x, x.turn, auto(x, x.turn)); return val(x, me, d); } if (d <= 0) { const x = s; while (x.done < 13) ap(x, x.turn, x.turn % 2 ? auto(x, x.turn) : auto(x, x.turn)); return x.t[0]; } return search(s, me, d)[1]; };
+  const val = (s, me, d) => { if (s.done === OT) return s.t[0]; if (s.turn % 2 === 1) { const x = s; ap(x, x.turn, auto(x, x.turn)); return val(x, me, d); } if (d <= 0) { const x = s; while (x.done < OT) ap(x, x.turn, x.turn % 2 ? auto(x, x.turn) : auto(x, x.turn)); return x.t[0]; } return search(s, me, d)[1]; };
   for (let g = 0; g < N; g++) {
-    const d = E.shuffle(E.deck(2)), c = []; for (let p = 0; p < 4; p++) { const h = d.slice(p * 13, p * 13 + 13); let i = 0; c.push(SH.map(n => { const x = h.slice(i, i + n); i += n; return x; })); }
+    const d = E.shuffle(E.deck(OLOW)), c = []; for (let p = 0; p < 4; p++) { const h = d.slice(p * OT, p * OT + OT); let i = 0; c.push(SH.map(n => { const x = h.slice(i, i + n); i += n; return x; })); }
     const dealer = g % 4, trump = S(c[dealer][0][0]); const s = { c, t: [0, 0], tr: [], trump, turn: (dealer + 1) % 4, done: 0 };
-    while (s.done < 13) { const p = s.turn; ap(s, p, p % 2 ? auto(s, p) : humanAll === 'h' ? auto(s, p) : search(s, p, depth)[0]); }
+    const half = (s, p) => { // polotwarta: kolumna 3 zakryta poza wierzchem - usrednij po losowych ukryciach
+      const L = lg(s, p); if (L.length === 1) return L[0]; const sc = L.map(() => 0);
+      for (let m = 0; m < 6; m++) { const x0 = clone(s); const hid = []; x0.c.forEach(h => { const k = h[2]; if (k) for (let j = 0; j < k.length - 1; j++) hid.push(k[j]); }); E.shuffle(hid); let q = 0; x0.c.forEach(h => { const k = h[2]; if (k) for (let j = 0; j < k.length - 1; j++) k[j] = hid[q++]; });
+        L.forEach((c, i) => { const x = clone(x0); ap(x, p, c); sc[i] += val(x, p, depth - 1); }); }
+      return L[sc.indexOf(Math.max(...sc))]; };
+    while (s.done < OT) { const p = s.turn; ap(s, p, p % 2 ? auto(s, p) : humanAll === 'h' ? auto(s, p) : OHALF ? half(s, p) : search(s, p, depth)[0]); }
     hist[s.t[0]]++;
   }
   let a = 0; const o = []; for (let k = 13; k >= 5; k--) { a += hist[k]; o.push(k + '+:' + (100 * a / N).toFixed(0) + '%'); }

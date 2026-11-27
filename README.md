@@ -44,7 +44,7 @@ Przedrostek mówi, co to za gra:
 |---|---|---|
 | `tt-` | lewowe (i Regicide) | Półbrydż, 8 Zamków, Spades, The Crew, Skat |
 | `coop-klimat-` | koop z klimatem na talie muminkowe i All In: Predictions | Randki w Dolinie, Słońce wraca, Gabinet snów |
-| `mix-` | lewy z układami, zbieranie | Remik lewowy, pikieta, Scopa |
+| `mix-` | lewy z układami, zbieranie | Machiavelli + lewy, pikieta, Scopa |
 | `uk-` | układowe | Machiavelli, Remik z rynkiem, Gin |
 | `wsp-` | wspinaczkowe | Haggis, Tichu, Big Two |
 | `solo-` | solo nielewowe | Card Capture, Gridcannon, pasjanse otwarte |
@@ -58,7 +58,7 @@ Własne gry i rozwinięcia:
 - [Koop z klimatem](gry/coop-klimat-karty.txt): jedenaście gier muminkowych (z przygodą paragrafową, grą taktyczną i kampanią) i trzy na talii All In
 - [Rozkaz](gry/inne-rozkaz.txt) i [Mgła](gry/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/inne-sasiedzi.txt) i [Łańcuch](gry/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/inne-zaciag.txt) (budowanie talii, też koop)
 - [Brydż solo na talii znaczonej](gry/tt-solo-bridge-CUSTOM.txt)
-- [Remik lewowy](gry/mix-remik-lewowy.txt), [Machiavelli + lewy](gry/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/uk-remik-rynek.txt)
+- [Machiavelli + lewy](gry/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/uk-remik-rynek.txt)
 
 ### Reszta
 

@@ -64,16 +64,19 @@ function spades(N, mode, type, rule) {
 }
 // ---- MINIBRIDGE solo: S+N (N odkryty) przeciw E,W z kolumn; kontrakt wybrany po obejrzeniu obu rak i wierzchow
 function mini(N, type, koop) { // koop: N gra drugi gracz, nie widzi reki S
-  const game = [11, 11, 10, 10, 9]; const pt = (s, lv, t) => { const need = lv ? game[s] : 7; if (t < need) return -50 * (need - t); const x = t - 6; return (s < 2 ? 20 * x : 30 * x) + (s === 4 ? 10 : 0) + (lv ? 300 : 50); };
+  const game = [11, 11, 10, 10, 9]; const PB = process.env.MB_SC === 'pb', LOW = +(process.env.MB_LOW || 2), TT = LOW === 7 ? 8 : 13;
+  const pt0 = (s, lv, t) => { const need = lv ? game[s] : 7; if (t < need) return -50 * (need - t); const x = t - 6; return (s < 2 ? 20 * x : 30 * x) + (s === 4 ? 10 : 0) + (lv ? 300 : 50); };
+  const ptPB = (s, K, t) => t === K ? 2 * K : t > K ? K - 2 * (t - K) : -4 * (K - t); // obroncy dostaja; tu: wynik rozgrywajacego minus obroncy
+  const pt = PB ? ptPB : pt0; const LV = PB ? (TT === 8 ? [5, 6, 7, 8] : [7, 8, 9, 10, 11, 12, 13]) : [0, 1];
   const out = [], cnt = { czesc: 0, dograna: 0, wpadka: 0 };
   for (let g = 0; g < N; g++) {
-    let H, p; do { const d = E.shuffle(E.deck(2)); H = [0, 1, 2, 3].map(i => d.slice(i * 13, i * 13 + 13)); p = hc(H[0]) + hc(H[2]); } while (p === 20); if (p < 20) H = [H[1], H[2], H[3], H[0]];
-    const cols = [null, col(H[1], 4), null, col(H[3], 4)]; const mk = s => { const st = base({ own: [0, 1, 0, 1], team: [0, 1, 0, 1], hands: [H[0].slice(), null, H[2].slice(), null], cols: cols.map(c => c && c.map(x => x.slice())), trump: s, bids: [99, 99], T: 13, turn: 1, open: [1, 0, 1, 0] }); st.tricks = [0, 0]; st.autoWants = () => true; return st; };
-    let best = -1e9, bs = 0, bl = 0; for (let s = 0; s < 5; s++) { const tr = []; for (let i = 0; i < (type === 'X' ? 16 : 6); i++) { const st = det(mk(s), 0); rollAll(st); tr.push(st.tricks[0]); } for (const l of [0, 1]) { const v = avg(tr.map(t => pt(s, l, t))); if (v > best) { best = v; bs = s; bl = l; } } }
-    const st = mk(bs); if (koop) st.open = [0, 0, 1, 0]; play(st, type, z => pt(bs, bl, z.tricks[0]) + z.tricks[0], 8); const v = pt(bs, bl, st.tricks[0]); out.push(v); cnt[v < 0 ? 'wpadka' : bl ? 'dograna' : 'czesc']++;
+    let H, p; do { const d = E.shuffle(E.deck(LOW)); H = [0, 1, 2, 3].map(i => d.slice(i * TT, i * TT + TT)); p = hc(H[0]) + hc(H[2]); } while (p === 20); if (p < 20) H = [H[1], H[2], H[3], H[0]];
+    const cols = [null, col(H[1], 4), null, col(H[3], 4)]; const mk = s => { const st = base({ own: [0, 1, 0, 1], team: [0, 1, 0, 1], hands: [H[0].slice(), null, H[2].slice(), null], cols: cols.map(c => c && c.map(x => x.slice())), trump: s, bids: [99, 99], T: TT, turn: 1, open: [1, 0, 1, 0] }); st.tricks = [0, 0]; st.autoWants = () => true; return st; };
+    let best = -1e9, bs = 0, bl = 0; for (let s = 0; s < 5; s++) { const tr = []; for (let i = 0; i < (type === 'X' ? 16 : 6); i++) { const st = det(mk(s), 0); rollAll(st); tr.push(st.tricks[0]); } for (const l of LV) { const v = avg(tr.map(t => pt(s, l, t))); if (v > best) { best = v; bs = s; bl = l; } } }
+    const st = mk(bs); if (koop) st.open = [0, 0, 1, 0]; play(st, type, z => pt(bs, bl, z.tricks[0]) + z.tricks[0], 8); const v = pt(bs, bl, st.tricks[0]); out.push(v); cnt[v < 0 ? 'wpadka' : (PB ? st.tricks[0] === bl : bl) ? 'dograna' : 'czesc']++;
   }
   const s8 = []; for (let i = 0; i < 4000; i++) { let t = 0; for (let k = 0; k < 8; k++) t += out[(E.rnd() * N) | 0]; s8.push(t); } s8.sort((a, b) => b - a);
-  console.log('minibridge ' + (koop ? 'koop 2 os' : 'solo'), type, JSON.stringify(cnt), 'pkt/rozd', avg(out).toFixed(0), 'suma 8 rozdan: 25%/50%/75%', s8[1000], s8[2000], s8[3000]);
+  console.log('minibridge ' + (koop ? 'koop 2 os' : 'solo'), type, JSON.stringify(cnt), 'pkt/rozd', avg(out).toFixed(1), 'sd', Math.sqrt(avg(out.map(x => (x - avg(out)) ** 2))).toFixed(1), 'suma 8 rozdan: 25%/50%/75%', s8[1000], s8[2000], s8[3000]);
 }
 // ---- DRAFT 16 i POLOWKI (druga polowa): pelna informacja
 function draft(N, alt) {

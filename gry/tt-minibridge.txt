@@ -23,7 +23,7 @@ Prosta pomoc
  * 25+ punktów na obu rękach: dograna. 20-24: częściówka. 33+: pomyśl o szlemie.
  * 8+ kart kier lub pik razem: ten kolor atu. Inaczej BA.
 
-Bez liczenia (pomysł)
+Bez liczenia
 
  * Punktacja półbrydża: rozgrywający deklaruje K = 7-13; dokładnie 2 x K, nadróbki K i po 2 dla obrońców, wpadka 4 za lewę. Znika tabela, zostaje wycena.
 
@@ -31,7 +31,7 @@ Bez liczenia (pomysł)
 Warianty
 
  * Dziadek podaje najpierw tylko rozkład (ile w kolorach); kartę odkrywa po wiście. Bliżej brydża.
- * Krótko: 32 karty (7-A), po 8. Częściówka 5, dograna 6 (BA) albo 7 (kolor) lew. Punkty jak w półbrydżu. (pomysł)
+ * Krótko: 32 karty (7-A), po 8. Częściówka 5, dograna 6 (BA) albo 7 (kolor) lew. Punkty jak w półbrydżu.
  * 3 os: czwartą rękę dostaje ten, kto ma najwięcej punktów; odkrywa ją po ogłoszeniu punktów trzech graczy i wybiera kontrakt. Pozostali to obrona.
  * 2 os: cztery ręce, każdy ma dwie naprzeciwległe, siedzicie pod kątem. Obie swoje oglądasz; rozgrywa strona z większą liczbą punktów. Po wiście wszystkie dziadki odkryte.
 
@@ -46,6 +46,7 @@ Solo i koop (pomysł, sprawdzony)
  * Koop 2 os: jeden rozgrywa, drugi prowadzi dziadka; naradzacie się przy wyborze kontraktu, potem bez słów. Na zmianę. Progi niższe: brąz 1100, srebro 1700, złoto 2100.
 
 Skąd te liczby (sim/reszta.js): mocny średnio 283 pkt na rozdanie, mediana ośmiu 2280 (co czwarta seria ponad 2600); zachłanny 187 i 1490. Szlemów w symulacji nie było. Koop 2 os (dziadka prowadzi drugi gracz, nie widzi ręki rozgrywającego): mocni 257 pkt na rozdanie, mediana 2050; zachłanni 164 i 1310. 2-3 os kompetytywnie niesprawdzone.
+ * Warianty solo (sim/reszta.js, MB_SC=pb, MB_LOW=7): różnica mocny - zachłanny w odchyleniach na rozdanie: zwykła punktacja 0,69, punktacja półbrydża 0,99, krótko na 32 kartach 0,57.
 
 
 Dalej: z kolegami po kilku wieczorach zwykła licytacja. Solo z licytacją: tt-solo-bridge-CUSTOM.txt, boty bez znaczonej talii: tt-bridge-for-one.txt.

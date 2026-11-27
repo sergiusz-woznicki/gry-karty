@@ -1,5 +1,5 @@
 Machiavelli + lewy
-2-4 os, dwie talie (2 os: jedna), 25 min. Kto bierze lewę, ten może przebudować stół. Pomysł własny, niesprawdzony.
+2-4 os, dwie talie (2 os: jedna), 25 min. Kto bierze lewę, ten może przebudować stół. Pomysł własny, sprawdzony symulatorem we dwoje, nie przy stole.
 
 W skrócie: zwycięzca lewy dostaje turę Machiavelli: kartami z lewy i z ręki może przebudować cały stół. Pozostali tylko dokładają. Wygrywa pusta ręka.
 
@@ -17,6 +17,7 @@ Zasady
 Warianty
 
  * Bez atu: wygrywa najwyższa karta danego wyjścia.
- * Tura zwycięzcy tylko "dokładanie", a przebudowa co trzecią lewę.
 
-Inne tryby: solo, koop: nie ma (niesprawdzone).
+Inne tryby: solo, koop: nie ma.
+
+Skąd te liczby (sim/pom-machi.js lewy; 2 os, jedna talia): gracz, który dobiera kartę do lewy z myślą o przebudowie, wygrywa z grającym najniższą 64% (obaj przebudowują); z graczem bez przebudowy 84%. Bez atu: 61% (z atu 63%), więc oba warianty grają tak samo. Partia ok. 16 lew. 3-4 os niesprawdzone.

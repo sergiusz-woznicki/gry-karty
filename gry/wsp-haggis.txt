@@ -28,8 +28,10 @@ Koniec rozdania: ktoś pozbył się kart
  * Zakład: udany - sobie, nieudany - przeciwnikowi.
  * Do 250. Następne rozdanie zaczyna ten, kto ma mniej.
 
-3 os: 45 kart (5 kolorów po 2-10) i 9 figur; po 14, haggis 3. Lewa kończy się po dwóch pasach z rzędu; gra się do wyjścia drugiego. Na jednej talii (pomysł): 36 kart, po 11, haggis 3, figury jak zwykle.
+3 os: 45 kart (5 kolorów po 2-10) i 9 figur; po 14, haggis 3. Lewa kończy się po dwóch pasach z rzędu; gra się do wyjścia drugiego. Na jednej talii: 36 kart, po 11, haggis 3, figury jak zwykle.
 
 Inne tryby: 4 os - Tichu. Solo / koop: nie ma, sens gry to tempo przeciwnika.
 
 Podpowiedzi: figury rozdzielaj oszczędnie, często każda to jedno odzyskanie wyjścia; zanim wyjdziesz długą kombinacją, policz, czy dojdziesz z reszty; bomba oddaje karty, więc używaj jej po wyjście, nie po punkty.
+
+Skąd te liczby (sim/pom-wsp.js haggis3, model bez dzikich figur i zakładów): 3 os mocny wygrywa do 250: 45 kart 87%, jedna talia 89%, ok. 11-12 rozdań.

@@ -1,5 +1,5 @@
 Remik z rynkiem
-2-5 os, talia 52 (3+ os: dwie), 20 min. Zwykły remik bez ślepego dobierania. Pomysł (twój i mój) na bazie remika.
+2-5 os, talia 52 (3+ os: dwie), 20 min. Zwykły remik bez ślepego dobierania. Pomysł (twój i mój) na bazie remika, sprawdzony symulatorem we dwoje.
 
 W skrócie: remik bez ślepego dobierania: bierzesz z pięciu odkrytych kart rynku. Wolno zabrać skrajną kartę cudzego układu.
 
@@ -18,9 +18,9 @@ Koniec
 Warianty
 
  * Rynek 3 (więcej losu) / 8 (mniej).
- * Trudniej: z rynku wolno brać tylko tę kartę, którą dokładasz lub z której robisz układ w tej turze; inaczej z wierzchu stosu.
- * Wymiana zamiast odrzucenia: oddajesz kartę na rynek w miejsce wziętej; rynek wtedy żyje z waszych śmieci.
- * Solo: nie ma (niesprawdzone).
+ * Solo: nie ma.
  * Koop: zob. uk-machiavelli.txt.
 
 Podpowiedzi: nie bierz z rynku karty, która nie łączy się z dwiema; licz, które rangi zeszły; karty oddawane na koniec tury czytaj jako listę tego, czego ktoś nie potrzebuje.
+
+Skąd te liczby (sim/pom-inne.js remikrynek; 2 os, 4 rozdania): gracz wybierający z rynku pod swoje układy i używający rozbójnika wygrywa z prostym 79%, remis 6%; przy rynku 3 kart 71%, przy 8 kartach 84%. 3+ os niesprawdzone.

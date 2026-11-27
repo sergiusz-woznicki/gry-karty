@@ -21,6 +21,6 @@ Gra: dociągaj kartę
 
  * Wygrana: 12 martwych. Talia pusta bez wygranej: przegrana. Wynik: niezużyte asy i jokery.
 
-Inne tryby: kompet [pomysł]: dwie talie, dwie siatki, kto pierwszy. Koop: naradzacie się przy tej samej siatce.
+Inne tryby: koop - naradzacie się przy tej samej siatce. Kompet: nie ma (dwa osobne pasjanse to wyścig talii, nie graczy).
 
 Podpowiedzi: wolne pola trzymaj niskie, bo karta kładzie się na równą lub niższą; króla strzelaj dużą kartą swojego koloru z dwóch stron; asy i jokery na koniec.

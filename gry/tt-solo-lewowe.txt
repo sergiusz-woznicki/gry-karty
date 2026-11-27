@@ -1,7 +1,7 @@
-Talia za przeciwnika: Oneonta, Gongor, Euchre, Gorus
+Talia za przeciwnika: Oneonta, Gongor, Euchre
 Solo, 20-32 karty. Rozdanie 1-3 min, partia 10-20 min. Łączy je przeciwnik: zakryta talia albo ręka, która gra kartą z wierzchu, bez żadnych reguł. Zwykłe lewy (obowiązek koloru, bez obowiązku bicia), chyba że napisano inaczej.
 
-W skrócie: cztery lewowe solo, w których przeciwnikiem jest zakryta talia (albo ręka) grająca kartą z wierzchu. Zapowiadasz albo wybierasz atu i walczysz o swoją liczbę lew.
+W skrócie: trzy lewowe solo, w których przeciwnikiem jest zakryta talia (albo ręka) grająca kartą z wierzchu. Zapowiadasz albo wybierasz atu i walczysz o swoją liczbę lew.
 
 
 Oneonta Whist (R. Hutnik, 1993)
@@ -19,8 +19,8 @@ Gongor Whist (P.D. Magnus)
  * Zapowiadasz liczbę lew 0-7; każdej liczby wolno użyć raz na grę. Zakryta ręka zawsze wychodzi.
  * TWIDDLE: po swojej karcie, przed rozstrzygnięciem lewy, wolno odkryć następnego asa - nowe atu od zaraz. Asy się skończyły, a kręcisz dalej: bez atu do końca.
  * Trafiona zapowiedź: grasz dalej. Potem AFT HAND: drugie rozdanie z reszty talii, bez tasowania i bez zmiany stosu asów. Następnie tasujesz wszystko.
- * Wygrana: 4 pary rozdań = wszystkie zapowiedzi 0-7. Jedno pudło: przegrana.
- * Na 32 karty [pomysł]: 4 asy osobno jako atuty, 28 pozostałych = dokładnie 4 x 7, czyli rozdanie i aft hand bez reszty.
+ * Wynik: na koniec 4 par rozdań (wszystkie zapowiedzi 0-7) liczysz trafienia; cel 5 z 8 (łatwiej 4, trudniej 6). W oryginale jedno pudło to przegrana, ale na zwykłych kartach to prawie niemożliwe (w symulacji ani jednej wygranej na 1500 partii).
+ * Talia 32 karty (7-A): 4 asy osobno jako atuty, 28 pozostałych = dokładnie 4 x 7, czyli rozdanie i aft hand bez reszty; drugie rozdanie z pary znasz co do kart. Lepsza niż 52 karty.
 
 
 Euchre Solitaire (N. Bumppo)
@@ -32,9 +32,7 @@ Euchre Solitaire (N. Bumppo)
  * Talia się skończyła: pozostałe lewy twoje.
 
 
-Gorus Maximus solo - sam mechanizm
+Skąd te liczby (sim/pom-solo.js)
 
- * 3 kolory po 10 kart; ty 10, reszta = zakryty stos. Lewa: stos - ty - stos (stos zawsze wychodzi). Pierwsza karta rundy wyznacza atu.
- * WYZWANIE: wolno nie dokładać do koloru, jeśli rangą równasz ostatnią zagraną kartę; jej kolor staje się wtedy atu, od zaraz i na następne lewy. Stos też tak zmienia atu.
- * Punktują wybrane karty (dodatnio i ujemnie; 8 = -4, musisz wziąć choć jedną). Runda 1 pkt, do 3. Wartości kart z oryginału pominięte.
- * Na zwykłej talii [pomysł]: 3 kolory A-10; liczą się lewy (cel 6 z 10), bez oczek. Samo wyzwanie wystarczy na zabawę.
+ * Gongor, trafienia z 8 (mocny / prosty): talia 32: 5+ 51 / 1%, 4+ 81 / 7%, 6+ 19 / 0%. Talia 52: mocny 5+ 31%.
+ * Gorus Maximus na zwykłej talii (3 kolory A-10, wyzwanie zmienia atu, cel 6 lew) odrzucony: mocny 49%, prosty 39%, średnio tyle samo lew; za mało do zrobienia.

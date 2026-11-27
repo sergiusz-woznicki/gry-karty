@@ -95,7 +95,6 @@ E. LEWOWE Z ZAPOWIEDZIĄ (każdy mówi, ile weźmie)
  * Oneonta Whist [tt-solo-lewowe]: 1 os, 22k, szybka, S. LEW ZAP DZI. Okazje: S.
  * Gongor Whist [tt-solo-lewowe]: 1 os, 32k, szybka, S. LEW ZAP DZI. Okazje: S.
  * Euchre Solitaire [tt-solo-lewowe]: 1 os, 24k, szybka, S. LEW CEL DZI. Okazje: S.
- * Gorus Maximus [tt-solo-lewowe]: 1 os, 30k, szybka, S. LEW CEL DZI. Okazje: S.
 
 
 ==============================================
@@ -148,7 +147,6 @@ I. UKŁADOWE (remiki: układy na stół)
 J. UKŁADOWE Z LEWAMI (lewa decyduje o układach)
 ==============================================
 
- * Remik lewowy [mix-remik-lewowy]: 2-4 os, 32k, szybka, K. LEW UKŁ TAB. Okazje: ND.
  * Machiavelli + lewy [mix-machiavelli-lewy]: 2-4 os, 52-104k, średnia, K. LEW UKŁ PRZ. Okazje: ND.
 
 
@@ -229,5 +227,6 @@ Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
 P. CZEGO NIE MA
 ==============================================
  * Odradzane przeze mnie: Follow-the-Suit, Durak, Cribbage, Klaberjass, Jo-Jotte, Belote, Schafkopf.
- * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo, wartości kart Gorusa.
+ * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo, Gorus Maximus (na zwykłej talii za mało do zrobienia).
+ * Odrzucone w symulacji: Remik lewowy (prawie wszystkie karty wykładki układają się same, przy równych graczach 75% remisów), kompet w Area 52 i Gridcannon, Cross Purposes do półbrydża, kanasta z 5 na jednej talii.
  * Brydż pełny (4 os): podręczniki w _ref/brydz.

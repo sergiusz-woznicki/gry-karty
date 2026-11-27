@@ -26,7 +26,7 @@ Punkty (gra do 7)
 66 (różnice): 24 karty, po 6; po zamknięciu nie ma meldunków; ostatnia lewa przy pustym talonie to 10 oczek.
 
 
-Pod twoje kryteria (pomysł)
+Bez oczek
 
  * Bez meldunków, bez oczek: liczą się tylko asy i dziesiątki (jest ich 8): kto weźmie 5, wygrywa; 4:4 rozstrzyga ostatnia lewa. Zostaje sedno: kiedy zamknąć.
  * Oczka zapisywać wolno: z 8-latkiem tak.
@@ -41,3 +41,7 @@ Podpowiedzi
  * Zamykaj, gdy z twoich pięciu kart w ścisłej grze policzysz 66 (albo prawie), a przeciwnik może jeszcze dobrać lepsze.
  * Trzymaj K lub Q, póki druga jest w talonie. Nie oddawaj dziesiątek pod asy; w otwartej fazie wychodź kartami, których przeciwnik nie chce bić.
  * Pamiętaj oczka i atu: przy pięciu ostatnich kartach talonu wiesz prawie wszystko.
+
+Skąd te liczby o wariantach (sim/pom-lew.js schnapsen; mocny gracz / prosty, partie)
+
+ * Mocny wygrywa do 7: zwykłe zasady 93%, bez oczek (A i 10, kto 5) 97%; partia 9 rozdań zamiast 6.

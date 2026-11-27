@@ -26,8 +26,10 @@ Lewy: bez atu, obowiązek koloru. 1 za każde wyjście, 1 za wzięcie lewy z wyj
 
 Partia: 6 rozdań na zmianę. Przegrany ma ponad 100: wygrany dostaje różnicę + 100; mniej niż 100: suma + 100 ("rubikon").
 
-Pod twoje kryteria (pomysł): bez piku, repiku i rubikonu; wynik = suma punktów w 6 rozdaniach. Deklaracje zostają, bo one są decyzją przy wymianie; ale 2/3 wyniku to rozdanie. Głównie źródło mechanizmów: wymiana przed grą, deklaracja jednej najlepszej rzeczy.
+Pod twoje kryteria: bez piku, repiku i rubikonu; wynik = suma punktów w 6 rozdaniach. Deklaracje zostają, bo one są decyzją przy wymianie; ale 2/3 wyniku to rozdanie. Głównie źródło mechanizmów: wymiana przed grą, deklaracja jednej najlepszej rzeczy.
 
 Inne tryby: 3-4 os istnieją odmiany historyczne; solo, koop nie ma.
 
 Podpowiedzi: starszy wymienia prawie zawsze 5, zachowując najdłuższy kolor i szansę na grupę; młodszy pilnuje zatrzymania (Q-x-x) w najdłuższym kolorze przeciwnika; nie pokazuj niczego, co i tak nie wygra kategorii.
+
+Skąd te liczby (sim/pom-lew.js pikieta; 6 rozdań): mocny wygrywa z pikiem, repikiem i rubikonem 71%, sama suma 75%.

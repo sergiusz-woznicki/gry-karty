@@ -42,7 +42,7 @@ Solo i koop (pomysł, sprawdzony)
  * Z 8-latkiem: najlepsza lewowa na naukę, można razem palcem pokazać, "co się odsłoni".
 
 
-Warianty (pomysły)
+Warianty
 
  * 32 karty (7-A): kolumny 1-2-3-2, próg 4 lewy. 10 minut.
  * Półotwarta: trzecia kolumna od lewej zakryta poza wierzchem. Odrobina niepewności.
@@ -55,3 +55,4 @@ Podpowiedzi
  * Krótkie kolumny (1 i 2) opróżniaj świadomie: mniej wierzchów = mniej wyboru i łatwiej o przymus.
 
 Skąd te liczby (sim/whist.js; gracz liczący o dwie karty w przód / zachłanny): 7+ lew 83 / 50%, 8+ 73 / 32%, 9+ 52 / 18%, 10+ 34 / 9%.
+ * 32 karty (kolumny 1-2-3-2): mocny średnio 5,0 z 8 lew, zachłanny 4,0; 5+ lew 64 / 40%. Półotwarta: mocny 8,1 lewy zamiast 8,5, dalej daleko przed zachłannym (6,3).

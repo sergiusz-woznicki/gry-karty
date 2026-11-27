@@ -24,10 +24,12 @@ Punkty
  * K i 10 po 10, 5 po 5, Smok 25, Feniks -25 (razem 100).
  * Ostatni oddaje: rękę przeciwnikom, wzięte lewy temu, kto wyszedł pierwszy.
  * Para wyszła 1. i 2.: 200 i bez liczenia kart.
- * Do 1000. Bez dużych liczb (pomysł): para wyszła 1. i 2.: 3; pierwszy i trzeci: 2; pierwszy i ostatni: 1; Tichu +/-1; do 15.
+ * Do 1000. Bez dużych liczb: para wyszła 1. i 2.: 3; pierwszy i trzeci: 2; pierwszy i ostatni: 1; Tichu +/-1; do 15.
 
 3 os: dziadek leży odkryty, gra nim rozdający; liczy się każdemu osobno, liczba rozdań podzielna przez 3. 2 os: nie polecam, weź Haggis.
 
 Solo / koop: nie ma.
 
 Podpowiedzi: dawaj partnerowi dobrą kartę, przeciwnikom nieparzyste śmieci (jednemu parzyste, drugiemu nieparzyste); Tichu zgłaszaj przy asach, Smoku i krótkiej liczbie wyjść; partnerowi, który zgłosił Tichu, nie przebijaj.
+
+Skąd te liczby (sim/pom-wsp.js tichu, model bez kart specjalnych i zakładów): mocna para wygrywa do 1000: 79% (12 rozdań), bez dużych liczb do 15: 81% (11 rozdań).

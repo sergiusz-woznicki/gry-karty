@@ -15,7 +15,7 @@ Zasady
  * Punkty: pukający dostaje różnicę wartości luźnych (po dołożeniu). Gdy przeciwnik ma tyle samo albo mniej: to on dostaje różnicę + 10. Do 100.
  * Stos zszedł do 2 kart bez pukania: rozdanie nieważne.
 
-Bez oczek (pomysł): pukasz, mając najwyżej 2 luźne karty. Wynik: różnica liczby luźnych; gin +3; przegrane pukanie: przeciwnik 2 + różnica. Do 15.
+Bez oczek: pukasz, mając najwyżej 2 luźne karty. Wynik: różnica liczby luźnych; gin +3; przegrane pukanie: przeciwnik 2 + różnica. Do 15.
 
 Warianty: pula 5 odkrytych kart zamiast stosu odrzuconych (jak Remik z rynkiem); Oklahoma: pierwsza odkryta wyznacza próg pukania.
 
@@ -24,3 +24,5 @@ Inne tryby
  * 3 os: trzeci pauzuje. Solo, koop: nie ma (przeciwnik musi wybierać, co odrzuca).
 
 Podpowiedzi: we wczesnej grze odrzucaj wysokie, środek kart zbieraj (5-9 łączy się najłatwiej); patrz, czego przeciwnik nie bierze; pukaj wcześnie, nie czekaj na gina; odrzucone karty przeciwnika mówią, jakich rang nie zbiera.
+
+Skąd te liczby (sim/pom-inne.js gin): bez oczek mocny (czeka na gina, nie karmi przeciwnika) wygrywa 92%, partia ok. 5 rozdań. Na oczka moje heurystyki nie umiały być wyraźnie lepsze od prostego gracza (48%).

@@ -33,6 +33,14 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  tryby2.js   tryby dopisane nielewowe: Kanasta koop, Scopa solo (oba odrzucone)
  dd.js       półbrydż w otwarte karty: zasady kolejności, zadania i partie do _teoria-polbrydz.txt (stat, kryt, szukaj, obrona, mniejsze, partie)
 
+ pomfw.js    wspólny szkielet do sprawdzania pomysłów: mocny = PIMC (losowanie ukrytych kart, dogrywka heurystyką), słaby = heurystyka
+ pom-lew.js  pomysły lewowe: german, cross, spades, ohhell, schnapsen, stosiki (Turnover, Skat oficerski), skat3, slim, f500, pikieta, bezik
+ pom-pb.js   do półbrydża: rank (Cross Purposes, odrzucony), etapy (licytacja w trakcie rozdawania, Slim Tricks); base = zwykły 2 os 32 karty
+ pom-solo.js Gongor (32/52 karty, FULL=1 liczy trafienia z 8), Gorus na zwykłej talii (odrzucony)
+ pom-inne.js gops, gin, remiklew (odrzucony), remikrynek (RMK = rozmiar rynku), kanasta (stos/rynek), cuttle, area52 (kompet odrzucony), conquian
+ pom-machi.js Machiavelli 2 os: base / rynek (MID=1: obaj przebudowują), lewy (Machiavelli + lewy; NOTR=1 bez atu)
+ pom-wsp.js  wspinaczkowe, model bez dzikich i specjalnych: haggis3 (5k / 1t), tichu (base / male)
+
 Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średni, n ostrożny początkujący):
 
  node comp.js open8 P11 2000 X o        nowa punktacja, pula półotwarta; S0 = stara
@@ -94,6 +102,11 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node tryby.js skat 300 X ; stosiki 200 turnover X ; stosiki 200 oficer X ; emissary 200 X h ; ohhell 150 X 4
  node tryby2.js kanasta 300 X 2 13 ; scopa 2000 X
  node teoria.js wycena 3000                       wycena ręki (też: kontrakt 1, wyjscia 500)
+
+ node pom-lew.js german 200 bid 12 ; cross 200 proste 12 ; stosiki 150 kontrakt 10 ; skat3 150 10 ; slim 300 proste 10 ; f500 300 lzej 8 (G5=60) ; pikieta 600 prosta 10 ; bezik 300 kryt 10
+ node pom-pb.js etapy 2000 ; node pom-solo.js gongor 1000 32 X (FULL=1) ; node pom-inne.js cuttle 400 4 8 ; node pom-machi.js rynek 400 (MID=1) ; node pom-wsp.js tichu 100 male 8
+ MB_SC=pb MB_LOW=7 node reszta.js mini 400 X      MiniBridge: punktacja półbrydża, 32 karty
+ OW_LOW=7 OW_T=8 OW_SH=1,2,3,2 node whist.js open 400 b 2 ; OW_HALF=1 node whist.js open 200 b 2   Open Whist: 32 karty, półotwarta
 
 Przykłady są dla Git Bash; PowerShell 5.1 inaczej traktuje cudzysłowy w JSON.
 

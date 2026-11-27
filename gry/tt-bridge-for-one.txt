@@ -9,7 +9,6 @@ Zasady
 
  * Cztery ręce po 13. Twoja S. N dziadek, E i W: zakryte stosiki. Zawsze jesteś rozgrywającym.
  * Obejrzyj S, odkryj 7 z 13 kart N i zgłoś jeden, ostateczny kontrakt (poziom i atu). Potem cały N na stół.
- * Zła ręka: jeśli nie chcesz grać, po prostu nie: -50 i nowe rozdanie. (pomysł)
  * Pierwszy wychodzi bot z lewej wierzchem stosiku. Dziadek dokłada, potem drugi bot, potem ty.
 
 Dokładanie bota

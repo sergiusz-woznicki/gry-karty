@@ -11,12 +11,12 @@ Zasady
  * Grasz odkrytą kartę ze stołu albo tajną z ręki. Obowiązek koloru (dotyczy odkrytych i tajnych). Odsłonięte spodnie karty odkrywa się po lewie.
  * Kto pierwszy weźmie 14 z 26 lew, wygrywa rozdanie. 13:13 remis.
 
-Warianty (pomysły)
+Warianty
 
  * Atu z wyboru: nierozdający nazywa atu po obejrzeniu wszystkich odkrytych kart i swoich tajnych; rozdający wychodzi.
  * Z kontraktem: zamiast nazywania licytujecie 14-26, punktacja półbrydża (próg 14). Licytuje się, widząc 24 karty.
  * 32 karty: po 7 zakrytych i 7 odkrytych, 2 tajne; 16 lew, cel 9.
- * Los: spory, same strony to przyznają; grać serię do 5 wygranych albo rozdanie z rewanżem (te same karty, zamiana stron).
+ * Los: spory; grać serię do 5 wygranych rozdań (albo rozdanie z rewanżem: te same karty, zamiana stron).
 
 Inne tryby
 
@@ -28,3 +28,5 @@ Podpowiedzi: najpierw odkrywaj (graj z wierzchów mniej ważnych kolorów), śre
 Skąd te liczby (sim/tryby.js; mocny / prosty)
 
  * Solo: 14+ lew 78 / 45%, 15+ 62 / 31%, 16+ 50 / 18%. Gdy atu wybierasz ty (najdłuższy kolor z figurami): 14+ 85 / 60%.
+
+ * Kompetytywnie (sim/pom-lew.js stosiki): mocny wygrywa pojedyncze rozdanie 66%, serię do 5 wygranych 98%. Atu z wyboru 64 / 97%, 32 karty 62 / 95%, z kontraktem (do 100) 100%, kontrakty wykonane 65%.

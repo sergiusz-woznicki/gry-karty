@@ -20,7 +20,7 @@ Warianty
  * Dobierasz zawsze na początku tury, potem możesz wykładać. (Mniej pasowania.)
  * Limit czasu na przebudowę: klepsydra 2 min.
  * Trzydzieści sześć: pierwsze wyłożenie za co najmniej 36 oczek. Pomiń, to liczenie.
- * Rynek (pomysł): zamiast zakrytego stosu 5 odkrytych kart, uzupełnianych. Prawie bez losu.
+ * Rynek: zamiast zakrytego stosu 5 odkrytych kart, uzupełnianych. Mniej losu, więcej wyboru.
  * Wynik za dłuższą grę: po zamknięciu minus 1 za każdą kartę na ręce; do -30.
  * Remik-rozbójnik jako łagodna wersja: wolno dokładać i zabierać skrajne karty układów, bez pełnej przebudowy.
 
@@ -46,3 +46,5 @@ Podpowiedzi
  * Szukaj czwórek i ciągów dłuższych niż 3: ich skrajne karty są do wzięcia za darmo.
  * Dwie karty z ręki łatwiej wcisnąć niż jedną: pary rangi i sąsiedzi w kolorze czekają na trzecią ze stołu.
  * Nie wykładaj układów, które nic ci nie dają, jeśli przeciwnik ma mało kart: każda karta na stole pomaga i jemu. (Solo i koop: wykładaj wszystko.)
+
+Rynek (sim/pom-machi.js): dwóch graczy z pełną przebudową; ten, który wybiera z rynku z głową, wygrywa 59%; przy zakrytym stosie 49% (nie ma czego wybierać).

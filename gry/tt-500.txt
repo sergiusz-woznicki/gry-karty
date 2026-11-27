@@ -28,7 +28,7 @@ Punkty
  * Wykonane: + wartość (nadróbki nic; wszystkie 10 lew: co najmniej 250). Wpadka: - wartość. Obrońcy 10 za każdą swoją lewę.
  * Wygrywa, kto dojdzie do 500 wygranym kontraktem; -500 przegrywa.
 
- * Lżej (pomysł): punktacja półbrydża, próg 6, bez misery. Bez tabelki.
+ * Lżej: punktacja półbrydża, próg 6, bez misery, do 60. Bez tabelki.
 
 3 os: 33 karty, po 10, samotny na dwóch, każdy osobno.
 
@@ -37,6 +37,10 @@ Punkty
 Inne tryby
 
  * 5 os: talia 52 + joker; rozgrywający woła partnera kartą ("kto ma A♠").
- * Solo, koop: nie ma (niesprawdzone). Ta sama automa w parach jest w Spades (tt-spades.txt).
+ * Solo, koop: nie ma. Ta sama automa w parach jest w Spades (tt-spades.txt).
 
 Podpowiedzi: 7 z pięcioma atutami i dwoma waletami to norma; talon daje przeciętnie jedną lewę; misera lubi drobnicę w każdym kolorze.
+
+Skąd te liczby o wariantach (sim/pom-lew.js f500; mocny gracz / prosty, partie)
+
+ * Mocna para wygrywa: do 500 66%, lżej do 60 67% (ok. 10 rozdań; do 100 byłoby 18 rozdań). Misery w symulacji nie było.

@@ -42,7 +42,7 @@ g('tt-ninety-nine', 'Ninety-Nine', '1-4', '36', 2, 'K S* C*', 'LEW ZAP', 'D', 'N
 g('tt-oh-hell', 'Oh Hell i Wizard', '1-7', '52-60', 2, 'K S', 'LEW ZAP', 'D', '8NKS', names=[('Oh Hell', dict(os='3-7', tr=['K'], k='52')), ('Wizard', dict(os='1-6', tr='K S'.split(), k='36-60'))])
 g('tt-spades', 'Spades', '1-4', '52', 2, 'K S* C*', 'LEW ZAP', 'D', 'ŻKS')
 g('tt-solo-lewowe', 'Talia za przeciwnika', '1', '20-32', 1, 'S', 'LEW ZAP DZI', 'D', 'S',
-  names=[('Oneonta Whist', dict(k='22')), ('Gongor Whist', dict(k='32')), ('Euchre Solitaire', dict(k='24', me='LEW CEL DZI'.split())), ('Gorus Maximus', dict(k='30', me='LEW CEL DZI'.split()))])
+  names=[('Oneonta Whist', dict(k='22')), ('Gongor Whist', dict(k='32')), ('Euchre Solitaire', dict(k='24', me='LEW CEL DZI'.split()))])
 
 g('tt-crew', 'The Crew', '1-5', '2×52', 1, 'C S*', 'LEW CEL', 'E', 'Ż8NK')
 g('tt-kierki', 'Kierki', '2-4', '52', 3, 'K', 'LEW CEL OCZ', 'E', 'NKD')
@@ -67,7 +67,6 @@ g('uk-gin', 'Gin', '2', '52', 2, 'K', 'UKŁ DOB', 'H', 'D')
 g('uk-conquian', 'Conquian', '2-3', '40', 1, 'K', 'UKŁ DOB', 'H', 'D')
 g('uk-kanasta', 'Kanasta', '2-4', '108', 2, 'K', 'UKŁ DOB RYN', 'H', 'NK')
 
-g('mix-remik-lewowy', 'Remik lewowy', '2-4', '32', 1, 'K', 'LEW UKŁ TAB', 'I', 'ND')
 g('mix-machiavelli-lewy', 'Machiavelli + lewy', '2-4', '52-104', 2, 'K', 'LEW UKŁ PRZ', 'I', 'ND')
 
 g('wsp-big-two', 'Big Two', '2-4', '52', 1, 'K', 'WSP', 'J', 'NK')
@@ -103,9 +102,9 @@ POD = {'Półbrydż: solo i koop': ['tt-zamki', 'tt-spades', 'tt-minibridge'], '
        'tt-500': ['tt-polbrydz', 'tt-spades'], 'tt-skat': ['tt-tysiac', 'tt-skat-oficerski'], 'tt-slim-tricks': ['tt-polbrydz-ext'],
        'tt-ninety-nine': ['tt-polbrydz-ext'], 'tt-spades': ['tt-500'], 'tt-solo-lewowe': ['tt-the-emissary', 'tt-lonely-hearts'],
        'tt-crew': ['tt-zamki', 'tt-the-emissary'], 'tt-358': ['tt-tysiac', 'tt-500'], 'tt-tysiac': ['tt-skat', 'tt-358'], 'tt-schnapsen': ['tt-german-whist'],
-       'mix-bezik-pinochle': ['mix-remik-lewowy'], 'mix-pikieta': ['uk-gin'], 'tt-german-whist': ['tt-honeymoon-bridge', 'tt-schnapsen'], 'tt-open-whist': ['tt-honeymoon-bridge'],
+       'mix-pikieta': ['uk-gin'], 'tt-german-whist': ['tt-honeymoon-bridge', 'tt-schnapsen'], 'tt-open-whist': ['tt-honeymoon-bridge'],
        'tt-skat-oficerski': ['tt-skat'], 'tt-cross-purposes': ['tt-polbrydz-ext'], 'tt-optrita': ['tt-lonely-hearts'], 'tt-lonely-hearts': ['tt-optrita', 'tt-solo-lewowe'],
-       'uk-machiavelli': ['mix-machiavelli-lewy'], 'uk-remik-rynek': ['inne-zaciag', 'mix-remik-lewowy'], 'mix-remik-lewowy': ['mix-bezik-pinochle', 'uk-remik-rynek'], 'mix-machiavelli-lewy': ['uk-machiavelli'],
+       'uk-machiavelli': ['mix-machiavelli-lewy'], 'uk-remik-rynek': ['inne-zaciag'], 'mix-machiavelli-lewy': ['uk-machiavelli'],
        'mix-skitgubbe': ['tt-german-whist'], 'tt-zamki': ['tt-polbrydz', 'tt-crew'], 'tt-the-emissary': ['tt-solo-lewowe', 'tt-crew'], 'tt-for-northwood': ['tt-solo-lewowe'],
        'inne-duel-52': ['inne-cuttle'], 'inne-zaciag': ['uk-remik-rynek', 'inne-lancuch'], 'solo-gridcannon': ['solo-pasjanse-otwarte'], 'solo-pasjanse-otwarte': ['solo-gridcannon'],
        'inne-gops': ['tt-polbrydz-ext'], 'inne-cuttle': ['inne-duel-52'], 'inne-lancuch': ['inne-zaciag']}
