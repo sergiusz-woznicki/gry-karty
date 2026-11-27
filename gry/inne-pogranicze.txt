@@ -1,0 +1,46 @@
+POGRANICZE
+2 os, dwie talie, ok. 25 min. Budowanie talii na mapie: mapa jest rynkiem. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę Star Realms, ale z mapą 4x4 i pionkami.
+
+W skrócie: dwaj panowie z pogranicza werbują ludzi po wsiach. Każda karta na mapie to wieś: można ją kupić do talii, ale tylko tam, dokąd dojdą twoi ludzie, a jej liczba to obrona tego, kto na niej stoi. Wygrywa, kto pierwszy obleje bazę wroga.
+
+
+Przygotowanie
+
+ * Talie startowe: każdy A i 2 w czterech kolorach (8 kart; z obu talii starczy dla dwóch). Potasuj.
+ * Rynek: z obu talii 3-K (88 kart), potasuj, wyłóż 16 odkrytych w kwadrat 4x4: mapa. Reszta to zakryta talia rynku.
+ * Baza każdego leży za jego krawędzią mapy. Życie bazy: 4 (zapałki). Pionki: po 2 monety w bazie.
+
+Tura
+
+ 0. Oblężenie: każdy twój pionek w rzędzie najbliżej bazy wroga zabiera jej 1 życie.
+ 1. Dobierz do 5 (pusta talia: potasuj zużyte).
+ 2. Zagraj karty po kolei, w dowolnej kolejności; każda robi jedno, wg koloru (A = 1, J Q K = 11 12 13):
+    ♣ marsz: jeden pionek o pole (od 7: do dwóch). Z bazy wchodzi się na pole swojego pierwszego rzędu. Na zajęte pole nie wolno.
+    ♦ zakup: kartę o wartości nie wyższej z pola, na którym stoi twój pionek, albo sąsiedniego. Na zużyte; pole uzupełnij z talii rynku.
+    ♠ atak: wrogi pionek na sąsiednim polu wraca do bazy, jeśli twoja karta jest równa lub wyższa od pola, na którym stoi.
+    ♥ zaciąg: nowy pionek w bazie (najwyżej 3) albo usuń na zawsze z ręki jedną kartę A albo 2.
+ 3. Wszystko na zużyte.
+
+ * Pola sąsiadują bokami. Puste pole (rynek się skończył) ma obronę 0.
+
+Koniec: baza bez życia. Albo talia rynku pusta: po kolejce wygrywa więcej życia, przy równym remis.
+
+
+Tryby: solo, koop, 3-4 os nie ma.
+
+Frakcje jak w Summoner Wars: na zwykłych kartach najbliżej jest Rozkaz (inne-rozkaz.txt), gdzie kolor to rodzaj wojska.
+
+
+Podpowiedzi
+
+ * Stań na wysokiej karcie i jej nie kupuj: to twoja twierdza. Kup ją wrogowi spod nóg.
+ * Najpierw ♦ i ♣, ♠ potem. Słabe ♠ nic nie zrobi pionkowi na damie.
+ * Oblężenie liczy się na początku twojej tury: wróg ma jedną turę, żeby cię zrzucić.
+ * Dwójki i asy wyrzucaj ♥, gdy masz już trzy pionki.
+
+
+Skąd te liczby (sim/pogranicze.js; mocny planuje turę i patrzy na odpowiedź wroga, zachłanny ocenia kartę po karcie)
+
+ * Mocny wygrywa z zachłannym 82%, z losowym 99%. Zaczynający 48-56%. Ok. 10 tur na gracza; remis 7-13%.
+ * Mapa 5x5: 79%, partia o 2 tury dłuższa. Życie 3: 79%.
+ * Poprawione po symulacji: ♠ na bazę (zamiast oblężenia) i atak bez obrony pola dawały pat w 15-60% partii.

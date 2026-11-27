@@ -21,6 +21,7 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  maszyna.js  Maszyna czasu           sen.js      Wspólny sen
  wyspy.js    Wyspy Tatusia           zaciag.js   Zaciąg (i koop)
  lancuch.js  Łańcuch                 mgla.js     Mgła
+ pogranicze.js  Pogranicze (deckbuilder na mapie)   front.js  Front (uklady pokerowe na flagach)
  mahjong.js  Mahjong karciany (kompet, solo i koop z wiatrami)   mj-pasjans.js  Mahjong pasjans (solver)
  rozkaz2v2.js  Rozkaz 2 na 2     gabinet2.js  Gabinet snów, gracz planujący i oko
  sasiedzi.js Sąsiedzi                rozkaz.js   Rozkaz
@@ -90,6 +91,8 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node zaciag.js koop 2000 2 1315 '{"ev":1,"elife":60}'
  node lancuch.js 200 GRRR '{"start":3}'           Łańcuch
  node mgla.js 150 M g '{"adv":0}'                  Mgła
+ node pogranicze.js 400 Xg                         Pogranicze; '{"W":5}' mapa 5x5
+ node front.js 200 Xg; node front.js 200 XA '{"all":1}'   Front; solo do konca
  node mahjong.js 600 8 Xhhh                       Mahjong 4 os; XWW '{"wall":40}' solo, XWXW '{"wall":32}' koop
  node mj-pasjans.js 1000 4,4,4,4,4,4,4,4,4,4,4,4,4 1   Mahjong pasjans, 1 schowek
  node rozkaz2v2.js 100 M M 1426 6223 '{"hand":2}'

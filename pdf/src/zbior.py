@@ -4,7 +4,7 @@ from common import *
 
 MECH = {'LEW': 'lewy', 'LIC': 'licytacja o kontrakt (przebijanie)', 'ZAP': 'zapowiedź, ile lew wezmę', 'CEL': 'cel z góry dany', 'CIE': 'w ciemno, naraz',
         'MEL': 'meldunki (układy z ręki, pokazane)', 'UKŁ': 'układy wykładane na stół (remik)', 'PRZ': 'przebudowa stołu', 'TAB': 'tableau: własny obszar kart przed sobą',
-        'DOB': 'dobieranie w trakcie', 'RYN': 'rynek: odkryte karty do wyboru', 'WSP': 'wspinaczka (pozbywanie się kombinacji)', 'ZBI': 'zbieranie ze stołu',
+        'DOB': 'dobieranie w trakcie', 'RYN': 'rynek: odkryte karty do wyboru', 'WSP': 'wspinaczka (pozbywanie się kombinacji)', 'POK': 'układy pokerowe (strit, kolor, full...)', 'ZBI': 'zbieranie ze stołu',
         'DRA': 'draft (wybierasz i podajesz dalej)', 'SIL': 'silnik (karty napędzają następne)', 'TAL': 'budowa talii', 'BIT': 'bitwa na polach albo torach', 'MAP': 'mapa: oddziały albo pionki chodzą po polach', 'SIA': 'siatka, piramida',
         'MOC': 'moce kart', 'DZI': 'dziadek, talon albo automa', 'ODK': 'wszystko (prawie) odkryte', 'KAM': 'kampania (wynik przechodzi na następne rozdania)', 'OCZ': 'oczka (liczenie)', 'PAS': 'pasjans'}
 OKA = {'Ż': 'z żoną (koop, klimat)', '8': 'z ośmiolatkiem', 'N': 'ze starszymi dziećmi (14, 18)', 'K': 'z kolegami (3 i więcej)', 'D': 'pojedynek we dwoje', 'S': 'sam'}
@@ -70,9 +70,9 @@ g('uk-mahjong', 'Mahjong karciany', '1-4', '2×52', 2, 'K S C', 'UKŁ DOB', 'H',
 
 g('mix-machiavelli-lewy', 'Machiavelli + lewy', '2-4', '52-104', 2, 'K', 'LEW UKŁ PRZ', 'I', 'ND')
 
-g('wsp-big-two', 'Big Two', '2-4', '52', 1, 'K', 'WSP', 'J', 'NK')
+g('wsp-big-two', 'Big Two', '2-4', '52', 1, 'K', 'WSP POK', 'J', 'NK')
 g('wsp-haggis', 'Haggis', '2-3', '52', 2, 'K', 'WSP', 'J', 'KD')
-g('wsp-tichu', 'Tichu', '3-4', '56', 3, 'K', 'WSP MOC', 'J', 'NK')
+g('wsp-tichu', 'Tichu', '3-4', '56', 3, 'K', 'WSP POK MOC', 'J', 'NK')
 g('mix-skitgubbe', 'Skitgubbe', '2-4', '52', 1, 'K', 'LEW WSP', 'J', '8NK')
 
 g('tt-zamki', '8 Zamków', '1-3', '52', 3, 'S* C*', 'LEW CEL DZI MOC KAM', 'K', 'Ż8S')
@@ -80,9 +80,11 @@ g('tt-the-emissary', 'The Emissary', '1-2', '52', 2, 'S C* K*', 'LEW CEL MOC KAM
 g('tt-for-northwood', 'For Northwood!', '1-2', '52', 2, 'S C*', 'LEW CEL MOC KAM', 'K', 'ŻS')
 g('tt-regicide', 'Regicide', '1-4', '54', 2, 'S C', 'MOC', 'K', 'ŻNS')
 g('inne-mgla', 'Mgła', '2', '2×13', 1, 'K', 'BIT MAP CIE', 'K', '8ND')
-g('inne-rozkaz', 'Rozkaz', '2, 4', '2×13', 2, 'K', 'BIT MAP', 'K', 'ND')
+g('inne-rozkaz', 'Rozkaz', '2, 4', '2×13', 2, 'K', 'BIT MAP MOC', 'K', 'ND')
 g('inne-duel-52', 'Duel 52', '1-4', '52', 2, 'K S', 'BIT MOC', 'K', 'ND')
-g('inne-zaciag', 'Zaciąg', '1-3', '2×52', 2, 'K S* C*', 'TAL RYN', 'K', 'ŻND')
+g('inne-zaciag', 'Zaciąg', '1-3', '2×52', 2, 'K S* C*', 'TAL RYN MOC', 'K', 'ŻND')
+g('inne-pogranicze', 'Pogranicze', '2', '2×52', 2, 'K', 'TAL RYN MAP MOC', 'K', 'ND')
+g('inne-front', 'Front', '1-2', '52', 2, 'K S C', 'POK BIT', 'K', '8NDS')
 g('solo-card-capture', 'Card Capture', '1', '54', 2, 'S', 'TAL RYN', 'K', 'NS')
 g('solo-peasants-revolt', "Peasant's Revolt", '1', '52', 3, 'S', 'TAL SIL TAB', 'K', 'S')
 g('solo-gridcannon', 'Gridcannon', '1', '54', 1, 'S', 'SIA', 'K', 'S')
@@ -109,7 +111,7 @@ POD = {'Półbrydż: solo i koop': ['tt-zamki', 'tt-spades', 'tt-minibridge'], '
        'uk-machiavelli': ['mix-machiavelli-lewy'], 'uk-remik-rynek': ['inne-zaciag'], 'mix-machiavelli-lewy': ['uk-machiavelli'],
        'mix-skitgubbe': ['tt-german-whist'], 'tt-zamki': ['tt-polbrydz', 'tt-crew'], 'tt-the-emissary': ['tt-solo-lewowe', 'tt-crew'], 'tt-for-northwood': ['tt-solo-lewowe'],
        'inne-duel-52': ['inne-cuttle'], 'inne-zaciag': ['uk-remik-rynek', 'inne-lancuch'], 'solo-gridcannon': ['solo-pasjanse-otwarte'], 'solo-pasjanse-otwarte': ['solo-gridcannon', 'solo-mahjong-pasjans'], 'solo-mahjong-pasjans': ['solo-pasjanse-otwarte', 'uk-mahjong'], 'uk-mahjong': ['uk-gin', 'uk-remik-rynek', 'solo-mahjong-pasjans'],
-       'inne-gops': ['tt-polbrydz-ext'], 'inne-cuttle': ['inne-duel-52'], 'inne-lancuch': ['inne-zaciag']}
+       'inne-gops': ['tt-polbrydz-ext'], 'inne-cuttle': ['inne-duel-52'], 'inne-lancuch': ['inne-zaciag'], 'inne-pogranicze': ['inne-zaciag', 'inne-mgla', 'inne-rozkaz'], 'inne-front': ['wsp-big-two', 'inne-duel-52'], 'wsp-big-two': ['inne-front']}
 # nazwy w tekscie -> plik (odnosnik do strony)
 ALIAS = [(r'[Pp]ółbrydż(?:a|u|em)?', 'tt-polbrydz'), (r'MiniBridge', 'tt-minibridge'), (r'Open (?:Whist|Bridge)', 'tt-open-whist'), (r'German Whist', 'tt-german-whist'),
          (r'The Crew', 'tt-crew'), (r'The Emissary', 'tt-the-emissary'), (r'For Northwood!', 'tt-for-northwood'), (r'8 Zamków', 'tt-zamki'), (r'Machiavelli(?! \+)', 'uk-machiavelli'),
@@ -167,7 +169,7 @@ def body_of(x, parts=None):
     if parts:
         d = sections(x['f'])
         if x['f'] == 'tt-polbrydz':
-            meta = 'Figura = J Q K A; K = liczba lew w kontrakcie; "strona" = gracz, para, drużyna lub automa.' if parts == (1,) else 'Punktacja i reguły bazowe: s. %d.' % G[0]['s']
+            meta = 'Gra na poły poważna. Figura = J Q K A; K = liczba lew w kontrakcie; "strona" = gracz, para, drużyna lub automa.' if parts == (1,) else 'Punktacja i reguły bazowe: s. %d.' % G[0]['s']
             if parts == (3,): meta = 'Punktacja: s. %d. Automa z kolumnami: s. %d.' % (G[0]['s'], G[1]['s'])
         elif 1 in parts:
             meta = 'Wszystko, o czym tu nie mowa, jak w półbrydżu (s. %d). Resztki: talia do gry ma 32 karty (7-A), więc 2-6 leżą odłogiem. Tu się przydają: na szczeble i zapowiedzi.' % G[0]['s']
@@ -249,7 +251,7 @@ def toc():
     out = ''
     fams = [KAT[:order.index(SPLIT)], KAT[order.index(SPLIT):]]
     for i, fs in enumerate(fams):
-        leg = '<div class="leg">%s</div>' % legend() if i == 0 else ''
+        leg = '<div class="leg"><i>Wybrane pod jedno: jak najwięcej kombinowania i strategii przy jak najmniejszej liczbie zasad i losu.</i><br>%s</div>' % legend() if i == 0 else ''
         out += '<section class="page" id="spis%d"><header><div class="t">GRY NA ZWYKŁE KARTY%s</div><div class="kat">spis wg rodzin</div><div class="k">Indeksy: s. %d-%d, alfabetyczny na końcu (s. %d). Każda gra osobno, także te opisane razem.</div><div class="nr">%d</div></header>%s<div class="fit toc" data-max="9.5" data-name="spis%d">%s</div></section>' % (
             i + 1, '' if i == 0 else ', cd.', 1 + NSPIS, NSPIS + NIDX, NP, i + 1, leg, i, ''.join(toc_fam(*f) for f in fs))
     return out

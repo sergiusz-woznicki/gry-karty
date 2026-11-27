@@ -1,0 +1,35 @@
+FRONT
+2 os, talia 52, ok. 20 min. Też solo i koop 2 os przeciw talii. Pojedynek trzykartowymi układami pokerowymi o siedem flag. Pomysł własny na zwykłe karty, sprawdzony symulatorem, nie przy stole. W stronę Battle Line i Schotten Totten (Reiner Knizia).
+
+W skrócie: między wami siedem flag. Z każdej strony flagi dokładasz trzy karty, a lepszy układ ją bierze. Ręka jest mała, flag dużo: wiesz, czego ci brakuje, i widzisz, co już zeszło.
+
+
+Zasady
+
+ * Siedem flag w rzędzie (zapałki, monety). Każdy 7 kart, reszta talia.
+ * Tura: połóż jedną kartę po swojej stronie dowolnej flagi (najwyżej trzy), dobierz jedną. Talia pusta: gracie z ręki.
+ * Układy, od najsilniejszego: poker (3 kolejne w kolorze), trójka, kolor, strit (3 kolejne; też A-2-3 i Q-K-A), para, nic. Przy tym samym układzie wygrywa wyższa najwyższa karta, potem następna; zupełnie równe: ten, kto pierwszy dołożył trzecią.
+ * Flaga jest rozstrzygnięta, gdy po obu stronach leżą trzy karty. Wcześniej: masz trzy i wróg nie pobije cię nawet najlepszymi kartami, których nie widać (ani na stole, ani w twojej ręce). Pokaż to i weź flagę.
+ * Wygrana: cztery flagi z siedmiu albo trzy sąsiednie.
+
+
+Solo i koop: przeciw talii
+
+ * Talia gra po drugiej stronie: po każdej twojej turze odkryj wierzchnią kartę. Kładzie ją przy pierwszej od lewej fladze, gdzie jej karty mają ten sam kolor albo tę samą rangę co nowa. Jeśli takiej nie ma: przy kolejnej po kolei, która ma miejsce (po siódmej znów pierwsza).
+ * Koop 2 os: wspólna strona, każdy ma rękę 5, gracie na zmianę, talia po każdym. O kartach cisza.
+ * Wygrana jak wyżej. Trudniej: gracie do końca, cel 5 flag; 6 to mistrzostwo.
+
+
+Podpowiedzi
+
+ * Trzecia karta jest najdroższa: dwie dobre karty na flagę i czekanie bywa lepsze niż trzy przeciętne.
+ * Flaga, której nie wygrasz, to miejsce na karty, których nie potrzebujesz.
+ * Licz, co zeszło: jeśli 9♠ już leży, twoje 8♠ 10♠ nie zrobią pokera.
+ * Trzy sąsiednie wygrywają szybciej niż cztery dowolne: pilnuj środka.
+
+
+Skąd te liczby (sim/front.js; mocny sprawdza ruchy Monte Carlo, zachłanny ocenia kartę na miejscu)
+
+ * Mocny wygrywa z zachłannym 76%, z losowym 100%; dwóch zachłannych 51:49. Remisów nie ma.
+ * Warianty: flaga dopiero po trzech kartach z obu stron 72% (zgarnianie z dowodem nagradza liczenie kart), ręka 6: 68, ręka 5: 67, bez trzech sąsiednich 79, strit nad kolorem 73, bez pary 75. Osiem flag: 12% remisów.
+ * Solo: talia kładąca karty po kolei przegrywa zawsze, stąd dokładanie tam, gdzie pasuje. Mocny 91%, zachłanny 75, losowy 0. Do końca 5+ flag: 61 / 46%, 6+: 26 / 16. Koop 2 os: 88 / 78%, do końca 5+: 66 / 52.

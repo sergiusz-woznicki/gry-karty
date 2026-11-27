@@ -24,7 +24,7 @@ Główna gra to **[Półbrydż](gry/tt-polbrydz.txt)** (*Wciskany, Na styk*): li
 | 14-latek, komplet | [Rozkaz](gry/inne-rozkaz.txt), [Łańcuch](gry/inne-lancuch.txt), [Sąsiedzi](gry/inne-sasiedzi.txt), [Zaciąg](gry/inne-zaciag.txt) |
 | Rodzinnie | [Machiavelli](gry/uk-machiavelli.txt) |
 
-Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf) (trzy zeszyty: arkusze 1-7, 8-14, 15-20, każdy zszyty osobno), [karty pomocy do gier z mocami](pdf/pomoce-zwykle.pdf); [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf); [teoria brydża solo](pdf/brydz-solo-teoria.pdf), też jako [książeczka A5](pdf/brydz-solo-teoria-ksiazka.pdf).
+Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf) (trzy zeszyty: arkusze 1-7, 8-14, 15-21, każdy zszyty osobno), [karty pomocy do gier z mocami](pdf/pomoce-zwykle.pdf); [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf); [teoria brydża solo](pdf/brydz-solo-teoria.pdf), też jako [książeczka A5](pdf/brydz-solo-teoria-ksiazka.pdf).
 
 Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spis.txt)**.
 
@@ -56,7 +56,7 @@ Własne gry i rozwinięcia:
 - [Rozszerzenia](gry/tt-polbrydz-ext.txt): Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż
 - [8 Zamków](gry/tt-zamki.txt): kampania koop na jeden wieczór
 - [Koop z klimatem](gry/coop-klimat-karty.txt): jedenaście gier muminkowych (z przygodą paragrafową, grą taktyczną i kampanią) i trzy na talii All In
-- [Rozkaz](gry/inne-rozkaz.txt) i [Mgła](gry/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/inne-sasiedzi.txt) i [Łańcuch](gry/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/inne-zaciag.txt) (budowanie talii, też koop)
+- [Rozkaz](gry/inne-rozkaz.txt) i [Mgła](gry/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/inne-sasiedzi.txt) i [Łańcuch](gry/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/inne-zaciag.txt) (budowanie talii, też koop), [Pogranicze](gry/inne-pogranicze.txt) (budowanie talii na mapie), [Front](gry/inne-front.txt) (układy pokerowe o flagi, też solo i koop)
 - [Brydż solo na talii znaczonej](gry/tt-solo-bridge-CUSTOM.txt)
 - [Machiavelli + lewy](gry/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/uk-remik-rynek.txt)
 - [Mahjong karciany](gry/uk-mahjong.txt) (2-4 os, solo i koop z wiatrami) i [Mahjong pasjans](gry/solo-mahjong-pasjans.txt) (otwarty)

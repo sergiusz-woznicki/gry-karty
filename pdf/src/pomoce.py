@@ -65,13 +65,38 @@ card('Tichu', ul(
     'Kombinacje: pojedyncza, para, trójka, full, kolejne pary, strit 5+. Bijesz tym samym, wyżej. Trzy pasy kończą lewę.',
     'Bomby, w każdej chwili: czwórka, poker 5+.',
     'Punkty: K i 10 po 10, 5 po 5. Wielkie Tichu (po 8 kartach) ±200, Tichu ±100. Para wyszła 1. i 2.: 200.')),
+card('Rozkaz: tura i oddziały', ul(
+    'Tura: zagraj jedną kartę, dobierz do 4. Zagrane i trafione na twój stos zużytych.',
+    'Rozstaw: karta (nie ♥) to oddział jej koloru na pustym polu twojego rzędu. Wzmocnij: dołóż do oddziału tego koloru, najwyżej 3 karty (tyle życia).',
+    'Rozkaz: odrzuć kartę, jeden oddział tego koloru działa. ♥ i figura rozkazują każdemu.',
+    '♠ piechota: ruch o 1 albo uderzenie w sąsiednie. Kto ją uderzy z sąsiedztwa (poza ♦), sam traci kartę.',
+    '♦ działa: ruch o 1 albo strzał dokładnie o 2 pola w linii, nad czymkolwiek. W zwarciu nie biją.',
+    '♣ jazda: ruch do 2 pól, potem może uderzyć w sąsiednie.',
+    'Trafienie: oddział traci kartę. Odparcie: odrzuć z ręki kartę koloru oddziału wyższą od karty rozkazu i dobierz.',
+    'Wygrana: na początku swojej tury stoisz na 3 z 4 celów.')),
+card('Zaciąg: tura i kolory', ul(
+    'Dobierz 5 (zaczynający w 1. turze 4). Kolor, w którym masz 2+ karty: dobierz 1, raz na kolor.',
+    'Siła koloru: najwyższa + 1 za każdą inną jego kartę. Figura podwaja siłę koloru, sama warta 1.',
+    '♦ złoto: kupuj z rynku dowolnie wiele; karta kosztuje swoją liczbę, figura 6.',
+    '♠ obrażenia. ♥ leczenie, do początkowego życia.',
+    '♣ palisada: najwyższa liczba zostaje przed tobą (3+). Atak słabszy o jej liczbę, potem ona na zużyte.',
+    'Kolor nieużyty: każda jego karta to 1 złoto. Jedną zagraną wolno wyrzucić na zawsze.',
+    'Koop, wróg po każdej turze (figura 10): ♠ rani, ♥ leczy wroga, ♣ mur (wyższy zostaje), ♦ zabiera najdroższą z rynku.')),
+card('Pogranicze: tura i kolory', ul(
+    'Oblężenie: twój pionek w rzędzie przy bazie wroga zabiera jej 1 życie na początku twojej tury.',
+    'Dobierz do 5, zagraj karty po kolei; każda robi jedno. A 1, J Q K 11 12 13.',
+    '♣ marsz: pionek o pole (od 7: do dwóch). Z bazy na pole swojego pierwszego rzędu. Na zajęte nie.',
+    '♦ zakup: karta nie wyższa, z pola twojego pionka albo sąsiedniego. Pole uzupełnij z talii rynku.',
+    '♠ atak: wrogi pionek obok wraca do bazy, jeśli twoja karta jest co najmniej taka jak jego pole.',
+    '♥ zaciąg: nowy pionek w bazie (najwyżej 3) albo usuń z ręki A lub 2.',
+    'Koniec: baza bez życia; albo talia rynku pusta: po kolejce więcej życia.')),
 card('Scoundrel', ul(
     'Trefle i piki potwory (A 14), karo 2-10 broń, kier 2-10 mikstury. Życie 20.',
     'Pokój: dołóż do 4 kart; wolno pominąć (nie dwa razy z rzędu). Weź trzy, czwarta zostaje.',
     'Broń: stara precz. Mikstura: +wartość, jedna na turę. Potwór gołymi rękami: cała wartość; bronią: różnica, a broń odtąd tylko na niższe.'), half=True),
 ]
 # drugie egzemplarze gier we dwoje i w czworo
-for t in ('Duel 52: moce', 'Cuttle', 'Tichu', 'Tichu', 'Regicide: tura', 'For Northwood!: moce'):
+for t in ('Duel 52: moce', 'Cuttle', 'Tichu', 'Tichu', 'Regicide: tura', 'For Northwood!: moce', 'Rozkaz: tura i oddziały', 'Zaciąg: tura i kolory', 'Pogranicze: tura i kolory'):
     C.append(next(c for c in C if c[1] == t))
 
 # pakowanie: polowki parami w jedno pole
