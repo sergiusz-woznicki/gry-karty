@@ -34,10 +34,7 @@ Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spi
 
 - [_spis.txt](info/_spis.txt): wszystkie gry pogrupowane według mechanik i okazji
 - [_teoria.txt](info/_teoria.txt): strategia i taktyka, wpływ mechanik na los i decyzje
-- [_notes.txt](info/_notes.txt): notatki, rekomendacje, pomysły na dalej
-- [_session.txt](info/_session.txt): historia wyjaśnień z pracy nad grami
 - [_links.txt](info/_links.txt): źródła do przejrzenia
-- [_todo.txt](info/_todo.txt): do zrobienia
 
 ### Gry
 
