@@ -1,0 +1,52 @@
+MAHJONG KARCIANY
+2-4 os, dwie talie (104 karty), ok. 40 min. Też solo i koop 2-3 os. Układowa z porywaniem cudzych kart. Adaptacja własna, sprawdzona symulatorem, nie przy stole.
+Wg zasad mahjonga (https://en.wikipedia.org/wiki/Mahjong); karty zamiast kości i liczenie wygranych zamiast punktacji: moje.
+
+W skrócie: każdy trzyma 13 kart i zbiera cztery układy i parę. Cudzą odrzuconą kartę wolno porwać poza kolejką. Od remika różni się tym, że nic nie leży na stole, póki czegoś nie porwiesz, nic się nie dokłada, a liczy się tylko, kto pierwszy skończy rękę.
+
+
+Karty
+
+ * Dwie talie bez jokerów. Barwa: czerwone (♥ ♦) to jedna, czarne (♠ ♣) druga. Kolor w obrębie barwy nie gra roli: 7♥ i 7♦ to takie same karty.
+ * Liczby A-9 (as = 1): każda w każdej barwie cztery razy. 10, J, Q, K: smoki, osobno czerwone i czarne, też po cztery.
+ * Trójka: trzy takie same (np. 7♥ 7♦ 7♥). Sekwens: trzy kolejne liczby jednej barwy (od A-2-3 do 7-8-9). Smoki tylko w trójkach.
+
+Rozdanie
+
+ * Każdy 13 kart. Rozdający dobiera pierwszy.
+ * Tura: dobierz z talii, odrzuć jedną kartę odkrytą, rzędem przed siebie.
+ * Masz 14 kart, a w nich cztery układy i parę (dwie takie same): pokaż, wygrałeś rozdanie.
+ * Odrzuconą kartę wolno porwać poza kolejką: do wygranej i do trójki (masz parę) każdy, do sekwensu tylko następny w kolejce. Wyłóż ten układ odkryty i odrzuć kartę; gra idzie dalej od ciebie, gracze pomiędzy tracą turę. Pierwszeństwo: wygrana, trójka, sekwens; przy równych bliższy w kolejce.
+ * Wyłożone układy zostają, nic się do nich nie dokłada. Cztery takie same to trójka i jedna zbędna.
+ * Talia pusta: rozdanie bez zwycięzcy.
+
+Partia: 8 rozdań (3 os 9), rozdaje się po kolei. Wygrane rozdanie: 1 punkt. Wygrywa, kto ma najwięcej.
+
+
+Solo: ty i dwa wiatry
+
+ * Obok ciebie dwa puste miejsca, wiatry. Po rozdaniu sobie 13 kart odlicz na talię 40, resztę odłóż.
+ * Po twojej turze każdy wiatr odkrywa wierzch talii jako swoją odrzuconą. Porywasz ją jak od gracza; sekwens tylko z karty wiatru tuż przed tobą.
+ * Rozdanie wygrane, jeśli skończysz rękę, zanim talia się skończy. Z 8 rozdań: 5 łatwo, 6 normalnie, 7 trudno.
+
+Koop 2-3 os
+
+ * Wiatry jak w solo. 2 os: ty, wiatr, partner, wiatr. 3 os: wy troje i jeden wiatr. Talia 32 karty.
+ * Rozdanie wygrane, gdy ktokolwiek z was skończy rękę. Porywać wolno też od partnera. O kartach cisza.
+ * Z 8 rozdań: 2 os 5, 3 os 6 (normalnie); łatwiej o jedno mniej.
+
+
+Podpowiedzi
+
+ * Liczy się, na ile różnych kart czekasz. Para i dziura w środku (4 _ 6) czekają na mniej niż dwie sąsiednie (5 6).
+ * Pojedynczego smoka wyrzuć wcześnie, póki nikt nie ma do niego pary. Parę smoków trzymaj.
+ * Porywaj, gdy to przybliża wygraną, nie zawsze: każdy wyłożony układ to mniej wyboru i jawny plan.
+ * Czytaj odrzucone: czego ktoś pozbywa się seriami, tego nie zbiera.
+
+
+Skąd te liczby (sim/mahjong.js; mocny liczy, ile kart przybliża rękę do wygranej, prosty odrzuca karty bez sąsiadów)
+
+ * Mocny przeciw trzem prostym wygrywa partię 8 rozdań w 59% (losowo 25), 16 rozdań 73. 3 os, 9 rozdań: 76% (losowo 33). 2 os: 88. Dwóch mocnych przeciw dwóm prostym: 44 i 41.
+ * Rozdanie ok. 25 dobrań, ok. 7 porwań. 3/4 wygranych na cudzą kartę; bez zwycięzcy 1-2%.
+ * Sprawdzone i odrzucone: bez sekwensów (mocny 57%, więcej rozdań bez zwycięzcy); punkty płaci ten, kto dał kartę do wygranej (bez zmian); zakaz wygranej na kartę, którą sam wyrzuciłeś (bez zmian); podwójny punkt za jedną barwę (54%, przewaga maleje). Ostrożne odrzucanie w mojej heurystyce nic nie dało.
+ * Solo, talia 40: mocny kończy 71% rozdań, prosty 47; 6+ z 8: 60 / 12%. Koop 2 os: 63 / 42% rozdań, 5+: 68 / 21. Koop 3 os: 72 / 59%, 6+: 58 / 29. Pełna talia w solo: mocny wygrywa zawsze.

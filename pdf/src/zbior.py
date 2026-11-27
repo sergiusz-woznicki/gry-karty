@@ -66,6 +66,7 @@ g('uk-remik-rynek', 'Remik z rynkiem', '2-5', '52-104', 2, 'K', 'UKŁ RYN', 'H',
 g('uk-gin', 'Gin', '2', '52', 2, 'K', 'UKŁ DOB', 'H', 'D')
 g('uk-conquian', 'Conquian', '2-3', '40', 1, 'K', 'UKŁ DOB', 'H', 'D')
 g('uk-kanasta', 'Kanasta', '2-4', '108', 2, 'K', 'UKŁ DOB RYN', 'H', 'NK')
+g('uk-mahjong', 'Mahjong karciany', '1-4', '2×52', 2, 'K S C', 'UKŁ DOB', 'H', 'NKDS')
 
 g('mix-machiavelli-lewy', 'Machiavelli + lewy', '2-4', '52-104', 2, 'K', 'LEW UKŁ PRZ', 'I', 'ND')
 
@@ -89,6 +90,7 @@ g('solo-area-52', 'Area 52', '1', '52', 1, 'S', 'BIT', 'K', 'S')
 g('solo-scoundrel', 'Scoundrel', '1', '44', 1, 'S', 'MOC', 'K', 'Ż8S')
 
 g('solo-pasjanse-otwarte', 'Pasjanse otwarte', '1', '52', 2, 'S', 'PAS ODK', 'L', 'S', names=['FreeCell', "Baker's Game", 'Eight Off', 'Bisley'])
+g('solo-mahjong-pasjans', 'Mahjong pasjans', '1', '52', 1, 'S', 'PAS ODK', 'L', '8S')
 
 g('mix-kasyno-scopa', 'Kasyno i Scopa', '2-4', '40-52', 1, 'K', 'ZBI', 'M', '8KD', names=[('Kasyno', dict(k='52')), ('Scopa', dict(os='2-3', k='40')), ('Scopone', dict(os='4', k='40', tr=['K']))])
 g('inne-gops', 'GOPS', '2-3', '52', 1, 'K', 'CIE', 'M', '8D')
@@ -106,7 +108,7 @@ POD = {'Półbrydż: solo i koop': ['tt-zamki', 'tt-spades', 'tt-minibridge'], '
        'tt-skat-oficerski': ['tt-skat'], 'tt-cross-purposes': ['tt-polbrydz-ext'], 'tt-optrita': ['tt-lonely-hearts'], 'tt-lonely-hearts': ['tt-optrita', 'tt-solo-lewowe'],
        'uk-machiavelli': ['mix-machiavelli-lewy'], 'uk-remik-rynek': ['inne-zaciag'], 'mix-machiavelli-lewy': ['uk-machiavelli'],
        'mix-skitgubbe': ['tt-german-whist'], 'tt-zamki': ['tt-polbrydz', 'tt-crew'], 'tt-the-emissary': ['tt-solo-lewowe', 'tt-crew'], 'tt-for-northwood': ['tt-solo-lewowe'],
-       'inne-duel-52': ['inne-cuttle'], 'inne-zaciag': ['uk-remik-rynek', 'inne-lancuch'], 'solo-gridcannon': ['solo-pasjanse-otwarte'], 'solo-pasjanse-otwarte': ['solo-gridcannon'],
+       'inne-duel-52': ['inne-cuttle'], 'inne-zaciag': ['uk-remik-rynek', 'inne-lancuch'], 'solo-gridcannon': ['solo-pasjanse-otwarte'], 'solo-pasjanse-otwarte': ['solo-gridcannon', 'solo-mahjong-pasjans'], 'solo-mahjong-pasjans': ['solo-pasjanse-otwarte', 'uk-mahjong'], 'uk-mahjong': ['uk-gin', 'uk-remik-rynek', 'solo-mahjong-pasjans'],
        'inne-gops': ['tt-polbrydz-ext'], 'inne-cuttle': ['inne-duel-52'], 'inne-lancuch': ['inne-zaciag']}
 # nazwy w tekscie -> plik (odnosnik do strony)
 ALIAS = [(r'[Pp]ółbrydż(?:a|u|em)?', 'tt-polbrydz'), (r'MiniBridge', 'tt-minibridge'), (r'Open (?:Whist|Bridge)', 'tt-open-whist'), (r'German Whist', 'tt-german-whist'),

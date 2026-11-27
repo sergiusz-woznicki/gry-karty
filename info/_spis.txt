@@ -47,6 +47,7 @@ Z 14-latkiem i 18-latką
 
 Rodzinnie, układowe
  * Machiavelli [uk-machiavelli]
+ * Mahjong karciany, 3-4 os [uk-mahjong]
 
 
 ==============================================
@@ -141,6 +142,7 @@ I. UKŁADOWE (remiki: układy na stół)
  * Gin [uk-gin]: 2 os, 52k, średnia, K. UKŁ DOB. Okazje: D.
  * Conquian [uk-conquian]: 2-3 os, 40k, szybka, K. UKŁ DOB. Okazje: D.
  * Kanasta [uk-kanasta]: 2-4 os, 108k, średnia, K. UKŁ DOB RYN. Okazje: NK.
+ * Mahjong karciany [uk-mahjong]: 1-4 os, 2×52k, średnia, K S C. UKŁ DOB. Okazje: NKDS.
 
 
 ==============================================
@@ -187,6 +189,7 @@ M. PASJANSE (solo bez przeciwnika)
  * Baker's Game [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S.
  * Eight Off [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S.
  * Bisley [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S.
+ * Mahjong pasjans [solo-mahjong-pasjans]: 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S.
 
 
 ==============================================

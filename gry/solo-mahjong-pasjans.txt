@@ -1,0 +1,32 @@
+MAHJONG PASJANS
+Solo, talia 52, ok. 10 min. Pasjans otwarty: wszystko widać od początku. Adaptacja własna mahjonga pasjansowego (Shanghai), sprawdzona symulatorem.
+Wg https://en.wikipedia.org/wiki/Mahjong_solitaire; układ i zasada wolnej karty na zwykłe karty: moje.
+
+W skrócie: zdejmujesz pary kart tej samej rangi, ale tylko wolne, a karta jest wolna dopiero, gdy ma luz z boku. Liczba się nie liczy, liczy się kolejność.
+
+
+Zasady
+
+ * 13 kolumn po 4 karty, odkryte, na zakładkę w dół (widać wszystkie).
+ * Wolna: ostatnia karta kolumny, jeśli kolumna jest skrajna albo sąsiednia (lewa lub prawa) nie jest wyższa. Pusta kolumna ma wysokość 0.
+ * Ruch: zdejmij dwie wolne karty tej samej rangi (kolor obojętny).
+ * Schowek: jedno miejsce. Wolną kartę wolno tam odłożyć; stamtąd schodzi tylko w parze z wolną kartą tej samej rangi.
+ * Wygrana: stół i schowek puste.
+
+Poziomy: łatwo 2 schowki, normalnie 1, trudno bez schowka (nie każde rozdanie da się wtedy rozwiązać).
+
+Z dzieckiem: łatwo, i wolno cofnąć ruch.
+
+
+Podpowiedzi
+
+ * Wysokie kolumny blokują sąsiadów. Zdejmuj tak, żeby wyrównać, a nie żeby jedna zjechała do zera.
+ * Gdy wolne są trzy karty jednej rangi, zastanów się, którą zostawić: czwarta jest gdzieś głębiej i będzie potrzebowała pary.
+ * Schowek to ostatnia deska. Pełny schowek nic nie da, jeśli para dla niego leży na dnie.
+
+
+Skąd te liczby (sim/mj-pasjans.js; solver sprawdza, czy rozdanie da się rozwiązać)
+
+ * Z jednym schowkiem rozwiązywalne jest każde rozdanie; rozsądny gracz (patrzy ruch naprzód) kończy 70%, losowe pary 41%.
+ * Dwa schowki: 96 / 71%. Bez schowka: rozwiązywalne 63%, rozsądny 20, losowy 13.
+ * Odrzucone: wolna tylko przy niższym sąsiedzie (jak w Shanghai): prawie nic nie da się rozwiązać. Każda ostatnia karta wolna: to już inny, łatwiejszy pasjans (blisko Nestora).

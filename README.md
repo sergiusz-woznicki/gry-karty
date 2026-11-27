@@ -59,6 +59,7 @@ Własne gry i rozwinięcia:
 - [Rozkaz](gry/inne-rozkaz.txt) i [Mgła](gry/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/inne-sasiedzi.txt) i [Łańcuch](gry/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/inne-zaciag.txt) (budowanie talii, też koop)
 - [Brydż solo na talii znaczonej](gry/tt-solo-bridge-CUSTOM.txt)
 - [Machiavelli + lewy](gry/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/uk-remik-rynek.txt)
+- [Mahjong karciany](gry/uk-mahjong.txt) (2-4 os, solo i koop z wiatrami) i [Mahjong pasjans](gry/solo-mahjong-pasjans.txt) (otwarty)
 
 ### Reszta
 
