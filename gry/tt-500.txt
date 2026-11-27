@@ -2,6 +2,8 @@
 4 os w parach (baza), też 2-3 os. Talia 43. Lewowa: licytacja jak w półbrydżu, z talonem i jokerem.
 Wg https://www.pagat.com/euchre/500.html (wersja australijska)
 
+W skrócie: licytujesz liczbę lew (6-10) i atu, rozgrywający bierze talon i odkłada trzy karty. Joker i dwa walety to najwyższe atuty. Punkty za wykonane kontrakty, do 500.
+
 
 Talia
 
@@ -35,6 +37,6 @@ Punkty
 Inne tryby
 
  * 5 os: talia 52 + joker; rozgrywający woła partnera kartą ("kto ma A♠").
- * Koop 2 os / solo (pomysł, niesprawdzone): jak Spades w tt-spades.txt - automa dwie ręce po 10 w 4 kolumnach; licytuje wg SIŁY z półbrydża liczonej z obu rąk, od 6; talonu nie bierze (wy tak).
+ * Solo, koop: nie ma (niesprawdzone). Ta sama automa w parach jest w Spades (tt-spades.txt).
 
 Podpowiedzi: 7 z pięcioma atutami i dwoma waletami to norma; talon daje przeciętnie jedną lewę; misera lubi drobnicę w każdym kolorze.

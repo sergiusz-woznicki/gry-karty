@@ -1,6 +1,8 @@
 Pasjanse otwarte: FreeCell, Baker's Game, Eight Off, Bisley
 Solo, talia 52. Wszystko leży na widoku: cały los w tasowaniu, reszta to ty. Bez żadnych ukrytych kart.
-Wg artykułów w Wikipedii i "Patiences - open" w _ref/pijan+pasj.
+Wg artykułów w Wikipedii.
+
+W skrócie: cztery pasjanse, w których wszystkie karty leżą odkryte od początku. Przekładasz na wolne pola i kolumny, aż wszystko zejdzie na bazy. Liczy się plan.
 
 
 FreeCell

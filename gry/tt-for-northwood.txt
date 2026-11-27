@@ -3,7 +3,7 @@ Solo, 20-30 min. Rozwinięcie The Emissary: więcej postaci i mocy. Poniżej na 
 Wg zasad i objaśnień autora (BGG 2774038). Koop: mój pomysł.
 Wersja tematyczna (Muminki): Zielnik Paszczaka, coop-klimat-muminki-zielnik.txt
 
-W skrócie: objeżdżasz osiem włości. W każdej chcesz dokładnie tylu udanych rozmów, ile wynosi jej cel. Zaprzyjaźnieni władcy zastępują potem twoich sojuszników.
+W skrócie: objeżdżasz osiem włości. W każdej chcesz dokładnie tylu udanych rozmów, ile wynosi jej cel. Zaprzyjaźnieni władcy zastępują potem twoich sojuszników. Rozmowa to lewa przeciw wierzchowi talii, postacie (figury) to moce.
 
 
 Przygotowanie
@@ -56,7 +56,7 @@ Koop 2 os (pomysł, częściowo sprawdzony)
 
  * Jak koop w tt-the-emissary.txt: po 8 kart, na każdą rozmowę odpowiadają obaj, udana, gdy bije choć jeden. Cele 1-8 zamiast 0-7 (we dwoje zero jest prawie niewykonalne).
  * Sojusznicy: każdy ma dwóch J i tylko on ich używa; nowy przyjazny władca idzie do tego, kto wybierał włość. Trefle J i Q działają na wspólnego władcę.
- * Liczby trafień bez mocy: zob. tt-the-emissary.txt (sim/zamki.js, tryb "obaj").
+ * Liczby trafień bez mocy: zob. tt-the-emissary.txt.
 
 Kompetytywnie: brak sensu, drużyny postaci są budowane pod jedną osobę.
 

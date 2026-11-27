@@ -13,6 +13,8 @@ W całym pliku: figura = J Q K A; K = liczba lew w kontrakcie; "strona" = gracz,
 1. KOMPETYTYWNY 2-4 os
 ==============================================
 
+W skrócie: licytujesz liczbę lew ogółem i atu, jak w brydżu. Rozgrywający chce trafić dokładnie: nadróbki dają punkty obrońcy, więc słaba ręka też gra o coś. Do 50.
+
 Baza: 2 os, talia 32 (7-A, A najstarszy)
 
  * Po 8 kart. Z reszty (pula, "półmisek") 8 odkryj na stole (tylko informacja, nie grają), 8 zostaje zakrytych.
@@ -50,7 +52,7 @@ Warianty 2 os
  * Dziadek w ciemno: dziadkiem jest zakryta ósemka, odkrywana dopiero po licytacji; odkryta ósemka nie gra. Próg 6. Więcej ryzyka w licytacji, za to potem obaj wiedzą wszystko (8 odkrytych + 8 dziadka + własne 8, więc i ręka drugiego znana).
  * Trzecia ręka: automa z sekcji 2 gra w lewach jako trzecia, zawsze chce lewę; jej lewy nie liczą się nikomu. Próg 3.
  * Na cztery ręce: pełne 4x8, każdy prowadzi dwie naprzeciwległe. Swoją drugą rękę odkrywa po licytacji jak dziadka w brydżu. Próg 5. (Krok do prawdziwego brydża.)
- * Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż: osobny plik tt-polbrydz-ext.txt.
+ * Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż: rozszerzenia, tt-polbrydz-ext.txt.
 
 Inne talie (2 os)
 
@@ -71,6 +73,8 @@ Inne talie (2 os)
 ==============================================
 2. SOLO / KOOP 1-3 os (zwykła talia)
 ==============================================
+
+W skrócie: gracie przeciw automie, która trzyma karty w czterech kolumnach z odkrytymi wierzchami. Licytuje według SIŁY widocznych kart, gra według krótkiej tabelki.
 
 Gracze = jedna strona, automa ("półmóżdżek") = druga. Reguły, punktacja i cel (50 pkt) jak w sekcji 1, poza tym, co niżej.
 
@@ -106,8 +110,8 @@ Licytacja automy
 
 Automa w lewach
 
- * CHCE lewę - zawsze, z jednym wyjątkiem:
-   WCISKA (nie chce) - gdy rozgrywają gracze i mają już swoje K lew.
+ * CHCE lewę, póki strona rozgrywająca nie ma swoich K lew.
+ * Potem WCISKA (nie chce): gdy rozgrywacie wy, wciska wam nadróbki; gdy rozgrywa ona, oddaje lewy, żeby nie robić nadróbek. Jak człowiek.
 
  * Wychodzi, chce: najwyższe atu; bez atu najwyższa karta (remis: kolumna z lewej).
  * Wychodzi, wciska: najniższa karta nie-atu.
@@ -122,20 +126,22 @@ Automa w lewach
 
 Punkty automy
 
- * Gdy rozgrywa automa, nadróbki jej nie szkodzą: kontrakt wykonany = 2 x K dla niej, 0 dla graczy. Wpadka normalnie: 4 za brakującą dla graczy.
+ * Jak gracza: nadróbki szkodzą i jej, więc w obronie opłaca się jej je wciskać, tak samo jak człowiekowi.
+ * Za to automa zaczyna z punktami (poziomy niżej). Wy gracie do 50 od zera.
 
 Poziomy
 
- * Łatwy ("półgłówek"): z PODMIANKĄ, ale automa punktuje jak gracz (nadróbki jej szkodzą, więc po wykonaniu swojego kontraktu też oddaje lewy).
- * Średni ("półmózg"): bez PODMIANKI; punkty automy normalnie.
- * Normalny ("półinteligent"): z PODMIANKĄ; punkty automy normalnie.
- * Trudny ("półbóg"): jak normalny, a automa zaczyna z 10 pkt (potem 15, 20...).
- * Najłatwiejszy ("półanalfabeta", niesprawdzony): jak łatwy i bez PODMIANKI.
+ * Najłatwiejszy ("półanalfabeta"): bez PODMIANKI, automa zaczyna z 15 pkt.
+ * Łatwy ("półgłówek"): z PODMIANKĄ, automa zaczyna z 10 pkt.
+ * Normalny ("półinteligent"): z PODMIANKĄ, automa zaczyna z 20 pkt.
+ * Trudny ("półbóg"): z PODMIANKĄ, automa zaczyna z 25 pkt.
 
 
 ==============================================
 3. SOLO / KOOP 1-3 os (talia znaczona)
 ==============================================
+
+W skrócie: jak solo i koop, tylko automa trzyma zwykłą rękę, a koszulki talii znaczonej pokazują jej kolory i wysokie karty.
 
 Koszulka pokazuje kolor, kropka na koszulce - wysoką kartę (talia jak w Advanced Bridge for One: kropki od 9). Nie ma kolumn ani podmianki: automa trzyma normalną zakrytą rękę, a wy widzicie jej rozkład.
 Reguły jak w sekcji 2, poza tym, co niżej.
@@ -173,11 +179,7 @@ Automa w lewach (chce / wciska jak w sekcji 2; w obrębie grupy zawsze karta z b
 
 Punkty i poziomy
 
- * Jak w sekcji 2. Łatwy: automa punktuje jak gracz. Trudny: automa zaczyna z 10 pkt.
-
-Kompetytywnie na talii znaczonej (pomysł, niesprawdzone)
-
- * Sekcja 1 bez zmian, tylko wszyscy widzą rozkłady. Więcej informacji, mniej ślepego trafu. Można wtedy całą pulę zostawić koszulkami do góry.
+ * Jak w sekcji 2: automa punktuje jak gracz i zaczyna z punktami. Łatwy 10, normalny 20, trudny 25.
 
 
 ==============================================
@@ -193,7 +195,9 @@ Kompetytywny: ile wygranych partii ma mocny z początkującym licytującym ostro
 
 Automa solo: % wygranych partii mocny / średni
  * stara (4x2, wychodzi z długiego koloru, stara punktacja): 100 / - (zgadza się z Twoim 62:0)
- * łatwy 95 / 77; średni 85 / 67; normalny 57 / 29
+ * Obecne poziomy (automa punktuje jak gracz, zaczyna z punktami): najłatwiejszy 92 / 74; łatwy 86 / 67; normalny 65 / 43; trudny 51 / 31.
+ * Automa punktująca jak gracz, bez forów: 95 / 83. Rozgrywając, trafia dokładnie tylko w 6-9% kontraktów (nadróbki 71%), bo nie zna swoich kart pod spodem; stąd fory zamiast zmiany jej gry. Niższy próg licytacji ani licytowanie skokiem nie pomagają (93 / 74).
+ * Dawniej (nadróbki automy jej nie szkodziły): łatwy 95 / 77, średni 85 / 67, normalny 57 / 29. Zmienione, bo w obronie nie było po co wciskać i gra solo różniła się od gry z człowiekiem.
  * Bez podmianki: +20-30. Bez 5. kolumny: +20. Wyjście z najdłuższego koloru zamiast atu: +40-55. Twoja podmianka i dokładanie kolumny to świetne reguły.
  * Wyjście: atu od góry daje automie rozgrywającej 6,0 lewy, z długiego koloru 4,4. Przy tym broni też najlepiej.
  * Cała pula (24 karty) pod kolumnami vs 16 kart: bez różnicy, stąd 16. Druga dodatkowa kolumna: też bez różnicy.
@@ -201,10 +205,10 @@ Automa solo: % wygranych partii mocny / średni
  * Tabele przebić (łagodna i agresywna): grywalne, ale automa wpada w 44-54% kontraktów wobec ok. 40% przy SILE; poza tym w kolorze poziomy 7-8 (agresywna: 8) były niewykonalne: wymagały 2-3 asów tego samego koloru.
  * SIŁA trafia: 4 -> śr. 5,1 lewy; 5 -> 6,1; 6 -> 6,4.
 
-Koop 2 os 79 / 50, łatwy 83 / 58. Koop 3 os 86 / 36, łatwy 90 / 43.
+Koop 2 os: łatwy 74 / 44, normalny 57 / 29, trudny 47 / 22. Koop 3 os: łatwy 81 / 28, normalny 67 / 18, trudny 59 / 14. (Dawniej normalny 79 / 50 i 86 / 36.)
  * Automa z jedną kartą na lewę jest za słaba (mocny wygrywa: 2 os 94%, 3 os na 32 kartach 100%), stąd 2 karty.
 
-Talia znaczona: solo 45 / 37 (X = 5: 63 / 58; łatwy 97 / 95); koop 2 os 68 / 40; koop 3 os 93 / 57.
+Talia znaczona: solo łatwy 89 / 88, normalny 69 / 68, trudny 52 / 60 (na znaczonej mocny i średni grają solo prawie tak samo; dawniej 45 / 37); koop 2 os łatwy 89 / 70, normalny 74 / 38; koop 3 os łatwy 89 / 57, normalny 77 / 31. Niższe X przy karze za nadróbki nic nie daje (automa wtedy częściej wpada).
  * 5 6 7 8 J Q K A zamiast 7-A: gra identyczna (8 kart w kolorze, liczy się tylko kolejność), kropka dalej na 4 z 8.
  * Koop 3 os na 44 kartach (bez 9 i 10): automa za słaba (91-100%), więc pełna talia. Próbowane X = 14-22; 17 daje automie ok. 20% kontraktów.
 

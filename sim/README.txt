@@ -28,7 +28,10 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  rok.js      Rok w Dolinie           tysiac.js   Tysiąc (meldunek, los, bez oczek)
  teoria.js, krok.js   dane do _teoria.txt
  lewowe.js   358 i Kierki (partia, rozdanie; opcje np, v proste, seq, swap 0)
- dd.js       półbrydż w otwarte karty: zasady kolejności, zadania i partie do _teoria-polbrydz.txt (stat, kryt, szukaj, partie)
+ tryby.js    tryby dopisane: Oh Hell koop, The Emissary kompet., Turnover i Skat oficerski solo (stosiki), Skat solo
+ autopuz.js  zadania z automą półbrydża (decl: rozgrywasz, obr: bronisz), do _teoria-polbrydz.txt
+ tryby2.js   tryby dopisane nielewowe: Kanasta koop, Scopa solo (oba odrzucone)
+ dd.js       półbrydż w otwarte karty: zasady kolejności, zadania i partie do _teoria-polbrydz.txt (stat, kryt, szukaj, obrona, mniejsze, partie)
 
 Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średni, n ostrożny początkujący):
 
@@ -83,9 +86,16 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node tysiac.js partia 200 '{"np":2}'           Tysiąc we dwoje (fit: wycena ręki)
  node lewowe.js 358 partia 300 '{"swap":0}'      358 bez wymiany
  node lewowe.js kierki partia 200 '{"np":3,"v":"proste"}'   Kierki 3 os bez oczek
+ node game.js '{"nA":16,"SA":0,"hA":20,"h":"XY","D":2000}'                         solo normalny: automa punktuje jak gracz, start 20
+ node marked.js '{"nA":12,"minus":4,"SA":0,"hA":20}'                                  znaczona solo normalny
+ node drabsolo.js 200 solo X 1 4                  drabina z automą: nadróbki pół, automa z gotowymi 4 i 5
+ node reszta.js mini 400 X koop                   MiniBridge koop 2 os
+ SAME=1 node samotne.js hearts 300 X 1            to samo rozdanie (do porównania graczy)
+ node tryby.js skat 300 X ; stosiki 200 turnover X ; stosiki 200 oficer X ; emissary 200 X h ; ohhell 150 X 4
+ node tryby2.js kanasta 300 X 2 13 ; scopa 2000 X
  node teoria.js wycena 3000                       wycena ręki (też: kontrakt 1, wyjscia 500)
 
 Przykłady są dla Git Bash; PowerShell 5.1 inaczej traktuje cudzysłowy w JSON.
 
- SA 0 = automa punktuje jak gracz; minus = X z sekcji 3; dot = od której rangi kropka; low = najniższa karta;
+ SA 0 = automa punktuje jak gracz (teraz zasada), SA 2 = bez kary, obrońcy po 2 za nadróbkę; hA = punkty automy na start; minus = X z sekcji 3; dot = od której rangi kropka; low = najniższa karta;
  add = ile kolumn wolno dołożyć; nA = ile kart ma automa.

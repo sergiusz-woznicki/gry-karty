@@ -1,6 +1,8 @@
 Oh Hell / Wizard
 2-7 os, talia 52 (Wizard: 60). Lewowa: zapowiadasz, ile dokładnie weźmiesz. 5 minut tłumaczenia.
-Wg https://www.pagat.com/exact/ohhell.html i zasad Wizarda z _ref.
+Wg https://www.pagat.com/exact/ohhell.html i oficjalnych zasad Wizarda (Amigo).
+
+W skrócie: każdy mówi, ile lew weźmie dokładnie. Rozdania rosną albo maleją o kartę; ostatni nie może wyrównać sumy, więc ktoś spudłuje. Wizard dokłada czarodziejów i błaznów.
 
 
 Oh Hell (3-7 os)
@@ -30,6 +32,9 @@ Warianty
 
  * Dla 8-latka: zapowiedzi bez haka, rozdania 1-5, punkt za trafienie i tyle.
  * Z wszystkimi tajnymi (pomysł): zapowiedzi zakryte, jak Dwie tajemnice w tt-polbrydz-ext.txt.
- * Koop 2-5 os (pomysł, niesprawdzone): bez haka, zapowiedzi jawne; rozdania 1 ... 8; wygrywacie, jeśli w każdym rozdaniu trafili wszyscy, z trzema "życiami".
 
 Podpowiedzi: licz pewne; niska zapowiedź jest łatwiejsza do dopilnowania przy małej liczbie kart; gdy suma zapowiedzi jest za niska, inni będą ci lewy wciskać.
+
+Skąd te liczby
+
+ * Koop (bez haka, zapowiedzi jawne, rozdania 1-8, wspólne życia) wyrzucony: w symulacji 4 os mocni mają średnio 11,4 pudła na partię, słabi 12,5. Za trudne i prawie bez wpływu gry.

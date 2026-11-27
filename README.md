@@ -24,7 +24,7 @@ Główna gra to **[Półbrydż](gry/tt-polbrydz.txt)** (*Wciskany, Na styk*): li
 | 14-latek, komplet | [Rozkaz](gry/inne-rozkaz.txt), [Łańcuch](gry/inne-lancuch.txt), [Sąsiedzi](gry/inne-sasiedzi.txt), [Zaciąg](gry/inne-zaciag.txt) |
 | Rodzinnie | [Machiavelli](gry/uk-machiavelli.txt) |
 
-Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf); [gry muminkowe](pdf/muminki.pdf), [All In](pdf/allin.pdf), [karty pomocy do wycięcia](pdf/pomoce.pdf); półbrydż na jednej kartce: [zgiętej raz](pdf/polbrydz-a4.pdf), [zgiętej na krzyż](pdf/polbrydz-a4-na4.pdf), [książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf).
+Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf), [karty pomocy do gier z mocami](pdf/pomoce-zwykle.pdf); [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf); [teoria brydża solo](pdf/brydz-solo-teoria.pdf), też jako [książeczka A5](pdf/brydz-solo-teoria-ksiazka.pdf).
 
 Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spis.txt)**.
 

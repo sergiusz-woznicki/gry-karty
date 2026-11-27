@@ -39,8 +39,8 @@ Wygrana (moje progi)
 Warianty
 
  * Ostrzej (propozycja z wątku): 3 za czystą lewę. Progi bez zmian, trochę trudniej.
- * Koop 2 os (pomysł, niesprawdzone): wspólna ręka odkryta, wyjścia na zmianę, naradzacie się. Nadaje się dla 8-latka, jeśli zna Kierki.
- * Kompetytywnie (pomysł): dwie talie ułożone tak samo, kto ma więcej; albo to samo rozdanie z fotografii (tt-polbrydz-ext.txt, Fotorewanż).
+ * Koop 2 os: wspólna ręka odkryta, wyjścia na zmianę, naradzacie się. To solo we dwoje, progi te same. Nadaje się dla 8-latka, jeśli zna Kierki.
+ * Kompetytywnie: dwie talie ułożone tak samo (albo to samo rozdanie z fotografii, jak Fotorewanż w rozszerzeniach półbrydża), kto ma więcej. Losu nie ma, decyduje gra.
  * Dłużej: do 50 punktów, licząc rozdania.
 
 
@@ -58,3 +58,4 @@ Skąd te liczby (sim/samotne.js; gracz mocny / prosty, z wymianą)
  * Seria trzech: 0+ 81 / 59%, 10+ 57 / 32%, 20+ 32 / 12%.
  * 3 za czystą: średnio 2,9 i -0,9.
  * Wymiana: prostemu dała 2 pkt, mocnemu nic (w symulacji karty do wymiany wybierała prosta reguła; człowiek wybierze lepiej).
+ * Kompetytywnie, to samo rozdanie: mocny wygrywa z prostym 61%, remis 5%.

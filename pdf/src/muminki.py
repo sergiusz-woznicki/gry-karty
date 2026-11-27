@@ -1,4 +1,4 @@
-# a) gry na talie muminkowe i All In, kolorowo: muminki.pdf, allin.pdf, pomoce.pdf (karty pomocy). python muminki.py
+# a) gry na talie muminkowe i All In, kolorowo, jako ksiazeczki A5 (jedno zgiecie): spec-muminki-ksiazka.pdf, spec-allin-ksiazka.pdf; karty pomocy A4: spec-pomoce.pdf. python muminki.py
 import re
 from common import *
 from sceny import scene, ico, cover_scene
@@ -43,9 +43,18 @@ def chips(x):
     return '<div class="chips"><b>%s os</b><b>%s</b><b>%s</b><b>%s</b><b>%s</b></div>' % (x[5], x[6], TAL[x[4]], x[7], '● ' * x[8] + '○ ' * (3 - x[8]))
 
 
+# gry przerobione z gier na zwykle karty: dopisek na dole strony
+SRC = {'bukiety': 'Na podstawie: Machiavelli (włoski remik z przebudową stołu); dodany ogród i limit ręki.',
+       'teatr': 'Na podstawie: The Crew (Thomas Sing, 2019); zamiast zadań rekwizyty w aktach.',
+       'wyspy': 'Na podstawie: 8 Zamków (lewowa z celem przeciw automie z kolumn); dodane rośliny i jedna pomoc zamiast czterech mocy.',
+       'zielnik': 'Na podstawie: The Emissary i For Northwood! (Wil Su, 2021); zmienione: ścieżka, towarzysze, dwie ręce.',
+       'zima': 'Luźno na podstawie: Regicide (Abrahams, Badger, Richdale, 2020): figury po kolei, ale bez bicia i sumowania.'}
+
+
 def page(key, title, sub, col, deck, inner, chip='', name='', maxf=14, cols=2, extra='', cls=''):
     n = len(PAGES) + 1
-    PAGES.append('''<section class="page %s d%s" id="p%d" style="--c:%s"><header>%s<div class="tt"><h1>%s</h1><em>%s</em></div></header>%s<div class="fit" style="column-count:%d" data-max="%s" data-min="6.5" data-name="%s">%s</div>%s<footer><span>%s</span><span>%d</span></footer></section>''' % (cls, deck, n, col, scene(key), esc(title), esc(sub), chip, cols, maxf, esc(name or title), inner, extra, esc(title), n))
+    src = '<div class="src">%s</div>' % esc(SRC[key]) if key in SRC and not cls else ''
+    PAGES.append('''<section class="page %s d%s" id="p%d" style="--c:%s"><header>%s<div class="tt"><h1>%s</h1><em>%s</em></div></header>%s<div class="fit" style="column-count:%d" data-max="%s" data-min="6" data-name="%s">%s</div>%s%s<footer><span>%s</span><span>%d</span></footer></section>''' % (cls, deck, n, col, scene(key), esc(title), esc(sub), chip, cols, maxf * .8, esc(name or title), inner, extra, src, esc(title), n))
     return n
 
 
@@ -91,7 +100,7 @@ def games(sel):
             tx = re.sub(r'(^|\n)(Wybór:|Próba:|Próba ostatnia:)', r'\1<b class="kw">\2</b>', tx)
             ps.append((len(tx), '<div class="par"><b class="pn">%s</b>%s<p>%s</p></div>' % (m[1], '<b class="ph">%s</b>' % esc(m[2].strip()) if m[2] else '', tx.replace('\n', '</p><p>'))))
         chunk, size, k = [], 0, 1
-        tot = sum(a for a, _ in ps); lim = tot / 4 + 420
+        tot = sum(a for a, _ in ps); lim = tot / 7 + 250
         for a, h in ps:
             if size + a > lim and chunk:
                 page('list2', 'List w butelce', 'historia, część %d' % k, col, deck, ''.join(chunk), name='List: historia %d' % k, maxf=12.5, cls='story'); chunk, size, k = [], 0, k + 1
@@ -143,7 +152,7 @@ for t_ in ('Melodia: runda i czyny', 'Melodia: zagrożenia', 'Gabinet snów: sym
 PAGES = []
 for i in range(0, len(C), 8):
     n = len(PAGES) + 1
-    PAGES.append('<section class="page cards" id="p%d"><div class="grid">%s</div><footer><span>Karty pomocy: wyciąć, można zalaminować. Komplet postaci do Melodii i po karcie do każdej gry; na trzeciej stronie drugie egzemplarze najpotrzebniejszych. Zasady: muminki.pdf i allin.pdf.</span><span>%d</span></footer></section>' % (n, ''.join(C[i:i + 8]), n))
+    PAGES.append('<section class="page cards" id="p%d"><div class="grid">%s</div><footer><span>Karty pomocy: wyciąć, można zalaminować. Komplet postaci do Melodii i po karcie do każdej gry; na trzeciej stronie drugie egzemplarze najpotrzebniejszych. Zasady: książeczki Gry z Doliny i All In: Predictions.</span><span>%d</span></footer></section>' % (n, ''.join(C[i:i + 8]), n))
 
 POM = PAGES
 # All In: strona o kartach ze spisem, potem gry
@@ -190,8 +199,22 @@ i{font-style:normal;font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif}
 .cards{padding:6mm 8mm 4mm}.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);min-height:0}
 .card{border:.5pt dashed #999;padding:3mm 4mm 2mm;display:flex;flex-direction:column;min-height:0;overflow:hidden}.card h4{font-family:"Amatic SC",cursive;font-size:19pt;line-height:1;margin:0 0 1mm;color:#fff;background:var(--c);border-radius:2mm;padding:.5mm 3mm .8mm}.card .fit{margin:0;column-rule:none}
 .ico{width:1.35em;height:1.35em;vertical-align:-.3em}.ic{list-style:none;padding-left:.2em}.lines div{border-bottom:.5pt solid #bbb;height:6mm}'''
-def doc(title, P): return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s%s</body></html>' % (title, CSS, chr(10).join(P), FIT_JS)
+CSS += '.src{font-size:7.5pt;font-style:italic;color:#6b6259;margin-top:1mm;flex:none}'
+# ksiazeczka: strony A5, ten sam uklad pomniejszony
+CSS5 = CSS.replace('@page{size:A4;margin:0}', '@page{size:A5;margin:0}') + '''
+.page{width:148.5mm;height:209.8mm;padding:6mm 7mm 4.5mm}header,.big{height:25mm;border-radius:3.5mm}.tt{left:4mm;top:3mm;padding:0 3.5mm 1mm;border-radius:3mm}
+h1{font-size:22pt}.tt em{font-size:8.5pt}.chips{gap:1.4mm;margin:1.4mm 0 .7mm}.chips b{font-size:7.2pt;padding:.2mm 2mm;border-radius:2mm}.fit{column-gap:5mm}
+footer{font-size:6.5pt;margin-top:1mm}.src{font-size:6pt}.story header{height:16mm}.story h1{font-size:17pt}.story .tt{top:1.4mm}
+.cover .big{height:52mm}.cover h1{font-size:40pt}.cover .tt{left:7mm;top:6mm;padding:0 6mm 2mm}.cover .tt em{font-size:10.5pt}
+.cover table{font-size:8pt;margin-top:2mm}.cover td{padding:.5mm 1mm}.cover td:first-child a{font-size:12.5pt}.cover td small{font-size:7pt;margin-left:2mm}.cover tr.g th{font-size:6.8pt}.od{font-size:7.8pt;margin-top:2mm}
+.rk b{font-size:12pt;min-width:40mm}.rp{font-size:7pt}.rl{height:3.6mm}.row{margin:0 0 1.4mm}'''
+def doc(title, P, css=CSS): return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s%s</body></html>' % (title, css, chr(10).join(P), FIT_JS)
+def ksiazka(title, P, name):
+    render(doc(title, P, CSS5), name + '-a5')
+    n, L = impose_a5(OUT / (name + '-a5.pdf'), OUT / (name + '-ksiazka.pdf'))
+    os.remove(OUT / (name + '-a5.pdf'))
+    print(name + '-ksiazka: stron A5', n, '->', L, 'arkuszy', L // 4)
 if __name__ == '__main__':
-    render(doc('Gry z Doliny', MUM), 'muminki')
-    render(doc('All In: Predictions', AL), 'allin')
-    render(doc('Karty pomocy', POM), 'pomoce')
+    ksiazka('Gry z Doliny', MUM, 'spec-muminki')
+    ksiazka('All In: Predictions', AL, 'spec-allin')
+    render(doc('Karty pomocy', POM), 'spec-pomoce')

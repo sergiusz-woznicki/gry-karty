@@ -3,7 +3,7 @@ Koop 1-4 os, talia 52 + jokery, ok. 30 min. Nie lewowa: wspólne bicie dwunastu 
 Wg oficjalnych zasad: https://www.regicidegame.com/site_files/33132/upload_files/RegicideRulesA4.pdf
 Wersja tematyczna (Muminki; luźna, bez bicia i sumowania): Słońce wraca, coop-klimat-muminki-zima.txt
 
-W skrócie: królowie, damy i walety oszaleli. Bijecie je po kolei kartami z ręki, a one oddają. Padnie ostatni król - wygraliście. Ktoś nie ma czym zapłacić za cios - przegraliście wszyscy.
+W skrócie: królowie, damy i walety oszaleli. Bijecie je po kolei kartami z ręki, a one oddają. Padnie ostatni król - wygraliście. Ktoś nie ma czym zapłacić za cios - przegraliście wszyscy. Nie lewowa: karty z ręki dają sumę ataku, kolor daje moc.
 
 
 Przygotowanie

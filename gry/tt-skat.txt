@@ -2,6 +2,8 @@ Skat
 3 os, talia 32 (7-A). Lewowa na oczka: jeden przeciw dwóm, po licytacji. Wersja skrócona, żeby dało się zagrać.
 Wg https://www.pagat.com/schafk/skat.html
 
+W skrócie: jeden przeciw dwóm. Licytacja liczbami; zwycięzca bierze skat, nazywa grę i musi zebrać 61 ze 120 oczek. Walety to najwyższe atuty.
+
 Uwaga: najlepsza gra trójosobowa wg wielu, ale pełna oczek i mnożenia. Na dole wersja odchudzona.
 
 Zasady
@@ -22,6 +24,10 @@ Odchudzony (pomysł)
 Inne tryby
 
  * 2 os: tt-skat-oficerski.txt. 4 os: rozdający pauzuje.
- * Solo: dwie automy-obrończynie w kolumnach wg półbrydża, zawsze grasz samotnego; niesprawdzone.
+ * Solo (odchudzony, na lewy): ty zawsze samotny, 10 kart i skat, odkładasz 2, nazywasz atu (walety najwyższe). Dwie automy-obrończynie: po 10 kart w 4 kolumnach (3-3-2-2), wierzchy odkryte. Grają jak automa półbrydża: zawsze chcą; wychodzą najwyższym atu, bez atu najwyższą; dokładają najniższą bijącą, a gdy lewa jest już drugiej automy, najniższą; z PODMIANKĄ. Pierwszy wychodzi na zmianę: ty, lewa, prawa. Cel: łatwy 5 lew, normalny 6, trudny 7.
 
 Podpowiedzi: graj z 5+ atutami (walety liczone) i asem z boku; jako obrońca nie wychodź w kolor, w którym samotny może zrzucić; partnerowi dorzucaj pełne karty (A, 10), gdy jego lewa pewna.
+
+Skąd te liczby (sim/tryby.js; mocny / prosty)
+
+ * Solo: 5+ lew 77 / 55%, 6+ 61 / 35%, 7+ 40 / 19%.

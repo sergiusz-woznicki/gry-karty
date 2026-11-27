@@ -2,6 +2,8 @@ Card Capture
 Solo, talia 54 (52 + 2 jokery), 20-30 min. Budowanie talii: zbijasz karty wroga, wchodzą do twojej talii.
 Wg https://rulespal.com/card-capture/rulebook
 
+W skrócie: zdobywasz karty wroga z rzędu czterech, płacąc kartami tego samego koloru o większej sumie; zdobyte wchodzą do twojej talii. Budowanie talii, groza przy figurach.
+
 
  * Twoja talia startowa: wszystkie 2, 3, 4 i dwa jokery. Wroga: reszta, tasujesz osobno. Cztery karty wroga w rzędzie; z początkowych figury i asy na spód talii wroga (rzędu się wtedy nie uzupełnia, tylko w następnej fazie).
  * Rząd: pozycja 1 (najdalej w prawo) - 4. Gdy zwolni się miejsce, karty przesuwają się ku pozycji 1, a nowe dokładają się na końcu.
@@ -20,6 +22,6 @@ Runda
 
 Inne tryby
 
- * Kompet / koop: brak. Wariant na dwoje: dwie talie, ten sam rząd, na zmianę [pomysł, niesprawdzone].
+ * Kompet / koop: brak.
 
 Podpowiedzi: buduj talię z dwóch kolorów na raz; nie bierz 5-7 bez planu na 10; jokerów pilnuj do wysokich kart; usuwaj śmieci poświęceniem, dopóki rząd niski.

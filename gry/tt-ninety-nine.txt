@@ -2,6 +2,8 @@ Ninety-Nine (David Parlett, 1967)
 3 os (baza), też 1-2 i 4. Talia 36 (6-A), 30-40 min. Lewowa: dokładna zapowiedź, którą składasz z własnych kart.
 Wg https://www.parlettgames.uk/oricards/ninety9.html. Solo i koop: mój pomysł, sprawdzony symulatorem.
 
+W skrócie: zapowiadasz, ile lew weźmiesz, odkładając trzy karty: ich kolory to liczba (karo 0, pik 1, kier 2, trefl 3). Za trafienie premia, tym większa, im mniej osób trafiło.
+
 
 Baza (3 os)
 

@@ -1,0 +1,279 @@
+BRYDŻ SOLO: TEORIA
+Do brydża solo na talii znaczonej (koszulki pokazują kolor; w wersji zaawansowanej kropka pokazuje kartę od 9 w górę). Boty grają według stałych reguł.
+
+Znaki: [L] policzone, bez znaku: rozumowanie i zasady gry. Ręce: S ty, N partner (dziadek), E i W boty. Punkty honorowe: A 4, K 3, Q 2, J 1 (razem 40).
+
+ 0. Co tu jest inne niż w brydżu
+ 1. Co widać i co z tego wynika
+ 2. Licytacja botów: jak ją czytać
+ 3. Twoja licytacja
+ 4. Plan rozgrywki
+ 5. Jak grają boty i jak to wykorzystać
+ 6. Impasy i figury przy znanym rozkładzie
+ 7. Atuty, przebitki, kontrola
+ 8. Bez atu
+ 9. Obrona
+ 10. Wersja zaawansowana (kropki)
+ 11. Zapis prosty: gra na styk
+ 12. Z podręcznikiem: Jassem, Brydż dla samouków
+ 13. Ćwiczenia
+ 14. Rozwiązania
+
+
+==============================================
+0. CO TU JEST INNE NIŻ W BRYDŻU
+==============================================
+
+W brydżu najtrudniejsze są dwie rzeczy: zgadnąć, gdzie są karty, i przewidzieć, co zrobi przeciwnik. Tu obie są prostsze.
+
+ * Rozkład wszystkich rąk widać na koszulkach od fazy II licytacji (wersja podstawowa: kolory; zaawansowana: też wysokie karty). Nie zgadujesz, kto ma krótki kolor: liczysz.
+ * Boty grają według reguł, bez blefu i bez pamięci. Kto zna reguły, ten wie, z jakiej grupy kart zagrają.
+ * Zostaje to, co w brydżu najważniejsze i co przenosi się do każdej gry: plan przed pierwszą kartą, kolejność (kiedy atuty, kiedy oddania), wejścia między rękami, liczenie lew.
+ * Tego tu nie poćwiczysz: współpracy z partnerem w licytacji (N licytujesz ty), sygnałów w obronie (widzisz obie ręce) i blefu przeciwnika. Na to jest brydż w czwórkę, MiniBridge albo półbrydż.
+
+
+==============================================
+1. CO WIDAĆ I CO Z TEGO WYNIKA
+==============================================
+
+Od fazy II licytacji widzisz ile kart w każdym kolorze ma każda ręka. Z tego od razu wynika:
+
+ * Uzgodnienie: ile kart w kolorze macie razem z N. Osiem i więcej to dobre atu; siedem w wersji podstawowej ujdzie, gdy przeciwnicy mają brakujące karty po równo.
+ * Podział brakujących kart: jeśli w atu brakuje wam pięciu, a E ma ich cztery, wiesz, że wyciąganie atutów potrwa cztery lewy, nie trzy.
+ * Renonsy i single botów: w ten kolor nie licz pewnych lew bocznych, bo bot przebije (zawsze, gdy może; rozdział 5).
+ * Gdzie są figury, nie widać (w podstawowej). Ale widać, gdzie jest więcej kart koloru, a więcej kart to większa szansa na każdą konkretną kartę (rozdział 6).
+
+Punkty N w wersji podstawowej
+
+ * Siły N nie widzisz. Wiesz tylko, ile punktów jest poza twoją ręką: 40 minus twoje. [L] Średnio każda z trzech pozostałych rąk ma jedną trzecią reszty. Masz 13: na N wypada średnio 9.
+ * Licytacja E zmienia ten rachunek (rozdział 2): silny E zostawia mniej dla N.
+
+
+==============================================
+2. LICYTACJA BOTÓW: JAK JĄ CZYTAĆ
+==============================================
+
+E licytuje według ręki, ale odwrotnie niż człowiek:
+
+ * Miano = jego najkrótszy kolor (najstarszy z najkrótszych). To nie jest jego siła, tylko jego krótkość. Odzywka E w kier mówi: "mam mało kierów".
+ * Wysokość = 6 minus jego lewy wygrywające. Słaby E licytuje wysoko, silny nisko, bardzo silny (6 lew wygrywających) pasuje.
+ * Lewy wygrywające to mniej więcej asy i ciągi od asa: A K Q to trzy, A Q dwie, sam K żadnej poza wyjątkiem K x. E na poziomie 4 ma więc dwie, czyli zwykle dwa asy; E na poziomie 1 ma pięć.
+
+Wniosek: im wyżej licytuje E, tym więcej figur jest u N i W. Przykład: E otwiera 3♣ (trzy lewy wygrywające, więc np. A K i A), a ty masz 12 punktów. Reszta to 28 punktów, z czego E ma ok. 11-12 (dwa asy i król). Na N i W zostaje ok. 16, po 8.
+
+W w fazie II
+
+ * Licytuje najkrótszy kolor waszych połączonych rąk, nie swój. Jego odzywka nic nie mówi o jego kartach; mówi tylko, w którym kolorze wy jesteście najkrótsi.
+ * Nie wchodzi wysoko (hamulec), a kontruje, gdy według wzoru brakuje wam co najmniej pięciu lew u partnera. Kontra W to ostrzeżenie: twoja ręka jest za słaba na tę wysokość, chyba że wiesz o N więcej niż wzór.
+
+Co z tego wykorzystać
+
+ * Licytacja botów nie przeszkadza w wyborze koloru: ich kolory to wasze krótkie, a nie ich długie.
+ * Ich odzywki podnoszą poziom. Gdy W wejdzie wyżej niż twój planowany kontrakt, nie przebijaj tylko dlatego, że możesz: kontrakt kontrowany przez wzór bywa za wysoki.
+
+
+==============================================
+3. TWOJA LICYTACJA
+==============================================
+
+Licytujesz dwa razy: za S z jedną ręką, za N z wiedzą o rozkładzie. Kontrakt po N jest ostateczny.
+
+Za S (faza I)
+
+ * Otwierasz jak w brydżu: 12+ punktów i kolor. Celem jest nie zabrać sobie miejsca: otwarcie na poziomie 1 zostawia N wybór.
+ * Słaba ręka: pas. N może jeszcze otworzyć w fazie II, gdy zobaczysz rozkład.
+
+Za N (faza II)
+
+ * Najpierw kolor: najdłuższe wspólne, osiem kart i więcej. Przy dwóch ósemkach wybierz tę, w której brakuje mniej figur (wiesz, ile ich masz).
+ * Potem wysokość. Szacuj punkty N jak w rozdziale 1 i dodaj do swoich [L, za brydżem]:
+   20-24 razem: częściówka, 2-3 w kolorze.
+   25-26: dograna (3BA, 4♥ / 4♠, 5♣ / 5♦).
+   Z dobrym uzgodnieniem (9 kart) i krótkim kolorem: dograna od 23.
+   33+: szlem.
+ * BA: bez ósemki w kolorze starszym i z zatrzymaniem w każdym krótkim kolorze. Wiesz, czym boty wyjdą (rozdział 5): w ten kolor musisz mieć zatrzymanie.
+
+Zła ręka
+
+ * Wolno nie grać: -50 i nowe rozdanie. Opłaca się, gdy kontrakt, do którego musiałbyś wejść, kosztuje więcej niż 50, czyli wpadka bez dwóch i więcej.
+
+
+==============================================
+4. PLAN ROZGRYWKI
+==============================================
+
+Zanim zagrasz pierwszą kartę z dziadka, zrób to, co w każdym podręczniku brydża stoi na początku:
+
+ 1. Policz lewy pewne: asy i ciągi od asa w obu rękach, w każdym kolorze.
+ 2. Policz, ile brakuje do kontraktu.
+ 3. Znajdź źródła brakujących lew: wyrobienie długiego koloru, impas, przebitki w krótszej ręce, wyrobienie figury (oddajesz asa, twój król staje się pewny).
+ 4. Policz wejścia: którą kartą wrócisz do ręki, w której jest wyrobiony kolor.
+ 5. Ustal kolejność. Ogólnie: najpierw wyciągnij atuty (boty przebijają wszystko, gdy mogą), chyba że potrzebujesz przebitek w krótszej ręce; potem wyrabiaj kolor; pewne lewy na koniec.
+
+W kontrakcie bez atu liczy się lewy pewne; w kolorze także przegrywające (karty, które oddasz). Kontrakt 4♠: z 13 lew możesz oddać trzy. Licz przegrywające w ręce z dłuższymi atutami: każda przebitka w krótszej ręce usuwa jedną.
+
+Rozkład znasz, więc plan robisz raz, na początku. Nie ma "czekania, aż się okaże": okazuje się tylko, gdzie leżą figury.
+
+
+==============================================
+5. JAK GRAJĄ BOTY I JAK TO WYKORZYSTAĆ
+==============================================
+
+Reguły (wersja podstawowa)
+
+ * Dokładanie do koloru: karta najbliżej środka stołu. Karty w rzędzie leżą w kolejności, w jakiej je ułożyłeś, bez oglądania, więc to losowa karta tego koloru.
+ * Bez koloru: musi przebić, jeśli ma atu. Wyjątek: gra jako trzeci lub czwarty, a lewę bierze na razie jego partner; wtedy nie przebija, tylko zrzuca.
+ * Bez koloru i bez atu (albo w BA): zrzuca z koloru najdłuższego na obu rękach przeciwników.
+ * Wyjście: kolor najdłuższy na obu rękach przeciwników (remis: najstarszy), z tych, które ta ręka ma.
+
+Co z tego wynika
+
+ * Wyjście znasz przed licytacją końcową: policz kolory E + W. W BA właśnie w ten kolor musisz mieć zatrzymanie.
+ * Bot przebija zawsze. Pewniak boczny w kolorze, w którym bot ma renons, nie jest pewniakiem, dopóki bot ma atu. Stąd: atuty wyciągaj wcześnie, częściej niż w brydżu.
+ * Ten sam przymus działa na twoją korzyść. Bot, który ma renons, przebije też twoją blotkę. Wychodź blotkami w jego renons, żeby skrócić mu atuty: każda taka przebitka to jeden jego atut mniej, a ty tracisz tylko blotkę, którą i tak byś oddał.
+ * Losowe dokładanie: bot z K x x w kolorze, w który wychodzisz, wyda króla z szansą 1/3 [L]. Nie gra "drugą ręką nisko". Każde wyjście w jego kolor z figurą to szansa, że figura spadnie sama.
+ * Partner bota nie bije lewy, która już jest jego partnera, tylko gdy brakuje mu koloru. W kolorze zawsze daje losową kartę, nawet asa pod asa partnera.
+
+
+==============================================
+6. IMPASY I FIGURY PRZY ZNANYM ROZKŁADZIE
+==============================================
+
+Gdzie jest brakująca figura [L]
+
+ * Każda brakująca karta leży u W albo E z szansą proporcjonalną do liczby kart koloru. W ma 3, E 1: król jest u W z szansą 3/4.
+ * Tabela: W ma 1, E 1: 50%. 2 i 1: 67%. 3 i 1: 75%. 4 i 1: 80%. 2 i 2: 50%. 3 i 2: 60%.
+ * Dwie brakujące figury (K i Q) obie u W: przy 3 i 1 50%, 3 i 2 30%, 2 i 2 17%.
+
+Wnioski
+
+ * Impasuj w stronę dłuższej ręki bota. A Q naprzeciw blotek: jeśli król ma być u W (dłuższy), wychodź od S przez W do A Q w N.
+ * Gdy figura ma być w krótkiej ręce, graj z góry: przy singlu E jego jedyna karta to król z szansą 1 do (liczba brakujących kart). Asem zbijesz singlowego króla.
+ * Gdy bot ma singla, a ty masz w kolorze asa, pierwsza lewa asem wyjaśnia wszystko: singiel spada, a ty wiesz już, co ma drugi bot.
+
+Losowe dokładanie a impas
+
+ * Wychodzisz małą w stronę A Q. Bot z K x x dokłada losowo: z szansą 1/3 króla (bierzesz asem, dama jest wysoka), z szansą 2/3 blotkę (wtedy impas damą). Gdy król jest u niego, wygrywasz w obu przypadkach.
+ * Wychodzisz damą z Q J 10 naprzeciw A: bot z K dokłada go losowo. Nie licz na "przykrycie honoru honorem": bot przykryje tylko przypadkiem.
+
+
+==============================================
+7. ATUTY, PRZEBITKI, KONTROLA
+==============================================
+
+ * Wyciągaj atuty, chyba że potrzebujesz przebitek w krótszej ręce. Boty przebijają wszystko, więc każdy niewyciągnięty atut bota to potencjalnie twój stracony pewniak.
+ * Ile rund atu: tyle, ile ma dłuższy bot. Rozkład znasz, więc nie grasz rundy więcej, niż trzeba.
+ * Przebitki w krótszej ręce (zwykle w dziadku) dają lewy ponad atuty z długiej ręki. Przebitki w długiej ręce nic nie dają: te atuty i tak by wzięły.
+ * Przebitka krzyżowa (raz w jednej, raz w drugiej ręce): gdy obie ręce mają krótki kolor, a atutów dużo. Wtedy atutów nie wyciągasz, bo są potrzebne do przebitek; zacznij od pewnych lew bocznych, zanim boty się z nich wyzbędą.
+ * Bot z renonsem w twoim kolorze bocznym przebije. Jeśli jego partner nie ma już atutów, przebije tylko on: zagraj blotkę, niech przebije, potem twoje figury w tym kolorze są pewne.
+
+
+==============================================
+8. BEZ ATU
+==============================================
+
+ * Wyjście bota znasz: kolor najdłuższy na obu rękach E + W. Zanim zalicytujesz BA, sprawdź zatrzymanie w tym kolorze.
+ * Przetrzymanie: z A x x w kolorze wyjścia nie bierz asa od razu, gdy jeden bot jest w tym kolorze długi, a drugi krótki. Weź za trzecim razem: krótki bot nie ma już czym wrócić w ten kolor.
+ * Wyrabiaj najdłuższy wspólny kolor, oddając lewę temu botowi, który nie ma już kart w kolorze wyjścia (bezpieczna ręka). Rozkład znasz, więc wiesz, który to.
+ * Boty w BA zrzucają z koloru najdłuższego na obu rękach. Gdy wyrabiasz kolor, w którym jeden bot jest długi, ten bot zrzuca dalej swój długi kolor: jego zatrzymania znikają same.
+
+
+==============================================
+9. OBRONA
+==============================================
+
+Gdy kontrakt zgłosili boty, bronisz rękami S i N; N odkrywasz po pierwszej karcie.
+
+ * Widzisz obie swoje ręce: nie ma sygnałów, jest tylko liczenie.
+ * Rozgrywający bot gra według tych samych reguł: dokłada losowo do koloru, przebija, gdy nie ma koloru, wychodzi najdłuższym kolorem swojej strony. Nie ma planu. Nie wyciąga atutów celowo.
+ * Dlatego najlepsza obrona to przebitki: wychodź w kolory, w których jedna z twoich rąk jest krótka, i przebijaj. Bot nie wyciąga ci atutów, chyba że sam wychodzi w atu (gdy to jego najdłuższy kolor).
+ * Kontruj kontrakty botów śmiało: ich licytacja nie liczy waszych kart i często jest za wysoka.
+
+
+==============================================
+10. WERSJA ZAAWANSOWANA (KROPKI)
+==============================================
+
+Kropka na koszulce: karta od 9 do asa. Wysokie karty są więc widoczne przed rozgrywką, a boty grają nisko albo wysoko według miejsca w lewie.
+
+Co widać
+
+ * Ile kart 9-A ma każda ręka w każdym kolorze. [L] Kart z kropką jest 24, a punktów honorowych 40, więc kropka u N to średnio 1,67 punktu. Sześć kropek u N to ok. 10 punktów: licytujesz N prawie jak z odkrytą siłą.
+ * Brakujący król jest jedną z kropek tego koloru u botów. W ma dwie kropki pik, E jedną: król pik jest u W z szansą 2/3 (o ile nie masz go ty).
+
+Jak grają boty
+
+ * Pierwszy bot w lewie gra nisko (bez kropki), drugi wysoko (z kropką), jeśli mają taką kartę. Przy kolejności S W N E: W nisko, E wysoko. Przy E S W N: E nisko, W wysoko.
+ * Wyjątek: kto nie może wziąć lewy (np. leży już as), a ma niską, gra niską.
+
+Co z tego wynika
+
+ * Impas działa jak w brydżu, tylko pewniej: pierwszy bot zawsze daje blotkę, jeśli ma. Wychodząc od S przez W w stronę A Q w N, wiesz, że W nie wyda króla, chyba że ma same kropki.
+ * Drugi bot daje kropkę, nawet gdy to jego mała 9. Wyjście w stronę twojej figury tak, żeby drugi bot grał po niej, wyciąga z niego kropki: każda wydana kropka to jedna jego wysoka karta mniej.
+ * Ułożenie w rzędzie: kropki bliżej środka, więc z kropek bot daje tę, która leży z brzegu, czyli losową. Drugi bot z K 9 w kolorze wyda króla z szansą 1/2.
+ * Liczenie figur: każda zagrana kropka zmniejsza liczbę nieznanych wysokich kart. Pod koniec wiesz zwykle, gdzie jest każda figura.
+
+
+==============================================
+11. ZAPIS PROSTY: GRA NA STYK
+==============================================
+
+W zapisie prostym kontrakt daje 1 punkt za zalicytowaną lewę, a nadróbka -1. To zmienia rozgrywkę tak samo jak w półbrydżu:
+
+ * Licytuj dokładnie tyle, ile weźmiesz. Ostrożność kosztuje, bo każda lewa ponad kontrakt to minus.
+ * Po wykonaniu kontraktu oddawaj: wychodź w kolory, w których bot ma wyższe karty, i dokładaj blotki. Oddania przygotuj, zanim zrobisz kontrakt, póki boty mają czym brać.
+ * Wszystko z teorii półbrydża (rozdziały o grze na styk) pasuje tu wprost: blotka jest oddaniem, póki przeciwnik ma wyższą; mały atut na jego większy; w BA najpierw oddaj, potem bierz.
+
+
+==============================================
+12. Z PODRĘCZNIKIEM: JASSEM, BRYDŻ DLA SAMOUKÓW
+==============================================
+
+Podręcznik prowadzi przez 60 lekcji. Rozgrywkę ćwiczy się w nim na przykładach, które łatwo przenieść do gry solo. Poniżej: które lekcje i co się w nich zmienia przy grze z botami.
+
+Tom 1
+
+ * Lekcje 13-14 (bilans punktów, lewy na figury) i 24-25 (liczenie swoich i cudzych lew): bez zmian, to rozdział 4 tutaj.
+ * Lekcja 15 (dojścia): bez zmian. Wejścia to najczęstsza przyczyna wpadek także w solo.
+ * Lekcje 17-18 (wyrabianie lew na figury i na blotki): bez zmian, tylko podział brakujących kart znasz, więc wiesz z góry, ile rund trzeba.
+ * Lekcja 19 (przebitki) i 20 (ściąganie atutów): w solo ważniejsze niż w brydżu, bo bot przebija zawsze, gdy może (rozdział 7).
+ * Lekcja 26 (impas): zasada ta sama, ale kierunek wybierasz z rozkładu, nie z zgadywania (rozdział 6).
+ * Lekcja 27 (przepuszczanie): działa jak w brydżu, a kolor wyjścia botów znasz z góry (rozdział 8).
+ * Lekcja 28 (operowanie atutami): bez zmian; licz rundy wg dłuższego bota.
+ * Lekcje 29-30 (wist i obrona): w solo bronisz dwiema rękami naraz, więc część o współpracy z partnerem odpada; zostaje liczenie i przebitki (rozdział 9).
+
+Tom 2
+
+ * Lekcja 34 (impas głęboki) i 35 (ekspas): w wersji podstawowej bot dokłada losowo, więc ekspas daje mniej (bot czasem sam wyda figurę). W zaawansowanej pierwszy bot gra nisko, jak podręcznikowy obrońca, i ekspas działa jak w książce.
+ * Lekcja 36 (uwaga na blotki): w zaawansowanej blotki to karty bez kropki, a liczba wysokich kart u botów jest widoczna.
+ * Lekcja 37 (niebezpieczny przeciwnik): w solo zawsze wiesz, który bot jest groźny, bo widzisz, kto jest długi w kolorze wyjścia.
+ * Lekcje 38-39 (szansa na sukces, gra na skrót): procenty podziałów z tabeli w podręczniku tu nie są potrzebne, bo podział znasz. Zostają szanse na położenie figur (rozdział 6).
+ * Lekcja 45 (wpustka): z botami łatwiejsza niż z ludźmi. Bot, który musi wyjść, wychodzi zawsze najdłuższym kolorem swojej strony; zostaw mu w końcówce tylko karty, którymi musi wyjść pod twoje widełki.
+ * Lekcja 46 (promocja atutowa): w obronie przeciw botom działa często, bo bot rozgrywający nie unika przebitek.
+ * Lekcja 47 (rozgrywka na odwrotną rękę): bez zmian.
+ * Lekcja 55 (pierwszy przymus): zasady te same; bot nie wie, co zatrzymywać, i zrzuca z najdłuższego koloru swojej strony, więc przymus czasem robi się sam.
+ * Licytacji (lekcje 5-12, 21-23, 31-33, 41-44, 52-54) w solo nie poćwiczysz z partnerem, ale za N licytujesz według tych samych zasad, a w zaawansowanej wersji z dobrym oszacowaniem siły N.
+
+
+==============================================
+13. ĆWICZENIA
+==============================================
+
+ C1. W fazie II widzisz: w pikach S 5, N 3, W 4, E 1. Brakuje wam A♠ i K♠ (masz Q J 10 9 8). Ile rund atu grasz i gdzie są figury?
+ C2. E otworzył 4♦, ty masz 14 punktów. Ile średnio ma N?
+ C3. Kontrakt 4♥. Masz w trefle A K 5 4 w S, 3 w N; W ma 4 trefle, E 2. Na co liczysz w treflach?
+ C4. BA. E i W mają razem 9 pików (W 6, E 3), ty A 4 2 pik w S, 7 5 w N. Jak grasz piki?
+ C5. Wersja zaawansowana. N ma 7 kropek, ty 12 punktów. Ile punktów razem i jaki kontrakt?
+ C6. Wersja podstawowa. A Q 3 w N, 5 4 2 w S, brakuje K J 10 9 8 7. W ma cztery karty koloru, E dwie. Jak grasz?
+
+
+==============================================
+14. ROZWIĄZANIA
+==============================================
+
+ C1. E ma jednego pika: po jednej rundzie atu E nie ma pików, W ma jeszcze trzy. Grasz cztery rundy, bo W ma cztery. Figury: macie razem 8 pików, u botów 5 (W 4, E 1); A♠ jest u W z szansą 4/5, K♠ tak samo, oba u W z szansą 3/5 [L]. Najpierw graj atu i patrz, co da E: jego jedyny pik to A lub K z szansą 2/5.
+ C2. E na poziomie 4 ma dwie lewy wygrywające, czyli zwykle dwa asy (8 punktów) i trochę więcej, razem ok. 10. Zostaje 40 - 14 - 10 = 16 na N i W: po ok. 8.
+ C3. Brakuje sześciu trefli, W 4, E 2. Po A K E nie ma trefli; trzecia runda: E przebije, jeśli ma atu. Licz na dwie lewy z A K, a czwartego trefla wyrób przebitką w N (N ma trzy, więc po trzech rundach nie ma już trefli i może przebić twojego czwartego).
+ C4. Wyjście botów: piki (ich najdłuższy kolor). Przetrzymaj asa do trzeciej rundy: wtedy E nie ma już pików i gdy dojdzie do wyjścia, nie wróci w nie. Kolory wyrabiaj tak, żeby oddać lewę E, nie W.
+ C5. 7 x 1,67 = ok. 12 punktów u N, razem 24: częściówka, z dobrym uzgodnieniem i krótkim kolorem dograna [L].
+ C6. Król jest u W z szansą 4/6 = 2/3. Wychodź od S przez W: W dokłada losową kartę (wersja podstawowa). Jeśli to król (1/4), bierzesz asem i dama jest wysoka; jeśli blotka, impasujesz damą. Wygrywasz zawsze, gdy król jest u W, czyli w 2/3 przypadków.

@@ -33,6 +33,7 @@ function det(st) { // losuje zakryte z tego, czego gracz nie widzial
 }
 function hearts(N, type, sw, val) {
   const res = []; for (let g = 0; g < N; g++) {
+    if (process.env.SAME) E.setSeed(1000 + g); // to samo rozdanie dla roznych graczy (tryb kompetytywny)
     const d = E.shuffle(E.deck(2)); let h = d.slice(0, 13), rest = d.slice(13);
     if (sw) { const bad = c => c === QS ? 50 : S(c) === 3 && R(c) > 12 ? 20 : S(c) === 2 ? R(c) : R(c) >= 5 && R(c) <= 10 ? 12 - Math.abs(R(c) - 8) : 0; const o = h.slice().sort((x, y) => bad(y) - bad(x)).slice(0, 2); const nw = rest.splice(0, 2); h = h.filter(c => !o.includes(c)).concat(nw); rest = E.shuffle(rest.concat(o)); } else E.shuffle(rest);
     const st = { a: rest.slice(0, 39), h, p: 0, t: 0, he: 0, q: false, broken: false, trick: [], val };
@@ -45,6 +46,7 @@ function hearts(N, type, sw, val) {
     }
     res.push(st.he === 13 && st.q ? st.t * 4 + 13 : st.p);
   }
+  if (process.env.SAME) require('fs').writeFileSync('same-hearts-' + type + '.json', JSON.stringify(res));
   res.sort((a, b) => b - a); const pc = t => (100 * res.filter(x => x >= t).length / N).toFixed(0) + '%';
   let w3 = {}; for (const T of [0, 10, 15, 20, 25, 30, 40, 50]) { let k = 0; for (let i = 0; i < 3000; i++) { let s = 0; for (let j = 0; j < 3; j++) s += res[(E.rnd() * N) | 0]; if (s >= T) k++; } w3[T] = (k / 30).toFixed(0) + '%'; }
   console.log('lonely hearts', type, 'wymiana', sw, 'za czysta', val, 'sr', avg(res).toFixed(1), 'najl/mediana/najg', res[0], res[N >> 1], res[N - 1], [0, 4, 8, 10, 12, 16, 20, 24].map(t => t + '+:' + pc(t)).join(' '), '| seria 3:', JSON.stringify(w3));
@@ -69,7 +71,9 @@ function est(st, c, li, unk) { // szybka ocena szansy: idz po linii, zakryte z p
 function unkOf(st) { const u = st.deck.slice(); st.g.forEach(q => { if (q && !q.up) u.push(q.c); }); return u; }
 function optrita(N, type, hard) {
   let wins = 0; const rounds = [], per = []; const TP = hard ? 31 : 21, TG = +process.argv[6] || (hard ? 11 : 21);
+  const sc = [];
   for (let g = 0; g < N; g++) {
+    if (process.env.SAME) E.setSeed(1000 + g);
     const d = E.shuffle(E.deck(2).filter(c => R(c) !== 10)); const st = { g: d.slice(0, 36).map((c, i) => ({ c, up: Math.floor(i / 6) + i % 6 === 5 })), deck: d.slice(36), out: [], hand: [], tr: 0 }; let me = 0, gr = 0, n = 0;
     while (true) {
       n++; const h = st.deck.splice(0, 7);
@@ -86,8 +90,9 @@ function optrita(N, type, hard) {
       const rm = new Set(); for (let i = 0; i < 24; i += 2) if (LN[i].every(p => !st.g[p] || st.g[p].up)) LN[i].forEach(p => { if (st.g[p]) rm.add(p); });
       const pool = st.deck.concat(trc, st.out, [...rm].map(p => st.g[p].c)); rm.forEach(p => st.g[p] = null); E.shuffle(pool); for (let p = 0; p < 36; p++) if (!st.g[p]) st.g[p] = { c: pool.pop(), up: false }; st.deck = pool;
     }
-    rounds.push(n);
+    rounds.push(n); sc.push(me >= TP ? 100 - n : me - gr / 100);
   }
+  if (process.env.SAME) require('fs').writeFileSync('same-optrita-' + type + '.json', JSON.stringify(sc));
   console.log('optrita', hard ? 'trudny' : 'normalny', type, 'wygrane', (100 * wins / N).toFixed(0) + '%', 'rund', avg(rounds).toFixed(1), 'wzietych z 6:', avg(per).toFixed(2));
 }
 const a = process.argv; E.setSeed(11);

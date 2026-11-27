@@ -70,10 +70,10 @@ def to_html(body, lead=False):
         nxt = L[j] if j < n else ''
         prevblank = i == 0 or not L[i - 1].strip()
         s = l.strip()
-        head = prevblank and not s.endswith(('.', ':', ';', ',')) and (nxt.startswith((' ', '*')) or (j > i + 1 and len(s) < 70)) and len(s) < 150 and not s.startswith('W skrócie')
+        head = prevblank and not s.endswith(('.', ':', ';', ',', '?', '!')) and (nxt.startswith((' ', '*')) or (j > i + 1 and len(s) < 70)) and len(s) < 150 and not s.startswith('W skrócie')
         close()
         if head:
-            m = re.match(r'^([^(]+?)( ?\(.*\))?$', s)
+            m = re.match(r'^([^(]+?)( ?\(.*\))?$', s) or re.match(r'^(.*)()$', s)
             out.append('<h3>%s%s</h3>' % (esc(m[1]), '<span%s>%s</span>' % (' class="long"' if len(m[2]) > 44 else '', esc(m[2])) if m[2] else ''))
         elif s.startswith('W skrócie'):
             out.append('<p class="skrot">%s</p>' % esc(s[11].upper() + s[12:] if lead else s))

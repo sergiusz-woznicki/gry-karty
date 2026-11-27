@@ -2,6 +2,8 @@ Kasyno i Scopa (i Scopone)
 2-4 os. Zbieranie kart ze stołu, dużo pamięci, łatwe dla 8-latka; dodawanie w małych liczbach.
 Wg https://www.pagat.com/fishing/scopa.html i casino.html
 
+W skrócie: zagraną kartą zabierasz ze stołu kartę równą albo kilka o tej sumie. Punkty za liczbę kart, kara, siódemkę karo i wyczyszczenie stołu.
+
 
 Scopa (2 os, 40 kart: bez 8, 9, 10; J 8, Q 9, K 10)
 
@@ -19,6 +21,6 @@ Kasyno (2-4 os, 52)
 
 Inne tryby
 
- * Solo [pomysł, niesprawdzone]: talia odkrywa po jednej karcie na stół między twoimi; gracz 2 to automa biorąca, co może najwięcej, inaczej kładąca najwyższą z dwóch odkrytych kart. Koop: nie ma.
+ * Solo, koop: nie ma. Solo z automą biorącą najwięcej sprawdzone i odrzucone: mocny gracz wygrywał 33%, prosty 31%.
 
 Podpowiedzi: nie zostawiaj przeciwnikowi sum 7 i 10; pamiętaj siódemki i dwójki; zostawiaj na stole sumę większą niż jego największa możliwa karta.

@@ -2,6 +2,8 @@ Duel 52
 2 os (też solo, 3, 2x2), talia 52, 15-40 min. Bitwa na trzech torach, każda ranga ma moc.
 Wg https://rulespal.com/duel-52/rulebook
 
+W skrócie: bitwa na trzech torach kartami zakrytymi i odkrywanymi. Każda ranga ma moc; trzy akcje na turę: zagraj, odkryj, atakuj. Kto opanuje dwa tory.
+
 Zasady
 
  * Trzy tory. Każdemu po jednej zakrytej karcie bazowej na tor, po 5 na rękę. 10 kart z talii odpada (szybko 16, długo 0).

@@ -3,7 +3,7 @@ Koop 1-3 os, talia 52 (zwykła). Lewowa, klimat, wspólna kampania na jeden wiec
 Silnik: automa z tt-polbrydz.txt, sekcja 2.
 Wersja tematyczna (Muminki): Wyspy Tatusia, coop-klimat-muminki-wyspy.txt
 
-W skrócie: osiem zamków, każdy z własnym atutem i liczbą lew do zdobycia. Oglądacie karty i decydujecie, który dziś szturmować. Wszystkie trzeba zaatakować po razie; wygrywacie, gdy padnie dość wiele.
+W skrócie: osiem zamków, każdy z własnym atutem i liczbą lew do zdobycia. Oglądacie karty i decydujecie, który dziś szturmować. Wszystkie trzeba zaatakować po razie; wygrywacie, gdy padnie dość wiele. Lewowa z celem przeciw automie z kolumn.
 
 
 Przygotowanie
@@ -51,9 +51,7 @@ Podpowiedzi
 Inne tryby
 
  * Łagodnie (8-latek, pierwszy raz): odkryte ręce, wolno się naradzać.
- * Kampania z fabułą dla żony: nadajcie zamkom nazwy; nieudany szturm = strata jednej mocy zamiast zamku (zamek zostaje, limit 10 szturmów). Niesprawdzone.
- * Kompetytywnie 2 os: po prostu półbrydż; albo na zmianę szturmujecie przeciw automie wspólny rząd, kto zdobędzie więcej zamków (niesprawdzone).
- * Talia znaczona: automa z sekcji 3 półbrydża; niesprawdzone.
+ * Kompetytywnie 2 os: po prostu półbrydż.
 
 
 Skąd te liczby (sim/zamki.js; gracz mocny / słaby)

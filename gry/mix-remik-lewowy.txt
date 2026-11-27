@@ -1,6 +1,8 @@
 Remik lewowy
 2 os, talia 32 (7-A), 15 min. Lewy decydują, które karty trafią do twoich układów. Pomysł własny, niesprawdzony przy stole ani symulatorem.
 
+W skrócie: kto weźmie lewę, wybiera, która z dwóch zagranych kart trafi do jego wykładki; druga idzie do przegranego. Na końcu punktują układy w wykładkach.
+
 
 Zasady
 
@@ -26,7 +28,7 @@ Warianty
 
 Inne tryby
 
- * Solo [pomysł]: automa gra z 4 kolumn (zasady półbrydża), karty bierze wg reguły: jeśli ma już w wykładce tę rangę - bierze tę, inaczej wyższą. Cel: 12 pkt więcej od niej. Niesprawdzone.
+ * Solo: nie ma (niesprawdzone).
  * Koop: nie ma.
 
 Podpowiedzi: notuj (w pamięci) rangi przeciwnika; asa pilnuj pod koniec, kiedy karty z talonu przestały uzupełniać; trzymaj sąsiadów w kolorze.

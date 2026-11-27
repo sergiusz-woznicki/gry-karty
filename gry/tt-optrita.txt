@@ -36,10 +36,9 @@ Koniec (sprawdzasz po całej rundzie; przegrana ma pierwszeństwo)
 
 Inne tryby
 
- * Koop 2 os (pomysł, niesprawdzone): ręka na stole odkryta, strzelacie na zmianę, kto chce, proponuje linię. Wybór atu razem.
- * Kompetytywnie 2 os (pomysł, niesprawdzone): wspólna siatka, każdy 7 kart i własne atu, strzelacie na zmianę po jednej; kto po trzech rundach ma więcej. Odkryte karty są wspólną wiedzą, więc płacisz za zwiad, z którego korzysta drugi.
+ * Koop 2 os: ręka na stole odkryta, strzelacie na zmianę, kto chce, proponuje linię. Wybór atu razem. To solo we dwoje, progi te same.
+ * Kompetytywnie 2 os: dwie talie ułożone tak samo, każdy gra swoją siatkę na poziomie trudnym. Wygrywa, kto wygra; gdy obaj albo nikt, kto w mniej rundach (potem: więcej lew). Losu nie ma.
  * Z dzieckiem: normalny, ręka odkryta. Dobra nauka "co może tam leżeć".
- * Mały stół (pomysł, niesprawdzone): siatka 5x5 (25 kart), z talii wyrzuć 2, 3 i 10 (zostaje 40), ręka 6, pięć lew; normalny ty 18, siatka 18.
 
 
 Podpowiedzi
@@ -55,3 +54,4 @@ Skąd te liczby (sim/samotne.js; gracz mocny / prosty, obaj liczą szanse dokła
 
  * Normalny: 100 / 100%. Średni (31 do 14): 59 / 47. Trudny: 36 / 21. Gdyby siatce dać 12-13: mocny 54-55, prosty 35-39; 15: 69 / 53.
  * Z sześciu lew w rundzie bierze się średnio 4,4 / 4,2. Rund: normalny 5, średni 7, trudny 6.
+ * Kompetytywnie (te same karty, trudny): mocny wygrywa z prostym 47%, prosty 29%, remis 24%. Wspólna siatka ze strzelaniem na zmianę: niesprawdzona, więc pominięta.

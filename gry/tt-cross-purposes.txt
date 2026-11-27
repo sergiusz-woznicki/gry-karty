@@ -2,6 +2,8 @@ Cross Purposes (David Parlett)
 2 lub 4 os, talia 52, 15 min. Jeden wybiera atu, drugi najstarszą rangę.
 Wg https://www.parlettgames.uk/oricards/crosspur.html
 
+W skrócie: jeden wybiera atu, drugi rangę, która staje się najstarsza (pod nią w dół i w koło). Dwie fazy po 13 lew, wynik to iloczyn.
+
 Starszeństwo
 
  * Wybrana ranga jest najwyższa, dalej w dół i w koło. Najstarsze ósemki: 8 7 6 5 4 3 2 A K Q J 10 9.
@@ -24,6 +26,6 @@ Do półbrydża (pomysł): wygrywasz licytację - ty nazywasz atu, obrońca rang
 Inne tryby
 
  * Połówki (tt-polbrydz-ext.txt) to ten sam pomysł "druga połowa talii znana".
- * Solo: nie ma sensu (kto wybierze rangę?). Można: automa rangę = jej najczęstsza widoczna; niesprawdzone.
+ * Solo: nie ma (kto wybierze rangę?).
 
 Podpowiedzi: długi kolor - atu; równy układ z grupą sąsiednich rang (7 6 5 w trzech kolorach) - ranga; rangi nad najstarszą nic nie są warte, więc patrz, co masz tuż poniżej.

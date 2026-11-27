@@ -2,6 +2,8 @@ Skat oficerski (Offiziersskat)
 2 os, talia 32 (7-A), 15 min. Lewowa na odkrytych kolumnach. Bez oczek: twój "wariant D" dla dwojga ludzi.
 Wg https://en.wikipedia.org/wiki/Officers%27_Skat
 
+W skrócie: skat we dwoje bez ręki: każdy gra z ośmiu stosików "odkryta na zakrytej" przed sobą, zagrana karta odsłania następną. Wygrywa 61 oczek.
+
 
 Baza
 
@@ -26,7 +28,11 @@ Pod twoje kryteria (pomysł)
 
 Inne tryby
 
- * Solo: przeciwnik gra z układu wg automy półbrydża (chce zawsze, z PODMIANKĄ), atu wybierasz na zmianę z nią (ona: kolor najczęstszy w czterech odkrytych). Niesprawdzone.
+ * Solo (wersja na lewy, zwykłe starszeństwo, bez oczek): automa gra ze swoich stosików jak automa półbrydża, zawsze chce: wychodzi najwyższym atu, bez atu najwyższą; dokłada najniższą bijącą, inaczej najniższą. Atu nazywacie na zmianę: ty z czterech swoich pierwszych odkrytych, ona kolor najczęstszy w czterech swoich; kto nazywa, wychodzi. Cel z 16 lew: łatwy 9, normalny 10, trudny 11.
  * 4 os: prawie to samo to Open Whist (tt-open-whist.txt).
 
 Podpowiedzi: odkrywaj to, co zaraz zagrasz; nie odsłaniaj przeciwnikowi renonsu; asa poza atu bierz, zanim przeciwnik odkryje atu do przebicia.
+
+Skąd te liczby (sim/tryby.js; mocny / prosty)
+
+ * Solo: 9+ lew 70 / 39%, 10+ 52 / 24%, 11+ 34 / 13%.

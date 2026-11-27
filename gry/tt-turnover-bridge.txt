@@ -2,6 +2,8 @@ Turnover Bridge
 2 os, talia 52, 10 min. Lewowa, stałe atu, zero licytacji: reguły w minutę.
 Wg https://www.pagat.com/whist/turnover_bridge.html
 
+W skrócie: whist we dwoje bez licytacji. Grasz z dwunastu stosików "odkryta na zakrytej" i dwóch kart na ręce; piki atu, wygrywa 14 z 26 lew.
+
 Zasady
 
  * Po 26 kart: 12 zakrytych w rzędzie, 12 odkrytych na nich, 2 tajne na ręce.
@@ -18,7 +20,11 @@ Warianty (pomysły)
 
 Inne tryby
 
- * Solo: automa gra z układu wg półbrydża (zawsze chce, bez PODMIANKI, bo widać wierzchy), tajnych kart nie ma: ona 13 zakrytych i 13 odkrytych, ty 12 + 12 + 2. Cel 14. Niesprawdzone.
+ * Solo: automa ma 13 stosików (zakryta i odkryta na niej), ty 12 + 12 + 2 tajne. Gra jak automa półbrydża, zawsze chce: wychodzi najwyższym atu, bez atu najwyższą; dokłada najniższą bijącą, inaczej najniższą. Kolor tylko z odkrytych. Piki atu, wychodzi automa. Cel: łatwy 14 lew, normalny 15, trudny 16.
  * 4 os: Open Whist.
 
 Podpowiedzi: najpierw odkrywaj (graj z wierzchów mniej ważnych kolorów), średnie karty wystaw, zanim przeciwnik odkryje wyższe; pamiętaj, co zeszło; tajne karty trzymaj na chwilę, gdy kończy się kolor.
+
+Skąd te liczby (sim/tryby.js; mocny / prosty)
+
+ * Solo: 14+ lew 78 / 45%, 15+ 62 / 31%, 16+ 50 / 18%. Gdy atu wybierasz ty (najdłuższy kolor z figurami): 14+ 85 / 60%.

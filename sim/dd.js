@@ -228,3 +228,41 @@ if (require.main === module && a[0] === 'partie') {
     console.log(' oddawanie najpierw (' + polValue('O', H0, H1, tr, K) + '):', polLine('O', H0, H1, tr, K));
   }
 }
+
+// obronca wychodzi (lead = 1): jedno dobre wyjscie, ktore psuje rozgrywajacemu dokladny kontrakt; node dd.js obrona N n seed [ba]
+if (require.main === module && a[0] === 'obrona') {
+  E.setSeed(+a[3] || 7); const n = +a[2] || 4; let found = 0;
+  for (let it = 0; it < 6000 && found < (+a[1] || 6); it++) {
+    const [H0, H1] = dealHands(n), tr = a[4] === 'ba' ? 4 : trumpOf(H0);
+    for (let r = 1; r < n; r++) {
+      const sv = solver(tr, r); sv.tr = tr; const best = sv.go(H0, H1, 1, 0, undefined);
+      const ms = sv.moves(H0, H1, 1, 0, undefined); const good = ms.filter(m => m.v === best), bad = ms.filter(m => m.v === 2 * r);
+      if (good.length !== 1 || ms.length < 3 || best >= 2 * r || bad.length < 2) continue;
+      found++;
+      console.log('\n#' + found, 'atu', tr === 4 ? 'BA' : SU[tr], ' wychodzi O, rozgrywajacemu trzeba dokladnie', r, 'z', n);
+      console.log(' R:', hs(H0)); console.log(' O:', hs(H1));
+      console.log(' wartosci (dla R):', ms.map(m => cs(m.c) + ' ' + m.v).join(', '));
+      console.log(' dobrze:', pv(sv, H0, H1, 1, 0, undefined, good[0].c));
+      console.log(' zle', cs(bad[0].c) + ':', pv(sv, H0, H1, 1, 0, undefined, bad[0].c));
+    }
+  }
+}
+// gdy nie da sie trafic: jedna nadrobka zamiast wpadki; node dd.js mniejsze N n seed
+if (require.main === module && a[0] === 'mniejsze') {
+  E.setSeed(+a[3] || 11); const n = +a[2] || 5; let found = 0;
+  for (let it = 0; it < 8000 && found < (+a[1] || 6); it++) {
+    const [H0, H1] = dealHands(n), tr = trumpOf(H0);
+    for (let r = 1; r < n; r++) {
+      const sv = solver(tr, r); sv.tr = tr; const best = sv.go(H0, H1, 0, 0, undefined);
+      if (best !== r - 2) continue;
+      const ms = sv.moves(H0, H1, 0, 0, undefined), good = ms.filter(m => m.v === best), lew = m => +pv(sv, H0, H1, 0, 0, undefined, m.c).split('lew ')[1], bad = ms.filter(m => m.v !== best && lew(m) < r);
+      if (good.length !== 1 || bad.length < 2) continue;
+      found++;
+      console.log('\n#' + found, 'atu', SU[tr], ' trzeba dokladnie', r, 'z', n, '(nie da sie)');
+      console.log(' R:', hs(H0)); console.log(' O:', hs(H1));
+      console.log(' wartosci:', ms.map(m => cs(m.c) + ' ' + m.v).join(', '));
+      console.log(' dobrze:', pv(sv, H0, H1, 0, 0, undefined, good[0].c));
+      console.log(' zle', cs(bad[0].c) + ':', pv(sv, H0, H1, 0, 0, undefined, bad[0].c));
+    }
+  }
+}

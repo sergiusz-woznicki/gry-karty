@@ -90,13 +90,14 @@ function stats(cfg, D, hum, sd) {
   E.setSeed(sd || 11); const r = []; for (let i = 0; i < D; i++) r.push(playGame(cfg, hum));
   const m = k => r.reduce((a, x) => a + x.p[k], 0) / D; const pass = r.filter(x => x.pass).length;
   const side = d => { const a = r.filter(x => !x.pass && x.decl === d); const K = {}; a.forEach(x => K[x.K] = (K[x.K] || 0) + 1); return `${(100 * a.length / D).toFixed(0)}% K${JSON.stringify(K).replace(/"/g, '')} ex/ov/dn ${[x => x.tr === x.K, x => x.tr > x.K, x => x.tr < x.K].map(f => (100 * a.filter(f).length / (a.length || 1)).toFixed(0)).join('/')}`; };
-  let w = 0, len = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = 0, n = 0; while (a < 50 && b < 50 && n < 99) { const x = r[(E.rnd() * D) | 0]; a += x.p[0]; b += x.p[1]; n++; } w += a > b ? 1 : a === b ? .5 : 0; len += n; }
+  let w = 0, len = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = cfg.hA || 0, n = 0; while (a < 50 && b < 50 && n < 99) { const x = r[(E.rnd() * D) | 0]; a += x.p[0]; b += x.p[1]; n++; } w += a > b ? 1 : a === b ? .5 : 0; len += n; }
   return `${hum}: pts H ${m(0).toFixed(1)} A ${m(1).toFixed(1)} WIN ${(w / 60).toFixed(0)}% (${(len / 6000).toFixed(1)}d) | H decl ${side(0)} | A decl ${side(1)} | pass ${pass} bids ${(r.reduce((a, x) => a + (x.nb || 0), 0) / D).toFixed(1)}`;
 }
 module.exports = { SCORE, CAN, stats, playGame, sila, autoBid, F };
 if (require.main === module) {
   const SA = (K, t) => t >= K ? [2 * K, 0] : [0, 4 * (K - t)];
+  const SA2 = (K, t) => t >= K ? [2 * K, 2 * (t - K)] : [0, 4 * (K - t)]; // automa bez kary, obroncy 2 za nadrobke
   const SOLO = { scA: process.env.SA ? SA : null, nH: 1, T: 8, Kmin: 4, w0: 4, seats: ['H', 'A'], P: { ...So.P, lead: 'L5' }, sc: SCORE.P11, step: 'low', perTurn: 1, forceOpen: 1 };
-  const o = JSON.parse(process.argv[2]); const D = o.D || 800; const P = { ...SOLO.P, ...(o.P || {}) }; const cfg = { ...SOLO, can: 'sila0', ...o, P, sc: SCORE[o.sc || 'P11'], scA: o.SA === 0 ? null : SA }; P.greedy = o.SA === 0 ? 0 : 1;
+  const o = JSON.parse(process.argv[2]); const D = o.D || 800; const P = { ...SOLO.P, ...(o.P || {}) }; const cfg = { ...SOLO, can: 'sila0', ...o, P, sc: SCORE[o.sc || 'P11'], scA: o.SA === 0 ? null : o.SA === 2 ? SA2 : SA }; P.greedy = o.SA === 0 ? 0 : 1;
   for (const h of (o.h || 'X').split('')) console.log(o.name || process.argv[2], stats(cfg, D, h, o.sd));
 }

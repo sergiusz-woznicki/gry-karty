@@ -2,6 +2,8 @@ Spades
 4 os w parach (baza), też 1-3 os. Talia 52, 30-45 min. Lewowa: stałe atu, zapowiedź pary, kara za nadróbki.
 Wg https://www.pagat.com/auctionwhist/spades.html. Solo i koop: mój pomysł, sprawdzony symulatorem.
 
+W skrócie: pary zapowiadają, ile lew wezmą; piki zawsze atu. Za mało: kara; za dużo: worki, które w końcu kosztują.
+
 
 Baza (4 os, partnerzy naprzeciw)
 

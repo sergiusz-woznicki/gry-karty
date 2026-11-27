@@ -3,6 +3,8 @@ Machiavelli
 Wg https://en.wikipedia.org/wiki/Machiavelli_(Italian_card_game). Solo i koop: mój pomysł, sprawdzony symulatorem.
 Wersja tematyczna (Muminki): Bukiety Mamusi, coop-klimat-muminki-bukiety.txt
 
+W skrócie: remik, w którym wolno rozebrać i przebudować wszystkie układy na stole, byle na końcu tury każdy był poprawny. Wygrywa pusta ręka.
+
 
 Zasady (2-5 os)
 

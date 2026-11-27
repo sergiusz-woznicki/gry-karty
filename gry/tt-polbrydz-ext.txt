@@ -1,6 +1,8 @@
 PÓŁBRYDŻ: ROZSZERZENIA
 Do tt-polbrydz.txt. Wszystko, o czym tu nie mowa, bez zmian.
 
+W skrócie: zamiast punktów drabina szczebli, zamiast licytacji tajne oferty, a do tego sposoby na mniej losu: połówki, draft, rewanż na tych samych kartach.
+
  1. Drabina
  2. Tajny kontrakt (Przetarg / Dwie tajemnice)
  3. Drabina w ciemno (1 + 2)
@@ -51,9 +53,9 @@ Tryby i talie
  * 2 os, po 10 kart: szczeble 5, 6, 7 (8+ = dowolny). Dziadek: 6, 7, 8. 24 karty: 3, 4, 5.
  * 3 os (1 na 2): 4, 5, 6; przy wpadce każdy obrońca dostaje swoje pół szczebla.
  * 4 os (pary): 5, 6, 7, jedna drabina na parę.
- * Solo / koop z automą: automa ma własną drabinę. Licytuje zwykle (SIŁA). Wykonany kontrakt, także z nadróbkami, to dla niej cały szczebel K. Za 7-8 i za wasze wpadki dostaje połówki (za 7-8 dwie): dokłada tam, gdzie już ma pół, potem na najwyższy wolny. Łatwiej: jej nadróbki to pół, jak u gracza.
+ * Solo / koop z automą: automa ma własną drabinę. Licytuje zwykle (SIŁA). Punkty jak u gracza (nadróbki to pół szczebla). Za 7-8 i za wasze wpadki dostaje połówki (za 7-8 dwie): dokłada tam, gdzie już ma pół, potem na najwyższy wolny. Za to zaczyna ze zdobytymi szczeblami 4 i 5. Łatwiej: tylko z 4.
  * Długo: dwie drabiny z rzędu (druga: 5, 6, 7).
- * Krótko / z 8-latkiem: bez połówek. Nadróbki też zaliczają szczebel; wpadka: obrońca zalicza dowolny swój szczebel. (Niesprawdzone. Czegoś za wpadkę dać trzeba, inaczej gra się ciągnie.)
+ * Krótko / z 8-latkiem: bez połówek. Nadróbki też zaliczają szczebel; wpadka: obrońca zalicza dowolny swój szczebel. Ok. 5 rozdań.
  * Ostro (na styk): nadróbki nic nie dają. Ok. 8 rozdań.
 
 
@@ -136,7 +138,6 @@ Przetarg, w którym licytujesz własnymi szczeblami. Najmniej reguł z całego p
  * Przewaga pamięci jest ogromna. Dla równych szans (dziecko!): lewy z pierwszego rozdania leżą odkryte, posortowane.
  * Pośrednio: wolno raz w rozdaniu 2 przejrzeć odłożone.
  * 3 os: 48 kart (3-A), po 8, dwa rozdania po 24. Drugie jest wtedy w pełni znane tylko co do zbioru, nie co do podziału.
- * Solo: w każdym rozdaniu ty 8, automa 8 (4 kolumny po 2). Licytuje jak zwykle. Niesprawdzone; z krótszymi kolumnami automa będzie słabsza.
 
 
 ==============================================
@@ -184,8 +185,9 @@ Los kasuje się przez granie tych samych kart dwa razy.
 Symulator sim/ext.js, gracze jak w tt-polbrydz.txt (sekcja 4): mocny, początkujący. Orientacyjnie.
 
  * Drabina, dwaj mocni: średnio 6,4 rozdania, 9 na 10 partii w najwyżej 9. Mocny z początkującym: 86%. Nadróbki = nic, wpadka tylko pół raz: 10 rozdań; w ogóle bez nagrody za wpadkę: ponad 30, dlatego obrońca dostaje połówki.
+ * Drabina krótka (bez połówek): 4,5 rozdania, mocny z początkującym 79%.
  * Drabina bez nadróbek (ostro): 7,7 rozdania, mocny wygrywa 97%.
- * Drabina z automą, mocny / średni: solo 83 / 65%, koop 2 os 88 / 63%; gdy jej nadróbki to pół: solo 95 / 75, koop 90 / 68. Koop 3 os niesprawdzony.
+ * Drabina z automą (nadróbki pół, jak u gracza), mocny / średni: z gotowymi 4 i 5 solo 86 / 65%, koop 2 os 79 / 55%; z gotowym 4 solo 93 / 82, koop 2 os 91 / 55. Bez forów solo 95 / 75. Koop 3 os: 86 / 42 i 86 / 64. Dawniej jej nadróbki dawały cały szczebel (83 / 65), ale wtedy w obronie nie było po co wciskać.
  * Przetarg: kontrakty 5-6 w ok. 80% rozdań, remisy w 30%, mocny z początkującym 91% (do 50, 9 rozdań).
  * Dwie tajemnice: zapowiedzi 2-6 wszystkie w użyciu, najczęściej 4; suma zwykle 7-9. Związek siły kart z wynikiem ok. 0,2 (licytacja: 0,4), a mimo to mocny wygrywa 85%. Przy punktacji 2 x K jak w półbrydżu: związek 0,31 i tylko 80%, stąd stałe 10 / 5. W symulacji zapowiedzi były jawne w rozgrywce; przy stole są tajne, więc gra jest trudniejsza.
  * Drabina w ciemno: 6,9 rozdania, mocny z początkującym ok. 70%; szybka: 5,8 i 75%.

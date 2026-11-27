@@ -2,6 +2,8 @@ Open Whist / Open Bridge (Sid Sackson, 1985)
 1-4 os, talia 52, 20-30 min. Lewowa bez ukrytych kart: cały los w rozdaniu.
 Wg https://www.pagat.com/docs/OpenWhist.pdf. Solo i koop: mój pomysł, sprawdzony symulatorem.
 
+W skrócie: whist (albo brydż z licytacją) ze wszystkimi kartami odkrytymi w kolumnach. Gra się tylko wierzchami, więc liczy się, co odsłonisz. Zero tajemnic, sama kombinacja.
+
 
 Układ
 

@@ -3,7 +3,7 @@ Solo, talia 52, 20-30 min. Lewowa z klimatem; pierwowzór For Northwood!
 Wg: https://rulespal.com/the-emissary/rulebook. Tryb koop i kompetytywny: mój pomysł.
 Wersja tematyczna (Muminki): Zielnik Paszczaka, coop-klimat-muminki-zielnik.txt
 
-W skrócie: jesteś posłem. Odwiedzasz osiem królestw i w każdym musisz wygrać dokładnie tyle debat, ile wynosi jego numer. Jedno pudło kończy grę.
+W skrócie: jesteś posłem. Odwiedzasz osiem królestw i w każdym musisz wygrać dokładnie tyle debat, ile wynosi jego numer. Jedno pudło kończy grę. Debata to lewa przeciw wierzchowi talii, doradcy (walety) to moce.
 
 
 Przygotowanie
@@ -54,16 +54,17 @@ Koop 2 os (pomysł, częściowo sprawdzony)
  * Cele bez zmian, tylko odwrotnie trudne: we dwoje łatwo o dużo, trudno o mało. Zaczynajcie od 4-6, jedynkę zostawcie na czas, gdy macie już mocnych sojuszników.
  * Zasady łagodne (wolno raz spudłować) przyjmijcie za normalne.
 
-Kompetytywnie 2 os (pomysł, niesprawdzone)
+Kompetytywnie 2 os
 
  * Wspólny rząd, wizyty na zmianę. Trafienie: władca i królestwo twoje. Pudło: królestwo zostaje. Po 12 wizytach albo gdy wezmą wszystkie: wygrywa, kto ma więcej; remis rozstrzyga suma numerów.
 
 
-Skąd te liczby (sim/zamki.js, bez doradców, atu lepsze z dwóch)
+Skąd te liczby (sim/zamki.js i sim/tryby.js, bez doradców, atu lepsze z dwóch)
 
  * Solo, trafienia celu 1-8: 37, 45, 51, 47, 40, 19, 3, 2%. Średnio 31%.
  * Koop 2 os: 4, 17, 33, 35, 39, 36, 28, 20%. Średnio 27%.
  * Gdyby grać po 4 karty i odpowiadać na zmianę: 17%, dlatego odpowiadają obaj.
+ * Kompetytywnie (bez doradców): mocny z prostym 74%, równi 53:47; po 12 wizytach średnio 2-3 królestwa na gracza.
  * Doradców nie symulowałem. To oni robią grę, więc trafień całej partii nie podaję.
 
 

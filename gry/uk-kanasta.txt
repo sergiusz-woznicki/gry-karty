@@ -2,6 +2,8 @@ Kanasta (i odchudzona)
 4 os w parach (baza), też 2 i 3. Dwie talie + 4 jokery. Zbieranie siódemek takich samych rang.
 Wg https://www.pagat.com/rummy/canasta.html (klasyczna, skrócona)
 
+W skrócie: w parach zbieracie po siedem kart tej samej rangi (kanasty). Stos odrzuconych bierze się w całości. Wersja odchudzona bez liczenia oczek.
+
 
 Klasyczna, w skrócie (4 os)
 
@@ -21,7 +23,6 @@ Odchudzona (twoje kryteria; pomysł)
 
 Inne tryby
 
- * Koop 2-4 os (pomysł, niesprawdzone): dwie talie bez dzikich, po 8 kart, wspólne układy, rynek 5, tury po kolei (weź 1, wykładaj, ręka najwyżej 8 na koniec tury - nadmiar odrzuć). Wygrana: 8 kanast, zanim stos się skończy.
- * Solo: to samo, samemu; wygrana od 6 kanast.
+ * Koop, solo: nie ma. Sprawdzony wspólny wariant (rynek, wspólne kanasty) odpadł: prosta reguła "bierz rangę, której masz najwięcej" robi tyle samo co gracz liczący, więc nie ma czego kombinować.
 
 Podpowiedzi: zbieraj najmniej popularne rangi; w klasycznej bierz stos, kiedy jest duży; w odchudzonej kontroluj, ile kart rangi jeszcze krąży (8 na rangę w dwóch taliach).

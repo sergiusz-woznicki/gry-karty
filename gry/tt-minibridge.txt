@@ -2,6 +2,8 @@ MiniBridge (Minibrydż)
 4 os w parach (baza), też 1-3 os. Talia 52, 10 min na rozdanie. Brydż bez licytacji: most do brydża.
 Wg https://en.wikipedia.org/wiki/Minibridge. Solo: mój pomysł, sprawdzony symulatorem.
 
+W skrócie: brydż bez licytacji. Punkty honorowe wyznaczają rozgrywającego; ten patrzy na dziadka i sam wybiera kontrakt. Most do brydża.
+
 
 Baza
 
@@ -41,9 +43,9 @@ Solo i koop (pomysł, sprawdzony)
  * Wybierz atu i wysokość. Wistuje automa po twojej lewej.
  * Automa zawsze chce lewę, gra wg półbrydża (sekcja 2): wychodzi najwyższym atu, bez atu najwyższą; dokłada najniższą, która bije, albo najniższą; lewa partnera - najniższą. PODMIANKA.
  * 8 rozdań, suma punktów: brąz 1200, srebro 1800, złoto 2300.
- * Koop 2 os: jeden rozgrywa, drugi prowadzi dziadka; naradzacie się przy wyborze kontraktu, potem bez słów. Na zmianę.
+ * Koop 2 os: jeden rozgrywa, drugi prowadzi dziadka; naradzacie się przy wyborze kontraktu, potem bez słów. Na zmianę. Progi niższe: brąz 1100, srebro 1700, złoto 2100.
 
-Skąd te liczby (sim/reszta.js): mocny średnio 283 pkt na rozdanie, mediana ośmiu 2280 (co czwarta seria ponad 2600); zachłanny 187 i 1490. Szlemów w symulacji nie było. Koop i 2-3 os niesprawdzone.
+Skąd te liczby (sim/reszta.js): mocny średnio 283 pkt na rozdanie, mediana ośmiu 2280 (co czwarta seria ponad 2600); zachłanny 187 i 1490. Szlemów w symulacji nie było. Koop 2 os (dziadka prowadzi drugi gracz, nie widzi ręki rozgrywającego): mocni 257 pkt na rozdanie, mediana 2050; zachłanni 164 i 1310. 2-3 os kompetytywnie niesprawdzone.
 
 
 Dalej: z kolegami po kilku wieczorach zwykła licytacja. Solo z licytacją: tt-solo-bridge-CUSTOM.txt, boty bez znaczonej talii: tt-bridge-for-one.txt.

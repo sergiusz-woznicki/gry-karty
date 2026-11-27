@@ -81,6 +81,6 @@ if (o.feat) {
 } else for (const h of (o.h || 'XY').split('')) {
   const r = []; for (let i = 0; i < D; i++) r.push(play(cfg, h)); const m = k => r.reduce((a, x) => a + x.p[k], 0) / D;
   const side = q => { const a = r.filter(x => !x.pass && x.decl === q), K = {}; a.forEach(x => K[x.K] = (K[x.K] || 0) + 1); return (100 * a.length / D).toFixed(0) + '% K' + JSON.stringify(K).replace(/"/g, '') + ' ex/ov/dn ' + [x => x.tr === x.K, x => x.tr > x.K, x => x.tr < x.K].map(f => (100 * a.filter(f).length / (a.length || 1)).toFixed(0)).join('/'); };
-  let w = 0, len = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = 0, n = 0; while (a < 50 && b < 50 && n < 99) { const x = r[(E.rnd() * D) | 0]; a += x.p[0]; b += x.p[1]; n++; } w += a > b ? 1 : 0; len += n; }
+  let w = 0, len = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = cfg.hA || 0, n = 0; while (a < 50 && b < 50 && n < 99) { const x = r[(E.rnd() * D) | 0]; a += x.p[0]; b += x.p[1]; n++; } w += a > b ? 1 : 0; len += n; }
   console.log(o.name, h, 'pts H', m(0).toFixed(1), 'A', m(1).toFixed(1), 'WIN', (w / 60).toFixed(0) + '% (' + (len / 6000).toFixed(1) + 'd) | H', side(0), '| A', side(1), 'bids', (r.reduce((a, x) => a + (x.nb || 0), 0) / D).toFixed(1));
 }

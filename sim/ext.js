@@ -145,6 +145,7 @@ const HV = {
   e: { name: 'nadr 0, wpadka caly', ov: 0, dn: () => 2 },
   f: { name: 'nadr 0, wpadka 1/2 raz', ov: 0, dn: () => 1 },
   h: { name: 'nadr 1/2, wpadka 1/2 (1) caly (2+)', ov: 1, dn: m => m > 1 ? 2 : 1 },
+  k: { name: 'bez polowek: nadr caly, wpadka caly raz', ov: 2, dn: () => 2 },
 };
 // ---------- PRZETARG: zakryte liczby 4-8, wyzsza rozgrywa i nazywa atu; remis: rem 'o' otwierajacy, 'p' drugi. Drabina w ciemno: szczeble z reki
 function trickTable(me, H, hid, N) { // srednie wyniki: tab[s][k] = lista lew gdy rozgrywam K=k atu s

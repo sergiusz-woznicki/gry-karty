@@ -63,17 +63,17 @@ function spades(N, mode, type, rule) {
   console.log('spades', mode, type, JSON.stringify(rule), 'zapowiedz sr', avg(bs[0]).toFixed(1), avg(bs[1]).toFixed(1), 'wykonane', made.map(x => (100 * x / N).toFixed(0) + '%').join(' '), 'pkt', avg(res.map(z => z[0])).toFixed(0), avg(res.map(z => z[1])).toFixed(0), 'nadrobki', avg(res.map(z => z[2])).toFixed(1), avg(res.map(z => z[3])).toFixed(1), 'wygrane do 300', (w / 30).toFixed(0) + '%', (len / 3000).toFixed(1) + ' rozd');
 }
 // ---- MINIBRIDGE solo: S+N (N odkryty) przeciw E,W z kolumn; kontrakt wybrany po obejrzeniu obu rak i wierzchow
-function mini(N, type) {
+function mini(N, type, koop) { // koop: N gra drugi gracz, nie widzi reki S
   const game = [11, 11, 10, 10, 9]; const pt = (s, lv, t) => { const need = lv ? game[s] : 7; if (t < need) return -50 * (need - t); const x = t - 6; return (s < 2 ? 20 * x : 30 * x) + (s === 4 ? 10 : 0) + (lv ? 300 : 50); };
   const out = [], cnt = { czesc: 0, dograna: 0, wpadka: 0 };
   for (let g = 0; g < N; g++) {
     let H, p; do { const d = E.shuffle(E.deck(2)); H = [0, 1, 2, 3].map(i => d.slice(i * 13, i * 13 + 13)); p = hc(H[0]) + hc(H[2]); } while (p === 20); if (p < 20) H = [H[1], H[2], H[3], H[0]];
     const cols = [null, col(H[1], 4), null, col(H[3], 4)]; const mk = s => { const st = base({ own: [0, 1, 0, 1], team: [0, 1, 0, 1], hands: [H[0].slice(), null, H[2].slice(), null], cols: cols.map(c => c && c.map(x => x.slice())), trump: s, bids: [99, 99], T: 13, turn: 1, open: [1, 0, 1, 0] }); st.tricks = [0, 0]; st.autoWants = () => true; return st; };
     let best = -1e9, bs = 0, bl = 0; for (let s = 0; s < 5; s++) { const tr = []; for (let i = 0; i < (type === 'X' ? 16 : 6); i++) { const st = det(mk(s), 0); rollAll(st); tr.push(st.tricks[0]); } for (const l of [0, 1]) { const v = avg(tr.map(t => pt(s, l, t))); if (v > best) { best = v; bs = s; bl = l; } } }
-    const st = mk(bs); play(st, type, z => pt(bs, bl, z.tricks[0]) + z.tricks[0], 8); const v = pt(bs, bl, st.tricks[0]); out.push(v); cnt[v < 0 ? 'wpadka' : bl ? 'dograna' : 'czesc']++;
+    const st = mk(bs); if (koop) st.open = [0, 0, 1, 0]; play(st, type, z => pt(bs, bl, z.tricks[0]) + z.tricks[0], 8); const v = pt(bs, bl, st.tricks[0]); out.push(v); cnt[v < 0 ? 'wpadka' : bl ? 'dograna' : 'czesc']++;
   }
   const s8 = []; for (let i = 0; i < 4000; i++) { let t = 0; for (let k = 0; k < 8; k++) t += out[(E.rnd() * N) | 0]; s8.push(t); } s8.sort((a, b) => b - a);
-  console.log('minibridge solo', type, JSON.stringify(cnt), 'pkt/rozd', avg(out).toFixed(0), 'suma 8 rozdan: 25%/50%/75%', s8[1000], s8[2000], s8[3000]);
+  console.log('minibridge ' + (koop ? 'koop 2 os' : 'solo'), type, JSON.stringify(cnt), 'pkt/rozd', avg(out).toFixed(0), 'suma 8 rozdan: 25%/50%/75%', s8[1000], s8[2000], s8[3000]);
 }
 // ---- DRAFT 16 i POLOWKI (druga polowa): pelna informacja
 function draft(N, alt) {
@@ -93,7 +93,7 @@ if (require.main === module) {
   const a = process.argv; E.setSeed(9);
   if (a[2] === 'nn') nn(+a[3], a[4], a[5], +a[6] || 3, +a[7]);
   if (a[2] === 'spades') spades(+a[3], a[4], a[5], { a: +(a[6] || 2), b: +(a[7] || 1) });
-  if (a[2] === 'mini') mini(+a[3], a[4]);
+  if (a[2] === 'mini') mini(+a[3], a[4], a[5] === 'koop');
   if (a[2] === 'draft') draft(+a[3], a[4]);
   if (a[2] === 'polowki') polowki(+a[3], a[4], a[5]);
 }
