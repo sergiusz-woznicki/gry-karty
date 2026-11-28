@@ -42,4 +42,4 @@ def both(src, name, title_tag):
 
 if __name__ == '__main__':
     both('_teoria-polbrydz.txt', 'polbrydz-teoria', 'Półbrydż: teoria')
-    both('_teoria-brydz-solo.txt', 'brydz-solo-teoria', 'Brydż solo: teoria')
+    # brydz solo (talia znaczona) odrzucony ze zbioru: teoria zostaje w info/, bez PDF

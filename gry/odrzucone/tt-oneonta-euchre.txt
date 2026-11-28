@@ -1,0 +1,20 @@
+Oneonta Whist i Euchre Solitaire (odrzucone ze zbioru: talia gra na ślepo, mało do zrobienia)
+Solo, 22 i 24 karty. Przeciwnikiem jest zakryta talia albo ręka grająca kartą z wierzchu. Gongor Whist: wybrane/tt-solo-lewowe.txt.
+
+
+Oneonta Whist (R. Hutnik, 1993)
+
+ * 22 karty: 10-A w 4 kolorach i 2 jokery (najstarsze atuty, duży nad małym). Po 9 dla ciebie i zakrytej ręki; z 4 pozostałych odkryj jedną: jej kolor = atu (joker: bez atu, drugi joker bije wszystko).
+ * Zapowiadasz 1-9 lew albo null: obiecujesz zero lew i sam wybierasz jego stawkę 1-9. Zakryta ręka zawsze wychodzi wierzchnią kartą.
+ * Dokładnie: + zapowiedź. Za mało: - zapowiedź. Za dużo: zapowiedź minus 1 za każdą nadróbkę (ostrzej: 0). Null: zero lew + stawka, choć jedna lewa - stawka.
+ * Wariant E. Allarda: 9 rozdań; zapowiedź dokładna + tyle, nadróbka -1, wpadka - cała zapowiedź; null udany +10, nieudany: liczba wziętych lew minus 10 (czyli od -9 do -1). Wygrana: ponad 30.
+ * 2+ os (wg autora): bez zakrytej ręki, każdy zapowiada, gra do uzgodnionej liczby punktów; ręce po co najmniej 7, w razie potrzeby dokładasz 9, 8...
+
+
+Euchre Solitaire (N. Bumppo)
+
+ * 24 karty (9-A). Atu: J atu najstarszy, drugi J tej samej barwy po nim. Bierzesz 5, następną odkrywasz na talii.
+ * Przyjmujesz jej kolor jako atu (karta zakryta na wierzch) albo nazywasz inny (karta na spód). Wychodzisz.
+ * Gdy ty wychodzisz, talia odkrywa karty, aż trafi do koloru albo na atu; gdy ona, gra wierzchnią.
+ * 3+ lewy: 1 pkt dla ciebie, mniej: 2 pkt dla talii. "Sam" (wszystkie 5): 4 pkt w jedną lub drugą stronę. Do 10.
+ * Talia się skończyła: pozostałe lewy twoje.

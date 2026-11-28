@@ -1,131 +1,29 @@
-TODO: czego w zbiorze grubo brakuje
-Przegląd 2026-11-27: zbiór porównany z klasyfikacją pagat (pagat.com/class, /number/best-2-player-games, /number/2_players, /invented) i z pamięcią. Wg kryteriów: max kombinowania, min zasad i losu, bez rachunków, bez dowolnych znaczeń kart.
-Każda gra: zasady albo projekt, symulator i strojenie, wpisy w _spis, zbior.py i README, w razie potrzeby karta pomocy, przebudowa PDF. "W skrócie" poniżej to szkic na szybko, do sprawdzenia.
+TODO
+Stan 2026-11-28. Poprzednia lista (paczki, czarna lista, pomijane) jest w historii gita.
 
 
 ==============================================
-PACZKA 1: z żoną i z 8-latkiem
---- sw: odrzucam
+URATOWAĆ: Brydż solo na talii znaczonej (gry/odrzucone/tt-solo-bridge-CUSTOM.txt)
 ==============================================
 
- * W stronę Hanabi (koop, ograniczona informacja). Nakład: średni.
-   W skrócie: trzymasz karty tyłem do siebie, widzisz tylko cudze. Razem układacie cztery kolory od asa do piątki, po kolei. Podpowiedź kosztuje żeton: wskazujesz komuś wszystkie jego karty jednego koloru albo jednej rangi. Zła karta zagrana to błąd; trzy błędy to koniec. Wynik: ile kart ułożyliście.
-   Szkic: dwie talie, 4 kolory ppasjanse
- (A×3, 2-4×2, 5×1). 2-4 os, 8 żetonów podpowiedzi, odrzucenie karty oddaje żeton. Symulator: konwencje podpowiedzi, dobór liczby żetonów i kart w ręce.
+Dlaczego odpadł (miary 3·5·3, miód -2):
+ * Zasady 5: dwie fazy licytacji z segregowaniem kart w trakcie, liczenie "lew wygrywających", kontra W (nieprzetestowana), wersja zaawansowana z kropkami.
+ * Rachunki: pełny zapis brydżowy (20/30/40, dograne, premie, wpadki z kontrą).
+ * Strategia tylko 3: przeciwnicy grają prostym algorytmem, ale licytacja to głównie liczenie, a nie decyzja.
+ * Dubel: Półbrydż solo (automa z kolumn) i Bridge for One (już odrzucony).
 
- * W stronę Coda (dedukcja). Nakład: mały.
-   W skrócie: każdy ma rząd zakrytych kart ułożonych rosnąco, czerwona przed czarną przy tej samej randze. W swojej turze dobierasz kartę i zgadujesz jedną cudzą: "to jest 7". Trafisz, karta się odkrywa i możesz zgadywać dalej. Pudło: odkrywasz swoją dobraną. Wygrywa ostatni z zakrytymi kartami.
-   Szkic: A-Q w dwóch barwach, 24 karty. 2-4 os. Kombinowanie z porządku i z tego, co już widać, bez rachunków.
+Co ma w sobie, czego nie ma nic innego:
+ * Pełny brydż: cztery ręce po 13, prawdziwy kontrakt i rozgrywka z dziadkiem.
+ * Widoczny rozkład (koszulki pokazują kolor): planowanie rozgrywki przy znanym rozkładzie, bez zgadywania. Dobre ćwiczenie przed prawdziwym brydżem.
 
+Cel: miary 2·3·4 (miód +3) albo lepiej. Musi wnosić coś ponad Półbrydż solo, inaczej zostaje w odrzuconych.
 
-==============================================
-PACZKA 2: grupa i dedukcja
---- sw: odrzucam
-==============================================
-
- * Sevens / Fan Tan (Parlament). Nakład: mały.
-   W skrócie: na stole rosną cztery rzędy kolorów od siódemek w obie strony. Dokładasz kartę obok istniejącej albo nową siódemkę; nie możesz, to pas i żeton do puli. Kto pierwszy pozbędzie się kart, bierze pulę. Sztuka: trzymać siódemkę i szóstkę, żeby blokować innych, i nie zablokować siebie.
-   Szkic: 3-7 os, 52k. Bez żetonów: punkty karne za pasy. Symulator: czy blokowanie daje przewagę nad losem rozdania.
-
- * Eleusis (indukcja). Nakład: mały, bez symulatora.
-   W skrócie: jeden gracz jest Naturą: zapisuje tajną regułę, jakie karty mogą iść po sobie (np. "na przemian czerwona i czarna"). Reszta dokłada karty do linii; Natura mówi tylko "tak" albo "nie", a złe karty idą obok, pod linię. Wygrywa, kto pierwszy pozbędzie się kart albo odgadnie regułę.
-   Szkic: 3-6 os, 52k lub dwie talie. Lista przykładowych reguł od łatwych do trudnych; punktacja Natury za regułę ani za łatwą, ani za trudną.
-
- * W stronę Sleuth (dedukcja). Nakład: średni.
-   W skrócie: jedna karta leży schowana, reszta rozdana. W turze pytasz kogoś o dwie cechy naraz, np. "ile masz czerwonych figur?", a on odpowiada liczbą. Notujesz i wykluczasz. Wygrywa, kto pierwszy poprawnie wskaże schowaną kartę; pomyłka wyklucza z gry.
-   Szkic: 3-4 os, zmniejszona talia (np. 4 kolory × 6 rang). Cechy: kolor, barwa, figura/blotka, parzysta/nieparzysta. Symulator: ile pytań do rozwiązania, czy start nie przesądza.
-
-
-==============================================
-PACZKA 3: pojedynki, układy, pasjanse
---- sw: wybieram...
-STAN 2026-11-28: zrobione Patroni (inne-patroni), Trzy rzędy (inne-trzy-rzedy), Russian Bank (solo-russian-bank, bez symulatora: tradycyjna), Cztery stosy (solo-cztery-stosy, pasjans koop), Beleaguered Castle i Black Hole (w solo-pasjanse-otwarte), Kamienice (inne-kamienice). Odpadły: Ocean's Eleven (los: brak ręki, jedyna decyzja to poddać się albo dobrać), Stand Off (nie ma go na pagat, opis był z pamięci, błędny), 6 nimmt na dwóch taliach (dużo losu, sztuczny porządek 104 kart). Zostaje: kolejne pasjanse koop we dwoje i wersje muminkowe (punkt 1 z _spec).
-==============================================
-
- * W stronę Hanamikoji (większość, dziel i wybieraj). Nakład: średni.
---- sw: dobre
-   W skrócie: siedem rang to siedmiu patronów, każdy ma od 2 do 5 kart. Raz na rundę każdy z was wykonuje cztery akcje: schowaj kartę na koniec, odrzuć dwie, pokaż trzy (wróg bierze jedną), pokaż dwie pary (wróg bierze parę). Patron idzie do tego, kto ma przy nim więcej kart. Wygrywasz czterema patronami albo połową ich wartości.
-   Szkic: 2 os, 21 kart z jednej talii (rangi 2-8, liczba kart wg rangi). Symulator: balans liczby rund i progu wygranej.
-
- * Russian Bank / Crapette (pasjans we dwoje). Nakład: mały do średniego.
---- sw: ok, ale dodaj kilka pasjansow we dwoje koop!!!
-   W skrócie: każdy ma swoją talię i stos, wspólne bazy i kolumny pośrodku. Na zmianę przekładacie karty jak w pasjansie: na bazy w górę w kolorze, na kolumny w dół na przemian kolorami, a także na stosy wroga. Kto pierwszy pozbędzie się kart, wygrywa. Przegapiony obowiązkowy ruch na bazę: wróg mówi "stop" i przejmuje turę.
-   Szkic: 2 os, 2×52k (różne rewersy). Przyciąć listę priorytetów ruchów do minimum.
-
- * Chinese Poker odkryty (podział ręki na układy). Nakład: mały.
---- sw: ok
-   W skrócie: dobierasz po karcie i od razu kładziesz ją odkrytą do jednego z trzech rzędów: przód 3 karty, środek 5, tył 5. Tył musi być silniejszy od środka, środek od przodu, inaczej przegrywasz rozdanie. Porównujecie się rząd po rzędzie z każdym. Widzisz cudze rzędy, więc wiesz, czego już nie dostaniesz.
-   Szkic: 2-4 os, 52k, POK. Do sprawdzenia: czy nie dubluje Frontu, ile w tym losu.
-
- * Pasjanse otwarte: Beleaguered Castle i Black Hole. Nakład: mały, dopisek do solo-pasjanse-otwarte.
---- sw: j/w: ok, ale chce tez kilka pasj 2-os koop!
-   W skrócie: Beleaguered Castle: asy na środku, reszta w ośmiu kolumnach odkrytych; przekładasz wierzchnie w dół bez względu na kolor, aż wszystko zejdzie na bazy. Black Hole: as pik w środku, reszta w wachlarzach po trzy; zdejmujesz wierzchnią kartę o jeden wyższą lub niższą od ostatniej w dziurze, aż zejdzie wszystko.
-   Szkic: solver jak w mj-pasjans.js, ile rozdań da się rozwiązać.
-
-
-==============================================
-DROBNE I DO PRZEJRZENIA
-==============================================
-
- * Licytacja jawna (dziś tylko GOPS, w ciemno), w stronę For Sale bez sumowania. Niski priorytet.
---- sw: dobre! priorytet wysoki!
-   W skrócie: na stole kilka posiadłości (karty odkryte). Licytujesz kartami z ręki wg starszeństwa, bez sumowania: kto pasuje, bierze najsłabszą, ostatni najlepszą. Potem drugi etap: sprzedajesz posiadłości w ciemno za wystawione karty.
-
- * W stronę 6 nimmt na dwóch taliach (5+ os).
---- sw: moze
-   W skrócie: wszyscy naraz kładą kartę zakrytą, potem odkrywają i dokładają po kolei od najniższej do czterech rzędów: każda karta idzie za najbliższą niższą. Szósta w rzędzie zabiera pięć poprzednich jako karne. Trzeba prostego porządku 104 kart bez liczenia (ranga, potem kolor, potem rewers?).
-
- * Écarté. W skrócie: 2 os, 32k, pięć kart na rękę, wymiana kart przed rozdaniem za zgodą przeciwnika, wygrywa trzy lewy z pięciu. Krótka lewowa; sprawdzić, czy wnosi coś ponad to, co już jest.
---- sw: mam opis gdzie indziej, wiec nie
-
- * Ocean's Eleven (pagat, best 2-player). W skrócie: jedenaście rąk pokerowych naraz przed graczami, dokładanie po karcie, każda ręka porównywana z naprzeciwległą. Porównać z Frontem.
---- sw: moze. jesli "best 2-player" to sprawdz.
-
- * Stand Off (pagat /invented). W skrócie: 2 os, zbierasz pięć kart jednego koloru, zanim zrobi to przeciwnik, wymieniając i podbierając ze wspólnych rzędów.
---- sw: moze
-
-
-==============================================
-ŚWIADOMIE POMIJANE (sprawdzone u pagat; przenieść do "Czego nie ma" w _spis?)
-==============================================
-
- * Wojna, Snap, Eights / Crazy Eights, Old Maid, Spoons, Go Fish: los albo refleks. Spit, Nerts: refleks.
- * Beating (Durak, Shithead): Durak już odradzany.
- * Adding i Commerce (Cribbage, 31, Scat, Twenty): rachunki.
- * Vying i Banking (poker na pieniądze, blackjack): jest All In i Front.
- * Briscola, Bisca: lewy bez dokładania do koloru, dużo losu. Spite and Malice: los.
- * Jass, Bela, Klaberjass: już odradzane (dużo zasad).
- * Tarok, Tarot: inna talia.
- * Memory (Pelmanism): pamięć, nie kombinowanie.
-
-
-==============================================
-CZARNA LISTA: kandydaci do odsiewu (2026-11-28; nic nie wyrzucone, decyzja sw)
-==============================================
-Miary los·zasady·strategia i miód (2 × strategia - los - zasady), jak w _spis. "Ratunek": co mogłoby uzasadnić zostawienie.
-
-Mocni kandydaci (miód -1 i niżej albo czysty dubel)
- * Pikieta 4·5·3 -3. Ok. 2/3 wyniku daje rozdanie (deklaracje), do tego pik, repik, rubikon. Ratunek: wymiana z talonu, ale jest też w Slim Tricks i Ginie.
- * Gridcannon 4·3·2 -3. Wynik zależy od kolejności talii, decyzji mało. Ratunek: ładny cel (królowie na obrzeżach).
- * Brydż solo (talia znaczona, CUSTOM) 3·5·3 -2. Długi algorytm bota. Dubel: Półbrydż na talii znaczonej i Bridge for One.
- * Oneonta Whist, Euchre Solitaire 4·2·2 -2. Talia gra na ślepo, mało do zrobienia. Gongor zostaje (0).
- * Area 52 4·2·2 -2. Wygrywa się ok. 13%, głównie los.
- * Bezik, Pinochle 3·4·3 -1. Meldunki i oczka; to samo lepiej robią Schnapsen i Tysiąc.
- * Kanasta 3·4·3 -1. Dużo reguł, stos odrzuconych to los. Sedno (rynek) jest w Remiku z rynkiem.
- * Duel 52 3·4·3 -1. Trzynaście mocy z wyjątkami. Bliżej założeń: Front, Rozkaz, Cuttle. Ratunek: trzy tory i zakryte karty, czyli blef.
- * Bridge for One 3·4·3 -1. Dubel: Brydż solo i Półbrydż solo.
- * Scoundrel 4·1·2 -1. Los dobierania. Ratunek: jedna strona, z 8-latkiem i z żoną.
-
-Słabsi kandydaci (miód 0-1 albo częściowy dubel)
- * 66: wariant Schnapsena, wystarczy jedno zdanie w jego pliku.
- * Wizard: Oh Hell z jokerami, więcej losu.
- * Baker's Game, Eight Off: warianty FreeCella, już w jednym pliku; zostawić jako wiersz, wyrzucić ze spisu.
- * For Northwood!: dubel The Emissary (Zielnik i tak łączy oba).
- * 500 3·4·4 +1: licytacja i talon jak w półbrydżu, do tego joker, misera i tabela punktów. Ratunek: 5 os z wołaniem partnera.
- * Tysiąc 2·5·4 +1: dużo zasad (meldunki, musiki, bomba). Ratunek: tradycja i rodzina, mocny wygrywa 92%, więc losu mało.
- * Skat 3·5·5 +2: w pełnej wersji mnożniki i oczka. Ratunek: najlepsza gra na trzy osoby, jest wersja odchudzona.
- * 358, Skat oficerski, Kasyno, Peasant's Revolt, Cuttle, Mahjong karciany, Gongor: wszystkie 0, nic wyjątkowego. Kasyno: zostają Scopa i Scopone.
- * Conquian +1: dubel Gina. Kierki, Oh Hell, Big Two, Skitgubbe, Card Capture: +1.
- * MiniBridge 0 i Spades 0: ratunek: most do brydża i gra we czwórkę z kolegami.
-
-Sam miodek (miód +5 i wyżej): Machiavelli +7; Slim Tricks, Draft 16, Rozkaz, FreeCell +6; Półbrydż kompetytywny, Ninety-Nine, German Whist, Open Whist, Cross Purposes +5.
+Kroki:
+ 1. Licytacja w jednym kroku: obejrzyj swoją rękę i rozkład N, E, W (koszulki), wybierz kontrakt. Bez faz i bez odzywek przeciwników. Ewentualnie jedna reguła "przeciwnik kontruje, gdy ma 5+ atu".
+ 2. Bez liczenia lew wygrywających: wysokość kontraktu wybierasz sam, z widocznego rozkładu.
+ 3. Zapis prosty jako jedyny (6 rozdań, punkt za zalicytowaną lewę, wpadka dla przeciwnika). Pełny zapis brydżowy usunąć.
+ 4. Algorytm przeciwników ujednolicić z automą Półbrydża (chce / nie chce, sekcja 2 tt-polbrydz) albo zostawić obecny (kolor najdłuższy na obu rękach, karta najbliżej środka), zależnie od tego, który daje więcej decyzji.
+ 5. Wersja z kropkami (wysokie karty) albo jako jedyna, albo usunąć. Nie dwie wersje.
+ 6. Symulator (na engine.js i solo.js): mocny gracz (rollouty) i prosty; rozrzut wyników; czy wybór kontraktu ma znaczenie; porównanie z Półbrydżem solo na tych samych rozdaniach.
+ 7. Progi wygranej z symulatora (np. suma z 6 rozdań).
+ 8. Jeśli się uda: z powrotem do gry/wybrane/, wpisy w zbior.py (G, MIARY, POD), _spis (z sekcji R do C), README, karta pomocy (algorytm przeciwników), przebudowa PDF. Teorię brydża solo (info/) przejrzeć: wrócić do PDF albo zostawić.

@@ -1,0 +1,73 @@
+PRZYJĘCIE W OGRODZIE
+Muminki, talia z roślinami. Koop 2 os, ok. 15 min, trzy przyjęcia coraz trudniejsze. Ogród 3x3, a dookoła dwunastu gości. Na podst. Gridcannon (solo-gridcannon.txt); tu ręce po dwie karty na zmianę, rośliny liczą się podwójnie, a zadowolony gość pomaga. Klimat z "W Dolinie Muminków" (Kapelusz Czarodzieja): wielkie przyjęcie w sierpniu. Sprawdzone symulatorem, nie przy stole.
+
+W skrócie: w ogrodzie Mamusi jest dziewięć rabat. Wokół stają goście i patrzą na kwiaty. Kładziecie kwiaty na rabaty. Gdy rząd przed gościem jest dość piękny, gość jest zachwycony i idzie do stołu. Zachwyćcie wszystkich dwunastu, zanim skończą się kwiaty.
+
+
+Karty
+
+ * Talia z roślinami, z jokerami: 54 karty.
+ * Kwiaty: 2-10. Rośliny na blotkach (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣) są najpiękniejsze: liczą się podwójnie.
+ * Goście: figury.
+   TATUŚ (J) zachwyca się każdym kwiatem: liczą się wszystkie. Potrzebuje 11.
+   PANNA MIGOTKA (Q) lubi kwiaty w swojej barwie (czerwone albo czarne). Potrzebuje 12.
+   MUMINEK (K) lubi kwiaty swojego koloru. Potrzebuje 13.
+ * Pomocnicy: asy (Mała Mi) i jokery (Włóczykij, Ryjek). Odkładasz je przed siebie i używasz w dowolnej chwili, każdego raz:
+   MAŁA MI (A) wyrywa całą rabatę: wszystkie karty z jednego pola pod spód talii.
+   WŁÓCZYKIJ i RYJEK (jokery) przesadzają: wierzchnią kartę jednego pola przenieś na inne, gdzie wolno ją położyć.
+ * Zachwycony gość też pomaga: odwróć go i użyj raz, jak Małej Mi albo jak jokera (wybierasz).
+
+Przygotowanie
+
+ * Wyłóż 3x3 kwiatów 2-10. Figury, asy i jokery, które wyjdą po drodze, odłóż na bok i dobieraj dalej.
+ * Odłożone figury ustaw wokół ogrodu, obok kwiatu najbardziej podobnego: najwyższego w tym samym kolorze; w braku najwyższego tej samej barwy; w braku najwyższego w ogóle. Remis albo róg: wybierasz. Każde pole brzegowe ma obok siebie jedno miejsce (narożne dwa), razem 12.
+ * Każde z was bierze 2 karty na rękę (zakryte). Figury, asy i jokery z dobierania od razu idą na swoje miejsce.
+
+Tura (na zmianę)
+
+ 1. Zagraj jedną kartę z ręki: kwiat połóż na polu, na którym leży kwiat równy albo niższy (dowolnego koloru).
+ 2. ZACHWYT: jeśli kładziesz na pole brzegowe, a na drugim końcu tego rzędu albo kolumny stoi gość, patrzy on na dwa kwiaty pomiędzy (środkowy i ten przy nim). Suma tych, które lubi, co najmniej tyle, ile potrzebuje: gość zachwycony. Odwróć go; jego miejsce zostaje zajęte.
+ 3. Dobierz jedną kartę.
+ * Nie możesz położyć żadnej karty: użyj pomocnika albo jedna karta z ręki idzie do najbardziej podobnego gościa jako jego humor (najniższy w kolorze, potem w barwie): dodaje mu tyle, ile potrzebuje. Gość potrzebuje ponad 20 i nie macie pomocnika: przyjęcie się nie udało.
+ * Wszyscy zachwyceni: wygrana. Talia pusta, a ktoś jeszcze czeka: przegrana.
+
+Rozmowa
+
+ * O ogrodzie i gościach mówcie dowolnie. O ręce nie: ani rang, ani kolorów. Wolno powiedzieć jedno: "zostaw mi to pole".
+
+
+Trzy przyjęcia
+
+Przyjęcie 1. Sierpniowy wieczór
+
+Lato się kończyło, a Mamusia postanowiła, że trzeba to uczcić. W ogrodzie rozwieszono lampiony, na stołach stały konfitury i naleśniki, a każdy, kto przyszedł, przynosił kwiaty. Panna Migotka powiedziała, że dziś podobają jej się wszystkie.
+Migotka lubi każdy kwiat (jak Tatuś). Ok. 2 na 3 przyjęć się udaje.
+
+Przyjęcie 2. Goście z całej Doliny
+
+Przyszli wszyscy: Paszczak z zielnikiem, Hemul w sukni po ciotce, Ryjek w nowym kapeluszu, i dwoje małych z walizką, w której było coś czerwonego i świecącego. Każdy chciał, żeby było pięknie po jego myśli.
+Zasady pełne. Mniej więcej co drugie się udaje.
+
+Przyjęcie 3. Czarodziej
+
+O północy przyleciał na czarnej panterze Czarodziej, który przez całe lato szukał swojego rubinu. Usiadł przy stole i powiedział, że każdy może sobie czegoś życzyć. Tylko zachwyceni goście nie byli już skorzy do pomocy, bo bawili się zbyt dobrze.
+Zachwyceni goście nie pomagają. Ok. 2 na 5.
+
+Epilog
+
+Jeśli udało się trzecie przyjęcie: Czarodziej życzył sobie dla siebie rubinu, który był tak piękny jak ten z walizki, a rano ogród Mamusi kwitł bardziej niż kiedykolwiek. Lato się skończyło, ale nikt nie był smutny.
+
+
+Podpowiedzi
+
+ * Rośliny to dwa kwiaty w jednym: trzymaj je na Muminka, który lubi tylko swój kolor.
+ * Pola niskie są cenne: wysoki kwiat zamyka pole dla wszystkiego niższego.
+ * Środek patrzy we wszystkie strony: dobry kwiat na środku pracuje dla czterech gości.
+ * Pomocników trzymajcie na chwilę, gdy humor gościa rośnie. Zachwycony gość to nowy pomocnik.
+
+
+Skąd te liczby (sim/ratunek.js gridcannon z opcjami mum, two, pl, rk; mocny sprawdza ruchy rolloutami)
+
+ * Przyjęcia po kolei: 67, 51, 44%. Gracz zachłanny (najlepsze pole na oko): 0-1%.
+ * Bez podwójnych roślin: 20%. Bez pomocy zachwyconych: 44%. Ręka 1 na osobę: 46%, ręka 3: 33%.
+ * Wszystkie kwiaty liczą się każdemu: 99% (za łatwo).

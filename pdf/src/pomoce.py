@@ -34,13 +34,6 @@ card('The Emissary', ul(
     '♠ zamień władcę z władcą nieodwiedzonego królestwa.',
     '♦ dobierz 2, odrzuć 2.',
     'Zdobyty władca: moc swojego koloru, raz na grę.')),
-card('For Northwood!: moce', ul(
-    'J♠ dobierz do 8.   Q♠ po jednej z talii, odrzuconych i wygranych.   K♠ najwyższą z ręki do wygranych.',
-    'J♥ odrzuć wszystkie atu.   Q♥ wierzch wygranych na talię.   K♥ odrzuć dwie o sumie 9.',
-    'J♦ dobierz 2, odrzuć 2.   Q♦ obejrzyj 3 z talii, możesz przetasować.   K♦ nazwij kolor, dobierz 2, odrzuć ten kolor.',
-    'J♣ zamień władcę po tej samej stronie rzędu.   Q♣ moc obecnego władcy.   K♣ karta z ręki za wierzch talii.',
-    'Jeden sojusznik przed rozmową, każdy raz na wizytę. Moc wykonalna = obowiązkowa.',
-    'Cele 0-7 od lewej. Trafiony: władca przyjazny (raz zastępuje sojusznika). Na końcu trzy gwiazdki (dziesiątki) widoczne: wygrana.')),
 card('Regicide: tura', ul(
     '1. Zagraj kartę albo zestaw (albo pas). 2. Moc koloru. 3. Obrażenia = suma. 4. Wróg żyje: odrzuć karty warte co najmniej jego atak.',
     '♥ leczenie: X odrzuconych pod karczmę.   ♦ dobieranie: razem X kart, po kolei.   ♣ obrażenia ×2.   ♠ tarcza: atak wroga -X na stałe.',
@@ -103,27 +96,12 @@ card('Mahjong karciany: układy', ul(
     'Trójka: 3 takie same (ranga i barwa). Sekwens: 3 kolejne liczby A-9 jednej barwy. 10 J Q K: smoki, tylko trójki.',
     'Wygrana: 14 kart = 4 układy + para.',
     'Odrzuconą porywa: do wygranej i do trójki każdy, do sekwensu tylko następny. Pierwszeństwo: wygrana, trójka, sekwens.')),
-card('Pikieta: deklaracje', ul(
-    'Starszy pierwszy, tylko najlepsze w kategorii: dobre / niedobre / równe.',
-    'Kolor: tyle, ile kart w najdłuższym. Sekwens: 3 - 3, 4 - 4, 5 - 15, 6 - 16, 7 - 17, 8 - 18. Grupa (od 10): trójka 3, czwórka 14.',
-    'Kto wygra kategorię, liczy też pozostałe sekwensy albo grupy. Bez figur: 10.',
-    'Lewy: 1 za wyjście, 1 za wzięcie z cudzego, 1 ostatnia; więcej lew 10, wszystkie 40.')),
 card('Meldunki: Tysiąc, Schnapsen, 66', ul(
     'Oczka: A 11, 10 10, K 4, Q 3, J 2, 9 0. Razem 120.',
     'Tysiąc: meldunek K+Q ♠ 40, ♣ 60, ♦ 80, ♥ 100 (bez oczek: 3, 4, 5, 7). Tylko wychodząc, mając wziętą lewę, nie w 1. lewie. Kolor meldunku staje się atu.',
     'Tysiąc bez oczek: liczą się A i 10, po 1.',
     'Schnapsen i 66: para K+Q 20, w atu 40, przy wyjściu; liczy się po wziętej lewie. J atu wymienia odkryte atu. Cel 66.',
     'Schnapsen, rozdanie: doszedłeś 1; przeciwnik poniżej 33: 2; bez lewy: 3. Do 7.')),
-card('Meldunki: Bezik i Pinochle', tb(
-    ('Meldunek', 'Bezik (64)', 'Pinochle (48)'),
-    ('para K+Q (w atu)', '20 (40)', '20 (40)'),
-    ('ciąg atu A 10 K Q J', '250', '150'),
-    ('Q♠ + J♦ (bezik, pinochle)', '40', '40'),
-    ('podwójny Q♠ J♦', '500', '300'),
-    ('4 A / 4 K / 4 Q / 4 J', '100 / 80 / 60 / 40', '100 / 80 / 60 / 40'),
-    ('najniższe atu (wymiana)', '7: 10', '9: 10'),
-    ('oczka w lewach', 'A i 10 po 10', 'A 11, 10 10, K 4, Q 3, J 2'),
-    ('ostatnia lewa; gra do', '10; 1000', '10; 1200')) + ul('Meldunek po wziętej lewie, jeden naraz. Karty meldunku leżą odkryte i dalej grają.')),
 card('Układy pokerowe: Big Two i Front', ul(
     'Big Two: 2 najstarsza, potem A K ... 3; kolory przy remisie: ♠ > ♥ > ♣ > ♦.',
     'Big Two: pojedyncza, para, trójka, piątka. Piątki rosnąco: strit, kolor, full, czwórka + karta, poker. Bije ten sam rodzaj, wyżej.',
@@ -152,7 +130,7 @@ card('Kolory: kolejność i role', tb(
 card('Starszeństwa i wartości', tb(
     ('Gry', 'Od najwyższej / wartości'),
     ('Zwykle', 'A K Q J 10 ... 2'),
-    ('Tysiąc, Schnapsen, 66, Bezik, Pinochle, skat', 'A 10 K Q J 9 8 7 (10 pod asem)'),
+    ('Tysiąc, Schnapsen, 66, skat', 'A 10 K Q J 9 8 7 (10 pod asem)'),
     ('Skat', 'najpierw walety ♣ ♠ ♥ ♦; null: A K Q J 10 9 8 7'),
     ('500', 'joker, prawy walet, lewy walet, A K Q 10 ...'),
     ('Big Two', '2 A K ... 4 3'),
@@ -168,6 +146,7 @@ card('Starszeństwa i wartości', tb(
 card('Scoundrel', ul(
     'Trefle i piki potwory (A 14), karo 2-10 broń, kier 2-10 mikstury. Życie 20.',
     'Pokój: dołóż do 4 kart; wolno pominąć (nie dwa razy z rzędu). Weź trzy, czwarta zostaje.',
+    'Plecak: jedna broń albo mikstura na później (to jedna z trzech kart); wyjmujesz raz na pokój, poza trzema.',
     'Broń: stara precz. Mikstura: +wartość, jedna na turę. Potwór gołymi rękami: cała wartość; bronią: różnica, a broń odtąd tylko na niższe.'), half=True),
 ]
 # pakowanie: polowki parami w jedno pole

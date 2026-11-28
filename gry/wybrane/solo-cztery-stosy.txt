@@ -1,5 +1,6 @@
 CZTERY STOSY
 Koop 2-4 os, też solo, talia 52, ok. 15 min. Pasjans we dwoje (i więcej) z zakrytymi rękami: o kartach nie wolno mówić. W stronę The Game (Steffen Benndorf); na zwykłej talii z cofką o rangę: pomysł własny, sprawdzony symulatorem, nie przy stole.
+Wersja tematyczna (Muminki, koop 2 os, kampania): Listopad, coop-klimat-muminki-listopad.txt
 
 W skrócie: wszyscy razem musicie położyć całą talię na cztery stosy: dwa rosną, dwa maleją. Każdy widzi tylko swoje karty i nie może powiedzieć, co ma. Wolno najwyżej uprzedzić: "tego stosu nie ruszajcie".
 

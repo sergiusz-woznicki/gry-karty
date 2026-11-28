@@ -24,6 +24,13 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  pogranicze.js  Pogranicze (deckbuilder na mapie)   front.js  Front (uklady pokerowe na flagach)
  mahjong.js  Mahjong karciany (kompet, solo i koop z wiatrami)   mj-pasjans.js  Mahjong pasjans (solver)
  rozkaz2v2.js  Rozkaz 2 na 2     gabinet2.js  Gabinet snów, gracz planujący i oko
+ ratunek.js  Scoundrel, Area 52, Gridcannon: próby ratunku; też Przyjęcie w ogrodzie (gridcannon z opcjami mum)
+ powodz.js   Powódź (Russian Bank)   park.js     Noc świętojańska (Front)
+ pamietnik.js  Pamiętniki Tatusia (Peasant's Revolt)   listopad.js  Listopad (Cztery stosy)
+ wyprawa.js  Wyprawa do obserwatorium (Scoundrel)   goscie.js  Zimowi goście (Area 52)
+ perly.js  Korale Mamusi (Black Hole, solver)
+ pary.js     Pary do tańca (Mahjong pasjans, solver)   buka.js  Buka (Lonely Hearts)
+ przepowiednie.js  Przepowiednie (Ninety-Nine, All In)   porzadki.js  Beleaguered Castle we dwoje (porzucony)
  sasiedzi.js Sąsiedzi                rozkaz.js   Rozkaz
  kapelusz.js Kapelusz Czarodzieja    kometa.js   Kometa
  list.js     List w butelce (czyta plik gry)   melodia.js  Melodia Włóczykija

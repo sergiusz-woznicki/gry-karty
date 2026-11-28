@@ -1,8 +1,9 @@
-Pasjanse otwarte: FreeCell, Baker's Game, Eight Off, Bisley, Beleaguered Castle, Black Hole
+Pasjanse otwarte: FreeCell, Bisley, Beleaguered Castle, Black Hole
 Solo, talia 52. Wszystko leży na widoku: cały los w tasowaniu, reszta to ty. Bez żadnych ukrytych kart.
 Wg artykułów w Wikipedii.
+Wersja tematyczna Black Hole (Muminki, koop 2 os): Korale Mamusi, coop-klimat-muminki-perly.txt
 
-W skrócie: sześć pasjansów, w których wszystkie karty leżą odkryte od początku. Przekładasz na wolne pola i kolumny, aż wszystko zejdzie na bazy. Liczy się plan.
+W skrócie: cztery pasjanse, w których wszystkie karty leżą odkryte od początku. Przekładasz na wolne pola i kolumny, aż wszystko zejdzie na bazy. Liczy się plan.
 
 
 FreeCell
@@ -10,14 +11,7 @@ FreeCell
  * 8 kolumn: cztery po 7 kart, cztery po 6, odkryte. 4 wolne pola (po jednej karcie), 4 bazy od asa do króla w kolorze.
  * Układ w dół, kolory czerwony-czarny na przemian. Przenosisz jedną kartę (wierzch kolumny lub z wolnego pola) na kolumnę, wolne pole, bazę lub pustą kolumnę. Kilka kart naraz (poprawny ciąg) wolno przenieść tylko tyle, ile dałoby się po jednej przez wolne pola i puste kolumny: (liczba wolnych pól + 1), razy 2 za każdą pustą kolumnę. Np. 2 wolne pola, 1 pusta kolumna: 6 kart; na samą pustą kolumnę liczysz ją bez tej kolumny.
  * Wygrana: wszystko na bazach. Prawie każde rozdanie da się rozwiązać.
-
-Baker's Game
-
- * Jak FreeCell, ale w dół tym samym kolorem. Trudniejszy: rozwiązywalne ok. 74% rozdań (10 mln rozdań komputerem). Ostrzej: na pustą kolumnę tylko król.
-
-Eight Off
-
- * 8 kolumn po 6, 4 karty od razu na wolnych polach, których jest 8. W dół tym samym kolorem, na pustą kolumnę tylko król. Łagodniejszy wstęp.
+ * Odmiany: Baker's Game, w dół tym samym kolorem (rozwiązywalne ok. 74%; ostrzej: na pustą kolumnę tylko król). Eight Off: 8 kolumn po 6, 4 karty od razu na 8 wolnych polach, w dół tym samym kolorem, na pustą kolumnę tylko król.
 
 Bisley
 

@@ -1,0 +1,104 @@
+WYPRAWA DO OBSERWATORIUM
+Muminki, talia z roślinami. Koop 2 os, ok. 15 min za etap, kampania: sześć etapów. Przechodzenie miejsc po cztery karty. Na podst. Scoundrela (solo-scoundrel.txt), z plecakiem; tu dwie osoby na zmianę, każda ze swoimi siłami, i przyjaciele zamiast potworów na figurach. Klimat z "Komety nad Doliną". Sprawdzone symulatorem, nie przy stole.
+
+W skrócie: Ryjek i Włóczykij idą w Samotne Góry do obserwatorium, żeby się dowiedzieć, kiedy uderzy kometa. Po drodze czekają zagrożenia, sposoby na nie i konfitury Mamusi. Idziecie na zmianę: każde rozpatruje trzy karty z miejsca, a czwarta zostaje dla drugiej osoby. Co jej zostawisz?
+
+
+Karty
+
+ * Talia z roślinami, 40 kart; reszta do pudełka:
+   ZAGROŻENIA: ♣ ♠ 2-10 (18).
+   SPOSOBY: ♦ 2-10 (9): kij, lina, latarka, pomysł Ryjka...
+   KONFITURY: ♥ 2-10 (9).
+   PRZYJACIELE: J♠ Q♠ K♠ A♠ (4), jeśli etap ich nie wyklucza.
+ * Jokery to wy: jeden bierze Ryjka, drugi Włóczykija. Połóż przed sobą.
+ * Rośliny na blotkach to droga, którą idziecie; w zasadach nic nie znaczą.
+
+Przygotowanie
+
+ * Talia wg etapu, potasowana, zakryta.
+ * Każde ma SIŁY wg etapu (zapałki albo kreski). Siły nie rosną ponad początkowe.
+ * Plecak Ryjka: miejsce na jedną kartę, wspólny.
+
+Miejsce (na zmianę, zaczyna Ryjek)
+
+ * Dołóż odkryte karty z talii, aż leżą cztery (z tą, która została).
+ * Możesz ominąć miejsce: cztery karty pod spód talii, kolej drugiej osoby. Nie dwa razy z rzędu.
+ * Inaczej rozpatrz trzy z czterech, po kolei. Czwarta zostaje dla drugiej osoby. Talia pusta: rozpatrz wszystkie.
+   SPOSÓB: bierzesz go, twój stary odpada. Każde ma swój.
+   KONFITURA: +wartość tobie albo drugiej osobie (nie ponad początkowe siły). Działa jedna na miejsce; druga przepada.
+   ZAGROŻENIE gołymi rękami: tracisz całą wartość. Sposobem: tracisz różnicę (zagrożenie 7, sposób 5: tracisz 2), a zagrożenie zostaje na sposobie. Następne pokonasz tym sposobem tylko wtedy, gdy jest równe albo niższe od ostatniego.
+   PRZYJACIEL: bierzesz go przed siebie. Jego moc działa raz, kiedy chcesz.
+ * PLECAK: sposób albo konfiturę możesz zamiast użyć schować do plecaka (to też jedna z trzech kart). W plecaku najwyżej jedna. Wyjąć może każde z was, raz na miejsce, poza trzema kartami.
+ * Siły kogokolwiek spadły do zera: etap przegrany. Talia przejdziona: etap wygrany.
+
+Przyjaciele
+
+ * MUMINEK (K) staje przed tobą: jedno zagrożenie bez strat.
+ * PANNA MIGOTKA (Q) ma koszyk: jedna konfitura działa na was oboje.
+ * TATUŚ (J) zna lepszy sposób: twój sposób zapomina ostatnie zagrożenie (znów weźmie każde).
+ * MAŁA MI (A) gryzie: jedno zagrożenie gołymi rękami, tracisz połowę (w dół).
+
+Wy
+
+ * RYJEK nosi plecak (zasada wyżej).
+ * WŁÓCZYKIJ zna skróty: raz w etapie jedno z was może ominąć miejsce, choćby drugi raz z rzędu.
+
+Rozmowa
+
+ * Wszystko leży odkryte, więc mówcie, ile chcecie. Ale decyduje ten, czyja kolej: twoje siły, twój sposób, twoje trzy karty.
+
+
+Kampania: kometa leci
+
+ * Etapy po kolei. Przegrany etap powtórzcie raz, potem idźcie dalej. Wynik: ile etapów wygranych. 3 doszliście do gór. 4 obserwatorium widać. 5 wiecie, kiedy uderzy. 6 zdążyliście do domu.
+
+Etap 1. Tratwa
+
+Wszystko w Dolinie zrobiło się szare, a na niebie pojawiła się gwiazda z ogonem. Muminek i Ryjek zbudowali tratwę, żeby popłynąć do obserwatorium w Samotnych Górach i zapytać profesorów, co to jest. Mamusia spakowała im kanapki i słoik konfitur.
+Siły 5. Przyjaciele: cztery.
+
+Etap 2. Włóczykij
+
+Nad rzeką stał namiot, a przed nim siedział ktoś w zielonym kapeluszu i grał na harmonijce. Włóczykij nie pytał, dokąd idą. Zwinął namiot i poszedł z nimi. Opowiadał o kometach tak spokojnie, że Ryjek bał się dwa razy bardziej.
+Siły 4. Przyjaciele: cztery.
+
+Etap 3. Samotne Góry
+
+Góry były wysokie i puste. Nad przepaścią krążył orzeł, a Ryjek znalazł w szczelinie fioletowy kamień i nie chciał go zostawić. Siły się kończyły, ale w plecaku było jeszcze miejsce.
+Siły 2, ale konfitury do 4. Przyjaciele: cztery.
+
+Etap 4. Panna Migotka
+
+W dolinie po drugiej stronie gór trujący krzak oplótł dziewczynkę z grzywką. Muminek odciął gałęzie scyzorykiem i uratował ją. To była Panna Migotka; podarowała mu swoją złotą bransoletkę, a jej brat narzekał na wszystko.
+Siły 3. Przyjaciele: cztery.
+
+Etap 5. Morze bez wody
+
+Kometa była coraz bliżej i coraz goręcej. Morze wyschło. Przeszli po dnie na szczudłach, między wrakami i ośmiornicą, która została w kałuży. Przyjaciele zostali w tyle.
+Siły 4. Bez przyjaciół.
+
+Etap 6. Kometa
+
+Obserwatorium było puste, a profesor powiedział tylko: w piątek, o 8.42 wieczorem. Wracali biegiem przez całą Dolinę. Mamusia czekała w jaskini z kocami. Kiedy kometa przeleciała, ogień zgasł, a jej ogon tylko musnął ziemię.
+Siły 2. Przyjaciele: cztery.
+
+Epilog
+
+Jeśli wygraliście szósty etap: rano wszyscy wyszli z jaskini, a Dolina była na swoim miejscu. Morze wróciło, trawa znów była zielona, a Panna Migotka miała w grzywce popiół z komety. Muminek wiedział już, że kiedy jest naprawdę groźnie, najlepiej być razem.
+W każdym innym wypadku: zdążyliście do jaskini, ale nie wszyscy. Spróbujcie od etapu, który się nie udał.
+
+
+Podpowiedzi
+
+ * Czwarta karta to prezent albo kłopot dla drugiej osoby. Zostaw jej konfiturę, gdy ma mało sił, albo sposób, gdy jej się stępił.
+ * Duży sposób oszczędzaj na duże zagrożenia; małe bierz gołymi rękami, póki macie siły.
+ * Plecak to plan na dwa miejsca naprzód: konfitura na chwilę, gdy obojgu zabraknie sił.
+ * Migotka z dużą konfiturą to dwie konfitury. Muminka trzymaj na dziesiątkę.
+
+
+Skąd te liczby (sim/wyprawa.js; mocny sprawdza warianty rolloutami, prosty bierze najlepszy wynik miejsca na oko)
+
+ * Etapy po kolei (mocny): 96, 88, 84, 75, 60, 47%.
+ * Prosty: etap 1 47%, etap 4 21%. Bez przyjaciół i bez skrótu Włóczykija przy sile 4: 47% (z nimi: 88%).
+ * Odrzucone: wszystkie czarne figury jako przyjaciele (8: za łatwo), siły jak w Scoundrelu (zagrożeń jest o połowę mniej, bo figury to przyjaciele).

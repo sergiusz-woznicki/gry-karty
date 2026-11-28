@@ -1,6 +1,7 @@
 Lonely Hearts (Patrick Rael, 2022)
 Solo, talia 52 (as najwyższy), 15-20 min. Lewowa: Kierki przeciw botowi z piramidy kart.
 Wg https://boardgamegeek.com/thread/2944079. Progi wygranej: moje, z symulatora (autor gra na rekord).
+Wersja tematyczna (Muminki, koop 2 os, kampania): Buka, coop-klimat-muminki-buka.txt
 
 W skrócie: bierz lewy czyste, a kiery i damę pik zostaw botowi. Wychodzisz zawsze ty, bot dokłada trzy karty - po jednej za trzech przeciwników.
 

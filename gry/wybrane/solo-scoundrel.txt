@@ -1,8 +1,9 @@
 Scoundrel (Z. Gage, K. Bieg)
-Solo, talia 44 (bez jokerów, czerwonych figur i czerwonych asów), 10 min. Klimat lochu. Sporo losu: dla żony lub 8-latka, nie dla wymagających.
+Solo, talia 44 (bez jokerów, czerwonych figur i czerwonych asów), 10 min. Klimat lochu. Z jedną zmianą (plecak, pomysł własny) los przestaje rządzić: liczy się, co odkładasz na później.
 Wg https://rulespal.com/scoundrel/rulebook
+Wersja tematyczna (Muminki, koop 2 os, kampania): Wyprawa do obserwatorium, coop-klimat-muminki-wyprawa.txt
 
-W skrócie: przechodzisz loch pokojami po cztery karty: potwory, broń, mikstury. Broń tępi się z każdym zabitym, życie 20. Proste decyzje, dużo losu.
+W skrócie: przechodzisz loch pokojami po cztery karty: potwory, broń, mikstury. Broń tępi się z każdym zabitym, życie 20. Plecak na jedną broń albo miksturę pozwala planować kilka pokojów naprzód.
 
 
  * Trefle i piki: potwory (A 14, K 13 ...). Karo 2-10: broń. Kier 2-10: mikstury. Życie 20.
@@ -11,8 +12,17 @@ W skrócie: przechodzisz loch pokojami po cztery karty: potwory, broń, mikstury
    Broń: bierzesz, stara wraz z zabitymi na niej odpada.
    Mikstura: +wartość, do 20; działa jedna na pokój, druga w tym samym pokoju przepada bez działania.
    Potwór: gołymi rękami (tracisz całą jego wartość) albo bronią: tracisz różnicę; potwór leży na broni i następny na niej musi być równy albo niższy niż ten ostatni.
+ * PLECAK [P]: broń albo miksturę możesz zamiast użyć schować do plecaka (to też jedna z trzech kart pokoju). W plecaku leży najwyżej jedna karta. Wyjmujesz ją kiedy chcesz, raz na pokój, i nie liczy się do trzech: broń zakładasz (stara odpada), miksturę pijesz (jak zwykle: jedna działająca na pokój).
  * Talia przejdziona: wygrana, wynik = życie (albo życie + ostatnia mikstura, gdy masz 20). Zero: przegrana.
+
+Bez plecaka: oryginał, dużo losu (mocny wygrywa 6-8%).
 
 Inne tryby: koop - wspólnie decydujecie; kompet - kolejno przez tę samą talię (kto dalej).
 
-Podpowiedzi: pierwszą broń bierz wcześnie na słabe potwory; mikstur nie marnuj, gdy masz 20; pomijaj pokój z dwoma dużymi potworami.
+Podpowiedzi: pierwszą broń bierz wcześnie na słabe potwory; mikstur nie marnuj, gdy masz 20; pomijaj pokój z dwoma dużymi potworami; dużą broń przy świeżej, a mocną miksturę przy pełnym życiu chowaj do plecaka.
+
+
+Skąd te liczby (sim/ratunek.js scoundrel; mocny sprawdza ruchy rolloutami, prosty bierze najlepszy wynik pokoju)
+
+ * Oryginał: mocny wygrywa 6-8%, prosty 0%. Z plecakiem: mocny 27-32%, prosty 1-3%. Wygrana rzadka, ale zależy od gry.
+ * Odrzucone: podgląd następnego pokoju (mocny 6%, nic nie daje bez plecaka; z plecakiem 20-24%), pokój 5 kart, życie 25 (z plecakiem 29%: nic nie zmienia).

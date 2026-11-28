@@ -45,7 +45,7 @@ Solo i koop (pomysł, sprawdzony)
  * 8 rozdań, suma punktów: brąz 1200, srebro 1800, złoto 2300.
  * Koop 2 os: jeden rozgrywa, drugi prowadzi dziadka; naradzacie się przy wyborze kontraktu, potem bez słów. Na zmianę. Progi niższe: brąz 1100, srebro 1700, złoto 2100.
 
-Dalej: z kolegami po kilku wieczorach zwykła licytacja. Solo z licytacją: tt-solo-bridge-CUSTOM.txt, boty bez znaczonej talii: tt-bridge-for-one.txt.
+Dalej: z kolegami po kilku wieczorach zwykła licytacja. Solo z licytacją: półbrydż z automą (tt-polbrydz.txt, sekcja 2).
 
 Skąd te liczby (sim/reszta.js)
 

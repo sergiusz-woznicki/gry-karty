@@ -1,12 +1,13 @@
 Area 52 (Wil Su, z Isaludo)
-Solo, talia 52, 15 min. Klimat: obcy atakują, obrońcy oddają. Nie lewowa.
+Solo, talia 52, 15 min. Klimat: obcy atakują, obrońcy oddają. Nie lewowa. Z jedną zmianą (kolejność obcych wybierasz sam, pomysł własny).
 Wg https://rulespal.com/area-52/rulebook
+Wersja tematyczna (Muminki, koop 2 os, kampania): Zimowi goście, coop-klimat-muminki-goscie.txt
 
 W skrócie: obcy (czerwone) przychodzą po trzech, czarni obrońcy ich odpierają: parą o dokładnej sumie, wyższą kartą albo ofiarą. Rachunek małych sum, dwie fale.
 
 
  * Czarne karty (26) to twoi obrońcy: zakryta talia, 6 odkrytych na stole. Czerwone to obcy: zakryta talia. A 1, J 11, Q 12, K 13.
- * Tura: odkryj trzech obcych w kolejności. Każdego po kolei załatw jednym z trzech sposobów:
+ * Tura: odkryj trzech obcych naraz. [P] Kolejność wybierasz sam: każdego załatw jednym z trzech sposobów (w oryginale po kolei, jak przyszli):
    Podwójny atak: dwaj obrońcy o sumie dokładnie równej wartości obcego; obcy odpada, obrońcy zostają.
    Pojedynczy: obrońca wyższy i przeciwnej barwy; obcy zastępuje go na stole (obrońca na odrzucone).
    Ofiara: odrzuć obrońcę; obcy wraca na spód talii.
@@ -14,4 +15,16 @@ W skrócie: obcy (czerwone) przychodzą po trzech, czarni obrońcy ich odpieraj�
  * Po opróżnieniu talii obcych: druga fala - przetasuj odrzucone jako nową talię obcych (już dwubarwną). W drugiej fali przy podwójnym ataku odpadają obrońcy tej barwy co obcy.
  * Wygrana: druga fala opróżniona. Zero obrońców: przegrana. Wynik: karty w talii obrońców + obrońcy na stole.
 
-Inne tryby: koop 2 os - naradzacie się (wszystko jawne). Kompet na dwóch taliach odrzucony: pasjans wygrywa się rzadko (w symulacji ok. 13%), więc w ponad 80% partii obaj mają 0.
+Warianty
+
+ * Zwiad: następna trójka obcych leży odkryta obok. Łatwiej o plan.
+ * Oryginał: obcy po kolei, jak przyszli. Dużo losu.
+
+Inne tryby: koop 2 os - naradzacie się (wszystko jawne). Kompet na dwóch taliach odrzucony: w oryginale pasjans wygrywa się rzadko, więc w większości partii obaj mają 0.
+
+
+Skąd te liczby (sim/ratunek.js area52; mocny sprawdza ruchy rolloutami, prosty bierze najlepszy ruch na oko)
+
+ * Oryginał (po kolei): mocny wygrywa 27%, prosty 9%. Kolejność do wyboru: mocny 66%, prosty 28%.
+ * Do tego następna trójka obcych odkryta: mocny 76%, prosty 27%; wariant dla wprawionych.
+ * Odrzucone: 8 obrońców na stole (mocny 96%, prosty 80%: za łatwo).

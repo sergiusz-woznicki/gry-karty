@@ -25,7 +25,7 @@ Z żoną (koop, klimat)
  * Regicide [tt-regicide]
  * Półbrydż koop, łatwy, odkryte ręce [tt-polbrydz]
  * 8 Zamków [tt-zamki]
- * The Emissary / For Northwood! we dwoje [tt-the-emissary, tt-for-northwood]
+ * The Emissary we dwoje [tt-the-emissary]
  * The Crew we dwoje [tt-crew]
  * Machiavelli koop [uk-machiavelli]
 
@@ -73,8 +73,6 @@ C. WOKÓŁ BRYDŻA (brydż uproszczony, we dwoje, solo)
 
  * MiniBridge [tt-minibridge]: 1-4 os, 52k, szybka, K S* C*. LEW DZI. Okazje: Ż8KDS. Miary: 3·3·3 +0.
  * Brydż na dwoje (Honeymoon Bridge) [tt-honeymoon-bridge]: 2 os, 52k, średnia, K. LEW LIC DZI DOB. Okazje: D. Miary: 3·3·4 +2.
- * Brydż solo (talia znaczona) [tt-solo-bridge-CUSTOM]: 1 os, 52k, średnia, S. LEW LIC DZI. Okazje: S. Miary: 3·5·3 -2.
- * Bridge for One (boty) [tt-bridge-for-one]: 1 os, 52k, średnia, S. LEW LIC DZI. Okazje: S. Miary: 3·4·3 -1.
 
 
 ==============================================
@@ -91,12 +89,9 @@ E. LEWOWE Z ZAPOWIEDZIĄ (każdy mówi, ile weźmie)
 ==============================================
 
  * Ninety-Nine [tt-ninety-nine]: 1-4 os, 36k, średnia, K S* C*. LEW ZAP. Okazje: NKS. Miary: 2·3·5 +5.
- * Oh Hell [tt-oh-hell]: 3-7 os, 52k, średnia, K. LEW ZAP. Okazje: 8NKS. Miary: 3·2·3 +1.
- * Wizard [tt-oh-hell]: 1-6 os, 36-60k, średnia, K S. LEW ZAP. Okazje: 8NKS. Miary: 4·2·3 +0.
+ * Oh Hell [tt-oh-hell]: 3-7 os, 52k, średnia, K. LEW ZAP. Okazje: 8NK. Miary: 3·2·3 +1.
  * Spades [tt-spades]: 1-4 os, 52k, średnia, K S* C*. LEW ZAP. Okazje: ŻKS. Miary: 3·3·3 +0.
- * Oneonta Whist [tt-solo-lewowe]: 1 os, 22k, szybka, S. LEW ZAP DZI. Okazje: S. Miary: 4·2·2 -2.
  * Gongor Whist [tt-solo-lewowe]: 1 os, 32k, szybka, S. LEW ZAP DZI. Okazje: S. Miary: 3·3·3 +0.
- * Euchre Solitaire [tt-solo-lewowe]: 1 os, 24k, szybka, S. LEW CEL DZI. Okazje: S. Miary: 4·2·2 -2.
 
 
 ==============================================
@@ -116,9 +111,6 @@ G. LEWOWE Z MELDUNKAMI (układy z ręki dają punkty)
  * Tysiąc [tt-tysiac]: 2-4 os, 24k, długa, K. LEW LIC MEL DZI OCZ. Okazje: NKD. Miary: 2·5·4 +1.
  * Schnapsen [tt-schnapsen]: 2 os, 20k, szybka, K. LEW MEL DOB OCZ. Okazje: D. Miary: 2·3·4 +3.
  * 66 (Sześćdziesiąt sześć) [tt-schnapsen]: 2 os, 24k, szybka, K. LEW MEL DOB OCZ. Okazje: D. Miary: 2·3·4 +3.
- * Bezik [mix-bezik-pinochle]: 2 os, 64k, średnia, K. LEW MEL DOB OCZ. Okazje: D. Miary: 3·4·3 -1.
- * Pinochle [mix-bezik-pinochle]: 2 os, 48k, średnia, K. LEW MEL DOB OCZ. Okazje: D. Miary: 3·4·3 -1.
- * Pikieta [mix-pikieta]: 2 os, 32k, długa, K. LEW MEL DOB. Okazje: D. Miary: 4·5·3 -3.
 
 
 ==============================================
@@ -169,7 +161,6 @@ L. KLIMATYCZNE (klimat jest trzonem gry)
 
  * 8 Zamków [tt-zamki]: 1-3 os, 52k, długa, S* C*. LEW CEL DZI MOC KAM. Okazje: Ż8S. Miary: 2·3·4 +3.
  * The Emissary [tt-the-emissary]: 1-2 os, 52k, średnia, S C* K*. LEW CEL MOC KAM. Okazje: ŻDS. Miary: 2·3·4 +3.
- * For Northwood! [tt-for-northwood]: 1-2 os, 52k, średnia, S C*. LEW CEL MOC KAM. Okazje: ŻS. Miary: 2·3·4 +3.
  * Regicide [tt-regicide]: 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3.
  * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2.
  * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP MOC. Okazje: ND. Miary: 1·3·5 +6.
@@ -180,8 +171,8 @@ L. KLIMATYCZNE (klimat jest trzonem gry)
  * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 3·2·3 +1.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0.
  * Gridcannon [solo-gridcannon]: 1 os, 54k, szybka, S. SIA. Okazje: S. Miary: 4·3·2 -3.
- * Area 52 [solo-area-52]: 1 os, 52k, szybka, S. BIT. Okazje: S. Miary: 4·2·2 -2.
- * Scoundrel [solo-scoundrel]: 1 os, 44k, szybka, S. MOC. Okazje: Ż8S. Miary: 4·1·2 -1.
+ * Area 52 [solo-area-52]: 1 os, 52k, szybka, S. BIT. Okazje: S. Miary: 3·2·3 +1. Kolejność obcych do wyboru [P].
+ * Scoundrel [solo-scoundrel]: 1 os, 44k, szybka, S. MOC. Okazje: Ż8S. Miary: 3·1·3 +2. Z plecakiem [P].
 
 
 ==============================================
@@ -189,8 +180,6 @@ M. PASJANSE (solo, we dwoje, koop)
 ==============================================
 
  * FreeCell [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6.
- * Baker's Game [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6.
- * Eight Off [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6.
  * Bisley [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 2·1·3 +3.
  * Beleaguered Castle [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6.
  * Black Hole [solo-pasjanse-otwarte]: 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4.
@@ -222,7 +211,7 @@ O. MUMINKI I ALL IN (osobne książeczki)
 Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
    Randki w Dolinie [coop-klimat-muminki-randki]: 1-4 os, 32k, szybka. Lewowa, dwie figury w jednej lewie. Nowa.
    Słońce wraca [coop-klimat-muminki-zima]: 1-3 os, 54k, średnia. Nie lewowa; ogniska rosnąco, zima porównuje. Luźno z Regicide [tt-regicide].
-   Zielnik Paszczaka [coop-klimat-muminki-zielnik]: 1-2 os, 54k, średnia. Lewowa, CEL dokładny, towarzysze. Z The Emissary i For Northwood! [tt-the-emissary, tt-for-northwood].
+   Zielnik Paszczaka [coop-klimat-muminki-zielnik]: 1-2 os, 54k, średnia. Lewowa, CEL dokładny, towarzysze. Z The Emissary [tt-the-emissary] (i For Northwood!, odrzuconego).
    Teatr [coop-klimat-muminki-teatr]: 2-5 os, 40k + 8, szybka. Lewowa, zadania w aktach. Z The Crew [tt-crew].
    Bukiety Mamusi [coop-klimat-muminki-bukiety]: 1-3 os, 52k, średnia. Układowa, przebudowa stołu. Z Machiavelli [uk-machiavelli].
    Wyspy Tatusia [coop-klimat-muminki-wyspy]: 1-3 os, dwie talie, długa. Lewowa, CEL, kampania, automa. Z 8 Zamków [tt-zamki].
@@ -231,10 +220,21 @@ Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
    List w butelce [coop-klimat-muminki-list]: 1-4 os, 52k, długa. Paragrafowa; próby to lewy. Nowa.
    Latarnie [coop-klimat-muminki-latarnie]: 1-2 os (3 z trzecią talią), obie talie, 7 nocy po 30 min. Budowanie talii, moce postaci, kampania. Z Zaciągu [inne-zaciag].
    Melodia Włóczykija [coop-klimat-muminki-melodia]: 1-4 os, dwie talie, 6 scenariuszy. Taktyczna, MAP, ręka to siły. Nowa.
+   Powódź [coop-klimat-muminki-powodz]: 2 os, obie talie (każdy swoja), 6 rozdziałów po 30 min. Pasjans we dwoje, ręka zakryta, woda. Z Russian Bank [solo-russian-bank].
+   Noc świętojańska [coop-klimat-muminki-park]: 2 os, rośliny 52k, 5 nocy po 20 min. Trzykartowe układy (POK) o tabliczki, nasiona. Z Frontu [inne-front].
+   Pamiętniki Tatusia [coop-klimat-muminki-pamietnik]: 2 os, rośliny 40k, 4 rozdziały po 30 min. Ciąg z ręki, słuchacze z mocami. Z Peasant's Revolt [solo-peasants-revolt].
+   Listopad [coop-klimat-muminki-listopad]: 2 os, 52k, 6 dni po 15 min. Cztery stosy w ciszy, moce wspomnień. Z Czterech stosów [solo-cztery-stosy].
+   Wyprawa do obserwatorium [coop-klimat-muminki-wyprawa]: 2 os, rośliny 40k, 6 etapów po 15 min. Miejsca po cztery karty, plecak, przyjaciele. Ze Scoundrela [solo-scoundrel].
+   Zimowi goście [coop-klimat-muminki-goscie]: 2 os, obie talie (każdy swoja), 5 nocy po 20 min. Pary o sumie, kolejność do wyboru. Z Area 52 [solo-area-52].
+   Przyjęcie w ogrodzie [coop-klimat-muminki-przyjecie]: 2 os, rośliny 54k, 15 min, 3 przyjęcia. Ogród 3x3, goście wokół. Z Gridcannon [solo-gridcannon].
+   Korale Mamusi [coop-klimat-muminki-perly]: 2 os, 52k, 10 min, 3 poziomy. Pasjans otwarty na zmianę, w ciszy. Z Black Hole [solo-pasjanse-otwarte].
+   Pary do tańca [coop-klimat-muminki-pary]: 2 os, 52k, 10 min, 3 poziomy. Pary tej samej rangi, na zmianę. Z Mahjong pasjansu [solo-mahjong-pasjans].
+   Buka [coop-klimat-muminki-buka]: 2 os, 52k, 5 nocy po 20 min. Kierki przeciw Buce z piramidy, w ciszy, moce. Z Lonely Hearts [tt-lonely-hearts].
    Rok w Dolinie [coop-klimat-muminki-rok]: kampania z dziewięciu gier muminkowych.
    Gabinet snów [coop-klimat-allin-gabinet]: 1-4 os, 54k All In, średnia. Nie lewowa; karta to wspomnienie albo symbole.
    Maszyna czasu [coop-klimat-allin-maszyna]: 1-4 os, All In, średnia. Układy pokerowe (POK), DOKŁADNA zapowiedź.
    Wspólny sen [coop-klimat-allin-sen]: 1-4 os, All In, szybka. Lewowa, sceny.
+   Przepowiednie [coop-klimat-allin-przepowiednie]: 2-3 os, All In 36k, 40 min. Lewowa, DOKŁADNA zapowiedź z odłożonych kart, monety. Z Ninety-Nine [tt-ninety-nine].
 
 
 ==============================================
@@ -244,3 +244,18 @@ P. CZEGO NIE MA
  * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo.
  * Odrzucone w symulacji: Remik lewowy (prawie wszystkie karty wykładki układają się same, przy równych graczach 75% remisów), kompet w Area 52 (i z tego samego powodu w Gridcannon), Cross Purposes do półbrydża, Gorus Maximus na zwykłej talii (za mało do zrobienia), kanasta z 5 na jednej talii (niemożliwa: rangi mają po 4 karty).
  * Brydż pełny (4 os): podręczniki w _ref/brydz.
+
+==============================================
+R. ODRZUCONE (gry/odrzucone/, poza PDF i README)
+==============================================
+Wyjęte ze zbioru: za dużo losu albo zasad, albo dublują inne. Pliki zostają, utrzymywane z niskim priorytetem. Powody: info/_todo.txt, CZARNA LISTA.
+ * Brydż solo (talia znaczona) [odrzucone/tt-solo-bridge-CUSTOM]: 1 os, 52k, średnia, S. LEW LIC DZI. Okazje: S. Miary: 3·5·3 -2.
+ * Bridge for One (boty) [odrzucone/tt-bridge-for-one]: 1 os, 52k, średnia, S. LEW LIC DZI. Okazje: S. Miary: 3·4·3 -1.
+ * Wizard [odrzucone/tt-wizard]: 1-6 os, 36-60k, średnia, K S. LEW ZAP. Okazje: 8NKS. Miary: 4·2·3 +0.
+ * Oneonta Whist [odrzucone/tt-oneonta-euchre]: 1 os, 22k, szybka, S. LEW ZAP DZI. Okazje: S. Miary: 4·2·2 -2.
+ * Euchre Solitaire [odrzucone/tt-oneonta-euchre]: 1 os, 24k, szybka, S. LEW CEL DZI. Okazje: S. Miary: 4·2·2 -2.
+ * Bezik [odrzucone/mix-bezik-pinochle]: 2 os, 64k, średnia, K. LEW MEL DOB OCZ. Okazje: D. Miary: 3·4·3 -1.
+ * Pinochle [odrzucone/mix-bezik-pinochle]: 2 os, 48k, średnia, K. LEW MEL DOB OCZ. Okazje: D. Miary: 3·4·3 -1.
+ * Pikieta [odrzucone/mix-pikieta]: 2 os, 32k, długa, K. LEW MEL DOB. Okazje: D. Miary: 4·5·3 -3.
+ * For Northwood! [odrzucone/tt-for-northwood]: 1-2 os, 52k, średnia, S C*. LEW CEL MOC KAM. Okazje: ŻS. Miary: 2·3·4 +3.
+ * Baker's Game, Eight Off: nie osobno, tylko jako odmiany FreeCella [solo-pasjanse-otwarte].

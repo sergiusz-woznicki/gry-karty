@@ -1,0 +1,57 @@
+PARY DO TAŃCA
+Muminki, talia fioletowa. Koop 2 os, ok. 10 min, trzy poziomy. Pasjans otwarty we dwoje: zdejmujecie pary tej samej rangi, każde ze swojej strony, na zmianę. Na podst. Mahjong pasjansu (solo-mahjong-pasjans.txt). Sprawdzone solverem i symulatorem, nie przy stole.
+
+W skrócie: na koniec lata w Dolinie jest bal i każdy szuka pary do tańca. Goście stoją w trzynastu kolejkach. Do tańca może wyjść tylko ten, kto stoi z brzegu kolejki i ma luz obok. Łączycie ich w pary tej samej rangi, na zmianę, każde ze swojej strony sali.
+
+
+Karty
+
+ * Talia fioletowa, bez jokerów: 52. Jokery (Hatifnatowie i Bobek) to wasze schowki.
+ * Postacie na figurach. Gdy zdejmiesz parę figur, robią swoje:
+   MUMINEK (K) i MUMINEK Z MIGOTKĄ (A) tańczą do rana: zagraj jeszcze raz.
+   PANNA MIGOTKA (Q) zaprasza każdego: następny ruch drugiej osoby może być z całej sali.
+   MAŁA MI (J) wciska się w kolejkę: w następnej parze (kogokolwiek) jedna karta może być wierzchem dowolnej kolejki, nawet niewolnym.
+
+Przygotowanie
+
+ * 13 kolejek po 4 karty, odkryte, na zakładkę (widać wszystkie). 6 kolejek po twojej stronie, 6 po stronie drugiej osoby, środkowa wspólna.
+ * Każde kładzie przed sobą swojego jokera: schowek na jedną kartę (na poziomie łatwym dwie).
+
+Wolna karta (jak w Mahjong pasjansie)
+
+ * Wierzchnia karta kolejki, jeśli kolejka jest skrajna albo choć jedna z sąsiednich ma tyle samo kart lub mniej. Pusta kolejka ma 0.
+
+Ruch (na zmianę, obowiązkowy)
+
+ * PARA: zdejmij dwie wolne karty tej samej rangi (kolor obojętny). Co najmniej jedna z twojej strony, ze środkowej kolejki albo z twojego schowka. Druga może być skądkolwiek.
+ * Albo SCHOWEK: wolną kartę ze swojej strony połóż na swoim jokerze. Stamtąd zejdzie tylko w parze.
+ * Nie masz ruchu: pas. Oboje spasowaliście po kolei: koniec. Sala pusta i schowki puste: wygrana.
+
+Cisza
+
+ * O ruchach nie rozmawiacie. Wolno powiedzieć tylko jedno: "tę kolejkę zostawiam".
+
+Poziomy
+
+ * ŁATWO: schowek na dwie karty.
+ * NORMALNIE: schowek na jedną.
+ * TRUDNO: bez schowków (nie każde rozdanie da się rozwiązać).
+
+
+Historia
+
+Lato się kończyło, a Mamusia ogłosiła bal na werandzie. Tatuś zawiesił lampiony, Włóczykij stroił harmonijkę. Panna Migotka od rana zastanawiała się, z kim zatańczy pierwszego walca, a Mała Mi powiedziała, że tańczy z kim chce i kiedy chce, i wcisnęła się w kolejkę przed Paszczaka. Kiedy wszyscy znaleźli pary, Muminek z Migotką tańczyli najdłużej.
+
+
+Podpowiedzi
+
+ * Wysokie kolejki blokują sąsiadów: zdejmuj tak, żeby wyrównać.
+ * Para, którą zdejmujesz, zmienia też drugiej osobie, co jest wolne. Zostaw jej coś.
+ * Trzy wolne karty jednej rangi: zostaw tę, której czwarta para leży głęboko.
+ * Schowek to ostatnia deska. Pełny schowek z parą na dnie nic nie da.
+
+
+Skąd te liczby (sim/pary.js; solver: czy rozdanie da się rozwiązać przy najlepszej grze; rozsądni gracze patrzą ruch naprzód)
+
+ * Rozwiązywalne: łatwo i normalnie 100%, trudno 65%. Rozsądni gracze: łatwo 91%, normalnie 77%, trudno 23%.
+ * Moce postaci nie pomagają rozsądnym graczom (normalnie bez mocy: 80%). Bez nich gra jest uboższa, a nie łatwiejsza: pomagają tylko z planem.

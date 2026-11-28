@@ -56,9 +56,9 @@ def items():
         L.append(('spis%d' % i, '_', lambda w, fs=fs, i=i: sec('spis%d' % i, hdr('SPIS' + (', cd.' if i else ''), 'wg rodzin', 'Każda gra osobno, także te opisane razem. Mechaniki i okazje: legenda na s. 1.'),
                                                            ''.join(Z.toc_fam(*f, cols=COLS5) for f in fs), w, 'toc', 9.5)))
     def ixs(i, w):
-        hh, b = re.findall(r'<header>(.*?)</header><div class="fit idx"[^>]*>(.*?)</div></section>', Z.idx(), re.S)[i]
+        hh, b = re.findall(r'<header>(.*?)</header><div class="fit idx"[^>]*>(.*?)</div></section>', Z.idx(True), re.S)[i]
         return sec('indeks%d' % i, re.sub(r'<div class="nr">\d+</div>', '', hh), b, w, 'idx', 10)
-    for i in range(Z.NIDX):
+    for i in range(Z.NIDX - 1):
         L.append(('indeks%d' % i, '_', lambda w, i=i: ixs(i, w)))
     for x in Z.G:
         def g(w, x=x):

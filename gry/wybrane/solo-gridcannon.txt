@@ -1,6 +1,7 @@
 Gridcannon (Tom Francis, 2019)
 Solo, talia 54, 15 min. Siatka 3x3 z kart: zabijasz 12 figur ostrzałem z dwóch pól.
 Wg https://www.pentadact.com/2019-08-20-gridcannon-a-single-player-game-with-regular-playing-cards/
+Wersja tematyczna (Muminki, koop 2 os): Przyjęcie w ogrodzie, coop-klimat-muminki-przyjecie.txt
 
 W skrócie: siatka 3x3 i dwanaście figur dookoła. Kładziesz karty na siatce; karta na brzegu strzela w figurę naprzeciw sumą dwóch kart pomiędzy. Łamigłówka z kładzeniem.
 
@@ -24,3 +25,8 @@ Gra: dociągaj kartę
 Inne tryby: koop - naradzacie się przy tej samej siatce. Kompet: nie ma (dwa osobne pasjanse to wyścig talii, nie graczy).
 
 Podpowiedzi: wolne pola trzymaj niskie, bo karta kładzie się na równą lub niższą; króla strzelaj dużą kartą swojego koloru z dwóch stron; asy i jokery na koniec.
+
+
+Skąd te liczby (sim/ratunek.js gridcannon; mocny sprawdza ruchy rolloutami)
+
+ * Mocny wygrywa ok. 23%, prosty 0%. Próby ratunku bez skutku (mocny 21-27%): ręka 2-3 kart, podgląd 3 kart talii, więcej zapasu na start, kładzenie także na kartę o 1-2 wyższą. Los siedzi w kolejności figur i pancerzach.

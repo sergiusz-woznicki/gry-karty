@@ -16,10 +16,21 @@ GRY_ = [
     ('wyspy', 'wyspy', 'Wyspy Tatusia', 'wielka wyprawa na cały wieczór', 'o', '1-3', "90'", 'lewy', 3, '#1f7396'),
     ('latarnie', 'latarnie', 'Latarnie', 'siedem nocy z Buką na wyspie', 'o', '1-2', "7 × 30'", 'budowanie talii', 3, '#3b4f6b'),
     ('melodia', 'melodia', 'Melodia Włóczykija', 'sześć wypraw w góry', 'o', '1-4', "6 × 30'", 'taktyka', 3, '#4a4d7a'),
+    ('powodz', 'powodz', 'Powódź', 'Muminek i Mamusia szukają Tatusia', 'o', '2', "6 × 30'", 'pasjans', 2, '#3d6f8f'),
+    ('park', 'park', 'Noc świętojańska', 'siedem tabliczek w parku Strażnika', 'r', '2', "5 × 20'", 'układy', 2, '#8a5a2a'),
+    ('pamietnik', 'pamietnik', 'Pamiętniki Tatusia', 'historia opowiadana kartami', 'r', '2', "4 × 30'", 'opowieść', 2, '#8a4f2f'),
+    ('wyprawa', 'wyprawa', 'Wyprawa do obserwatorium', 'Ryjek i Włóczykij w Samotnych Górach', 'r', '2', "6 × 15'", 'przygoda', 2, '#9a4b2b'),
+    ('przyjecie', 'przyjecie', 'Przyjęcie w ogrodzie', 'dziewięć rabat i dwunastu gości', 'r', '2', "15'", 'ogród', 2, '#6f8f2f'),
+    ('listopad', 'listopad', 'Listopad', 'goście w pustym domu', 'f', '2', "6 × 15'", 'stosy', 3, '#5f5f70'),
+    ('perly', 'perly', 'Korale Mamusi', 'sznur korali po burzy', 'f', '2', "10'", 'pasjans otwarty', 3, '#a0526e'),
+    ('pary', 'pary', 'Pary do tańca', 'bal na koniec lata', 'f', '2', "10'", 'pasjans otwarty', 2, '#8a5a8a'),
+    ('buka', 'buka', 'Buka', 'płomyki i lampa dla Buki', 'f', '2', "5 × 20'", 'lewy', 3, '#33465e'),
+    ('goscie', 'goscie', 'Zimowi goście', 'głodne stworzenia po trzy naraz', 'o', '2', "5 × 20'", 'pary', 2, '#4b6b9b'),
     ('rok', 'rok', 'Rok w Dolinie', 'wszystko razem, od roztopów do słońca', 'o', '1-3', '9 wieczorów', 'kampania', 2, '#8a7a3a'),
     ('gabinet', 'A:gabinet', 'Gabinet snów', 'dwunastu pacjentów i jeden dzwonek', 'a', '1-4', "35'", 'wspomnienia', 3, '#6d5a9c'),
     ('maszyna', 'A:maszyna', 'Maszyna czasu', 'siedem części na zamówienie', 'a', '1-4', "25'", 'układy', 2, '#3a6b70'),
     ('sen', 'A:sen', 'Wspólny sen', 'dziesięć lew na jednej poduszce', 'a', '1-4', "15'", 'lewy', 2, '#3f4580'),
+    ('przepowiednie', 'A:przepowiednie', 'Przepowiednie', 'trzy wróżki, dziewięć wieczorów', 'a', '2-3', "40'", 'lewy', 3, '#7a4a6a'),
 ]
 TAL = {'f': 'talia fioletowa', 'r': 'talia z roślinami', 'o': 'obie talie Muminków', 'a': 'All In: Predictions'}
 
@@ -50,6 +61,17 @@ SRC = {'bukiety': 'Na podstawie: Machiavelli (włoski remik z przebudową stołu
        'wyspy': 'Na podstawie: 8 Zamków (lewowa z celem przeciw automie z kolumn); dodane rośliny i jedna pomoc zamiast czterech mocy.',
        'zielnik': 'Na podstawie: The Emissary i For Northwood! (Wil Su, 2021); zmienione: ścieżka, towarzysze, dwie ręce.',
        'latarnie': 'Na podstawie: Zaciąg (budowanie talii z tego zbioru); wróg to Buka, której się nie bije, tylko grzeje; postacie na figurach mają moce.',
+       'powodz': 'Na podstawie: Russian Bank (pasjans dwuosobowy); tu koop, ręka zakryta przed partnerem i woda, która rośnie.',
+       'park': 'Na podstawie: Front (z tego zbioru): trzykartowe układy o tabliczki; koop przeciw talii, nasiona i moce postaci.',
+       'pamietnik': "Na podstawie: Peasant's Revolt (pasjans): ciąg z ręki, poparcie i dobieranie; tu słuchacze zamiast wojska.",
+       'listopad': 'Na podstawie: Cztery stosy (z tego zbioru): dwa stosy w górę, dwa w dół, cisza o kartach; moce wspomnień.',
+       'wyprawa': 'Na podstawie: Scoundrel (Zach Gage, Kurt Bieg), z plecakiem; tu dwie osoby na zmianę i przyjaciele na figurach.',
+       'goscie': 'Na podstawie: Area 52 (pasjans), z kolejnością do wyboru; tu dwie spiżarnie, pary z obu i postacie z mocami.',
+       'przyjecie': 'Na podstawie: Gridcannon (Tom Francis, 2019); tu dwie ręce po dwie karty, rośliny podwójnie, zadowolony gość pomaga.',
+       'perly': 'Na podstawie: Black Hole (David Parlett); tu we dwoje, na zmianę, każde ze swojej strony, w ciszy.',
+       'pary': 'Na podstawie: Mahjong pasjans na zwykłe karty; tu we dwoje, na zmianę, każde ze swojej strony.',
+       'buka': 'Na podstawie: Lonely Hearts (Patrick Rael, 2022): Kierki przeciw botowi z piramidy; tu we dwoje, w ciszy, z mocami.',
+       'przepowiednie': 'Na podstawie: Ninety-Nine (David Parlett, 1967): zapowiedź z odłożonych kart; tu koop i monety.',
        'zima': 'Luźno na podstawie: Regicide (Abrahams, Badger, Richdale, 2020): figury po kolei, ale bez bicia i sumowania.'}
 
 
@@ -115,6 +137,11 @@ def games(sel):
         page(key, t, sub, col, deck, viol(to_html(b[:i], True)), chips(x), name='Melodia: zasady')
         page(key, t, 'scenariusze', col, deck, '<div class="df"><h3>Scenariusze</h3><p>Podane: zakryte rzędy; liczby; znaleziska w 2 / 3 / 4 os; zmierzch; figury na ręce.</p>' + to_html(b[i:j].split(chr(10), 2)[2], True) + '</div>' + to_html(b[j:], True), name='Melodia: scenariusze', maxf=14)
         continue
+    if key in ('latarnie', 'powodz', 'pamietnik', 'wyprawa', 'goscie', 'park', 'listopad') and '\nKampania' in b:
+        i = b.index('\nKampania')
+        page(key, t, sub, col, deck, to_html(b[:i], True), chips(x), name=t + ': zasady')
+        page(key, t, 'kampania', col, deck, to_html(b[i:], True), name=t + ': kampania', cls='kamp')
+        continue
     page(key, t, sub, col, deck, to_html(b, True), chips(x))
     if key == 'rok':
         rows = ['Kapelusz Czarodzieja|CYLINDER', 'Bukiety Mamusi|KONEWKA', 'Randki w Dolinie|WIANEK', 'Teatr|PROGRAM', 'Kometa|LUNETA', 'Wyspy Tatusia|LATARNIA', 'Zielnik Paszczaka|ZIELNIK', 'List w butelce|KAGANEK', 'Słońce wraca|SŁOŃCE']
@@ -150,12 +177,23 @@ C.append(card('a', '#6d5a9c', 'Gabinet snów: symbole', '<ul class="ic"><li>%s n
 C.append(card('a', '#3a6b70', 'Maszyna czasu: symbole', '<ul class="ic"><li>%s z talii &nbsp; %s z ekspozycji &nbsp; %s wymień z nią</li><li>%s odkryj tyle, weź jedną &nbsp; %s runa</li><li>%s partner mówi najwyższy układ</li><li>%s partner pokazuje cztery karty</li></ul><p>Dwie runy: zdejmij ostatnią z ekspozycji. Pełny pierwszy rząd: zapowiedź okiem. Dwa rzędy: koniec skoku.</p><p>1 para, 2 dwie pary, 3 trójka, 4 ful, 5 kolor, 6 strit, 7 kareta.</p>' % tuple(I(k) for k in 'FBWnMSO')))
 C.append(card('a', '#3f4580', 'Wspólny sen', '<ul><li><b>Scena:</b> lewę bierze jej klan, kart klanu w lewie: walet 1, dama 2, król 3</li></ul><ul class="ic"><li>%s runa; dwie: o kartę mniej</li><li>%s scena na spód</li><li>%s obejrzyj tyle scen i ułóż</li><li>%s do następnej lewy otwarcie</li></ul><p>6 drzemka, 7 spokojna noc, 8 piękny sen, 9 świadomy, 10 nie chce się wstawać.</p>' % tuple(I(k) for k in 'MSnO')))
 C.append(card('r', '#2f7a8a', 'List: próba', ul('Do koloru, jeśli masz. Pobija tylko wyższa w kolorze. As najwyższy', 'Nikt / jeden / dwoje: czytaj numer', '3-4 os: próba o 1 wyższa', 'Zgaś światło: odłóż monetę (na początku cztery)', 'Włóczykij, raz: wynik jeden. Ryjek, raz: po wyniku nikt zagrajcie inne', '♥ rozmowa, ♦ spryt, ♣ las i ręce, ♠ odwaga')))
+C.append(card('o', '#3d6f8f', 'Powódź: tura', ul('Ruchy: wierzch zapasu, ręka, wierzch kolumny', 'Baza: od asa w górę w kolorze (obie talie razem)', 'Kolumna: o jeden niżej, przeciwna barwa; pustą zajmuje dowolna', 'Odłóż do 2 z ręki, dobierz do 5. Po turach obojga woda +1', 'K dobierz 1. Q 3 z talii, 1 na rękę. Mi J: karta spod kolumny na bazę. Tatuś J: wierzch odrzuconych', 'Ryjek: wierzch zapasu partnera. Hatifnatowie: kolumna pod talię. Bobek: wierzch zapasu pod spód. Włóczykij: woda -2', 'O ręce ani słowa')))
+C.append(card('r', '#8a5a2a', 'Noc świętojańska: tura', ul('Połóż 1 kartę przy tabliczce (najwyżej 3), dobierz 1', 'Strażnik: do tabliczki z tym samym kolorem albo rangą, inaczej następna wolna', 'Nasiona 2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣: Strażnik omija niepełną stronę', 'Układy: poker, trójka, kolor, strit, para, nic', 'Mi A: karta Strażnika pod talię. K: ręka +1. Q: 2 z talii w swojej kolejności. Tatuś J: dobierz 1, 1 pod talię', 'Włóczykij: Strażnik pauzuje. Hatifnatowie: karta Strażnika pod talię')))
+C.append(card('r', '#8a4f2f', 'Pamiętniki: wydarzenie', ul('Cel: 2-3 jedna, 4-6 dwie, 7-9 trzy, 10 cztery; słuchacz: następna +2', 'Na zmianę: różnica najwyżej 1 albo ten sam kolor; oboje pas: koniec', 'Notes: dobierz tyle, ile kart tej rangi w notesie (najwyżej 2)', 'Udana: pierwsza i ostatnia do notesu albo na strony', 'Mi A♣: wymiana ręki. K♣: karta bez warunku. Q♣: wydarzenie pod spód. Tatuś J♣: różnica 2', 'Ryjek: karta z odrzuconych. Włóczykij: słuchacz zostaje mimo braku 2', 'Trzech śpi: przegrana. Strony 14 (rozdz. 1: 12)')))
+C.append(card('f', '#5f5f70', 'Listopad: tura', ul('Co najmniej 2 karty (talia pusta: 1); dobierz do pełnej', 'Noc w górę, dzień w dół; ♣ < ♦ < ♥ < ♠ przy tej samej randze', 'Cofka: ta sama ranga w drugą stronę', 'K: następny kładzie tylko 1. Q: dobierz 1. Mi J: pod prąd o 4 stopnie. A: karta pod talię', 'Hatifnatowie: najdalszy stos od nowa. Bobek: karta na dowolny stos', 'Wolno: „tej nocy nie ruszajcie”, „na ten dzień uważajcie”')))
+C.append(card('r', '#9a4b2b', 'Wyprawa: miejsce', ul('Dołóż do 4 kart; rozpatrz 3, czwarta zostaje', 'Ominięcie: 4 pod talię, nie 2 razy z rzędu (Włóczykij raz: tak)', '♦ sposób: zastępuje stary. ♥ konfitura: + siły, jedna na miejsce', '♣♠ zagrożenie: gołymi rękami cała wartość, sposobem różnica; potem tylko równe albo niższe', 'Plecak Ryjka: 1 sposób albo konfitura', 'K: zagrożenie bez strat. Q: konfitura dla obojga. Tatuś J: sposób zapomina. Mi A: połowa')))
+C.append(card('o', '#4b6b9b', 'Zimowi goście: tura', ul('Uzupełnij rzędy, odkryj 3 gości, kolejność dowolna', 'Para: suma równa gościowi, jedna karta może być z rzędu partnera', 'Pojedynczo: wyższa przeciwnej barwy; gość zostaje w rzędzie', 'Odesłanie: karta na odrzucone, gość pod spód', 'K: pojedynczo bez barwy. Q: karta z talii do rzędu. Mi J: odesłanie za darmo. Tatuś J: karta z odrzuconych', 'Hatifnatowie i Włóczykij: gość bez kosztu. Ryjek: karta od partnera')))
+C.append(card('r', '#6f8f2f', 'Przyjęcie: tura', ul('Kwiat na pole z równym albo niższym', 'Pole brzegowe naprzeciw gościa: suma dwóch kwiatów, które lubi', 'Tatuś J 11 wszystkie. Q 12 swoja barwa. K 13 swój kolor. Rośliny podwójnie', 'Mi A: rabata pod talię. Włóczykij, Ryjek: przesadź wierzch', 'Zachwycony gość pomaga raz', 'Brak ruchu: karta jako humor do gościa')))
+C.append(card('f', '#a0526e', 'Korale Mamusi', ul('Z wierzchu swojej kępki albo wspólnej: o 1 wyżej albo niżej (K i A sąsiadują)', 'Musisz, jeśli możesz; inaczej pas. Dwa pasy: koniec', 'K: jeszcze raz. Q: następny może z twoich kępek. Mi J: następny koral o 2', 'Łatwo: kieszeń (Hatifnatowie, Bobek) na jedną kartę', 'Wolno tylko: „tę kępkę zostawiam”')))
+C.append(card('f', '#8a5a8a', 'Pary do tańca', ul('Wolna: kolejka skrajna albo sąsiad nie wyższy', 'Para tej samej rangi, jedna z twojej strony, środka albo schowka', 'Albo schowek na jokerze: wolna karta ze swojej strony', 'K, A: zagraj jeszcze raz. Q: druga osoba z całej sali. Mi J: jedna karta z dowolnego wierzchu', 'Łatwo 2 w schowku, normalnie 1, trudno 0', 'Wolno tylko: „tę kolejkę zostawiam”')))
+C.append(card('f', '#33465e', 'Buka: lewa', ul('Wychodzący, druga osoba, Buka 2 karty', 'Buka: kolor i bije: najwyższa. Kolor, nie bije: najniższa. Bez koloru: lampa, najwyższy kier, najniższa', 'Czysta lewa 3, kier -1, lampa (♠Q) -13', 'Mi J: odkryj kartę Buki. Q: wymiana po 1. K: Buka tylko 1 karta. A: wychodzisz ty', 'Joker raz: twoja lewa idzie do Buki', 'Noce: 0, 3, 5, 8, 10')))
+C.append(card('a', '#7a4a6a', 'Przepowiednie', '<ul><li><b>Zapowiedź:</b> skarabeusz 0, zegar 1, maska 2, drzewo 3</li><li><b>Atu:</b> najpierw bez, potem wg trafień: 0 skarabeusz, 1 zegar, 2 maska, 3 drzewo</li><li>%s na karcie, która wzięła lewę: żeton</li><li><b>Dwa żetony:</b> pudło o 1 się spełnia</li><li><b>3 os:</b> 14 / 16 / 18. <b>2 os + automa:</b> 9 / 11 / 13</li></ul>' % ico('M')))
 for t_ in ('Melodia: runda i czyny', 'Melodia: zagrożenia', 'Gabinet snów: symbole', 'Słońce wraca: tura', 'Zielnik: towarzysze'):  # drugie egzemplarze
     C.append(next(c for c in C if '<h4>%s</h4>' % t_ in c))
 PAGES = []
 for i in range(0, len(C), 8):
     n = len(PAGES) + 1
-    PAGES.append('<section class="page cards" id="p%d"><div class="grid">%s</div><footer><span>Karty pomocy: wyciąć, można zalaminować. Komplet postaci do Melodii i po karcie do każdej gry; na trzeciej stronie drugie egzemplarze najpotrzebniejszych. Zasady: książeczki Gry z Doliny i All In: Predictions.</span><span>%d</span></footer></section>' % (n, ''.join(C[i:i + 8]), n))
+    PAGES.append('<section class="page cards" id="p%d"><div class="grid">%s</div><footer><span>Karty pomocy: wyciąć, można zalaminować. Komplet postaci do Melodii i po karcie do każdej gry; na ostatniej stronie drugie egzemplarze najpotrzebniejszych. Zasady: książeczki Gry z Doliny i All In: Predictions.</span><span>%d</span></footer></section>' % (n, ''.join(C[i:i + 8]), n))
 
 POM = PAGES
 # All In: strona o kartach ze spisem, potem gry
@@ -164,7 +202,7 @@ games(lambda x: x[4] == 'a')
 AL = PAGES
 lst = ''.join('<tr><td><a href="#p%d" style="color:%s">%s</a><small>%s</small></td><td>%s os</td><td>%s</td><td>%s</td><td>%s</td><td class="n">%d</td></tr>' % (NR[x[0]], x[9], esc(x[2]), esc(x[3]), x[5], x[6], x[7], '●' * x[8] + '○' * (3 - x[8]), NR[x[0]]) for x in GRY_ if x[4] == 'a')
 PAGES = []
-page('gabinet', 'All In: Predictions', 'trzy gry wspólne na talię z symbolami', '#6d5a9c', 'a', '<div class="cover"><table>%s</table></div><div class="deck da"><h3>Co jest na kartach</h3>%s</div>' % (lst, allin()), name='allin', cols=1, maxf=12.5)
+page('gabinet', 'All In: Predictions', 'cztery gry wspólne na talię z symbolami', '#6d5a9c', 'a', '<div class="cover"><table>%s</table></div><div class="deck da"><h3>Co jest na kartach</h3>%s</div>' % (lst, allin()), name='allin', cols=1, maxf=12.5)
 AL[0] = PAGES[0]
 PAGES = MUM
 
@@ -210,7 +248,7 @@ h1{font-size:22pt}.tt em{font-size:8.5pt}.chips{gap:1.4mm;margin:1.4mm 0 .7mm}.c
 footer{font-size:6.5pt;margin-top:1mm}.src{font-size:6pt}.story header{height:16mm}.story h1{font-size:17pt}.story .tt{top:1.4mm}
 .cover .big{height:52mm}.cover h1{font-size:40pt}.cover .tt{left:7mm;top:6mm;padding:0 6mm 2mm}.cover .tt em{font-size:10.5pt}
 .cover table{font-size:8pt;margin-top:2mm}.cover td{padding:.5mm 1mm}.cover td:first-child a{font-size:12.5pt}.cover td small{font-size:7pt;margin-left:2mm}.cover tr.g th{font-size:6.8pt}.od{font-size:7.8pt;margin-top:2mm}
-.rk b{font-size:12pt;min-width:40mm}.rp{font-size:7pt}.rl{height:3.6mm}.row{margin:0 0 1.4mm}'''
+.rk b{font-size:12pt;min-width:40mm}.rp{font-size:7pt}.rl{height:3.6mm}.row{margin:0 0 1.4mm}.pam .rl{height:2.4mm}.pam .row{margin:0 0 .7mm;padding:.4mm 2mm .6mm}'''
 def doc(title, P, css=CSS): return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s%s</body></html>' % (title, css, chr(10).join(P), FIT_JS)
 def ksiazka(title, P, name):
     render(doc(title, P, CSS5), name + '-a5')

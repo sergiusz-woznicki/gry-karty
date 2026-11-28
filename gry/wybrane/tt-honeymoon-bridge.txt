@@ -32,5 +32,5 @@ Który: do kombinowania 5, do nauki brydża 3, na szybko 1 z odkrytym wierzchem.
 Inne tryby
 
  * 3 os: odmiana 4, pozostali dwaj razem w obronie.
- * Koop / solo: zob. tt-minibridge.txt (solo) i tt-solo-bridge-CUSTOM.txt.
+ * Koop / solo: zob. tt-minibridge.txt (solo).
  * 32 karty: po 8, próg 4; odmiana 3 to "na cztery ręce" z półbrydża.

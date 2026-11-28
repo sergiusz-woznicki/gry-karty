@@ -1,6 +1,7 @@
 Peasant's Revolt (autor: wątek BGG 2516044, 2020)
 Solo, talia 52, ok. 60 min. Klimat: Wat Tyler zbiera armię chłopów i szturmuje Tower. Nie lewowa: budowanie talii i sekwencje.
 Wg zasad autora (Google Docs z wątku). As = 1.
+Wersja tematyczna (Muminki, koop 2 os, kampania): Pamiętniki Tatusia, coop-klimat-muminki-pamietnik.txt
 
 W skrócie: werbujesz chłopów i odpierasz wojsko króla sekwensem kart z ręki, różniących się najwyżej o 1. Udane sekwensy budują poparcie (dobieranie) i armię na szturm Tower.
 

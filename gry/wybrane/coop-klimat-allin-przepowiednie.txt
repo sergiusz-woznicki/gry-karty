@@ -1,0 +1,49 @@
+PRZEPOWIEDNIE
+Talia All In: Predictions. Koop 3 os albo 2 os + automa, ok. 40 min. Lewowa: dokładna zapowiedź, którą składasz z własnych kart. Na podst. Ninety-Nine (tt-ninety-nine.txt). Sprawdzone symulatorem, nie przy stole.
+
+W skrócie: trzy wróżki na jarmarku, przez dziewięć wieczorów. Każda przepowiada sobie, ile lew weźmie, odkładając trzy karty: ich klany to liczba. Gracie razem: liczycie wspólnie, ile przepowiedni się spełniło. Monety od klientów ratują przepowiednię, która chybiła o włos.
+
+
+Karty
+
+ * 6-10, figury i asy czterech klanów: 36 kart. Mniejsze liczby i karty run odkładacie do pudełka.
+ * Zapowiedź z klanów: SKARABEUSZ 0, ZEGAR 1, MASKA 2, DRZEWO 3. (Skarabeusz to zero, zegar ma jedną wskazówkę, maska dwoje oczu, drzewo trzy gałęzie.)
+ * Symbol MONETY na karcie: patrz niżej. Pozostałe symbole nic nie robią.
+
+Wieczór (rozdanie)
+
+ * Po 12 kart. Każda odkłada 3 zakryte: to przepowiednia, ile z 9 lew weźmie (suma klanów odłożonych kart, 0-9).
+ * Odkryjcie przepowiednie. Od tej chwili o kartach cisza.
+ * Atu: pierwszy wieczór bez atu. Potem zależnie od tego, ile przepowiedni spełniło się poprzednio: 0 skarabeusz, 1 zegar, 2 maska, 3 drzewo.
+ * Wychodzi lewa sąsiadka rozdającej. Obowiązek klanu, bez obowiązku bicia. As najstarszy.
+
+Monety
+
+ * Wzięłaś lewę kartą z monetą: weźcie wspólny żeton (karta runy z pudełka).
+ * Po wieczorze: przepowiednia chybiona o jedną lewę spełnia się, jeśli oddacie dwa żetony. Żetony przechodzą na następne wieczory.
+
+Wynik
+
+ * Liczycie spełnione przepowiednie w 9 wieczorach (najwyżej 27).
+ * 3 os: łatwo 14, normalnie 16, trudno 18.
+ * 2 os: trzecia ręka to automa, jak w Ninety-Nine solo: 3 karty na bok bez oglądania, 9 w trzy kolumny po 3, wierzchnie odkryte, zawsze przepowiada 3. Gra wg półbrydża: chce, póki nie ma 3 lew, potem nie chce. Jej trafienia liczą się do atu, nie do wyniku. Łatwo 9, normalnie 11, trudno 13 (z 18).
+
+
+Historia
+
+Na jesienny jarmark przyjechały trzy wróżki z jednym wozem i jedną talią. Mówiły klientom, co ich czeka, ale na sobie same nie umiały sprawdzić. Umówiły się więc: co wieczór każda przepowie, ile lew weźmie, i zobaczą, czyja wiedza jest coś warta. Klient, który dostał dobrą wróżbę, zostawiał monetę, a za dwie monety kuglarz z sąsiedniego wozu przesuwał, co trzeba. Ostatniego wieczoru liczyły razem, bo zakład był o wóz, a wóz był wspólny.
+
+
+Podpowiedzi
+
+ * Sama przepowiednia to tylko połowa: druga połowa to pomóc pozostałym. Ta, która ma już swoje lewy, oddaje następne tej, której brakuje.
+ * Widzicie wszystkie przepowiednie: wychodź w klan tej, która potrzebuje lew, i dokładaj niską.
+ * Monety zbierajcie wysoką kartą, która i tak bierze. Dwa żetony w zapasie to spokojny ostatni wieczór.
+ * Odkładaj karty środkowe (9, 10, walet), zostawiaj pewne w górę (A, K) i w dół (6, 7).
+
+
+Skąd te liczby (sim/przepowiednie.js, serie 9 wieczorów; mocni z rolloutami / prości)
+
+ * 3 os: 14+ 89 / 56%, 16+ 67 / 31%, 18+ 39 / 9%. Bez monet: 14+ 50%, 16+ 27%, 18+ 5%.
+ * 2 os: 9+ 97 / 42%, 11+ 84 / 9%, 13+ 57 / 2%.
+ * Moneta na dowolnej karcie w lewie (zamiast na biorącej) była za mocna: prawie zawsze komplet.

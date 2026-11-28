@@ -1,16 +1,7 @@
-Talia za przeciwnika: Oneonta, Gongor, Euchre
-Solo, 20-32 karty. Rozdanie 1-3 min, partia 10-20 min. Łączy je przeciwnik: zakryta talia albo ręka, która gra kartą z wierzchu, bez żadnych reguł. Zwykłe lewy (obowiązek koloru, bez obowiązku bicia), chyba że napisano inaczej.
+Gongor Whist: talia za przeciwnika
+Solo, 32 karty. Rozdanie 1-3 min, partia 10-20 min. Przeciwnik: zakryta ręka, która gra kartą z wierzchu, bez żadnych reguł. Zwykłe lewy (obowiązek koloru, bez obowiązku bicia), chyba że napisano inaczej.
 
-W skrócie: trzy lewowe solo, w których przeciwnikiem jest zakryta talia (albo ręka) grająca kartą z wierzchu. Zapowiadasz albo wybierasz atu i walczysz o swoją liczbę lew.
-
-
-Oneonta Whist (R. Hutnik, 1993)
-
- * 22 karty: 10-A w 4 kolorach i 2 jokery (najstarsze atuty, duży nad małym). Po 9 dla ciebie i zakrytej ręki; z 4 pozostałych odkryj jedną: jej kolor = atu (joker: bez atu, drugi joker bije wszystko).
- * Zapowiadasz 1-9 lew albo null: obiecujesz zero lew i sam wybierasz jego stawkę 1-9. Zakryta ręka zawsze wychodzi wierzchnią kartą.
- * Dokładnie: + zapowiedź. Za mało: - zapowiedź. Za dużo: zapowiedź minus 1 za każdą nadróbkę (ostrzej: 0). Null: zero lew + stawka, choć jedna lewa - stawka.
- * Wariant E. Allarda: 9 rozdań; zapowiedź dokładna + tyle, nadróbka -1, wpadka - cała zapowiedź; null udany +10, nieudany: liczba wziętych lew minus 10 (czyli od -9 do -1). Wygrana: ponad 30.
- * 2+ os (wg autora): bez zakrytej ręki, każdy zapowiada, gra do uzgodnionej liczby punktów; ręce po co najmniej 7, w razie potrzeby dokładasz 9, 8...
+W skrócie: lewowa solo, w której przeciwnikiem jest zakryta ręka grająca kartą z wierzchu. Zapowiadasz liczbę lew, a asy po kolei zmieniają atu, także na twoje życzenie.
 
 
 Gongor Whist (P.D. Magnus)
@@ -21,15 +12,6 @@ Gongor Whist (P.D. Magnus)
  * Trafiona zapowiedź: grasz dalej. Potem AFT HAND: drugie rozdanie z reszty talii, bez tasowania i bez zmiany stosu asów. Następnie tasujesz wszystko.
  * Wynik: na koniec 4 par rozdań (wszystkie zapowiedzi 0-7) liczysz trafienia; cel 5 z 8 (łatwiej 4, trudniej 6). W oryginale jedno pudło to przegrana, ale na zwykłych kartach to prawie niemożliwe (w symulacji ani jednej wygranej na 1500 partii).
  * Talia 32 karty (7-A): 4 asy osobno jako atuty, 28 pozostałych = dokładnie 4 x 7, czyli rozdanie i aft hand bez reszty; drugie rozdanie z pary znasz co do kart. Lepsza niż 52 karty.
-
-
-Euchre Solitaire (N. Bumppo)
-
- * 24 karty (9-A). Atu: J atu najstarszy, drugi J tej samej barwy po nim. Bierzesz 5, następną odkrywasz na talii.
- * Przyjmujesz jej kolor jako atu (karta zakryta na wierzch) albo nazywasz inny (karta na spód). Wychodzisz.
- * Gdy ty wychodzisz, talia odkrywa karty, aż trafi do koloru albo na atu; gdy ona, gra wierzchnią.
- * 3+ lewy: 1 pkt dla ciebie, mniej: 2 pkt dla talii. "Sam" (wszystkie 5): 4 pkt w jedną lub drugą stronę. Do 10.
- * Talia się skończyła: pozostałe lewy twoje.
 
 
 Skąd te liczby (sim/pom-solo.js)

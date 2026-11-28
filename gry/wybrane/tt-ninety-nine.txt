@@ -1,13 +1,14 @@
 Ninety-Nine (David Parlett, 1967)
 3 os (baza), też 1-2 i 4. Talia 36 (6-A), 30-40 min. Lewowa: dokładna zapowiedź, którą składasz z własnych kart.
 Wg https://www.parlettgames.uk/oricards/ninety9.html. Solo i koop: mój pomysł, sprawdzony symulatorem.
+Wersja tematyczna (All In): Przepowiednie, coop-klimat-allin-przepowiednie.txt
 
 W skrócie: zapowiadasz, ile lew weźmiesz, odkładając trzy karty: ich kolory to liczba (karo 0, pik 1, kier 2, trefl 3). Za trafienie premia, tym większa, im mniej osób trafiło.
 
 
 Baza (3 os)
 
- * Po 12 kart. Każdy odkłada 3 zakryte: to zapowiedź, ile z 9 lew weźmie. Kolor odłożonej karty: ♦ 0, ♠ 1, ♥ 2, ♣ 3 - sumujesz trzy karty. Wartości nie mają znaczenia. (Kształty podpowiadają: karo to zero, pik ma jeden czubek, kier dwa garby, trefl trzy listki.)
+ * Po 12 kart. Każdy odkłada 3 zakryte: to zapowiedź, ile z 9 lew weźmie. Kolor odłożonej karty: ♦ 0, ♠ 1, ♥ 2, ♣ 3 - sumujesz trzy karty. Wartości nie mają znaczenia.
  * Atu: pierwsze rozdanie BA. Potem zależnie od tego, ilu trafiło w poprzednim: 0 - karo, 1 - pik, 2 - kier, 3 - trefl.
  * Wychodzi lewy sąsiad rozdającego. Zwykłe lewy, bez obowiązku bicia.
 

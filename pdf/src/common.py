@@ -1,7 +1,7 @@
 # wspolne: tekst gry (.txt) -> HTML, dopasowanie czcionki do strony, druk Chrome
 import io, os, re, html, subprocess, sys, tempfile, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-GRY = ROOT / 'gry'
+GRY = ROOT / 'gry' / 'wybrane'
 OUT = ROOT / 'pdf'
 CHROME = next((p for p in [r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'] if os.path.exists(p)), 'chrome')
 

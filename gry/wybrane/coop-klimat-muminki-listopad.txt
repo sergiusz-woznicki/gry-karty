@@ -1,0 +1,93 @@
+LISTOPAD
+Muminki, talia fioletowa. Koop 2 os, ok. 15 min za dzień, kampania: sześć dni. Pasjans we dwoje z zakrytymi rękami: o kartach się milczy. Na podst. Czterech stosów (solo-cztery-stosy.txt); klimat z "Doliny Muminków w listopadzie". Sprawdzone symulatorem, nie przy stole.
+
+W skrócie: jest listopad, a Muminków nie ma w domu. Do pustego domu w Dolinie przychodzą goście, każdy ze swoim smutkiem, i czekają. Rozmawiają mało. Razem musicie przeżyć listopad: położyć całą talię na cztery stosy, dwie noce rosną, dwa dni maleją. O swoich kartach nie mówicie nic. Pomagają wspomnienia o Muminkach.
+
+
+Karty
+
+ * Talia fioletowa, 52 karty. Jokery to przyjaciele (niżej), poza talią.
+ * Starszeństwo jak w Czterech stosach: ranga (2 najniższa, A najwyższa), przy tej samej randze ♣ < ♦ < ♥ < ♠. 52 stopnie, od 2♣ do A♠.
+ * Figury to wspomnienia o Muminkach. Gdy kładziesz figurę na stos, wspomnienie robi swoje:
+   MUMINEK (K) był zawsze pierwszy do pomocy: następna osoba kładzie w swojej turze tylko jedną kartę, jeśli chce.
+   PANNA MIGOTKA (Q) nigdy nie przychodziła z pustymi rękami: dobierz od razu jedną kartę.
+   MAŁA MI (J) robiła wszystko na odwrót: w tej turze jedną kartę możesz położyć pod prąd, najwyżej o cztery stopnie (na 9♥ w górę: od 8♥ do 9♦).
+   MUMINEK I MIGOTKA (A) razem: jedną kartę z ręki włóż pod spód talii.
+ * Rośliny na blotkach nic nie znaczą; to ogród, który zostawiła Mamusia.
+
+Przygotowanie
+
+ * Cztery stosy: dwie NOCE (rosną: zaczynają poniżej 2♣) i dwa DNI (maleją: zaczynają powyżej A♠).
+ * Każde 5 kart na rękę (w niektóre dni mniej). Reszta to talia.
+
+Tura
+
+ * Połóż co najmniej dwie karty (talia pusta: co najmniej jedną), więcej, jeśli chcesz:
+   na NOC kartę wyższą od wierzchu, na DZIEŃ kartę niższą;
+   COFKA: na każdy stos kartę tej samej rangi co wierzch, w drugą stronę (na noc z 7♥ możesz dać 7♣ albo 7♦).
+ * Dobierz do pełnej ręki. Następna osoba.
+ * Nie możesz położyć, ile trzeba: listopad was pokonał. Wszystko położone: przeżyliście ten dzień.
+
+Cisza
+
+ * Nie mówicie o kartach: ani rang, ani kolorów, ani "mam blisko". W swojej turze wolno powiedzieć jedno: "tej nocy nie ruszajcie" albo "na ten dzień uważajcie".
+
+Przyjaciele (jokery, każdy raz w dniu, gdy utkniecie; odwróć po użyciu)
+
+ * HATIFNATOWIE przynoszą burzę: stos, który zaszedł najdalej, zaczyna od nowa (noc znów poniżej 2♣, dzień powyżej A♠). Potem grasz dalej.
+ * BOBEK chowa się, gdzie popadnie: jedną kartę połóż na dowolny stos, nawet wbrew kierunkowi. Liczy się jako położona.
+
+
+Kampania: listopad w pustym domu
+
+ * Dni po kolei. Przegrany dzień nie kończy listopada; wynik: ile dni przeżyliście. 3 goście się do siebie przyzwyczaili. 4 w domu pachnie jedzeniem. 5 ktoś śpiewa. 6 Muminki wracają.
+
+Dzień 1. Filifionka
+
+Filifionka myła okna, kiedy spadła z gzymsu. Przestraszyła się tak bardzo, że od tej pory nie mogła sprzątać i bała się wszystkiego, co wcześniej trzymała w porządku. Postanowiła odwiedzić Mamusię Muminka. Dom był pusty, drzwi otwarte, a w kuchni stał dzbanek z zeschniętymi liśćmi.
+Ręka 5. Przyjaciół jeszcze nie ma.
+
+Dzień 2. Hemul
+
+Hemul przyjechał z wielkim planem: będą żeglować, będzie porządek i wspólne posiłki o stałej porze. Mówił tak dużo, że nikt go nie słuchał, a on nie słuchał nikogo.
+Ręka 5. Tego dnia nie ma sygnału: nie wolno powiedzieć nawet "tej nocy nie ruszajcie".
+
+Dzień 3. Mały Toft
+
+Mały Toft spał w łodzi Tatusia i opowiadał sobie historie o Mamusi, której nigdy nie spotkał. Czekał na nią codziennie. W jego historiach pojawiło się coś małego i elektrycznego, co rosło, im bardziej się bał.
+Ręka 4. Przyjaciele: Bobek.
+
+Dzień 4. Mimbla
+
+Przyszła Mimbla, starsza siostra Małej Mi, czesała długie włosy i nie przejmowała się niczym. Przy niej nawet Filifionka zaczęła się śmiać. Wieczorem przyszła burza z Hatifnatami, ale nikt się nie przestraszył.
+Ręka 4. Przyjaciele: Hatifnatowie (Bobek nie).
+
+Dzień 5. Bardzo stary pan
+
+Przyszedł bardzo stary pan, który zapomniał, jak się nazywa, więc nazwał się sam. Twierdził, że w strumieniu za domem żyje szczupak, i całymi dniami go łowił. Zamknął się w szafie z lekarstwami Mamusi, a reszta musiała go z niej wyciągać.
+Ręka 4. Kładzie się co najmniej trzy karty (talia pusta: jedną). Przyjaciele: obaj.
+
+Dzień 6. Włóczykij
+
+Włóczykij wrócił do Doliny, bo zgubił pięć taktów melodii, którą miał napisać. W listopadzie nic się nie cofa: dni są coraz krótsze, noce coraz dłuższe. Goście urządzili przyjęcie w pustym domu i każdy przyniósł, co miał.
+Ręka 4. Bez cofki. Przyjaciele: obaj.
+
+Epilog
+
+Jeśli przeżyliście szósty dzień: goście rozeszli się do swoich domów, każdy trochę mniej smutny niż przyszedł. Został tylko mały Toft. Stał na brzegu i patrzył na morze, aż zobaczył światło latarki na łódce, która wracała z wyspy. Muminki wracały do domu.
+W każdym innym wypadku: Muminki wrócą wiosną. Listopad kiedyś się skończy.
+
+
+Podpowiedzi
+
+ * Kładź tylko tyle, ile musisz, chyba że następna karta pasuje prawie bez straty.
+ * Muminek pod koniec swojej tury to prezent dla drugiej osoby: będzie mogła położyć tylko jedną.
+ * Małą Mi trzymaj na chwilę, gdy stos rozjechał się o krok za daleko.
+ * Hatifnatów zostawcie na koniec, gdy wszystkie stosy są daleko.
+
+
+Skąd te liczby (sim/listopad.js; kopia sim/stosy.js z mocami wspomnień i przyjaciółmi)
+
+ * Dni po kolei: 77, 74, 78, 77, 69, 67%.
+ * Bez mocy wspomnień: dzień 1 63% (z mocami 77%), dzień 3 60% (78%).
+ * Ręka 4 bez przyjaciół: 33%; z obydwoma 97% (stąd trzy karty albo brak cofki w dniach 5 i 6). Ręka 3 z obydwoma: 46%.

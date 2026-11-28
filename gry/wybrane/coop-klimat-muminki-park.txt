@@ -1,0 +1,92 @@
+NOC ŚWIĘTOJAŃSKA
+Muminki, talia z roślinami. Koop 2 os, ok. 20 min za noc, kampania: pięć nocy. Trzykartowe układy pokerowe o siedem tabliczek. Na podst. Frontu (inne-front.txt), koop przeciw talii; klimat z "Lata Muminków": Włóczykij wyrywa tabliczki z zakazami w parku Strażnika. Sprawdzone symulatorem, nie przy stole.
+
+W skrócie: w parku stoi siedem tabliczek z zakazami. Po waszej stronie każdej tabliczki układacie trzy karty, Strażnik po swojej kładzie karty z talii. Lepszy układ wyrywa tabliczkę albo wbija ją głębiej. Rośliny na kartach to nasiona Hatifnatów: tam, gdzie je posiejecie, Strażnik boi się podejść.
+
+
+Karty
+
+ * Talia z roślinami, 52 karty. Jokery to przyjaciele (niżej).
+ * Postacie na figurach. Gdy kładziesz postać przy tabliczce, robi swoje:
+   MAŁA MI (A) gryzie Strażnika w łydkę: ostatnią kartę Strażnika przy tej tabliczce (jeśli ma mniej niż trzy i tabliczka nie jest rozstrzygnięta) połóż pod spód talii.
+   MUMINEK (K) przyprowadza kogoś: dobierz jedną kartę więcej (masz rękę o jedną większą do końca nocy).
+   PANNA MIGOTKA (Q) patrzy w lusterko: obejrzyj dwie wierzchnie karty talii i połóż je z powrotem w dowolnej kolejności.
+   TATUŚ (J) gubi kapelusz i znajduje lepszy: dobierz jedną kartę, potem jedną kartę z ręki połóż pod spód talii.
+ * NASIONA: rośliny na blotkach (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣). Dopóki przy tabliczce po waszej stronie leży roślina, a wasza strona nie jest pełna, Strażnik tam nie kładzie (chyba że nie ma już innego miejsca).
+ * As w układzie: wysoki, ale też A-2-3. Kolory jak zwykle.
+
+Przygotowanie
+
+ * Siedem tabliczek w rzędzie między wami a Strażnikiem (zapałki, monety, karteczki z zakazami).
+ * Każdy 5 kart na rękę, zakryte. Reszta to talia: to Strażnik.
+
+Tura (na zmianę, a po każdej turze Strażnik)
+
+ 1. Połóż jedną kartę po waszej stronie dowolnej tabliczki (najwyżej trzy wasze karty przy jednej). Postać robi swoje.
+ 2. Dobierz jedną. Talia pusta: gracie z ręki.
+ 3. STRAŻNIK: odkryj wierzchnią kartę talii. Kładzie ją przy pierwszej od lewej tabliczce, gdzie jego karty mają ten sam kolor albo tę samą rangę co nowa. Jeśli takiej nie ma: przy następnej po kolei, która ma miejsce (zaczyna od tabliczki obok tej, przy której położył ostatnio; po siódmej znów pierwsza). Omija tabliczki z nasionami.
+
+Układy (od najsilniejszego, jak we Froncie)
+
+ * Poker (3 kolejne w kolorze), trójka, kolor, strit (3 kolejne, też A-2-3 i Q-K-A), para, nic. Przy tym samym układzie wyższa najwyższa karta, potem następna; zupełnie równe: kto pierwszy dołożył trzecią.
+ * Tabliczka rozstrzygnięta, gdy z obu stron leżą trzy karty. Wcześniej: macie trzy, a Strażnik nie pobije was nawet najlepszymi kartami, których nie widać (ani na stole, ani w waszych rękach). Pokażcie to i wyrwijcie tabliczkę.
+
+Rozmowa
+
+ * O stole mówcie, ile chcecie ("tę tabliczkę zostaw mnie"). O ręce nie: ani rang, ani kolorów, ani "mam coś do pokera".
+
+Przyjaciele (jokery, każdy raz w nocy, w swojej turze, odwróć po użyciu)
+
+ * WŁÓCZYKIJ siedzi na dachu i gra: Strażnik w tej turze nie kładzie karty (odłóż ją pod spód talii).
+ * HATIFNATOWIE wyrastają z ziemi i świecą: zdejmij jedną kartę Strażnika z nierozstrzygniętej tabliczki pod spód talii.
+
+
+Kampania: lato w parku
+
+ * Noce po kolei. Przegrana noc nie kończy lata: następna noc to nowa próba. Wynik: ile nocy wygraliście. 3 Strażnik zdjął mundur. 4 park jest pełen dzieci. 5 noc świętojańska trwa do rana.
+ * Wygrana nocy: jak podano przy nocy. "Do końca" znaczy: grajcie, aż wszystkie tabliczki się rozstrzygną, i liczcie wyrwane.
+
+Noc 1. Tabliczki
+
+Powódź zabrała Muminkom dom aż do lasu, a Włóczykij poszedł przodem i trafił do parku. W parku wszędzie stały tabliczki: NIE WOLNO SIEDZIEĆ NA TRAWIE, ZAKAZ PALENIA, ŚMIAĆ SIĘ I GWIZDAĆ ZABRANIA SIĘ. Strażnik parku pilnował, żeby nikt nie skakał, a Strażniczka, żeby nikt nie rósł krzywo. Włóczykij nie znosił tabliczek od zawsze. Wyciągnął z kieszeni woreczek z nasionami Hatifnatów.
+Wygrana: 4 tabliczki albo 3 sąsiednie. Przyjaciół jeszcze nie ma.
+
+Noc 2. Strażnik się złości
+
+Pierwsza tabliczka wyleciała z ziemi z cichym "plop". Strażnik usłyszał i obszedł park trzy razy. Nad ranem wbił nowe, jeszcze większe.
+Wygrana: do końca, 5 tabliczek.
+
+Noc 3. Strażniczka
+
+Strażniczka nie śpi. Zagląda w każdy krzak, a gdy coś widzi, krzyczy na męża. Trzeba trzymać w rękach mniej, żeby niczego nie zgubić.
+Ręka 4 zamiast 5. Wygrana: do końca, 5 tabliczek.
+
+Noc 4. Nasiona kiełkują
+
+W trawie zaczęło coś trzeszczeć. Spod ziemi wychodziły białe, miękkie Hatifnaty, z każdego nasiona po jednym, i były naelektryzowane jak burza. Włóczykij usiadł na dachu domku Strażnika i zagrał na harmonijce.
+Dochodzą Włóczykij i Hatifnatowie. Ręka 5. Wygrana: do końca, 6 tabliczek.
+
+Noc 5. Noc świętojańska
+
+Była najkrótsza noc w roku. Hatifnatowie świecili w całym parku, Strażnik uciekał przed nimi, a jego guziki iskrzyły. Ostatnie tabliczki padały jedna po drugiej. Z krzaków wyszły leśne dzieci, dwadzieścioro czworo, które Strażnik trzymał w parku, i poszły za Włóczykijem.
+Ręka 4. Przyjaciele: obaj. Wygrana: do końca, 6 tabliczek.
+
+Epilog
+
+Jeśli wygraliście piątą noc: w parku nie ma już żadnej tabliczki. Leśne dzieci jedzą placki w trawie, na której wolno siedzieć, a Włóczykij nie wie, co z nimi zrobić, bo nigdy nie chciał mieć nikogo na głowie. Trzeba będzie im zrobić teatr.
+Mistrzostwo: noc 5 z celem 7 tabliczek (ok. 1 na 5).
+
+
+Podpowiedzi
+
+ * Nasiono kładź tam, gdzie zaczynasz dobry układ: Strażnik nie zepsuje go swoją kartą, póki nie dołożysz trzeciej.
+ * Małą Mi kładź przy tabliczce, gdzie Strażnik ma już coś dobrego. Mi przy pustej stronie Strażnika nic nie gryzie.
+ * Migotka przed twoją turą to podgląd: wiesz, gdzie Strażnik położy następną.
+ * Strażnik kładzie do koloru: jeśli ma przy tabliczce dwa piki, następny pik pójdzie tam. Policz piki w talii.
+
+
+Skąd te liczby (sim/park.js; kopia sim/front.js z mocami, nasionami i przyjaciółmi; gracze sprawdzają ruchy Monte Carlo)
+
+ * Noce po kolei: 97, 87, 79, 61, 52%. Cel 7 tabliczek w nocy 5: 19%.
+ * Bez mocy i nasion, do końca: 5 tabliczek 65% zamiast 87%, 6 tabliczek 30% zamiast 51%. Zachłanni gracze (najlepsza karta na oko), 6 tabliczek: 35%.
+ * Odrzucone: Strażnik kładący dwie karty na turę albo zaczynający z kartą przy każdej tabliczce (łatwiej, nie trudniej: psuje sobie kolory).

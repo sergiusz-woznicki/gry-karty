@@ -42,7 +42,6 @@ Meldunek: pokazać czy nie?
 
  * Meldując, zdradzasz drugą kartę pary i oddajesz wyjście w króla albo damę. Symulator nie widzi tu kosztu: obrona, która wie o drugiej karcie, gra tak samo skutecznie jak taka, która nie wie. Meldunek jest wart kilkadziesiąt oczek, wiedza o jednej karcie prawie nic.
  * Prawdziwe pytania są dwa: ile zalicytować z meldunkiem w ręce i kiedy meldować. Wcześnie: atu zmienia się, póki ty masz jego długość, a przeciwnicy jeszcze nie wiedzą, czego się pozbywać.
- * Gra, w której pokazanie naprawdę kosztuje: Pikieta (mix-pikieta.txt): tam deklaracje ujawniają całe układy i bywa, że lepiej zamilczeć.
 
 
 Podpowiedzi

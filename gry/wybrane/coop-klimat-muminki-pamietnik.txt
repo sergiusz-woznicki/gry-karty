@@ -1,0 +1,95 @@
+PAMIĘTNIKI TATUSIA
+Muminki, talia z roślinami. Koop 2 os, ok. 30 min za rozdział, kampania: cztery rozdziały. Opowieść z kart: ciąg różniący się najwyżej o 1. Na podst. Peasant's Revolt (solo-peasants-revolt.txt): ciąg z ręki, poparcie, które daje dobieranie, wielki finał; tu zamiast wojska słuchacze, którzy chcą lepszej historii. Klimat z "Pamiętników Tatusia Muminka". Sprawdzone symulatorem, nie przy stole.
+
+W skrócie: Tatuś przeziębił się i czyta Muminkowi, Ryjkowi i Włóczykijowi pamiętniki ze swojej młodości. Wy dwoje opowiadacie razem jedną historię: każde wydarzenie trzeba rozwinąć kartami z rąk, na zmianę, krok po kroku. Kto przerwie i zażąda więcej, ten słucha dalej. Kto zaśnie, ten nie usłyszy końca.
+
+
+Karty
+
+ * Talia z roślinami. Karty 2-10 to wydarzenia i słowa opowieści.
+ * Słuchacze: tylko trefle, J♣ Q♣ K♣ A♣. Pozostałe figury odłóż do pudełka.
+ * Jokery to Ryjek i Włóczykij, którzy słuchają o swoich ojcach (niżej, od rozdziału 2).
+ * Rośliny na blotkach to ogród Samowładcy; w zasadach nic nie znaczą.
+
+Przygotowanie
+
+ * Potasuj 36 kart 2-10. 6 połóż odkrytych w rząd, posortowanych wg rang: to NOTES Tatusia. 10 to TALIA OPOWIEŚCI, zakryta; każde z was bierze z niej 4 na rękę (zakryte przed drugim).
+ * Reszta (20) razem z czterema słuchaczami, potasowana: TALIA WYDARZEŃ.
+ * Miejsce na STRONY pamiętnika (karty, które zostaną w książce) i na odrzucone.
+
+Wydarzenie
+
+ 1. Odkryj kartę z talii wydarzeń.
+    Liczba: tyle kart musicie razem dołożyć: 2-3 jedna, 4-6 dwie, 7-9 trzy, 10 cztery.
+    Słuchacz: przerywa i chce więcej. Odkryj następną liczbę (słuchacze po drodze pod spód talii); cel jak dla niej +2.
+ 2. Opowieść: zaczyna karta wydarzenia. Na zmianę, od osoby, która zaczyna to wydarzenie, każde dokłada jedną kartę z ręki albo pasuje. Karta musi różnić się od poprzedniej najwyżej o 1 (w górę, w dół, równa) albo mieć ten sam kolor. Oboje spasowali po kolei: koniec.
+ 3. NOTES: gdy zagrasz kartę rangi r, dobierz z talii opowieści tyle kart, ile kart rangi r leży w notesie (najwyżej dwie).
+ 4. Udana (dołożyliście co najmniej tyle, ile trzeba): pierwszą i ostatnią z waszych kart połóż do notesu albo na strony. Resztę i kartę wydarzenia na odrzucone. Słuchacz zostaje i odtąd pomaga (niżej).
+    Nieudana: wasze karty na odrzucone. Słuchacz zasypia (odłóż go do pudełka).
+ 5. Każde dobiera jedną kartę (najwyżej do dziewięciu). Talia opowieści pusta: przetasuj odrzucone. Zaczyna następna osoba.
+
+Rozmowa
+
+ * O tym, co leży, mówcie dowolnie ("potrzeba jeszcze dwóch", "nie zamykaj, mam coś"). O ręce nie wolno: ani rang, ani kolorów.
+
+Koniec rozdziału
+
+ * Trzech słuchaczy zasnęło: rozdział przegrany.
+ * Talia wydarzeń pusta: na stronach leży co najmniej 14 kart (rozdział 1: 12). Rozdział wygrany. Mniej: Tatuś zgubił wątek, przegrany.
+
+Słuchacze, którzy zostali (każdy raz na wydarzenie)
+
+ * MAŁA MI (A♣) nie lubi nudy: osoba, która zaczyna wydarzenie, może odrzucić z ręki dowolnie wiele kart i dobrać tyle samo.
+ * MUMINEK (K♣) zawsze wierzy tacie: jedną kartę możecie dołożyć bez warunku.
+ * PANNA MIGOTKA (Q♣) woli piękne historie: wydarzenie ze słuchaczem możecie odłożyć pod spód talii wydarzeń i odkryć następne (nie dwa razy z rzędu).
+ * TATUŚ (J♣) przypomina sobie, jak było naprawdę: jedna karta może różnić się o 2.
+
+Przyjaciele (jokery, każdy raz w rozdziale)
+
+ * RYJEK pyta o swojego tatę, kolekcjonera guzików: przy wydarzeniu ze słuchaczem weź z odrzuconych jedną kartę, która pasuje do opowieści.
+ * WŁÓCZYKIJ pyta o swojego tatę, który nie znosił zakazów: słuchacz, któremu zabrakło najwyżej dwóch kart, i tak zostaje.
+
+
+Kampania: cztery rozdziały pamiętnika
+
+ * Rozdziały po kolei. Przegrany rozdział można powtórzyć raz; potem idźcie dalej. Wynik: ile rozdziałów wygraliście. 2 Tatuś czyta dalej. 3 Muminek chce, żeby to się nie kończyło. 4 cała rodzina zna już historię, jak Tatuś poznał Mamusię.
+
+Rozdział 1. Dom dla podrzutków
+
+Tatusia znaleziono w papierowej torbie na progu domu dla podrzutków, który prowadziła Hemulica. Hemulica kazała myć uszy, jeść o stałej porze i nie zadawać pytań. Tatuś zadawał same pytania. Pewnej nocy napisał na ścianie list pożegnalny, zawinął się w prześcieradło i uciekł w świat, przekonany, że urodził się pod szczególną gwiazdą.
+Strony: 12. Słuchacz dołącza z celem +1 zamiast +2. Przyjaciół jeszcze nie ma.
+
+Rozdział 2. Fredrikson
+
+Nad rzeką Tatuś spotkał Fredriksona, wynalazcę, który budował łódź i nie mówił prawie nic. Był z nim jego krewniak, drobny i nerwowy, który zbierał guziki i ciągle coś gubił. Ryjek podskoczył: to przecież jego tata! Zbudowali łódź, a Tatuś wymalował na niej nazwę, której nikt nie umiał przeczytać.
+Dochodzi Ryjek. Strony: 14.
+
+Rozdział 3. Wyspa Samowładcy
+
+Wiatr zaniósł ich na wyspę, którą rządził Samowładca, wielki miłośnik niespodzianek i zasadzek. Mieszkała tam też Mimbla z mnóstwem dzieci i spokojny, leniwy włóczęga, który nie znosił tabliczek z zakazami i zawsze spał w kapeluszu. Włóczykij nic nie powiedział, ale słuchał bardzo uważnie.
+Dochodzi Włóczykij. Strony: 14. Słuchacze chcą dużo: cel +3.
+
+Rozdział 4. Burza
+
+Na urodziny Samowładcy rozpętała się burza. W nocy fale wyrzuciły na brzeg kogoś, kto trzymał się kurczowo torebki. Tatuś skoczył do wody i wyciągnął ją na piasek. Była to Mamusia, a w torebce miała wszystko, co potrzeba: suche skarpety, cukierki i proszek na ból brzucha.
+Strony: 14. Dwóch śpiących słuchaczy kończy rozdział (nie trzech). Przyjaciele: obaj.
+
+Epilog
+
+Jeśli wygraliście czwarty rozdział: Tatuś zamknął pamiętnik i powiedział, że to był dopiero początek. Ryjek wiedział już, skąd ma miłość do guzików, Włóczykij, skąd nie znosi zakazów, a Muminek, że tata naprawdę urodził się pod szczególną gwiazdą.
+W każdym innym wypadku: Tatuś zasnął nad pamiętnikiem. Jutro przeczyta resztę.
+
+
+Podpowiedzi
+
+ * Nie wykładaj więcej, niż trzeba: każda karta ponad cel to karta mniej na słuchacza.
+ * Notes daje dobieranie: kładź do niego rangi, które zostają na rękach i w talii opowieści. Strony kładź dopiero, gdy notes jest już dobry, ale nie za późno.
+ * Ten sam kolor ratuje skok: po 3♥ można 9♥.
+ * Przy słuchaczu powiedz, ile wam brakuje. Drugie zdecyduje, czy dołożyć, czy zostawić coś na następnego.
+
+
+Skąd te liczby (sim/pamietnik.js; gracze dokładają kartę, która daje dobieranie i zostawia najwięcej dalszych ruchów, i pasują, gdy cel jest osiągnięty)
+
+ * Rozdziały po kolei: 75, 63, 75, 59%.
+ * Rozdział 2 bez mocy słuchaczy: 55% (z mocami 62%). Gracze dokładający losowo i do oporu: 46%.
+ * Odrzucone: cel połowa liczby (prawie same porażki), dobieranie do pełnej ręki po każdym wydarzeniu (ręka nic nie kosztuje: losowi i rozsądni wygrywają tyle samo), wszystkie figury jako słuchacze (16 słuchaczy: prawie zawsze ktoś zaśnie trzy razy).

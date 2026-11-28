@@ -1,6 +1,7 @@
 MAHJONG PASJANS
 Solo, talia 52, ok. 10 min. Pasjans otwarty: wszystko widać od początku. Adaptacja własna mahjonga pasjansowego (Shanghai), sprawdzona symulatorem.
 Wg https://en.wikipedia.org/wiki/Mahjong_solitaire; układ i zasada wolnej karty na zwykłe karty: moje.
+Wersja tematyczna (Muminki, koop 2 os): Pary do tańca, coop-klimat-muminki-pary.txt
 
 W skrócie: zdejmujesz pary kart tej samej rangi, ale tylko wolne, a karta jest wolna dopiero, gdy ma luz z boku. Liczba się nie liczy, liczy się kolejność.
 

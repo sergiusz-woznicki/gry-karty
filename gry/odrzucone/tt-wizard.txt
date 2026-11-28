@@ -1,0 +1,18 @@
+Wizard (odrzucone ze zbioru: Oh Hell z jokerami, więcej losu)
+3-6 os, talia 60; 2 os i solo: 36. Wg oficjalnych zasad Wizarda (Amigo). Zasady Oh Hell: wybrane/tt-oh-hell.txt.
+
+
+Wizard
+
+ * Talia 60: 52 + 4 czarodziejów (biją wszystko; dwóch w lewie: bierze pierwszy zagrany) i 4 błaznów (nie biją niczego).
+ * Ze zwykłych kart: dwie jednakowe talie (ten sam rewers, ok. 10-15 zł sztuka). Czarodzieje: 4 jokery z obu talii (zwykle po 2-3 w talii). Błazny: cztery dwójki z drugiej talii z wyraźną kropką flamastrem na licu, w obu rogach. Rewersy zostają nietknięte, więc nic nie zdradzają.
+ * 3-6 os; rozdania 1, 2, 3 ... aż do końca talii. Czarodziej i błazen nie zwalniają innych z koloru, ale można je zagrać zawsze.
+ * Trafione: 20 + 10 za lewę; pudło: -10 za każdą różnicę.
+
+Wizard 2 os (i solo)
+
+ * 36 kart: 4 kolory 1-8, 2 czarodziejów, 2 błaznów (np. A-8, K jako czarodzieje, Q jako błazny, po 2). Po 11, trzecia ręka martwa; z 3 reszty odkryj atu.
+ * Zapowiadasz 0-11, trafić dokładnie: 20 + 10 za lewę; pudło: -10 za każdą różnicę.
+ * Martwa ręka: zawsze 3 karty odkryte, gra druga w lewie. Kartę wybiera zwycięzca poprzedniej lewy; on też wychodzi.
+ * 8 pik wolno zagrać zawsze; lewa z nią nie liczy się nikomu.
+ * Solo: 3 ręce po 11. Automa zawsze wychodzi wierzchnią kartą, ty prowadzisz martwą rękę. Automa i martwa: 10 za lewę, bez zapowiedzi. Wygrywasz, gdy masz najwięcej (trudniej: więcej niż oboje razem).
