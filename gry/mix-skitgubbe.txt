@@ -7,7 +7,7 @@ W skrócie: najpierw lewami zbierasz rękę, potem się jej pozbywasz: bijesz os
 
 Faza 1
 
- * Po 3 karty, reszta talon. Lewa dwukartowa: jeden wychodzi, sąsiad z lewej dokłada; starsza ranga bierze (kolory bez znaczenia, as najwyższy). Wychodzi dalej zwycięzca, zawsze z następnym po lewej.
+ * Po 3 karty, reszta talon. Lewa dwukartowa: jeden wychodzi, sąsiad z lewej dokłada; starsza ranga bierze (kolory bez znaczenia, as najwyższy). Zwycięzca kładzie obie karty zakryte na swoją kupkę: to jego ręka na fazę 2. Wychodzi dalej zwycięzca, zawsze z następnym po lewej.
  * Po każdej zagranej karcie dobierasz do 3. Zamiast z ręki wolno zagrać wierzch talonu (trzeba go zagrać).
  * Remis: karty zostają, oboje dobierają, ten sam gracz wychodzi ponownie; kto wygra, bierze wszystko. Nie musisz bić: słabą kartę lepiej oddać i dać lewę komu innemu.
  * Ostatnia karta talonu wyznacza atu; kto ją dociągnie, trzyma ją zakrytą.

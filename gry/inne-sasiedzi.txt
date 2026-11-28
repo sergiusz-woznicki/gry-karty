@@ -14,7 +14,7 @@ Tura
 
  * Każdy wybiera kartę, odkrywacie naraz, resztę ręki oddajecie sąsiadowi: w epoce I w lewo, w II w prawo, w III w lewo.
  * Buduj: przed tobą cztery kolumny, po jednej na kolor. Kartę n kładziesz na swojej kolumnie, jeśli jej wierzch to n-3 lub więcej (i mniej niż n). A, 2 i 3 zawsze można położyć na pustej.
- * Nie masz takiego wierzchu, ale w kolumnie sąsiada leży karta n-3, n-2 albo n-1: daj mu monetę i buduj, jakby była twoja.
+ * Twój wierzch jest niższy niż n-3 (karta przeskoczyłaby za dużo), ale w kolumnie tego samego koloru u sąsiada z lewej albo z prawej leży, gdziekolwiek, karta n-3, n-2 albo n-1: daj mu monetę i połóż kartę na swojej kolumnie, jakby tamta była twoja. Bez monety nie kupisz.
  * Albo odrzuć kartę i weź dwie monety.
 
 Koniec epoki

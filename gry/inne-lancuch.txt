@@ -18,7 +18,7 @@ Budowa
 
 Punkty
 
- * Liczba na ukończonej karcie. Każda moneta ♠ (z produkcji i z przerobu, odkładaj): 1. Figura: 1 za każdą twoją ukończoną kartę jej koloru, z nią samą.
+ * Liczba na ukończonej karcie (figura nie ma liczby, liczy się ją niżej). Każda moneta ♠ (z produkcji i z przerobu, odkładaj): 1. Figura: 1 za każdą twoją ukończoną kartę jej koloru, z nią samą.
 
 
 Podpowiedzi

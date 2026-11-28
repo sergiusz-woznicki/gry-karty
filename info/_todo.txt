@@ -39,6 +39,7 @@ PACZKA 2: grupa i dedukcja
 ==============================================
 PACZKA 3: pojedynki, układy, pasjanse
 --- sw: wybieram...
+STAN 2026-11-28: zrobione Patroni (inne-patroni), Trzy rzędy (inne-trzy-rzedy), Russian Bank (solo-russian-bank, bez symulatora: tradycyjna), Cztery stosy (solo-cztery-stosy, pasjans koop), Beleaguered Castle i Black Hole (w solo-pasjanse-otwarte), Kamienice (inne-kamienice). Odpadły: Ocean's Eleven (los: brak ręki, jedyna decyzja to poddać się albo dobrać), Stand Off (nie ma go na pagat, opis był z pamięci, błędny), 6 nimmt na dwóch taliach (dużo losu, sztuczny porządek 104 kart). Zostaje: kolejne pasjanse koop we dwoje i wersje muminkowe (punkt 1 z _spec).
 ==============================================
 
  * W stronę Hanamikoji (większość, dziel i wybieraj). Nakład: średni.
@@ -67,15 +68,19 @@ DROBNE I DO PRZEJRZENIA
 ==============================================
 
  * Licytacja jawna (dziś tylko GOPS, w ciemno), w stronę For Sale bez sumowania. Niski priorytet.
---- sw: dobre
+--- sw: dobre! priorytet wysoki!
    W skrócie: na stole kilka posiadłości (karty odkryte). Licytujesz kartami z ręki wg starszeństwa, bez sumowania: kto pasuje, bierze najsłabszą, ostatni najlepszą. Potem drugi etap: sprzedajesz posiadłości w ciemno za wystawione karty.
+
  * W stronę 6 nimmt na dwóch taliach (5+ os).
---- sw: chyba nie
-   W skrócie: wszyscy naraz kładą kartę zakrytą, potem odkrywają i dokładają po kolei od najniższej do czterech rzędów: każda karta idzie za najbliższą niższą. Szósta w rzędzie zabiera pięć poprzednich jako karne. Trzeba prostego porządku 104 kart bez liczenia (ranga, potem kolor, potem rewers?).
- * Écarté. W skrócie: 2 os, 32k, pięć kart na rękę, wymiana kart przed rozdaniem za zgodą przeciwnika, wygrywa trzy lewy z pięciu. Krótka lewowa; sprawdzić, czy wnosi coś ponad to, co już jest.
---- sw: mam opis gdzie indziej
- * Ocean's Eleven (pagat, best 2-player). W skrócie: jedenaście rąk pokerowych naraz przed graczami, dokładanie po karcie, każda ręka porównywana z naprzeciwległą. Porównać z Frontem.
 --- sw: moze
+   W skrócie: wszyscy naraz kładą kartę zakrytą, potem odkrywają i dokładają po kolei od najniższej do czterech rzędów: każda karta idzie za najbliższą niższą. Szósta w rzędzie zabiera pięć poprzednich jako karne. Trzeba prostego porządku 104 kart bez liczenia (ranga, potem kolor, potem rewers?).
+
+ * Écarté. W skrócie: 2 os, 32k, pięć kart na rękę, wymiana kart przed rozdaniem za zgodą przeciwnika, wygrywa trzy lewy z pięciu. Krótka lewowa; sprawdzić, czy wnosi coś ponad to, co już jest.
+--- sw: mam opis gdzie indziej, wiec nie
+
+ * Ocean's Eleven (pagat, best 2-player). W skrócie: jedenaście rąk pokerowych naraz przed graczami, dokładanie po karcie, każda ręka porównywana z naprzeciwległą. Porównać z Frontem.
+--- sw: moze. jesli "best 2-player" to sprawdz.
+
  * Stand Off (pagat /invented). W skrócie: 2 os, zbierasz pięć kart jednego koloru, zanim zrobi to przeciwnik, wymieniając i podbierając ze wspólnych rzędów.
 --- sw: moze
 
@@ -92,3 +97,35 @@ DROBNE I DO PRZEJRZENIA
  * Jass, Bela, Klaberjass: już odradzane (dużo zasad).
  * Tarok, Tarot: inna talia.
  * Memory (Pelmanism): pamięć, nie kombinowanie.
+
+
+==============================================
+CZARNA LISTA: kandydaci do odsiewu (2026-11-28; nic nie wyrzucone, decyzja sw)
+==============================================
+Miary los·zasady·strategia i miód (2 × strategia - los - zasady), jak w _spis. "Ratunek": co mogłoby uzasadnić zostawienie.
+
+Mocni kandydaci (miód -1 i niżej albo czysty dubel)
+ * Pikieta 4·5·3 -3. Ok. 2/3 wyniku daje rozdanie (deklaracje), do tego pik, repik, rubikon. Ratunek: wymiana z talonu, ale jest też w Slim Tricks i Ginie.
+ * Gridcannon 4·3·2 -3. Wynik zależy od kolejności talii, decyzji mało. Ratunek: ładny cel (królowie na obrzeżach).
+ * Brydż solo (talia znaczona, CUSTOM) 3·5·3 -2. Długi algorytm bota. Dubel: Półbrydż na talii znaczonej i Bridge for One.
+ * Oneonta Whist, Euchre Solitaire 4·2·2 -2. Talia gra na ślepo, mało do zrobienia. Gongor zostaje (0).
+ * Area 52 4·2·2 -2. Wygrywa się ok. 13%, głównie los.
+ * Bezik, Pinochle 3·4·3 -1. Meldunki i oczka; to samo lepiej robią Schnapsen i Tysiąc.
+ * Kanasta 3·4·3 -1. Dużo reguł, stos odrzuconych to los. Sedno (rynek) jest w Remiku z rynkiem.
+ * Duel 52 3·4·3 -1. Trzynaście mocy z wyjątkami. Bliżej założeń: Front, Rozkaz, Cuttle. Ratunek: trzy tory i zakryte karty, czyli blef.
+ * Bridge for One 3·4·3 -1. Dubel: Brydż solo i Półbrydż solo.
+ * Scoundrel 4·1·2 -1. Los dobierania. Ratunek: jedna strona, z 8-latkiem i z żoną.
+
+Słabsi kandydaci (miód 0-1 albo częściowy dubel)
+ * 66: wariant Schnapsena, wystarczy jedno zdanie w jego pliku.
+ * Wizard: Oh Hell z jokerami, więcej losu.
+ * Baker's Game, Eight Off: warianty FreeCella, już w jednym pliku; zostawić jako wiersz, wyrzucić ze spisu.
+ * For Northwood!: dubel The Emissary (Zielnik i tak łączy oba).
+ * 500 3·4·4 +1: licytacja i talon jak w półbrydżu, do tego joker, misera i tabela punktów. Ratunek: 5 os z wołaniem partnera.
+ * Tysiąc 2·5·4 +1: dużo zasad (meldunki, musiki, bomba). Ratunek: tradycja i rodzina, mocny wygrywa 92%, więc losu mało.
+ * Skat 3·5·5 +2: w pełnej wersji mnożniki i oczka. Ratunek: najlepsza gra na trzy osoby, jest wersja odchudzona.
+ * 358, Skat oficerski, Kasyno, Peasant's Revolt, Cuttle, Mahjong karciany, Gongor: wszystkie 0, nic wyjątkowego. Kasyno: zostają Scopa i Scopone.
+ * Conquian +1: dubel Gina. Kierki, Oh Hell, Big Two, Skitgubbe, Card Capture: +1.
+ * MiniBridge 0 i Spades 0: ratunek: most do brydża i gra we czwórkę z kolegami.
+
+Sam miodek (miód +5 i wyżej): Machiavelli +7; Slim Tricks, Draft 16, Rozkaz, FreeCell +6; Półbrydż kompetytywny, Ninety-Nine, German Whist, Open Whist, Cross Purposes +5.

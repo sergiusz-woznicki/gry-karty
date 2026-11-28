@@ -9,7 +9,7 @@ Baza (4 os, partnerzy naprzeciw)
 
  * Po 13 kart. Piki są zawsze atu.
  * Zapowiedź: każdy po kolei (od lewej rozdającego) mówi, ile lew weźmie. Bez przebijania, bez rozmów. Suma zapowiedzi pary = jej kontrakt.
- * NULL: "zero lew" - osobna zapowiedź jednego gracza.
+ * NULL: zamiast liczby gracz mówi "null", czyli obiecuje nie wziąć ani jednej lewy. Wtedy kontrakt pary to sama zapowiedź partnera (null nie wchodzi do sumy). Null to osobny zakład gracza, rozliczany niezależnie od kontraktu pary (niżej).
  * Wychodzi lewy sąsiad rozdającego. Obowiązek koloru, bez obowiązku przebijania.
  * Pikiem wolno wyjść dopiero, gdy ktoś wcześniej zrzucił pika na inny kolor (albo masz same piki).
 
@@ -17,7 +17,7 @@ Punkty pary
 
  * Kontrakt wykonany: 10 za każdą zapowiedzianą lewę + 1 za nadróbkę. Każde 10 uzbieranych nadróbek: -100.
  * Niewykonany: -10 za każdą zapowiedzianą.
- * Null udany +100, nieudany -100 (lewy nulla nie pomagają partnerowi, liczą się jako nadróbki). Partner gra swoją zapowiedź normalnie.
+ * Null: zero lew +100, choć jedna -100. Lewy wzięte przez gracza z nullem nie liczą się do kontraktu partnera, tylko jako nadróbki pary. Partner gra swoją zapowiedź normalnie. Obaj z nullem: kontrakt pary 0, każdy null osobno.
  * Do 500 (krótko: 300).
 
  * Prościej, bez setek: wykonany = tyle punktów, ile zapowiedziane; nadróbka -1; wpadka minus zapowiedź; null 10. Do 40.

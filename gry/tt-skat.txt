@@ -8,10 +8,11 @@ Uwaga: najlepsza gra trójosobowa wg wielu, ale pełna oczek i mnożenia. Na dol
 
 Zasady
 
- * Po 10 kart, 2 w skacie. Wychodzi lewy sąsiad rozdającego.
- * Atuty: walety ♣ ♠ ♥ ♦ (najwyższe), potem kolor atu A 10 K Q 9 8 7. Poza atu A 10 K Q 9 8 7. Grand: atu tylko walety. Null: bez atu, A K Q J 10 9 8 7, cel: zero lew.
+ * Po 10 kart, 2 zakryte na środku (skat). Miejsca: przodek (lewy sąsiad rozdającego), środek, tył (rozdający). Wychodzi przodek.
+ * Atuty: najwyższe są cztery walety, w kolejności J♣ > J♠ > J♥ > J♦; po nich kolor atu A 10 K Q 9 8 7. Poza atu A 10 K Q 9 8 7. Grand: atu tylko walety. Null: bez atu, starszeństwo A K Q J 10 9 8 7; samotny musi nie wziąć ani jednej lewy (pierwsza wzięta: przegrał, koniec rozdania).
  * Oczka: A 11, 10 10, K 4, Q 3, J 2 (120). Samotny wygrywa, gdy ma 61+ (skat liczy się jemu).
- * Licytacja: liczby. Drugi pyta pierwszego ("18?" "tak"), aż ktoś spasuje; zwycięzcę pyta trzeci. Wygrywający może wziąć skat i odłożyć 2 karty albo grać z ręki; potem nazywa grę.
+ * Licytacja w dwóch rozmowach. Najpierw środek podaje przodkowi kolejne liczby: 18, 20, 22, 23, 24, 27, 30, 33, 35, 36, 40, 44, 45, 46, 48, 50... Przodek na każdą mówi "tak" (trzyma) albo pas. Środek może przestać podawać (pas). Kto został, z tym tak samo rozmawia tył (tył podaje, tamten odpowiada). Kto przetrwa, jest samotnym, a ostatnia przyjęta liczba to jego licytacja. Wszyscy pas: nowe rozdanie.
+ * Samotny wybiera: bierze skat do ręki i odkłada dowolne 2 karty zakryte albo nie bierze go wcale i gra z ręki (skat leży nietknięty, wartość gry wyższa). Odłożone karty i tak liczą się do jego oczek. Potem nazywa grę: kolor atu, Grand albo Null.
  * Wartość gry = baza x mnożnik. Bazy: ♦ 9, ♥ 10, ♠ 11, ♣ 12, Grand 24. Mnożnik: 1 + liczba szczytów (kolejnych najwyższych atutów od J♣, które masz albo których ci brak) + 1 za rękę + 1 za 90+ oczek + 1 za wszystkie lewy. Null 23 (z ręki 35, odkryty 46, odkryty z ręki 59).
  * Wygrana: + wartość; przegrana albo wartość poniżej licytacji: -2 x.
 

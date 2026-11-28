@@ -1,0 +1,48 @@
+PATRONI
+2 os, talia 52 (gra 21 kart), 7 zapałek albo monet, ok. 15 min. Większość i "dziel i wybieraj". Na podst. Hanamikoji (Kota Nakayama); na jednej talii, bez punktów: wygrywa czterech patronów. Sprawdzony symulatorem, nie przy stole.
+
+W skrócie: siedmiu patronów, każdy przejdzie na stronę tego, kto pokaże mu więcej swoich kart. Każdy ma cztery akcje na rundę i każdej użyje raz: schowaj, odrzuć, daj wybrać z trzech, daj wybrać z dwóch par. Kto dzieli, ten nie wybiera.
+
+
+Przygotowanie
+
+ * Patroni to rangi 2-8. Kart (kolory obojętne): 2 i 3 po dwie, 4, 5 i 6 po trzy, 7 i 8 po cztery. Razem 21. Reszta talii nie gra. Im więcej kart patrona, tym trudniej go zdobyć i tym łatwiej odbić.
+ * Między wami rząd siedmiu miejsc, 2-8 (możesz położyć tam po jednej karcie z niegrających jako szyld). Na każdym miejscu zapałka, na środku: patron jeszcze niczyj.
+
+Runda
+
+ * Potasuj 21 kart, jedną odłóż zakrytą bez oglądania (nie gra w tej rundzie). Każdy dostaje 6.
+ * Na zmianę, po cztery tury każdy (zaczyna na zmianę co rundę). W turze dobierz kartę, potem wykonaj jedną ze swoich czterech akcji, której w tej rundzie jeszcze nie użyłeś. Karty, które trafią do ciebie, kładziesz odkryte po swojej stronie przy ich patronie.
+   SCHOWAJ: jedna karta zakryta pod twoją kartą akcji. Odkryjesz ją na koniec rundy przy jej patronie.
+   ODRZUĆ: dwie karty zakryte, poza grę na tę rundę.
+   DAR: pokaż trzy karty. Przeciwnik wybiera jedną dla siebie, dwie są twoje.
+   SPÓR: pokaż cztery karty w dwóch parach (ty dzielisz). Przeciwnik wybiera parę dla siebie, druga jest twoja.
+ * Akcje możesz zaznaczać, odwracając przed sobą cztery niegrające karty (np. A ♠ ♥ ♦ ♣ = schowaj, odrzuć, dar, spór).
+
+Koniec rundy
+
+ * Odkryjcie schowane karty. Przy każdym patronie: kto ma po swojej stronie więcej jego kart (z tej rundy), przesuwa zapałkę na swoją stronę. Remis: zapałka zostaje, gdzie była (także na środku).
+ * Masz cztery patronów po swojej stronie: wygrałeś. Inaczej zbierzcie wszystkie 21 kart i nowa runda; zapałki zostają tam, gdzie są.
+
+
+Warianty
+
+ * Z punktami (jak w oryginale): wartość patrona to liczba jego kart (2-4). Wygrywa 4 patronów albo wartość 11. Symulator: prawie to samo (87% zamiast 92%), tylko z dodawaniem.
+ * Z 8-latkiem: bez schowanej karty w pierwszej rundzie; wszystko inne jawne.
+
+
+Inne tryby: 3+ os, solo, koop: nie ma. Cała gra to dzielenie dla jednego przeciwnika.
+
+
+Podpowiedzi
+
+ * Dar i spór na początku rundy oddają za dużo: przeciwnik ma jeszcze wszystkie opcje. Na koniec zostaw sobie akcję, którą zrobisz z tego, co dobierzesz.
+ * Dziel tak, żeby obie części były ci obojętne: para, której on chce, i para, którą ty chcesz, w tym samym sporze to prezent.
+ * Odrzucenie to dobra akcja na karty patrona, który i tak jest twój albo już przegrany.
+ * Patron z dwiema kartami rozstrzyga się jedną kartą. Patron z czterema potrzebuje trzech; nie zaczynaj o niego walki w ostatniej turze.
+
+
+Skąd te liczby (sim/patroni.js; mocny ocenia każdą akcję z najlepszą odpowiedzią przeciwnika, prosty wybiera akcje losowo i bierze najwięcej kart)
+
+ * Mocny z prostym: 92% (z punktami jak w oryginale: 87%). Mocny z losowym 74%. Dwóch mocnych 49:51. Ok. 2 rundy na partię.
+ * Liczby kart z oryginału (2,2,2,3,3,4,5) dają to samo (91%), ale potrzebna by była druga talia.

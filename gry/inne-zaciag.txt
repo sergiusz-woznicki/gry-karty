@@ -1,6 +1,8 @@
 ZACIĄG
 2 os, koop 1-3 os, dwie talie, ok. 30 min. Budowanie talii. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę Star Realms, ale karta znaczy tylko "ile" i "czego".
 
+Wersja tematyczna (Muminki, Buka i latarnie, kampania): Latarnie, coop-klimat-muminki-latarnie.txt
+
 W skrócie: kupujesz karty z rynku do swojej talii. Liczba to siła, kolor to rodzaj siły. Budowanie talii: złoto kupuje, miecze ranią, kiery leczą.
 
 
@@ -12,13 +14,14 @@ Przygotowanie
 Tura
 
  1. Dobierz pięć (zaczynający w pierwszej turze cztery). Za każdy kolor, w którym masz co najmniej dwie karty: dobierz jedną, raz na kolor.
- 2. Siła koloru = najwyższa liczba wśród zagranych kart tego koloru + 1 za każdą inną jego kartę. Figura podwaja siłę swojego koloru; sama jest warta 1.
+ 2. Zagrywasz całą rękę. Siła koloru = najwyższa liczba wśród jego kart + 1 za każdą inną jego kartę z liczbą. Figury tego koloru (jedna czy kilka) podwajają tę siłę raz; same nie dodają nic. Same figury, bez liczb: siła 1.
+    Przykład ♥ 1, 2, Q, K: 2 + 1 = 3, figury podwajają: 6. ♥ Q, K: 1.
     ♦ złoto: tyle możesz wydać na rynku, na dowolnie wiele kart. Karta kosztuje swoją liczbę, figura 6.
     ♠ obrażenia.
     ♥ leczenie, do początkowego życia.
     ♣ palisada: nie sumuje się, najwyższa liczba zostaje przed tobą (3 lub więcej, jedna naraz; gdy masz wyższą, stara na zużyte).
- 3. Kolor, którego w tej turze nie używasz: każda jego karta to jedno złoto.
- 4. Wolno jedną zagraną kartę wyrzucić na zawsze. Reszta i kupione na zużyte. Zużyte tasujesz, gdy talia pusta.
+ 3. Każdy kolor poza ♦ możesz w tej turze zamiast jego działania zamienić w złoto: wtedy każda jego karta to 1 złoto (figura też). Cały kolor naraz: albo działa, albo jest złotem. Przydaje się, gdy np. nie masz czego leczyć albo atak nie przebije palisady.
+ 4. Po turze wolno jedną zagraną kartę (już użytą) wyrzucić na zawsze z gry, zamiast na zużyte. Reszta i kupione na zużyte. Zużyte tasujesz, gdy talia pusta.
 
  * Atak na palisadę: obrażenia mniejsze o jej liczbę, a ona idzie na zużyte właściciela.
  * Życie 0: koniec. Skończyła się talia rynku: dokończcie kolejkę, wygrywa, kto ma więcej życia.

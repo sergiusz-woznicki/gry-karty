@@ -25,6 +25,7 @@ Muminki, z roślinami
 
 Muminki, obie talie
  * Wyspy Tatusia [muminki-wyspy] (z 8 Zamków): 1-3 os, cały wieczór. Lewowa przeciw Morzu, kampania.
+ * Latarnie [muminki-latarnie] (z Zaciągu): 1-2 os, 7 nocy po 30 min. Budowanie talii, Bukę się grzeje. Kampania "Tatuś i morze".
  * Melodia Włóczykija [muminki-melodia]: 1-4 os, 6 x 30 min. Taktyczna, cztery postacie, scenariusze.
  * Rok w Dolinie [muminki-rok]: kampania ze wszystkich pozostałych, dziewięć wieczorów.
 

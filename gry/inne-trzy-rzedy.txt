@@ -1,0 +1,56 @@
+TRZY RZĘDY
+2-4 os, talia 52, ok. 10 min na rozdanie, partia 4 rozdania. Układy pokerowe w trzech rzędach, wszystko odkryte. Na podst. Open-Face Chinese Poker; rynek odkrytych kart zamiast dobierania w ciemno: pomysł własny, sprawdzony symulatorem, nie przy stole.
+
+W skrócie: każdy buduje przed sobą trzy rzędy kart: krótki z przodu, dwa długie z tyłu. Karty bierzesz z rynku i kładziesz od razu, odkryte, bez cofania. Tył musi być najmocniejszy, przód najsłabszy, inaczej ręka spalona.
+
+
+Zasady
+
+ * Przed każdym trzy rzędy: przód 3 karty, środek 5, tył 5 (razem 13).
+ * Rynek: 4 odkryte karty na środku, reszta to zakryta talia.
+ * Tura, po kolei: weź jedną kartę z rynku i połóż ją odkrytą w jednym ze swoich rzędów, który ma jeszcze miejsce. Karty raz położonej nie przenosisz. Uzupełnij rynek z talii.
+ * Koniec rozdania: każdy ma 13 kart.
+
+Układy
+
+ * Środek i tył (5 kart), od najmocniejszego: poker (5 kolejnych w kolorze), kareta, full, kolor, strit (5 kolejnych; as też jako 1), trójka, dwie pary, para, wysoka karta.
+ * Przód (3 karty): tylko trójka, para, wysoka karta. Kolor i strit z trzech kart nic nie znaczą.
+ * Przy tym samym układzie decyduje wyższa ranga układu (para dam bije parę dziewiątek), potem wyższe pozostałe karty po kolei. Zupełnie równe: remis rzędu.
+ * Przód porównuje się ze środkiem tak samo: trójka w przodzie wymaga co najmniej trójki wyższej w środku.
+
+Spalona ręka
+
+ * Tył musi być co najmniej tak mocny jak środek, środek co najmniej tak mocny jak przód. Inaczej ręka jest spalona: przegrywa wszystkie trzy rzędy z każdym, kto nie spalił (dwaj spaleni: remis).
+
+Punkty
+
+ * Porównujesz się z każdym przeciwnikiem osobno, rząd z rzędem: przód z przodem, środek ze środkiem, tył z tyłem. Każdy wygrany rząd to punkt.
+ * Partia: 4 rozdania, zaczyna kolejny gracz. Wygrywa, kto ma najwięcej punktów; remis: więcej wygranych tyłów.
+
+
+Warianty
+
+ * Klasycznie: bez rynku. Na początek 5 kart w ciemno, rozkładasz je od razu; potem dobierasz po jednej z talii. Więcej losu i więcej spalonych rąk.
+ * Pineapple: zamiast rynku dobierasz 3, dwie kładziesz, jedną odrzucasz zakrytą.
+ * Z premią: za wygranie wszystkich trzech rzędów z jednym przeciwnikiem +3 (zamiast 3 punktów: 6). Ostrzej, więcej ryzyka.
+
+
+Inne tryby
+
+ * Solo, koop: nie ma.
+
+
+Podpowiedzi
+
+ * Najpierw tył: duża para albo trzy karty w kolorze. Przód zostaw na koniec, jest najtańszy w zepsuciu.
+ * Spalenie kosztuje więcej niż słaby rząd. Wysoka para w przodzie to ryzyko, dopóki środek nie ma czegoś mocniejszego.
+ * Rynek jest wspólny: czasem bierzesz kartę tylko po to, żeby nie dostał jej przeciwnik, któremu brakuje do koloru.
+ * Licz, co zeszło: czwarty kier nie przyjdzie, jeśli trzy leżą już u innych.
+
+
+Skąd te liczby (sim/rzedy.js; mocny ocenia ruch 40 losowymi dokończeniami, rozsądny 5, prosty kładzie pary razem i wysokie karty do tyłu)
+
+ * Mocny z prostym: 94% partii (prosty pali 62% rąk); 2 rozdania: 87%.
+ * Mocny z rozsądnym: 57% (remisy 20%), 8 rozdań 53%. Mocny pali 1% rąk, rozsądny 3%. Między przyzwoitymi graczami losu jest sporo.
+ * Bez rynku (klasycznie, w ciemno): 61%, ale spalonych rąk 13 / 30%.
+ * Rynek 2 kart: 55%, 6 kart: 53%. Zostaje 4.

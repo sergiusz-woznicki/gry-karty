@@ -1,14 +1,14 @@
-Pasjanse otwarte: FreeCell, Baker's Game, Eight Off, Bisley
+Pasjanse otwarte: FreeCell, Baker's Game, Eight Off, Bisley, Beleaguered Castle, Black Hole
 Solo, talia 52. Wszystko leży na widoku: cały los w tasowaniu, reszta to ty. Bez żadnych ukrytych kart.
 Wg artykułów w Wikipedii.
 
-W skrócie: cztery pasjanse, w których wszystkie karty leżą odkryte od początku. Przekładasz na wolne pola i kolumny, aż wszystko zejdzie na bazy. Liczy się plan.
+W skrócie: sześć pasjansów, w których wszystkie karty leżą odkryte od początku. Przekładasz na wolne pola i kolumny, aż wszystko zejdzie na bazy. Liczy się plan.
 
 
 FreeCell
 
  * 8 kolumn: cztery po 7 kart, cztery po 6, odkryte. 4 wolne pola (po jednej karcie), 4 bazy od asa do króla w kolorze.
- * Układ w dół, kolory czerwony-czarny na przemian. Przenosisz jedną kartę (wierzch kolumny lub z wolnego pola) na kolumnę, wolne pole, bazę lub pustą kolumnę. Przenosić kilka kart wolno tylko tyle, ile da się ręcznie przez puste pola: (wolne + 1) x 2 za każdą pustą kolumnę.
+ * Układ w dół, kolory czerwony-czarny na przemian. Przenosisz jedną kartę (wierzch kolumny lub z wolnego pola) na kolumnę, wolne pole, bazę lub pustą kolumnę. Kilka kart naraz (poprawny ciąg) wolno przenieść tylko tyle, ile dałoby się po jednej przez wolne pola i puste kolumny: (liczba wolnych pól + 1), razy 2 za każdą pustą kolumnę. Np. 2 wolne pola, 1 pusta kolumna: 6 kart; na samą pustą kolumnę liczysz ją bez tej kolumny.
  * Wygrana: wszystko na bazach. Prawie każde rozdanie da się rozwiązać.
 
 Baker's Game
@@ -24,9 +24,24 @@ Bisley
  * Asy na stół jako bazy. Pod nimi 4 kolumny po 3, obok 9 kolumn po 4, na zakładkę. Gra się wierzchem, po jednej, w kolorze w górę lub w dół. Puste kolumny zostają puste.
  * Gdy odsłoni się król, staje się drugą bazą danego koloru (schodzi w dół). Kto dojdzie do końca kolorów, wygrał: bazy od asa i od króla mogą się spotkać gdziekolwiek.
 
+Beleaguered Castle (Oblężony zamek)
+ * Cztery asy na środek jako bazy. Reszta (48) w ośmiu kolumnach po 6, odkryte, na zakładkę: cztery po lewej, cztery po prawej stronie asów.
+ * Przenosisz po jednej wierzchniej karcie: na bazę (w kolorze w górę) albo na wierzch innej kolumny, o jeden niżej, kolor i barwa obojętne. Na pustą kolumnę dowolną kartę.
+ * Wygrana: wszystko na bazach. Bez wolnych pól i bez przenoszenia ciągów: każdy ruch kosztuje, puste kolumny są na wagę złota.
+
+Black Hole (Czarna dziura, David Parlett)
+ * A♠ na środek: to dziura. Reszta (51) w 17 wachlarzach po 3, odkryte.
+ * Ruch: wierzchnią kartę dowolnego wachlarza wrzuć do dziury, jeśli jest o jeden wyższa albo niższa od ostatniej w dziurze (kolor obojętny; K i A sąsiadują, w obie strony). Nic innego nie wolno.
+ * Wygrana: wszystkie karty w dziurze. Wszystko widać od początku, więc to czysta łamigłówka: zaplanuj ścieżkę, zanim zaczniesz.
+
 Tryby
 
  * Kompetytywnie / koop: to samo rozdanie (te same karty z drugiej talii) dwojgu, kto dalej; koop jako zagadka: ustalacie ruch razem.
  * Z 8-latkiem: FreeCell z 6 wolnymi polami.
 
 Podpowiedzi (dla wszystkich): nie zapełniaj wolnych pól wcześnie; najpierw odkop asy i dwójki; pusta kolumna jest warta więcej niż cztery wolne pola; planuj serię do opróżnienia jednej krótkiej kolumny, a nie kartę po karcie.
+
+Skąd te liczby (sim/pasj2.js; prosty solver z limitem węzłów)
+
+ * Black Hole: rozwiązywalne co najmniej 66% rozdań (21% za ciężkie dla solvera; w źródłach ok. 87%). Gracz bez planu, który bierze z najwyższego wachlarza: prawie nigdy.
+ * Beleaguered Castle: solver rozwiązał 20%, połowy nie rozstrzygnął, więc rozwiązywalnych jest od 1/5 do 2/3 rozdań. Trudniejszy niż FreeCell.

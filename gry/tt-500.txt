@@ -18,7 +18,9 @@ Zasady
 
  * Po 10 kart, 3 w talonie.
  * Licytacja: liczba lew 6-10 i atu. Starszeństwo: pik < trefl < karo < kier < BA. Pas jest ostateczny.
- * Misera (zero lew, partner odkłada karty): ponad każdą siódemkę, poniżej ósemek; wolno dopiero, gdy ktoś zalicytował 7. Otwarta misera: między 10♦ a 10♥, w każdej chwili; po pierwszej lewie karty na stół.
+ * MISERA: zapowiedź "nie wezmę ani jednej lewy". Grasz sam: partner kładzie karty zakryte i pauzuje. Bez atu (joker najwyższy, jak w BA). Pierwsza wzięta lewa = wpadka, rozdanie się kończy.
+   W licytacji misera jest warta 250: wyżej niż 8♠ (240), niżej niż 8♣ (260). Wolno ją zgłosić dopiero, gdy ktoś zalicytował 7.
+   Otwarta misera: to samo, ale po pierwszej lewie kładziesz rękę odkrytą na stół. Warta 500 (między 10♦ a 10♥), wolno ją zgłosić zawsze.
  * Rozgrywający bierze talon, odkłada 3, wychodzi. Obowiązek koloru.
  * Joker w BA: najwyższa karta; wychodząc nim, nazywasz kolor (jeszcze niewychodzony); dokładasz tylko bez koloru. Rozgrywający może przed grą przypisać go do koloru.
 
@@ -26,6 +28,7 @@ Punkty
 
  * Szóstki: ♠ 40, ♣ 60, ♦ 80, ♥ 100, BA 120. Każda lewa wyżej +100. Misera 250, otwarta 500.
  * Wykonane: + wartość (nadróbki nic; wszystkie 10 lew: co najmniej 250). Wpadka: - wartość. Obrońcy 10 za każdą swoją lewę.
+ * Misera udana: +250 (otwarta +500), wpadka: tyle samo minus. Obrońcy przy miserze nic nie dostają.
  * Wygrywa, kto dojdzie do 500 wygranym kontraktem; -500 przegrywa.
 
  * Lżej: punktacja półbrydża, próg 6, bez misery, do 60. Bez tabelki.

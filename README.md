@@ -55,10 +55,11 @@ Własne gry i rozwinięcia:
 - [Półbrydż](gry/tt-polbrydz.txt): 2–4 osoby, solo i koop, także na talii znaczonej
 - [Rozszerzenia](gry/tt-polbrydz-ext.txt): Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż
 - [8 Zamków](gry/tt-zamki.txt): kampania koop na jeden wieczór
-- [Koop z klimatem](gry/coop-klimat-karty.txt): jedenaście gier muminkowych (z przygodą paragrafową, grą taktyczną i kampanią) i trzy na talii All In
+- [Koop z klimatem](gry/coop-klimat-karty.txt): dwanaście gier muminkowych (z przygodą paragrafową, grą taktyczną i kampanią) i trzy na talii All In
 - [Rozkaz](gry/inne-rozkaz.txt) i [Mgła](gry/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/inne-sasiedzi.txt) i [Łańcuch](gry/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/inne-zaciag.txt) (budowanie talii, też koop), [Pogranicze](gry/inne-pogranicze.txt) (budowanie talii na mapie), [Front](gry/inne-front.txt) (układy pokerowe o flagi, też solo i koop)
 - [Brydż solo na talii znaczonej](gry/tt-solo-bridge-CUSTOM.txt)
 - [Machiavelli + lewy](gry/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/uk-remik-rynek.txt)
+- [Kamienice](gry/inne-kamienice.txt) (licytacja jawna), [Patroni](gry/inne-patroni.txt) (większość, dziel i wybieraj), [Trzy rzędy](gry/inne-trzy-rzedy.txt) (poker w trzech rzędach), [Cztery stosy](gry/solo-cztery-stosy.txt) (pasjans koop z zakrytymi rękami)
 - [Mahjong karciany](gry/uk-mahjong.txt) (2-4 os, solo i koop z wiatrami) i [Mahjong pasjans](gry/solo-mahjong-pasjans.txt) (otwarty)
 
 ### Reszta

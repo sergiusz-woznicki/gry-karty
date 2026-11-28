@@ -6,13 +6,13 @@ MECH = {'LEW': 'lewy', 'LIC': 'licytacja o kontrakt (przebijanie)', 'ZAP': 'zapo
         'MEL': 'meldunki (układy z ręki, pokazane)', 'UKŁ': 'układy wykładane na stół (remik)', 'PRZ': 'przebudowa stołu', 'TAB': 'tableau: własny obszar kart przed sobą',
         'DOB': 'dobieranie w trakcie', 'RYN': 'rynek: odkryte karty do wyboru', 'WSP': 'wspinaczka (pozbywanie się kombinacji)', 'POK': 'układy pokerowe (strit, kolor, full...)', 'ZBI': 'zbieranie ze stołu',
         'DRA': 'draft (wybierasz i podajesz dalej)', 'SIL': 'silnik (karty napędzają następne)', 'TAL': 'budowa talii', 'BIT': 'bitwa na polach albo torach', 'MAP': 'mapa: oddziały albo pionki chodzą po polach', 'SIA': 'siatka, piramida',
-        'MOC': 'moce kart', 'DZI': 'dziadek, talon albo automa', 'ODK': 'wszystko (prawie) odkryte', 'KAM': 'kampania (wynik przechodzi na następne rozdania)', 'OCZ': 'oczka (liczenie)', 'PAS': 'pasjans'}
+        'MOC': 'moce kart', 'DZI': 'dziadek, talon albo automa', 'ODK': 'wszystko (prawie) odkryte', 'KAM': 'kampania (wynik przechodzi na następne rozdania)', 'OCZ': 'oczka (liczenie)', 'PAS': 'pasjans', 'BLF': 'blef: opłaca się udawać, wróg zgaduje', 'AUK': 'licytacja jawna (aukcja o karty)', 'WIĘ': 'większość: kto ma więcej przy celu'}
 OKA = {'Ż': 'z żoną (koop, klimat)', '8': 'z ośmiolatkiem', 'N': 'ze starszymi dziećmi (14, 18)', 'K': 'z kolegami (3 i więcej)', 'D': 'pojedynek we dwoje', 'S': 'sam'}
 CZAS = {1: '◔', 2: '◑', 3: '●'}
 KAT = [('P', 'PÓŁBRYDŻ', 'i jego rozszerzenia'), ('B', 'WOKÓŁ BRYDŻA', 'brydż uproszczony, we dwoje, solo'), ('C', 'LEWOWE Z LICYTACJĄ', 'przebijanie o kontrakt'),
        ('D', 'LEWOWE Z ZAPOWIEDZIĄ', 'każdy mówi, ile weźmie'), ('E', 'LEWOWE Z NARZUCONYM CELEM', 'cel daje rozdanie albo zadanie'), ('F', 'LEWOWE Z MELDUNKAMI', 'układy z ręki dają punkty'),
        ('G', 'INNE LEWOWE', 'bez licytacji i zapowiedzi'), ('H', 'UKŁADOWE', 'remiki: układy na stół'), ('I', 'UKŁADOWE Z LEWAMI', 'lewa decyduje o układach'),
-       ('J', 'WSPINACZKOWE', 'pozbądź się kart kombinacjami'), ('K', 'KLIMATYCZNE', 'klimat jest trzonem gry'), ('L', 'PASJANSE', 'solo bez przeciwnika'),
+       ('J', 'WSPINACZKOWE', 'pozbądź się kart kombinacjami'), ('K', 'KLIMATYCZNE', 'klimat jest trzonem gry'), ('L', 'PASJANSE', 'solo, we dwoje, koop'),
        ('M', 'POZOSTAŁE', 'zbieranie, licytacja w ciemno, draft, pojedynki')]
 # plik, tytul, gracze, talia, czas, tryby, mechaniki, rodzina, okazje, parts (sekcje pliku), names (pozycje do indeksow: nazwa albo (nazwa, {nadpisania}))
 G = []
@@ -24,7 +24,7 @@ g('tt-polbrydz', 'Półbrydż: kompetytywny', '2-4', '32', 2, 'K', 'LEW LIC DZI'
 g('tt-polbrydz', 'Półbrydż: solo i koop', '1-3', '32-40', 2, 'S C', 'LEW LIC DZI', 'P', 'Ż8S', (2,))
 g('tt-polbrydz', 'Półbrydż: talia znaczona', '1-3', '32-52', 2, 'S C', 'LEW LIC', 'P', 'ŻS', (3,))
 g('tt-polbrydz-ext', 'Półbrydż: rozszerzenia', '1-4', '32', 2, 'K S* C*', 'LEW LIC CIE', 'P', '8KD', (1, 2, 3),
-  [('Drabina', dict(sec=1, tr='K S* C*'.split(), me='LEW LIC'.split())), ('Przetarg', dict(sec=2, os='2-4', tr=['K'], me='LEW CIE'.split())), ('Dwie tajemnice', dict(sec=2, os='2', tr=['K'], me='LEW ZAP CIE'.split())), ('Drabina w ciemno', dict(sec=3, os='2', tr=['K'], me='LEW CIE'.split()))],
+  [('Drabina', dict(sec=1, tr='K S* C*'.split(), me='LEW LIC'.split())), ('Przetarg', dict(sec=2, os='2-4', tr=['K'], me='LEW CIE'.split())), ('Dwie tajemnice', dict(sec=2, os='2', tr=['K'], me='LEW ZAP CIE BLF'.split())), ('Drabina w ciemno', dict(sec=3, os='2', tr=['K'], me='LEW CIE'.split()))],
   parts5=[(1,), (2, 3)])
 g('tt-polbrydz-ext', 'Półbrydż: rozszerzenia (2)', '2-3', '32', 2, 'K', 'LEW ODK', 'P', '8D', (4, 5, 6, 7),
   [('Połówki', dict(sec=4, me=['LEW'])), ('Draft 16', dict(sec=5, os='2', me='LEW DRA ODK'.split())), ('Fotorewanż', dict(sec=6, os='1-4', tr='K S C'.split(), me=['LEW']))])
@@ -36,7 +36,7 @@ g('tt-bridge-for-one', 'Bridge for One (boty)', '1', '52', 2, 'S', 'LEW LIC DZI'
 
 g('tt-500', '500', '2-5', '43', 2, 'K', 'LEW LIC DZI', 'C', 'KD')
 g('tt-skat', 'Skat', '3', '32', 2, 'K S*', 'LEW LIC DZI OCZ', 'C', 'KS')
-g('tt-slim-tricks', 'Slim Tricks', '2', '32', 2, 'K', 'LEW LIC DOB', 'C', 'D')
+g('tt-slim-tricks', 'Slim Tricks', '2', '32', 2, 'K', 'LEW LIC DOB BLF', 'C', 'D')
 
 g('tt-ninety-nine', 'Ninety-Nine', '1-4', '36', 2, 'K S* C*', 'LEW ZAP', 'D', 'NKS')
 g('tt-oh-hell', 'Oh Hell i Wizard', '1-7', '52-60', 2, 'K S', 'LEW ZAP', 'D', '8NKS', names=[('Oh Hell', dict(os='3-7', tr=['K'], k='52')), ('Wizard', dict(os='1-6', tr='K S'.split(), k='36-60'))])
@@ -79,9 +79,9 @@ g('tt-zamki', '8 Zamków', '1-3', '52', 3, 'S* C*', 'LEW CEL DZI MOC KAM', 'K', 
 g('tt-the-emissary', 'The Emissary', '1-2', '52', 2, 'S C* K*', 'LEW CEL MOC KAM', 'K', 'ŻDS')
 g('tt-for-northwood', 'For Northwood!', '1-2', '52', 2, 'S C*', 'LEW CEL MOC KAM', 'K', 'ŻS')
 g('tt-regicide', 'Regicide', '1-4', '54', 2, 'S C', 'MOC', 'K', 'ŻNS')
-g('inne-mgla', 'Mgła', '2', '2×13', 1, 'K', 'BIT MAP CIE', 'K', '8ND')
+g('inne-mgla', 'Mgła', '2', '2×13', 1, 'K', 'BIT MAP CIE BLF', 'K', '8ND')
 g('inne-rozkaz', 'Rozkaz', '2, 4', '2×13', 2, 'K', 'BIT MAP MOC', 'K', 'ND')
-g('inne-duel-52', 'Duel 52', '1-4', '52', 2, 'K S', 'BIT MOC', 'K', 'ND')
+g('inne-duel-52', 'Duel 52', '1-4', '52', 2, 'K S', 'BIT MOC BLF', 'K', 'ND')
 g('inne-zaciag', 'Zaciąg', '1-3', '2×52', 2, 'K S* C*', 'TAL RYN MOC', 'K', 'ŻND')
 g('inne-pogranicze', 'Pogranicze', '2', '2×52', 2, 'K', 'TAL RYN MAP MOC', 'K', 'ND')
 g('inne-front', 'Front', '1-2', '52', 2, 'K S C', 'POK BIT', 'K', '8NDS')
@@ -91,14 +91,40 @@ g('solo-gridcannon', 'Gridcannon', '1', '54', 1, 'S', 'SIA', 'K', 'S')
 g('solo-area-52', 'Area 52', '1', '52', 1, 'S', 'BIT', 'K', 'S')
 g('solo-scoundrel', 'Scoundrel', '1', '44', 1, 'S', 'MOC', 'K', 'Ż8S')
 
-g('solo-pasjanse-otwarte', 'Pasjanse otwarte', '1', '52', 2, 'S', 'PAS ODK', 'L', 'S', names=['FreeCell', "Baker's Game", 'Eight Off', 'Bisley'])
+g('solo-pasjanse-otwarte', 'Pasjanse otwarte', '1', '52', 2, 'S', 'PAS ODK', 'L', '8S', names=['FreeCell', "Baker's Game", 'Eight Off', 'Bisley', 'Beleaguered Castle', 'Black Hole'])
+g('solo-cztery-stosy', 'Cztery stosy', '1-4', '52', 1, 'C S', 'PAS', 'L', 'Ż8NKS')
+g('solo-russian-bank', 'Russian Bank', '2', '2×52', 2, 'K', 'PAS ODK', 'L', 'D', names=['Russian Bank (Crapette)'])
 g('solo-mahjong-pasjans', 'Mahjong pasjans', '1', '52', 1, 'S', 'PAS ODK', 'L', '8S')
 
 g('mix-kasyno-scopa', 'Kasyno i Scopa', '2-4', '40-52', 1, 'K', 'ZBI', 'M', '8KD', names=[('Kasyno', dict(k='52')), ('Scopa', dict(os='2-3', k='40')), ('Scopone', dict(os='4', k='40', tr=['K']))])
-g('inne-gops', 'GOPS', '2-3', '52', 1, 'K', 'CIE', 'M', '8D')
+g('inne-kamienice', 'Kamienice', '2-5', '52', 2, 'K', 'AUK CIE', 'M', '8NKD')
+g('inne-patroni', 'Patroni', '2', '52', 1, 'K', 'WIĘ CIE', 'M', 'D')
+g('inne-trzy-rzedy', 'Trzy rzędy', '2-4', '52', 1, 'K', 'POK ODK RYN', 'M', 'NKD')
+g('inne-gops', 'GOPS', '2-3', '52', 1, 'K', 'CIE BLF', 'M', '8D')
 g('inne-cuttle', 'Cuttle', '2, 4', '52', 1, 'K', 'MOC TAB', 'M', 'ND')
 g('inne-sasiedzi', 'Sąsiedzi', '2-4', '52', 2, 'K', 'DRA SIL TAB', 'M', 'NK')
 g('inne-lancuch', 'Łańcuch', '2-4', '80', 2, 'K', 'DRA SIL TAB', 'M', 'NK')
+
+# miary 1-5: los (ile wynik zalezy od rozdania), zasady (ile do zapamietania), strategia (ile decyzji i jak glebokich).
+# miod = 2 x strategia - los - zasady (od -8 do 8). Szacunek wg symulacji (przewaga mocnego) i dlugosci zasad.
+MIARY = {'Półbrydż: kompetytywny': (2, 3, 5), 'Półbrydż: solo i koop': (2, 3, 4), 'Półbrydż: talia znaczona': (1, 3, 4), 'Drabina': (2, 3, 4), 'Przetarg': (2, 3, 4),
+         'Dwie tajemnice': (2, 3, 4), 'Drabina w ciemno': (3, 3, 4), 'Połówki': (2, 3, 4), 'Draft 16': (1, 3, 5), 'Fotorewanż': (1, 3, 4),
+         'MiniBridge': (3, 3, 3), 'Brydż na dwoje (Honeymoon Bridge)': (3, 3, 4), 'Brydż solo (talia znaczona)': (3, 5, 3), 'Bridge for One (boty)': (3, 4, 3),
+         '500': (3, 4, 4), 'Skat': (3, 5, 5), 'Slim Tricks': (1, 3, 5),
+         'Ninety-Nine': (2, 3, 5), 'Oh Hell': (3, 2, 3), 'Wizard': (4, 2, 3), 'Spades': (3, 3, 3), 'Oneonta Whist': (4, 2, 2), 'Gongor Whist': (3, 3, 3), 'Euchre Solitaire': (4, 2, 2),
+         'The Crew': (2, 2, 4), 'Kierki': (3, 2, 3), '358': (3, 3, 3), 'Lonely Hearts': (2, 3, 4),
+         'Tysiąc': (2, 5, 4), 'Schnapsen': (2, 3, 4), '66 (Sześćdziesiąt sześć)': (2, 3, 4), 'Bezik': (3, 4, 3), 'Pinochle': (3, 4, 3), 'Pikieta': (4, 5, 3),
+         'German Whist': (2, 1, 4), 'Open Whist': (1, 2, 4), 'Open Bridge': (1, 3, 4), 'Turnover Bridge': (2, 2, 3), 'Skat oficerski': (3, 3, 3), 'Cross Purposes': (1, 2, 4), 'Optrita: Lines': (1, 3, 4),
+         'Machiavelli': (2, 1, 5), 'Remik z rynkiem': (2, 2, 3), 'Gin': (2, 2, 3), 'Conquian': (3, 2, 3), 'Kanasta': (3, 4, 3), 'Mahjong karciany': (3, 3, 3),
+         'Machiavelli + lewy': (2, 2, 4), 'Big Two': (3, 2, 3), 'Haggis': (2, 3, 4), 'Tichu': (3, 4, 4), 'Skitgubbe': (3, 2, 3),
+         '8 Zamków': (2, 3, 4), 'The Emissary': (2, 3, 4), 'For Northwood!': (2, 3, 4), 'Regicide': (3, 2, 4), 'Mgła': (2, 2, 3), 'Rozkaz': (1, 3, 5), 'Duel 52': (3, 4, 3),
+         'Zaciąg': (2, 2, 3), 'Pogranicze': (2, 3, 4), 'Front': (2, 2, 4), 'Card Capture': (3, 2, 3), "Peasant's Revolt": (3, 3, 3), 'Gridcannon': (4, 3, 2), 'Area 52': (4, 2, 2), 'Scoundrel': (4, 1, 2),
+         'FreeCell': (1, 1, 4), "Baker's Game": (1, 1, 4), 'Eight Off': (1, 1, 4), 'Bisley': (2, 1, 3), 'Beleaguered Castle': (1, 1, 4), 'Black Hole': (1, 1, 3), 'Cztery stosy': (3, 1, 3), 'Russian Bank (Crapette)': (3, 2, 3), 'Kamienice': (2, 2, 4), 'Patroni': (2, 2, 4), 'Trzy rzędy': (3, 2, 3), 'Mahjong pasjans': (2, 1, 3),
+         'Kasyno': (3, 3, 3), 'Scopa': (3, 2, 3), 'Scopone': (2, 2, 4), 'GOPS': (1, 1, 3), 'Cuttle': (3, 3, 3), 'Sąsiedzi': (2, 3, 4), 'Łańcuch': (1, 3, 4)}
+def miod(n): l, z, st = MIARY[n]; return 2 * st - l - z
+def miara(n, krotko=False):
+    l, z, st = MIARY[n]; m = miod(n)
+    return ('%d·%d·%d %+d' % (l, z, st, m)) if krotko else 'los %d · zasady %d · strategia %d · miód %+d' % (l, z, st, m)
 
 # mocne powiazania poza rodzina (Podobne)
 POD = {'Półbrydż: solo i koop': ['tt-zamki', 'tt-spades', 'tt-minibridge'], 'Półbrydż: talia znaczona': ['tt-solo-bridge-CUSTOM'], 'tt-polbrydz': ['tt-honeymoon-bridge', 'tt-500', 'tt-zamki'], 'tt-polbrydz-ext': ['inne-gops', 'tt-cross-purposes'],
@@ -110,7 +136,7 @@ POD = {'Półbrydż: solo i koop': ['tt-zamki', 'tt-spades', 'tt-minibridge'], '
        'tt-skat-oficerski': ['tt-skat'], 'tt-cross-purposes': ['tt-polbrydz-ext'], 'tt-optrita': ['tt-lonely-hearts'], 'tt-lonely-hearts': ['tt-optrita', 'tt-solo-lewowe'],
        'uk-machiavelli': ['mix-machiavelli-lewy'], 'uk-remik-rynek': ['inne-zaciag'], 'mix-machiavelli-lewy': ['uk-machiavelli'],
        'mix-skitgubbe': ['tt-german-whist'], 'tt-zamki': ['tt-polbrydz', 'tt-crew'], 'tt-the-emissary': ['tt-solo-lewowe', 'tt-crew'], 'tt-for-northwood': ['tt-solo-lewowe'],
-       'inne-duel-52': ['inne-cuttle'], 'inne-zaciag': ['uk-remik-rynek', 'inne-lancuch'], 'solo-gridcannon': ['solo-pasjanse-otwarte'], 'solo-pasjanse-otwarte': ['solo-gridcannon', 'solo-mahjong-pasjans'], 'solo-mahjong-pasjans': ['solo-pasjanse-otwarte', 'uk-mahjong'], 'uk-mahjong': ['uk-gin', 'uk-remik-rynek', 'solo-mahjong-pasjans'],
+       'inne-duel-52': ['inne-cuttle'], 'inne-zaciag': ['uk-remik-rynek', 'inne-lancuch'], 'solo-gridcannon': ['solo-pasjanse-otwarte'], 'solo-pasjanse-otwarte': ['solo-gridcannon', 'solo-mahjong-pasjans'], 'solo-cztery-stosy': ['tt-crew'], 'inne-kamienice': ['inne-gops'], 'inne-patroni': ['inne-front'], 'inne-trzy-rzedy': ['inne-front', 'wsp-big-two'], 'solo-mahjong-pasjans': ['solo-pasjanse-otwarte', 'uk-mahjong'], 'uk-mahjong': ['uk-gin', 'uk-remik-rynek', 'solo-mahjong-pasjans'],
        'inne-gops': ['tt-polbrydz-ext'], 'inne-cuttle': ['inne-duel-52'], 'inne-lancuch': ['inne-zaciag'], 'inne-pogranicze': ['inne-zaciag', 'inne-mgla', 'inne-rozkaz'], 'inne-front': ['wsp-big-two', 'inne-duel-52'], 'wsp-big-two': ['inne-front']}
 # nazwy w tekscie -> plik (odnosnik do strony)
 ALIAS = [(r'[Pp]ółbrydż(?:a|u|em)?', 'tt-polbrydz'), (r'MiniBridge', 'tt-minibridge'), (r'Open (?:Whist|Bridge)', 'tt-open-whist'), (r'German Whist', 'tt-german-whist'),
@@ -122,7 +148,7 @@ ALIAS = [(r'[Pp]ółbrydż(?:a|u|em)?', 'tt-polbrydz'), (r'MiniBridge', 'tt-mini
 
 order = [k for k, _, _ in KAT]
 G.sort(key=lambda x: order.index(x['kat']))
-NSPIS, NIDX = 2, 2
+NSPIS, NIDX = 2, 3
 FIRST = 1 + NSPIS + NIDX
 for i, x in enumerate(G): x['s'] = FIRST + i
 NP = FIRST + len(G)
@@ -148,7 +174,9 @@ def page_of(key):
 
 
 def kod(x):
-    return '<b>%s</b> os · %sk · %s · %s · %s' % (x['os'], x['k'], CZAS[x['cz']], ' '.join(x['tr']), ' '.join(x['me']))
+    ns = [n for n, _ in x['names']]
+    mi = miara(ns[0]) if len(ns) == 1 else ' | '.join('%s: %s' % (n.split(' (')[0], miara(n, True)) for n in ns)
+    return '<b>%s</b> os · %sk · %s · %s · %s · okazje <b>%s</b><br>%s' % (x['os'], x['k'], CZAS[x['cz']], ' '.join(x['tr']), ' '.join(x['me']), x['ok'] or '-', mi)
 
 
 def rng(o):
@@ -231,19 +259,19 @@ def page_game(x):
 <div class="meta">%s%s</div><div class="fit" data-max="12.3" data-min="6.5" data-name="%s">%s</div></section>''' % (x['s'], esc(t), kat, k, x['s'], esc(meta), ('<br><span class="pod">%s</span>' % esc(pod)) if pod else '', esc(t), h)
 
 
-COLS = '<colgroup><col style="width:27%"><col style="width:6%"><col style="width:8%"><col style="width:3%"><col style="width:9%"><col style="width:31%"><col style="width:10%"><col style="width:6%"></colgroup>'
+COLS = '<colgroup><col style="width:25%"><col style="width:6%"><col style="width:7%"><col style="width:3%"><col style="width:8%"><col style="width:26%"><col style="width:9%"><col style="width:10%"><col style="width:6%"></colgroup>'
 def toc_fam(k, n, o, cols=COLS):
     h = ['<div class="ct"><h2>%s <span>%s</span></h2><table>%s' % (n, o, cols)]
     for a in items():
         if a['kat'] == k:
-            h.append('<tr><td class="n"><a href="#p%d">%s</a></td><td>%s</td><td>%sk</td><td>%s</td><td>%s</td><td class="m">%s</td><td class="ok">%s</td><td class="s">%d</td></tr>' % (
-                a['s'], esc(a['n']), a['os'], a['k'], CZAS[a['cz']], ' '.join(a['tr']), ' '.join(a['me']), a['ok'], a['s']))
+            h.append('<tr><td class="n"><a href="#p%d">%s</a></td><td>%s</td><td>%sk</td><td>%s</td><td>%s</td><td class="m">%s</td><td class="ok">%s</td><td class="mi">%s</td><td class="s">%d</td></tr>' % (
+                a['s'], esc(a['n']), a['os'], a['k'], CZAS[a['cz']], ' '.join(a['tr']), ' '.join(a['me']), a['ok'], miara(a['n'], True), a['s']))
     h.append('</table></div>')
     return ''.join(h)
 
 
 def legend():
-    return '''<b>Symbole.</b> Osoby, talia (k = kart), czas: ◔ do 15 min, ◑ 15-40, ● dłużej. <b>K</b> kompetytywnie, <b>S</b> solo, <b>C</b> koop; * tryb dopisany i symulowany, bez znaku: z oryginału. Okazje: ''' + ', '.join('<b>%s</b> %s' % (a, b) for a, b in OKA.items()) + '.<br><b>Mechaniki.</b> ' + ', '.join('<b>%s</b> %s' % (a, b) for a, b in MECH.items()) + '.'
+    return '''<b>Symbole.</b> Osoby, talia (k = kart), czas: ◔ do 15 min, ◑ 15-40, ● dłużej. <b>K</b> kompetytywnie, <b>S</b> solo, <b>C</b> koop; * tryb dopisany i symulowany, bez znaku: z oryginału. Okazje: ''' + ', '.join('<b>%s</b> %s' % (a, b) for a, b in OKA.items()) + '.<br><b>Mechaniki.</b> ' + ', '.join('<b>%s</b> %s' % (a, b) for a, b in MECH.items()) + '.<br><b>Miary</b> (1-5): los · zasady · strategia, potem miód = 2 × strategia - los - zasady (od -8 do +8; im wyżej, tym bliżej założeń zbioru). Szacunek wg symulacji i długości zasad.'
 
 
 SPLIT = 'H'  # od tej rodziny druga strona spisu
@@ -251,7 +279,7 @@ def toc():
     out = ''
     fams = [KAT[:order.index(SPLIT)], KAT[order.index(SPLIT):]]
     for i, fs in enumerate(fams):
-        leg = '<div class="leg"><i>Wybrane pod jedno: jak najwięcej kombinowania i strategii przy jak najmniejszej liczbie zasad i losu.</i><br>%s</div>' % legend() if i == 0 else ''
+        leg = '<div class="leg"><b>Tradycyjne, adaptacje i pomysły własne. Minimum reguł i losu, maksimum kombinowania i strategii. Bez liczenia oczek i premii za szczęśliwy traf.</b><br>%s</div>' % legend() if i == 0 else ''
         out += '<section class="page" id="spis%d"><header><div class="t">GRY NA ZWYKŁE KARTY%s</div><div class="kat">spis wg rodzin</div><div class="k">Indeksy: s. %d-%d, alfabetyczny na końcu (s. %d). Każda gra osobno, także te opisane razem.</div><div class="nr">%d</div></header>%s<div class="fit toc" data-max="9.5" data-name="spis%d">%s</div></section>' % (
             i + 1, '' if i == 0 else ', cd.', 1 + NSPIS, NSPIS + NIDX, NP, i + 1, leg, i, ''.join(toc_fam(*f) for f in fs))
     return out
@@ -273,8 +301,14 @@ def idx():
     sec(B, 'CZAS', [('◔ do 15 min', [x for x in I if x['cz'] == 1]), ('● długie', [x for x in I if x['cz'] == 3])])
     sec(B, 'TALIA', [('20-32 karty', [x for x in I if x['k'] in ('20', '22', '24', '30', '32', '26', '32-40', '2×13', '20-32')]), ('36-48', [x for x in I if x['k'] in ('36', '40', '43', '44', '40-52', '48', '36-60')]),
                      ('z jokerami', [x for x in I if x['k'] in ('54', '56', '108', '52-60', '36-60')]), ('dwie talie', [x for x in I if x['k'] in ('2×52', '2×13', '52-104', '108', '80', '64', '48')])])
+    C = []
+    by = lambda f: sorted([x for x in I if f(x)], key=lambda x: (-miod(x['n']), plkey(x['n'])))
+    sec(C, 'MIÓD (2 × strategia - los - zasady)', [('%+d' % m, by(lambda x, m=m: miod(x['n']) == m)) for m in range(8, -9, -1)])
+    sec(C, 'LOS', [('1 prawie bez losu', by(lambda x: MIARY[x['n']][0] == 1)), ('4-5 dużo losu', by(lambda x: MIARY[x['n']][0] >= 4))])
+    sec(C, 'ZASADY', [('1 kilka zdań', by(lambda x: MIARY[x['n']][1] == 1)), ('4-5 dużo do zapamiętania', by(lambda x: MIARY[x['n']][1] >= 4))])
+    sec(C, 'STRATEGIA', [('5 najgłębsze', by(lambda x: MIARY[x['n']][2] == 5)), ('2 mało decyzji', by(lambda x: MIARY[x['n']][2] <= 2))])
     out = ''
-    for n, L, t in ((1 + NSPIS, A, 'INDEKS: OKAZJE, GRACZE, TRYB'), (2 + NSPIS, B, 'INDEKS: MECHANIKI, CZAS, TALIA')):
+    for n, L, t in ((1 + NSPIS, A, 'INDEKS: OKAZJE, GRACZE, TRYB'), (2 + NSPIS, B, 'INDEKS: MECHANIKI, CZAS, TALIA'), (3 + NSPIS, C, 'INDEKS: MIARY (los, zasady, strategia)')):
         out += '<section class="page"><header><div class="t">%s</div><div class="kat"></div><div class="k">Liczba przy nazwie to strona.</div><div class="nr">%d</div></header><div class="fit idx" data-max="10" data-name="indeks%d">%s</div></section>' % (t, n, n, ''.join(L))
     return out
 
@@ -304,7 +338,7 @@ header .t{font-size:16pt;font-weight:700;line-height:1.1}header .kat{font-size:8
 h2{font-size:1.08em;margin:.5em 0 .25em;border-bottom:.5pt solid #999}h2:first-child,h3:first-child{margin-top:0}h2 span{font-weight:400;font-size:.85em}
 h3{font-size:1em;margin:.65em 0 .15em;break-after:avoid}h3 span{font-weight:400}p{margin:.2em 0}ul{margin:.1em 0;padding-left:1.25em}li{margin:.12em 0}li.n{list-style:none;margin-left:-1.1em}.sub{margin-left:.6em;color:#111}
 i{font-style:normal}.skrot{font-style:italic;margin-bottom:.45em}a{color:inherit;text-decoration:none}
-.toc{column-count:1;line-height:1.14}.ct{break-inside:avoid}.toc table{border-collapse:collapse;width:100%;table-layout:fixed}.toc td{padding:.03em .22em;vertical-align:top;white-space:nowrap;border-bottom:.3pt dotted #bbb}.toc td.n{font-weight:600;white-space:normal}.toc td.m{white-space:normal;font-size:.9em}.toc td.s{text-align:right;font-weight:700}
+.toc{column-count:1;line-height:1.14}.ct{break-inside:avoid}.toc table{border-collapse:collapse;width:100%;table-layout:fixed}.toc td{padding:.03em .22em;vertical-align:top;white-space:nowrap;border-bottom:.3pt dotted #bbb}.toc td.n{font-weight:600;white-space:normal}.toc td.m{white-space:normal;font-size:.9em}.toc td.s{text-align:right;font-weight:700}.toc td.mi{font-size:.85em}
 .leg{font-size:7.6pt;line-height:1.25;margin-bottom:1.5mm;border-bottom:.5pt solid #999;padding-bottom:1mm}
 .idx p{margin:.25em 0 .35em}.idx p b:first-child{display:inline-block;margin-right:.3em}.alfa h2{margin:.4em 0 .1em;break-after:avoid}.alfa p{margin:.08em 0;display:flex;gap:.4em}.alfa .ok{flex:1;font-size:.8em;align-self:center}.alfa .pg{font-weight:700}'''
 

@@ -16,7 +16,7 @@ Pinochle 2 os (48 kart: dwie talie 9-A)
 
  * Po 12, odkryta = atu. Meldunki po wziętej lewie: ciąg atu 150, para 20 (atu 40), 4 asy różnych kolorów 100, króle 80, damy 60, walety 40, pinochle (J♦ Q♠) 40, podwójne 300, 9 atu 10. Faza 2 jak wyżej. Oczka: A 11, 10 10, K 4, Q 3, J 2, ostatnia 10. Do 1200.
 
-Pod założenia zbioru: meldunków nie punktować, tylko policzyć, ile ich było różnych; lewy po 1. Gra się wtedy głównie o lewy, meldunki tylko rozstrzygają.
+Pod założenia zbioru: bez oczek. Każda wzięta lewa 1 punkt, każdy rodzaj meldunku, który pokazałeś (para, czwórka asów, bezik...), 1 punkt raz na rozdanie, bez względu na wartość z tabeli. Gra się wtedy głównie o lewy.
 
 Inne tryby: 4 os Pinochle w parach z licytacją; solo, koop nie ma.
 

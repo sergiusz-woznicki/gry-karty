@@ -8,7 +8,7 @@ W skrócie: zdejmujesz pary kart tej samej rangi, ale tylko wolne, a karta jest 
 Zasady
 
  * 13 kolumn po 4 karty, odkryte, na zakładkę w dół (widać wszystkie).
- * Wolna: ostatnia karta kolumny, jeśli kolumna jest skrajna albo sąsiednia (lewa lub prawa) nie jest wyższa. Pusta kolumna ma wysokość 0.
+ * Wolna: ostatnia (wierzchnia) karta kolumny, jeśli kolumna jest skrajna albo choć jedna z dwóch sąsiednich (lewa lub prawa) ma tyle samo kart lub mniej. Pusta kolumna ma wysokość 0. Przykład: wysokości 4 3 4: środkowa 3 nie jest wolna (obie sąsiednie wyższe), obie czwórki są.
  * Ruch: zdejmij dwie wolne karty tej samej rangi (kolor obojętny).
  * Schowek: jedno miejsce. Wolną kartę wolno tam odłożyć; stamtąd schodzi tylko w parze z wolną kartą tej samej rangi.
  * Wygrana: stół i schowek puste.

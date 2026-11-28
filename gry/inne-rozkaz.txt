@@ -16,7 +16,7 @@ Tura: zagraj jedną kartę, dobierz do 4
 
  * Rozstaw: karta (nie ♥) staje się oddziałem swojego koloru na pustym polu twojego rzędu.
  * Wzmocnij: dołóż ją do oddziału tego samego koloru, najwyżej trzy karty. Tyle ma życia.
- * Rozkaz: odrzuć ją, a jeden oddział tego koloru działa. ♥ i figura (oficer) rozkazują każdemu.
+ * Rozkaz: odrzuć ją, a jeden twój oddział tego koloru wykonuje jedno ze swoich działań (ruch albo uderzenie/strzał, niżej). ♥ i figura (oficer) rozkazują oddziałowi dowolnego koloru. Figura w odparciu liczy się za 13, as nie występuje.
  * Albo odrzuć kartę i nic.
 
 Oddziały (pola sąsiadują bokami)

@@ -1,0 +1,117 @@
+LATARNIE
+Muminki, obie talie. Koop 1-2 os (3 os z trzecią zwykłą talią), ok. 30 min za noc, kampania: siedem nocy. Budowanie talii. Na podst. Zaciągu (inne-zaciag.txt), klimat z "Tatusia i morza": Buki się nie pokonuje, tylko ogrzewa. Sprawdzone symulatorem, nie przy stole.
+
+W skrócie: Muminki zamieszkały na wyspie z latarnią morską, która nie świeci. Co noc z morza wychodzi Buka. Siada tam, gdzie świeci, a pod nią wszystko zamarza. Zbieracie na wyspie przyjaciół i zapasy, palicie latarnie i grzejecie się w domu. Wygrywacie noc, gdy dacie Buce tyle światła, że przestanie marznąć i zatańczy.
+
+
+Karty
+
+ * Kolor to rodzaj siły, w obu taliach tak samo:
+   ♦ SPIŻARNIA Mamusi: tyle możesz wydać na wyspie (zaprosić kogoś albo coś zabrać do talii).
+   ♠ ŚWIATŁO: tyle ogrzewa Bukę (zmniejsza jej chłód).
+   ♥ CIEPŁO domu: tyle wraca wam ciepła, najwyżej do 30.
+   ♣ LATARNIA: stawiasz ją przed sobą. Gdy Buka usiądzie, latarnia zatrzymuje tyle chłodu, ile ma, i gaśnie.
+ * Postacie na figurach. Figura podwaja siłę swojego koloru jak w Zaciągu, a do tego, gdy ją zagrywasz, robi swoje:
+   MUMINEK (K, obie talie) nosi latarkę i zawsze kogoś przyprowadza: dobierz jedną kartę.
+   PANNA MIGOTKA (Q, obie talie) patrzy w lusterko: obejrzyj wierzchnią kartę talii Buki; jeśli chcesz, połóż ją pod spód.
+   MAŁA MI (J, fioletowa) nie boi się mgły: twoje światło w tej turze przechodzi przez mgłę, nic nie traci, a mgła zostaje.
+   TATUŚ (J, roślinna) szuka w notesie: weź na rękę jedną kartę ze swoich zużytych.
+ * Asy to 1. Fioletowe przedstawiają Muminka z Panną Migotką, roślinne Małą Mi. To karty, od których zaczynacie: skromne, ale wasze.
+ * Jokery to przyjaciele, którzy dopłyną w kolejnych nocach (niżej). Rośliny na blotkach to ogród, który Mamusia maluje na ścianie latarni; w zasadach nic nie znaczą.
+
+Przygotowanie (każda noc)
+
+ * Każdy bierze A i 2 we wszystkich kolorach ze swojej talii (jeden fioletowe, drugi roślinne; solo dowolne): 8 kart, tasuje. To jego talia.
+ * Wyspa: wszystkie pozostałe karty 3-K z obu talii (88). Potasuj osobno 7-K i 3-6, połóż 3-6 na wierzch. Pięć odkrytych kart to wyspa (rynek), reszta to talia Buki.
+ * Wspólne ciepło domu: 30 (zapałki albo kreski). Chłód Buki: solo 75, we dwoje 60, we troje 45. Od drugiej nocy +4 za każdą noc (siódma noc we dwoje: 84).
+ * Przyjaciele: odkryci obok, ci, którzy już dopłynęli (kampania niżej).
+
+Tura (po kolei)
+
+ 1. Dobierz pięć. Za każdy kolor, z którego masz co najmniej dwie karty: dobierz jeszcze jedną, raz na kolor.
+ 2. Zagrywasz całą rękę. Siła koloru = najwyższa liczba wśród jego kart + 1 za każdą inną jego kartę z liczbą; figury tego koloru podwajają ją raz; same figury bez liczb: 1. (♥ 1, 2, Q, K: 2 + 1 = 3, podwojone 6.)
+ 3. Kolor poza ♦ możesz zamiast jego działania zamienić w spiżarnię: każda jego karta to 1. Cały kolor naraz.
+ 4. Latarnia: twoja najwyższa ♣ z liczbą 3 lub więcej staje przed tobą, jeśli jest wyższa od tej, która już stoi (stara na zużyte). Jedna naraz.
+ 5. Światło: ogrzewa Bukę o swoją siłę. Jeśli nad morzem wisi mgła, światło od niej silniejsze rozwiewa ją, a Bukę grzeje tylko nadwyżka. Słabsze od mgły: nic.
+ 6. Spiżarnia: zaproś z wyspy dowolnie wiele kart, każda kosztuje swoją liczbę, figura 6. Idą na twoje zużyte; wyspę uzupełnij od razu.
+ 7. Jedną zagraną kartę wolno odesłać na zawsze (zamiast na zużyte). Reszta na zużyte. Talia pusta: potasuj zużyte.
+ 8. Buka: odkryj jedną kartę z talii Buki (figura = 10). Potem wypada z gry.
+    ♠ BUKA SIADA: ciepło domu spada o tyle, minus latarnia gracza, który właśnie grał (latarnia gaśnie, na zużyte).
+    ♥ BUKA MARZNIE: jej chłód rośnie o tyle.
+    ♣ MGŁA Z MORZA: zostaje wyższa z dwóch mgieł.
+    ♦ SZRON NA WYSPIE: najdroższa karta wyspy zamarza (wypada z gry); uzupełnij.
+
+Koniec nocy
+
+ * Chłód Buki doszedł do zera: Buka tańczy. Noc wygrana.
+ * Ciepło domu spadło do zera albo talia Buki się skończyła: Buka zostaje do świtu, wszystko zamarza. Noc przegrana.
+
+Przyjaciele (jokery, każdy raz na noc, w dowolnej chwili swojej tury, odwróć go po użyciu)
+
+ * WŁÓCZYKIJ gra na harmonijce: Buka słucha i w tej turze nie odkrywa karty.
+ * RYJEK zawsze coś znajdzie: weź z wyspy dowolną kartę za darmo.
+ * HATIFNATOWIE przyciągają burzę: +5 do twojego światła w tej turze.
+ * BOBEK chowa się w mgle i ją wynosi: mgła znika.
+
+
+Kampania: siedem nocy na wyspie
+
+ * Grajcie noce po kolei. Przegrana noc nie kończy kampanii: rano Buka odchodzi, a wy próbujecie następnej nocy. Każda noc jest trudniejsza (+4 chłodu), za to od drugiej co noc dopływa nowy przyjaciel.
+ * Wynik: ile nocy Buka zatańczyła. 3 Buka przestała przychodzić z daleka. 4 przychodzi i patrzy na światło. 5 trawa pod nią już nie zamarza. 6 Muminek się jej nie boi. 7 Buka jest ciepła.
+ * Krócej: same noce 1, 4 i 7 (z przyjaciółmi jak w tych nocach).
+
+
+Noc 1. Wyspa
+
+Tatuś Muminka postanowił, że rodzina potrzebuje prawdziwego życia: wypłynęli z Doliny na wyspę daleko na morzu, na której stoi latarnia. Latarnia jest zgaszona, a w środku nikt nie mieszka. Mamusia przywiozła słoiki z konfiturami i nasiona, Tatuś notes i plan. Mała Mi przywiozła siebie. Już pierwszej nocy Muminek zobaczył na plaży ciemny kształt. Buka siedziała tam, gdzie kończyło się światło jego latarki, i patrzyła. Piasek pod nią skrzypiał od szronu.
+Przyjaciół jeszcze nie ma. Chłód bez dodatku.
+
+Noc 2. Harmonijka
+
+Rano na brzegu leżał kawałek drewna z wyrytym znakiem Włóczykija. Muminek wie, że Włóczykij nigdy nie mówi, dokąd idzie, ale czasem przychodzi, kiedy jest potrzebny. Wieczorem z mgły dobiegła melodia. Buka przestała się kołysać i słuchała.
+Dopływa Włóczykij. Chłód +4.
+
+Noc 3. To, co przynosi morze
+
+Ryjek przypłynął w beczce. Twierdził, że to był wyłącznie przypadek i że wszystko, co wyrzuciło morze, należy do niego. Wyrzuciło sporo: deskę, linę, szklaną kulę rybacką. Tatuś mierzył latarnię i zapisywał w notesie, dlaczego nie świeci. Mamusia zaczęła malować na ścianie kwiaty, bo prawdziwe na tej wyspie nie chcą rosnąć.
+Dopływa Ryjek. Chłód +8.
+
+Noc 4. Burza
+
+Nad morzem stanęła burza, a z nią przypłynęła łódź pełna Hatifnatów. Hatifnatowie są naelektryzowani i nic nie mówią; szukają burzy tak, jak inni szukają domu. Przez całą noc wyspa świeciła od błyskawic, a Buka siedziała na brzegu dziwnie spokojna.
+Dopływają Hatifnatowie. Chłód +12.
+
+Noc 5. Rybak
+
+Na drugim końcu wyspy mieszka samotny Rybak. Nie chce gości i nie pamięta swoich urodzin. Muminek zaniósł mu tort, a Bobek, który nie wiadomo skąd się wziął, schował się Rybakowi w kapeluszu. Tej nocy Muminek wyszedł na plażę i postawił latarkę na kamieniu, zamiast nieść ją ze sobą. Buka podeszła bliżej niż kiedykolwiek.
+Dopływa Bobek. Chłód +16.
+
+Noc 6. Konik morski
+
+Muminek zakochał się w świetle księżyca na wodzie i w konikach morskich, które śmieją się z niego, bo jest taki okrągły. Myślał o nich tak długo, że zapomniał o latarce. Mała Mi przypomniała mu, kto na niego czeka na brzegu, i nie powiedziała tego miło.
+Przyjaciele jak w nocy 5. Chłód +20.
+
+Noc 7. Światło
+
+Tatuś znalazł w notesie to, czego szukał: latarnia nie świeci, bo nikt jej nie zapalił. Wspiął się na górę z zapałkami. Tej samej nocy Muminek po raz ostatni zaniósł latarkę na plażę. Buka przyszła jak zawsze. Usiadła przy świetle, a potem zaczęła się kołysać, powoli, z boku na bok, i nucić. Kiedy odeszła, piasek był ciepły.
+Przyjaciele jak w nocy 5. Chłód +24.
+
+Epilog
+
+Jeśli Buka zatańczyła siedem razy: latarnia na wyspie świeci, Rybak przypomniał sobie, że kiedyś był latarnikiem, a Muminek wie już, że to, co przychodzi z ciemności, czasem chce tylko światła. Mamusia zamalowała ostatni kawałek ściany i wszyscy wracają do Doliny.
+W każdym innym wypadku: Buka wróci za rok. Ona zawsze wraca.
+
+
+Podpowiedzi
+
+ * Pierwsze tury: wszystko w spiżarnię. Najpierw zapraszaj, potem świeć.
+ * Postacie są na figurach, a figury kosztują 6. Muminek i Migotka zwracają się od razu, Mała Mi przy gęstej mgle, Tatuś, gdy w zużytych leży twoja najlepsza karta.
+ * Samo światło przegrywa: Buka siada co kilka tur, a latarnia i ciepło domu są po to, żeby przetrwać do końca.
+ * Harmonijkę Włóczykija trzymaj na chwilę, gdy ciepła jest mało, a Bobka na wysoką mgłę.
+
+
+Skąd te liczby (sim/latarnie.js; gracz kupuje wg koloru, zamienia w spiżarnię kolory, które nic by nie dały)
+
+ * Jedna noc bez przyjaciół: solo 68%, we dwoje 67%, we troje 60%. Bez mocy postaci we dwoje 55%: postacie robią różnicę.
+ * Kampania we dwoje, kolejne noce: 67, 64, 62, 63, 66, 63, 60%. Średnio Buka zatańczy 4-5 razy na 7. Solo noc 7: 61%, we troje 49%.
+ * Zatrzymywanie zaproszonych kart na następne noce sprawdzone i odrzucone: trudność skacze bez ładu (35-82%).

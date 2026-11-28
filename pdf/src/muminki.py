@@ -14,6 +14,7 @@ GRY_ = [
     ('zielnik', 'zielnik', 'Zielnik Paszczaka', 'osiem wycieczek, dokładnie tyle lew', 'r', '1-2', "40'", 'lewy', 3, '#8a6d2f'),
     ('list', 'list', 'List w butelce', 'przygoda w sześćdziesięciu ośmiu kawałkach', 'r', '1-4', "60'", 'przygoda', 1, '#2f7a8a'),
     ('wyspy', 'wyspy', 'Wyspy Tatusia', 'wielka wyprawa na cały wieczór', 'o', '1-3', "90'", 'lewy', 3, '#1f7396'),
+    ('latarnie', 'latarnie', 'Latarnie', 'siedem nocy z Buką na wyspie', 'o', '1-2', "7 × 30'", 'budowanie talii', 3, '#3b4f6b'),
     ('melodia', 'melodia', 'Melodia Włóczykija', 'sześć wypraw w góry', 'o', '1-4', "6 × 30'", 'taktyka', 3, '#4a4d7a'),
     ('rok', 'rok', 'Rok w Dolinie', 'wszystko razem, od roztopów do słońca', 'o', '1-3', '9 wieczorów', 'kampania', 2, '#8a7a3a'),
     ('gabinet', 'A:gabinet', 'Gabinet snów', 'dwunastu pacjentów i jeden dzwonek', 'a', '1-4', "35'", 'wspomnienia', 3, '#6d5a9c'),
@@ -48,6 +49,7 @@ SRC = {'bukiety': 'Na podstawie: Machiavelli (włoski remik z przebudową stołu
        'teatr': 'Na podstawie: The Crew (Thomas Sing, 2019); zamiast zadań rekwizyty w aktach.',
        'wyspy': 'Na podstawie: 8 Zamków (lewowa z celem przeciw automie z kolumn); dodane rośliny i jedna pomoc zamiast czterech mocy.',
        'zielnik': 'Na podstawie: The Emissary i For Northwood! (Wil Su, 2021); zmienione: ścieżka, towarzysze, dwie ręce.',
+       'latarnie': 'Na podstawie: Zaciąg (budowanie talii z tego zbioru); wróg to Buka, której się nie bije, tylko grzeje; postacie na figurach mają moce.',
        'zima': 'Luźno na podstawie: Regicide (Abrahams, Badger, Richdale, 2020): figury po kolei, ale bez bicia i sumowania.'}
 
 
@@ -142,12 +144,13 @@ C.append(card('r', '#b8502c', 'Kometa: tura', ul('1. Drogi: ile chcesz, wyżej i
 C.append(card('r', '#8a6d2f', 'Zielnik: towarzysze', ul('Wycieczka: dwaj towarzysze, 9 kart na rękę, ścieżka 9, jedna do kapelusza; wybór rośliny, dziewięć lew', 'A, Mała Mi: lewa liczy się na odwrót', 'K, Muminek: wymiana po jednej, zakryte', 'Q, Panna Migotka: cała ścieżka odkryta', 'J, Tatuś: wymiana z kapeluszem, w ciemno', 'Włóczykij, Ryjek: po nieudanej, roślina nie przepada', '4 bukiecik, 5 zielnik, 6 wystawa, 7 wzruszenie, 8 gatunek')))
 C.append(card('r', '#8c2f3b', 'Teatr: akty', ul('Akty, 4 os: lewy 1-3, 4-7, 8-10', '2 i 3 os: 1-4, 5-9, 10-13', '5 os: 1-3, 4-5, 6-8', 'Tatuś bije wszystko: J♣ < J♦ < J♥ < J♠', 'Szept: raz, odkryj jedną swoją (nie Tatusia)', 'Włóczykij: po akcie minuta rozmowy. Ryjek: zamiana dwóch rekwizytów', 'Rośliny: 2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣', 'Wieczór: 2 os 5, 3 os 4, 4 os 3, 5 os 2 rekwizyty')))
 C.append(card('r', '#1f7396', 'Wyspy: jak gra Morze', ul('Chce, póki nie macie celu; potem się cofa', 'Wychodzi, chce: najwyższe atu, bez atu najwyższa. Cofa się: najniższa nie-atu', 'Dokłada, chce: najniższą bijącą, inaczej najniższą. Cofa się: najwyższą niebijącą, inaczej najwyższą', 'Bez koloru, chce: najniższe bijące atu, inaczej najniższa nie-atu', 'Fala: spodnia lepsza i dozwolona? Gra spodnią', 'Remis: kolor krótszy, potem kolumna z lewej', 'Muszla: cel o 1 w dół lub w górę')))
+C.append(card('o', '#3b4f6b', 'Latarnie: tura', ul('Dobierz 5, +1 za każdy kolor, z którego masz dwie', 'Siła: najwyższa + 1 za każdą inną; figury podwajają raz', '♦ spiżarnia, ♠ światło, ♥ ciepło do 30, ♣ latarnia 3+', 'Kolor poza ♦ zamiast działania: każda karta 1 spiżarni', 'Muminek K: dobierz 1. Migotka Q: wierzch Buki, może pod spód', 'Mała Mi J fiolet.: światło mija mgłę. Tatuś J roś.: karta ze zużytych', 'Buka: ♠ siada, ♥ marznie, ♣ mgła, ♦ szron na wyspie')))
 C.append(card('r', '#6b8e23', 'Bukiety: pamiętaj', ul('Dobierz 1, wyłóż, ile chcesz, przebuduj wszystko', 'Bukiet 3-4 tej samej rangi, ścieżka od 3 w kolorze', 'Rośliny: 2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣, każda w innym układzie', 'Limit ręki: 2 os 14 / 13 / 12, 3 os 13 / 12 / 11, solo 17 / 15 / 13', 'Z Włóczykijem limit o 2 niżej', 'Ryjek, raz: karta z ręki pod talię')))
 C.append(card('a', '#6d5a9c', 'Gabinet snów: symbole', '<ul class="ic"><li>%s nowa myśl: dobierz z talii</li><li>%s powrót: wierzch odrzuconych</li><li>%s konsultacja: wymiana w ciemno</li><li>%s odkryj tyle, weź jedną, resztę odrzuć</li><li>%s olśnienie (dwa: niższe albo inny klan)</li><li>%s pacjent zasypia, dzwonek go nie liczy</li><li>%s rozmowa do końca twojej następnej tury</li></ul><p>Walet 2, dama 3, król 4. As kończy waleta lub damę. Na ręce do 7.</p>' % tuple(I(k) for k in 'FBWnMSO')))
 C.append(card('a', '#3a6b70', 'Maszyna czasu: symbole', '<ul class="ic"><li>%s z talii &nbsp; %s z ekspozycji &nbsp; %s wymień z nią</li><li>%s odkryj tyle, weź jedną &nbsp; %s runa</li><li>%s partner mówi najwyższy układ</li><li>%s partner pokazuje cztery karty</li></ul><p>Dwie runy: zdejmij ostatnią z ekspozycji. Pełny pierwszy rząd: zapowiedź okiem. Dwa rzędy: koniec skoku.</p><p>1 para, 2 dwie pary, 3 trójka, 4 ful, 5 kolor, 6 strit, 7 kareta.</p>' % tuple(I(k) for k in 'FBWnMSO')))
 C.append(card('a', '#3f4580', 'Wspólny sen', '<ul><li><b>Scena:</b> lewę bierze jej klan, kart klanu w lewie: walet 1, dama 2, król 3</li></ul><ul class="ic"><li>%s runa; dwie: o kartę mniej</li><li>%s scena na spód</li><li>%s obejrzyj tyle scen i ułóż</li><li>%s do następnej lewy otwarcie</li></ul><p>6 drzemka, 7 spokojna noc, 8 piękny sen, 9 świadomy, 10 nie chce się wstawać.</p>' % tuple(I(k) for k in 'MSnO')))
 C.append(card('r', '#2f7a8a', 'List: próba', ul('Do koloru, jeśli masz. Pobija tylko wyższa w kolorze. As najwyższy', 'Nikt / jeden / dwoje: czytaj numer', '3-4 os: próba o 1 wyższa', 'Zgaś światło: odłóż monetę (na początku cztery)', 'Włóczykij, raz: wynik jeden. Ryjek, raz: po wyniku nikt zagrajcie inne', '♥ rozmowa, ♦ spryt, ♣ las i ręce, ♠ odwaga')))
-for t_ in ('Melodia: runda i czyny', 'Melodia: zagrożenia', 'Gabinet snów: symbole', 'Słońce wraca: tura', 'Zielnik: towarzysze', 'Wyspy: jak gra Morze'):  # drugie egzemplarze
+for t_ in ('Melodia: runda i czyny', 'Melodia: zagrożenia', 'Gabinet snów: symbole', 'Słońce wraca: tura', 'Zielnik: towarzysze'):  # drugie egzemplarze
     C.append(next(c for c in C if '<h4>%s</h4>' % t_ in c))
 PAGES = []
 for i in range(0, len(C), 8):

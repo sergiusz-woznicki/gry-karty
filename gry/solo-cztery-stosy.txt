@@ -1,0 +1,48 @@
+CZTERY STOSY
+Koop 2-4 os, też solo, talia 52, ok. 15 min. Pasjans we dwoje (i więcej) z zakrytymi rękami: o kartach nie wolno mówić. W stronę The Game (Steffen Benndorf); na zwykłej talii z cofką o rangę: pomysł własny, sprawdzony symulatorem, nie przy stole.
+
+W skrócie: wszyscy razem musicie położyć całą talię na cztery stosy: dwa rosną, dwa maleją. Każdy widzi tylko swoje karty i nie może powiedzieć, co ma. Wolno najwyżej uprzedzić: "tego stosu nie ruszajcie".
+
+
+Starszeństwo
+
+ * Ranga (2 najniższa, A najwyższa), przy tej samej randze kolor ♣ < ♦ < ♥ < ♠. Od 2♣ do A♠ każda karta jest wyższa albo niższa od każdej innej: 52 stopnie.
+
+Przygotowanie
+
+ * Na środku miejsca na cztery stosy: dwa W GÓRĘ (zaczynają poniżej 2♣, czyli przyjmą każdą kartę) i dwa W DÓŁ (zaczynają powyżej A♠).
+ * Ręka: 2-4 os po 5 kart, solo 6. Reszta to zakryta talia.
+
+Tura
+
+ * Połóż co najmniej dwie karty z ręki (gdy talia się skończy: co najmniej jedną), więcej, jeśli chcesz. Każda na dowolny stos:
+   na stos W GÓRĘ kartę wyższą od wierzchu, na stos W DÓŁ kartę niższą od wierzchu.
+   COFKA: na każdy stos wolno położyć kartę tej samej rangi co wierzch, w drugą stronę (na 7♥ w górę możesz dać 7♣ albo 7♦; na 7♥ w dół 7♠). Tak stos się cofa i odzyskuje miejsce.
+ * Dobierz do pełnej ręki. Następny gracz.
+ * Nie możesz położyć wymaganej liczby kart: przegrana. Wynik: ile kart zostało (w ręce i w talii). Wszystko położone: wygrana.
+
+Rozmowa
+
+ * Nie wolno mówić o swoich kartach: ani rang, ani kolorów, ani "mam blisko". Wolno w swojej turze powiedzieć jedno: "tego stosu nie ruszajcie" (albo "na ten stos uważajcie"). Nic więcej.
+
+
+Poziomy
+
+ * Łatwo: ręka o jedną większa. Trudno: ręka o jedną mniejsza (2 os 4 karty: wygrywa się ok. 1 na 5 partii).
+ * Bez cofki: prostsze zasady, ale trudniej; daj rękę o jedną większą (2 os 6 kart: 57%).
+
+
+Podpowiedzi
+
+ * Kładź tylko tyle, ile musisz, chyba że następna karta pasuje prawie bez straty (stopień lub dwa).
+ * Każdy skok to stracone miejsce dla wszystkich. Skacz na stos, który i tak jest daleko od środka.
+ * Trzymaj karty do cofki: para tej samej rangi co wierzch to darmowy ruch w tył.
+ * "Nie ruszajcie" mów wtedy, gdy masz kartę tuż przy wierzchu. Nie nadużywaj: partner też czeka.
+
+
+Skąd te liczby (sim/stosy.js; gracze kładą najmniejszy skok i dokładają, gdy skok najwyżej 2, uważają na sygnał)
+
+ * Wygrane: solo (ręka 6) 69%, 2 os (5) 63%, 3 os 70%, 4 os 70%. Prawie zawsze zostaje najwyżej 5 kart.
+ * Ręka o jedną większa: 2 os 97%, 3-4 os 86-88%. Mniejsza: 2 os 18%, 3 os 28%.
+ * Kładzenie wszystkiego, co się da: 0% (zostaje ok. 18 kart). Czyli wynik robią decyzje.
+ * Sygnał "nie ruszajcie" daje kilka punktów procentowych. Dwie talie odpadły: przegrana prawie zawsze (2-3%).

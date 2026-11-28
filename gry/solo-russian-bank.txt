@@ -1,0 +1,44 @@
+Russian Bank (Crapette)
+2 os, dwie talie o różnych rewersach, ok. 30 min. Pasjans we dwoje, na wyścigi: wspólne bazy i kolumny, każdy ma swój zapas i swoją talię. Wersja uproszczona: bez obowiązkowej kolejności ruchów i bez "stop".
+Wg https://www.pagat.com/patience/crapette.html i https://www.pagat.com/patience/russian_bank.html
+
+W skrócie: dwa pasjanse na jednym stole. Bazy i kolumny są wspólne, a swój zapas i swoją talię musisz rozładować pierwszy. Wolno też dokładać karty na zapas przeciwnika i go zawalać.
+
+
+Przygotowanie
+
+ * Każdy tasuje swoją talię. Odlicza 12 kart zakrytych na swój ZAPAS i odwraca wierzchnią. Kładzie 4 karty odkryte w kolumnę po swojej stronie środka: razem 8 KOLUMN (4 twoje, 4 przeciwnika, ale grać wolno na wszystkie). Reszta (36) to twoja TALIA, zakryta.
+ * Pośrodku miejsce na 8 BAZ (po dwie na kolor).
+ * Zaczyna ten, kto ma niższą kartę na wierzchu zapasu (równe: niższa w kolumnach).
+
+Ruchy (w swojej turze, w dowolnej kolejności i ile chcesz)
+
+ * Ruszać wolno tylko wierzchnią kartę: z zapasu, z dowolnej kolumny, z odkrytej karty talii (niżej). Swojego stosu odrzuconych nie ruszasz.
+ * Na BAZĘ: as zaczyna bazę, potem kolejne w kolorze w górę do króla.
+ * Na KOLUMNĘ (dowolną z ośmiu): o jeden niżej i przeciwnej barwy (czerwona na czarną). Pustą kolumnę zajmuje dowolna karta.
+ * Na ZAPAS albo ODRZUCONE PRZECIWNIKA: karta tego samego koloru, o jeden wyższa albo niższa od wierzchu (na 7♥ wolno 6♥ albo 8♥). To zawalanie: przeciwnik ma więcej do rozładowania.
+ * TALIA: odkryj jej wierzchnią kartę. Możesz ją zagrać (na bazę, kolumnę albo zawalić przeciwnika), wtedy odkrywasz następną. Gdy jej nie zagrasz, idzie odkryta na twoje odrzucone i twoja tura się kończy.
+ * Talia pusta: odwróć odrzucone, to nowa talia.
+
+Wygrana
+
+ * Kto pierwszy pozbędzie się zapasu, talii i odrzuconych (karty na bazach i w kolumnach się nie liczą). Seria partii: przegrany dostaje tyle punktów karnych, ile kart zostało mu w zapasie, talii i odrzuconych.
+
+
+Pełne zasady (dla wprawnych)
+
+ * Obowiązki: najpierw na bazy, co się da; zapas przed kolumnami; z talii dopiero, gdy nic innego.
+ * STOP: przeciwnik, który zauważy naruszenie, mówi "stop" i przejmuje turę.
+
+
+Inne tryby
+
+ * Solo: jeden gracz, bez zawalania; to zwykły pasjans z rezerwą (Klondike z zapasem). Koop: Muminkowy pasjans we dwoje (coop-klimat-muminki-*), cel wspólny, ten sam stół.
+
+
+Podpowiedzi
+
+ * Zapas jest najważniejszy: każda karta z niego to krok do wygranej, karta z talii tylko ruch.
+ * Zawalaj, gdy przeciwnikowi zostało mało w zapasie; dwie karty na jego zapasie to jedna tura dłużej.
+ * Puste kolumny są cenne: nie zapełniaj ich byle czym, trzymaj na kartę z zapasu.
+ * Przed odkryciem karty z talii zrób wszystko inne: tura skończy się na pierwszej, której nie zagrasz.

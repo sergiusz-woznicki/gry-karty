@@ -1,0 +1,17 @@
+MAPOWANIE: gra z kolekcji głównej -> wersja Muminki / All In (1 linia na grę tematyczną)
+
+ * tt-crew (The Crew) -> Teatr [coop-klimat-muminki-teatr]
+ * tt-the-emissary + tt-for-northwood (The Emissary, For Northwood!) -> Zielnik Paszczaka [coop-klimat-muminki-zielnik]
+ * tt-regicide (Regicide, luźno: bez bicia i sumowania) -> Słońce wraca [coop-klimat-muminki-zima]
+ * uk-machiavelli (Machiavelli) -> Bukiety Mamusi [coop-klimat-muminki-bukiety]
+ * tt-zamki (8 Zamków, z automą z tt-polbrydz) -> Wyspy Tatusia [coop-klimat-muminki-wyspy]
+ * inne-zaciag (Zaciąg) -> Latarnie [coop-klimat-muminki-latarnie]
+ * brak (nowa) -> Randki w Dolinie [coop-klimat-muminki-randki]
+ * brak (nowa) -> Kapelusz Czarodzieja [coop-klimat-muminki-kapelusz]
+ * brak (nowa) -> Kometa [coop-klimat-muminki-kometa]
+ * brak (nowa) -> List w butelce [coop-klimat-muminki-list]
+ * brak (nowa) -> Melodia Włóczykija [coop-klimat-muminki-melodia]
+ * brak (kampania z gier muminkowych) -> Rok w Dolinie [coop-klimat-muminki-rok]
+ * brak (nowa; dawniej Sześć okien) -> Gabinet snów [coop-klimat-allin-gabinet]
+ * brak (tury z pudełka All In: Predictions; dawniej Kalendarz) -> Maszyna czasu [coop-klimat-allin-maszyna]
+ * brak (nowa; dawniej Lewy z wizją) -> Wspólny sen [coop-klimat-allin-sen]

@@ -19,8 +19,8 @@ header .t{font-size:12pt}header .kat{font-size:7pt}header .k{font-size:7.5pt}hea
 .sheet{width:297mm;height:209.9mm;display:flex;overflow:hidden;page-break-after:always;position:relative}
 .slot{width:%smm;height:%smm;overflow:hidden;position:relative}.slot>.in{position:absolute;top:0}
 .pn{position:absolute;bottom:3.5mm;font-size:8pt;font-weight:700}.slot.L .pn{left:%smm}.slot.R .pn{right:%smm}
-.title{padding:14mm 12mm}.title h1{font-size:24pt;margin:0 0 2mm}.title p{font-size:9pt}.title p.kryt{font-size:11pt;font-style:italic;margin:0 0 3mm}.title .leg{font-size:7.6pt;border:0}''' % (2 * W, OUT_M, 2 * IN_M, IN_M, OUT_M, IN_M, W, H, OUT_M, OUT_M)
-COLS5 = '<colgroup><col style="width:31%"><col style="width:8%"><col style="width:10%"><col style="width:4%"><col style="width:10%"><col style="width:23%"><col style="width:8%"><col style="width:6%"></colgroup>'
+.title{padding:14mm 12mm}.title h1{font-size:24pt;margin:0 0 2mm}.title p{font-size:9pt}.title p.kryt{font-size:11pt;font-style:italic;font-weight:700;margin:0 0 3mm}.title .leg{font-size:7.6pt;border:0}''' % (2 * W, OUT_M, 2 * IN_M, IN_M, OUT_M, IN_M, W, H, OUT_M, OUT_M)
+COLS5 = '<colgroup><col style="width:27%"><col style="width:7%"><col style="width:9%"><col style="width:4%"><col style="width:9%"><col style="width:20%"><col style="width:7%"><col style="width:11%"><col style="width:6%"></colgroup>'
 
 
 def sec(name, header, body, wide, cls='', maxf=12.3, minf=6.5, meta=''):
@@ -58,7 +58,7 @@ def items():
     def ixs(i, w):
         hh, b = re.findall(r'<header>(.*?)</header><div class="fit idx"[^>]*>(.*?)</div></section>', Z.idx(), re.S)[i]
         return sec('indeks%d' % i, re.sub(r'<div class="nr">\d+</div>', '', hh), b, w, 'idx', 10)
-    for i in range(2):
+    for i in range(Z.NIDX):
         L.append(('indeks%d' % i, '_', lambda w, i=i: ixs(i, w)))
     for x in Z.G:
         def g(w, x=x):
@@ -76,7 +76,7 @@ def items():
 def doc(body): return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Gry na zwykłe karty</title><style>%s</style></head><body>%s%s</body></html>' % (CSS, body, FIT_JS)
 
 
-TITLE = '<div class="title"><h1>Gry na zwykłe karty</h1><p class="kryt">Wybrane pod jedno: jak najwięcej kombinowania i strategii przy jak najmniejszej liczbie zasad i losu.</p><p>Zbiór zasad, ułożony wg rodzin: gry podobne leżą obok siebie. Spis od s. 2, indeksy dalej, alfabetyczny na końcu. Liczba w odnośniku (s. 12) to strona.</p><div class="leg">%s</div></div>'
+TITLE = '<div class="title"><h1>Gry na zwykłe karty</h1><p class="kryt">Tradycyjne, adaptacje i pomysły własne. Minimum reguł i losu, maksimum kombinowania i strategii. Bez liczenia oczek i premii za szczęśliwy traf.</p><p>Zbiór zasad, ułożony wg rodzin: gry podobne leżą obok siebie. Spis od s. 2, indeksy dalej, alfabetyczny na końcu. Liczba w odnośniku (s. 12) to strona.</p><div class="leg">%s</div></div>'
 
 
 def build():

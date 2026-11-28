@@ -9,7 +9,7 @@ W skrócie: przechodzisz loch pokojami po cztery karty: potwory, broń, mikstury
  * Pokój: dołóż odkryte karty z talii, aż leżą 4 (z tą, która została z poprzedniego). Wolno pominąć pokój (cztery na spód talii), ale nie dwa razy z rzędu.
  * Zmierz się z trzema z czterech kart, po kolei; czwarta zostaje na następny pokój.
    Broń: bierzesz, stara wraz z zabitymi na niej odpada.
-   Mikstura: +wartość, do 20; jedna na turę, druga przepada.
+   Mikstura: +wartość, do 20; działa jedna na pokój, druga w tym samym pokoju przepada bez działania.
    Potwór: gołymi rękami (tracisz całą jego wartość) albo bronią: tracisz różnicę; potwór leży na broni i następny na niej musi być równy albo niższy niż ten ostatni.
  * Talia przejdziona: wygrana, wynik = życie (albo życie + ostatnia mikstura, gdy masz 20). Zero: przegrana.
 

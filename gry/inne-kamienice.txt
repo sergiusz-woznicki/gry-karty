@@ -1,0 +1,53 @@
+KAMIENICE
+2-5 os (najlepiej 4), talia 52, ok. 100 zapałek albo monet (albo kreski na kartce), ok. 20 min. Licytacja jawna, potem sprzedaż naraz. Pomysł własny w stronę For Sale (Stefan Dorra), bez sumowania i bez czeków z liczbami. Sprawdzony symulatorem, nie przy stole.
+
+W skrócie: najpierw kupujecie kamienice na licytacji, w której każdy coś dostaje: kto pierwszy spasuje, bierze ruderę. Potem wszyscy naraz wystawiają kamienice na sprzedaż: najładniejsza bierze najwięcej. Wygrywa, kto ma więcej zapałek.
+
+
+Przygotowanie
+
+ * Starszeństwo kamienic: ranga (2 najniższa, A najwyższa), przy tej samej randze kolor ♣ < ♦ < ♥ < ♠. Każda karta jest więc wyższa albo niższa od każdej innej.
+ * Rundy: 2 os 10, 3 os 9, 4 os 8, 5 os 7. Potasuj talię i odlicz tyle kart, ile graczy razy rund (4 os: 32). Reszta nie gra.
+ * Każdy dostaje 12 zapałek (5 os: 10). Reszta to bank.
+
+Faza 1: kupno (tyle rund, ile wyżej)
+
+ * Odkryj tyle kamienic, ilu jest graczy, i ułóż od najniższej do najwyższej.
+ * Licytacja po kolei, zaczyna zwycięzca poprzedniej rundy (w pierwszej: najmłodszy). W swojej kolejce albo podbijasz, albo pasujesz.
+   PODBIJASZ: kładziesz przed sobą więcej zapałek, niż wynosi najwyższa stawka na stole (o jedną albo więcej). Twoja dotychczasowa stawka wlicza się: dokładasz tylko różnicę.
+   PASUJESZ: bierzesz najniższą odkrytą kamienicę i wycofujesz się z tej rundy. Swoją stawkę bierzesz z powrotem bez jednej zapałki, która idzie do banku (jeśli nic nie postawiłeś, nic nie płacisz).
+ * Kto zostanie ostatni, bierze najwyższą kamienicę i płaci do banku całą swoją stawkę.
+ * Swoje kamienice trzymasz odkryte przed sobą: wszyscy widzą, kto co ma.
+
+Faza 2: sprzedaż (tyle samo rund)
+
+ * Każdy wybiera jedną swoją kamienicę i kładzie ją zakrytą. Odkrywacie naraz.
+ * Najwyższa dostaje z banku tyle zapałek, ilu jest graczy bez jednego (4 os: 3), następna o jedną mniej, i tak dalej; najniższa nic. Zagrane kamienice odpadają.
+
+Koniec
+
+ * Wygrywa, kto ma najwięcej zapałek. Remis: ten z remisujących, kto w ostatniej sprzedaży położył wyższą kamienicę.
+
+
+Warianty
+
+ * Łagodniej: przy pasie cała stawka wraca. Mniej boli podbijanie, mniej znaczy plan (mocny gracz 46% zamiast 60%).
+ * Ostrzej: przy pasie stawka przepada cała. Prawie bez zmiany (62%).
+ * Z 8-latkiem: 3 os, bez wariantów; sprzedaż to czysta wojna kartami, licytacja uczy liczyć "ile mi się opłaca".
+
+
+Inne tryby: solo, koop nie ma; gra stoi na czytaniu, ile kto da.
+
+
+Podpowiedzi
+
+ * Różnica między najwyższą a najniższą kamienicą w rundzie mówi, ile warto dać. Bliskie karty: pasuj od razu, za darmo.
+ * Podbijasz tylko wtedy, gdy zamierzasz dojść do końca: każde podbicie i pas kosztuje zapałkę.
+ * Zapałka z licytacji to zapałka z wyniku. Wydanie wszystkiego na asy rzadko się zwraca.
+ * W sprzedaży widzisz, co komu zostało. Najwyższą kamienicę kładź, gdy ktoś inny ma jeszcze coś niewiele niższego; najniższe pozbywaj się w rundzie, w której i tak przegrasz.
+
+
+Skąd te liczby (sim/kamienice.js; mocny ocenia różnicę kamienic i w sprzedaży liczy szanse z kart przeciwników, prosty licytuje na chybił trafił do 1-4)
+
+ * Mocny z prostymi wygrywa: 5 os 52% (losowo 20), 4 os 60% (25), 3 os 77% (33), 2 os 90%. Remisy (przed rozstrzygnięciem) 10-16%.
+ * Przy pasie: zwrot bez jednej zapałki 60%, zwrot całości 46%, bez zwrotu 62%.

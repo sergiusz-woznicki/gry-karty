@@ -9,7 +9,8 @@ Rozdanie i licytacja
 
  * Po 10 kart. Każdy (zaczyna rozdający) mówi liczbę 6-10 wyższą od poprzedniej albo pas. Obaj pas od razu: nowe rozdanie.
  * Po 2 karty (12). Jeśli nikt nie spasował, licytujecie dalej. Znów po 2 (14) i dalej, aż ktoś spasuje. Kto spasuje, jest obrońcą.
- * Zwycięzca: zobowiązał się do tylu lew z 10. Teraz nazywa atu, BA albo MISERĘ (BA na odwrót: wzięte lewy liczą się przeciwnikowi).
+ * Zwycięzca: zobowiązał się do tylu lew z 10. Teraz nazywa atu, BA albo MISERĘ.
+ * MISERA: gra bez atu z odwróconym celem. Liczba z licytacji dotyczy lew przeciwnika: zalicytowałeś 7 i misera, to przeciwnik musi wziąć co najmniej 7 lew, czyli ty najwyżej 3. Liczysz punkty jak przy zwykłej grze, tylko jego lewy zamiast twoich (każda jego lewa ponad 7 to twoja nadróbka). Przeciwnik broni się, próbując NIE brać lew.
  * Po ostatnie 2 karty: razem po 16. Cała talia rozdana, więc rękę przeciwnika znasz.
  * Każdy odkłada 3 karty zakryte: na ostatnie lewy.
 

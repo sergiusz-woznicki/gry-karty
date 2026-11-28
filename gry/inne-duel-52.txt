@@ -6,16 +6,19 @@ W skrócie: bitwa na trzech torach kartami zakrytymi i odkrywanymi. Każda ranga
 
 Zasady
 
- * Trzy tory. Każdemu po jednej zakrytej karcie bazowej na tor, po 5 na rękę. 10 kart z talii odpada (szybko 16, długo 0).
- * Tura: dobierz 1, potem dokładnie 3 akcje z czterech (pierwszy gracz w pierwszej turze: 2):
-   Zagraj kartę zakrytą na tor (swoją wolno oglądać). Odkryj swoją zakrytą (moc działa, może atakować). Atakuj: 1 obrażenie karcie na tym torze, każda karta raz na turę. Para: dwie odkryte tej samej rangi na torze łączą się i atakują razem za 2 (jednej karcie, nie dzieli się).
- * Każda karta ma 2 życia (przekręcona = ranna).
- * Bazowe ruszają dopiero, gdy talia się skończy; wtedy są jak zwykłe, tylko nieoglądane.
- * Tor wygrywasz, gdy zabijesz tam wszystkie karty przeciwnika i już nie może dołożyć. Dwa tory: wygrana.
+ * Trzy tory. Każdy tor ma dwie strony, twoją i wroga. Każdy kładzie po jednej zakrytej karcie bazowej po swojej stronie każdego toru (razem 6), po 5 na rękę. 10 kart z talii odpada (szybko 16, długo 0), reszta to wspólna talia.
+ * Tura: dobierz 1, potem dokładnie 3 akcje, w dowolnym zestawie i powtarzając (pierwszy gracz w pierwszej turze: 2). Akcje:
+   ZAGRAJ: połóż kartę z ręki zakrytą po swojej stronie dowolnego toru. Miejsc nie ma: karty po twojej stronie leżą luzem, ile chcesz. Swoje zakryte wolno oglądać. Karta zostaje na torze, aż zginie albo tor się rozstrzygnie.
+   ODKRYJ: odwróć swoją zakrytą kartę. Moc odpala raz, w tej chwili (jednorazowa), chyba że przy mocy napisano "stała": ta działa, póki karta leży odkryta.
+   ATAKUJ: twoja odkryta karta zadaje 1 obrażenie dowolnej karcie wroga na tym samym torze (odkrytej albo zakrytej). Każda karta atakuje najwyżej raz na turę. Zakryta nie atakuje.
+   PARA: dwie twoje odkryte tej samej rangi na jednym torze atakują razem: 2 obrażenia jednej karcie, za jedną akcję (zamiast dwóch ataków po 1; obie zużywają atak w tej turze). Trójek nie ma.
+ * Każda karta ma 2 życia (J: 3). Ranna leży przekręcona i działa dalej. Zabita idzie z gry; zabita zakryta nie odkrywa się i jej moc nie działa (poza 3).
+ * Bazowe: póki jest talia, nie istnieją dla gry: nie można ich atakować, odkryć ani przenosić i nie atakują. Gdy talia się skończy, są jak zwykłe zakryte karty, tylko właściciel też ich nie ogląda przed odkryciem.
+ * Tor wygrywasz, gdy po stronie wroga nie ma tam żadnej karty (także bazowej) i wróg nie ma już kart w ręce ani w talii, żeby tam dołożyć. Dwa tory: wygrana.
 
-Moce
+Moce (jednorazowe przy odkryciu, chyba że "stała"; "na torze" = na torze tej karty)
 
- * 2: dobierz i odrzuć.   3: zabita zakryta wraca odkryta.   4: podejrzyj zakrytą.   5: odkryj wszystkie swoje zakryte na torze.   6: karty wroga na torze nie atakują i nie odkrywają się przez turę (9 odporne).   7: ulecz całą swoją stronę.   8: (stała) kto ją atakuje, dostaje 1.   9: (stała) ignoruje 6, 8, cios 10; waletowi zadaje 2.   10: (stała) atak rani dwie karty (nie obok J, nie 9 z drugą).   J: (stała) 3 życia, najpierw trzeba zabić jego.   Q: przenieś swoją kartę z innego toru na jej tor.   K: jeszcze raz działają moce twoich odkrytych na torze (nie stałe, nie K).   A: +1 akcja, w pierwszej turze atakuje dwa razy.
+ * 2: dobierz i odrzuć.   3: zabita zakryta wraca odkryta.   4: podejrzyj zakrytą.   5: odkryj wszystkie swoje zakryte na torze.   6: karty wroga na torze nie atakują i nie odkrywają się do końca jego następnej tury (9 odporne).   7: ulecz całą swoją stronę.   8: (stała) kto ją atakuje, dostaje 1.   9: (stała) ignoruje 6, 8, cios 10; waletowi zadaje 2.   10: (stała) atak rani dwie karty (nie obok J, nie 9 z drugą).   J: (stała) 3 życia, najpierw trzeba zabić jego.   Q: przenieś swoją kartę z innego toru na jej tor.   K: jeszcze raz działają moce twoich odkrytych na torze (nie stałe, nie K).   A: +1 akcja, w pierwszej turze atakuje dwa razy.
 
 Tryby
 
