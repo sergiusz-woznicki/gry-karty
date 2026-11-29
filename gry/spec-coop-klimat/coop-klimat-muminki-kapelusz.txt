@@ -1,0 +1,45 @@
+KAPELUSZ CZARODZIEJA
+Muminki, talia fioletowa. Koop 2-4 os, ok. 15 min, także z 8-latkiem. Zamiana i zbieranie, bez dobierania. Pomysł własny, sprawdzony symulatorem, nie przy stole.
+
+W skrócie: co wpadnie do Kapelusza, wypada odmienione. Wrzucacie i wyjmujecie, aż każdy odnajdzie swoją czwórkę.
+
+
+Karty
+
+ * 32 karty: 7 8 9 10 J Q K A. Joker z Hatifnatami w kapeluszu leży na środku: to Kapelusz.
+ * Zegar: z kart 2-6 odlicz zakryte tyle, ile rund. Łatwo 9, normalnie 8, trudno 7, dla Mamusi 6 (ona jedna zawsze pozna swoje dziecko).
+
+Przygotowanie
+
+ * Dwie karty odkryte w Kapeluszu, resztę rozdaj. Każdy trzyma swoje zakryte (młodsze dzieci: odkryte).
+
+Tura (gracie po kolei; runda = każdy raz)
+
+ 1. Wolno powiedzieć: zbieram ... (jedna ranga, np. ósemki albo Muminki). Najwyżej jedną nową na turę, w ciągu gry kilka. Zapowiedziana ranga jest twoja do końca; dwie osoby nie zbierają tego samego.
+ 2. Wolno wrzucić do Kapelusza jedną kartę, odkrytą.
+ 3. Wolno wyjąć jedną inną niż właśnie wrzucona. W Kapeluszu zostają najwyżej trzy; gdy jest więcej, wyjąć trzeba.
+ 4. Masz cztery takie same: połóż je przed sobą. Odczarowane.
+
+ * Poza tym, kto co zbiera, o kartach cisza.
+ * Po każdej rundzie odkryjcie kartę zegara.
+ * Bobek kradnie (raz na grę, kto chce, w swojej turze): zamiast wrzucania i wyjmowania daj komuś jedną kartę prosto do ręki.
+
+Koniec
+
+ * Osiem czwórek, zanim skończy się zegar: wygrana.
+ * Kapelusz to nie śmietnik: karty, które w nim zostały, też muszą do kogoś wrócić.
+
+Klimat: kto kładzie czwórkę, mówi, w co Kapelusz zamienił tych czworo (obłoki, kanarki, słownik trudnych wyrazów).
+
+
+Podpowiedzi
+
+ * Zbieraj to, czego masz najwięcej, ale partner też musi mieć co zbierać.
+ * Wrzucaj to, co zbiera następny. Trzy miejsca w Kapeluszu szybko się zatykają kartami dla kogoś, kto jeszcze nie doszedł.
+ * Niezapowiedziane przez nikogo trzymaj, aż się wyjaśni.
+
+
+Skąd te liczby (sim/kapelusz.js, bez Bobka)
+
+ * Gracz pilnujący zapowiedzi, w 6 / 7 / 8 rundach: 2 os 44, 79, 98%. 3 os 11, 63, 95. 4 os 30, 77, 97. Prawie bez losu, ale człowiek będzie się mylił.
+ * Bez zapowiedzi przy odkrytych rękach, w 7 / 8 / 9 rundach: 2 os 31, 56, 64, 3 os 47, 66, 84. Zakryte i bez zapowiedzi w 3-4 os zwykle się zacina, stąd zapowiedzi.

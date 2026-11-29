@@ -1,0 +1,54 @@
+KORALE MAMUSI
+Muminki, talia fioletowa. Koop 2 os, ok. 10 min, trzy poziomy. Pasjans otwarty we dwoje: wszystko widać, ale każde rusza tylko swoje karty i ruchy idą na zmianę. Na podst. Black Hole (solo-pasjanse-otwarte.txt). Sprawdzone solverem, nie przy stole.
+
+W skrócie: po burzy w ogrodzie Mamusi zerwał się sznur korali i rozsypał po trawie. Nawlekacie je z powrotem po kolei: każdy następny koral musi być o jeden większy albo mniejszy od poprzedniego. Każde z was zbiera ze swojej strony ogrodu, na zmianę, i nie wolno się umawiać.
+
+
+Karty
+
+ * Talia fioletowa, bez jokerów: 52. As pik (Muminek z Migotką) zaczyna sznur, odkryty na środku.
+ * Postacie na figurach. Gdy nawleczesz figurę, robi swoje:
+   MUMINEK (K) nie zostawi roboty w połowie: zagraj jeszcze raz.
+   PANNA MIGOTKA (Q) podaje z bliska: następny ruch drugiej osoby może być także z twoich kępek.
+   MAŁA MI (J) robi po swojemu: następny koral (kogokolwiek) może różnić się o dwa.
+ * Jokery: Hatifnatowie i Bobek, po jednym dla każdego (na poziomie łatwym).
+
+Przygotowanie
+
+ * Pozostałe 51 kart rozłóż w 17 kępek po 3, odkryte, na zakładkę (widać wszystkie). 8 kępek po twojej stronie, 8 po stronie drugiej osoby, jedna pośrodku, wspólna.
+
+Ruch (na zmianę, zaczyna dowolne)
+
+ * Weź wierzchnią kartę ze swojej kępki albo ze wspólnej i nawlecz na sznur: o jeden wyższa albo niższa od ostatniej (kolor obojętny; K i A sąsiadują).
+ * Musisz nawlec, jeśli możesz. Nie możesz: pas.
+ * Oboje spasowaliście po kolei: koniec. Ile kart zostało, tyle korali przepadło.
+ * Wszystko na sznurze: wygrana.
+
+Cisza
+
+ * O ruchach nie rozmawiacie. Wszystko widać, ale każde decyduje samo. W swoim ruchu wolno powiedzieć jedno: "tę kępkę zostawiam".
+
+Poziomy
+
+ * ŁATWO: każde ma kieszeń (Hatifnatów albo Bobka). Raz w grze zamiast nawlekać możesz wsunąć do kieszeni wierzch swojej kępki. Kartę z kieszeni nawlekasz potem jak z kępki.
+ * NORMALNIE: bez kieszeni.
+ * TRUDNO: bez kieszeni i bez mocy postaci.
+
+
+Historia
+
+Wieczorem przyszła wielka burza i Mamusia zerwała sznur korali, kiedy biegła zamykać okna. Rano korale leżały wszędzie: w trawie, pod różami, w kałuży przy werandzie. Muminek zbierał po jednej stronie ogrodu, Mała Mi po drugiej, a obydwoje wiedzieli, że korale trzeba nawlec po kolei, bo Mamusia lubi, kiedy duże są przy dużych. Mamusia nic nie mówiła i nie pomagała. Uśmiechała się tylko w oknie.
+
+
+Podpowiedzi
+
+ * Wierzch twojej kępki zmienia drugiej osobie możliwości. Zanim nawleczesz, popatrz, co jej zostawiasz.
+ * Muminek daje dwa ruchy z rzędu: najlepszy, gdy masz dwie pasujące karty jedna po drugiej.
+ * Migotka otwiera twoje kępki dla drugiej osoby. Zagraj ją, gdy masz u siebie kartę, której sam nie dosięgniesz.
+ * Wspólną kępkę bierzcie wtedy, gdy własne nic nie dają, a nie na początku.
+
+
+Skąd te liczby (sim/perly.js: solver sprawdza, czy rozdanie da się ułożyć przy najlepszej grze obojga; przy ciszy w praktyce trudniej)
+
+ * Rozwiązywalne: łatwo co najmniej 69%, normalnie co najmniej 50%, trudno 32%. Black Hole solo: co najmniej 56%.
+ * Gracze zachłanni (z najwyższej kępki, bez myślenia naprzód): 0%. Wynik robi planowanie.

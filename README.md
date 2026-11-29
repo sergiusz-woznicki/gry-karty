@@ -1,30 +1,46 @@
 # Gry karciane
 
-Zbiór gier na zwykłą talię: własne pomysły, adaptacje i krótkie zasady gier wartych grania. Wszystko po polsku, w zwykłych plikach `.txt`, czytelnych na czytniku i w druku.
+Trzy zbiory gier karcianych, wszystko po polsku, w zwykłych plikach `.txt`, czytelnych na czytniku i w druku:
+
+- **standard**: gry na zwykłą talię: własne pomysły, adaptacje i krótkie zasady gier wartych grania;
+- **spec**: gry kooperacyjne z klimatem na talie specjalne (muminkowe, All In: Predictions);
+- **brydż-nauka**: osobna seria do nauki prawdziwego brydża samemu, przy stole, bez ekranu.
 
 Główna gra to **[Półbrydż](gry/wybrane/tt-polbrydz.txt)** (*Wciskany, Na styk*): licytacja i lewy jak w brydżu, ale na małej talii i bez systemów licytacyjnych. Liczy się trafienie dokładnie w kontrakt, a słaba ręka może wcisnąć przeciwnikowi nadróbki.
 
 ## Założenia
 
+Standard i spec:
+
 - **Minimum reguł, minimum losu, maksimum kombinowania.** Bez liczenia oczek i bez premii za szczęśliwe rozdanie.
-- **Zwykłe karty:** 52 lub mniej, czasem dwie talie.
 - **Dla różnych graczy:** z ośmiolatkiem, we dwoje kooperacyjnie i z klimatem, samemu, z kolegami.
 - **Tryby:** kompetytywnie, solo i koop, tam gdzie mają sens. Przeciwnikiem bywa *automa*, czyli karty grające według prostych reguł.
 - **Sprawdzanie na symulatorze:** punktacja, automa i poziomy trudności Półbrydża oraz tryby dopisane do gier rekomendowanych. Liczby są orientacyjne, a przy stole większość jeszcze czeka na próbę.
+
+Do tego osobno:
+
+- **Standard:** zwykłe karty, 52 lub mniej, czasem dwie talie.
+- **Spec:** tylko koop i tylko gry mocno klimatyczne: talia opowiada historię, a mechanika jej służy.
+- **Brydż-nauka ma własne założenia:** zasady prawdziwego brydża zamiast minimum reguł; każda gra ćwiczy jeden element (licytację, wist, rozgrywkę koloru, rozgrywkę z dziadkiem, zapis) i daje do niego grę samemu na kartach i papierze. System licytacyjny za podręcznikiem (Jassem, Brydż dla samouków). Odpowiedzi liczone w otwarte karty albo dokładnie, więc są faktem, nie opinią. Koncepcja: [info/brydz-nauka.txt](info/brydz-nauka.txt).
 
 ## Od czego zacząć
 
 | Z kim | W co |
 |---|---|
 | Ośmiolatek | [Półbrydż](gry/wybrane/tt-polbrydz.txt), [German Whist](gry/wybrane/tt-german-whist.txt), [Open Whist](gry/wybrane/tt-open-whist.txt) |
-| Koop i klimat | [Muminki i All In: spis](gry/wybrane/coop-klimat-karty.txt), [Regicide](gry/wybrane/tt-regicide.txt), [8 Zamków](gry/wybrane/tt-zamki.txt), [The Emissary](gry/wybrane/tt-the-emissary.txt) |
+| Koop i klimat | [Muminki i All In: spis](gry/spec-coop-klimat/coop-klimat-karty.txt), [Regicide](gry/wybrane/tt-regicide.txt), [8 Zamków](gry/wybrane/tt-zamki.txt), [The Emissary](gry/wybrane/tt-the-emissary.txt) |
 | Solo | [The Emissary](gry/wybrane/tt-the-emissary.txt), [Półbrydż z automą](gry/wybrane/tt-polbrydz.txt) |
+| Nauka brydża solo | [Brydż z automą](gry/brydz-nauka/brydz-z-automa.txt), [Licytacja pod zasłoną](gry/brydz-nauka/licytacja-pod-zaslona.txt), [Wist pod zasłoną](gry/brydz-nauka/wist-pod-zaslona.txt), [Zakłady o kolor](gry/brydz-nauka/zaklady-o-kolor.txt) |
 | Cztery osoby | [Spades](gry/wybrane/tt-spades.txt), Półbrydż w parach, [MiniBridge](gry/wybrane/tt-minibridge.txt) |
 | Trzy osoby | [Ninety-Nine](gry/wybrane/tt-ninety-nine.txt) |
 | 14-latek, komplet | [Rozkaz](gry/wybrane/inne-rozkaz.txt), [Łańcuch](gry/wybrane/inne-lancuch.txt), [Sąsiedzi](gry/wybrane/inne-sasiedzi.txt), [Zaciąg](gry/wybrane/inne-zaciag.txt) |
 | Rodzinnie | [Machiavelli](gry/wybrane/uk-machiavelli.txt) |
 
-Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf) (trzy zeszyty: arkusze 1-7, 8-14, 15-21, każdy zszyty osobno), [karty pomocy do gier z mocami i układami](pdf/pomoce-zwykle.pdf); [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf). Osobno, do nauki prawdziwego brydża solo: [brydż-nauka](pdf/brydz-nauka.pdf) ([książeczka A5](pdf/brydz-nauka-ksiazka.pdf)), na razie Brydż z automą.
+Do druku:
+
+- **standard:** [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf) (trzy zeszyty: arkusze 1-7, 8-14, 15-21, każdy zszyty osobno), [karty pomocy do gier z mocami i układami](pdf/pomoce-zwykle.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf);
+- **spec:** [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf);
+- **brydż-nauka:** [zeszyt](pdf/brydz-nauka.pdf) i [książeczka A5](pdf/brydz-nauka-ksiazka.pdf): Brydż z automą, Licytacja pod zasłoną, Wist pod zasłoną, Zakłady o kolor.
 
 Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spis.txt)**.
 
@@ -55,7 +71,7 @@ Własne gry i rozwinięcia:
 - [Półbrydż](gry/wybrane/tt-polbrydz.txt): 2–4 osoby, solo i koop, także na talii znaczonej
 - [Rozszerzenia](gry/wybrane/tt-polbrydz-ext.txt): Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż
 - [8 Zamków](gry/wybrane/tt-zamki.txt): kampania koop na jeden wieczór
-- [Koop z klimatem](gry/wybrane/coop-klimat-karty.txt): dwadzieścia dwie gry muminkowe (z przygodą paragrafową, grą taktyczną i kampaniami) i cztery na talii All In
+- [Koop z klimatem](gry/spec-coop-klimat/coop-klimat-karty.txt): dwadzieścia dwie gry muminkowe (z przygodą paragrafową, grą taktyczną i kampaniami) i cztery na talii All In
 - [Rozkaz](gry/wybrane/inne-rozkaz.txt) i [Mgła](gry/wybrane/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/wybrane/inne-sasiedzi.txt) i [Łańcuch](gry/wybrane/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/wybrane/inne-zaciag.txt) (budowanie talii, też koop), [Pogranicze](gry/wybrane/inne-pogranicze.txt) (budowanie talii na mapie), [Front](gry/wybrane/inne-front.txt) (układy pokerowe o flagi, też solo i koop)
 - [Machiavelli + lewy](gry/wybrane/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/wybrane/uk-remik-rynek.txt)
 - [Kamienice](gry/wybrane/inne-kamienice.txt) (licytacja jawna), [Patroni](gry/wybrane/inne-patroni.txt) (większość, dziel i wybieraj), [Trzy rzędy](gry/wybrane/inne-trzy-rzedy.txt) (poker w trzech rzędach), [Cztery stosy](gry/wybrane/solo-cztery-stosy.txt) (pasjans koop z zakrytymi rękami)
@@ -63,7 +79,7 @@ Własne gry i rozwinięcia:
 
 ### Reszta
 
-- `gry/wybrane/`: opisy gier; `gry/odrzucone/`: gry wyjęte ze zbioru (za dużo losu, zasad albo dublują inne), na potem; `gry/brydz-nauka/`: osobna seria do nauki prawdziwego brydża (koncepcja: `info/brydz-nauka.txt`); `info/`: spis, teoria, notatki; `pdf/`: wersje do druku (źródła: `pdf/src`)
+- `gry/wybrane/`: opisy gier (standard); `gry/spec-coop-klimat/`: zbiór spec; `gry/odrzucone/`: gry wyjęte ze zbioru (za dużo losu, zasad albo dublują inne), na potem; `gry/brydz-nauka/`: zbiór brydż-nauka (koncepcja: `info/brydz-nauka.txt`); `info/`: spis, teoria, notatki; `pdf/`: wersje do druku (źródła: `pdf/src`)
 - [sim/](sim/README.txt): symulator (Node.js), z którego pochodzą liczby w plikach
 - `_ref/`: cudze materiały, tylko lokalnie, poza repozytorium
 - `*-OLD*`: starsze wersje, zachowane dla historii (w `gry/odrzucone/`)

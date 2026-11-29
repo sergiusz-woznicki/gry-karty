@@ -2,12 +2,15 @@
 import io, os, re, html, subprocess, sys, tempfile, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 GRY = ROOT / 'gry' / 'wybrane'
+SPEC = ROOT / 'gry' / 'spec-coop-klimat'  # zbior spec: gry coop-klimat-*
 OUT = ROOT / 'pdf'
 CHROME = next((p for p in [r'C:\Program Files\Google\Chrome\Application\chrome.exe', r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'] if os.path.exists(p)), 'chrome')
 
 
 def read(name):
-    return io.open(GRY / (name + '.txt'), encoding='utf8').read().replace('\r\n', '\n')
+    f = GRY / (name + '.txt')
+    if not f.exists(): f = SPEC / (name + '.txt')
+    return io.open(f, encoding='utf8').read().replace('\r\n', '\n')
 
 
 def esc(s):

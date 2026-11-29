@@ -94,7 +94,7 @@ function Solver(trump) {
       trick.pop(); H[p][m.s] |= 1 << m.r;
       if (ns && v) { res = true; break; } if (!ns && !v) { res = false; break; }
     }
-    if (!trick.length) { if (res) e[0] = Math.max(e[0], t); else e[1] = Math.min(e[1], t - 1); TT.set(k, e); }
+    if (!trick.length) { if (res) e[0] = Math.max(e[0], t); else e[1] = Math.min(e[1], t - 1); if (TT.size > 4e6) TT.clear(); TT.set(k, e); }
     return res;
   }
   // dokladna wartosc: szukanie od zgadnietej

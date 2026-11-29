@@ -1,0 +1,137 @@
+Wist pod zasłoną
+1 os., kartka do zasłaniania; talia, jeśli chcesz potem bronić. 5 zadań, ok. 20 min. Seria "brydż-nauka": pierwszy wist, czyli jedyna karta obrony zagrana bez widoku dziadka.
+
+W skrócie: znasz licytację przeciwników i swoją rękę. Wybierasz wist i idziesz do paragrafu. Tam jest, ile lew bierze obrona po każdym wiście: średnio na wielu rozkładach zgodnych z licytacją, nie na jednym. Tak liczą autorzy książek o wiście, bo jeden rozkład potrafi nagrodzić zły wist.
+
+Pochodzenie: zasady wistu z podręczników (Jassem, Brydż dla samouków, cz. 1, lekcje 21-30). Zadania moje; wyniki policzone w otwarte karty na rozkładach zgodnych z licytacją (sim/wist.js). Licytacja jak w Licytacji pod zasłoną (system z tomu 1).
+
+
+
+* * *
+
+
+
+Jak grać
+
+ * Zasłoń stronę kartką, odsłoń zadanie. Zapisz swój wist (konkretną kartę). Idź do paragrafu ze strzałki.
+ * Punkty: najlepszy wist 10. Mniej o 1 pkt za każdą 0,1 lewy, którą obrona traci średnio wobec najlepszego wistu, i o 1 pkt za każde 5 rozkładów na 100, w których kontrakt nie pada, a po najlepszym pada. Za 5 zadań maks. 50.
+ * Liczone w otwarte karty: rozgrywający i obrońcy grają po wiście najlepiej. Przy stole rozgrywający widzi mniej, więc różnice bywają większe.
+ * Rozgrywa E, dziadkiem jest W, twój partner to N. Wistujesz ty (siedzisz po lewej rozgrywającego).
+
+
+
+
+* * *
+
+
+
+Zadanie 1 (3BA, rozgrywa E)
+
+Licytacja: E 1BA (16-19), W 3BA, wszyscy pas.
+Ty (S): ♠ K 10 7 5 3  ♥ 8 4  ♦ D 9 2  ♣ W 6 3
+
+Twój wist? → §4
+
+
+Zadanie 2 (4♠, rozgrywa E)
+
+Licytacja: E 1♠, W 2♠, E 4♠, wszyscy pas.
+Ty (S): ♠ 7 3  ♥ K D W 5  ♦ A 8 4 2  ♣ 9 6 2
+
+Twój wist? → §1
+
+
+Zadanie 3 (4♥, rozgrywa E)
+
+Licytacja: E 1♥, W 2♥, E 4♥, wszyscy pas.
+Ty (S): ♠ W 9 6 4  ♥ A 5 2  ♦ 8 6 5 3 2  ♣ 7
+
+Twój wist? → §5
+
+
+Zadanie 4 (3BA, rozgrywa E)
+
+Licytacja: E 1♦, W 1♠, E 2BA (górny przedział), W 3BA, wszyscy pas.
+Ty (S): ♠ 8 5  ♥ D W 10 9 4  ♦ K 7 3  ♣ 8 6 2
+
+Twój wist? → §2
+
+
+Zadanie 5 (2♥, rozgrywa E)
+
+Licytacja: E 1♥, W 2♥, wszyscy pas.
+Ty (S): ♠ A K 7 4  ♥ 8 3  ♦ D 9 6 2  ♣ W 8 5
+
+Twój wist? → §3
+
+
+
+* * *
+
+
+
+Paragrafy (czytaj tylko ten, do którego prowadzi strzałka)
+
+
+§ 1 (zadanie 2)
+ * ♥K: 10. Obrona bierze średnio 2,5 lew, kontrakt pada w 5 rozkładach na 24. Z sekwencji K D W: bezpieczny i wyrabia lewę w kierach.
+ * ♠7: 5. Obrona bierze średnio 2,1 lew, kontrakt pada w 2 rozkładach na 24. Atu: bezpieczny, ale nic nie wyrabia.
+ * ♣9: 5. Obrona bierze średnio 2,1 lew, kontrakt pada w 2 rozkładach na 24. Z trzech blotek: bezpieczny, nic nie wyrabia.
+ * ♦A: 3. Obrona bierze średnio 2,1 lew, kontrakt pada w 1 rozkładach na 24. As bez króla: bierze lewę, ale potem król rozgrywającego jest wysoki; przeciw dogranej najgorszy.
+Jeden z tych rozkładów (ułóż go z talii, jeśli chcesz zagrać obronę: rozgrywa automa, partner N też automa, zasady w Brydżu z automą):
+ N: ♠ W 5  ♥ 10 4  ♦ W 9 7 5  ♣ K W 10 4 3
+ W (dziadek): ♠ D 9 8 6 2  ♥ 9 8 6  ♦ D 10 3  ♣ A 7
+ E (rozgrywa): ♠ A K 10 4  ♥ A 7 3 2  ♦ K 6  ♣ D 8 5
+ S: ♠ 7 3  ♥ K D W 5  ♦ A 8 4 2  ♣ 9 6 2
+Na tym rozkładzie obrona bierze: ♥K 4, ♦A 3, ♠7 3, ♣9 3 (do obłożenia 4).
+
+
+§ 2 (zadanie 4)
+ * ♥D: 10. Obrona bierze średnio 3,5 lew, kontrakt pada w 9 rozkładach na 24. Najwyższa z sekwencji: wyrabia kiery. Dziewiątka (czwarta od góry) w otwarte karty daje to samo, bo D W 10 9 to sekwencja; przy stole partner odczyta ją jako kolor bez figur.
+ * ♣8: 0. Obrona bierze średnio 2,5 lew, kontrakt pada w 3 rozkładach na 24. Krótszy kolor niezgłoszony: niczego nie wyrabia.
+ * ♦3: 0. Obrona bierze średnio 2,3 lew, kontrakt pada w 2 rozkładach na 24. Kolor rozgrywającego: zwykle mu pomaga.
+Jeden z tych rozkładów (ułóż go z talii, jeśli chcesz zagrać obronę: rozgrywa automa, partner N też automa, zasady w Brydżu z automą):
+ N: ♠ 6 2  ♥ K 5 3  ♦ W 8 6 5  ♣ K 9 4 3
+ W (dziadek): ♠ A K W 10 7 3  ♥ 8 7  ♦ 9 2  ♣ D 10 7
+ E (rozgrywa): ♠ D 9 4  ♥ A 6 2  ♦ A D 10 4  ♣ A W 5
+ S: ♠ 8 5  ♥ D W 10 9 4  ♦ K 7 3  ♣ 8 6 2
+Na tym rozkładzie obrona bierze: ♥D 2, ♣8 1, ♦3 1 (do obłożenia 5).
+
+
+§ 3 (zadanie 5)
+ * ♠A: 10. Obrona bierze średnio 3,5 lew, kontrakt pada w 0 rozkładach na 24. Z A K: bierzesz lewę i patrzysz na dziadka, nie oddając niczego.
+ * ♦2: 9. Obrona bierze średnio 3,4 lew, kontrakt pada w 0 rozkładach na 24. Spod damy: może oddać lewę.
+ * ♥3: 8. Obrona bierze średnio 3,3 lew, kontrakt pada w 0 rozkładach na 24. Atu: bezpieczny, ale nie bierze twoich pików.
+ * ♣5: 7. Obrona bierze średnio 3,2 lew, kontrakt pada w 0 rozkładach na 24. Spod waleta: najczęściej oddaje lewę.
+Jeden z tych rozkładów (ułóż go z talii, jeśli chcesz zagrać obronę: rozgrywa automa, partner N też automa, zasady w Brydżu z automą):
+ N: ♠ D W 9 6 5  ♥ -  ♦ 10 8 5 4 3  ♣ K 10 9
+ W (dziadek): ♠ 10 8 3  ♥ A 5 4 2  ♦ 7  ♣ A D 4 3 2
+ E (rozgrywa): ♠ 2  ♥ K D W 10 9 7 6  ♦ A K W  ♣ 7 6
+ S: ♠ A K 7 4  ♥ 8 3  ♦ D 9 6 2  ♣ W 8 5
+Na tym rozkładzie obrona bierze: ♠A 2, ♦2 2, ♣5 2, ♥3 2 (do obłożenia 6).
+
+
+§ 4 (zadanie 1)
+ * ♠5: 10. Obrona bierze średnio 2,6 lew, kontrakt pada w 3 rozkładach na 24. Czwarta od góry z najdłuższego koloru: przeciw BA obrona wyrabia swój długi kolor. Tylko po tym wiście kontrakt w ogóle pada; średnio różnice małe, bo E i W mają razem 25-33 pkt.
+ * ♥8: 8. Obrona bierze średnio 2,6 lew, kontrakt pada w 0 rozkładach na 24. Krótki kolor: średnio tyle samo, ale nigdy nie obkłada, bo niczego nie wyrabia.
+ * ♦2: 7. Obrona bierze średnio 2,5 lew, kontrakt pada w 0 rozkładach na 24. Z damy trzeciej: niczego nie wyrabiasz, a damę możesz stracić.
+ * ♣3: 7. Obrona bierze średnio 2,5 lew, kontrakt pada w 0 rozkładach na 24. Z waleta trzeciego: jak kara.
+Jeden z tych rozkładów (ułóż go z talii, jeśli chcesz zagrać obronę: rozgrywa automa, partner N też automa, zasady w Brydżu z automą):
+ N: ♠ A D  ♥ 9 7 3 2  ♦ W 4 3  ♣ 9 7 5 2
+ W (dziadek): ♠ 9 8 4  ♥ A W 10 6  ♦ K 8 7 6  ♣ K 10
+ E (rozgrywa): ♠ W 6 2  ♥ K D 5  ♦ A 10 5  ♣ A D 8 4
+ S: ♠ K 10 7 5 3  ♥ 8 4  ♦ D 9 2  ♣ W 6 3
+Na tym rozkładzie obrona bierze: ♠5 3, ♥8 3, ♦2 3, ♣3 3 (do obłożenia 5).
+
+
+§ 5 (zadanie 3)
+ * ♣7: 10. Obrona bierze średnio 2,7 lew, kontrakt pada w 5 rozkładach na 24. Singiel, a masz asa atu: gdy partner dojdzie do ręki, wraca treflem i przebijasz.
+ * ♦3: 5. Obrona bierze średnio 2,4 lew, kontrakt pada w 3 rozkładach na 24. Z pięciu blotek: nic nie wyrabia.
+ * ♠4: 4. Obrona bierze średnio 2,3 lew, kontrakt pada w 3 rozkładach na 24. Czwarta od góry: dobre przeciw BA, w kolorze wolno.
+ * ♥A: 2. Obrona bierze średnio 2,2 lew, kontrakt pada w 1 rozkładach na 24. As atu: zabiera atu z gry, a z nim twoją przebitkę.
+Jeden z tych rozkładów (ułóż go z talii, jeśli chcesz zagrać obronę: rozgrywa automa, partner N też automa, zasady w Brydżu z automą):
+ N: ♠ D 5 3  ♥ 7  ♦ K 10 7 4  ♣ D W 9 4 3
+ W (dziadek): ♠ A 10 7  ♥ D 10 8 4 3  ♦ 9  ♣ A 8 6 5
+ E (rozgrywa): ♠ K 8 2  ♥ K W 9 6  ♦ A D W  ♣ K 10 2
+ S: ♠ W 9 6 4  ♥ A 5 2  ♦ 8 6 5 3 2  ♣ 7
+Na tym rozkładzie obrona bierze: ♣7 2, ♠4 1, ♦3 2, ♥A 2 (do obłożenia 4).

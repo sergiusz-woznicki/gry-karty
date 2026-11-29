@@ -1,0 +1,93 @@
+MELODIA WŁÓCZYKIJA
+Muminki, obie talie. Koop 1-4 os, sześć scenariuszy po ok. 30-40 min. Taktyczna: każdy ma własną talię i własne siły, plansza z kart. Pomysł własny, sprawdzony symulatorem, nie przy stole. Dla tych, którzy lubią kombinować dwiema kartami naraz.
+
+W skrócie: co rundę grasz dwie karty. Jedna mówi, jak szybko ruszysz, druga, co zrobisz. Karty to także twoje siły: kto się wyczerpie, zasypia.
+
+
+Postacie (talia z roślinami; ręka: swoje dziewięć liczb 2-10 i tyle swoich figur, ile podaje scenariusz, od pierwszej z listy)
+
+ * Mała Mi: 4 6 8 10♠, 2 7♥, 3 9♦, 5♣. Figury A♠ A♥ A♦ A♣. Wszędzie się wciśnie: gąszcz jej nie zatrzymuje.
+ * Muminek: 4 6 8 10♥, 2 7♦, 3 9♣, 5♠. Figury K♥ K♦ K♣ K♠. Dobry przyjaciel: cios w kogoś na swoim albo sąsiednim polu może wziąć na siebie.
+ * Panna Migotka: 4 6 8 10♦, 2 7♣, 3 9♠, 5♥. Figury Q♦ Q♣ Q♠ Q♥. Lusterko: odkrywa też pola o dwa dalej w linii prostej.
+ * Tatuś: 4 6 8 10♣, 2 7♠, 3 9♥, 5♦. Figury J♣ J♠ J♥ J♦. Opowiada: gdy odpoczywa, każdy na jego polu bierze jedną swoją zużytą kartę.
+
+Solo: dwie postacie. Każdy ma swoje karty zakryte.
+
+Plansza (z talii fioletowej)
+
+ * Weź liczby podane w scenariuszu (we wszystkich kolorach, chyba że podano inaczej) i potasuj.
+ * Trzy kolumny. Pierwszy rząd to start, bez kart. Dalej trzy albo cztery rzędy (wg scenariusza) zakrytych kart: tyle figur, ile znalezisk, a reszta pól to liczby z wierzchu, razem potasowane. Figury to znaleziska, liczby to zagrożenia.
+ * Zmierzch: z pozostałych liczb odlicz zakryty stos, tyle kart, ile podaje scenariusz. Tyle będzie rund.
+ * Postacie (pionki, monety) na dowolnych polach startu, kilka na jednym wolno. Pola obok nich odkryj. I tak zawsze: stajesz na polu, odkryj je i cztery sąsiednie (bez skosów).
+
+Runda
+
+ 1. Każdy wybiera z ręki dwie karty, zakryte: krok i czyn. Mówicie "szybko", "późno", "idę do krzaków", ale nie liczby.
+    Albo odpoczynek: weź wszystkie zużyte, jedną z ręki odrzuć na zawsze. Nic nie robisz.
+ 2. Odkryjcie. Liczcie od 1 do 10. Na każdej liczbie działa najpierw gracz, którego krok ją ma, potem zagrożenia o tej liczbie.
+    Gracz: przesuń się o pole albo nie, potem czyn (też wolno nic). Figura jako krok: liczba 1.
+ 3. Karty na zużyte, figury wypadają do końca scenariusza.
+ 4. Wierzch zmierzchu odkryj i połóż na lewym polu ostatniego rzędu (najdalej od startu): nowe zagrożenie.
+
+Czyny
+
+ * ♠ odwaga: wybierz zagrożenie na twoim albo sąsiednim polu. Karta czynu równa jego liczbie lub wyższa: znika. Niższa: obróć je bokiem, następny dowolny czyn ♠ lub ♦ je przegoni.
+ * ♦ pomysł: tak samo, ale na zagrożenie dokładnie dwa pola dalej w linii prostej.
+ * ♥ serce: ty albo ktoś obok bierze z powrotem zużytą kartę niższą od tej.
+ * ♣ droga: idź do dwóch pól.
+ * Każdy kolor, zamiast tego: podnieś znalezisko ze swojego pola.
+ * Figura: ♠ wszystkie zagrożenia u ciebie i obok, ♦ wszystkie w linii do dwóch pól (zawsze starcza), ♥ trzy dowolne zużyte, ♣ trzy pola.
+
+Zagrożenia (fioletowe)
+
+ * ♣ gąszcz: stoi, nie da się na to pole wejść.
+ * ♦ iskra: stoi, uderza każdego na swoim polu i w linii prostej do dwóch pól.
+ * ♥ smutek: idzie o pole do najbliższego (jeśli nie jest już u niego albo obok). Gdy jest, ten ktoś odkłada jedną kartę z ręki na zużyte.
+ * ♠ chłód: idzie tak samo. Gdy jest u niego albo obok: cios.
+ * Cios: odrzuć z ręki na zużyte kartę nie niższą niż zagrożenie (gdy masz co najmniej dwie) albo strać na zawsze jedną dowolną, z ręki lub zużytych.
+ * Remis: wybieracie. Zagrożeń i postaci na polu może być kilka.
+ * Buka (scenariusze 5 i 6, znacznik): zaczyna na środku ostatniego rzędu. Na końcu każdej rundy idzie o pole do najbliższego. Kto jest z nią na polu, traci na zawsze jedną kartę. Nie da się jej przegonić.
+
+Koniec
+
+ * Cel scenariusza osiągnięty: wygrana.
+ * Ktoś ma razem mniej niż dwie karty: zasypia w śniegu i wszyscy go niosą do domu. Przegrana. Także gdy po ostatniej karcie zmierzchu celu nie ma.
+ * Łatwiej: dwie karty zmierzchu więcej albo odkryte ręce. Trudniej (w 4 os zawsze): o jedną mniej.
+
+
+Scenariusze (rzędy zakryte; liczby; znaleziska 2 / 3 / 4 os; zmierzch; figury na ręce)
+
+Włóczykij wrócił wiosną, jak zawsze, ale bez piosenki. Miał ją jeszcze w górach, mówił, w kapeluszu. Potem wiał wiatr. "Nic nie szkodzi", powiedział i przez trzy dni nie grał na niczym. Czwartego dnia Muminek spakował plecak.
+
+ 1. LAS: 3 rzędy; 2-6; 2 / 3 / 3; zmierzch 5; figura 1. Zbierzcie wszystkie znaleziska i stańcie razem w ostatnim rzędzie.
+    Pierwsze nuty leżały na mchu i wyglądały jak żuczki. Mała Mi schowała jedną do kieszeni. Przez całą drogę w kieszeni coś gwizdało.
+ 2. DOM, W KTÓRYM NIKT NIE MIESZKA: 3 rzędy; 2-9, tylko ♥ ♠; 2 / 3 / 3; zmierzch 8; figura 1. Zbierzcie i wróćcie na start.
+    W pustym domu jest zawsze za dużo rzeczy, o których nikt nie myśli. Kiedy się o nich pomyśli, przestają chodzić za człowiekiem. Nuty leżały w szufladzie na łyżki.
+ 3. WYDMY HATIFNATÓW: 3 rzędy; 2-9, tylko ♣ ♦; 2 / 3 / 3; zmierzch 7; figury 2. Zbierzcie i wróćcie.
+    Nikt nie wie, czego chcą Hatifnatowie, ale na pewno nie chcieli tych nut. Oddawali je po jednej, z trzaskiem.
+ 4. GRAŃ: 4 rzędy; 2-8; 3 / 3 / 4; zmierzch 10; figury 2. Zbierzcie i wróćcie.
+    Na górze mieszkał Paszczak, który kolekcjonował cisze. Miał ich osiemdziesiąt dwie. Wasze nuty trzymał osobno, bo psuły zbiór.
+ 5. ZAMARZNIĘTE JEZIORO: 4 rzędy; 2-9; 3 / 3 / 4; zmierzch 7; figury 3. Zbierzcie i stańcie razem w ostatnim rzędzie. Buka.
+    Najwyższe dźwięki zamarzły w lodzie. Trzeba było na nie chuchać, każde z innej strony.
+ 6. KAMIEŃ POD GWIAZDAMI: 4 rzędy; 2-10; 3 / 3 / 4; zmierzch 9; figury 4. Zbierzcie i wróćcie. Buka.
+    Brakowało już tylko końca piosenki. Miała go Buka. Nie ukradła go, po prostu usiadła obok i zapamiętała, bo nikt nigdy nie grał tak blisko.
+
+Zakończenie. Włóczykij słuchał, jak mu ją nucicie, każdy swój kawałek i każdy trochę fałszywie. "To nie ta", powiedział w końcu. "Ta jest lepsza". Zagrał ją tego samego wieczoru, całą. Przy ostatnich taktach zrobiło się chłodno, za krzakiem bzu ktoś stał. Włóczykij udał, że nie widzi, i zagrał koniec dwa razy.
+
+ * Wynik: ile scenariuszy za pierwszym razem. 6 cała piosenka, 4-5 bez jednej zwrotki, 2-3 refren. Przegrany wolno powtarzać, ile chcecie.
+
+
+Podpowiedzi
+
+ * Niska karta jako krok wyprzedza zagrożenia, wysoka je ogląda. Ta sama wysoka jako czyn zawsze coś przegoni. Tego nie da się mieć naraz.
+ * Zagrożenie o niskiej liczbie działa wcześnie i słabo. Wysokiego często wystarczy uniknąć.
+ * Odpoczynek kosztuje kartę, więc nie odpoczywaj z pełną ręką. I nie wszyscy naraz.
+ * Tracąc kartę, trać z tego koloru, który ktoś inny robi lepiej.
+ * Do zaniesienia jest więcej niż do przegonienia. Zagrożeń nie trzeba wyczyścić.
+
+
+Skąd te liczby (sim/melodia.js)
+
+ * Gracze liczący jedną rundę naprzód i widzący swoje karty / gracze pobieżni i niezgrani: 2 os 73-89 / 44-74%, 3 os 90-98 / 63-83, 4 os (zmierzch o jedną krótszy) 81-100 / 43-75. Najtrudniejsze: Grań i Kamień pod gwiazdami. Ludzie bez mówienia liczb będą bliżej drugich liczb.
+ * Pary postaci różnią się niewiele (scenariusz 4: 70-84%, 6: 73-84). Bez mocy postaci 61 i 68.
+ * Bez zmierzchu i nowych zagrożeń wygrywa się zawsze, stąd jedno i drugie.

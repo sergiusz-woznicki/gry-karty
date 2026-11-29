@@ -1,0 +1,100 @@
+Zakłady o kolor
+1 os. (albo 2), zwykła talia. 10 kombinacji, każda ok. 10 min. Seria "brydż-nauka": rozgrywka jednego koloru (impas, z góry, podwójny impas) i jej szanse, sprawdzane na kartach.
+
+W skrócie: masz kolor u siebie (S) i w dziadku (N). Zanim zobaczysz karty przeciwników, obstawiasz jeden z dwóch sposobów rozegrania. Potem rozdajesz resztę talii E i W i grasz kolor oboma sposobami na tym samym rozkładzie. Po 10 rozkładach widać, który sposób jest lepszy i o ile. Procenty są na końcu (do sprawdzenia po grze).
+
+Pochodzenie: kombinacje kolorów z podręczników (Jassem, Brydż dla samouków, lekcje o impasie, wyrabianiu i szansach). Forma gry i procenty moje, policzone dokładnie (sim/kombinacje.js).
+
+
+
+* * *
+
+
+
+Przygotowanie
+
+ * Wybierz kombinację (lista niżej). Wyjmij jej karty z jednego koloru, np. pików: rząd N u góry, rząd S przed sobą.
+ * Weź pozostałe karty tego koloru (brakujące) i dołóż z innych kolorów tyle kart, żeby razem było 26. Potasuj i rozdaj po 13 dla W (po lewej) i E (po prawej), zakryte. Tak brakujące karty dzielą się jak przy stole.
+
+
+
+* * *
+
+
+
+Zakład
+
+ * Przeczytaj oba sposoby (A i B) i cel (ile lew musisz wziąć w tym kolorze). Zapisz, który obstawiasz.
+ * Odkryj ręce W i E. Wyjmij z nich karty tego koloru, resztę odłóż.
+ * Zagraj kolor sposobem A, potem złóż karty z powrotem i zagraj sposobem B. Zapisz przy każdym: cel osiągnięty albo nie.
+ * Punkt: twój sposób osiągnął cel, a drugi nie. Punkt dla talii: odwrotnie. Oba tak samo: bez punktu.
+ * 10 rozkładów na kombinację. Wygrywasz, gdy masz więcej punktów niż talia.
+ * We dwoje: każdy obstawia inny sposób; punkty zbiera ten, czyj sposób wygrał.
+
+
+
+* * *
+
+
+
+Jak grać sposób
+
+ * Lewa: wychodzisz z ręki, którą wskazuje sposób (S albo N). Dojść masz dość: każdą lewę możesz zacząć z której chcesz ręki.
+ * "Od S do damy": wychodzisz niską z S; gdy W da niską, z N kładziesz damę. Gdy W da kartę wyższą od damy, bijesz najtańszą, która ją bije; nie masz takiej: niska.
+ * "Dama z S (kryj)": wychodzisz damą; gdy W położy wyższą, z N bijesz najtańszą wyższą, inaczej z N niska.
+ * "As", "król": kładziesz tę kartę, a w drugiej ręce niską.
+ * Gdy sposób się skończy: grasz z góry (najwyższa karta, jaką masz), a kiedy przeciwnik ma najwyższą, wychodzisz niską i oddajesz.
+ * Obrońców grasz ty i grasz nimi najlepiej, jak umiesz: widzisz ich karty, więc staraj się pobić sposób, który właśnie grasz (np. W nie kładzie króla, gdy nie musi).
+ * Cel: liczysz lewy wzięte w tym kolorze przez N albo S.
+
+
+
+* * *
+
+
+
+Kombinacje (N u góry, S na dole, cel w lewach)
+
+ 1. N: A D. S: 5 3 2. Cel 2.
+    A: od S do damy. B: as, potem dama.
+ 2. N: K 5 4. S: 7 3 2. Cel 1.
+    A: od S do króla, a gdy przegra, jeszcze raz od S do króla. B: król z N.
+ 3. N: K D 4. S: 7 3 2. Cel 2.
+    A: dwa razy od S w stronę figur (do damy, potem do króla). B: król z N, potem dama z N.
+ 4. N: A K W. S: 5 3 2. Cel 3.
+    A: od S do waleta. B: z góry: as, król, walet.
+ 5. N: A D W. S: 7 3 2. Cel 3.
+    A: od S do waleta, potem znowu od S do damy. B: od S do waleta, potem as.
+ 6. N: A K W 4 3. S: 6 5 2. Cel 5.
+    A: od S do waleta, potem z góry. B: z góry: as, król.
+ 7. N: A K W 4 3. S: 7 6 5 2. Cel 5.
+    A: as, potem od S do waleta. B: z góry: as, król.
+ 8. N: A K 10 4 3. S: 7 6 5 2. Cel 5.
+    A: z góry: as, król. B: as, potem od S do dziesiątki.
+ 9. N: A D 10. S: 5 3 2. Cel 2.
+    A: od S do dziesiątki, potem od S do damy. B: od S do damy, potem as.
+ 10. N: A W 10. S: 5 3 2. Cel 2.
+    A: od S do dziesiątki, potem od S do waleta. B: as, potem od S do waleta.
+
+
+
+* * *
+
+
+
+Odpowiedzi (czytaj po 10 rozkładach)
+
+Szansa: jak często sposób osiąga cel, gdy obrońcy grają najlepiej. Różnica: w ilu rozkładach na 100 sposoby dają różny wynik i który wtedy wygrywa. Im mniej różnic, tym dłużej trzeba grać, żeby zobaczyć lepszy sposób.
+
+ 1. A 50%, B 0,4%. Różne w 50 na 100, zawsze wygrywa A. Impas: dama bierze, gdy król jest u W (przed damą).
+ 2. A 50%, B 0%. Różne w 50, zawsze A. Król wyjęty z N zawsze ginie pod asem. Wychodź w stronę figury.
+ 3. A 50%, B 0%. Różne w 50, zawsze A. Jak wyżej: as u W to dwie lewy.
+ 4. A 50%, B 10%. Różne w 50, w 90 z nich A. Dama spada z góry tylko, gdy jest sama albo druga.
+ 5. A 50%, B 5%. Różne w 45, zawsze A. Impas trzeba powtórzyć: król u W przeżyje pierwszy raz.
+ 6. A 34%, B 27%. Różne w 34, w 60 z nich A. Osiem kart: impas (i podział 3-2).
+ 7. A 51%, B 53%. Różne w 39, w 52 z nich B. Dziewięć kart: z góry, ale różnica mała; po 10 rozkładach często nie widać, który lepszy. ("Osiem impas, dziewięć z góry.")
+ 8. A 41%, B 19%. Różne w 46, w 73 z nich A. Bez waleta impas dziesiątką wymaga obu figur u W: z góry.
+ 9. A 76%, B 55%. Różne w 23, w 97 z nich A. Podwójny impas: wystarczy, że jedna z figur (król albo walet) jest u W.
+ 10. A 76%, B 3%. Różne w 74, w 99 z nich A. Jak 9: dziesiątka wypycha damę albo króla, walet bierze drugi raz.
+
+Liczone dokładnie: wszystkie podziały brakujących kart, z częstością jak w brydżu (E i W po 13 kart), obrońcy grają przeciw opisanemu sposobowi najlepiej, jak się da (sim/kombinacje.js).

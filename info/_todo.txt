@@ -9,5 +9,6 @@ BRYDŻ: NAUKA SOLO (osobny cel, nie dla zbioru głównego)
 Koncepcja, wyniki symulacji i decyzje do podjęcia: info/brydz-nauka.txt.
 Decyzje (2026-11-29): talia z kropkami od 9; licytacja jako ścieżka z punktami, rozgałęzienie tylko przy dwóch naprawdę dobrych odzywkach.
  * ZROBIONE: Brydż z automą (gry/brydz-nauka/brydz-z-automa.txt, pdf/brydz-nauka.pdf, python pdf/src/brydz.py). Czeka na próbę przy stole.
- * Dalej: 5 rozdań licytacji pod zasłoną (WJ, tom 1; do sprawdzenia z Jassemem) -> Zakłady o kolor -> wist pod zasłoną.
+ * ZROBIONE: Licytacja pod zasłoną (5 rozdań, system z Jassema cz. 1, lekcje 12-13, 21-22; sprawdzone ze skanem), Zakłady o kolor (10 kombinacji, procenty dokładne), Wist pod zasłoną (5 zadań, średnia z rozkładów zgodnych z licytacją). Wszystko w pdf/brydz-nauka.pdf. Czeka na próbę.
+ * Dalej (gdy próba wypadnie dobrze): kolejne rozdania licytacji (cz. 2 Jassema: trefl przygotowawczy, Stayman), rozgrywka pod zasłoną, końcówki z filtrem tematu.
 Brydż solo CUSTOM (gry/odrzucone) zostaje w odrzuconych.

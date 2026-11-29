@@ -1,11 +1,11 @@
-# brydz-nauka: osobny zeszyt obok zbioru (gry/brydz-nauka/*.txt). Na razie: Brydz z automa + karta przy stole.
+# brydz-nauka: osobny zeszyt obok zbioru (gry/brydz-nauka/*.txt): Brydz z automa, licytacja i wist pod zaslona, zaklady o kolor + karta przy stole.
 # brydz-nauka.pdf (A4) i brydz-nauka-ksiazka.pdf (A5, arkusze A4 poziomo, druk dwustronny po krotkiej krawedzi). python brydz.py
 import io, re
 from common import *
 import teoria as T
 
 SRC = ROOT / 'gry' / 'brydz-nauka'
-GAMES = ['brydz-z-automa']
+GAMES = ['brydz-z-automa', 'licytacja-pod-zaslona', 'wist-pod-zaslona', 'zaklady-o-kolor']
 
 CARD = '''<section class="karta"><h2>Brydż z automą: karta przy stole</h2>
 <h3>Kto gra</h3><p>Twoje punkty (A 4, K 3, D 2, W 1) + punkty N z kropek:</p>
@@ -26,7 +26,7 @@ CARD = '''<section class="karta"><h2>Brydż z automą: karta przy stole</h2>
 <p class="m"><b>Kropka</b> z rzędu od środka, <b>bez kropki</b> z brzegu; brak: z drugiej grupy. <b>Nie do pobicia:</b> as, najwyższa karta w grze, przebitka.</p>
 <h3>Zapis</h3><table class="t"><tr><th>lewa ponad 6</th><td>♣♦ 20, ♥♠ 30, BA 40 + 30</td></tr><tr><th>premia</th><td>do 90: 50; 100+: 300 / po partii 500</td></tr><tr><th>szlemik, szlem</th><td>+500 / 750, +1000 / 1500</td></tr><tr><th>wpadka</th><td>50 / po partii 100 za lewę</td></tr></table>
 <p>Założenia: 1 nikt, 2 wy, 3 oni, 4 obie. Seria: plus wygrana, 300+ dobra, 700+ świetna.</p></section>'''
-CCSS = '''.karta{break-before:page;font-size:.92em}.karta h2{margin-top:0}.karta h3{margin:.6em 0 .15em}table.t{border-collapse:collapse;margin:.2em 0}table.t td,table.t th{border:.4pt solid #777;padding:.05em .35em;text-align:left}.m{color:#333}'''
+CCSS = '''h1{break-before:page}h1:first-of-type{break-before:auto}.karta{break-before:page;font-size:.92em}.karta h2{margin-top:0}.karta h3{margin:.6em 0 .15em}table.t{border-collapse:collapse;margin:.2em 0}table.t td,table.t th{border:.4pt solid #777;padding:.05em .35em;text-align:left}.m{color:#333}'''
 
 
 def doc():

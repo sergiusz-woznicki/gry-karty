@@ -1,0 +1,40 @@
+WSPÓLNY SEN
+Talia All In: Predictions. Koop 1-4 os, ok. 15 min. Lewowa, krótka. Pomysł własny, sprawdzony symulatorem, nie przy stole. (Dawniej Lewy z wizją.)
+
+W skrócie: śnicie ten sam sen. Na środku leży scena, a wy razem zbieracie lewę, która do niej pasuje.
+
+
+Przygotowanie
+
+ * Sceny: 12 figur, potasuj zakryte, odkryj jedną.
+ * 2-10 i asy (40): cztery ręce po 10, jak w Randkach: każdy ma swoją zakrytą, brakujące leżą odkryte (2 os: po jednej naprzeciw każdego, 3 os: jedna, solo: wszystkie). Karty run nie grają.
+
+Lewy
+
+ * Jak w brydżu: obowiązek koloru (klanu), bez atu. As najstarszy. O kartach cisza.
+ * Scena się przyśni, jeśli lewę wzięła karta jej klanu i w lewie było co najmniej: walet 1, dama 2, król 3 karty tego klanu. Odłóż ją, odkryj następną. Inaczej scena zostaje.
+
+Symbole z lewy: kto ją wziął, może użyć jednego symbolu z jednej karty w tej lewie.
+
+ * Moneta: weźcie żeton runy (wspólny). Oddajcie dwa: tej scenie wystarczy o jedną kartę klanu mniej. Wolno tyle razy, ile macie par żetonów.
+ * Spirala: przewracacie się na drugi bok. Scena idzie na spód, odkryj następną.
+ * Ręka z liczbą: obejrzyjcie tyle następnych scen i ułóżcie je z powrotem w dowolnej kolejności.
+ * Oko: do następnej lewy mówicie otwarcie.
+ * Strzałki, białe i fioletowe karty nic nie robią.
+
+Dziesięć lew. Sceny: 6 drzemka, 7 spokojna noc, 8 piękny sen (normalny), 9 świadomy sen, 10 nie chce się wstawać.
+
+Łatwiej: widać dwie sceny, lewa może spełnić jedną z nich.
+
+
+Podpowiedzi
+
+ * Król wymaga wyjścia w jego klan, gdy mają go jeszcze trzy ręce: na początku. Walet jest łatwy zawsze.
+ * Wychodzi ten, kto wziął. Kto ma dużo kart klanu ze sceny, niech bierze wcześniej.
+
+
+Skąd te liczby (sim/sen.js, ze wszystkimi symbolami)
+
+ * Mocny, 7+ / 8+ / 9+ / 10: 2 os 97, 80, 52, 18%. 3 os 94, 77, 43, 15. 4 os 91, 75, 41, 8. Solo 97, 86, 52, 13. Słabszy (2 os): 6+ 80, 7+ 57, 8+ 36, 9+ 12.
+ * Same monety: 8+ 57, 9+ 25. Bez symboli: 8+ 38, 9+ 18.
+ * Z trzema widocznymi scenami prawie zawsze komplet, dlatego jedna.

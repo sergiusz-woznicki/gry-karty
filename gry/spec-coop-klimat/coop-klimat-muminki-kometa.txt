@@ -1,0 +1,42 @@
+KOMETA
+Muminki, talia z roślinami. Koop 1-4 os, ok. 20 min. Nie lewowa, wyścig rosnącymi rzędami. Pomysł własny, sprawdzony symulatorem, nie przy stole.
+
+W skrócie: kometa jest coraz niżej, a czworo wędrowców musi zdążyć do jaskini. Co turę ktoś idzie w górę, a kometa w dół, i jedno, i drugie waszymi kartami.
+
+
+Przygotowanie
+
+ * Wędrowcy w rzędzie: Muminek (K♥), Włóczykij, Panna Migotka (Q♥), Ryjek. Nad każdym będzie jego droga.
+ * Reszta figur nie gra. 2-10 i asy (40 kart) potasuj. Ręka 5, solo 6.
+
+Tura (gracie po kolei)
+
+ 1. Drogi: połóż z ręki tyle kart, ile chcesz (może być zero), na dowolne drogi. Pierwsza karta drogi dowolna, każda następna wyższa i innego koloru niż ostatnia na tej drodze.
+ 2. Kometa: połóż na niej jedną kartę równą albo niższą niż poprzednia (pierwsza dowolna). Nie masz jak: kometa uderza, przegrana.
+ 3. Dobierz do pełnej ręki.
+
+ * Położysz w punkcie 1 na drogę roślinę (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣): wędrowiec odpoczywa, w tej turze kometa czeka (pomiń punkt 2).
+ * As, Mała Mi: tylko na kometę. Gryzie ją w ogon, kometa odskakuje: następna karta na niej dowolna.
+ * Włóczykij (raz na grę) gra komecie na harmonijce: pomiń punkt 2.
+
+Koniec
+
+ * Droga gotowa: normalnie Muminek i Włóczykij 5 kart, Panna Migotka i Ryjek 4 (krótkie łapki). Łatwo wszyscy po 4, trudno wszyscy po 5. Gotowej się nie przedłuża.
+ * Cztery gotowe: wygrana od razu. Talia pusta: gracie dalej z ręki.
+ * Ocena: ile kart zostało w talii. 0-3 w ostatniej chwili, 4-11 zdążyliście zjeść ciasto, 12 i więcej: nikt nie wierzy, że coś leciało.
+
+Rozmowy: o drogach i planach tak, o liczbach i kolorach w ręce nie. Z dzieckiem wszystko odkryte.
+
+
+Podpowiedzi
+
+ * Nie marnuj środka. Szóstka na początku drogi zabija drogę, szóstka na komecie zabija czas.
+ * Asa nie na wszelki wypadek: im dłużej to trwa, tym więcej dobrych kart idzie na kometę.
+ * Zostaw sobie zawsze jedną niską na kometę, także gdy talia się kończy.
+
+
+Skąd te liczby (sim/kometa.js; gracz patrzący na jedną turę naprzód)
+
+ * Łatwo / normalnie / trudno: 2 os 82, 59, 39%. 3 os 88, 68, 60. 4 os 95, 76, 66. Solo 84, 47, 39. Z ręką 4 w 3-4 os normalny spada do 45-57, stąd 5.
+ * Tur 8-20. Wygrana zwykle przy 0-15 kartach w talii.
+ * Przegrane to prawie zawsze droga zamknięta za wysoką kartą, nie sama kometa. Zdejmowanie kart z drogi na kometę nic nie daje, więc go nie ma.
