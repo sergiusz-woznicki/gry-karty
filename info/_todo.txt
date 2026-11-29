@@ -1,29 +1,11 @@
 TODO
-Stan 2026-11-28. Poprzednia lista (paczki, czarna lista, pomijane) jest w historii gita.
+Stan 2026-11-29. Poprzednia lista (paczki, czarna lista, pomijane) jest w historii gita.
 
 
 ==============================================
-URATOWAĆ: Brydż solo na talii znaczonej (gry/odrzucone/tt-solo-bridge-CUSTOM.txt)
+BRYDŻ: NAUKA SOLO (osobny cel, nie dla zbioru głównego)
 ==============================================
 
-Dlaczego odpadł (miary 3·5·3, miód -2):
- * Zasady 5: dwie fazy licytacji z segregowaniem kart w trakcie, liczenie "lew wygrywających", kontra W (nieprzetestowana), wersja zaawansowana z kropkami.
- * Rachunki: pełny zapis brydżowy (20/30/40, dograne, premie, wpadki z kontrą).
- * Strategia tylko 3: przeciwnicy grają prostym algorytmem, ale licytacja to głównie liczenie, a nie decyzja.
- * Dubel: Półbrydż solo (automa z kolumn) i Bridge for One (już odrzucony).
-
-Co ma w sobie, czego nie ma nic innego:
- * Pełny brydż: cztery ręce po 13, prawdziwy kontrakt i rozgrywka z dziadkiem.
- * Widoczny rozkład (koszulki pokazują kolor): planowanie rozgrywki przy znanym rozkładzie, bez zgadywania. Dobre ćwiczenie przed prawdziwym brydżem.
-
-Cel: miary 2·3·4 (miód +3) albo lepiej. Musi wnosić coś ponad Półbrydż solo, inaczej zostaje w odrzuconych.
-
-Kroki:
- 1. Licytacja w jednym kroku: obejrzyj swoją rękę i rozkład N, E, W (koszulki), wybierz kontrakt. Bez faz i bez odzywek przeciwników. Ewentualnie jedna reguła "przeciwnik kontruje, gdy ma 5+ atu".
- 2. Bez liczenia lew wygrywających: wysokość kontraktu wybierasz sam, z widocznego rozkładu.
- 3. Zapis prosty jako jedyny (6 rozdań, punkt za zalicytowaną lewę, wpadka dla przeciwnika). Pełny zapis brydżowy usunąć.
- 4. Algorytm przeciwników ujednolicić z automą Półbrydża (chce / nie chce, sekcja 2 tt-polbrydz) albo zostawić obecny (kolor najdłuższy na obu rękach, karta najbliżej środka), zależnie od tego, który daje więcej decyzji.
- 5. Wersja z kropkami (wysokie karty) albo jako jedyna, albo usunąć. Nie dwie wersje.
- 6. Symulator (na engine.js i solo.js): mocny gracz (rollouty) i prosty; rozrzut wyników; czy wybór kontraktu ma znaczenie; porównanie z Półbrydżem solo na tych samych rozdaniach.
- 7. Progi wygranej z symulatora (np. suma z 6 rozdań).
- 8. Jeśli się uda: z powrotem do gry/wybrane/, wpisy w zbior.py (G, MIARY, POD), _spis (z sekcji R do C), README, karta pomocy (algorytm przeciwników), przebudowa PDF. Teorię brydża solo (info/) przejrzeć: wrócić do PDF albo zostawić.
+Koncepcja, wyniki symulacji i decyzje do podjęcia: info/brydz-nauka.txt.
+Kolejność: Brydż z automą (zasady, karta automy, zapis chicago) -> 5 rozdań licytacji pod zasłoną -> Zakłady o kolor -> wist pod zasłoną. Produkt: osobny PDF "brydż-nauka".
+Brydż solo CUSTOM (gry/odrzucone) zostaje w odrzuconych.

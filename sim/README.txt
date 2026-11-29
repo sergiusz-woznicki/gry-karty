@@ -41,6 +41,11 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  autopuz.js  zadania z automą półbrydża (decl: rozgrywasz, obr: bronisz), do _teoria-polbrydz.txt
  tryby2.js   tryby dopisane nielewowe: Kanasta koop, Scopa solo (oba odrzucone)
  dd.js       półbrydż w otwarte karty: zasady kolejności, zadania i partie do _teoria-polbrydz.txt (stat, kryt, szukaj, obrona, mniejsze, partie)
+ dd4.js      brydż w otwarte karty, 4 ręce, 52 karty (wolny: od 1 s do 90 s na pełne rozdanie, końcówki ms)
+ brydz-nauka.js  do info/brydz-nauka.txt: "obrona N" (automy obrońców na talii znaczonej, DOT=7/9/10, DEFS=...), "rozgr N" (automa rozgrywająca)
+ kontrakt-test.js  kontrakt z koszulek partnera (kropki) a z odkrytym partnerem
+ koncowki.js zadania-końcówki w otwarte karty z jednym rozwiązaniem
+ zaklady.js  Zakłady o kolor: dwa sposoby rozegrania koloru na tych samych rozkładach
 
  pomfw.js    wspólny szkielet do sprawdzania pomysłów: mocny = PIMC (losowanie ukrytych kart, dogrywka heurystyką), słaby = heurystyka
  pom-lew.js  pomysły lewowe: german, cross, spades, ohhell, schnapsen, stosiki (Turnover, Skat oficerski), skat3, slim, f500, pikieta, bezik
