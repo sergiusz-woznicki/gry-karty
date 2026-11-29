@@ -1,6 +1,6 @@
 # Gry karciane
 
-Trzy zbiory gier karcianych, wszystko po polsku, w zwykłych plikach `.txt`, czytelnych na czytniku i w druku:
+Trzy zbiory gier karcianych, wszystko po polsku: zasady w zwykłych plikach `.txt` (czytelnych na czytniku) i w PDF-ach do druku (zeszyty A4 i książeczki A5):
 
 - **standard**: gry na zwykłą talię: własne pomysły, adaptacje i krótkie zasady gier wartych grania;
 - **spec**: gry kooperacyjne z klimatem na talie specjalne (muminkowe, All In: Predictions);
