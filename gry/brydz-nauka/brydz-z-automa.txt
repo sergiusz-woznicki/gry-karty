@@ -42,7 +42,7 @@ Kontrakt (bilans)
 
 Miano: z koszulek rozgrywającego i dziadka (ile kart w kolorze mają razem).
  * 8+ kart w kierach albo pikach: ten kolor (oba: dłuższy; remis: piki).
- * Inaczej, jeśli obie ręce mają w każdym kolorze co najmniej 2 karty: BA.
+ * Inaczej, jeśli obie ręce mają w każdym kolorze co najmniej 2 karty [SW: razem ("w sumie") czy osobno ("każdy")?]: BA.
  * Inaczej 8+ w treflach albo karach: ten kolor (oba: dłuższy; remis: kara).
  * Inaczej BA.
 
