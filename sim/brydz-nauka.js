@@ -171,7 +171,7 @@ function defNew(st, p, full) {
     return highOf(L);
   }
   if (partnerWins && (pos === 3 || !visibleOver(w))) {
-    const s = combLong(st, p, q => H[p][q] && q !== trump) ?? L[0].s; return lowOf(L.filter(c => c.s === s).length ? L.filter(c => c.s === s) : L);
+    const cq = [0, 1, 2, 3].filter(q => H[p][q] && q !== trump); const s = cq.length ? cq.sort((x, y) => len(H[p], y) - len(H[p], x))[0] : L[0].s; return lowOf(L.filter(c => c.s === s).length ? L.filter(c => c.s === s) : L);
   }
   if (trump < 4 && H[p][trump]) { const t = L.filter(c => c.s === trump); return full ? (pos === 3 || !laterSeats.some(q => (q & 1) !== (p & 1) && !H[q][led] && H[q][trump]) ? t.sort((a, b) => a.r - b.r)[0] : t.sort((a, b) => b.r - a.r)[0]) : lowOf(t); }
   const cand = [0, 1, 2, 3].filter(q => H[p][q] && q !== trump); const s = cand.length ? cand.sort((a, b) => len(H[p], b) - len(H[p], a))[0] : L[0].s;
@@ -187,7 +187,7 @@ function playDeal(H0, trump, defName, opt) {
     st.trick = [];
     for (let i = 0; i < 4; i++) {
       const p = (st.lead + i) & 3; let c;
-      if (p & 1) c = DEF[defName](st, p);
+      if (p & 1) c = DEF[typeof defName === 'string' ? defName : defName[p]](st, p);
       else c = opt.decl === 'auto' ? declAuto(st, p) : opt.decl === 'heur' ? declHeur(st, p) : st.solver ? declDD(st, p) : declHeur(st, p);
       if (!c || !(H[p][c.s] >> c.r & 1)) throw new Error('zla karta ' + JSON.stringify(c) + ' ' + defName + ' p' + p);
       if (i === 0) st.ledBy[p].push(c.s);
@@ -198,7 +198,7 @@ function playDeal(H0, trump, defName, opt) {
   return ns;
 }
 
-const mode = process.argv[2], N = +process.argv[3] || 50, seed = +process.argv[4] || 11;
+const mode = require.main === module ? process.argv[2] : '', N = +process.argv[3] || 50, seed = +process.argv[4] || 11;
 if (mode === 'obrona') {
   const R = D.rng(seed); const names = (process.env.DEFS || 'los,custom,kropki,nowa,klub').split(','); const dotT = +(process.env.DOT || 7);
   const ddFrom = +(process.env.DDFROM || 4);
@@ -224,4 +224,4 @@ if (mode === 'rozgr') {
   }
   console.log('rozdan', n, 'obroncy: klub; kropka od', dotT); for (const nm of names) console.log(nm.padEnd(6), (sum[nm] / n).toFixed(2));
 }
-module.exports = { strain, hcp, cards, len, rot };
+module.exports = { strain, hcp, cards, len, rot, playDeal };

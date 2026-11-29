@@ -176,3 +176,5 @@ Do decyzji
  * Talia: jakie masz kropki (od 9 jak Advanced Bridge for One?). Od J dałoby lepszy kontrakt, ale trzeba by talię przerobić (naklejki).
  * Licytacja: ścieżka z punktami czy pełna paragrafówka z rozgałęzieniami.
  * Od czego zacząć.
+
+Podjęte 2026-11-29: kropki od 9; ścieżka z punktami (rozgałęzienia tylko przy dwóch dobrych odzywkach); start od Brydża z automą (gotowy: gry/brydz-nauka/brydz-z-automa.txt). W wersji gotowej zapis jest porównawczy (każde rozdanie osobno), nie chicago z przenoszeniem częściówek.

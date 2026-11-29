@@ -43,6 +43,7 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  dd.js       półbrydż w otwarte karty: zasady kolejności, zadania i partie do _teoria-polbrydz.txt (stat, kryt, szukaj, obrona, mniejsze, partie)
  dd4.js      brydż w otwarte karty, 4 ręce, 52 karty (wolny: od 1 s do 90 s na pełne rozdanie, końcówki ms)
  brydz-nauka.js  do info/brydz-nauka.txt: "obrona N" (automy obrońców na talii znaczonej, DOT=7/9/10, DEFS=...), "rozgr N" (automa rozgrywająca)
+ brydz-automa.js  Brydż z automą: cała gra (kto gra, kontrakt z bilansu, rozgrywka/obrona, zapis), do gry/brydz-nauka/brydz-z-automa.txt
  kontrakt-test.js  kontrakt z koszulek partnera (kropki) a z odkrytym partnerem
  koncowki.js zadania-końcówki w otwarte karty z jednym rozwiązaniem
  zaklady.js  Zakłady o kolor: dwa sposoby rozegrania koloru na tych samych rozkładach

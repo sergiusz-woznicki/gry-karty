@@ -7,5 +7,7 @@ BRYDŻ: NAUKA SOLO (osobny cel, nie dla zbioru głównego)
 ==============================================
 
 Koncepcja, wyniki symulacji i decyzje do podjęcia: info/brydz-nauka.txt.
-Kolejność: Brydż z automą (zasady, karta automy, zapis chicago) -> 5 rozdań licytacji pod zasłoną -> Zakłady o kolor -> wist pod zasłoną. Produkt: osobny PDF "brydż-nauka".
+Decyzje (2026-11-29): talia z kropkami od 9; licytacja jako ścieżka z punktami, rozgałęzienie tylko przy dwóch naprawdę dobrych odzywkach.
+ * ZROBIONE: Brydż z automą (gry/brydz-nauka/brydz-z-automa.txt, pdf/brydz-nauka.pdf, python pdf/src/brydz.py). Czeka na próbę przy stole.
+ * Dalej: 5 rozdań licytacji pod zasłoną (WJ, tom 1; do sprawdzenia z Jassemem) -> Zakłady o kolor -> wist pod zasłoną.
 Brydż solo CUSTOM (gry/odrzucone) zostaje w odrzuconych.

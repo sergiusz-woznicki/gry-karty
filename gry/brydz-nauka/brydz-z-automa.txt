@@ -1,0 +1,141 @@
+Brydż z automą
+1 os, talia znaczona (kolor na koszulce, kropka od 9). Seria 4 rozdań, ok. 40 min. Seria "brydż-nauka": prawdziwa rozgrywka, obrona i zapis brydża; licytację zastępuje bilans punktów.
+
+W skrócie: rozdajesz cztery ręce. Twoje punkty i kropki partnera mówią, kto gra i jaki kontrakt (bilans jak w podręczniku). Potem zwykły brydż: rozgrywasz z dziadkiem albo bronisz, a przeciwnicy (i partner w obronie) grają jako automa według koszulek. Zapis prawdziwy.
+
+Pochodzenie: Bridge for One i Advanced Bridge for One (Ch. Goren, 1967): talia z kolorem i kropką na koszulce. Reszta (kontrakt z bilansu, automa, zapis) moja, sprawdzona symulatorem.
+
+
+
+* * *
+
+
+
+Przygotowanie
+
+ * Ty jesteś S, naprzeciw partner N, po lewej W, po prawej E. Gra idzie zgodnie z ruchem wskazówek zegara (S, W, N, E).
+ * Rozdaj po 13. Swoje karty weź na rękę.
+ * N, E, W: karty zakryte, nie oglądasz. Każda ręka w 4 rzędach, kolor na rząd (wg koszulek). W rzędzie karty z kropką bliżej środka stołu, bez kropki z brzegu.
+
+
+
+* * *
+
+
+
+Kto gra
+
+ * Policz swoje punkty: A 4, K 3, D 2, W 1.
+ * Policz kropki N i odczytaj jego punkty (kropki: punkty): 1: 2, 2: 3, 3: 5, 4: 7, 5: 8, 6: 10, 7: 12, 8: 13, 9: 15, 10: 17, 11: 18, 12: 20.
+ * Wasze punkty = twoje + N.
+   21 i więcej: gracie wy. Rozgrywasz ty, N jest dziadkiem.
+   19 i mniej: grają oni. Ich punkty = 40 minus wasze. Rozgrywa E, dziadkiem jest W.
+   Dokładnie 20: rozdaj jeszcze raz.
+
+
+
+* * *
+
+
+
+Kontrakt (bilans)
+
+Miano: z koszulek rozgrywającego i dziadka (ile kart w kolorze mają razem).
+ * 8+ kart w kierach albo pikach: ten kolor (oba: dłuższy; remis: piki).
+ * Inaczej, jeśli obie ręce mają w każdym kolorze co najmniej 2 karty: BA.
+ * Inaczej 8+ w treflach albo karach: ten kolor (oba: dłuższy; remis: kara).
+ * Inaczej BA.
+
+Wysokość: z punktów strony.
+ * BA: 20-22 pkt 1BA, 23-24 2BA, 25+ 3BA.
+ * Kier, pik: 20-22 dwa, 23-24 trzy, 25+ cztery.
+ * Trefl, karo: 20-22 dwa, 23-28 trzy, 29+ pięć.
+ * W każdym mianie: 33+ szlemik (6), 37+ szlem (7).
+
+Kontry nie ma.
+
+
+
+* * *
+
+
+
+Rozgrywka
+
+ * Wistuje ręka po lewej rozgrywającego: gdy gracie wy, W (automa); gdy grają oni, ty.
+ * Po wiście dziadek odkrywa karty. Zwykły brydż: obowiązek koloru, atu bije, kto wziął lewę, wychodzi.
+ * Wasz kontrakt: grasz za siebie i za dziadka. Ich kontrakt: grasz za siebie; N (twój partner), E i dziadek W grają jako automa.
+ * Pamiętaj zagrane karty: automa korzysta z tego, co już wyszło (jak gracz przy stole).
+
+
+
+* * *
+
+
+
+Automa
+
+Kropka / bez kropki: z zakrytego rzędu automa bierze kartę z kropką (najbliżej środka) albo bez kropki (z brzegu). Nie ma takiej: bierze z drugiej grupy.
+Lewa nie do pobicia: leży w niej as albo najwyższa karta koloru, jaka jeszcze jest w grze, albo przebitka (a kolor wyjścia nie jest atu).
+Figura: W, D, K, A.
+
+Automa obrońca (E i W, gdy gracie wy; N, gdy grają oni)
+
+ * Wychodzi: kolorem, którym wcześniej wyszedł jej partner, jeśli ma. Pierwsze wyjście w kontrakcie kolorowym: singiel w kolorze bocznym, jeśli ma atu. Inaczej najdłuższy swój kolor (nie atu, chyba że ma same atu); pomija kolor, w którym dziadek grający po niej ma asa, i kolor, w którym dziadek ma renons i atu. Remis: kolor z większą liczbą kropek, potem starszy. Karta: przy 2+ kropkach w kolorze kropka, inaczej bez kropki.
+ * Dokłada do koloru:
+   lewę bierze jej partner, a dziadek grający potem jej nie pobije: bez kropki;
+   gra jako druga: bez kropki; ale gdy z dziadka wyszła figura: kropka;
+   gra jako trzecia albo czwarta: kropka, chyba że lewa jest nie do pobicia (wtedy bez kropki).
+ * Nie ma koloru:
+   lewę bierze jej partner: zrzutka bez kropki z najdłuższego koloru (nie atu);
+   inaczej przebija atu bez kropki;
+   nie ma atu (albo BA): zrzutka bez kropki z najdłuższego koloru.
+
+Automa rozgrywająca (E, gdy grają oni; dziadek W odkryty, z niego automa gra dokładnie)
+
+ * Wychodzi:
+   w kontrakcie kolorowym, gdy E i W mają razem więcej atu niż wy dwaj, a wy jeszcze macie atu: atu (z ręki E kropka, z dziadka najwyższe);
+   inaczej kolor, w którym najwyższą kartę w grze ma dziadek, o ile nikt z was go nie przebije (z dziadka najwyższa, z ręki E bez kropki);
+   inaczej najdłuższy kolor E i W razem, nie atu (z dziadka najniższa; z ręki E przy 2+ kropkach kropka, inaczej bez kropki).
+ * Dokłada do koloru:
+   lewa jest już ich i nie do pobicia (albo gra jako czwarta): najniższa / bez kropki;
+   lewę bierze wasza przebitka: najniższa / bez kropki;
+   dziadek: jako druga ręka najniższa karta, która bije i jest najwyższa w grze, inaczej najniższa; jako trzecia albo czwarta najniższa, która bije, inaczej najniższa;
+   ręka E: jako druga bez kropki; jako trzecia albo czwarta kropka, chyba że lewa jest nie do pobicia.
+ * Nie ma koloru: lewa ich: zrzutka z najkrótszego koloru (nie atu), najniższa / bez kropki. Inaczej przebija najniższym atu / bez kropki. Bez atu: zrzutka z najkrótszego.
+
+
+
+* * *
+
+
+
+Zapis (prawdziwy, każde rozdanie osobno)
+
+Założenia: rozdanie 1 nikt, 2 wy, 3 oni, 4 obie strony.
+
+Kontrakt wykonany:
+ * Za każdą lewę ponad 6 do wysokości kontraktu: trefl, karo 20; kier, pik 30; BA pierwsza 40, następne 30.
+ * Premia: suma z punktu wyżej poniżej 100: 50 (częściówka). 100 i więcej (dograna): 300, przed partią; 500 po partii.
+ * Szlemik: dodatkowo 500 / po partii 750. Szlem: 1000 / 1500.
+ * Nadróbki: jak za lewę w tym mianie (BA 30).
+Wpadka: przeciwnicy dostają 50 za każdą brakującą lewę, po partii 100.
+
+Wynik serii: wasze zapisy minus ich. Plus: wygrana. 300+: dobra seria. 700+: świetna.
+Jedna seria to w dużej mierze karty; patrz na sumę z kilku.
+
+
+
+* * *
+
+
+
+Skąd te liczby (sim/brydz-automa.js, brydz-nauka.js, kontrakt-test.js)
+
+ * Mocny = komputer, który rozgrywa 4 lewy prostymi zasadami, a potem w otwarte karty; prosty = proste zasady przez całą grę. W obronie mocny gra podręcznikowo (druga ręka nisko, trzecia wysoko, honor na honor), prosty jak automa bez kropek. To nie ludzie: liczby orientacyjne.
+ * Kto gra: po równo (wy 50%, oni 50%, nowe rozdanie 8%). Kontrakt z kropek zgadza się z bilansem przy odkrytym partnerze w 72% (częściówka / dograna / szlem).
+ * Wasze kontrakty wykonane, mocny / prosty: częściówki 82-94% / 78-86%, dograne 71-85% / 56-72%.
+ * Ich kontrakty obalone, mocny / prosty: częściówki 39% / 28%, dograne 48% / 35%.
+ * Seria (2400 rozdań): mocny średnio +256, plus w 69% serii, 300+ w 47%, 700+ w 21%; prosty +48, 56%, 34%, 11%.
+ * Automa obrońca oddaje ok. 0,4 lewy na rozdanie więcej niż podręcznikowy obrońca, który zna swoje karty; obrońca z Bridge for One bez kropek oddawał 1,2 (tyle, co losowy). Automa rozgrywająca bierze ok. 1,4 lewy mniej niż mocny rozgrywający: gra jak początkujący.
+ * Kropki pokazują wysokie karty, więc impasy są pewniejsze niż przy stole. Kropki tylko na figurach broniłyby tak samo (0,34 zamiast 0,39 lewy), a dawałyby lepszy szacunek partnera; przy kropkach od 9 tabela wyżej wystarcza.

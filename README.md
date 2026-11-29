@@ -24,7 +24,7 @@ Główna gra to **[Półbrydż](gry/wybrane/tt-polbrydz.txt)** (*Wciskany, Na st
 | 14-latek, komplet | [Rozkaz](gry/wybrane/inne-rozkaz.txt), [Łańcuch](gry/wybrane/inne-lancuch.txt), [Sąsiedzi](gry/wybrane/inne-sasiedzi.txt), [Zaciąg](gry/wybrane/inne-zaciag.txt) |
 | Rodzinnie | [Machiavelli](gry/wybrane/uk-machiavelli.txt) |
 
-Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf) (trzy zeszyty: arkusze 1-7, 8-14, 15-21, każdy zszyty osobno), [karty pomocy do gier z mocami i układami](pdf/pomoce-zwykle.pdf); [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf).
+Do druku: [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf) (trzy zeszyty: arkusze 1-7, 8-14, 15-21, każdy zszyty osobno), [karty pomocy do gier z mocami i układami](pdf/pomoce-zwykle.pdf); [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf). Osobno, do nauki prawdziwego brydża solo: [brydż-nauka](pdf/brydz-nauka.pdf) ([książeczka A5](pdf/brydz-nauka-ksiazka.pdf)), na razie Brydż z automą.
 
 Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spis.txt)**.
 
@@ -63,7 +63,7 @@ Własne gry i rozwinięcia:
 
 ### Reszta
 
-- `gry/wybrane/`: opisy gier; `gry/odrzucone/`: gry wyjęte ze zbioru (za dużo losu, zasad albo dublują inne), na potem; `info/`: spis, teoria, notatki; `pdf/`: wersje do druku (źródła: `pdf/src`)
+- `gry/wybrane/`: opisy gier; `gry/odrzucone/`: gry wyjęte ze zbioru (za dużo losu, zasad albo dublują inne), na potem; `gry/brydz-nauka/`: osobna seria do nauki prawdziwego brydża (koncepcja: `info/brydz-nauka.txt`); `info/`: spis, teoria, notatki; `pdf/`: wersje do druku (źródła: `pdf/src`)
 - [sim/](sim/README.txt): symulator (Node.js), z którego pochodzą liczby w plikach
 - `_ref/`: cudze materiały, tylko lokalnie, poza repozytorium
 - `*-OLD*`: starsze wersje, zachowane dla historii (w `gry/odrzucone/`)
