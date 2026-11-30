@@ -107,6 +107,12 @@ card('Układy pokerowe: Big Two i Front', ul(
     'Big Two: pojedyncza, para, trójka, piątka. Piątki rosnąco: strit, kolor, full, czwórka + karta, poker. Bije ten sam rodzaj, wyżej.',
     'Front (3 karty), od najsilniejszego: poker (3 kolejne w kolorze), trójka, kolor, strit (też A-2-3, Q-K-A), para, nic.',
     'Front, remis układów: wyższa najwyższa karta, potem następna; potem ten, kto pierwszy dołożył trzecią. Wygrana: 4 flagi z 7 albo 3 sąsiednie.')),
+card('Trzy rzędy: układy', ul(
+    'Rzędy: przód 3, środek 5, tył 5. Tył co najmniej jak środek, środek co najmniej jak przód; inaczej spalona: przegrywa wszystkie rzędy.',
+    '5 kart, od najmocniejszego: poker, kareta, full, kolor, strit (as też 1), trójka, dwie pary, para, wysoka.',
+    'Przód: tylko trójka, para, wysoka.',
+    'Remis układów: wyższa ranga układu, potem pozostałe karty po kolei.',
+    'Punkt za każdy rząd wygrany z każdym przeciwnikiem osobno.')),
 card('Haggis: kombinacje', ul(
     'Pojedyncza. Grupa: 2+ tej samej rangi. Ciąg: 3+ kolejne w kolorze. Schody: 2+ kolejne grupy w tych samych kolorach.',
     'J Q K: pojedynczo albo dzika zamiast niższej, obok choć jednej zwykłej.',
@@ -147,7 +153,7 @@ card('Scoundrel', ul(
     'Trefle i piki potwory (A 14), karo 2-10 broń, kier 2-10 mikstury. Życie 20.',
     'Pokój: dołóż do 4 kart; wolno pominąć (nie dwa razy z rzędu). Weź trzy, czwarta zostaje.',
     'Plecak: jedna broń albo mikstura na później (to jedna z trzech kart); wyjmujesz raz na pokój, poza trzema.',
-    'Broń: stara precz. Mikstura: +wartość, jedna na turę. Potwór gołymi rękami: cała wartość; bronią: różnica, a broń odtąd tylko na niższe.'), half=True),
+    'Broń: stara precz. Mikstura: +wartość, jedna na turę. Potwór gołymi rękami: cała wartość; bronią: różnica, a broń odtąd tylko na niższe.')),
 ]
 # pakowanie: polowki parami w jedno pole
 cells, half = [], []

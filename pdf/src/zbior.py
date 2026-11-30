@@ -16,8 +16,8 @@ KAT = [('P', 'PÓŁBRYDŻ', 'i jego rozszerzenia'), ('B', 'WOKÓŁ BRYDŻA', 'br
        ('M', 'POZOSTAŁE', 'zbieranie, licytacja w ciemno, draft, pojedynki')]
 # plik, tytul, gracze, talia, czas, tryby, mechaniki, rodzina, okazje, parts (sekcje pliku), names (pozycje do indeksow: nazwa albo (nazwa, {nadpisania}))
 G = []
-def g(f, t, os, k, cz, tr, me, kat, ok, parts=None, names=None, parts5=None):
-    G.append(dict(f=f, t=t, os=os, k=k, cz=cz, tr=tr.split(), me=me.split(), kat=kat, ok=''.join(c for c in 'Ż8NKDS' if c in ok), parts=parts, parts5=parts5,
+def g(f, t, os, k, cz, tr, me, kat, ok, parts=None, names=None, parts5=None, cd=None):
+    G.append(dict(f=f, t=t, os=os, k=k, cz=cz, tr=tr.split(), me=me.split(), kat=kat, ok=''.join(c for c in 'Ż8NKDS' if c in ok), parts=parts, parts5=parts5, cd=cd,
                   names=[n if isinstance(n, tuple) else (n, {}) for n in (names or [t])]))
 
 g('tt-polbrydz', 'Półbrydż: kompetytywny', '2-4', '32', 2, 'K', 'LEW LIC DZI', 'P', '8NKD', (1,))
@@ -41,7 +41,7 @@ g('tt-oh-hell', 'Oh Hell', '3-7', '52', 2, 'K', 'LEW ZAP', 'D', '8NK')
 g('tt-spades', 'Spades', '1-4', '52', 2, 'K S* C*', 'LEW ZAP', 'D', 'ŻKS')
 g('tt-solo-lewowe', 'Gongor Whist', '1', '32', 1, 'S', 'LEW ZAP DZI', 'D', 'S')
 
-g('tt-crew', 'The Crew', '1-5', '2×52', 1, 'C S*', 'LEW CEL', 'E', 'Ż8NK')
+g('tt-crew', 'The Crew', '1-5', '2×52', 1, 'C S*', 'LEW CEL', 'E', 'Ż8NK', cd='\nTryby')  # A4: dwie strony
 g('tt-kierki', 'Kierki', '2-4', '52', 3, 'K', 'LEW CEL OCZ', 'E', 'NKD')
 g('tt-358', '358', '3', '52', 2, 'K', 'LEW CEL DZI', 'E', 'K')
 g('tt-lonely-hearts', 'Lonely Hearts', '1-2', '52', 2, 'S C* K*', 'LEW CEL SIA', 'E', 'Ż8DS')
@@ -146,8 +146,9 @@ order = [k for k, _, _ in KAT]
 G.sort(key=lambda x: order.index(x['kat']))
 NSPIS, NIDX = 2, 4
 FIRST = 1 + NSPIS + NIDX
-for i, x in enumerate(G): x['s'] = FIRST + i
-NP = FIRST + len(G)
+_s = FIRST
+for x in G: x['s'] = _s; _s += 2 if x.get('cd') else 1  # cd: gra na dwie strony A4, druga od tego naglowka
+NP = _s
 
 
 def items():
@@ -284,9 +285,10 @@ def podobne(x):
     return '<span class="pod">%s</span>' % esc(' '.join(out)) if out else ''
 
 
-def page_parts(x, parts=None, cls=''):
+def page_parts(x, parts=None, cls='', half=None):
     meta, b = body_of(x, parts)
     b, st = split_stats(b)
+    if half is not None: i = b.index(x['cd']); b = b[i:] if half else b[:i]
     meta = re.sub(r'\s*Wersja tematyczna[^\n]*?coop-klimat-[\w-]+\.txt\.?', '', meta)
     b = re.sub(r'\n*Wersja tematyczna[^\n]*?coop-klimat-[\w-]+\.txt\.?\n', '\n', b)  # dopisek w tresci: jest w linijce pod opisem
     b = links(b, x); meta = links(meta, x)
@@ -296,9 +298,15 @@ def page_parts(x, parts=None, cls=''):
 
 
 def page_game(x):
-    t, kat, k, meta, pod, h = page_parts(x)
+    if x.get('cd'):
+        t, kat, k, meta, pod, h = page_parts(x, half=1)
+        nxt = '''<section class="page" id="p%d"><header><div class="t">%s (cd.)</div><div class="kat">%s</div><div class="k">%s</div><div class="nr">%d</div></header>
+<div class="fit" data-max="12.3" data-min="6.5" data-name="%s (cd.)">%s</div></section>''' % (x['s'] + 1, esc(t), kat, k, x['s'] + 1, esc(t), h)
+        t, kat, k, meta, pod, h = page_parts(x, half=0)
+    else:
+        nxt = ''; t, kat, k, meta, pod, h = page_parts(x)
     return '''<section class="page" id="p%d"><header><div class="t">%s</div><div class="kat">%s</div><div class="k">%s</div><div class="nr">%d</div></header>
-<div class="meta">%s%s</div><div class="fit" data-max="12.3" data-min="6.5" data-name="%s">%s</div></section>''' % (x['s'], esc(t), kat, k, x['s'], esc(meta), ('<br>' + pod) if pod else '', esc(t), h)
+<div class="meta">%s%s</div><div class="fit" data-max="12.3" data-min="6.5" data-name="%s">%s</div></section>''' % (x['s'], esc(t), kat, k, x['s'], esc(meta), ('<br>' + pod) if pod else '', esc(t), h) + nxt
 
 
 COLS = '<colgroup><col style="width:25%"><col style="width:6%"><col style="width:7%"><col style="width:3%"><col style="width:8%"><col style="width:26%"><col style="width:9%"><col style="width:10%"><col style="width:6%"></colgroup>'

@@ -140,11 +140,10 @@ def games(sel):
         page(key, t, 'scenariusze', col, deck, '<div class="df"><h3>Scenariusze</h3><p>Podane: zakryte rzędy; liczby; znaleziska w 2 / 3 / 4 os; zmierzch; figury na ręce.</p>' + to_html(b[i:j].split(chr(10), 2)[2], True) + '</div>' + to_html(b[j:], True), name='Melodia: scenariusze', maxf=14)
         continue
     if key == 'wyrocznia':
-        i, j, k = b.index('\nMonety i oko'), b.index('\nSezon 2'), b.index('\nSezon 5')
-        page(key, t, sub, col, deck, to_html(b[:i], True), chips(x), name=t + ': zasady')
-        page(key, t, 'ekipa i kampania, sezon 1', col, deck, to_html(b[i:j], True), name=t + ': kampania 1', cls='kamp')
-        page(key, t, 'sezony 2-4', col, deck, to_html(b[j:k], True), name=t + ': kampania 2', cls='kamp')
-        page(key, t, 'sezony 5-7 i epilog', col, deck, to_html(b[k:], True), name=t + ': kampania 3', cls='kamp')
+        cuts = [b.index(m) for m in ('\nWykop', '\nEkspedycja', '\nSezon 1', '\nSezon 3', '\nSezon 5', '\nSezon 7')] + [len(b)]
+        page(key, t, sub, col, deck, to_html(b[:cuts[0]], True), chips(x), name=t + ': zasady')
+        for (a, z), st in zip(zip(cuts, cuts[1:]), ('wykop i niedziela', 'ekipa i kampania', 'sezony 1-2', 'sezony 3-4', 'sezony 5-6', 'sezon 7 i epilog')):
+            page(key, t, st, col, deck, to_html(b[a:z], True), name='%s: %s' % (t, st), cls='kamp')
         continue
     if key in ('latarnie', 'powodz', 'pamietnik', 'wyprawa', 'goscie', 'park', 'listopad') and '\nKampania' in b:
         i = b.index('\nKampania')
@@ -198,6 +197,7 @@ C.append(card('f', '#8a5a8a', 'Pary do tańca', ul('Wolna: kolejka skrajna albo 
 C.append(card('f', '#33465e', 'Buka: lewa', ul('Wychodzący, druga osoba, Buka 2 karty', 'Buka: kolor i bije: najwyższa. Kolor, nie bije: najniższa. Bez koloru: lampa, najwyższy kier, najniższa', 'Czysta lewa 3, kier -1, lampa (♠Q) -13', 'Mi J: odkryj kartę Buki. Q: wymiana po 1. K: Buka tylko 1 karta. A: wychodzisz ty', 'Joker raz: twoja lewa idzie do Buki', 'Noce: 0, 3, 5, 8, 10')))
 C.append(card('a', '#7a4a6a', 'Przepowiednie', '<ul><li><b>Zapowiedź:</b> skarabeusz 0, zegar 1, maska 2, drzewo 3</li><li><b>Atu:</b> najpierw bez, potem wg trafień: 0 skarabeusz, 1 zegar, 2 maska, 3 drzewo</li><li>%s na karcie, która wzięła lewę: żeton</li><li><b>Dwa żetony:</b> pudło o 1 się spełnia</li><li><b>3 os:</b> 14 / 16 / 18. <b>2 os + automa:</b> 9 / 11 / 13</li></ul>' % ico('M')))
 C.append(card('a', '#9a6a2a', 'Miasto Wyroczni: wykop', '<ul><li><b>Tydzień:</b> dobierz 7, jedna to dzielnica, sześć wykopów, niedziela</li><li><b>Wykop:</b> karta + pełna linia od brzegu. Pierwszy twój ród: wyższa znalezisko, niższa piasek</li><li><b>Bez twojego rodu:</b> dzielnica w linii zawala (piasek); nie ma jej: znalezisko, wybierasz kartę</li><li>%s znalezisko: moneta. Sondaż za 2: zajrzyj pod pierwszą zakrytą</li><li>%s znalezisko: odkryj trzy zakryte</li><li><b>Raz na tydzień:</b> Halicka zajrzyj pod 2 · Hamid linia z dziurą · Lang przegrana o 1 rangę = znalezisko · Brandt zawał = znalezisko</li><li><b>Niedziela:</b> linie bez zakrytych zbieracie, tasujecie, dziury zakryte</li></ul>' % (ico('M'), ico('O'))))
+C.append(card('o', '#7a6a3a', 'Rok w Dolinie: pamiątki', ul('Każda raz, w podanej grze', 'Cylinder: Słońce, zaspa później', 'Konewka: Zielnik, trzech towarzyszy na start', 'Wianek: List, jeszcze raz Ryjek', 'Program: Wyspy, Włóczykij dwa razy', 'Luneta: Zielnik, cała ścieżka przez dwie wycieczki', 'Latarnia: List, jedno światło więcej', 'Zielnik: Słońce, zaspa później', 'Kaganek: Słońce, zaspa później; z Buką Hatifnatowie nic nie gaszą', 'Słoik co wieczór; zjedzony (jeden na wieczór): cofnij ostatnią kartę. Zimą cztery = zaspa później', 'Przegraną raz powtórz', 'Epilog, Melodia: co dwie pamiątki karta zmierzchu więcej')))
 for t_ in ('Melodia: runda i czyny', 'Melodia: zagrożenia', 'Gabinet snów: symbole', 'Słońce wraca: tura', 'Zielnik: towarzysze'):  # drugie egzemplarze
     C.append(next(c for c in C if '<h4>%s</h4>' % t_ in c))
 PAGES = []
