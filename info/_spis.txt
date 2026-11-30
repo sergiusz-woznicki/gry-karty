@@ -235,6 +235,7 @@ Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
    Maszyna czasu [coop-klimat-allin-maszyna]: 1-4 os, All In, średnia. Układy pokerowe (POK), DOKŁADNA zapowiedź.
    Wspólny sen [coop-klimat-allin-sen]: 1-4 os, All In, szybka. Lewowa, sceny.
    Przepowiednie [coop-klimat-allin-przepowiednie]: 2-3 os, All In 36k, 40 min. Lewowa, DOKŁADNA zapowiedź z odłożonych kart, monety. Z Ninety-Nine [tt-ninety-nine].
+   Miasto Wyroczni [coop-klimat-allin-wyrocznia]: 1-2 os, All In 48k, kampania 7 sezonów po 30 min. Lewa w linii zakrytej siatki, ekipa z mocami, monety, sezony z własnymi zasadami, pamiątki. Z Optrity [tt-optrita].
 
 
 ==============================================

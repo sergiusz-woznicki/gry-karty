@@ -71,7 +71,7 @@ Własne gry i rozwinięcia:
 - [Półbrydż](gry/wybrane/tt-polbrydz.txt): 2–4 osoby, solo i koop, także na talii znaczonej
 - [Rozszerzenia](gry/wybrane/tt-polbrydz-ext.txt): Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż
 - [8 Zamków](gry/wybrane/tt-zamki.txt): kampania koop na jeden wieczór
-- [Koop z klimatem](gry/spec-coop-klimat/coop-klimat-karty.txt): dwadzieścia dwie gry muminkowe (z przygodą paragrafową, grą taktyczną i kampaniami) i cztery na talii All In
+- [Koop z klimatem](gry/spec-coop-klimat/coop-klimat-karty.txt): dwadzieścia dwie gry muminkowe (z przygodą paragrafową, grą taktyczną i kampaniami) i pięć na talii All In
 - [Rozkaz](gry/wybrane/inne-rozkaz.txt) i [Mgła](gry/wybrane/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/wybrane/inne-sasiedzi.txt) i [Łańcuch](gry/wybrane/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/wybrane/inne-zaciag.txt) (budowanie talii, też koop), [Pogranicze](gry/wybrane/inne-pogranicze.txt) (budowanie talii na mapie), [Front](gry/wybrane/inne-front.txt) (układy pokerowe o flagi, też solo i koop)
 - [Machiavelli + lewy](gry/wybrane/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/wybrane/uk-remik-rynek.txt)
 - [Kamienice](gry/wybrane/inne-kamienice.txt) (licytacja jawna), [Patroni](gry/wybrane/inne-patroni.txt) (większość, dziel i wybieraj), [Trzy rzędy](gry/wybrane/inne-trzy-rzedy.txt) (poker w trzech rzędach), [Cztery stosy](gry/wybrane/solo-cztery-stosy.txt) (pasjans koop z zakrytymi rękami)

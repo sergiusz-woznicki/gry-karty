@@ -31,6 +31,7 @@ GRY_ = [
     ('maszyna', 'A:maszyna', 'Maszyna czasu', 'siedem części na zamówienie', 'a', '1-4', "25'", 'układy', 2, '#3a6b70'),
     ('sen', 'A:sen', 'Wspólny sen', 'dziesięć lew na jednej poduszce', 'a', '1-4', "15'", 'lewy', 2, '#3f4580'),
     ('przepowiednie', 'A:przepowiednie', 'Przepowiednie', 'trzy wróżki, dziewięć wieczorów', 'a', '2-3', "40'", 'lewy', 3, '#7a4a6a'),
+    ('wyrocznia', 'A:wyrocznia', 'Miasto Wyroczni', 'siedem sezonów wykopalisk', 'a', '1-2', "7 × 30'", 'wykopaliska', 3, '#9a6a2a'),
 ]
 TAL = {'f': 'talia fioletowa', 'r': 'talia z roślinami', 'o': 'obie talie Muminków', 'a': 'All In: Predictions'}
 
@@ -71,6 +72,7 @@ SRC = {'bukiety': 'Na podstawie: Machiavelli (włoski remik z przebudową stołu
        'perly': 'Na podstawie: Black Hole (David Parlett); tu we dwoje, na zmianę, każde ze swojej strony, w ciszy.',
        'pary': 'Na podstawie: Mahjong pasjans na zwykłe karty; tu we dwoje, na zmianę, każde ze swojej strony.',
        'buka': 'Na podstawie: Lonely Hearts (Patrick Rael, 2022): Kierki przeciw botowi z piramidy; tu we dwoje, w ciszy, z mocami.',
+       'wyrocznia': 'Na podstawie: Optrita: Lines (Haymire): lewa w linii zakrytej siatki; dodane: ekipa, monety, sezony z własnymi zasadami, pamiątki.',
        'przepowiednie': 'Na podstawie: Ninety-Nine (David Parlett, 1967): zapowiedź z odłożonych kart; tu koop i monety.',
        'zima': 'Luźno na podstawie: Regicide (Abrahams, Badger, Richdale, 2020): figury po kolei, ale bez bicia i sumowania.'}
 
@@ -137,6 +139,13 @@ def games(sel):
         page(key, t, sub, col, deck, viol(to_html(b[:i], True)), chips(x), name='Melodia: zasady')
         page(key, t, 'scenariusze', col, deck, '<div class="df"><h3>Scenariusze</h3><p>Podane: zakryte rzędy; liczby; znaleziska w 2 / 3 / 4 os; zmierzch; figury na ręce.</p>' + to_html(b[i:j].split(chr(10), 2)[2], True) + '</div>' + to_html(b[j:], True), name='Melodia: scenariusze', maxf=14)
         continue
+    if key == 'wyrocznia':
+        i, j, k = b.index('\nMonety i oko'), b.index('\nSezon 2'), b.index('\nSezon 5')
+        page(key, t, sub, col, deck, to_html(b[:i], True), chips(x), name=t + ': zasady')
+        page(key, t, 'ekipa i kampania, sezon 1', col, deck, to_html(b[i:j], True), name=t + ': kampania 1', cls='kamp')
+        page(key, t, 'sezony 2-4', col, deck, to_html(b[j:k], True), name=t + ': kampania 2', cls='kamp')
+        page(key, t, 'sezony 5-7 i epilog', col, deck, to_html(b[k:], True), name=t + ': kampania 3', cls='kamp')
+        continue
     if key in ('latarnie', 'powodz', 'pamietnik', 'wyprawa', 'goscie', 'park', 'listopad') and '\nKampania' in b:
         i = b.index('\nKampania')
         page(key, t, sub, col, deck, to_html(b[:i], True), chips(x), name=t + ': zasady')
@@ -188,6 +197,7 @@ C.append(card('f', '#a0526e', 'Korale Mamusi', ul('Z wierzchu swojej kępki albo
 C.append(card('f', '#8a5a8a', 'Pary do tańca', ul('Wolna: kolejka skrajna albo sąsiad nie wyższy', 'Para tej samej rangi, jedna z twojej strony, środka albo schowka', 'Albo schowek na jokerze: wolna karta ze swojej strony', 'K, A: zagraj jeszcze raz. Q: druga osoba z całej sali. Mi J: jedna karta z dowolnego wierzchu', 'Łatwo 2 w schowku, normalnie 1, trudno 0', 'Wolno tylko: „tę kolejkę zostawiam”')))
 C.append(card('f', '#33465e', 'Buka: lewa', ul('Wychodzący, druga osoba, Buka 2 karty', 'Buka: kolor i bije: najwyższa. Kolor, nie bije: najniższa. Bez koloru: lampa, najwyższy kier, najniższa', 'Czysta lewa 3, kier -1, lampa (♠Q) -13', 'Mi J: odkryj kartę Buki. Q: wymiana po 1. K: Buka tylko 1 karta. A: wychodzisz ty', 'Joker raz: twoja lewa idzie do Buki', 'Noce: 0, 3, 5, 8, 10')))
 C.append(card('a', '#7a4a6a', 'Przepowiednie', '<ul><li><b>Zapowiedź:</b> skarabeusz 0, zegar 1, maska 2, drzewo 3</li><li><b>Atu:</b> najpierw bez, potem wg trafień: 0 skarabeusz, 1 zegar, 2 maska, 3 drzewo</li><li>%s na karcie, która wzięła lewę: żeton</li><li><b>Dwa żetony:</b> pudło o 1 się spełnia</li><li><b>3 os:</b> 14 / 16 / 18. <b>2 os + automa:</b> 9 / 11 / 13</li></ul>' % ico('M')))
+C.append(card('a', '#9a6a2a', 'Miasto Wyroczni: wykop', '<ul><li><b>Tydzień:</b> dobierz 7, jedna to dzielnica, sześć wykopów, niedziela</li><li><b>Wykop:</b> karta + pełna linia od brzegu. Pierwszy twój ród: wyższa znalezisko, niższa piasek</li><li><b>Bez twojego rodu:</b> dzielnica w linii zawala (piasek); nie ma jej: znalezisko, wybierasz kartę</li><li>%s znalezisko: moneta. Sondaż za 2: zajrzyj pod pierwszą zakrytą</li><li>%s znalezisko: odkryj trzy zakryte</li><li><b>Raz na tydzień:</b> Halicka zajrzyj pod 2 · Hamid linia z dziurą · Lang przegrana o 1 rangę = znalezisko · Brandt zawał = znalezisko</li><li><b>Niedziela:</b> linie bez zakrytych zbieracie, tasujecie, dziury zakryte</li></ul>' % (ico('M'), ico('O'))))
 for t_ in ('Melodia: runda i czyny', 'Melodia: zagrożenia', 'Gabinet snów: symbole', 'Słońce wraca: tura', 'Zielnik: towarzysze'):  # drugie egzemplarze
     C.append(next(c for c in C if '<h4>%s</h4>' % t_ in c))
 PAGES = []
@@ -202,7 +212,7 @@ games(lambda x: x[4] == 'a')
 AL = PAGES
 lst = ''.join('<tr><td><a href="#p%d" style="color:%s">%s</a><small>%s</small></td><td>%s os</td><td>%s</td><td>%s</td><td>%s</td><td class="n">%d</td></tr>' % (NR[x[0]], x[9], esc(x[2]), esc(x[3]), x[5], x[6], x[7], '●' * x[8] + '○' * (3 - x[8]), NR[x[0]]) for x in GRY_ if x[4] == 'a')
 PAGES = []
-page('gabinet', 'All In: Predictions', 'cztery gry wspólne na talię z symbolami', '#6d5a9c', 'a', '<div class="cover"><table>%s</table></div><div class="deck da"><h3>Co jest na kartach</h3>%s</div>' % (lst, allin()), name='allin', cols=1, maxf=12.5)
+page('gabinet', 'All In: Predictions', 'pięć gier wspólnych na talię z symbolami', '#6d5a9c', 'a', '<div class="cover"><table>%s</table></div><div class="deck da"><h3>Co jest na kartach</h3>%s</div>' % (lst, allin()), name='allin', cols=1, maxf=12.5)
 AL[0] = PAGES[0]
 PAGES = MUM
 

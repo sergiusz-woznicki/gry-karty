@@ -1,6 +1,7 @@
 Optrita: Lines (Haymire)
 Solo, talia 52 + 2 jokery, 15-25 min, duży stół. Lewowa przeciw zakrytej siatce 6x6: strzelasz kartą w rząd i patrzysz, co odkryjesz.
 Wg zasad autora: https://www.scribd.com/document/695756889/Optrita-Lines-Ver1-0. Poziom średni i tryby dodatkowe: moje.
+Wersja tematyczna (All In, koop 1-2 os, kampania): Miasto Wyroczni, coop-klimat-allin-wyrocznia.txt
 
 W skrócie: wybierasz kartę i linię siatki. Odkrywasz ją od brzegu, aż trafi się twój kolor: starsza bierze. Każda lewa daje ci wiedzę i zabiera jedną kartę z siatki, a linii z dziurą już nie zaatakujesz.
 

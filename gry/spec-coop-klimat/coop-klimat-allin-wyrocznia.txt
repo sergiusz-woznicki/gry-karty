@@ -1,0 +1,211 @@
+MIASTO WYROCZNI
+Talia All In: Predictions. Koop 1-2 os, kampania: siedem sezonów wykopalisk po ok. 30 min. Na podst. Optrity: Lines (tt-optrita.txt): zakryte stanowisko 6x6, wykop to lewa w linii. Dopisane: ekspedycja (czworo specjalistów), monety, oko, sezony z własnymi zasadami, pamiątki. Sprawdzone symulatorem, nie przy stole.
+
+W skrócie: lata dwudzieste, pustynia, kopiec, pod którym leży miasto czterech rodów. Co tydzień ekipa kopie sześć wykopów. Wybierasz kartę i linię stanowiska, odkrywasz od brzegu, aż trafisz na rzecz z tego samego rodu: twoja wiedza wyższa, wyjmujesz ją całą; niższa, rozsypuje się w piach. Piasek liczy swoje. Siedem sezonów, siedem lat, jedna tajemnica: czym naprawdę była Wyrocznia z Imarry.
+
+
+Świat
+
+W 1925 roku w lwowskim antykwariacie znalazł się list kupca z XVIII wieku. Pisał o kopcu na skraju pustyni Szarra, trzy dni od studni Bir Sadun, "gdzie miejscowi wykopują gliniane oczy i zegary bez wskazówek". Doktor Ada Wierzbicka przeczytała go dwa razy, a potem pojechała do Warszawy prosić o pieniądze.
+
+Pieniądze dała pani Konstancja Rey, wdowa po fabrykancie, która chciała mieć w salonie coś, czego nie ma nikt. Postawiła jeden warunek: co roku raport, z fotografiami.
+
+Kopiec nazywa się Tell Imarra. Starożytni pisarze wspominają Imarrę raz, mimochodem: "miasto, w którym Wyrocznia mówi, zanim rzeka wiedziała, że wyleje". Rządziły nim cztery rody kapłanów, każdy z własnym znakiem:
+ * ZEGAR: astronomowie, liczyli dni i gwiazdy.
+ * MASKA: ludzie obrzędu; Wyrocznia mówiła ustami maski.
+ * SKARABEUSZ: grabarze i strażnicy nekropolii; wierzyli, że wszystko wraca, jak słońce rano.
+ * DRZEWO: ogrodnicy i pamięć rodów; spisywali, kto z kogo.
+Nikt nie wie, kim była Wyrocznia. Ekspedycja się dowie albo piasek zasypie pytanie na następne dwa tysiące lat.
+
+
+Karty
+
+ * Cztery rody: ZEGAR, MASKA, SKARABEUSZ, DRZEWO. Od 2 do asa, bez dziesiątek: 48 kart. As najwyższy.
+ * Dziesiątki (4) i karty run (2): żetony MONET. Więcej niż sześć się w kasie nie zmieści.
+ * Symbol MONETY na karcie: patrz niżej. OKO (tylko skarabeusz 2 i 5): patrz niżej. SPIRALA: tylko w sezonie 4. Reszta symboli to zdobienia.
+ * Kartka: DZIENNIK (znaleziska i piasek w sezonie, pamiątki i wyniki w kampanii).
+
+
+Stanowisko (przygotowanie sezonu)
+
+ * Potasuj 48 kart. Ułóż zakrytą siatkę 6x6: to stanowisko, rzędy i kolumny to LINIE. Przekątną od lewego dolnego do prawego górnego rogu odkryj: to, co leżało na powierzchni. Reszta (12) to talia.
+ * Monety na start: z kasy wyprawy (kampania niżej).
+ * W dzienniku dwie kolumny: ZNALEZISKA i PIASEK.
+
+
+Tydzień
+
+ 1. Dobierz 7.
+ 2. DZIELNICA: jedną kartę odłóż odkrytą obok. Jej ród to dzielnica, w której ekipa kopie w tym tygodniu. Mury tego rodu się sypią: pomagają tylko piaskowi, nigdy wam.
+ 3. Sześć dni, sześć wykopów (niżej).
+ 4. W dzienniku: każde znalezisko kreska wam, każdy przegrany wykop kreska piaskowi.
+ 5. Niedziela (niżej).
+
+
+Wykop
+
+ * Wybierz kartę z ręki i pełną linię (wszystkie 6 kart), z jednego z jej dwóch brzegów. Twoja karta to twoja wiedza: szukasz rzeczy jej rodu.
+ * Idź od brzegu, odkrywając zakryte. Pierwsza karta twojego rodu (także odkryta wcześniej) zatrzymuje wykop: wyższa z dwóch wygrywa.
+   Twoja wyższa: ZNALEZISKO. Obie karty odkryte na bok.
+   Twoja niższa: rzecz rozsypała się w rękach. Obie karty zakryte na bok, kreska dla piasku.
+ * Nie ma twojego rodu w całej linii:
+   jest tam karta dzielnicy: mury się zawaliły. Najniższa karta dzielnicy w linii idzie na bok razem z twoją, kreska dla piasku;
+   nie ma: znalezisko, a ty wybierasz, którą kartę z linii zabrać.
+ * Kopiąc kartą rodu dzielnicy, znasz te mury: zawalić się nie mogą. Brak twojego rodu w linii to po prostu znalezisko.
+ * Linii z dziurą nie wolno kopać (chyba że ktoś umie, patrz Brygadzista).
+ * Wszystkie linie mają dziury, a zostały ci karty: oddajesz je piaskowi, każdą po kresce.
+
+
+Monety i oko
+
+ * Znalazłeś kartę z MONETĄ: weź żeton. Gazety piszą, pani Rey przysyła przekaz.
+ * SONDAŻ za 2 monety: przed wykopem zajrzyj (nie odkrywaj) pod pierwszą zakrytą kartę wybranej linii od wybranego brzegu. Potem wybierasz dowolny wykop, także inny. Raz na wykop.
+ * Znalazłeś OKO (skarabeusz 2 albo 5): to pieczęć z planem kwartału. Odkryj trzy dowolne zakryte karty stanowiska.
+
+
+Niedziela
+
+ * Zbierzcie razem: talię, kartę dzielnicy, wszystkie karty z boku i karty z każdej linii (rzędu, kolumny), w której nie ma już żadnej zakrytej: tam już nic nie ma, ekipa zasypuje i kopie głębiej.
+ * Przetasujcie, uzupełnijcie dziury zakrytymi. Reszta stanowiska leży, jak leżała. To jest następna talia.
+
+
+Koniec sezonu (po niedzieli; przegrana ma pierwszeństwo)
+
+ * Piasek doszedł do swojego progu: sezon przegrany. Pieniądze się skończyły, ludzie są zmęczeni, wiatr zasypuje szybciej, niż kopiecie.
+ * Znaleziska doszły do celu: sezon wygrany.
+ * Progi podaje sezon.
+
+
+Ekspedycja
+
+Kierowniczką jesteś ty (albo wy), doktor Ada Wierzbicka. Na każdy sezon bierzecie DWOJE specjalistów, z tych, którzy już są w ekipie. Każde ma jedną umiejętność, raz na tydzień.
+
+ * ZOFIA HALICKA, kartografka. Teodolit, ołówek za uchem, mówi mało i zawsze ma rację. SONDAŻ TERENU: na początku tygodnia zajrzyj pod dwie dowolne zakryte karty (bez odkrywania).
+ * RAIS HAMID, brygadzista. Kopał dla Anglików, Francuzów i Niemców; dla nikogo tak, jak dla siebie. PODKOP: jeden wykop w linii z dziurą (dziury pomijacie).
+ * TEODORA LANG, epigraficzka z Krakowa. Czyta pismo czterech rodów lepiej niż po łacinie. PRZEKŁAD: wykop przegrany o jedną rangę (twoja 7, ich 8) staje się znaleziskiem.
+ * KAZIMIERZ BRANDT, fotograf. Szklane klisze, wszystko w trzech ujęciach. KLISZA: mury dzielnicy zawaliły się w wykopie, ale zdjęcie pokazuje, co było pod gruzem. Zamiast przegranej: znalezisko, wybierasz kartę z linii.
+ * Kto jest w ekipie: sezony 1-2 Halicka i Hamid; od sezonu 3 także Lang; od sezonu 5 także Brandt.
+
+
+Dwie osoby
+
+ * Każde bierze jednego specjalistę i decyduje o jego umiejętności. Ręka leży odkryta, wykopy na zmianę; kto ma kolej, decyduje, reszta doradza. Dzielnicę wybieracie razem.
+
+
+Kampania: siedem lat
+
+ * Sezony po kolei, każdy raz. Przegrany sezon też się liczy: historia idzie dalej.
+ * Kasa wyprawy: po wygranym sezonie zostaw monety, najwyżej 3, na następny. Po przegranym pani Rey się waha: następny sezon od zera.
+ * PAMIĄTKA: każdy wygrany sezon (1-6) daje rzecz z katalogu. Każdej użyjecie raz w kampanii, w dowolnym późniejszym sezonie. Wpiszcie do dziennika, skreślcie po użyciu.
+ * Wynik: ile sezonów wygranych i jak skończył się siódmy. Epilog na końcu.
+
+
+Sezon 1 (1926). Kopiec
+
+Z dziennika. Bir Sadun to studnia, trzy palmy i dwanaście rodzin. Rais Hamid przyszedł sam, zanim ktokolwiek go zawołał, i zapytał, czy pani doktor szuka oczu z gliny. Pokazał kopiec: płaski, jakby ktoś przyciął go nożem. Halicka mierzy od świtu. Pierwszego dnia znaleźliśmy skorupę z czterema znakami w rzędzie: zegar, maska, skarabeusz, drzewo. Hamid powiedział, że jego dziadek miał taką samą i używał jej jako podstawki pod lampę.
+
+ * Ekipa: Halicka i Hamid. Monety: 0.
+ * Zasady: jak wyżej, bez zmian. To sezon na naukę.
+ * Cel: 26 znalezisk, zanim piasek dojdzie do 10.
+ * Wygrana: pod kopcem jest miasto. Ulice, mury, cztery dzielnice. Telegram od pani Rey: "WSPANIALE STOP FOTOGRAFIE STOP WIECEJ". Pamiątka: PIECZĘĆ Z PLANEM MIASTA (raz: na początku tygodnia odkryj trzy zakryte karty w jednej linii).
+ * Przegrana: skorupy, cegły, jedna lampka. Pani Rey pisze uprzejmie, że "rozumie, że początki bywają skromne". Halicka twierdzi, że plan się zgadza, tylko trzeba głębiej.
+
+
+Sezon 2 (1927). Nekropolia Skarabeusza
+
+Z dziennika. Na północ od kopca, pod wydmą, Hamid znalazł schody w dół. Groby rodu Skarabeusza: grabarze chowali tu siebie nawzajem, każdy z małym skarabeuszem na piersi, "żeby wrócił jak słońce". Nic nie leży na wierzchu. Grabarze wiedzieli, co robią: korytarze są ślepe, wejścia zasypane rumoszem. W nocy słychać, jak osypuje się piasek. Hamid mówi, że to nic. Hamid nie śpi.
+
+ * Ekipa: Halicka i Hamid.
+ * Zasady: przekątna zostaje zakryta, cała siatka zakryta na start.
+ * Cel: 26 znalezisk, zanim piasek dojdzie do 10.
+ * Wygrana: zamknięty grób z nienaruszoną pieczęcią. W środku tylko kości, garnek zboża i skarabeusz z lapis-lazuli wielkości dłoni. Pamiątka: SKARABEUSZ Z LAPIS-LAZULI (raz: przegrany wykop staje się znaleziskiem; karta, która cię pobiła, idzie do znalezisk).
+ * Przegrana: rabusie byli tu sto lat wcześniej. Na ścianie wydrapali datę i imię. Brandt, gdyby już tu był, zrobiłby zdjęcie; Halicka przerysowuje.
+
+
+Sezon 3 (1928). Archiwum Zegara
+
+Z dziennika. Przyjechała Teodora Lang z dwoma kuframi słowników i jednym kapeluszem. W dzielnicy Zegara jest budynek bez okien, a w nim tabliczki: setki, w rzędach, jak w bibliotece. Lang czyta je przy lampie do drugiej w nocy. To nie modlitwy. To liczby: dni, wschody gwiazd, poziomy rzeki. Jednocześnie z Kairu przyszło pismo: koncesja na dzielnicę Zegara wygasa za pięć tygodni, bo baron von Harth złożył wniosek na to samo miejsce. Baron ma mniej pieniędzy, ale więcej znajomych.
+
+ * Ekipa: dwoje z trojga (Halicka, Hamid, Lang).
+ * Zasady: najwyżej 5 tygodni. Po piątej niedzieli bez celu: sezon przegrany.
+ * Cel: 24 znaleziska, zanim piasek dojdzie do 12.
+ * Wygrana: tabliczki spakowane i opisane, zanim ludzie barona rozbili namioty. Lang: "Oni przepowiadali powodzie. Z gwiazd. I mieli rację". Pamiątka: ZEGAR WODNY (raz: zetrzyjcie piaskowi 2 kreski).
+ * Przegrana: połowa archiwum zostaje. Baron wysyła uprzejmy list z pozdrowieniami dla "pań z Polski". Lang przepisuje na pamięć, co zdążyła przeczytać.
+
+
+Sezon 4 (1929). Burza
+
+Z dziennika. Wiatr z południa zaczął się we wtorek i nie skończył do dziś. Wydmy przesuwają się przez stanowisko jak stado. To, co odkopaliśmy rano, wieczorem jest pod piachem. Hamid obwiązał ekipie twarze chustami i mówi, żeby kopać tam, gdzie wiatr już przeszedł, a nie tam, dokąd idzie. Halicka rysuje wydmy co godzinę: mapa zmienia się szybciej niż ołówek.
+
+ * Ekipa: dwoje z trojga (Halicka, Hamid, Lang).
+ * Zasady: SPIRALA to wydma. Wykop, który trafi na kartę ze spiralą innego rodu niż twoja karta (zanim trafi na twój ród), staje: wydma się osypała. Twoja karta na bok, kreska dla piasku, karta z wydmą zostaje odkryta na miejscu. Karta ze spiralą twojego rodu to zwykła karta: porównujecie.
+ * Cel: 24 znaleziska, zanim piasek dojdzie do 17.
+ * Wygrana: burza zdarła z kopca warstwę, której nie ruszylibyście przez dziesięć lat: pod nią ogród z kamiennymi korytami i schody w dół. Pamiątka: KOMPAS (raz: jeden wykop w linii z dziurą, jak Brygadzista, także gdy Hamida nie ma).
+ * Przegrana: namioty podarte, dwa tygodnie zmarnowane. Ale burza coś odsłoniła: Hamid widział schody. Zanim wrócił z łopatą, już ich nie było.
+
+
+Sezon 5 (1930). Ogród Domu Drzewa
+
+Z dziennika. Kazimierz Brandt przywiózł aparat, trzysta szklanych klisz i fortepianowy stołek, bo inaczej nie umie fotografować. Ogród rodu Drzewa to kamienne koryta w rzędach, a przy każdym tabliczka z imieniem. Lang mówi, że to nie ogród, tylko genealogia: każde drzewo to człowiek, a korzenie prowadzą do jego dzieci. Kto znajdzie jedno imię, znajdzie następne.
+
+ * Ekipa: dwoje z czworga.
+ * Zasady: KORZENIE. Znalezisko zdobyte kartą Drzewa liczy się podwójnie (dwie kreski).
+ * Cel: 38 znalezisk, zanim piasek dojdzie do 9.
+ * Wygrana: w ostatnim korycie zalakowany dzban z nasionami. Pani Rey każe je wysiać w szklarni w Konstancinie. Pamiątka: NASIONA Z GROBU OGRODNIKA (raz: w tygodniu dobierz 8 zamiast 7; siedem wykopów).
+ * Przegrana: tabliczki pękają w słońcu szybciej, niż Brandt je fotografuje. Ocalało czterdzieści imion. Lang mówi, że to i tak więcej, niż ma większość rodzin.
+
+
+Sezon 6 (1931). Komnata Masek
+
+Z dziennika. Schody spod ogrodu prowadzą do sali, w której na ścianach wisiały maski: drewniane, kamienne, z brązu, setki twarzy patrzących w jeden punkt. Korytarze rodu Maski są wszędzie, wąskie i źle podparte; budowali je ludzie od widowisk, nie od murów. Brandt fotografuje przy magnezji i każdy błysk podrywa ze stropu pył. Hamid kazał stemplować każdy metr.
+
+ * Ekipa: dwoje z czworga.
+ * Zasady: dzielnica przez cały sezon to MASKA. Po dobraniu 7 kart jedną odłóż zakrytą do talii (nie jest dzielnicą); sześć wykopów jak zwykle.
+ * Cel: 31 znalezisk, zanim piasek dojdzie do 9.
+ * Wygrana: w środku sali, na kamiennym postumencie, maska większa od pozostałych. Z tyłu ma brązową tubę, która znika w ścianie. Brandt zagląda w nią z latarką: tuba biegnie w górę. Pamiątka: MASKA WYROCZNI (raz, w sezonie 7: przepowiednia chybiona o jeden liczy się jak trafiona).
+ * Przegrana: strop siadł nad połową sali. Nikomu nic się nie stało, ale do maski nie dojdziecie. Brandt ma jedno nieostre zdjęcie: duża twarz, coś z tyłu.
+
+
+Sezon 7 (1932). Sanktuarium Wyroczni
+
+Z dziennika. Tuba prowadzi do okrągłej komnaty na szczycie kopca, której nikt nie zauważył, bo wyglądała jak skała. W suficie jest otwór, a na posadzce, w rzędach, znaki czterech rodów. Lang siedzi tu od tygodnia i liczy. Mówi, że w dniu przesilenia słońce przez otwór pada na jeden znak, i że to nie przypadek. Wszyscy prowadzimy dziennik jak kapłani: rano zapisujemy, co się uda, wieczorem sprawdzamy. Hamid śmieje się, że Wyrocznia to my.
+
+ * Ekipa: dwoje z czworga.
+ * Zasady: PRZEPOWIEDNIA. Po wybraniu dzielnicy zapiszcie w dzienniku, ile z sześciu wykopów będzie znaleziskami. Trafione dokładnie: 2 znaleziska więcej.
+ * Cel: 36 znalezisk, zanim piasek dojdzie do 8.
+ * Wynik tego sezonu prowadzi do epilogu.
+
+
+Epilog
+
+Policzcie wygrane sezony (razem z siódmym).
+
+ * Siódmy wygrany, 6-7 wygranych: IMARRA MÓWI. Wyrocznia nie była kobietą ani bogiem. Była okrągłą komnatą z otworem w suficie, w której cztery rody razem liczyły dni: Zegar gwiazdy, Drzewo pokolenia, Skarabeusz powroty, a Maska ogłaszała wynik przez tubę, ludzkim głosem, zanim rzeka wiedziała, że wyleje. Wasz raport czyta się w trzech językach. Pani Rey ma w salonie fotografię maski i mówi wszystkim, że to jej najlepsza inwestycja.
+ * Siódmy wygrany, mniej niż 6: KALENDARZ. Wiecie, czym była Wyrocznia, ale brakuje połowy dowodów. Lang pisze książkę, którą przeczyta czterdzieści osób, a za trzydzieści lat ktoś zrobi z niej doktorat. To też się liczy.
+ * Siódmy przegrany, 4 i więcej: CISZA. Sanktuarium zostało zamknięte przez władze na czas "dalszych badań" barona von Hartha. W waszych dziennikach jest wszystko, co trzeba, żeby wrócić. Hamid mówi: inszallah, za rok.
+ * Siódmy przegrany, mniej niż 4: PIASEK. Kopiec znów jest płaski, jakby ktoś przyciął go nożem. W Bir Sadun dzieci wykopują gliniane oczy i zegary bez wskazówek.
+
+Po latach, na jesiennym jarmarku, trzy wróżki rozkładały karty z czterema znakami: zegarem, maską, skarabeuszem i drzewem. Nie wiedziały, skąd się wzięły. Wy już wiecie.
+
+
+Dziennik (co zapisywać)
+
+ * Sezon: znaleziska, piasek (kreski), tydzień, monety.
+ * Kampania: wynik każdego sezonu, kasa po sezonie, pamiątki (zdobyte, użyte), kto był w ekipie.
+
+
+Podpowiedzi
+
+ * Dzielnicę wybieraj tak, jak w Optricie atu: rodu, którego nie widać na stanowisku, a który masz na ręce. Twoje karty dzielnicy nie mogą się zawalić.
+ * Asem kop w linie, o których nic nie wiecie. Średnie karty zostaw na linie, gdzie widzisz już swój ród niżej.
+ * Sondaż kosztuje dużo: używaj go, gdy jedna zakryta karta rozstrzyga, czy wykop ma sens.
+ * Halicka ze Lang to ekipa na wiedzę, Hamid z Brandtem na ratowanie złych tygodni. W burzy Brandt pomaga mało: wydma zatrzymuje wykop, zanim dojdzie do murów.
+ * Pamiątki najbardziej przydają się w sezonach 6 i 7.
+
+
+Skąd te liczby (sim/wyrocznia.js; gracz liczy szanse dokładnie, więc człowiek zagra słabiej; pamiątki pominięte)
+
+ * Wygrane sezony, średnio po parach specjalistów: 1: 90%, 2: 78%, 3: 71%, 4: 73%, 5: 69%, 6: 63%, 7: 55%. Tygodni w sezonie 5-6.
+ * Różnice między parami: w sezonie 7 od 48% (Halicka z Hamidem) do 64% (Lang z Brandtem); w burzy od 63% (Hamid z Lang) do 83% (Halicka z Lang).
+ * Sama Optrita (bez ekipy, monet i oka) na progu 31 do 14: 57%. Monety dokładają ok. 20 punktów, każdy specjalista sam 15-20 (Halicka 72%, Brandt 73%, Lang 77%, Hamid 78%). Przekład o dwie rangi zamiast jednej był za mocny.
+ * Gracz z rolloutami gra tu podobnie: sezon 1 ok. 85%, sezon 7 ok. 55%.
