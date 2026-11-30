@@ -63,7 +63,7 @@ def items():
     for x in Z.G:
         def g(w, x=x):
             t, kat, k, meta, pod, h = Z.page_parts(x)
-            m = '<div class="meta">%s%s</div>' % (esc(meta), ('<br><span class="pod">%s</span>' % esc(pod)) if pod else '')
+            m = '<div class="meta">%s%s</div>' % (esc(meta), ('<br>' + pod) if pod else '')
             return sec(t, hdr(esc(t), kat, k), h, w, meta=m)
         L.append((x['t'], x['kat'], g))
     def al(w):

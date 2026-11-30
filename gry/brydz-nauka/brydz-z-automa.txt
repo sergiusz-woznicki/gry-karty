@@ -1,5 +1,5 @@
 Brydż z automą
-1 os, talia znaczona (kolor na koszulce, kropka od 9). Seria 4 rozdań, ok. 40 min. Seria "brydż-nauka": prawdziwa rozgrywka, obrona i zapis brydża; licytację zastępuje bilans punktów.
+1 os, talia znaczona (kolor na koszulce, kropka od 9). Jeden rober (średnio 6-7 rozdań), ok. godziny. Seria "brydż-nauka": prawdziwa rozgrywka, obrona i zapis brydża; licytację zastępuje bilans punktów.
 
 W skrócie: rozdajesz cztery ręce. Twoje punkty i kropki partnera mówią, kto gra i jaki kontrakt (bilans jak w podręczniku). Potem zwykły brydż: rozgrywasz z dziadkiem albo bronisz, a przeciwnicy (i partner w obronie) grają jako automa według koszulek. Zapis prawdziwy.
 
@@ -42,7 +42,7 @@ Kontrakt (bilans)
 
 Miano: z koszulek rozgrywającego i dziadka (ile kart w kolorze mają razem).
  * 8+ kart w kierach albo pikach: ten kolor (oba: dłuższy; remis: piki).
- * Inaczej, jeśli obie ręce mają w każdym kolorze co najmniej 2 karty [SW: razem ("w sumie") czy osobno ("każdy")?]: BA.
+ * Inaczej, jeśli każda z dwóch rąk osobno ma w każdym kolorze co najmniej 2 karty (żadna nie ma singla ani renonsu): BA.
  * Inaczej 8+ w treflach albo karach: ten kolor (oba: dłuższy; remis: kara).
  * Inaczej BA.
 
@@ -110,19 +110,17 @@ Automa rozgrywająca (E, gdy grają oni; dziadek W odkryty, z niego automa gra d
 
 
 
-Zapis (prawdziwy, każde rozdanie osobno)
+Zapis (robrowy)
 
-Założenia: rozdanie 1 nikt, 2 wy, 3 oni, 4 obie strony.
+Kartka: My / Oni, kreska pozioma.
+ * Pod kreską tylko kontrakt wykonany, za każdą lewę ponad 6 do wysokości kontraktu: trefl, karo 20; kier, pik 30; BA pierwsza 40, następne 30.
+ * 100 pod kreską (od razu albo na raty): partia. Podkreśl; obie strony zbierają pod kreską od zera. Druga partia kończy robra.
+ * Nad kreską: nadróbki (jak lewa w mianie, BA 30); wpadka: przeciwnicy dostają 50 za każdą brakującą lewę, gdy grający są przed partią, 100 po partii; szlemik 500 / po partii 750, szlem 1000 / 1500; rober 700, gdy przeciwnicy nie mają partii, inaczej 500.
+ * Bez premii za honory.
+Jassem (cz. 1, lekcja 8) upraszcza: 200 za każdą partię i 500 za robra. Tu zapis standardowy, jak w przepisach.
 
-Kontrakt wykonany:
- * Za każdą lewę ponad 6 do wysokości kontraktu: trefl, karo 20; kier, pik 30; BA pierwsza 40, następne 30.
- * Premia: suma z punktu wyżej poniżej 100: 50 (częściówka). 100 i więcej (dograna): 300, przed partią; 500 po partii.
- * Szlemik: dodatkowo 500 / po partii 750. Szlem: 1000 / 1500.
- * Nadróbki: jak za lewę w tym mianie (BA 30).
-Wpadka: przeciwnicy dostają 50 za każdą brakującą lewę, po partii 100.
-
-Wynik serii: wasze zapisy minus ich. Plus: wygrana. 300+: dobra seria. 700+: świetna.
-Jedna seria to w dużej mierze karty; patrz na sumę z kilku.
+Wynik: wszystkie zapisy wasze minus ich. Plus: wygrany rober. 1000+: świetny.
+Jeden rober to w dużej mierze karty; patrz na kilka.
 
 
 
@@ -134,8 +132,8 @@ Skąd te liczby (sim/brydz-automa.js, brydz-nauka.js, kontrakt-test.js)
 
  * Mocny = komputer, który rozgrywa 4 lewy prostymi zasadami, a potem w otwarte karty; prosty = proste zasady przez całą grę. W obronie mocny gra podręcznikowo (druga ręka nisko, trzecia wysoko, honor na honor), prosty jak automa bez kropek. To nie ludzie: liczby orientacyjne.
  * Kto gra: po równo (wy 50%, oni 50%, nowe rozdanie 8%). Kontrakt z kropek zgadza się z bilansem przy odkrytym partnerze w 72% (częściówka / dograna / szlem).
- * Wasze kontrakty wykonane, mocny / prosty: częściówki 82-94% / 78-86%, dograne 71-85% / 56-72%.
- * Ich kontrakty obalone, mocny / prosty: częściówki 39% / 28%, dograne 48% / 35%.
- * Seria (2400 rozdań): mocny średnio +256, plus w 69% serii, 300+ w 47%, 700+ w 21%; prosty +48, 56%, 34%, 11%.
+ * Wasze kontrakty wykonane, mocny / prosty: częściówki 81-96% / 76-87%, dograne 78-85% / 51-67%.
+ * Ich kontrakty obalone, mocny / prosty: częściówki 38% / 24%, dograne 51% / 38%.
+ * Rober (8000 rozdań, ok. 1050 robrów, średnio 6,9 rozdania): mocny średnio +553, plus w 71% robrów, 1000+ w 42%; prosty +85, 52%, 18%.
  * Automa obrońca oddaje ok. 0,4 lewy na rozdanie więcej niż podręcznikowy obrońca, który zna swoje karty; obrońca z Bridge for One bez kropek oddawał 1,2 (tyle, co losowy). Automa rozgrywająca bierze ok. 1,4 lewy mniej niż mocny rozgrywający: gra jak początkujący.
  * Kropki pokazują wysokie karty, więc impasy są pewniejsze niż przy stole. Kropki tylko na figurach broniłyby tak samo (0,34 zamiast 0,39 lewy), a dawałyby lepszy szacunek partnera; przy kropkach od 9 tabela wyżej wystarcza.

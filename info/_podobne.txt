@@ -1,0 +1,95 @@
+PODOBNE SPOZA ROZDZIAŁU (wygenerowane: python pdf/src/zbior.py liczy je sam, ten plik to tylko zrzut do wglądu)
+
+Metoda (podobne_auto w zbior.py): wspólne mechaniki ze spisu, bez kodu wyznaczającego rozdział (Jaccard), plus 0,3 za wspólny tryb (K/S/C) i 0,2 za wspólną liczbę graczy. Tylko gry z co najmniej jedną wspólną mechaniką; do 3 najlepszych, nie więcej niż 0,3 poniżej najlepszego.
+Gdy żadna gra spoza rozdziału nie ma wspólnej mechaniki: ręczna lista POD w zbior.py (oznaczone "ręcznie").
+Stan 2026-11-30.
+
+
+PÓŁBRYDŻ
+ * Półbrydż: kompetytywny -> 500 (DZI LIC)
+ * Półbrydż: solo i koop -> 500 (DZI LIC), Skat (DZI LIC), MiniBridge (DZI)
+ * Półbrydż: talia znaczona -> 500 (LIC), Skat (LIC), Brydż na dwoje (LIC)
+ * Półbrydż: rozszerzenia -> Skat (LIC), 500 (LIC), Brydż na dwoje (LIC)
+ * Półbrydż: rozszerzenia (2) -> Russian Bank (ODK), Turnover Bridge (ODK)
+
+WOKÓŁ BRYDŻA
+ * MiniBridge -> Open Whist (DZI), Półbrydż: solo i koop (DZI), Półbrydż: kompetytywny (DZI)
+ * Brydż na dwoje -> Półbrydż: kompetytywny (DZI LIC), 500 (DZI LIC), Slim Tricks (DOB LIC)
+
+LEWOWE Z LICYTACJĄ
+ * 500 -> Półbrydż: kompetytywny (DZI LIC), Półbrydż: solo i koop (DZI LIC)
+ * Skat -> Tysiąc (DZI LIC OCZ), Półbrydż: kompetytywny (DZI LIC), Półbrydż: solo i koop (DZI LIC)
+ * Slim Tricks -> Brydż na dwoje (DOB LIC), Gin (DOB), Conquian (DOB)
+
+LEWOWE Z ZAPOWIEDZIĄ
+ * Ninety-Nine -> ręcznie: Półbrydż: rozszerzenia
+ * Oh Hell -> ręcznie: Półbrydż: kompetytywny, 358
+ * Spades -> ręcznie: 500
+ * Gongor Whist -> MiniBridge (DZI), Półbrydż: solo i koop (DZI), Open Whist (DZI)
+
+LEWOWE Z NARZUCONYM CELEM
+ * The Crew -> 8 Zamków (CEL), The Emissary (CEL)
+ * Kierki -> Schnapsen i 66 (OCZ), Tysiąc (OCZ), Skat oficerski (OCZ)
+ * 358 -> Półbrydż: kompetytywny (DZI), 500 (DZI), MiniBridge (DZI)
+ * Lonely Hearts -> Optrita: Lines (SIA), Gridcannon (SIA), The Emissary (CEL)
+
+LEWOWE Z MELDUNKAMI
+ * Tysiąc -> Skat (DZI LIC OCZ), Półbrydż: kompetytywny (DZI LIC), 500 (DZI LIC)
+ * Schnapsen i 66 -> Gin (DOB), Conquian (DOB), Kierki (OCZ)
+
+INNE LEWOWE
+ * German Whist -> Mahjong karciany (DOB), Gin (DOB), Conquian (DOB)
+ * Open Whist -> MiniBridge (DZI), Półbrydż: rozszerzenia (2) (ODK), Pasjanse otwarte (ODK)
+ * Turnover Bridge -> Półbrydż: rozszerzenia (2) (ODK), Pasjanse otwarte (ODK), Russian Bank (ODK)
+ * Skat oficerski -> Półbrydż: rozszerzenia (2) (ODK), Pasjanse otwarte (ODK), Russian Bank (ODK)
+ * Cross Purposes -> ręcznie: Półbrydż: rozszerzenia
+ * Optrita: Lines -> Gridcannon (SIA), Lonely Hearts (SIA)
+
+UKŁADOWE
+ * Machiavelli -> German Whist (DOB), Machiavelli + lewy (PRZ)
+ * Remik z rynkiem -> Pogranicze (RYN), Trzy rzędy (RYN), Zaciąg (RYN)
+ * Gin -> German Whist (DOB)
+ * Conquian -> German Whist (DOB)
+ * Kanasta -> German Whist (DOB), Brydż na dwoje (DOB), Slim Tricks (DOB)
+ * Mahjong karciany -> German Whist (DOB)
+
+UKŁADOWE Z LEWAMI
+ * Machiavelli + lewy -> Machiavelli (PRZ)
+
+WSPINACZKOWE
+ * Big Two -> Trzy rzędy (POK), Front (POK)
+ * Haggis -> ręcznie: Machiavelli, Trzy rzędy
+ * Tichu -> Cuttle (MOC), Trzy rzędy (POK)
+ * Skitgubbe -> The Emissary (LEW), 8 Zamków (LEW)
+
+KLIMATYCZNE
+ * 8 Zamków -> The Crew (CEL), Półbrydż: solo i koop (DZI), 358 (CEL DZI)
+ * The Emissary -> Lonely Hearts (CEL), The Crew (CEL), Skitgubbe (LEW)
+ * Regicide -> ręcznie: Cztery stosy, The Crew
+ * Mgła -> GOPS (BLF), Slim Tricks (BLF), Półbrydż: rozszerzenia (CIE)
+ * Rozkaz -> ręcznie: Cuttle
+ * Duel 52 -> GOPS (BLF), Slim Tricks (BLF)
+ * Zaciąg -> Remik z rynkiem (RYN), Kanasta (RYN), Trzy rzędy (RYN)
+ * Pogranicze -> Remik z rynkiem (RYN), Kanasta (RYN), Trzy rzędy (RYN)
+ * Front -> Big Two (POK), Trzy rzędy (POK)
+ * Card Capture -> Remik z rynkiem (RYN), Kanasta (RYN), Trzy rzędy (RYN)
+ * Peasant's Revolt -> Sąsiedzi (SIL TAB), Łańcuch (SIL TAB), Cuttle (TAB)
+ * Gridcannon -> Optrita: Lines (SIA)
+ * Area 52 -> ręcznie: Kasyno i Scopa
+ * Scoundrel -> ręcznie: Pasjanse otwarte
+
+PASJANSE
+ * Pasjanse otwarte -> Turnover Bridge (ODK)
+ * Cztery stosy -> ręcznie: The Crew
+ * Russian Bank -> Półbrydż: rozszerzenia (2) (ODK), Turnover Bridge (ODK)
+ * Mahjong pasjans -> Turnover Bridge (ODK)
+
+POZOSTAŁE
+ * Kasyno i Scopa -> ręcznie: Card Capture, Area 52
+ * Kamienice -> ręcznie: GOPS
+ * Patroni -> ręcznie: Front
+ * Trzy rzędy -> Półbrydż: rozszerzenia (2) (ODK), Remik z rynkiem (RYN), Big Two (POK)
+ * GOPS -> Duel 52 (BLF), Slim Tricks (BLF), Mgła (BLF)
+ * Cuttle -> Tichu (MOC)
+ * Sąsiedzi -> Peasant's Revolt (SIL TAB)
+ * Łańcuch -> Peasant's Revolt (SIL TAB)

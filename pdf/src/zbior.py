@@ -120,18 +120,20 @@ def miara(n, krotko=False):
     l, z, st = MIARY[n]; m = miod(n)
     return ('%d·%d·%d %+d' % (l, z, st, m)) if krotko else 'los %d · zasady %d · strategia %d · miód %+d' % (l, z, st, m)
 
-# mocne powiazania poza rodzina (Podobne)
-POD = {'Półbrydż: solo i koop': ['tt-zamki', 'tt-spades', 'tt-minibridge'], 'tt-polbrydz': ['tt-honeymoon-bridge', 'tt-500', 'tt-zamki'], 'tt-polbrydz-ext': ['inne-gops', 'tt-cross-purposes'],
-       'tt-minibridge': ['tt-polbrydz'], 'tt-honeymoon-bridge': ['tt-polbrydz', 'tt-german-whist', 'tt-open-whist'],
-       'tt-500': ['tt-polbrydz', 'tt-spades'], 'tt-skat': ['tt-tysiac', 'tt-skat-oficerski'], 'tt-slim-tricks': ['tt-polbrydz-ext'],
-       'tt-ninety-nine': ['tt-polbrydz-ext'], 'tt-spades': ['tt-500'], 'tt-solo-lewowe': ['tt-the-emissary', 'tt-lonely-hearts'],
-       'tt-crew': ['tt-zamki', 'tt-the-emissary'], 'tt-358': ['tt-tysiac', 'tt-500'], 'tt-tysiac': ['tt-skat', 'tt-358'], 'tt-schnapsen': ['tt-german-whist'],
-       'tt-german-whist': ['tt-honeymoon-bridge', 'tt-schnapsen'], 'tt-open-whist': ['tt-honeymoon-bridge'],
-       'tt-skat-oficerski': ['tt-skat'], 'tt-cross-purposes': ['tt-polbrydz-ext'], 'tt-optrita': ['tt-lonely-hearts'], 'tt-lonely-hearts': ['tt-optrita', 'tt-solo-lewowe'],
-       'uk-machiavelli': ['mix-machiavelli-lewy'], 'uk-remik-rynek': ['inne-zaciag'], 'mix-machiavelli-lewy': ['uk-machiavelli'],
-       'mix-skitgubbe': ['tt-german-whist'], 'tt-zamki': ['tt-polbrydz', 'tt-crew'], 'tt-the-emissary': ['tt-solo-lewowe', 'tt-crew'],
-       'inne-duel-52': ['inne-cuttle'], 'inne-zaciag': ['uk-remik-rynek', 'inne-lancuch'], 'solo-gridcannon': ['solo-pasjanse-otwarte'], 'solo-pasjanse-otwarte': ['solo-gridcannon', 'solo-mahjong-pasjans'], 'solo-cztery-stosy': ['tt-crew'], 'inne-kamienice': ['inne-gops'], 'inne-patroni': ['inne-front'], 'inne-trzy-rzedy': ['inne-front', 'wsp-big-two'], 'solo-mahjong-pasjans': ['solo-pasjanse-otwarte', 'uk-mahjong'], 'uk-mahjong': ['uk-gin', 'uk-remik-rynek', 'solo-mahjong-pasjans'],
-       'inne-gops': ['tt-polbrydz-ext'], 'inne-cuttle': ['inne-duel-52'], 'inne-lancuch': ['inne-zaciag'], 'inne-pogranicze': ['inne-zaciag', 'inne-mgla', 'inne-rozkaz'], 'inne-front': ['wsp-big-two', 'inne-duel-52'], 'wsp-big-two': ['inne-front']}
+# Podobne liczy podobne_auto (wspolne mechaniki); ta lista tylko dla gier bez wspolnej mechaniki poza rozdzialem. Zrzut: info/_podobne.txt
+POD = {'tt-ninety-nine': ['tt-polbrydz-ext'],
+       'tt-oh-hell': ['tt-polbrydz', 'tt-358'],
+       'tt-spades': ['tt-500'],
+       'tt-cross-purposes': ['tt-polbrydz-ext'],
+       'wsp-haggis': ['uk-machiavelli', 'inne-trzy-rzedy'],
+       'tt-regicide': ['solo-cztery-stosy', 'tt-crew'],
+       'inne-rozkaz': ['inne-cuttle'],
+       'solo-area-52': ['mix-kasyno-scopa'],
+       'solo-scoundrel': ['solo-pasjanse-otwarte'],
+       'solo-cztery-stosy': ['tt-crew'],
+       'mix-kasyno-scopa': ['solo-card-capture', 'solo-area-52'],
+       'inne-kamienice': ['inne-gops'],
+       'inne-patroni': ['inne-front']}
 # nazwy w tekscie -> plik (odnosnik do strony)
 ALIAS = [(r'[Pp]ółbrydż(?:a|u|em)?', 'tt-polbrydz'), (r'MiniBridge', 'tt-minibridge'), (r'Open (?:Whist|Bridge)', 'tt-open-whist'), (r'German Whist', 'tt-german-whist'),
          (r'The Crew', 'tt-crew'), (r'The Emissary', 'tt-the-emissary'), (r'8 Zamków', 'tt-zamki'), (r'Machiavelli(?! \+)', 'uk-machiavelli'),
@@ -229,18 +231,64 @@ def links(t, x):
     return t
 
 
+def spec_map():
+    """info/_spec.txt: plik gry -> [(nazwa gry z kolekcji, wersja tematyczna, talia)]"""
+    m = {}
+    for l in io.open(ROOT / 'info' / '_spec.txt', encoding='utf8'):
+        r = re.match(r'\s*\* ([a-z][\w +-]*?) \(([^)]*)\) -> (.+?) \[coop-klimat-(muminki|allin)-', l)
+        if not r or r[1].startswith('brak'): continue
+        for f in r[1].split(' + '):
+            m.setdefault(f, []).append((r[2].split(',')[0].split(' (')[0], r[3], 'Muminki' if r[4] == 'muminki' else 'All In'))
+    return m
+SPEC = spec_map()
+
+
+def _core():
+    """mechanika wyznaczajaca rozdzial (najczestsza w rodzinie): poza rozdzialem nic nie mowi"""
+    from collections import Counter
+    c = {}
+    for x in G: c.setdefault(x['kat'], Counter()).update(x['me'])
+    return {k: v.most_common(1)[0][0] for k, v in c.items()}
+
+
+def podobne_auto(x, n=3):
+    """strony z innych rozdzialow: wspolne mechaniki (bez kodu rozdzialu, Jaccard) + tryb + liczba graczy.
+    Tylko gdy jest choc jedna wspolna mechanika; bierze do n najlepszych, nie wiecej niz 0.3 ponizej najlepszego.
+    Pusto: decyduje reczna lista POD (uzasadnienia: info/_podobne.txt)."""
+    core = _core()
+    me = lambda y: set(y['me']) - {core[y['kat']]}
+    tr = lambda y: set(t.rstrip('*') for t in y['tr'])
+    A = me(x); out = []
+    for y in G:
+        if y['kat'] == x['kat'] or y['t'] == x['t']: continue
+        B = me(y); j = len(A & B) / max(1, len(A | B))
+        if not j: continue
+        sc = j + 0.3 * len(tr(x) & tr(y)) / len(tr(x) | tr(y)) + 0.2 * bool(rng(x['os']) & rng(y['os']))
+        out.append((sc, -y['s'], y))
+    out.sort(key=lambda t: t[:2], reverse=True)
+    return [y for sc, _, y in out[:n] if sc >= out[0][0] - 0.3]
+
+
 def podobne(x):
-    ps = POD.get(x['t'], POD.get(x['f']) if x['t'] in ('Półbrydż: kompetytywny', 'Półbrydż: rozszerzenia') or not x['f'].startswith('tt-polbrydz') else None)
-    if not ps: return ''
-    fam = [k for k in KAT if k[0] == x['kat']][0][1].lower()
-    ref = ', '.join('%s s. %d' % (next(y['t'] for y in G if y['f'] == f), page_of(f)) for f in ps if page_of(f) != x['s'])
-    return 'Podobne: cały rozdział (%s), a poza nim %s.' % (fam, ref)
+    """linijka pod opisem: podobne spoza rozdzialu + (mniejsza czcionka) wersja tematyczna"""
+    ys = podobne_auto(x)
+    if not ys:
+        ps = POD.get(x['t'], POD.get(x['f']) if x['t'] in ('Półbrydż: kompetytywny', 'Półbrydż: rozszerzenia') or not x['f'].startswith('tt-polbrydz') else None) or []
+        ys = [next(y for y in G if y['s'] == page_of(f)) for f in ps if page_of(f) != x['s']]
+    out = []
+    if ys: out.append('Podobne spoza rozdziału: %s.' % ', '.join('%s s. %d' % (y['t'], y['s']) for y in ys))
+    sp = SPEC.get(x['f']) if not x['parts'] else None
+    if sp:
+        t = '; '.join(('%s: ' % n if not x['t'].startswith(n) else '') + '%s (%s)' % (v, d) for n, v, d in sp)
+        out.append('Wersja tematyczna (zbiór spec): %s.' % t)
+    return '<span class="pod">%s</span>' % esc(' '.join(out)) if out else ''
 
 
 def page_parts(x, parts=None, cls=''):
     meta, b = body_of(x, parts)
     b, st = split_stats(b)
-    meta = re.sub(r'\s*Wersja tematyczna \(Muminki[^\n]*?\.txt', '', meta)
+    meta = re.sub(r'\s*Wersja tematyczna[^\n]*?coop-klimat-[\w-]+\.txt\.?', '', meta)
+    b = re.sub(r'\n*Wersja tematyczna[^\n]*?coop-klimat-[\w-]+\.txt\.?\n', '\n', b)  # dopisek w tresci: jest w linijce pod opisem
     b = links(b, x); meta = links(meta, x)
     pod = podobne(x)
     kn = [k for k in KAT if k[0] == x['kat']][0]
@@ -250,7 +298,7 @@ def page_parts(x, parts=None, cls=''):
 def page_game(x):
     t, kat, k, meta, pod, h = page_parts(x)
     return '''<section class="page" id="p%d"><header><div class="t">%s</div><div class="kat">%s</div><div class="k">%s</div><div class="nr">%d</div></header>
-<div class="meta">%s%s</div><div class="fit" data-max="12.3" data-min="6.5" data-name="%s">%s</div></section>''' % (x['s'], esc(t), kat, k, x['s'], esc(meta), ('<br><span class="pod">%s</span>' % esc(pod)) if pod else '', esc(t), h)
+<div class="meta">%s%s</div><div class="fit" data-max="12.3" data-min="6.5" data-name="%s">%s</div></section>''' % (x['s'], esc(t), kat, k, x['s'], esc(meta), ('<br>' + pod) if pod else '', esc(t), h)
 
 
 COLS = '<colgroup><col style="width:25%"><col style="width:6%"><col style="width:7%"><col style="width:3%"><col style="width:8%"><col style="width:26%"><col style="width:9%"><col style="width:10%"><col style="width:6%"></colgroup>'
