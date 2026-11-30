@@ -13,7 +13,7 @@ OUT_M, IN_M = 7.0, 10.0  # margines zewnetrzny i wewnetrzny (przy grzbiecie)
 
 CSS = Z.CSS.replace('.page{width:210mm;height:296.8mm;padding:9mm 10mm 8mm 13mm;', '.page{width:%smm;height:%smm;padding:7mm %smm 9mm %smm;' % (W, H - .2, OUT_M, IN_M)) + '''
 @page{size:A4 landscape;margin:0}
-.page{page-break-after:auto}.page.w2{width:%smm;padding-left:%smm}.page.w2 .fit{column-gap:%smm}.page.w2 header,.page.w2 .meta{width:calc(50%% - %smm)}
+.page{page-break-after:auto}.page.w2{width:%smm;padding-left:%smm}.page.w2 .fit{column-gap:%smm}.page.w2 header,.page.w2 .meta{width:calc(50%% - %smm)}.page.w2 header.in{width:auto;break-inside:avoid}.page.w2 .fit .meta{width:auto}
 .page.one .fit{column-count:1}.page.w2 .fit.toc{column-count:2}.toc td{font-size:.95em}.slot.L .page.one{padding-left:%smm;padding-right:%smm}
 header .t{font-size:12pt}header .kat{font-size:7pt}header .k{font-size:7.5pt}header .nr{display:none}.meta{font-size:7.5pt}
 .sheet{width:297mm;height:209.9mm;display:flex;overflow:hidden;page-break-after:always;position:relative}
@@ -24,6 +24,9 @@ COLS5 = '<colgroup><col style="width:27%"><col style="width:7%"><col style="widt
 
 
 def sec(name, header, body, wide, cls='', maxf=12.3, minf=6.5, meta=''):
+    if wide and cls not in ('toc', 'idx', 'idx alfa'):  # rozkladowka: naglowek tylko nad lewa strona, prawa zaczyna sie od gory
+        return '<section class="page w2 %s"><div class="fit %s" data-max="%s" data-min="%s" data-name="%s"><header class="in">%s</header>%s%s</div></section>' % (
+            cls, cls, maxf, minf, esc(name), header, meta, body)
     return '<section class="page %s %s"><header>%s</header>%s<div class="fit %s" data-max="%s" data-min="%s" data-name="%s">%s</div></section>' % (
         'w2' if wide else 'one', cls, header, meta, cls, maxf, minf, esc(name), body)
 

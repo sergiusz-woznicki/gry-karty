@@ -105,9 +105,28 @@ document.fonts.ready.then(function(){
 </script>"""
 
 
+# test ucietej tresci: kazdy kawalek tekstu i kazdy obrazek musi lezec wewnatrz wszystkich przodkow, ktore przycinaja (overflow != visible)
+CLIP_JS = """<script>
+document.fonts.ready.then(function(){setTimeout(function(){
+ var out=[],seen={};
+ // okienka imposition (.slot, .sl, .sheet, .in, .noclip) zaslaniaja z zalozenia, nie licza sie
+ function clips(el){var r=[];for(var a=el.parentElement;a&&a!==document.body;a=a.parentElement){if(a.matches('.slot,.sl,.sheet,.in,.noclip'))continue;var cs=getComputedStyle(a);if(cs.overflow!=='visible'||cs.overflowX!=='visible'||cs.overflowY!=='visible')r.push(a)}return r}
+ function where(el){var pg=el.closest('.page,.sheet,section');var id=pg?(pg.id||pg.className):'?';var i=pg?Array.prototype.indexOf.call(document.querySelectorAll('.page'),pg):-1;return id+'#'+(i+1)}
+ // UCIETE: wiersz albo jego polowa poza przycinajacym pudelkiem; BRZEG: wystaje tylko kawalek (np. wysokie litery ozdobnej czcionki)
+ function test(el,rects,what){var cl=clips(el);for(var k=0;k<rects.length;k++){var b=rects[k];if(b.width<0.5||b.height<0.5)continue;for(var j=0;j<cl.length;j++){var c=cl[j].getBoundingClientRect();
+   var o=Math.max(b.bottom-c.bottom,b.right-c.right,c.top-b.top,c.left-b.left);
+   if(o>1.5){var kind=o>Math.min(b.height,b.width)*0.4?'UCIETE':'BRZEG';var key=kind+' '+where(el)+' '+o.toFixed(0)+'px|'+what.slice(0,40);var k2=kind+where(el)+what.slice(0,40);if(!seen[k2]){seen[k2]=1;out.push(key)}return}}}}
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);var n;
+ while(n=w.nextNode()){var t=n.textContent.trim();if(!t)continue;var pe=n.parentElement;if(!pe||pe.closest('svg,script,style,#rep,#clip'))continue;if(getComputedStyle(pe).visibility==='hidden')continue;var r=document.createRange();r.selectNodeContents(n);test(pe,r.getClientRects(),t)}
+ document.querySelectorAll('img').forEach(function(im){test(im,[im.getBoundingClientRect()],'[img] '+(im.alt||im.src.slice(-30)))});
+ var p=document.createElement('pre');p.id='clip';p.style.display='none';p.textContent=out.join(' ;; ');document.body.appendChild(p);
+},0)});
+</script>"""
+
+
 def render(html_text, pdf_name, show=True):
     src = OUT / 'src' / (pdf_name + '.html')
-    io.open(src, 'w', encoding='utf8').write(html_text)
+    io.open(src, 'w', encoding='utf8').write(html_text.replace('</body>', CLIP_JS + '</body>') if '</body>' in html_text else html_text + CLIP_JS)
     url = src.as_uri()
     prof = tempfile.mkdtemp()
     base = [CHROME, '--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + prof, '--virtual-time-budget=20000']
@@ -118,12 +137,21 @@ def render(html_text, pdf_name, show=True):
         for x in html.unescape(m[1]).split(';'):
             k, _, v = x.rpartition('=')
             rep[k] = v
+    m = re.search(r'id="clip"[^>]*>([^<]*)<', dom)
+    clip = [x for x in html.unescape(m[1]).split(' ;; ') if x] if m else ['(test ucietej tresci sie nie wykonal)']
     pdf = OUT / (pdf_name + '.pdf')
     subprocess.run(base + ['--no-pdf-header-footer', '--print-to-pdf=' + str(pdf), url], capture_output=True)
     if show:
         print(pdf, os.path.getsize(pdf) // 1024, 'kB')
         for k, v in sorted(rep.items(), key=lambda t: float(t[1].rstrip('!')))[:14]:
             print('  ', v, k)
+    # BRZEG = 2-3 px nad kolumna u naglowkow wysoka czcionka; sprawdzone na podgladzie: litery i ogonki cale, wiec tylko liczba
+    hard = [x for x in clip if not x.startswith('BRZEG')]
+    if 'probe' not in pdf_name:  # w probie ksiazki strony za dlugie z zalozenia
+        print('   test ucietej tresci (%s): %s, brzegow %d' % (pdf_name, 'UCIETYCH %d' % len(hard) if hard else 'nic nie uciete', len(clip) - len(hard)))
+        for x in hard[:40]:
+            try: print('     ', x)
+            except UnicodeEncodeError: print('     ', x.encode('ascii', 'replace').decode())
     return rep
 
 

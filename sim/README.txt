@@ -10,6 +10,8 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  ext.js      dziadek, drabina, tajny kontrakt (przetarg, dwie tajemnice), drabina w ciemno
  drabsolo.js drabina przeciw automie
  zamki.js    8 Zamków; wizyty z The Emissary (solo, koop)
+ zamki2.js   8 Zamków ze wszystkimi mocami osobno (node zamki2.js M solo|koop2|koop3 tpoz; ZWALL=1 zwiad widzi wszystko)
+ emissary.js The Emissary, cała gra z doradcami i mocami władców (node emissary.js N solo|koop2 '{"miss":1}')
  whist.js    German Whist solo, Open Whist solo/koop
  machi.js    Machiavelli solo/koop (solver przebudów)
  reszta.js   Ninety-Nine, Spades, MiniBridge, draft, połówki

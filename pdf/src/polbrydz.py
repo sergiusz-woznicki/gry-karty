@@ -37,7 +37,7 @@ def onepage(n, h, mx):
 P8 = {1: onepage('okładka', front, 13), 8: onepage('automa', back, 10)}
 for k in range(6): P8[k + 2] = flowpage(k)
 def row(l, r, rot): return '<div class="half%s">%s%s</div>' % (' rot' if rot else '', P8[l], P8[r])
-h8 = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>%s</style></head><body><section class="page">%s%s</section><section class="page">%s%s</section>%s</body></html>' % (
+h8 = '<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>%s</style></head><body><section class="page noclip">%s%s</section><section class="page noclip">%s%s</section>%s</body></html>' % (
     CSS8, row(4, 5, 1), row(8, 1, 0), row(6, 3, 1), row(2, 7, 0), FIT_JS)
 if __name__ == '__main__':
     render(h8, 'polbrydz-a4-ksiazka')

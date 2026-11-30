@@ -75,7 +75,7 @@ function run(M, mode, moce) {
       }
       const st = mkSt(cfg, H, tops, rest, s, K); st.dead = dead; st.turn = cfg.seats.map((x, i) => x === 'H' ? i : -1).filter(i => i >= 0)[wodz];
       // Zwiad: po rozdaniu stosu podejrzyj druga karte w kazdej kolumnie (gdy szturm niepewny albo ostatni)
-      if (on.z && tok.z > 0 && ((pOk > .2 && pOk < .8) || Z.length <= 2)) { st.known = new Set(st.cols[st.sharedCols[0]].filter(c => c.length > 1).map(c => c[1])); tok.z--; use.z++; }
+      if (on.z && tok.z > 0 && ((pOk > .2 && pOk < .8) || Z.length <= 2)) { st.known = new Set(process.env.ZWALL ? st.cols[st.sharedCols[0]].flat() : st.cols[st.sharedCols[0]].filter(c => c.length > 1).map(c => c[1])); tok.z--; use.z++; }
       const util = z => z.tricks[0] === K ? 1.25 : z.tricks[0] >= K ? 1 : 0; let bribe = on.p && tok.p > 0;
       const hum = cfg.seats.map((x, i) => x === 'H' ? i : -1).filter(i => i >= 0);
       while (st.done < st.T) {

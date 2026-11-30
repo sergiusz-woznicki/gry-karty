@@ -54,11 +54,12 @@ Inne tryby
  * Kompetytywnie 2 os: po prostu półbrydż.
 
 
-Skąd te liczby (sim/zamki.js; gracz mocny / słaby)
+Skąd te liczby (sim/zamki.js i zamki2.js; gracz mocny / słaby)
 
  * Solo: 5+ zamków 74 / 33%, 6+ 50 / 14%, 7+ 20 / 9%.
  * Koop 2 os: 74 / 54, 55 / 26, 25 / 8.
  * Koop 3 os: 6+ 71 / 41, 7+ 47 / 14.
  * Według celu (solo, mocny): 3 - 88%, 4 - 87, 5 - 67, 6 - 30.
  * Gdyby trzeba było trafiać dokładnie: ok. 40% szturmów i mniej niż 4 zamki na partię, dlatego wystarcza "co najmniej", a na styk daje moc. Z celami 0-7 lew byłoby jeszcze gorzej.
- * Wszystkie moce liczone w symulacji jak Taran; Zwiad, Posłaniec i Przekupstwo są niesprawdzone.
+ * Wszystkie cztery moce osobno (sim/zamki2.js, gracz mocny): solo 5+ 71%, 6+ 41%, 7+ 14%; koop 2 os 78 / 50 / 21; koop 3 os 6+ 65, 7+ 33, 8 9. Liczby wyżej (słaby też) są z modelu, w którym każda moc działała jak Taran; z prawdziwymi mocami mocnemu wychodzi o 5-14 punktów mniej.
+ * Moce są drobne: każda przychodzi ok. 0,6 razy na partię. Bez żadnej mocy solo 6+ 34%, koop 2 os 42%, koop 3 os 7+ 25%. Najwięcej daje Taran (solo 6+ +4, koop 2 os +7), Przekupstwo i Posłaniec po 1-3, Zwiad prawie nic (nawet gdyby odkrywał wszystkie karty automy: +0,1 zamku).

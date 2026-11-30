@@ -256,8 +256,8 @@ CSS5 = CSS.replace('@page{size:A4;margin:0}', '@page{size:A5;margin:0}') + '''
 .page{width:148.5mm;height:209.8mm;padding:6mm 7mm 4.5mm}header,.big{height:25mm;border-radius:3.5mm}.tt{left:4mm;top:3mm;padding:0 3.5mm 1mm;border-radius:3mm}
 h1{font-size:22pt}.tt em{font-size:8.5pt}.chips{gap:1.4mm;margin:1.4mm 0 .7mm}.chips b{font-size:7.2pt;padding:.2mm 2mm;border-radius:2mm}.fit{column-gap:5mm}
 footer{font-size:6.5pt;margin-top:1mm}.src{font-size:6pt}.story header{height:16mm}.story h1{font-size:17pt}.story .tt{top:1.4mm}
-.cover .big{height:52mm}.cover h1{font-size:40pt}.cover .tt{left:7mm;top:6mm;padding:0 6mm 2mm}.cover .tt em{font-size:10.5pt}
-.cover table{font-size:8pt;margin-top:2mm}.cover td{padding:.5mm 1mm}.cover td:first-child a{font-size:12.5pt}.cover td small{font-size:7pt;margin-left:2mm}.cover tr.g th{font-size:6.8pt}.od{font-size:7.8pt;margin-top:2mm}
+.cover .big{height:40mm}.cover h1{font-size:36pt}.cover .tt{left:6mm;top:4mm;padding:0 6mm 2mm}.cover .tt em{font-size:10.5pt}
+.cover table{font-size:8pt;margin-top:2mm}.cover td{padding:.3mm 1mm}.cover td:first-child a{font-size:12.5pt}.cover td small{font-size:7pt;margin-left:2mm}.cover tr.g th{font-size:6.8pt}.od{font-size:7.8pt;margin-top:2mm}
 .rk b{font-size:12pt;min-width:40mm}.rp{font-size:7pt}.rl{height:3.6mm}.row{margin:0 0 1.4mm}.pam .rl{height:2.4mm}.pam .row{margin:0 0 .7mm;padding:.4mm 2mm .6mm}'''
 def doc(title, P, css=CSS): return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s%s</body></html>' % (title, css, chr(10).join(P), FIT_JS)
 def ksiazka(title, P, name):
