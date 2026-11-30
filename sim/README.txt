@@ -91,7 +91,7 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node crew.js misja 4 600 80 3,5,7                The Crew: 4 os, cele (też: fit, drony, dwie)
  node randki.js 600 7 HHOO X 0 '{"kamp":1,"hat":1,"bob":1}'                    Randki: od siódemek, ręce (H zakryta, O odkryta), z bilecikiem 1
  node zima.js 3000 2 '{"snow":6,"months":3}'      Słońce wraca
- node zielnik.js gra 200 2 3 20 '{"mi":1,"retry":2,"comp":1}'   Zielnik: graczy, widocznych kart ścieżki
+ node zielnik.js gra 200 2 3 20 '{"mi":1,"retry":2,"comp":1}'   Zielnik: graczy, widocznych kart ścieżki  opcja "off":"mkqj" wylacza towarzyszy (Mi, Muminek, Migotka, Tatus)
  node teatr.js 150 4 3 20                         Teatr: graczy, rekwizytów
  node bukiety.js 60 5 13 2 1                      Bukiety: ręka, limit, graczy
  node gabinet.js 3000 2 '{"seats":4,"kick":1,"candles":10}'   Gabinet snów

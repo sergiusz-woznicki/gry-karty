@@ -12,3 +12,12 @@ Decyzje (2026-11-29): talia z kropkami od 9; licytacja jako ścieżka z punktami
  * ZROBIONE: Licytacja pod zasłoną (5 rozdań, system z Jassema cz. 1, lekcje 12-13, 21-22; sprawdzone ze skanem), Zakłady o kolor (10 kombinacji, procenty dokładne), Wist pod zasłoną (5 zadań, średnia z rozkładów zgodnych z licytacją). Wszystko w pdf/brydz-nauka.pdf. Czeka na próbę.
  * Dalej (gdy próba wypadnie dobrze): kolejne rozdania licytacji (cz. 2 Jassema: trefl przygotowawczy, Stayman), rozgrywka pod zasłoną, końcówki z filtrem tematu.
 Brydż solo CUSTOM (gry/odrzucone) zostaje w odrzuconych.
+
+
+==============================================
+ZBIÓR GŁÓWNY: MOCE DO PODKRĘCENIA (2026-11-30)
+==============================================
+
+ * 8 Zamków (tt-zamki.txt, sim/zamki2.js): moce działają, ale mało dają i rzadko wchodzą (Taran najlepszy, Zwiad ≈ 0). Podkręcić i zróżnicować, potem sprawdzić, czy da się wyżej (8/8), i dopiero wtedy ustawić progi. Też: koop 3 os normalny 7 (33%) może za trudny.
+ * The Emissary (tt-the-emissary.txt, sim/emissary.js): moce władców dodają niewiele, ♥ (odrzuć atu) prawie nigdy się nie przydaje. Podkręcić i zróżnicować, potem progi (8/8 < 1%).
+ * Wzorzec: Zielnik Paszczaka (odpowiednik Emissary w spec), tam każdy towarzysz wyraźnie coś daje (patrz Skąd te liczby).
