@@ -1,73 +1,54 @@
-The Emissary (Wil Su, 2021)
-Solo, talia 52, 20-30 min. Lewowa z klimatem.
-Wg https://rulespal.com/the-emissary/rulebook. Tryb koop i kompetytywny: mój pomysł.
+The Emissary
+Koop 1-2 os, talia 54 (z jokerami), ok. 40 min. Lewowa z klimatem, osiem wizyt. Na podst. The Emissary i For Northwood! (Wil Su, 2021): osiem królestw, dokładna liczba debat, doradcy. Tu inaczej: kolejka widoczna naprzód, doradcy przychodzą po dwóch, dwie ręce. Sprawdzone symulatorem.
 Wersja tematyczna (Muminki): Zielnik Paszczaka, coop-klimat-muminki-zielnik.txt
 
-W skrócie: jesteś posłem. Odwiedzasz osiem królestw i w każdym musisz wygrać dokładnie tyle debat, ile wynosi jego numer. Jedno pudło kończy grę. Debata to lewa przeciw wierzchowi talii, doradcy (walety) to moce.
+W skrócie: jesteście posłami. Odwiedzacie osiem królestw i w każdym musicie wygrać dokładnie tyle debat, ile pokazuje karta królestwa. Debata to lewa przeciw władcy, doradcy to moce.
 
 
 Przygotowanie
 
- * 9 i 10: osiem królestw, zakryte w rzędzie, numery od lewej 1-8.
- * K i Q przetasuj i połóż po jednej odkrytej na każdym: to władcy. Kolor władcy = atu w jego królestwie.
- * Cztery J: doradcy, odkryte przed tobą.
- * A-8 (as = 1): 32 karty, przetasuj. To talia debat.
+ * Królestwa: dowolna dwójka, trójka i tak dalej do dziewiątki (osiem kart). Wyłóż odkryte w rzędzie. Liczba = ile debat wygrać, kolor = atu w tym królestwie. Kolory dowolne; po dwa z każdego daje grę równiejszą.
+ * Pozostałe karty 2-10 (28): talia debat.
+ * A, K, Q, J (16): doradcy, potasuj zakryte. Jokery odkryte obok.
+
+Wizyta (aż skończą się królestwa w rzędzie)
+
+ 1. Odkryj dwóch doradców, dołącz do wspólnych.
+ 2. Potasuj talię debat: po 9 kart na rękę, 9 w kolejkę władcy (rząd, pierwsze trzy odkryte, reszta zakryta), jedna zakryta do sakwy.
+ 3. Jeden z was (na zmianę) wybiera królestwo z rzędu. Przedtem drugi może raz powiedzieć "wyżej" albo "niżej" (wolałbym większą / mniejszą liczbę). Poza tym o kartach cisza.
+ 4. Debata: pierwsza karta kolejki to głos władcy. Odpowiadacie obaj, zaczynacie na zmianę, do koloru. Debata wasza, jeśli bije choć jedna karta (wyższa w kolorze albo atu na nie-atu). Potem odkryj kolejną kartę kolejki; widać zawsze trzy naprzód.
+ 5. Dziewięć debat. Wygranych dokładnie tyle, ile na królestwie: zdobyte. Inaczej przepada (odwróć).
+
+Doradcy (przed dowolną debatą, każdy raz, potem wypada; niewykorzystani zostają na następne wizyty)
+
+ * As, błazen: ta debata liczy się na odwrót, wygrana jako przegrana i odwrotnie.
+ * Król, kupiec: wymień jedną kartę z ręki z następną zakrytą kartą kolejki.
+ * Dama, szpieg: odkryj całą kolejkę.
+ * Walet, przemytnik: wymień jedną swoją kartę z tą w sakwie, w ciemno.
+
+ * Jokery: każdy raz na grę po nieudanej wizycie. Królestwo nie przepada, zostaje w rzędzie (będzie o wizytę więcej).
+
+Wynik (tyle królestw)
+
+ * 4 poseł, 5 ambasador (łatwy), 6 kanclerz (normalny), 7 mąż stanu, 8 legenda.
+
+Łatwiej: cała kolejka odkryta (wtedy dama pozwala podejrzeć sakwę). Najłatwiej: ręce odkryte.
+
+Solo: jedna ręka 9 kart, kolejka 9, w sakwie wierzchnia z reszty; reszta nie gra.
 
 
-Wizyta
+Podpowiedzi
 
- 1. Dobierz 8 kart. Obejrzyj i wybierz nieodwiedzone królestwo.
- 2. Debata: odkryj wierzch talii (mówi władca), odpowiedz kartą z ręki. Obowiązek koloru. Bierzesz lewę starszą kartą w kolorze albo atutem na nie-atu. Twoja karta z wygranej debaty idzie na stos wygranych, wszystko inne na odrzucone.
- 3. Grasz do wyczerpania ręki.
-
- * Wygranych debat dokładnie tyle, ile numer królestwa: władca jest twój (połóż pod doradcami).
- * Inaczej: koniec gry.
- * Po wizycie wszystko (wygrane, odrzucone, talia) przetasuj, doradców odkryj.
- * Talia się skończyła w trakcie: przetasuj odrzucone.
+ * Talia to 28 kart, a we dwoje w grze jest 27. Po liczeniu kolorów wiesz prawie wszystko o ręce partnera.
+ * We dwoje łatwo o dużo debat, trudno o mało: dwójkę i trójkę zostawcie na komplet doradców. Solo odwrotnie: dziewiątka najtrudniejsza.
+ * Błazen na sam koniec, gdy brakuje albo zbywa jednej.
+ * Kto odpowiada pierwszy, niech oszczędza; drugi widzi już, czy debata wygrana.
 
 
-Doradcy
+Skąd te liczby (sim/zielnik.js, ta sama talia i zasady; sim/emissary.js: oryginał)
 
-Między debatami (przed odkryciem karty władcy) wolno użyć dowolnych, każdego raz na wizytę: odwróć J.
-
- * ♥ Odrzuć z ręki wszystkie karty w kolorze atu.
- * ♣ Dobierz tyle kart, ile masz trefli.
- * ♠ Zamień władcę z władcą nieodwiedzonego królestwa (zmienia się atu tu i tam).
- * ♦ Dobierz 2, potem odrzuć 2.
-
- * Kier i trefl zmieniają liczbę debat, cel zostaje.
- * Zdobyty K lub Q: moc swojego koloru, ale raz na całą grę.
-
-
-Koniec
-
- * Wszystkie osiem: wygrana.
- * Wynik: zdobyte królestwa + niewykorzystane K i Q (maks. 16).
- * Łagodniej: wolno raz spudłować (królestwo przepada). Jeszcze łagodniej: dwa razy.
-
-
-Koop 2 os (pomysł, sprawdzony)
-
- * Każdy dobiera 8. Na każdą kartę władcy odpowiadają obaj, zaczynają na zmianę. Debata wygrana, jeśli bije choć jedna odpowiedź; liczy się jako jedna wygrana.
- * O kartach się nie rozmawia. Królestwo wybiera na zmianę jeden z was; drugi może raz powiedzieć "wyżej" albo "niżej".
- * Doradcy wspólni; działają na rękę tego, kto ich użył. Komu skończą się karty, ten nie odpowiada; wizyta trwa, aż obaj skończą.
- * Cele bez zmian, tylko odwrotnie trudne: we dwoje łatwo o dużo, trudno o mało. Zaczynajcie od 4-6, jedynkę zostawcie na czas, gdy macie już mocnych sojuszników.
- * Zasady łagodne (wolno raz spudłować) przyjmijcie za normalne.
-
-Kompetytywnie 2 os
-
- * Wspólny rząd, wizyty na zmianę. Trafienie: władca i królestwo twoje. Pudło: królestwo zostaje. Po 12 wizytach albo gdy wezmą wszystkie: wygrywa, kto ma więcej; remis rozstrzyga suma numerów.
-
-Podpowiedzi: środkowe numery są najłatwiejsze, skrajne odwiedzaj z sojusznikami w zapasie; cel 6-8 potrzebuje więcej niż 8 debat (trefl), cel 1-2 kiera przy długim atu; najpierw pozbywaj się kart niepewnych (4-6 w zwykłych kolorach), pewniaki w obie strony zostaw na koniec.
-
-
-Skąd te liczby (sim/zamki.js i sim/tryby.js, bez doradców, atu lepsze z dwóch; całe gry: sim/emissary.js)
-
- * Solo, trafienia celu 1-8: 37, 45, 51, 47, 40, 19, 3, 2%. Średnio 31%.
- * Koop 2 os: 4, 17, 33, 35, 39, 36, 28, 20%. Średnio 27%.
- * Gdyby grać po 4 karty i odpowiadać na zmianę: 17%, dlatego odpowiadają obaj.
- * Kompetytywnie (bez doradców): mocny z prostym 74%, równi 53:47; po 12 wizytach średnio 2-3 królestwa na gracza.
- * Cała gra z doradcami i mocami władców (sim/emissary.js; gracz liczy szanse, królestwo wybiera to, które w tej chwili najłatwiejsze). Solo: zdobytych królestw przed pierwszym pudłem średnio 2,6 (bez doradców 2,2); 4+ 21%, 6+ 8%, wszystkie osiem poniżej 1%. Raz wolno spudłować: 4+ 44%, 6+ 19%, 8 1%. Dwa razy: 4+ 63%, 6+ 21%.
- * Z doradcami trafienie jednego celu: 1-6 ok. 60-75%, 7 ok. 35-50%, 8 15-20% (bez doradców 1-4 ok. 50-60%, 6 27-42%, 8 prawie nigdy).
- * Doradcy na grę (solo, raz wolno spudłować): ♦ 4, ♠ 4, ♣ 3, ♥ 2. Moce władców: razem ok. 2 na grę, ♥ prawie nigdy; dodają mniej niż sami doradcy.
- * Koop 2 os z doradcami: przed pierwszym pudłem średnio 1,4; raz wolno spudłować: 4+ 18%, 6+ 4%; dwa razy: 4+ 28%, 6+ 8%. Trafienia: 1 - 20-25%, 2 - 40%, 3-7 ok. 50%, 8 ok. 40%. We dwoje trudniej niż solo, stąd zasady łagodne jako normalne.
+ * Cała gra ze wszystkimi doradcami i jokerami, kolory królestw losowe, 2 os: 4+ 91%, 5+ 71, 6+ 47, 7+ 25, 8 9. Solo: 5+ 97, 6+ 74, 7+ 24, 8 3. Kolory po dwa (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣): 2 os 6+ 53, solo 6+ 83.
+ * Gracz słaby (decyzje prawie na ślepo): 2 os 6+ 20%, solo 54. Przewaga mocnego jak w 8 Zamkach, stąd miary 2·3·4.
+ * Bez jednego doradcy, 6+ (2 os / solo): bez błazna 24 / 52, bez kupca 37 / 70, bez szpiega 33 / 83, bez przemytnika 46 / 79. Bez żadnego 12 / 20.
+ * Kupiec: wymiana z kolejką (2 os 53%) daje nie mniej niż wymiana między graczami (49%), więc jedna zasada dla solo i koop.
+ * Oryginał (osiem kart, talia w ciemno, czterech doradców co wizytę, władcy jako moce raz na grę, pudło kończy grę): solo 6+ 8%, z jednym pudłem 19%; koop 2 os prawie nigdy. Nawet gdy pudło nie kończy gry: solo 6+ 22, koop 7. Stąd zmiany: doradcy się zbierają, błazen, jokery, widoczna kolejka.

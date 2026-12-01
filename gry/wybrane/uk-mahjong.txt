@@ -1,5 +1,5 @@
 MAHJONG KARCIANY
-2-4 os, dwie talie (104 karty), ok. 40 min. Też solo i koop 2-3 os. Układowa z porywaniem cudzych kart. Adaptacja własna, sprawdzona symulatorem, nie przy stole.
+2-4 os, dwie talie (104 karty), ok. 40 min. Też solo i koop 2-3 os. Układowa z porywaniem cudzych kart. Adaptacja własna, sprawdzona symulatorem.
 Wg zasad mahjonga (https://en.wikipedia.org/wiki/Mahjong); karty zamiast kości i liczenie wygranych zamiast punktacji: moje.
 
 W skrócie: każdy trzyma 13 kart i zbiera cztery układy i parę. Cudzą odrzuconą kartę wolno porwać poza kolejką. Od remika różni się tym, że nic nie leży na stole, póki czegoś nie porwiesz, nic się nie dokłada, a liczy się tylko, kto pierwszy skończy rękę.

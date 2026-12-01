@@ -1,5 +1,5 @@
 ZIELNIK PASZCZAKA
-Muminki, talia z roślinami. Koop 1-2 os, ok. 40 min. Lewowa. Na podst. The Emissary (tt-the-emissary.txt, Wil Su) i jego następcy For Northwood!; tu inne karty, ścieżka, towarzysze i dwie ręce.
+Muminki, talia z roślinami. Koop 1-2 os, ok. 40 min. Lewowa. Na podst. The Emissary (Wil Su) i jego następcy For Northwood!. Zasady jak w The Emissary ze zbioru głównego (tt-the-emissary.txt), tu z roślinami i postaciami z Doliny.
 
 W skrócie: Paszczak zbiera do zielnika osiem roślin. Na każdą wycieczkę bierzecie po dziewięć kart i musicie trafić dokładnie tyle lew, ile pokazuje roślina.
 
@@ -21,7 +21,7 @@ Wycieczka (aż skończą się rośliny w rzędzie)
 Towarzysze (przed dowolną lewą, każdy raz, potem wypada; niewykorzystani zostają na następne wycieczki)
 
  * Mała Mi (A) psoci: ta lewa liczy się na odwrót, wzięta jako oddana i odwrotnie.
- * Muminek (K) przyjaźni się: wymieniacie po jednej karcie, obaj naraz, zakryte.
+ * Muminek (K) przynosi coś ze ścieżki: wymień jedną kartę z ręki z następną zakrytą kartą ścieżki.
  * Panna Migotka (Q) ma lusterko, widać nawet za zakrętem: odkryj całą ścieżkę.
  * Tatuś (J) zdejmuje cylinder: wymień jedną swoją kartę z tą w kapeluszu, w ciemno.
 
@@ -33,7 +33,7 @@ Wynik (tyle roślin)
 
 Łatwiej: cała ścieżka odkryta (wtedy Q pozwala podejrzeć kapelusz). Najłatwiej: ręce też odkryte.
 
-Solo: 9 kart, ścieżka 9, reszta nie gra; w kapeluszu wierzchnia z reszty. Muminek: wymień jedną kartę z następną zakrytą na ścieżce.
+Solo: 9 kart, ścieżka 9, reszta nie gra; w kapeluszu wierzchnia z reszty.
 
 
 Podpowiedzi
@@ -47,7 +47,8 @@ Podpowiedzi
 Skąd te liczby (sim/zielnik.js)
 
  * Bez pomocy trafienia według celu 2-9, 2 os: 17, 27, 40, 38, 45, 30, 33, 12%. Z całą ścieżką: 12, 25, 43, 52, 63, 53, 27, 15. Widać tylko jedną kartę: średnio 24 zamiast 30%.
- * Cała gra ze wszystkimi towarzyszami i jokerami, 2 os: 4+ 91%, 5+ 78, 6+ 51, 7+ 22, 8 6. Solo (z Muminkiem i ścieżką): 5+ 100, 6+ 85, 7+ 30, 8 1.
+ * Cała gra ze wszystkimi towarzyszami i jokerami, 2 os: 4+ 93%, 5+ 77, 6+ 53, 7+ 21, 8 8. Solo: 5+ 100, 6+ 85, 7+ 30, 8 1.
+ * Muminek: wymiana ze ścieżką (2 os 53%) daje nie mniej niż wymiana między graczami (49%), więc jedna zasada dla solo i koop.
  * Bez jednego towarzysza, 6+ (2 os / solo): bez Mi 24 / 52, bez Muminka 38 / 70, bez Migotki 33 / 83, bez Tatusia 46 / 79. Bez żadnego 12 / 20.
  * Cała ścieżka odkryta: 2 os 6+ 69, 7+ 36, 8 13; solo nic to nie daje. Odkryte ręce (2 os): 6+ 96, 7+ 75, 8 39.
  * Z towarzyszy tylko Mała Mi: 5+ 59, 6+ 29. Wszyscy, ale bez jokerów: 5+ 40, 6+ 12.

@@ -1,5 +1,5 @@
 LATARNIE
-Muminki, obie talie. Koop 1-2 os (3 os z trzecią zwykłą talią), ok. 30 min za noc, kampania: siedem nocy. Budowanie talii. Na podst. Zaciągu (inne-zaciag.txt), klimat z "Tatusia i morza": Buki się nie pokonuje, tylko ogrzewa. Sprawdzone symulatorem, nie przy stole.
+Muminki, obie talie. Koop 1-2 os (3 os z trzecią zwykłą talią), ok. 30 min za noc, kampania: siedem nocy. Budowanie talii. Na podst. Zaciągu (inne-zaciag.txt), klimat z "Tatusia i morza": Buki się nie pokonuje, tylko ogrzewa. Sprawdzone symulatorem.
 
 W skrócie: Muminki zamieszkały na wyspie z latarnią morską, która nie świeci. Co noc z morza wychodzi Buka. Siada tam, gdzie świeci, a pod nią wszystko zamarza. Zbieracie na wyspie przyjaciół i zapasy, palicie latarnie i grzejecie się w domu. Wygrywacie noc, gdy dacie Buce tyle światła, że przestanie marznąć i zatańczy.
 

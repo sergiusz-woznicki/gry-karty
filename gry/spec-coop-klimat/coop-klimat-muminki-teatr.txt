@@ -1,5 +1,5 @@
 TEATR
-Muminki, talia z roślinami (i osiem kart z fioletowej). Koop 2-5 os, ok. 15 min za przedstawienie. Lewowa. Pomysł własny, sprawdzony symulatorem, nie przy stole. Na podst. The Crew (tt-crew.txt), ale z aktami.
+Muminki, talia z roślinami (i osiem kart z fioletowej). Koop 2-5 os, ok. 15 min za przedstawienie. Lewowa. Pomysł własny, sprawdzony symulatorem. Na podst. The Crew (tt-crew.txt), ale z aktami.
 
 W skrócie: woda zalała Dolinę, a Muminki gdzieś na wodzie znalazły teatr. Tatuś pisze sztukę. Rośliny to rekwizyty: każdy musi trafić do właściwej osoby i we właściwym akcie.
 

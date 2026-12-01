@@ -160,7 +160,7 @@ L. KLIMATYCZNE (klimat jest trzonem gry)
 ==============================================
 
  * 8 Zamków [tt-zamki]: 1-3 os, 52k, długa, S* C*. LEW CEL DZI MOC KAM. Okazje: Ż8S. Miary: 2·3·4 +3.
- * The Emissary [tt-the-emissary]: 1-2 os, 52k, średnia, S C* K*. LEW CEL MOC KAM. Okazje: ŻDS. Miary: 2·3·4 +3.
+ * The Emissary [tt-the-emissary]: 1-2 os, 54k, średnia, C* S*. LEW CEL MOC KAM. Okazje: ŻS. Miary: 2·3·4 +3.
  * Regicide [tt-regicide]: 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3.
  * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2.
  * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP MOC. Okazje: ND. Miary: 1·3·5 +6.
@@ -211,7 +211,7 @@ O. MUMINKI I ALL IN (osobne książeczki)
 Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
    Randki w Dolinie [coop-klimat-muminki-randki]: 1-4 os, 32k, szybka. Lewowa, dwie figury w jednej lewie. Nowa.
    Słońce wraca [coop-klimat-muminki-zima]: 1-3 os, 54k, średnia. Nie lewowa; ogniska rosnąco, zima porównuje. Luźno z Regicide [tt-regicide].
-   Zielnik Paszczaka [coop-klimat-muminki-zielnik]: 1-2 os, 54k, średnia. Lewowa, CEL dokładny, towarzysze. Z The Emissary [tt-the-emissary] (i For Northwood!, odrzuconego).
+   Zielnik Paszczaka [coop-klimat-muminki-zielnik]: 1-2 os, 54k, średnia. Lewowa, CEL dokładny, towarzysze. Te same zasady co The Emissary [tt-the-emissary] (zbiór główny, zwykła talia), w klimacie Muminków. Pierwotnie z The Emissary i For Northwood!.
    Teatr [coop-klimat-muminki-teatr]: 2-5 os, 40k + 8, szybka. Lewowa, zadania w aktach. Z The Crew [tt-crew].
    Bukiety Mamusi [coop-klimat-muminki-bukiety]: 1-3 os, 52k, średnia. Układowa, przebudowa stołu. Z Machiavelli [uk-machiavelli].
    Wyspy Tatusia [coop-klimat-muminki-wyspy]: 1-3 os, dwie talie, długa. Lewowa, CEL, kampania, automa. Z 8 Zamków [tt-zamki].

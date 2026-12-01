@@ -1,5 +1,5 @@
 FRONT
-2 os, talia 52, ok. 20 min. Też solo i koop 2 os przeciw talii. Pojedynek trzykartowymi układami pokerowymi o siedem flag. Pomysł własny na zwykłe karty, sprawdzony symulatorem, nie przy stole. W stronę Battle Line i Schotten Totten (Reiner Knizia).
+2 os, talia 52, ok. 20 min. Też solo i koop 2 os przeciw talii. Pojedynek trzykartowymi układami pokerowymi o siedem flag. Pomysł własny na zwykłe karty, sprawdzony symulatorem. W stronę Battle Line i Schotten Totten (Reiner Knizia).
 Wersja tematyczna (Muminki, koop 2 os, kampania): Noc świętojańska, coop-klimat-muminki-park.txt
 
 W skrócie: między wami siedem flag. Z każdej strony flagi dokładasz trzy karty, a lepszy układ ją bierze. Ręka jest mała, flag dużo: wiesz, czego ci brakuje, i widzisz, co już zeszło.

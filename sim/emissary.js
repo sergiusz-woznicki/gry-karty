@@ -1,5 +1,6 @@
 // The Emissary (tt-the-emissary.txt): cala gra z doradcami (J co wizyte) i zdobytymi wladcami (moc raz na gre).
 // node emissary.js N solo|koop2 [opcje JSON]  opcje: J (doradcy, 1), W (moce wladcow, 1), miss (ile pudel wolno, 0), th (prog uzycia J), thw (prog wladcy)
+// WV: 'visit' wladcy dzialaja co wizyte (oryginal: raz na gre); HF: 1 wladca ♥ = nastepna debata liczy sie odwrotnie
 // Gracz: karta z Monte Carlo (losowa kolejnosc talii, w koop i reka partnera), moce gdy szacowany zysk > prog.
 const E = require('./engine.js'); const { S, R } = E;
 const A = process.argv, MODE = A[3], O = { J: 1, W: 1, miss: 0, th: .03, thw: .1, N: 30, ...(A[4] ? JSON.parse(A[4]) : {}) };
@@ -16,6 +17,7 @@ function roll(hs, dk, t, k, w, tg) { hs = hs.map(x => x.slice()); let i = 0; whi
 // stan wizyty: H reki, D talia (kolejnosc nieznana graczowi), t atu, tg cel, w wygrane, k nr debaty
 function sampleView(st, me) { // to, co widzi gracz me: reszta talii w losowej kolejnosci, reka partnera losowa z nieznanych
   const unk = st.D.slice(); const hs = st.H.map(h => h.slice()); if (NP > 1) { const o = 1 - me; unk.push(...hs[o]); E.shuffle(unk); hs[o] = unk.splice(0, st.H[o].length); } else E.shuffle(unk); return [hs, unk]; }
+function pOKf(st, me, N) { let ok = 0; for (let i = 0; i < N; i++) { let [hs, dk] = sampleView(st, me); hs = hs.map(x => x.slice()); const l = dk.shift(); const won = deb(hs, l, st.t, st.k, st.tg - st.w > 0 ? 0 : 1); if (roll(hs, dk, st.t, st.k + 1, st.w + (won ? 0 : 1), st.tg) === st.tg) ok++; } return ok / N; }
 function pOK(st, me, N, mod) { let ok = 0; for (let i = 0; i < N; i++) { let [hs, dk] = sampleView(st, me); let t = st.t; if (mod) { const r = mod(hs, dk); if (!r) continue; t = r.t ?? t; } if (roll(hs, dk, t, st.k, st.w, st.tg) === st.tg) ok++; } return ok / N; }
 // moce: kolor 0 ♣ dobierz tyle, ile masz trefli; 1 ♦ dobierz 2, odrzuc 2; 2 ♥ odrzuc wszystkie atu; 3 ♠ zamiana wladcy z nieodwiedzonym krolestwem
 function disc2(h, t, need) { // odrzuc 2: przy duzej potrzebie najslabsze, przy malej najsilniejsze
@@ -46,36 +48,37 @@ function visit(H, D, t, tg, pow, st0) {
       if (best.src === 'J') pow.J[best.s] = false; else pow.W[best.s]--; USE[best.src + best.s] = (USE[best.src + best.s] || 0) + 1;
     }
     if (!st.D.length) break;
+    let inv = false; if (pow.F > 0) { const a = pOK(st, me, O.N * 2), b = pOKf(st, me, O.N * 2); if (b > a + .1) { inv = true; pow.F--; USE.F = (USE.F || 0) + 1; } }
     const l = st.D.shift(); let won = false;
     for (let i = 0; i < NP; i++) {
       const p = (st.k + i) % NP, h = st.H[p]; if (!h.length) continue; const L = lg(h, l); let c = L[0];
       if (L.length > 1) { const sc = L.map(() => 0);
-        for (let n = 0; n < O.N; n++) { const [hs, dk] = sampleView(st, p); L.forEach((x, j) => { const h3 = hs.map(y => y.slice()); h3[p].splice(h3[p].indexOf(x), 1); let ww = won || beats(x, l, st.t); for (let q = i + 1; q < NP; q++) { const pp = (st.k + q) % NP; if (!h3[pp].length) continue; const cc = pol(h3[pp], l, st.t, st.tg - st.w > 0, ww); h3[pp].splice(h3[pp].indexOf(cc), 1); ww = ww || beats(cc, l, st.t); } if (roll(h3, dk, st.t, st.k + 1, st.w + (ww ? 1 : 0), st.tg) === st.tg) sc[j]++; }); }
+        for (let n = 0; n < O.N; n++) { const [hs, dk] = sampleView(st, p); L.forEach((x, j) => { const h3 = hs.map(y => y.slice()); h3[p].splice(h3[p].indexOf(x), 1); let ww = won || beats(x, l, st.t); for (let q = i + 1; q < NP; q++) { const pp = (st.k + q) % NP; if (!h3[pp].length) continue; const cc = pol(h3[pp], l, st.t, inv ? st.tg - st.w <= 0 : st.tg - st.w > 0, ww); h3[pp].splice(h3[pp].indexOf(cc), 1); ww = ww || beats(cc, l, st.t); } if (roll(h3, dk, st.t, st.k + 1, st.w + ((inv ? !ww : ww) ? 1 : 0), st.tg) === st.tg) sc[j]++; }); }
         let b = 0; for (let j = 1; j < L.length; j++) if (sc[j] > sc[b]) b = j; c = L[b]; }
       h.splice(h.indexOf(c), 1); won = won || beats(c, l, st.t);
     }
-    if (won) st.w++; st.k++;
+    if (inv ? !won : won) st.w++; st.k++;
   }
   return st.w === tg;
 }
 const USE = {};
 function game() {
   const rul = E.shuffle([0, 0, 1, 1, 2, 2, 3, 3]); // kolor wladcy krolestwa 1..8
-  const left = [1, 2, 3, 4, 5, 6, 7, 8]; let got = 0, miss = 0; const pow = { J: [1, 1, 1, 1], W: [0, 0, 0, 0] }; let v = 0;
+  const left = [1, 2, 3, 4, 5, 6, 7, 8]; let got = 0, miss = 0; const pow = { J: [1, 1, 1, 1], W: [0, 0, 0, 0], F: 0 }, cap = [0, 0, 0, 0]; let v = 0;
   while (left.length) {
     const D = E.shuffle(FULL.slice()); const H = []; for (let p = 0; p < NP; p++) H.push(D.splice(0, 8));
     // wybor krolestwa: szansa bez mocy, z lekka premia za trudne skrajne, gdy jeszcze sa moce
     const me = v % NP; let best = -1, bk = null;
     for (const kn of left) { const st = { H, D, t: rul[kn - 1], tg: kn, w: 0, k: 0 }; const p = pOK(st, me, 40); if (p > best) { best = p; bk = kn; } }
     v++;
-    pow.J = [1, 1, 1, 1];
+    pow.J = [1, 1, 1, 1]; if (O.WV === 'visit') { pow.W = cap.map((x, i) => O.HF && i === 2 ? 0 : x); pow.F = O.HF ? cap[2] : 0; }
     const others = () => left.filter(x => x !== bk).map(x => rul[x - 1]);
     const swap = (a, b) => { const j = left.find(x => x !== bk && rul[x - 1] === b); rul[j - 1] = a; rul[bk - 1] = b; };
     const ok = visit(H, D, rul[bk - 1], bk, pow, { others, swap });
     left.splice(left.indexOf(bk), 1); TRY[bk] = (TRY[bk] || 0) + 1;
-    if (ok) { got++; pow.W[rul[bk - 1]]++; HIT[bk] = (HIT[bk] || 0) + 1; } else { miss++; if (miss > O.miss) break; }
+    if (ok) { got++; const su = rul[bk - 1]; cap[su]++; if (O.HF && su === 2) pow.F++; else pow.W[su]++; HIT[bk] = (HIT[bk] || 0) + 1; } else { miss++; if (miss > O.miss) break; }
   }
-  return [got, got + pow.W.reduce((a, b) => a + b, 0)];
+  return [got, got + (O.WV === 'visit' ? cap.reduce((a, b) => a + b, 0) : pow.W.reduce((a, b) => a + b, 0) + pow.F)];
 }
 const HIT = {}, TRY = {};
 E.setSeed(+(process.env.SEED || 11));

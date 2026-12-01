@@ -1,5 +1,5 @@
 POGRANICZE
-2 os, dwie talie, ok. 25 min. Budowanie talii na mapie: mapa jest rynkiem. Pomysł własny, sprawdzony symulatorem, nie przy stole. W stronę Star Realms, ale z mapą 4x4 i pionkami.
+2 os, dwie talie, ok. 25 min. Budowanie talii na mapie: mapa jest rynkiem. Pomysł własny, sprawdzony symulatorem. W stronę Star Realms, ale z mapą 4x4 i pionkami.
 
 W skrócie: dwaj panowie z pogranicza werbują ludzi po wsiach. Każda karta na mapie to wieś: można ją kupić do talii, ale tylko tam, dokąd dojdą twoi ludzie, a jej liczba to obrona tego, kto na niej stoi. Wygrywa, kto pierwszy obleje bazę wroga.
 

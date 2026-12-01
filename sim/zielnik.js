@@ -3,8 +3,8 @@
 // node zielnik.js gra N graczy okno  : cala gra 8 wycieczek z wyborem i towarzyszami (Mala Mi i Muminek: patrz kod)
 const E = require('./engine.js'); const { S, R } = E;
 // kolory 0 trefl 1 karo 2 kier 3 pik ; rosliny: 2c 3s 4d 5h 6s 7h 8d 9c
-const PL = [2, 3 * 16 + 3, 16 + 4, 2 * 16 + 5, 3 * 16 + 6, 2 * 16 + 7, 16 + 8, 9];
-const FULL = []; for (let s = 0; s < 4; s++) for (let r = 2; r <= 10; r++) if (!PL.includes(s * 16 + r)) FULL.push(s * 16 + r);
+let PL = [2, 3 * 16 + 3, 16 + 4, 2 * 16 + 5, 3 * 16 + 6, 2 * 16 + 7, 16 + 8, 9];
+let FULL = []; for (let s = 0; s < 4; s++) for (let r = 2; r <= 10; r++) if (!PL.includes(s * 16 + r)) FULL.push(s * 16 + r);
 const beats = (c, l, t) => S(c) === S(l) ? R(c) > R(l) : S(c) === t && S(l) !== t;
 const lg = (h, l) => { const f = h.filter(c => S(c) === S(l)); return f.length ? f : h; };
 const pol = (h, l, t, want, won) => { const L = lg(h, l); if (L.length === 1) return L[0]; const v = c => R(c) + (S(c) === t ? 10 : 0); const mn = a => a.reduce((x, y) => v(x) < v(y) ? x : y), mx = a => a.reduce((x, y) => v(x) > v(y) ? x : y); const W = L.filter(c => beats(c, l, t)), Lo = L.filter(c => !beats(c, l, t)); if (want && !won) return W.length ? mn(W) : mn(L); if (won) return want ? mn(L) : mx(L); return Lo.length ? mx(Lo) : mx(L); };
@@ -21,12 +21,12 @@ function trip(H, path, hat, t, tg, win, MC, mi, open, C) { // zwraca wygrane; C 
       const p = k % n, NN = MC * 2; let base = 0, jb = [0, 0], kb = [0, 0]; const lo = h => h.reduce((a, b) => v(a) < v(b) ? a : b), hi = h => h.reduce((a, b) => v(a) > v(b) ? a : b);
       for (let i = 0; i < NN; i++) { const [h2, dk, ht] = samp(H, path, k, win, hat, p, open); const go = hs => roll(hs, dk, t, k, w, tg) === tg ? 1 : 0; base += go(h2);
         if (C.j > 0 && !u0.j && ht.length) [lo, hi].forEach((f, z) => { const hs = h2.map(x => x.slice()); const c = f(hs[p]); hs[p].splice(hs[p].indexOf(c), 1, ht[0]); jb[z] += go(hs); });
-        if (C.k > 0 && !u0.k && n > 1) [lo, hi].forEach((f, z) => { const hs = h2.map(x => x.slice()); const q = 1 - p, a = f(hs[p]), b = f(hs[q]); hs[p].splice(hs[p].indexOf(a), 1, b); hs[q].splice(hs[q].indexOf(b), 1, a); kb[z] += go(hs); });
+        if (C.k > 0 && !u0.k && n > 1 && !C.kp) [lo, hi].forEach((f, z) => { const hs = h2.map(x => x.slice()); const q = 1 - p, a = f(hs[p]), b = f(hs[q]); hs[p].splice(hs[p].indexOf(a), 1, b); hs[q].splice(hs[q].indexOf(b), 1, a); kb[z] += go(hs); });
         // solo Muminek: moja karta <-> nastepna zakryta na sciezce
-        if (C.k > 0 && !u0.k && n === 1 && k + win < T) [lo, hi].forEach((f, z) => { const hs = h2.map(x => x.slice()), d2 = dk.slice(), a = f(hs[p]), x = k + win; hs[p].splice(hs[p].indexOf(a), 1, d2[x]); d2[x] = a; kb[z] += roll(hs, d2, t, k, w, tg) === tg ? 1 : 0; }); }
+        if (C.k > 0 && !u0.k && (n === 1 || C.kp) && k + win < T) [lo, hi].forEach((f, z) => { const hs = h2.map(x => x.slice()), d2 = dk.slice(), a = f(hs[p]), x = k + win; hs[p].splice(hs[p].indexOf(a), 1, d2[x]); d2[x] = a; kb[z] += roll(hs, d2, t, k, w, tg) === tg ? 1 : 0; }); }
       const th = NN * (C.th || .1); const bj = Math.max(...jb), bk = Math.max(...kb);
       if (C.j > 0 && !u0.j && bj > base + th && bj >= bk) { const f = jb[0] === bj ? lo : hi, c = f(H[p]); H[p].splice(H[p].indexOf(c), 1, hat[0]); hat[0] = c; C.j--; u0.j = 1; C.uj = (C.uj || 0) + 1; }
-      else if (C.k > 0 && !u0.k && bk > base + th && n === 1) { const f = kb[0] === bk ? lo : hi, a = f(H[p]), x = k + win; H[p].splice(H[p].indexOf(a), 1, path[x]); path[x] = a; C.k--; u0.k = 1; C.uk = (C.uk || 0) + 1; }
+      else if (C.k > 0 && !u0.k && bk > base + th && (n === 1 || C.kp)) { const f = kb[0] === bk ? lo : hi, a = f(H[p]), x = k + win; H[p].splice(H[p].indexOf(a), 1, path[x]); path[x] = a; C.k--; u0.k = 1; C.uk = (C.uk || 0) + 1; }
       else if (C.k > 0 && !u0.k && bk > base + th) { const f = kb[0] === bk ? lo : hi, q = 1 - p, a = f(H[p]), b = f(H[q]); H[p].splice(H[p].indexOf(a), 1, b); H[q].splice(H[q].indexOf(b), 1, a); C.k--; u0.k = 1; C.uk = (C.uk || 0) + 1; }
     }
     let inv = false; const l = path[k];
@@ -46,8 +46,9 @@ function deal(n) { const d = E.shuffle(FULL.slice()); const per = 9; const H = [
 function tab(N, n, win, MC, open) { const res = {}; for (let g = 0; g < N; g++) { const [H, path, hat] = deal(n); for (const pl of PL) { const [w] = trip(H.map(x => x.slice()), path, hat, S(pl), R(pl), win, MC, 0, open); res[R(pl)] = (res[R(pl)] || 0) + (w === R(pl) ? 1 : 0); } } console.log('zielnik', n, 'os okno', win, 'odkryte', !!open, 'trafienia', Object.entries(res).map(([k, v]) => k + ':' + (100 * v / N).toFixed(0)).join(' '), 'sr', (Object.values(res).reduce((a, b) => a + b, 0) / N / 8 * 100).toFixed(0)); }
 let UJ = 0, UK = 0, UM = 0;
 function gra(N, n, win, MC, o) { const hist = {}; const pT = {}; for (let g = 0; g < N; g++) {
+    if (o.rand) { PL = [2, 3, 4, 5, 6, 7, 8, 9].map(r => Math.floor(E.rnd() * 4) * 16 + r); FULL = []; for (let s = 0; s < 4; s++) for (let r = 2; r <= 10; r++) if (!PL.includes(s * 16 + r)) FULL.push(s * 16 + r); } // rand: krolestwa 2-9 w losowych kolorach
     let Z = PL.slice(), won = 0, mi = 0, tries = 0; const comp = E.shuffle([0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3]); let ry = o.ryjek; let mum = 0;
-    let retry = 0; const C = { q: 0, j: 0, k: 0, th: o.th };
+    let retry = 0; const C = { q: 0, j: 0, k: 0, th: o.th, kp: o.kp };
     while (Z.length) { const off = o.off || ''; for (const c of comp.splice(0, 2)) { if (c === 0 && !off.includes('m')) mi++; if (c === 1 && !off.includes('k')) C.k++; if (c === 2 && !off.includes('q')) C.q++; if (c === 3 && !off.includes('j')) C.j++; }
       const [H, path, hat] = deal(n); const me = tries % n; tries++;
       // Muminek: wymiana po jednej karcie (przyblizenie: po obejrzeniu przez lidera pomijamy)

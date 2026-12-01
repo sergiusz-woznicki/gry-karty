@@ -71,7 +71,7 @@ g('wsp-tichu', 'Tichu', '3-4', '56', 3, 'K', 'WSP POK MOC', 'J', 'NK')
 g('mix-skitgubbe', 'Skitgubbe', '2-4', '52', 1, 'K', 'LEW WSP', 'J', '8NK')
 
 g('tt-zamki', '8 Zamków', '1-3', '52', 3, 'S* C*', 'LEW CEL DZI MOC KAM', 'K', 'Ż8S')
-g('tt-the-emissary', 'The Emissary', '1-2', '52', 2, 'S C* K*', 'LEW CEL MOC KAM', 'K', 'ŻDS')
+g('tt-the-emissary', 'The Emissary', '1-2', '54', 2, 'C* S*', 'LEW CEL MOC KAM', 'K', 'ŻS')
 g('tt-regicide', 'Regicide', '1-4', '54', 2, 'S C', 'MOC', 'K', 'ŻNS')
 g('inne-mgla', 'Mgła', '2', '2×13', 1, 'K', 'BIT MAP CIE BLF', 'K', '8ND')
 g('inne-rozkaz', 'Rozkaz', '2, 4', '2×13', 2, 'K', 'BIT MAP MOC', 'K', 'ND')

@@ -1,5 +1,5 @@
 NOC ŚWIĘTOJAŃSKA
-Muminki, talia z roślinami. Koop 2 os, ok. 20 min za noc, kampania: pięć nocy. Trzykartowe układy pokerowe o siedem tabliczek. Na podst. Frontu (inne-front.txt), koop przeciw talii; klimat z "Lata Muminków": Włóczykij wyrywa tabliczki z zakazami w parku Strażnika. Sprawdzone symulatorem, nie przy stole.
+Muminki, talia z roślinami. Koop 2 os, ok. 20 min za noc, kampania: pięć nocy. Trzykartowe układy pokerowe o siedem tabliczek. Na podst. Frontu (inne-front.txt), koop przeciw talii; klimat z "Lata Muminków": Włóczykij wyrywa tabliczki z zakazami w parku Strażnika. Sprawdzone symulatorem.
 
 W skrócie: w parku stoi siedem tabliczek z zakazami. Po waszej stronie każdej tabliczki układacie trzy karty, Strażnik po swojej kładzie karty z talii. Lepszy układ wyrywa tabliczkę albo wbija ją głębiej. Rośliny na kartach to nasiona Hatifnatów: tam, gdzie je posiejecie, Strażnik boi się podejść.
 

@@ -11,8 +11,11 @@ Scopa (2 os, 40 kart: bez 8, 9, 10; J 8, Q 9, K 10)
  * Zbicie wszystkiego ze stołu: scopa, 1 punkt (nie ostatnią kartą rozdania).
  * Koniec: najwięcej kart 1, najwięcej karo 1, 7♦ 1, "primiera" 1 (najlepsza po jednej w kolorze: 7 = 21, 6 = 18, A = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12, figury 10). Do 11.
  * Pod założenia zbioru: pomiń primierę (arytmetyka). Scopa, karty, karo, 7♦.
- * Scopone (4 os w parach): wszystkie karty rozdane na początku, po 10 (bez stołu) albo po 9 i 4 na stole. Mniej losu, więcej pamięci.
  * 3 os: po 3, każdy sobie.
+
+Scopone (4 os w parach, 40 kart)
+
+ * Jak Scopa, ale wszystkie karty rozdane na początku: po 10 (bez stołu) albo po 9 i 4 na stole. Mniej losu, więcej pamięci.
 
 Kasyno (2-4 os, 52)
 

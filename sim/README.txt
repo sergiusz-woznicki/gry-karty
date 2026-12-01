@@ -10,8 +10,8 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  ext.js      dziadek, drabina, tajny kontrakt (przetarg, dwie tajemnice), drabina w ciemno
  drabsolo.js drabina przeciw automie
  zamki.js    8 Zamków; wizyty z The Emissary (solo, koop)
- zamki2.js   8 Zamków ze wszystkimi mocami osobno (node zamki2.js M solo|koop2|koop3 tpoz; ZWALL=1 zwiad widzi wszystko)
- emissary.js The Emissary, cała gra z doradcami i mocami władców (node emissary.js N solo|koop2 '{"miss":1}')
+ zamki2.js   8 Zamków ze wszystkimi mocami osobno (node zamki2.js M solo|koop2|koop3 tPOZ; wielkie litery = moce obecne, male = dawne; START=1 moce na start, GAIN=any moc za kazdy zamek)
+ emissary.js The Emissary, oryginał: cała gra z doradcami i mocami władców (node emissary.js N solo|koop2 '{"miss":1}'; WV visit, HF: próby mocniejszych władców). Obecne zasady liczy zielnik.js (ta sama talia)
  whist.js    German Whist solo, Open Whist solo/koop
  machi.js    Machiavelli solo/koop (solver przebudów)
  reszta.js   Ninety-Nine, Spades, MiniBridge, draft, połówki
@@ -91,7 +91,7 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node crew.js misja 4 600 80 3,5,7                The Crew: 4 os, cele (też: fit, drony, dwie)
  node randki.js 600 7 HHOO X 0 '{"kamp":1,"hat":1,"bob":1}'                    Randki: od siódemek, ręce (H zakryta, O odkryta), z bilecikiem 1
  node zima.js 3000 2 '{"snow":6,"months":3}'      Słońce wraca
- node zielnik.js gra 200 2 3 20 '{"mi":1,"retry":2,"comp":1}'   Zielnik: graczy, widocznych kart ścieżki  opcja "off":"mkqj" wylacza towarzyszy (Mi, Muminek, Migotka, Tatus)
+ node zielnik.js gra 200 2 3 20 '{"mi":1,"retry":2,"comp":1}'   Zielnik: graczy, widocznych kart ścieżki  opcja "rand":1 krolestwa w losowych kolorach (Emissary), "kp":1 Muminek wymienia ze sciezka takze w koop (obecna zasada), "off":"mkqj" wylacza towarzyszy (Mi, Muminek, Migotka, Tatus)
  node teatr.js 150 4 3 20                         Teatr: graczy, rekwizytów
  node bukiety.js 60 5 13 2 1                      Bukiety: ręka, limit, graczy
  node gabinet.js 3000 2 '{"seats":4,"kick":1,"candles":10}'   Gabinet snów
