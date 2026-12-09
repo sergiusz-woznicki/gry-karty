@@ -1,6 +1,8 @@
 # brydz-nauka: osobny zeszyt obok zbioru (gry/brydz-nauka/*.txt): Brydz z automa, licytacja i wist pod zaslona, zaklady o kolor + karta przy stole.
-# brydz-nauka.pdf (A4) i brydz-nauka-ksiazka.pdf (A5, arkusze A4 poziomo, druk dwustronny po krotkiej krawedzi). python brydz.py
-# brydz-automa-karta.pdf: karta przy stole, A4 poziomo, jednostronnie; zgiac na pol (lewa polowa: przygotowanie i zapis, prawa: rozgrywka).
+# pdf/brydz/: kazdy rozdzial osobno: <gra>.pdf (A4) i <gra>-ksiazka.pdf (A5, arkusze A4 poziomo, druk dwustronny po krotkiej krawedzi). python brydz.py
+# brydz/brydz-z-automa-karta.pdf: karta przy stole, 3 strony A4 poziomo. Strony 1-2: automa, druk dwustronny (jedna kartka; na stole lezy strona
+# "Gracie wy" albo "Grają oni"), rece rozlozone jak przy stole: N u gory, W z lewej, E z prawej, ty na dole.
+# Strona 3: przygotowanie, kontrakt, zapis (zgiac na pol).
 import io, re
 from common import *
 import teoria as T
@@ -8,59 +10,108 @@ import teoria as T
 SRC = ROOT / 'gry' / 'brydz-nauka'
 GAMES = ['brydz-z-automa', 'licytacja-pod-zaslona', 'wist-pod-zaslona', 'zaklady-o-kolor']
 
-CARD1 = '''<h2>Brydż z automą: przygotowanie i zapis</h2>
+
+def norma():
+    # tabela normy z tekstu gry (jedno zrodlo): wiersze "   Gracie wy, kolor: 9 lew do 24 pkt, 10 do 30, ..."
+    s = io.open(SRC / 'brydz-z-automa.txt', encoding='utf8').read()
+    rows = re.findall(r'^ +((?:Gracie wy|Grają oni), (?:kolor|BA)): (.*)\.$', s, re.M)
+    assert len(rows) == 4, rows
+    return '<table class="t">%s</table>' % ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(a), esc(b.replace(' lew ', ' ').replace(' pkt', ''))) for a, b in rows)
+
+
+KROPKA = '''<p><b>Kropka</b>: z rzędu karta z kropką (od środka); <b>bez kropki</b>: z brzegu; nie ma takiej: z drugiej grupy.</p>
+<p><b>Lewa rozstrzygnięta</b>: leży w niej as albo najwyższa karta koloru, jaka jest jeszcze w grze, albo atu na kolor boczny.</p>'''
+WSPOLNE = '''<div class="C"><h3>Każda automa</h3>%s
+<p><b>Dokłada do koloru:</b> jako <b>trzecia albo czwarta</b>, gdy lewa nierozstrzygnięta: <b>kropka</b> (ale czwarta, gdy bierze jej partner: bez kropki). Inaczej, także zawsze jako druga: <b>bez kropki</b>.</p>
+<p><b>Nie ma koloru:</b> bierze jej partner, a lewa rozstrzygnięta albo automa gra czwarta: <b>zrzutka</b>. Inaczej <b>atu bez kropki</b>; nie ma atu: zrzutka.</p>
+<p><b>Zrzutka:</b> bez kropki z najdłuższego koloru, który ma (nie atu); remis: starszy.</p>
+<p><b>Wychodzi z zakrytej ręki:</b> 2+ kropki w kolorze: kropka; inaczej bez kropki.</p></div>''' % KROPKA
+
+
+def obronca(partner, para):
+    return '<p><b>Wychodzi:</b> kolor, którym ostatnio wyszedł %s, jeśli go ma. Inaczej najdłuższy kolor pary %s spośród tych, które ma; nie atu, chyba że ma same atu. Remis: starszy.</p>' % (partner, para)
+
+
+STRONA_WY = '''<section class="strona"><h2>Gracie wy <span>rozgrywasz ty, dziadkiem jest N; E i W bronią</span></h2><div class="stol">
+<div class="N"><h3>N: dziadek</h3><p>Odkryty po wiście. Grasz za niego.</p></div>
+<div class="W"><h3>W: obrońca</h3><p>Wistuje.</p>%s</div>
+%s
+<div class="E"><h3>E: obrońca</h3>%s</div>
+<div class="S"><h3>S: ty</h3><p>Kolejność: S, W, N, E. Kolor pary: ile kart w kolorze mają razem W i E (z koszulek).</p></div>
+</div></section>''' % (obronca('E', 'W+E'), WSPOLNE, obronca('W', 'W+E'))
+ROZGR = '''<p><b>Wychodzi</b> (E albo W, kto wziął lewę), pierwsze pasujące:</p><ol>
+<li>kontrakt kolorowy, E+W mają więcej atu niż N+S, a wy jeszcze macie atu: <b>atu</b>;</li>
+<li>kolor, w którym najwyższą kartę w grze ma dziadek W, a żaden z was go nie przebije (każdy z was ma ten kolor albo nie macie atu, albo BA); remis: starszy;</li>
+<li>najdłuższy kolor pary E+W (nie atu); remis: starszy.</li></ol>'''
+STRONA_ONI = '''<section class="strona"><h2>Grają oni <span>rozgrywa E, dziadkiem jest W; wistujesz ty</span></h2><div class="stol">
+<div class="N"><h3>N: twój partner, obrońca</h3><p>Zakryty.</p>%s</div>
+<div class="W"><h3>W: dziadek</h3><p>Odkryty po wiście; automa gra z niego dokładnie: zamiast kropki <b>najniższa karta, która bije</b> (nie ma: najniższa), zamiast bez kropki <b>najniższa</b>.</p>%s<p>Z dziadka: w 1 i 2 najwyższa, w 3 najniższa.</p></div>
+%s
+<div class="E"><h3>E: rozgrywający</h3><p>Zakryty.</p>%s</div>
+<div class="S"><h3>S: ty</h3><p>Wistujesz. Kolejność: S, W, N, E. Kolor pary N+S: N z koszulek, ty ze swojej ręki.</p></div>
+</div></section>''' % (obronca('ty', 'N+S'), ROZGR, WSPOLNE, ROZGR)
+ZAPIS = '''<section class="strona zgiecie"><div class="pol"><h2>Brydż z automą: przygotowanie i kontrakt</h2>
 <h3>Przygotowanie</h3><p>Ty S, partner N naprzeciw, W po lewej, E po prawej. Po 13 kart. N, E, W zakryte, każda ręka w 4 rzędach (kolor na rząd); kropki bliżej środka, bez kropki z brzegu.</p>
-<h3>Kto gra</h3><p>Twoje punkty (A 4, K 3, D 2, W 1) + punkty N z kropek:</p>
+<h3>Kto gra</h3><p>Twoje PH (A 4, K 3, D 2, W 1) + PH partnera N z kropek:</p>
 <table class="t"><tr><th>kropki N</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
-<tr><th>punkty</th><td>2</td><td>3</td><td>5</td><td>7</td><td>8</td><td>10</td><td>12</td><td>13</td><td>15</td><td>17</td><td>18</td><td>20</td></tr></table>
-<p><b>21+</b> wy (rozgrywasz ty, dziadek N). <b>do 19</b> oni (rozgrywa E, dziadek W, wistujesz ty; ich punkty = 40 minus wasze). <b>20</b> nowe rozdanie.</p>
+<tr><th>PH</th><td>2</td><td>3</td><td>5</td><td>7</td><td>8</td><td>10</td><td>12</td><td>13</td><td>15</td><td>17</td><td>18</td><td>20</td></tr></table>
+<p><b>21+</b> wy (rozgrywasz ty, dziadek N). <b>do 19</b> oni (rozgrywa E, dziadek W, wistujesz ty). <b>20</b> nowe rozdanie.</p>
 <h3>Kontrakt</h3><p><b>Miano</b> (rozgrywający + dziadek): 8+ kier/pik (dłuższy, remis pik) &gt; każda ręka osobno bez singla i renonsu: BA &gt; 8+ trefl/karo (dłuższy, remis karo) &gt; BA.</p>
-<table class="t"><tr><th></th><th>20-22</th><th>23-24</th><th>25+</th></tr><tr><th>BA</th><td>1</td><td>2</td><td>3</td></tr><tr><th>♥ ♠</th><td>2</td><td>3</td><td>4</td></tr><tr><th>♣ ♦</th><td>2</td><td>3 (do 28)</td><td>5 od 29</td></tr></table>
-<p>33+ szlemik, 37+ szlem. Bez kontry.</p>
-<h3>Zapis (robrowy)</h3><table class="t">
+<p><b>Punkty strony:</b> PH obu rąk (oni: 40 minus wasze); w kontrakcie kolorowym plus krótkości każdej ręki: dubel 1, singiel 2, renons 3 (nie w atu).</p>
+<table class="t"><tr><th></th><th>20-22</th><th>23-24</th><th>25</th><th>26-28</th><th>29-32</th></tr><tr><th>BA</th><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td></tr><tr><th>♥ ♠</th><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td></tr><tr><th>♣ ♦</th><td>2</td><td>3</td><td>3</td><td>3</td><td>5</td></tr></table>
+<p>33+ szlemik, 37+ szlem.</p>
+<h3>Podbicie (rober, chicago)</h3><p>Przed wistem. Gracie wy: dowolny wyższy kontrakt. Grają oni: przebij ich kontrakt dowolnym wyższym (rozgrywasz ty, dziadek N); ich dograną albo szlem: z kontrą. Niżej nie wolno; automa dalej nie licytuje.</p></div>
+<div class="pol"><h2>Zapis</h2><h3>Robrowy</h3><table class="t">
 <tr><th>pod kreską</th><td>kontrakt wykonany: ♣♦ 20, ♥♠ 30, BA 40 + 30 za lewę ponad 6</td></tr>
 <tr><th>partia</th><td>100 pod kreską (też na raty); podkreśl, obie strony od zera</td></tr>
 <tr><th>nadróbka</th><td>jak lewa (BA 30)</td></tr>
 <tr><th>wpadka</th><td>50 za lewę, po partii 100</td></tr>
+<tr><th>z kontrą</th><td>pod kreską x2; +50 za wykonanie; nadróbka 100 / po partii 200; wpadka 100, 200, 200, dalej 300 / po partii 200, dalej 300</td></tr>
 <tr><th>szlemik, szlem</th><td>500 / po partii 750, 1000 / 1500</td></tr>
 <tr><th>rober (2 partie)</th><td>700, gdy oni bez partii; inaczej 500</td></tr></table>
-<p>Wynik: wszystkie zapisy wasze minus ich. Plus: wygrany rober, 1000+: świetny.</p>'''
-CARD2 = '''<h2>Brydż z automą: rozgrywka</h2>
-<p><b>Wist:</b> ręka po lewej rozgrywającego (gracie wy: W; grają oni: ty). Potem dziadek odkrywa karty. Wasz kontrakt: grasz za siebie i dziadka. Ich kontrakt: grasz za siebie; N, E i dziadek W to automa.</p>
-<p class="m"><b>Kropka</b> z rzędu od środka, <b>bez kropki</b> z brzegu; brak: z drugiej grupy. <b>Nie do pobicia:</b> as, najwyższa karta w grze, przebitka. <b>Figura:</b> W, D, K, A.</p>
-<h3>Automa obrońca (E i W, gdy gracie wy; N, gdy grają oni)</h3><ul>
-<li><b>Wychodzi:</b> kolor partnera. 1. wist w kolor: singiel boczny, gdy ma atu. Inaczej najdłuższy swój (nie atu); omija kolor, w którym dziadek po niej ma asa albo renons z atu. Remis: więcej kropek, potem starszy. 2+ kropki: kropka, inaczej bez.</li>
-<li><b>Dokłada:</b> bierze partner (dziadek po nim nie pobije): bez kropki. Druga: bez kropki (figura z dziadka: kropka). Trzecia, czwarta: kropka, chyba że lewa nie do pobicia.</li>
-<li><b>Bez koloru:</b> bierze partner: zrzutka bez kropki z najdłuższego. Inaczej przebija bez kropki. Bez atu: zrzutka z najdłuższego.</li></ul>
-<h3>Automa rozgrywająca (E; dziadek W gra dokładnie)</h3><ul>
-<li><b>Wychodzi:</b> więcej atu niż wy, a wy macie atu: atu (E kropka, dziadek najwyższe). Inaczej kolor z najwyższą kartą w dziadku, gdy nikt nie przebije (dziadek najwyższa, E bez kropki). Inaczej najdłuższy wspólny, nie atu (dziadek najniższa; E: 2+ kropki kropka).</li>
-<li><b>Dokłada:</b> lewa ich i pewna albo gra czwarta, albo wasza przebitka: najniższa. Dziadek drugi: najniższa bijąca i najwyższa w grze, inaczej najniższa; trzeci/czwarty: najniższa bijąca. E: druga bez kropki; trzecia/czwarta kropka, chyba że nie do pobicia.</li>
-<li><b>Bez koloru:</b> lewa ich: zrzutka z najkrótszego. Inaczej przebija najniższym. Bez atu: z najkrótszego.</li></ul>'''
-CARD = '<section class="karta">%s</section><section class="karta">%s</section>' % (CARD1, CARD2)
-CCSS = '''h1{break-before:page}h1:first-of-type{break-before:auto}.karta{break-before:page;font-size:.92em}.karta h2{margin-top:0}.karta h3{margin:.6em 0 .15em}table.t{border-collapse:collapse;margin:.2em 0}table.t td,table.t th{border:.4pt solid #777;padding:.05em .35em;text-align:left}.m{color:#333}'''
-# karta osobno: A4 poziomo, dwie polowki A5 obok siebie, linia zgiecia na srodku
-KCSS = '''@page{size:A4 landscape;margin:0}body{margin:0}.arkusz{display:flex;width:297mm;height:209mm}
-.karta{box-sizing:border-box;width:148.5mm;height:209mm;padding:10mm 11mm;overflow:hidden;font-size:10.3pt;break-before:auto}.karta+.karta{border-left:.4pt dashed #999}'''
+<p>Wynik: wszystkie zapisy wasze minus ich. Plus: wygrany rober, 1000+: świetny.</p>
+<h3>Chicago (zamiast robra)</h3><p>Runda 4 rozdań; założenia: 1. nikt, 2. oni, 3. wy, 4. obie strony. Jak rober, ale: 100 pod kreską = dograna, od razu 300 / po partii 500, obie strony od zera; koniec rundy: częściówka pod kreską +100; bez premii za robra.</p>
+<h3>Porównawczy</h3><p>Seria 4 albo 8 rozdań, bez podbijania. Rozgrywasz: wasze lewy minus norma. Bronisz: norma minus ich lewy. Norma (lewy do punktów strony):</p>
+%s
+<p>Suma serii: 0 przeciętny; dobry +2 (4 rozdania) / +3 (8), świetny +4 / +6.</p>
+<p><b>Ile losu</b> (lepszy gracz wygrywa ze słabszym na innych kartach): chicago 67%% (4 rozdania) / 76%% (8); porównawczy 73%% / 82%%; rober 73%%.</p></div></section>'''
+CCSS = '''h1{break-before:page}h1:first-of-type{break-before:auto}.strona{break-before:page;font-size:.92em}.strona h2{margin-top:0}.strona h2 span{font-weight:400;font-size:.75em;color:#444;margin-left:.6em}
+.strona h3{margin:.1em 0 .15em;font-size:1.05em}.strona p{margin:.15em 0}.strona ol{margin:.1em 0;padding-left:1.3em}.strona li{margin:.08em 0}
+.stol{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:". N ." "W C E" ". S .";gap:3mm}
+.stol>div{border:.6pt solid #555;border-radius:2mm;padding:1.5mm 2.5mm}.stol .C{grid-area:C;background:#f2f2f2}.stol .N{grid-area:N}.stol .W{grid-area:W}.stol .E{grid-area:E}.stol .S{grid-area:S}
+.zgiecie{display:flex;gap:6mm}.pol{flex:1}
+table.t{border-collapse:collapse;margin:.2em 0}table.t td,table.t th{border:.4pt solid #777;padding:.05em .35em;text-align:left}'''
+# karta osobno: A4 poziomo; strona zapisu: dwie polowki A5 obok siebie, linia zgiecia na srodku
+KCSS = '''@page{size:A4 landscape;margin:0}body{margin:0}.strona{box-sizing:border-box;width:297mm;height:209mm;padding:9mm 11mm;overflow:hidden;font-size:12pt}.strona:first-child{break-before:auto}
+.zgiecie{display:flex;padding:0}.pol{box-sizing:border-box;width:148.5mm;height:209mm;padding:10mm 11mm;overflow:hidden;font-size:10pt}.pol+.pol{border-left:.4pt dashed #999}'''
 
 
-def doc():
-    parts = []
-    for g in GAMES:
-        s = io.open(SRC / (g + '.txt'), encoding='utf8').read().replace('\r\n', '\n')
-        L = s.split('\n')
-        parts.append('<h1>%s</h1><p class="st">%s</p>%s' % (esc(L[0]), esc(L[1]), to_html('\n'.join(L[2:]), True)))
-    return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Brydż: nauka</title><style>%s%s</style></head><body>%s%s</body></html>' % (T.CSS, CCSS, ''.join(parts), CARD)
+def card_html():
+    return STRONA_WY + STRONA_ONI + ZAPIS % norma()
+
+
+DIR = 'brydz/'  # pdf/brydz/ (i pdf/src/brydz/ na html)
+
+
+def doc(g):
+    # jeden rozdzial = osobny PDF; bez "Skad te liczby" i bez karty (karta osobno)
+    s = io.open(SRC / (g + '.txt'), encoding='utf8').read().replace('\r\n', '\n')
+    L = s.split('\n')
+    body, _ = split_stats('\n'.join(L[2:]))
+    return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>%s</title><style>%s%s</style></head><body><h1>%s</h1><p class="st">%s</p>%s</body></html>' % (esc(L[0]), T.CSS, CCSS, esc(L[0]), esc(L[1]), to_html(body, True))
 
 
 def card():
-    return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Brydż z automą: karta</title><style>%s%s%s</style></head><body><div class="arkusz">%s</div></body></html>' % (T.CSS, CCSS, KCSS, CARD)
+    return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Brydż z automą: karta</title><style>%s%s%s</style></head><body>%s</body></html>' % (T.CSS, CCSS, KCSS, card_html())
 
 
 if __name__ == '__main__':
-    d = doc()
-    render(d, 'brydz-nauka')
-    render(d.replace(T.CSS, T.CSS5), 'brydz-nauka-a5', show=False)
-    n, L = impose_a5(OUT / 'brydz-nauka-a5.pdf', OUT / 'brydz-nauka-ksiazka.pdf')
-    os.remove(OUT / 'brydz-nauka-a5.pdf')
-    print('brydz-nauka-ksiazka: stron A5', n, '->', L, 'arkuszy', L // 4)
-    render(card(), 'brydz-automa-karta')
+    (OUT / 'src' / 'brydz').mkdir(exist_ok=True)
+    for g in GAMES:
+        d = doc(g)
+        render(d, DIR + g)
+        render(d.replace(T.CSS, T.CSS5), DIR + g + '-a5', show=False)
+        n, L = impose_a5(OUT / (DIR + g + '-a5.pdf'), OUT / (DIR + g + '-ksiazka.pdf'))
+        os.remove(OUT / (DIR + g + '-a5.pdf'))
+        print(g + '-ksiazka: stron A5', n, '->', L, 'arkuszy', L // 4)
+    render(card(), DIR + 'brydz-z-automa-karta')

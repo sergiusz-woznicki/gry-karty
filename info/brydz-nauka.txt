@@ -149,7 +149,7 @@ Produkt: osobny PDF "brydż-nauka" obok "standard" i "spec": karta zapisu, tabel
 
 Trzyma się kupy
 
- * Brydż z automą: nowa automa broni prawie jak prosty klubowicz (0,4 lewy różnicy), kontrakt z koszulek jest bliski temu po licytacji, zapis prawdziwy. To jest twoje "a" zrobione tak, żeby uczyło "y". W obronie słabiej (automa rozgrywająca jak początkujący), ale grywalnie.
+ * Brydż z automą: automa broni prawie jak prosty klubowicz (0,2 lewy różnicy; od 2026-12-09 karta pomocy rozłożona jak stół, bilans z krótkościami, podbicie, zapis porównawczy), kontrakt z koszulek jest bliski temu po licytacji, zapis prawdziwy. To jest twoje "a" zrobione tak, żeby uczyło "y". W obronie słabiej (automa rozgrywająca jak początkujący), ale grywalnie.
  * Licytacja pod zasłoną: forma pewna, ryzyko tylko w treści (moje odzywki WJ do sprawdzenia).
  * Wist pod zasłoną z tabelą w otwarte karty: pewne; liczenie długie, ale wykonalne.
  * Zakłady o kolor: prosta i od razu grywalna. Przykład [S]: A D 10 5 naprzeciw 7 4 3, cel dwie lewy. Impas damą 51%, podwójny impas 76%. Na tym samym rozkładzie wyniki różnią się w 27% przypadków i wtedy w 97% wygrywa podwójny impas, więc już po 10 rozkładach widać, który sposób jest lepszy.

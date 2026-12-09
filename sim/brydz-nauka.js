@@ -187,8 +187,8 @@ function playDeal(H0, trump, defName, opt) {
     st.trick = [];
     for (let i = 0; i < 4; i++) {
       const p = (st.lead + i) & 3; let c;
-      if (p & 1) c = DEF[typeof defName === 'string' ? defName : defName[p]](st, p);
-      else c = opt.decl === 'auto' ? declAuto(st, p) : opt.decl === 'heur' ? declHeur(st, p) : st.solver ? declDD(st, p) : declHeur(st, p);
+      if (p & 1) { const dn = typeof defName === 'string' || typeof defName === 'function' ? defName : defName[p]; c = typeof dn === 'function' ? dn(st, p) : DEF[dn](st, p); }
+      else c = typeof opt.decl === 'function' ? opt.decl(st, p) : opt.decl === 'auto' ? declAuto(st, p) : opt.decl === 'heur' ? declHeur(st, p) : st.solver ? declDD(st, p) : declHeur(st, p);
       if (!c || !(H[p][c.s] >> c.r & 1)) throw new Error('zla karta ' + JSON.stringify(c) + ' ' + defName + ' p' + p);
       if (i === 0) st.ledBy[p].push(c.s);
       H[p][c.s] &= ~(1 << c.r); st.trick.push({ p, s: c.s, r: c.r }); st.dummyUp = true;
@@ -224,4 +224,4 @@ if (mode === 'rozgr') {
   }
   console.log('rozdan', n, 'obroncy: klub; kropka od', dotT); for (const nm of names) console.log(nm.padEnd(6), (sum[nm] / n).toFixed(2));
 }
-module.exports = { strain, hcp, cards, len, rot, playDeal };
+module.exports = { strain, hcp, cards, len, rot, playDeal, DEF, legal, winnerOf, liveMask, pickClass, declHeur, declDD };

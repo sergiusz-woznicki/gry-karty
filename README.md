@@ -40,7 +40,7 @@ Do druku:
 
 - **standard:** [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf) (trzy zeszyty: arkusze 1-7, 8-14, 15-21, każdy zszyty osobno), [karty pomocy do gier z mocami i układami](pdf/pomoce-zwykle.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf);
 - **spec:** [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf);
-- **brydż-nauka:** [zeszyt](pdf/brydz-nauka.pdf) i [książeczka A5](pdf/brydz-nauka-ksiazka.pdf): Brydż z automą, Licytacja pod zasłoną, Wist pod zasłoną, Zakłady o kolor.
+- **brydż-nauka** (pdf/brydz/, każdy rozdział osobno, A4 i książeczka A5): Brydż z automą ([A4](pdf/brydz/brydz-z-automa.pdf), [A5](pdf/brydz/brydz-z-automa-ksiazka.pdf), [karta przy stole](pdf/brydz/brydz-z-automa-karta.pdf)), Licytacja pod zasłoną ([A4](pdf/brydz/licytacja-pod-zaslona.pdf), [A5](pdf/brydz/licytacja-pod-zaslona-ksiazka.pdf)), Wist pod zasłoną ([A4](pdf/brydz/wist-pod-zaslona.pdf), [A5](pdf/brydz/wist-pod-zaslona-ksiazka.pdf)), Zakłady o kolor ([A4](pdf/brydz/zaklady-o-kolor.pdf), [A5](pdf/brydz/zaklady-o-kolor-ksiazka.pdf)).
 
 Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spis.txt)**.
 

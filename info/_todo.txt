@@ -8,7 +8,73 @@ BRYDŻ: NAUKA SOLO (osobny cel, nie dla zbioru głównego)
 
 Koncepcja, wyniki symulacji i decyzje do podjęcia: info/brydz-nauka.txt.
 Decyzje (2026-11-29): talia z kropkami od 9; licytacja jako ścieżka z punktami, rozgałęzienie tylko przy dwóch naprawdę dobrych odzywkach.
- * ZROBIONE: Brydż z automą (gry/brydz-nauka/brydz-z-automa.txt, pdf/brydz-nauka.pdf, python pdf/src/brydz.py). Czeka na próbę przy stole.
- * ZROBIONE: Licytacja pod zasłoną (5 rozdań, system z Jassema cz. 1, lekcje 12-13, 21-22; sprawdzone ze skanem), Zakłady o kolor (10 kombinacji, procenty dokładne), Wist pod zasłoną (5 zadań, średnia z rozkładów zgodnych z licytacją). Wszystko w pdf/brydz-nauka.pdf. Czeka na próbę.
+ * ZROBIONE: Brydż z automą (gry/brydz-nauka/brydz-z-automa.txt, pdf/brydz/brydz-z-automa.pdf + brydz-z-automa-karta.pdf, python pdf/src/brydz.py). Czeka na próbę przy stole.
+ * ZROBIONE: Licytacja pod zasłoną (5 rozdań, system z Jassema cz. 1, lekcje 12-13, 21-22; sprawdzone ze skanem), Zakłady o kolor (10 kombinacji, procenty dokładne), Wist pod zasłoną (5 zadań, średnia z rozkładów zgodnych z licytacją). Każde osobno w pdf/brydz/. Czeka na próbę.
  * Dalej (gdy próba wypadnie dobrze): kolejne rozdania licytacji (cz. 2 Jassema: trefl przygotowawczy, Stayman), rozgrywka pod zasłoną, końcówki z filtrem tematu.
 Brydż solo CUSTOM (gry/odrzucone) zostaje w odrzuconych.
+
+---
+
+[2026-12-09] Brydz z automą:
+
+1. uwolnic faze ustalania kontraktu:
+aktualnie kontrakt jest ustalony z góry przez porownanie punktow.
+chce moc zdecydowac sie na podbicie. zarowno jesli wychodzi ze rozgrywamy my jak i tym bardziej ze oni. 
+po prostu traktuje zadany/domyslny/wyjsciowy kontrakt jako wynikajacy z licytacji pasywno-bezpiecznych graczy. 
+ale moge go przebic. wlasciwie chyba nawet bez sztucznego limitu (ze np. tylko o 1 poziom) - reguly gry i tak to zweryfikują.
+
+nie widze czemu mialoby to zepsuc gre. inaczej byloby z zanizeniem: wtedy moge przemycac zawsze niskie kontrakty dla siebie
+i isc malymi kroczkami ku partii i robrowi, nie dopuszczajac strony przeciwnej do gry. natomiast zawyzenie wydaje sie nic nie 
+zabuzac, po prostu podejmuje ryzyko wiekszej wpadki, ale odzyskuje kontrole, ktorej aktualnie jestem pozbawiony. to nie jest
+ruch w strone lepszej namiastki licytacji tylko w kierunku lepszej zabawy: nie jest zabawnie wciąż bronic, tylko dlatego, ze
+karta nie podeszla.
+
+skoryguj jesli sie myle.
+
+2. urealnic szacowanie siły rąk (bilans):
+aktualnie liczymy tylko PH (Punkty Honorowe: ja za AKDW, reszta za kropki, czyli w zasadzie to samo tylko bardziej rozmyte).
+caly aspekt układowy jest pominiety w ramach uyproszczenia. ale są proste dodatki do systemu PH: zobacz _ref\brydz\pottage.jpg.
+Wystarczy doliczyc 1/2/3 za dubel/sing/renons - z wyjątkami BA i jesli to kolor proponowany partnera. albo mozna wziac ta druga 
+regule (gdzie renons to 5 pkt), licząc sumy na obu rękach (tak to rozzumiem, moze zle). da sie z tego zrobic prostą ale efektywną
+regule ustalania kontraktu zadanego, ktora bedzie dawala bardziej realisyczne wyniki.
+
+pyt: lepiej ręce osobno czy razem dla pary? grają i tak osobno wiec chyba osobno.
+pyt: aplikuje sie do rąk automy? wg mnie: tak: widze kolory, to wystarczy.
+pyt: zaleznosc cykliczna: najpierw miano, potem wysokosc, bo krótkości nie liczymy dla BA/koloru partnera.
+
+zrob to najprosciej !!! - ale dodaj.
+
+3. w strone sportowego = porownawczego?
+slabe rozdanie = no fun. przy robrowym. przy porownawczym nie. czy da sie ocalic ideę porownania? nie ze sobą-kiedyś jak w fotorewanżu,
+tylko z tabelką oczekiwanych/poprawnych/przeciętnych/dobrych/super rezultatów. to wykonalne tylko jesli istnieje sensowna funkcja:
+(punkty/kontrakt) => oczekiwany wynik (ilosc ugranych lew kontraktowych + nadróbki).
+jakos usrednic to sie pewnie da. moze nawet są dane w sieci?
+wtedy mozna zaszalec dalej i pojsc w zapisy na impy/maxy. to caly osobny rozdzial do nauki. ale ma sens tylko jesli da sie zrobic porownawczy.
+
+4. poprawic flow rozgrywki!
+reguly automy sformulowane aktualnie: niejasno, nieprecyzyjnie, rozmyte (nie wszystko pokrywają) a przede wszystkim juz teraz są zbyt skomplikowane.
+a) nie da sie prosciej? tzn: prostsze reguly? por. z poprzednimi wersjami:
+gry\odrzucone\tt-solo-bridge-CUSTOM.txt
+gry\odrzucone\tt-solo-bridge-CUSTOM-OLD.txt
+_ref\tt+solo\tt-solo-bridge.txt
+wydaje mi sie, ze wczesniej byly nieco prostsze - ale moze zle pamietam. sprawdz.
+b) przede wszsytkim: nawet jesli zostajemy przy aktualnych, trzeba je doprecyzowac a potem 
+c) tak sformulowac, zeby byly jak najprostsze operacyjnie. 
+np. teraz jest dużo ifów. 
+pomysł: rozpisac je na osobne kejsy, np. na kartach pomocy.
+uszczegolowienie pomyslu: pojedyncza karta pomocy w formacie a4 (albo pół), dwustronna, na dwa kejsy:
+ - gramy MY - wtedy dwie automy broniące E-W
+ - grają ONI - wtedy 3 automy: 2 grające (E rozgrywa, W dziadkiem) + broniąca: mój partner.
+Kartka rozpisuje te 3 miejsca w zwykłym układzie przestrzennym:
+    N
+W       S
+więc łatwiej się tym zarządza przy stole.
+pozostaje komplikacja wynikająca z: wist czy dokładka oraz jako która z kolei
+(to jeden i ten sam aspekt, bo wist = pierwsza w kolejnosci; potem dokładka 2, 3, 4).
+ale ten aspekt i tak jest wprzegniety pomiedzy inne ify, wiec nie wiem, czy da sie go uproscic:
+mozna by wyekstrahowac na osobne kartki, ale wtedy komplikacje w zapisie zamieniam komplikacją
+w ilosci kartek pomocy do ogarniecia (i to w trakcie gry, bo kolejnosc zmienia sie po kazdej lewie;
+przy jednej dwustronnej mam jendą na całe rozdanie).
+
+pomysl o kolejnych sposobach uproszczenia zapisu. cel: jak najmniej myslenia:
+"zaraz, co teraz robi ta automa?" - to musi byc oczywiste.

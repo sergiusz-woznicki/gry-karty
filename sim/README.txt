@@ -48,7 +48,10 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  zaslona.js  licytacja pod zasłoną: S i N z rozdań, E i W losowo (pasujący), kontrakty w otwarte karty (node zaslona.js nr próby)
  kombinacje.js  Zakłady o kolor: dokładne szanse sposobów rozegrania koloru, obrońcy najlepiej, i jak często dwa sposoby różnią się wynikiem
  wist.js     wist pod zasłoną: rozkłady zgodne z licytacją, średnia lew obrony po każdym wiście (node wist.js nr ile seed)
- brydz-automa.js  Brydż z automą: cała gra (kto gra, kontrakt z bilansu, rozgrywka/obrona, zapis), do gry/brydz-nauka/brydz-z-automa.txt
+ brydz-automa.js  Brydż z automą (stara automa, przed 2026-12-09): cała gra (kto gra, kontrakt z bilansu, rozgrywka/obrona, zapis), do gry/brydz-nauka/brydz-z-automa.txt
+ automa2.js  automa z karty pomocy Brydża z automą: obrońca defA, rozgrywająca declA, każda reguła z przełącznikiem ("obrona N", "rozgr N"; WAR=warianty;...). DEF_FLAGS / DECL_FLAGS = reguły z karty
+ brydz-dane.js    baza rozdań dla Brydża z automą (AUTOMA=2: nowa automa): lewy w kilku mianach obu stron, mocny i prosty; jsonl
+ brydz-analiza.js na bazie z brydz-dane.js: bilans (krótkości), podbicie, przebicie (kontra), rober (polityki podbijania), sesje / seria (zapis porównawczy, norma), chicago (chicago vs porównawczy, 4 i 8 rozdań), szacunek
  kontrakt-test.js  kontrakt z koszulek partnera (kropki) a z odkrytym partnerem
  koncowki.js zadania-końcówki w otwarte karty z jednym rozwiązaniem
  zaklady.js  Zakłady o kolor: dwa sposoby rozegrania koloru na tych samych rozkładach
