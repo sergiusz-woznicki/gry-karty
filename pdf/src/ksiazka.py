@@ -95,12 +95,22 @@ def build():
     # strona 1 tytul; rozkladowka zaczyna sie na stronie parzystej (lewej); zamiana tylko w obrebie rodziny
     pages, p = [('T', None, None)], 2
     queue = [(n, k, f, wide(n)) for n, k, f in IT]
-    blanks = 0
+    blanks = 0; kat = {n: k for n, k, _, _ in queue}
+    def baza(n): return re.split(r':| \(', n)[0]
     while queue:
         n, k, f, w = queue[0]
         if w and p % 2 == 1:
-            j = next((i for i, q in enumerate(queue) if not q[3] and q[1] == k and k != '_'), None)
+            # czesci tej samej gry (Polbrydz: ..., rozszerzenia (2)) zostaja w swojej kolejnosci
+            j = next((i for i, q in enumerate(queue) if not q[3] and q[1] == k and k != '_' and baza(q[0]) not in [baza(x[0]) for x in queue[:i]]), None)
             if j is not None: n, k, f, w = queue.pop(j)
+            elif pages[-1][0].startswith('indeks') and not pages[-1][2]:  # zamiast pustej strony: ostatni indeks na rozkladowke
+                pages[-1] = (*pages[-1][:2], True); p += 1; continue
+            elif k != '_' and kat.get(pages[-1][0]) == k and not pages[-1][2] and baza(pages[-1][0]) != baza(n):  # rozkladowka przed ostatnia gra z tego rozdzialu
+                prev = pages.pop(); pages += [(n, f, w), prev]; queue.pop(0)
+                for x in Z.G:
+                    if x['t'] == n: x['s'] = p - 1
+                    if x['t'] == prev[0]: x['s'] = p + 1
+                p += 2; continue
             else: pages.append(('B', None, None)); p += 1; blanks += 1; continue
         else: queue.pop(0)
         pages.append((n, f, w))

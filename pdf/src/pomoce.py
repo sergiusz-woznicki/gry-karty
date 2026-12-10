@@ -25,7 +25,8 @@ card('Automa (8 Zamków, półbrydż)', ul(
     'Dokłada, chce: najniższa bijąca, inaczej najniższa; lewa już jej: najniższa. Wciska: najwyższa niebijąca, inaczej najwyższa.',
     'Bez koloru, chce: najniższe bijące atu, inaczej najniższa nie-atu.',
     'Kolor tylko z widocznych. PODMIANKA: spodnia lepsza i legalna? Gra spodnią.',
-    'Remis: kolor krótszy w widocznych, potem kolumna z lewej.')),
+    'Remis: kolor krótszy w widocznych, potem kolumna z lewej.',
+    'Półbrydż porównawczy: zawsze chce.')),
 card('The Emissary', ul(
     'Królestwa: dowolne 2-9, po jednej. Liczba = ile debat dokładnie, kolor = atu.',
     'Wizyta: dwaj doradcy, 9 kart na rękę, kolejka 9 (trzy odkryte naprzód), jedna do sakwy; wybór królestwa, dziewięć debat.',

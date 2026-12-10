@@ -37,6 +37,8 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  kapelusz.js Kapelusz Czarodzieja    kometa.js   Kometa
  list.js     List w butelce (czyta plik gry)   melodia.js  Melodia Włóczykija
  rok.js      Rok w Dolinie           tysiac.js   Tysiąc (meldunek, los, bez oczek)
+ polbrydz-por.js  półbrydż porównawczy (nadróbki nie szkodzą, wyrównanie za PH): dane (P11 zwykły, G5 = obecna zasada, inne punktacje odrzucone), analiza, norma (bez licytacji, odrzucone), progi (ile licytować)
+ polbrydz-por-n.js  to samo dla 3 os (1v2), 4 os (1v3, pary) i z dziadkiem (dz, dzc)
  teoria.js, krok.js   dane do _teoria.txt
  lewowe.js   358 i Kierki (partia, rozdanie; opcje np, v proste, seq, swap 0)
  tryby.js    tryby dopisane: Oh Hell koop, The Emissary kompet., Turnover i Skat oficerski solo (stosiki), Skat solo
@@ -132,6 +134,9 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node teoria.js punkty-dane 1500 1 > p1.jsonl ; node teoria.js punkty p1.jsonl ...   wycena punktami brydżowymi (PH + krótkości + atuty), progi kontraktów
  node teoria.js reka 800 "AKT8 A9 K7 -" 3         jedna ręka: lewy i netto przy 4-8 (miano 0-3 trefl..pik, 4 BA)
 
+ node polbrydz-por.js dane 2500 1 G5 Xo > a.jsonl ; node polbrydz-por.js analiza a.jsonl ...     progi: pliki z teoria.js punkty-dane
+ node polbrydz-por-n.js 1v2 2500 4 6 Xzz    3 os: próg 4, dograna od 6 (0 = zwykła punktacja)
+ node game.js '{"nA":16,"SA":0,"sc":"G5","P":{"feed":0},"wyr":10,"seria":8,"fory":[0,10,20],"h":"XY","D":3000}'   porównawczy solo: wyr = norma PH, fory = start automy; marked.js tak samo
  node pom-lew.js german 200 bid 12 ; cross 200 proste 12 ; stosiki 150 kontrakt 10 ; skat3 150 10 ; slim 300 proste 10 ; f500 300 lzej 8 (G5=60) ; pikieta 600 prosta 10 ; bezik 300 kryt 10
  node pom-pb.js etapy 2000 ; node pom-solo.js gongor 1000 32 X (FULL=1) ; node pom-inne.js cuttle 400 4 8 ; node pom-machi.js rynek 400 (MID=1) ; node pom-wsp.js tichu 100 male 8
  MB_SC=pb MB_LOW=7 node reszta.js mini 400 X      MiniBridge: punktacja półbrydża, 32 karty

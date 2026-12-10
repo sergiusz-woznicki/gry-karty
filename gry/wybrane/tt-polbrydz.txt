@@ -41,6 +41,23 @@ Punktacja (jedna dla wszystkich trybów)
  * Skutek: obrońca ma dwa plany. Obalić albo - gdy się nie da - wcisnąć rozgrywającemu nadróbki. Słaba ręka też gra o coś.
  * Fory dla słabszego gracza (do wyboru): nadróbki mu nie szkodzą (2 x K, przeciwnik 0) / zaczyna z 10 pkt.
 
+Porównawczy (bliżej brydża: nadróbki nie szkodzą)
+
+ * Zamiast punktacji powyżej. Licytacja i rozgrywka bez zmian. W każdym składzie i z dziadkiem; tylko w 1 na 3 lepsza zwykła punktacja.
+ * Przed licytacją policz PH swojej ręki: A 4, K 3, Q 2, J 1. Zapisz, nie pokazuj.
+ * Kontrakt wykonany: rozgrywający 2 x K, + 1 za każdą nadróbkę, + 5 za "dograną" (K 6 i więcej).
+ * Wpadka: rozgrywający 0; przeciwnik 4 za każdą brakującą lewę.
+ * Wyrównanie po rozdaniu: porównajcie zapisane PH. Kto miał mniej PH od przeciwnika, dopisuje sobie tyle punktów, o ile PH miał mniej (6 PH przeciw 13 PH: + 7 pkt). Niezależnie od tego, kto rozgrywał i jak poszło.
+   3 os (1 na 2): każdy dopisuje tyle punktów, o ile mniej PH miał od najmocniejszej ręki przy stole.
+   Pary: porównujecie sumy PH obu par.
+   Dziadek: liczy się tylko własna ósemka, bez dziadka.
+ * Gra trwa 8 rozdań (3 os: 9) zamiast do 50. Wygrywa wyższa suma.
+
+   Kontrakt 5: 5 lew = 10:0; 6 lew = 11:0; 4 lewy = 0:4. Kontrakt 6: 6 lew = 17:0; 7 lew = 18:0.
+   Przykład: masz 6 PH, przeciwnik 13. Gra 5, bierze 6: 11 dla niego, 7 dla ciebie (wyrównanie). Wpada bez jednej: 0 dla niego, 4 + 7 = 11 dla ciebie.
+
+ * Skutek: liczy się, co zrobiłeś ze swoją kartą, nie jaka przyszła. Obrońca ma jeden plan, jak w brydżu: obalić.
+
 Warianty 2 os
 
  * Po 10 kart: 6 odkrytych, 6 zakrytych, próg 5, skala 5-10, gra do 60. Dłużej i nieco mniej losowo.
@@ -136,6 +153,12 @@ Poziomy
  * Normalny ("półinteligent"): z PODMIANKĄ, automa zaczyna z 20 pkt.
  * Trudny ("półbóg"): z PODMIANKĄ, automa zaczyna z 25 pkt.
 
+Porównawczy (punktacja z sekcji 1)
+
+ * Automa zawsze CHCE lewę, do końca rozdania. "Wciska" odpada. Reszta bez zmian.
+ * Wyrównanie: PH automy nie liczycie. Zsumujcie PH swoich rąk i porównajcie z normą: solo 10, koop 2 os 20, koop 3 os 24. Macie mniej: dopisujecie sobie tyle punktów, ile PH brakuje do normy. Macie więcej: tyle punktów, ile PH jest ponad normę, dostaje automa.
+ * 8 rozdań, wy zaczynacie od zera, automa (łatwy / normalny / trudny): solo 0 / 10 / 20, koop 2 os 20 / 30 / 40, koop 3 os 40 / 50 / 60. Najłatwiejszy: łatwy bez PODMIANKI.
+
 
 ==============================================
 3. SOLO / KOOP 1-3 os (talia znaczona)
@@ -180,6 +203,7 @@ Automa w lewach (chce / wciska jak w sekcji 2; w obrębie grupy zawsze karta z b
 Punkty i poziomy
 
  * Jak w sekcji 2: automa punktuje jak gracz i zaczyna z punktami. Łatwy 10, normalny 20, trudny 25.
+ * Porównawczy (sekcja 2): norma PH solo 10, koop 2 os 16, koop 3 os 18. Automa zaczyna (łatwy / normalny / trudny): solo 0 / 5 / 10, koop 2 os 0 / 10 / 20, koop 3 os 40 / 50 / 60.
 
 
 ==============================================
@@ -211,6 +235,16 @@ Koop 2 os: łatwy 74 / 44, normalny 57 / 29, trudny 47 / 22. Koop 3 os: łatwy 8
 Talia znaczona: solo łatwy 89 / 88, normalny 69 / 68, trudny 52 / 60 (na znaczonej mocny i średni grają solo prawie tak samo; dawniej 45 / 37); koop 2 os łatwy 89 / 70, normalny 74 / 38; koop 3 os łatwy 89 / 57, normalny 77 / 31. Niższe X przy karze za nadróbki nic nie daje (automa wtedy częściej wpada).
  * 5 6 7 8 J Q K A zamiast 7-A: gra identyczna (8 kart w kolorze, liczy się tylko kolejność), kropka dalej na 4 z 8.
  * Koop 3 os na 44 kartach (bez 9 i 10): automa za słaba (91-100%), więc pełna talia. Próbowane X = 14-22; 17 daje automie ok. 20% kontraktów.
+
+Porównawczy (sim/polbrydz-por.js, 2500 rozdań na parę graczy, każde dwa razy z zamienionymi graczami)
+ * Wygrane mocnego w 8 rozdaniach, przeciwnik: średni / odważny początkujący / ostrożny początkujący. Zwykła punktacja 74 / 88 / 92. Nadróbki nie szkodzą, bez wyrównania: 70 / 84 / 93. Z wyrównaniem: 73 / 89 / 97. Czyli los taki sam jak w zwykłym: wyrównanie zastępuje wciskanie.
+ * Kto ma o 4 i więcej PH mniej, jest w rozdaniu lepszy: zwykła punktacja 26%, bez wyrównania 20%, z wyrównaniem 32%.
+ * Wyrównanie 1 do 1: dwaj mocni, każdy PH różnicy to średnio 1,2 pkt wyniku. Liczenie także krótkości i atutów pomaga o 1-2 punkty proc., więc samo PH.
+ * Premia za "dograną" (K 6 i więcej) jest konieczna: bez niej najlepiej zawsze licytować 4 i brać nadróbki. Z nią 5-6 w 87% kontraktów, wpada 46% (zwykły: 37%).
+ * Porównanie samych lew z normą, bez licytacji (jak w Brydżu z automą): 74 / 76 / 76, bo znika pół gry. Odrzucone.
+ * Automa, wygrane mocny / średni (łatwy, normalny, trudny): solo 71 / 58, 60 / 44, 44 / 30 (bez PODMIANKI od zera 91 / 84); koop 2 os 70 / 43, 59 / 31, 45 / 20; koop 3 os 77 / 33, 67 / 23, 56 / 15. Znaczona: solo 55 / 48, 48 / 41, 40 / 34; koop 2 os 74 / 58, 63 / 46, 49 / 32; koop 3 os 82 / 52, 73 / 40, 61 / 28.
+ * Inne składy (sim/polbrydz-por-n.js, 5000 rozdań): wygrane mocnego ze średnim / słabym, najpierw zwykła punktacja, potem porównawcza. Dziadek 71 / 83 i 72 / 83; w ciemno 54 / 94 i 50 / 92; pary 75 / 80 i 72 / 76; 3 os (9 rozdań, przypadek to 33) 39 / 60 i 39 / 46. Bez wyrównania porównawcza wypada wszędzie tak samo albo gorzej.
+ * Czyli z dziadkiem tyle samo losu, w parach trochę więcej, w 3 os ze słabszymi wyraźnie więcej (zwykła punktacja lepiej karze ich błędy). 1 na 3: wyrównanie nic nie daje (30 / 30 z nim i bez), stąd zwykła.
 
 Dziadek (dwaj mocni, 500 rozdań): kontrakty 6 / 7 / 8 w 15 / 51 / 34%, średnio 6 pkt rozgrywający, 4 obrońca. Próg 5 nic nie zmienia (na 5 nikt nie gra). Licytuje się ostro: wpada około połowa kontraktów. Mocny z początkującym: 95%. Dziadek w ciemno: 6-7 najczęściej, wpada ok. 63%. Kto wychodzi (rozgrywający czy obrońca): bez różnicy.
 

@@ -1,8 +1,8 @@
 # brydz-nauka: osobny zeszyt obok zbioru (gry/brydz-nauka/*.txt): Brydz z automa, licytacja i wist pod zaslona, zaklady o kolor + karta przy stole.
 # pdf/brydz/: kazdy rozdzial osobno: <gra>.pdf (A4) i <gra>-ksiazka.pdf (A5, arkusze A4 poziomo, druk dwustronny po krotkiej krawedzi). python brydz.py
-# brydz/brydz-z-automa-karta.pdf: karta przy stole, 3 strony A4 poziomo. Strony 1-2: automa, druk dwustronny (jedna kartka; na stole lezy strona
+# brydz/brydz-z-automa-karta.pdf: karta przy stole, 2 strony A4 poziomo: automa, druk dwustronny (jedna kartka; na stole lezy strona
 # "Gracie wy" albo "Grają oni"), rece rozlozone jak przy stole: N u gory, W z lewej, E z prawej, ty na dole.
-# Strona 3: przygotowanie, kontrakt, zapis (zgiac na pol).
+# brydz/brydz-z-automa-a4-ksiazka.pdf: cala gra na jednej kartce A4 zlozonej dwa razy (A6, common.ksiazka8); okladki: z przodu przygotowanie i kontrakt, z tylu zapis.
 import io, re
 from common import *
 import teoria as T
@@ -50,7 +50,7 @@ STRONA_ONI = '''<section class="strona"><h2>Grają oni <span>rozgrywa E, dziadki
 <div class="E"><h3>E: rozgrywający</h3><p>Zakryty.</p>%s</div>
 <div class="S"><h3>S: ty</h3><p>Wistujesz. Kolejność: S, W, N, E. Kolor pary N+S: N z koszulek, ty ze swojej ręki.</p></div>
 </div></section>''' % (obronca('ty', 'N+S'), ROZGR, WSPOLNE, ROZGR)
-ZAPIS = '''<section class="strona zgiecie"><div class="pol"><h2>Brydż z automą: przygotowanie i kontrakt</h2>
+PRZOD = '''<h2>Brydż z automą: przygotowanie i kontrakt</h2>
 <h3>Przygotowanie</h3><p>Ty S, partner N naprzeciw, W po lewej, E po prawej. Po 13 kart. N, E, W zakryte, każda ręka w 4 rzędach (kolor na rząd); kropki bliżej środka, bez kropki z brzegu.</p>
 <h3>Kto gra</h3><p>Twoje PH (A 4, K 3, D 2, W 1) + PH partnera N z kropek. Ich PH: 40 minus wasze.</p>
 <table class="t"><tr><th>kropki N</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
@@ -60,8 +60,8 @@ ZAPIS = '''<section class="strona zgiecie"><div class="pol"><h2>Brydż z automą
 <p><b>Punkty strony:</b> PH strony; w kontrakcie kolorowym plus <b>krótkości</b> każdej ręki: dubel 1, singiel 2, renons 3 (nie w atu).</p>
 <table class="t"><tr><th></th><th>20-22</th><th>23-24</th><th>25</th><th>26-28</th><th>29-32</th></tr><tr><th>BA</th><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td></tr><tr><th>♥ ♠</th><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td></tr><tr><th>♣ ♦</th><td>2</td><td>3</td><td>3</td><td>3</td><td>5</td></tr></table>
 <p>33+ szlemik, 37+ szlem.</p>
-<h3>Podbicie (rober, chicago)</h3><p>Przed wistem. Gracie wy: dowolny wyższy kontrakt. Grają oni: przebij ich kontrakt dowolnym wyższym (rozgrywasz ty, dziadek N); ich dograną albo szlem: z kontrą. Niżej nie wolno; automa dalej nie licytuje.</p></div>
-<div class="pol"><h2>Zapis</h2><h3>Robrowy</h3><table class="t">
+<h3>Podbicie (rober, chicago)</h3><p>Przed wistem. Gracie wy: dowolny wyższy kontrakt. Grają oni: przebij ich kontrakt dowolnym wyższym (rozgrywasz ty, dziadek N); ich dograną albo szlem: z kontrą. Niżej nie wolno; automa dalej nie licytuje.</p>'''
+TYL = '''<h2>Zapis</h2><h3>Robrowy</h3><table class="t">
 <tr><th>pod kreską</th><td>kontrakt wykonany: ♣♦ 20, ♥♠ 30, BA 40 + 30 za lewę ponad 6</td></tr>
 <tr><th>partia</th><td>100 pod kreską (też na raty); podkreśl, obie strony od zera</td></tr>
 <tr><th>nadróbka</th><td>jak lewa (BA 30)</td></tr>
@@ -74,20 +74,18 @@ ZAPIS = '''<section class="strona zgiecie"><div class="pol"><h2>Brydż z automą
 <h3>Porównawczy</h3><p>Seria 4 albo 8 rozdań, bez podbijania. Rozgrywasz: wasze lewy minus norma. Bronisz: norma minus ich lewy. Norma (lewy do punktów strony):</p>
 %s
 <p>Suma serii: 0 przeciętny; dobry +2 (4 rozdania) / +3 (8), świetny +4 / +6.</p>
-<p><b>Ile losu</b> (lepszy gracz wygrywa ze słabszym na innych kartach): chicago 65%% (4 rozdania) / 73%% (8); porównawczy 73%% / 84%%; rober 71%%.</p></div></section>'''
+<p><b>Ile losu</b> (lepszy gracz wygrywa ze słabszym na innych kartach): chicago 65%% (4 rozdania) / 73%% (8); porównawczy 73%% / 84%%; rober 71%%.</p>'''
 CCSS = '''h1{break-before:page}h1:first-of-type{break-before:auto}.strona{break-before:page;font-size:.92em}.strona h2{margin-top:0}.strona h2 span{font-weight:400;font-size:.75em;color:#444;margin-left:.6em}
 .strona h3{margin:.1em 0 .15em;font-size:1.05em}.strona p{margin:.15em 0}.strona ol{margin:.1em 0;padding-left:1.3em}.strona li{margin:.08em 0}
 .stol{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:". N ." "W C E" ". S .";gap:3mm}
 .stol>div{border:.6pt solid #555;border-radius:2mm;padding:1.5mm 2.5mm}.stol .C{grid-area:C;background:#f2f2f2}.stol .N{grid-area:N}.stol .W{grid-area:W}.stol .E{grid-area:E}.stol .S{grid-area:S}
-.zgiecie{display:flex;gap:6mm}.pol{flex:1}
 table.t{border-collapse:collapse;margin:.2em 0}table.t td,table.t th{border:.4pt solid #777;padding:.05em .35em;text-align:left}'''
-# karta osobno: A4 poziomo; strona zapisu: dwie polowki A5 obok siebie, linia zgiecia na srodku
-KCSS = '''@page{size:A4 landscape;margin:0}body{margin:0}.strona{box-sizing:border-box;width:297mm;height:209mm;padding:9mm 11mm;overflow:hidden;font-size:12pt}.strona:first-child{break-before:auto}
-.zgiecie{display:flex;padding:0}.pol{box-sizing:border-box;width:148.5mm;height:209mm;padding:10mm 11mm;overflow:hidden;font-size:10pt}.pol+.pol{border-left:.4pt dashed #999}'''
+# karta osobno: A4 poziomo
+KCSS = '''@page{size:A4 landscape;margin:0}body{margin:0}.strona{box-sizing:border-box;width:297mm;height:209mm;padding:9mm 11mm;overflow:hidden;font-size:12pt}.strona:first-child{break-before:auto}'''
 
 
 def card_html():
-    return STRONA_WY + STRONA_ONI + ZAPIS % norma()
+    return STRONA_WY + STRONA_ONI
 
 
 DIR = 'brydz/'  # pdf/brydz/ (i pdf/src/brydz/ na html)
@@ -113,6 +111,21 @@ def card():
     return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Brydż z automą: karta</title><style>%s%s%s</style></head><body>%s</body></html>' % (T.CSS, CCSS, KCSS, card_html())
 
 
+# ksiazeczka A4: w srodku tekst gry bez czesci, ktore sa na okladkach (przygotowanie, kontrakt, zapis); z nich tylko to, czego tam brak
+def a4():
+    s = io.open(SRC / 'brydz-z-automa.txt', encoding='utf8').read().replace('\r\n', '\n')
+    L = s.split('\n')
+    body, _ = split_stats('\n'.join(L[2:]))
+    cz = [x.strip('\n') for x in re.split(r'\n\* \* \*\n', body)]
+    by = {x.split('\n')[0].split(' (')[0]: x for x in cz}
+    prz = re.search(r'Przykład: (wasze PH .*)', by['Kto gra'])[1]
+    jas = re.search(r'Jassem .*', by['Zapis robrowy'])[0]
+    pomoc = '<h3>Kto gra: przykład (18-22)</h3><p>%s</p>' % esc(prz[0].upper() + prz[1:])
+    zapis = '<h3>Zapis: dopowiedzenia</h3><ul><li>Rober: bez premii za honory. %s</li><li>Chicago: 100 pod kreską zbiera się od razu albo na raty w obrębie rundy.</li><li>Porównawczy: wysokość kontraktu i założenia nie mają znaczenia, liczą się lewy.</li><li>Ile losu (okładka): jak często komputer mocny ma lepszy wynik od prostego, gdy grają inne karty.</li></ul>' % esc(jas)
+    flow = '<h1 class="t">%s</h1><p>%s</p>' % (esc(L[0]), esc(L[1])) + to_html(cz[0], True) + '<p><b>Przygotowanie, kontrakt:</b> okładka z przodu. <b>Zapis:</b> okładka z tyłu.</p>' + pomoc + to_html(by['Rozgrywka'] + '\n\n' + by['Automa'], True) + zapis
+    ksiazka8(DIR + 'brydz-z-automa-a4-ksiazka', PRZOD, flow, TYL % norma(), 'table.t{margin:.2em 0}h1.t{font-size:1.6em}', (10, 13.4, 10))
+
+
 if __name__ == '__main__':
     (OUT / 'src' / 'brydz').mkdir(exist_ok=True)
     for g in GAMES:
@@ -123,3 +136,4 @@ if __name__ == '__main__':
         os.remove(OUT / (DIR + g + '-a5.pdf'))
         print(g + '-ksiazka: stron A5', n, '->', L, 'arkuszy', L // 4)
     render(card(), DIR + 'brydz-z-automa-karta')
+    a4()

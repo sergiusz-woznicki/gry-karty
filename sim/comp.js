@@ -29,8 +29,9 @@ function novBid(hand, T, scale) { // returns best [k, s] estimate
   }
   return [Math.round(best[0]), best[1]];
 }
+let GREEDY = false; // nadrobki nie szkodza: obie strony chca lew do konca
 function mkState(hands, dead, trump, K, decl, T, lead) {
-  return { n: 2, own: [0, 0], team: [0, 1], hands: [hands[0].slice(), hands[1].slice()], cols: [null, null], dead: dead.slice(), trump, K, declTeam: decl, tricks: [0, 0], trick: [], turn: lead, done: 0, T, voids: [[0, 0, 0, 0], [0, 0, 0, 0]] };
+  return { n: 2, own: [0, 0], team: [0, 1], hands: [hands[0].slice(), hands[1].slice()], cols: [null, null], dead: dead.slice(), trump, K, declTeam: decl, tricks: [0, 0], trick: [], turn: lead, done: 0, T, voids: [[0, 0, 0, 0], [0, 0, 0, 0]], bids: GREEDY ? [99, 99] : undefined };
 }
 // distribution table for bidding: dist[decl][s][tricks] from POV me, decl=me/opp, K-dependent rollouts (aim at k)
 let KF=0;
@@ -54,10 +55,10 @@ function evTable(me, hands, dead, T, Kmin, sc, N) {
 function auction(types, hands, dead, T, Kmin, sc, starter, N) {
   let cur = -1, owner = -1, passes = 0, turn = starter;
   const ev = [null, null], nb = [null, null];
-  for (let p = 0; p < 2; p++) if (types[p] === 'X') ev[p] = evTable(p, hands, dead, T, Kmin, sc, N); else nb[p] = novBid(hands[p], T, types[p] === 'n' ? 1.1 : types[p] === 'm' ? 1.35 : 1.6);
+  for (let p = 0; p < 2; p++) if (types[p] === 'X' || types[p] === 'Y') ev[p] = evTable(p, hands, dead, T, Kmin, sc, types[p] === 'X' ? N : 8); else nb[p] = novBid(hands[p], T, types[p] === 'n' ? 1.1 : types[p] === 'm' ? 1.35 : 1.6);
   for (let guard = 0; guard < 40; guard++) {
     let bid = -1;
-    if (types[turn] === 'X') {
+    if (types[turn] === 'X' || types[turn] === 'Y') {
       const t = ev[turn]; let base = cur >= 0 ? t[1][cur] : 0; let bv = base + 0.3;
       for (let b = Math.max(cur + 1, Kmin * 5); b <= T * 5 + 4; b++) { const v = t[0][b]; if (v > bv) { bv = v; bid = b; } }
     } else { const [k, s] = nb[turn]; if (k >= Kmin) { let b = k * 5 + s; const lo = Math.max(cur + 1, Kmin * 5); if (b >= lo) { // bid cheapest in suit s
@@ -72,7 +73,7 @@ function playDeal(types, hands, dead, T, Kmin, sc, starter, N) {
   if (!a) return { p: [0, 0], a: null };
   const st = mkState(hands, dead, a.s, a.K, a.decl, T, a.decl);
   const util = (x, team) => { const p = sc(x.K, x.tricks[x.declTeam], x.T); return team === x.declTeam ? p[0] - p[1] : p[1] - p[0]; };
-  while (st.done < st.T) { const s = st.turn; E.applyCard(st, s, types[s] === 'X' ? E.mcPlay(st, s, 24, util) : E.heur(st, s)); }
+  while (st.done < st.T) { const s = st.turn; E.applyCard(st, s, types[s] === 'X' || types[s] === 'Y' ? E.mcPlay(st, s, types[s] === 'X' ? 24 : 3, util) : E.heur(st, s)); }
   const t = st.tricks[a.decl], q = sc(a.K, t, T); const p = [0, 0]; p[a.decl] = q[0]; p[1 - a.decl] = q[1];
   return { p, a, t };
 }
@@ -90,7 +91,7 @@ const DV = {
   keep10: () => { const d = E.shuffle(E.deck(7)); const a = d.slice(0, 10), b = d.slice(10, 20); const ka = keep(a, 8), kb = keep(b, 8); return { hands: [ka, kb], dead: d.slice(20).concat(a.filter(c => !ka.includes(c)), b.filter(c => !kb.includes(c))), T: 8, K: 4 }; },
 };
 DV.ten6=()=>{const g=DV.ten();g.dead=g.dead.slice(6);return g;};
-module.exports = { SC, DV, playDeal, evTable, mkState };
+module.exports = { SC, DV, playDeal, evTable, mkState, setGreedy: g => { GREEDY = g; } };
 if (require.main === module) {
   const [, , dv, scn, nD, t0, t1, sd] = process.argv; const D = +nD; E.setSeed(+(sd || 7));
   KF=dv==='keep12'?12:dv==='keep10'?10:0; const diffs = []; const st = { decl: [0, 0], K: {}, ex: 0, ov: 0, dn: 0, pass: 0, str: 0, strN: 0 }; let hcpc = [];

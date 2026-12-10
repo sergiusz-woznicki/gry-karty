@@ -1,6 +1,9 @@
 // full solo/coop game: auction + play
 const E = require('./engine.js'), So = require('./solo.js'); const { S, R } = E;
-const SCORE = { P11: (K, t) => t === K ? [2 * K, 0] : t > K ? [K, 2 * (t - K)] : [0, 4 * (K - t)], S0: (K, t) => t === K ? [2 * K + 3, 0] : t > K ? [2 * K, 0] : [0, 5 + 3 * (K - t)] };
+const PH = h => h.reduce((a, c) => a + Math.max(0, R(c) - 10), 0);
+// wyrownanie (polbrydz porownawczy): strona gracza ma mniej PH niz norma cfg.wyr: dostaje roznice, ma wiecej: dostaje automa
+const wyr = (cfg, x) => cfg.wyr === undefined ? x.p : x.ph < cfg.wyr ? [x.p[0] + cfg.wyr - x.ph, x.p[1]] : [x.p[0], x.p[1] + x.ph - cfg.wyr];
+const SCORE = { G5: (K, t) => t >= K ? [2 * K + t - K + (K >= 6 ? 5 : 0), 0] : [0, 4 * (K - t)], Z1: (K, t) => t >= K ? [2 * K + t - K, 0] : [0, 4 * (K - t)], P11: (K, t) => t === K ? [2 * K, 0] : t > K ? [K, 2 * (t - K)] : [0, 4 * (K - t)], S0: (K, t) => t === K ? [2 * K + 3, 0] : t > K ? [2 * K, 0] : [0, 5 + 3 * (K - t)] };
 // ---- automa bid predicates: can(tops, K, s)
 const F = c => R(c) >= 11;
 function sila(tops, s) { let v = 0; for (const c of tops) { if (F(c)) v++; if (S(c) === s) v++; } return v; }
@@ -76,7 +79,7 @@ function playGame(cfg, hum) {
     if (bid >= 0) { cur = bid; owner = who; passes = 0; log.push([who, bid]); } else passes++;
     t++; if ((cur >= 0 && passes >= np - 1) || passes >= np) break;
   }
-  if (cur < 0) return { pass: 1, p: [0, 0] };
+  if (cur < 0) return { pass: 1, p: [0, 0], ph: PH(g.hands.flat()) };
   const K = Math.floor(cur / 5), s = cur % 5, decl = owner === 'A' ? 1 : 0;
   const hSeats = cfg.seats.map((x, i) => x === 'H' ? i : -1).filter(i => i >= 0), aSeat = cfg.seats.indexOf('A');
   let rest = pool, dead = []; if (cfg.nA) { dead = pool.slice(cfg.nA - tops.length); rest = pool.slice(0, Math.max(0, cfg.nA - tops.length)); }
@@ -84,16 +87,19 @@ function playGame(cfg, hum) {
   const util = (x, team) => { const p = (x.declTeam && cfg.scA || cfg.sc)(x.K, x.tricks[x.declTeam], x.T); return team === x.declTeam ? p[0] - p[1] : p[1] - p[0]; };
   while (st.done < st.T) { const q = st.turn; E.applyCard(st, q, st.own[q] ? st.autoF(st, q) : hum === 'X' ? E.mcPlay(st, q, 20, util) : hum === 'Y' ? E.mcPlay(st, q, 3, util) : E.heur(st, q)); }
   const tr = st.tricks[decl], sc = (decl && cfg.scA || cfg.sc)(K, tr, cfg.T); const p = decl ? [sc[1], sc[0]] : sc;
-  return { p, K, s, decl, tr, nb: log.length, cols: tops.length };
+  return { p, K, s, decl, tr, nb: log.length, cols: tops.length, ph: PH(g.hands.flat()) };
 }
+function regPH(r) { const n = r.length, mx = r.reduce((a, x) => a + x.ph, 0) / n, v = x => x.p[0] - x.p[1], my = r.reduce((a, x) => a + v(x), 0) / n; let xy = 0, xx = 0; for (const x of r) { xy += (x.ph - mx) * (v(x) - my); xx += (x.ph - mx) ** 2; } return `srPH ${mx.toFixed(1)} nachyl ${(xy / xx).toFixed(2)}`; }
+// szanse partii (do 50 albo "seria":8 rozdan) przy roznych forach automy: opcja "fory":[0,5,...]
+function fory(cfg, r) { return (cfg.fory || []).map(h => { let w = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = h, n = 0; while (cfg.seria ? n < cfg.seria : a < 50 && b < 50 && n < 99) { const x = wyr(cfg, r[(E.rnd() * r.length) | 0]); a += x[0]; b += x[1]; n++; } w += a > b ? 1 : 0; } return h + ': ' + (w / 60).toFixed(0) + '%'; }).join(' '); }
 function stats(cfg, D, hum, sd) {
   E.setSeed(sd || 11); const r = []; for (let i = 0; i < D; i++) r.push(playGame(cfg, hum));
   const m = k => r.reduce((a, x) => a + x.p[k], 0) / D; const pass = r.filter(x => x.pass).length;
   const side = d => { const a = r.filter(x => !x.pass && x.decl === d); const K = {}; a.forEach(x => K[x.K] = (K[x.K] || 0) + 1); return `${(100 * a.length / D).toFixed(0)}% K${JSON.stringify(K).replace(/"/g, '')} ex/ov/dn ${[x => x.tr === x.K, x => x.tr > x.K, x => x.tr < x.K].map(f => (100 * a.filter(f).length / (a.length || 1)).toFixed(0)).join('/')}`; };
-  let w = 0, len = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = cfg.hA || 0, n = 0; while (a < 50 && b < 50 && n < 99) { const x = r[(E.rnd() * D) | 0]; a += x.p[0]; b += x.p[1]; n++; } w += a > b ? 1 : a === b ? .5 : 0; len += n; }
-  return `${hum}: pts H ${m(0).toFixed(1)} A ${m(1).toFixed(1)} WIN ${(w / 60).toFixed(0)}% (${(len / 6000).toFixed(1)}d) | H decl ${side(0)} | A decl ${side(1)} | pass ${pass} bids ${(r.reduce((a, x) => a + (x.nb || 0), 0) / D).toFixed(1)}`;
+  let w = 0, len = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = cfg.hA || 0, n = 0; while (a < 50 && b < 50 && n < 99) { const x = wyr(cfg, r[(E.rnd() * D) | 0]); a += x[0]; b += x[1]; n++; } w += a > b ? 1 : a === b ? .5 : 0; len += n; }
+  return `${hum}: pts H ${m(0).toFixed(1)} A ${m(1).toFixed(1)} WIN ${(w / 60).toFixed(0)}% (${(len / 6000).toFixed(1)}d) | H decl ${side(0)} | A decl ${side(1)} | pass ${pass} bids ${(r.reduce((a, x) => a + (x.nb || 0), 0) / D).toFixed(1)} ${regPH(r)} ${fory(cfg, r)}`;
 }
-module.exports = { SCORE, CAN, stats, playGame, sila, autoBid, F };
+module.exports = { PH, wyr, fory, regPH, SCORE, CAN, stats, playGame, sila, autoBid, F };
 if (require.main === module) {
   const SA = (K, t) => t >= K ? [2 * K, 0] : [0, 4 * (K - t)];
   const SA2 = (K, t) => t >= K ? [2 * K, 2 * (t - K)] : [0, 4 * (K - t)]; // automa bez kary, obroncy 2 za nadrobke

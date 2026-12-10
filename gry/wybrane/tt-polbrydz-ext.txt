@@ -175,6 +175,7 @@ Los kasuje się przez granie tych samych kart dwa razy.
  * Drabina + Dziadek: tak (6, 7, 8).
  * Dwie tajemnice + Połówki: tak, zapowiedź w drugim rozdaniu z pełną wiedzą jest już pojedynkiem blefu ("półprawd").
  * Dwie tajemnice + Drabina: nie, obie zastępują punktację.
+ * Punktacja porównawcza (tt-polbrydz.txt, sekcja 1) + Połówki, Draft 16 lub Przetarg: tak, PH liczysz w każdym rozdaniu. Z Drabiną i Dwiema tajemnicami: nie, mają własną punktację.
  * Na początek: 8-latek - Przetarg; potem Drabina bez połówek. Dorośli - Drabina; Dwie tajemnice, gdy drażni los rozdania.
 
 

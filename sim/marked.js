@@ -3,7 +3,7 @@ const E = require('./engine.js'), So = require('./solo.js'); const { S, R } = E;
 function autoM(st, seat) {
   const trump = st.trump, dot = st.dot, P = st.P, H = st.cols[seat].map(c => c[0]); const d = c => R(c) >= dot ? 1 : 0;
   const cnt = [0, 0, 0, 0]; for (const c of H) cnt[S(c)]++;
-  const t = st.tricks[st.declTeam]; const want = t < st.K || (P.greedy && st.declTeam === 1);
+  const t = st.tricks[st.declTeam]; const want = t < st.K || (P.greedy && st.declTeam === 1) || P.feed === 0;
   const pick = (arr, f) => { let b = arr[0], bv = -1e9; for (const c of arr) { const v = f(c); if (v > bv) { bv = v; b = c; } } return b; };
   if (!st.trick.length) {
     if (!want) return pick(H, c => -d(c) * 10 - (S(c) === trump ? 20 : 0) + cnt[S(c)]);
@@ -65,14 +65,14 @@ function play(cfg, hum) {
     if (bid >= 0) { cur = bid; owner = who; passes = 0; nb++; } else passes++;
     t++; if ((cur >= 0 && passes >= order.length - 1) || passes >= order.length) break;
   }
-  if (cur < 0) return { pass: 1, p: [0, 0] };
+  const ph = G.PH(hands.flat()); if (cur < 0) return { pass: 1, p: [0, 0], ph };
   const K = Math.floor(cur / 5), s = cur % 5, decl = owner === 'A' ? 1 : 0; const st = mk(K, s, decl, decl ? aS : hS[owner]);
   while (st.done < st.T) { const q = st.turn; E.applyCard(st, q, st.own[q] ? autoM(st, q) : E.mcPlay(st, q, hum === 'X' ? 20 : 3, util)); }
-  const tr = st.tricks[decl], sc = (decl && cfg.scA || cfg.sc)(K, tr, cfg.T); return { p: decl ? [sc[1], sc[0]] : sc, K, s, decl, tr, nb };
+  const tr = st.tricks[decl], sc = (decl && cfg.scA || cfg.sc)(K, tr, cfg.T); return { p: decl ? [sc[1], sc[0]] : sc, K, s, decl, tr, nb, ph };
 }
 const SA = (K, t) => t >= K ? [2 * K, 0] : [0, 4 * (K - t)];
 const o = JSON.parse(process.argv[2]);
-const cfg = { nH: 1, T: 8, Kmin: 4, nA: 8, minus: 1, seats: ['H', 'A'], sc: G.SCORE.P11, scA: o.SA === 0 ? null : SA, ...o, P: { greedy: o.SA === 0 ? 0 : 1, mlead: 'T', ...(o.P || {}) } };
+const cfg = { nH: 1, T: 8, Kmin: 4, nA: 8, minus: 1, seats: ['H', 'A'], scA: o.SA === 0 ? null : SA, ...o, sc: G.SCORE[o.sc || 'P11'], P: { greedy: o.SA === 0 ? 0 : 1, mlead: 'T', ...(o.P || {}) } };
 const D = o.D || 600; E.setSeed(21);
 if (o.feat) {
   const tab = {};
@@ -81,6 +81,6 @@ if (o.feat) {
 } else for (const h of (o.h || 'XY').split('')) {
   const r = []; for (let i = 0; i < D; i++) r.push(play(cfg, h)); const m = k => r.reduce((a, x) => a + x.p[k], 0) / D;
   const side = q => { const a = r.filter(x => !x.pass && x.decl === q), K = {}; a.forEach(x => K[x.K] = (K[x.K] || 0) + 1); return (100 * a.length / D).toFixed(0) + '% K' + JSON.stringify(K).replace(/"/g, '') + ' ex/ov/dn ' + [x => x.tr === x.K, x => x.tr > x.K, x => x.tr < x.K].map(f => (100 * a.filter(f).length / (a.length || 1)).toFixed(0)).join('/'); };
-  let w = 0, len = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = cfg.hA || 0, n = 0; while (a < 50 && b < 50 && n < 99) { const x = r[(E.rnd() * D) | 0]; a += x.p[0]; b += x.p[1]; n++; } w += a > b ? 1 : 0; len += n; }
-  console.log(o.name, h, 'pts H', m(0).toFixed(1), 'A', m(1).toFixed(1), 'WIN', (w / 60).toFixed(0) + '% (' + (len / 6000).toFixed(1) + 'd) | H', side(0), '| A', side(1), 'bids', (r.reduce((a, x) => a + (x.nb || 0), 0) / D).toFixed(1));
+  let w = 0, len = 0; for (let i = 0; i < 6000; i++) { let a = 0, b = cfg.hA || 0, n = 0; while (a < 50 && b < 50 && n < 99) { const x = G.wyr(cfg, r[(E.rnd() * D) | 0]); a += x[0]; b += x[1]; n++; } w += a > b ? 1 : 0; len += n; }
+  console.log(o.name, h, 'pts H', m(0).toFixed(1), 'A', m(1).toFixed(1), 'WIN', (w / 60).toFixed(0) + '% (' + (len / 6000).toFixed(1) + 'd) | H', side(0), '| A', side(1), 'bids', (r.reduce((a, x) => a + (x.nb || 0), 0) / D).toFixed(1), G.regPH(r), G.fory(cfg, r));
 }

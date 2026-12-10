@@ -47,6 +47,6 @@ function mk(o) {
   const n = o.seats.length, own = o.seats.map(x => x === 'A' ? 1 : 0), team = own.slice(); const hands = [], cols = []; let h = 0; const shared = [];
   o.seats.forEach((x, i) => { if (x === 'A') { hands.push(null); cols.push(o.cols); shared.push(i); } else { hands.push(o.hands[h++].slice()); cols.push(null); } });
   const cc = o.cols.map(c => c.slice()); for (const i of shared) cols[i] = cc;
-  return { n, own, team, hands, cols, dead: o.dead || [], trump: o.trump, K: o.K, declTeam: o.declTeam, tricks: [0, 0], trick: [], turn: o.lead, done: 0, T: o.hands[0].length, voids: own.map(() => [0, 0, 0, 0]), autoF: o.autoF || autoF, P: o.P, sharedCols: shared, open: o.open };
+  return { n, own, team, hands, cols, dead: o.dead || [], trump: o.trump, K: o.K, declTeam: o.declTeam, tricks: [0, 0], trick: [], turn: o.lead, done: 0, T: o.hands[0].length, voids: own.map(() => [0, 0, 0, 0]), autoF: o.autoF || autoF, P: o.P, bids: o.P && o.P.feed === 0 ? [99, 99] : undefined, /* feed 0: nadrobki nie szkodza, wszyscy chca lew do konca */ sharedCols: shared, open: o.open };
 }
 module.exports = { autoF, build, mk, P };

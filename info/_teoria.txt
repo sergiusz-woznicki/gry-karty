@@ -148,6 +148,7 @@ Machiavelli. Szukaj układów, których skraje są do ruszenia (czwórki, ciągi
  * Dziadek. Zwiększa informację jawną i robi asymetrię 2 na 1. Im wcześniej widoczny, tym mniej losu i tym ostrzejsza licytacja.
  * Licytacja o kontrakt (przebijanie): silna ręka decyduje, słaba nie ma głosu. Zapowiedź każdego: wszyscy grają o swoje. W ciemno: nie masz informacji, masz blef.
  * Punktacja "dokładnie" zamiast "co najmniej". Odwraca wartość nadróbki z nagrody w karę; słaba ręka ma plan. To największa zmiana na rzecz umiejętności w półbrydżu [S].
+ * Wyrównanie za kartę (półbrydż porównawczy): kto miał mniej PH od przeciwnika, dopisuje tyle punktów, o ile PH miał mniej. Nie zmienia decyzji w grze, tylko odejmuje los rozdania. [S] Daje tyle co punktacja "dokładnie": mocny wygrywa 8 rozdań z odważnym początkującym w 89% (dokładnie: 88%, ani jedno, ani drugie: 84%).
  * Kara za wpadkę. Zbyt mała: wszyscy przebijają, zbyt duża: nikt nie licytuje. Dobrze: stała za lewę, nie za kontrakt. [S] Drabina bez kary trwa ponad 30 rozdań zamiast 6.
  * Oczka na kartach. Wprowadzają drugi wynik i liczenie; dają znaczenie kartom, którymi i tak się wygrywa. Wolno wyciąć; gra zwykle zostaje.
  * Meldunki. Wynik z szczęścia rozdania, chyba że wymagają poświęcenia w grze (Schnapsen: para tylko z wyjścia).

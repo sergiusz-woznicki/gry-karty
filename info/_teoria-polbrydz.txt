@@ -29,7 +29,7 @@ Tak, w dwóch trzecich. Gra na styk składa się z trzech umiejętności i tylko
 
  * Liczenie i plan przed pierwszą kartą (ile lew pewnych, ile oddań, skąd reszta). To jest brydż od pierwszej lekcji, a także każda lewowa z kontraktem: 500, Skat, Tysiąc, MiniBridge.
  * Kolejność (timing): kiedy brać pewniaki, kiedy oddawać, kiedy wyciągać atuty, co zostawić na koniec. W brydżu nazywa się to tak samo i decyduje o połowie rozgrywek: wyrabianie koloru, przebitki w krótszej ręce, wpuszczenie przeciwnika na końcu. W półbrydżu ćwiczy się to szybciej, bo kart jest 16, nie 52, a błąd kolejności od razu widać w punktach.
- * Unikanie nadróbek. To jest typowe dla gier z dokładną zapowiedzią: Oh Hell / Wizard, Ninety-Nine, The Emissary, 8 Zamków, Zielnik. W brydżu nadróbka nic nie kosztuje, więc tego się nie przeniesie; przeniesie się za to nawyk "najpierw kontrakt, potem reszta", czyli rozgrywka bezpieczna.
+ * Unikanie nadróbek. To jest typowe dla gier z dokładną zapowiedzią: Oh Hell / Wizard, Ninety-Nine, The Emissary, 8 Zamków, Zielnik. W brydżu nadróbka nic nie kosztuje, więc tego się nie przeniesie; przeniesie się za to nawyk "najpierw kontrakt, potem reszta", czyli rozgrywka bezpieczna. Kto chce grać od razu po brydżowemu: wariant porównawczy (rozdział 9), nadróbki nie szkodzą.
 
 Obrona przenosi się w całości: "ile lew brakuje mi do obalenia" i "którą kartę przeciwnik musi jeszcze zagrać" to ten sam rachunek w każdej grze z kontraktem.
 
@@ -288,6 +288,19 @@ Dwa plany: obalić (4 za lewę) albo wcisnąć (2 za nadróbkę i połowa premii
  * Drabina: 4 na początku łatwe, na końcu trudne; licz, czego przeciwnik jeszcze potrzebuje, i blokuj go (przebij, nawet jeśli tobie ten szczebel nic nie daje). Otwarcie 5 zabiera mu 4.
  * Przetarg: kładź o 1 niżej niż wycena, gdy przeciwnik zwykle kładzie wyżej; przy remisach decyduje otwierający, więc otwierając, możesz być skromniejszy.
  * Dwie tajemnice: zapowiedz 4 bez wyraźnej ręki; 2-3, gdy przeciwnik prawie na pewno nie zbierze twoich wszystkich; licz z zagrań, jaką ma zapowiedź (kto chce oddać po czterech lewach, ten ma mniej).
+
+Porównawczy (nadróbki nie szkodzą, kto miał mniej PH, dopisuje tyle punktów, o ile PH miał mniej)
+
+ * Co zostaje z tej teorii: wycena ręki (rozdział 1), wiedza o kartach (4), obalanie (6). Co odpada: wciskanie, oddawanie nadmiaru i cała gra na styk. Zadania z rozdziału 10 są do zwykłej punktacji.
+ * [S] Ile licytować bez konkurencji: punkty z rozdziału 1 (PH + krótkości + atuty), ale tylko dwa progi, jak częściówka i dograna w brydżu:
+   10-19 pkt: 4. 20-29 pkt: 6 ("dograna", + 5). 30+ pkt: 7.
+ * Dlaczego nie 5: piąta lewa jako nadróbka daje 1 pkt, zalicytowana 2, a wpadka kosztuje kilkanaście. 5 licytuj tylko po to, żeby przebić przeciwnika.
+ * [S] Netto przy 4 / 5 / 6 / 7: ręka na 12 pkt 5,6 / 1,5 / -3,1 / -9,7; na 16: 8,6 / 6,8 / 3,8 / -4,4; na 19: 9,8 / 10,0 / 10,1 / 1,2; na 22: 10,5 / 11,4 / 15,2 / 8,5.
+ * [S] W licytacji z przeciwnikiem kończy się zwykle na 5-6 (87% kontraktów), a 46% wpada: odebranie kontraktu jest warte ryzyka, bo obrońca dostaje tylko 4 za lewę.
+ * Wyrównanie nie zmienia ani licytacji, ani rozgrywki: zależy tylko od kart. Licytuj i graj tak, jakby go nie było. Wyjątek: ostatnie rozdanie serii, gdy wiesz, ile brakuje.
+ * Rozgrywka: najpierw zapewnij kontrakt, potem bierz, co się da. Boczne pewniaki wcześnie (5b) zostaje, wychodzenie do oddania nie.
+ * Obrona: do obalenia 9 - K lew. Figury nie są już ciężarem: nie wyrzucaj ich.
+ * Progi 10 / 20 / 30 są dla 2 os. [S] 3 os (1 na 2): najczęściej 4 (połowa kontraktów), "dograna" w co czwartym. Pary: najczęściej 6. Z dziadkiem: 7-8, a dwie trzecie wpada.
  * Połówki: zapamiętaj najpierw wszystkie asy i atuty.
  * Dziadek: kto nie ma krótkiego koloru, nie licytuje wysoko; dziadek wzmacnia długość, nie wymienia braków.
  * Drabina z automą: jej nadróbki to pół szczebla, jak u ciebie, za to zaczyna z gotowymi 4 i 5. Musi więc zrobić tylko 6: blokuj szóstki, przebijając jej odzywki na 6 albo pasując i obalając.
