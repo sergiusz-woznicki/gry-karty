@@ -52,12 +52,12 @@ STRONA_ONI = '''<section class="strona"><h2>Grają oni <span>rozgrywa E, dziadki
 </div></section>''' % (obronca('ty', 'N+S'), ROZGR, WSPOLNE, ROZGR)
 ZAPIS = '''<section class="strona zgiecie"><div class="pol"><h2>Brydż z automą: przygotowanie i kontrakt</h2>
 <h3>Przygotowanie</h3><p>Ty S, partner N naprzeciw, W po lewej, E po prawej. Po 13 kart. N, E, W zakryte, każda ręka w 4 rzędach (kolor na rząd); kropki bliżej środka, bez kropki z brzegu.</p>
-<h3>Kto gra</h3><p>Twoje PH (A 4, K 3, D 2, W 1) + PH partnera N z kropek:</p>
+<h3>Kto gra</h3><p>Twoje PH (A 4, K 3, D 2, W 1) + PH partnera N z kropek. Ich PH: 40 minus wasze.</p>
 <table class="t"><tr><th>kropki N</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
 <tr><th>PH</th><td>2</td><td>3</td><td>5</td><td>7</td><td>8</td><td>10</td><td>12</td><td>13</td><td>15</td><td>17</td><td>18</td><td>20</td></tr></table>
-<p><b>23+</b> wy (rozgrywasz ty, dziadek N). <b>do 17</b> oni (rozgrywa E, dziadek W, wistujesz ty). <b>18-22:</b> obie strony ustalają miano i punkty strony (niżej); gra ta z większą liczbą, remis: starsze miano; obie BA po 20: nowe rozdanie.</p>
+<p><b>23+</b> wy (rozgrywasz ty, dziadek N). <b>do 17</b> oni (rozgrywa E, dziadek W, wistujesz ty). <b>18-22:</b> obie strony ustalają miano i punkty strony z <b>krótkościami</b> (niżej); gra ta z większą liczbą, remis: starsze miano; obie BA po 20: nowe rozdanie.</p>
 <h3>Kontrakt</h3><p><b>Miano</b> (rozgrywający + dziadek): 8+ kier/pik (dłuższy, remis pik) &gt; każda ręka osobno bez singla i renonsu: BA &gt; 8+ trefl/karo (dłuższy, remis karo) &gt; BA.</p>
-<p><b>Punkty strony:</b> PH obu rąk (oni: 40 minus wasze); w kontrakcie kolorowym plus krótkości każdej ręki: dubel 1, singiel 2, renons 3 (nie w atu).</p>
+<p><b>Punkty strony:</b> PH strony; w kontrakcie kolorowym plus <b>krótkości</b> każdej ręki: dubel 1, singiel 2, renons 3 (nie w atu).</p>
 <table class="t"><tr><th></th><th>20-22</th><th>23-24</th><th>25</th><th>26-28</th><th>29-32</th></tr><tr><th>BA</th><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td></tr><tr><th>♥ ♠</th><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td></tr><tr><th>♣ ♦</th><td>2</td><td>3</td><td>3</td><td>3</td><td>5</td></tr></table>
 <p>33+ szlemik, 37+ szlem.</p>
 <h3>Podbicie (rober, chicago)</h3><p>Przed wistem. Gracie wy: dowolny wyższy kontrakt. Grają oni: przebij ich kontrakt dowolnym wyższym (rozgrywasz ty, dziadek N); ich dograną albo szlem: z kontrą. Niżej nie wolno; automa dalej nie licytuje.</p></div>
@@ -93,12 +93,20 @@ def card_html():
 DIR = 'brydz/'  # pdf/brydz/ (i pdf/src/brydz/ na html)
 
 
+# slowa do pogrubienia w srodku zdania (tekst gry bez znacznikow)
+BOLD = {'brydz-z-automa': ['punkty strony, z krótkościami', 'dolicz krótkości każdej']}
+
+
 def doc(g):
     # jeden rozdzial = osobny PDF; bez "Skad te liczby" i bez karty (karta osobno)
     s = io.open(SRC / (g + '.txt'), encoding='utf8').read().replace('\r\n', '\n')
     L = s.split('\n')
     body, _ = split_stats('\n'.join(L[2:]))
-    return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>%s</title><style>%s%s</style></head><body><h1>%s</h1><p class="st">%s</p>%s</body></html>' % (esc(L[0]), T.CSS, CCSS, esc(L[0]), esc(L[1]), to_html(body, True))
+    h = to_html(body, True)
+    for a in BOLD.get(g, []):
+        assert h.count(a) == 1, a
+        h = h.replace(a, re.sub(r'(krótkości(?:ami)?)', r'<b>\1</b>', a))
+    return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>%s</title><style>%s%s</style></head><body><h1>%s</h1><p class="st">%s</p>%s</body></html>' % (esc(L[0]), T.CSS, CCSS, esc(L[0]), esc(L[1]), h)
 
 
 def card():

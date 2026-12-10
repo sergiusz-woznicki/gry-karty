@@ -28,13 +28,13 @@ Kto gra
 
  * Policz swoje punkty honorowe (PH): A 4, K 3, D 2, W 1.
  * Policz kropki N i odczytaj jego PH (kropki: PH): 1: 2, 2: 3, 3: 5, 4: 7, 5: 8, 6: 10, 7: 12, 8: 13, 9: 15, 10: 17, 11: 18, 12: 20.
- * Wasze PH = twoje + N.
+ * Wasze PH = twoje + N. Ich PH = 40 minus wasze.
    23 i więcej: gracie wy.
    17 i mniej: grają oni.
    18-22 (blisko): obie strony ustalają swoje miano i punkty strony, z krótkościami (sekcja Kontrakt). Gra strona z większą liczbą punktów. Remis: ta, której miano jest starsze (trefl < karo < kier < pik < BA). Obie mają BA i po 20: rozdaj jeszcze raz.
- * Gracie wy: rozgrywasz ty, N jest dziadkiem. Grają oni: rozgrywa E, dziadkiem jest W.
-
    Przykład: wasze PH 19, ich 21. Wy: 9 pików razem, w twojej ręce singiel, u N dwa duble: 19 + 4 = 23. Oni: 8 kierów razem, po jednym dublu: 21 + 2 = 23. Remis, pik starszy od kiera: gracie wy, 3 piki.
+ * Gracie wy: rozgrywasz ty, N jest dziadkiem.
+ * Grają oni: rozgrywa E, dziadkiem jest W.
 
 
 
@@ -50,7 +50,7 @@ Miano: z koszulek rozgrywającego i dziadka (ile kart w kolorze mają razem).
  * Inaczej 8+ w treflach albo karach: ten kolor (oba: dłuższy; remis: kara).
  * Inaczej BA.
 
-Punkty strony: PH obu rąk (wy: twoje + N; oni: 40 minus wasze). W kontrakcie kolorowym dolicz krótkości każdej z dwóch rąk, widać je na koszulkach: dubel 1, singiel 2, renons 3. Krótkości w kolorze atu nie liczą się, w BA żadne.
+Punkty strony (przy 18-22 już policzone): PH strony. W kontrakcie kolorowym dolicz krótkości każdej z dwóch rąk, widać je na koszulkach: dubel 1, singiel 2, renons 3. Krótkości w kolorze atu nie liczą się, w BA żadne.
 
 Wysokość: z punktów strony.
  * BA: 20-22 pkt 1BA, 23-24 2BA, 25+ 3BA.
