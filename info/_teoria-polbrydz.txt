@@ -294,8 +294,12 @@ Porównawczy (nadróbki nie szkodzą, kto miał mniej PH, dopisuje tyle punktów
  * Co zostaje z tej teorii: wycena ręki (rozdział 1), wiedza o kartach (4), obalanie (6). Co odpada: wciskanie, oddawanie nadmiaru i cała gra na styk. Zadania z rozdziału 10 są do zwykłej punktacji.
  * [S] Ile licytować bez konkurencji: punkty z rozdziału 1 (PH + krótkości + atuty), ale tylko dwa progi, jak częściówka i dograna w brydżu:
    10-19 pkt: 4. 20-29 pkt: 6 ("dograna", + 5). 30+ pkt: 7.
- * Dlaczego nie 5: piąta lewa jako nadróbka daje 1 pkt, zalicytowana 2, a wpadka kosztuje kilkanaście. 5 licytuj tylko po to, żeby przebić przeciwnika.
+ * Dlaczego nie 5: gdy weźmiesz 5 lew, masz 10:0 zamiast 9:0 (+ 1), a gdy tylko 4, masz 0:4 zamiast 8:0 (- 12). Z kolei 6 daje przy 6 lewach 17:0 zamiast 11:0, więc z mocną ręką idź od razu na 6. 5 licytuj tylko po to, żeby przebić przeciwnika, ale wtedy już od 6 pkt.
  * [S] Netto przy 4 / 5 / 6 / 7: ręka na 12 pkt 5,6 / 1,5 / -3,1 / -9,7; na 16: 8,6 / 6,8 / 3,8 / -4,4; na 19: 9,8 / 10,0 / 10,1 / 1,2; na 22: 10,5 / 11,4 / 15,2 / 8,5.
+ * [S] Przebijanie: przeciwnik (10-19 pkt) zalicytował 4 w starszym kolorze. Od 6 pkt licytuj 5, od 20 pkt od razu 6. Netto dla ciebie, pas / twoje 5:
+   4 pkt -11,1 / -9,9; 6 pkt -10,5 / -5,4; 8 pkt -10,1 / -2,0; 10 pkt -9,7 / 0,8; 14 pkt -8,8 / 6,2; 18 pkt -7,7 / 9,7.
+ * Dlaczego tak nisko: pas daje mu prawie zawsze 8-10 pkt, a twoja wpadka tylko 4 za brakującą lewę. Nawet bez jednej wychodzisz lepiej niż po pasie.
+ * Gdy odpowie własną 5: ze słabą ręką tracisz względem pasa najwyżej 1 pkt, od 11 pkt zyskujesz. Poniżej 6 pkt zysk z przebicia jest mały albo niepewny: pasuj.
  * [S] W licytacji z przeciwnikiem kończy się zwykle na 5-6 (87% kontraktów), a 46% wpada: odebranie kontraktu jest warte ryzyka, bo obrońca dostaje tylko 4 za lewę.
  * Wyrównanie nie zmienia ani licytacji, ani rozgrywki: zależy tylko od kart. Licytuj i graj tak, jakby go nie było. Wyjątek: ostatnie rozdanie serii, gdy wiesz, ile brakuje.
  * Rozgrywka: najpierw zapewnij kontrakt, potem bierz, co się da. Boczne pewniaki wcześnie (5b) zostaje, wychodzenie do oddania nie.
