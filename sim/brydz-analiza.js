@@ -1,6 +1,7 @@
 // Brydz z automa: analizy na bazie rozdan z brydz-dane.js (pliki jsonl).
 // node brydz-analiza.js bilans  pliki...   wysokosc kontraktu: same PH vs PH + krotkosci (dubel 1, singiel 2, renons 3, nie w atu, nie w BA)
 // node brydz-analiza.js podbicie pliki...  podbicie wlasnego kontraktu i przebicie ich kontraktu (bez kontry / z kontra)
+// node brydz-analiza.js ktogra pliki...   kto gra: same PH czy punkty z krotkosciami kazdej strony w jej mianie (kazdy tryb liczy sie tez z env KTO=ph|pkt|pktph|kontrakt)
 // node brydz-analiza.js norma pliki...     tabela normy lew (punkty -> srednio lew) i zapis porownawczy: ile w wyniku jest losu, a ile gry
 const fs = require('fs'); const D = require('./dd4.js'); const { pc } = D; const { strainOf } = require('./brydz-dane.js');
 const HCP = r => r >= 9 ? r - 8 : 0;
@@ -43,20 +44,29 @@ function score(lv, st, tricks, vul, dbl) {
   if (lv === 6) sc += vul ? 750 : 500; if (lv === 7) sc += vul ? 1500 : 1000;
   return sc;
 }
-// rozdanie: kto gra, miano, punkty
+// rozdanie: miano kazdej strony z koszulek, punkty kazdej strony, kto gra (env KTO):
+//   ph: same PH, 20 = nowe rozdanie (wersja do 2026-12-09); pkt: punkty w swoim mianie (z krotkosciami), remis: starsze miano;
+//   pktph: jak pkt, remis: wiecej PH, potem starsze miano; kontrakt: wyzszy kontrakt z bilansu (jak w licytacji). Dalszy remis: nowe rozdanie.
+const KTO = process.env.KTO || 'pkt';
+function strony(r, tab, shortTab) {
+  const H = r.H, ph = hcp(H[2]) + nEstOf(dots(H[0])), phT = hcp(H[2]) + hcp(H[0]);
+  return [0, 1].map(side => {
+    const a = H[side ? 3 : 2], b = H[side ? 1 : 0], st = strainOf(a, b);
+    const k = shortTab ? shortPts(a, st, shortTab) + shortPts(b, st, shortTab) : 0, P0 = side ? 40 - ph : ph, P1 = P0 + k;
+    return { side, st, P0, P1, Pt: (side ? 40 - phT : phT) + k, lv: P1 >= 20 ? levelOf(P1, st, tab) : 0 };
+  });
+}
+function ktoGra(z, kto = KTO) { // 0 wy, 1 oni, -1 nowe rozdanie
+  const [a, b] = z, por = (...d) => { for (const x of d) if (x) return x > 0 ? 0 : 1; return -1; };
+  if (kto === 'ph') return por(a.P0 - b.P0);
+  if (kto === 'pkt') return por(a.P1 - b.P1, a.st - b.st);
+  if (kto === 'pktph') return por(a.P1 - b.P1, a.P0 - b.P0, a.st - b.st);
+  return por(a.lv - b.lv, a.st - b.st);
+}
 function setup(r, tab, shortTab) {
-  const H = r.H; const s = hcp(H[2]), dn = dots(H[0]), ours = s + nEstOf(dn);
-  if (ours === 20) return null;
+  const z = strony(r, tab, shortTab), side = ktoGra(z); if (side < 0) return null;
   const vul = [[0, 0], [1, 0], [0, 1], [1, 1]][r.i % 4];
-  if (ours > 20) {
-    const st = strainOf(H[2], H[0]); // miano z koszulek
-    const P0 = ours, P1 = ours + (shortTab ? shortPts(H[2], st, shortTab) + shortPts(H[0], st, shortTab) : 0);
-    const Pt = s + hcp(H[0]) + (shortTab ? shortPts(H[2], st, shortTab) + shortPts(H[0], st, shortTab) : 0);
-    return { side: 0, st, P0, P1, Pt, t: r.ns[st], vul: vul[0], H, r };
-  }
-  const st = r.ew.st; const P0 = 40 - ours, P1 = P0 + (shortTab ? shortPts(H[1], st, shortTab) + shortPts(H[3], st, shortTab) : 0);
-  const Pt = 40 - s - hcp(H[0]) + (shortTab ? shortPts(H[1], st, shortTab) + shortPts(H[3], st, shortTab) : 0);
-  return { side: 1, st, P0, P1, Pt, t: r.ew.t, vul: vul[1], H, r };
+  return { ...z[side], t: side ? r.ew.t : r.ns[z[0].st], vul: vul[side], H: r.H, r };
 }
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
@@ -265,7 +275,11 @@ if (mode === 'przebicie') { // przebicie ich czesciowki: zysk na rozdanie (zapis
 }
 if (mode === 'szacunek') { // kontrakt z kropek N vs przy odkrytym N (te same zasady bilansu)
   const tab = TABS.ksiazka; let side = 0, n = 0, same = 0, m = 0, red = 0; const cl = (P, st) => { const lv = levelOf(P, st, tab); return lv >= 6 ? 2 : isGame(lv, st) ? 1 : 0; };
-  for (const r of recs) { const H = r.H; const s = hcp(H[2]), est = s + nEstOf(dots(H[0])), real = s + hcp(H[0]); if (est === 20) { red++; continue; } n++; if (real !== 20 && (est > 20) === (real > 20)) side++; const u = setup(r, tab, SHORT); if (u.side) continue; if (real <= 20) continue; m++; if (cl(u.P1, u.st) === cl(u.Pt, u.st)) same++; }
+  for (const r of recs) {
+    const z = strony(r, tab, SHORT), g = ktoGra(z); if (g < 0) { red++; continue; } n++;
+    const o = strony(r, tab, SHORT).map(x => ({ ...x, P0: x.P0 + (x.Pt - x.P1), P1: x.Pt, lv: x.Pt >= 20 ? levelOf(x.Pt, x.st, tab) : 0 })), go = ktoGra(o);
+    if (go === g) side++; if (g === 0 && go === 0) { m++; if (cl(z[0].P1, z[0].st) === cl(z[0].Pt, z[0].st)) same++; }
+  }
   console.log('rozdan', recs.length, ' nowe rozdanie', pct(red / recs.length), ' kto gra zgodny z odkrytym N', pct(side / n), ' wasz kontrakt: czesciowka/dograna/szlem zgodne', pct(same / m));
 }
 // ---- chicago: 4 rozdania, zalozenia: nikt, EW, NS, obie (rozdaje N, E, S, W); czesciowki przechodza, 100 = dograna (300 / 500 wg zalozen
@@ -292,4 +306,26 @@ if (mode === 'chicago') {
     rep('chicago', (d, w) => chicagoRound(d, w, tab));
     rep('porownawczy', (d, w) => d.reduce((a, u) => a + (u.side ? -1 : 1) * (u.t[w] - normOf(u)), 0));
   }
+}
+
+// ---- kto gra: ktora metoda wybiera strone z lepszym kontraktem. Obie strony rozgrywane tak samo (r.ns / r.ew.s, obrona automa).
+if (mode === 'ktogra') {
+  const tab = TABS.ksiazka, V = r => [[0, 0], [1, 0], [0, 1], [1, 1]][r.i % 4];
+  const naj = (st, t) => t < 7 ? 0 : (t - 6) * 5 + st; // najwyzszy wykonalny kontrakt w swoim mianie (kolejnosc licytacji)
+  for (const kto of ['ph', 'pkt', 'pktph', 'kontrakt']) for (const w of [0, 1]) {
+    let red = 0, n = 0, ok = 0, my = 0, zal = 0, nasze = 0, zalO = 0, ich = 0, made = 0, game = 0; const z = [], zmin = [];
+    for (const r of recs) {
+      const s = strony(r, tab, SHORT), g = ktoGra(s, kto); if (g < 0) { red++; continue; } n++; if (!g) my++;
+      const T = [r.ns[s[0].st][w], r.ew.s[w]], N = [naj(s[0].st, T[0]), naj(s[1].st, T[1])], lep = N[0] === N[1] ? -1 : N[0] > N[1] ? 0 : 1;
+      if (lep < 0 || lep === g) ok++;
+      if (lep === 0) { nasze++; if (g) zal++; } if (lep === 1) { ich++; if (!g) zalO++; }
+      const q = [0, 1].map(k => score(Math.max(1, levelOf(s[k].P1, s[k].st, tab)), s[k].st, T[k], V(r)[k]));
+      z.push(q[g]); if (T[g] >= s[g].lv + 6) made++; if (isGame(s[g].lv, s[g].st)) game++;
+    }
+    console.log(kto.padEnd(9), w ? 'prosty' : 'mocny ', 'nowe rozd.', pct(red / recs.length), ' gracie wy', pct(my / n), ' gra strona z lepszym kontraktem', pct(ok / n), ' lepszy wasz, a graja oni', pct(zal / nasze), ' lepszy ich, a gracie wy', pct(zalO / ich), ' wykonane', pct(made / n), ' dograne', pct(game / n), ' zapis grajacej strony', mean(z).toFixed(0));
+  }
+  // kiedy krotkosci zmieniaja strone (wzgledem PH) i kto ma wtedy racje
+  const R = {}; let zm = 0, tot = 0;
+  for (const r of recs) { const s = strony(r, tab, SHORT), a = ktoGra(s, 'ph'), b = ktoGra(s, 'pkt'); tot++; const d = Math.abs(s[0].P0 - 20); const x = R[d] = R[d] || [0, 0, 0, 0]; x[0]++; if (a !== b) { zm++; x[1]++; if (b >= 0) { const N = [naj(s[0].st, r.ns[s[0].st][0]), naj(s[1].st, r.ew.s[0])]; if (N[b] > N[1 - b]) x[2]++; if (N[b] < N[1 - b]) x[3]++; } } }
+  console.log('zmiana strony', pct(zm / tot)); for (const d in R) console.log('  PH odlegle od 20 o', d.padStart(2), ' rozdan', R[d][0], ' zmiana', pct(R[d][1] / R[d][0]), ' nowa strona lepsza/gorsza', R[d][2] + '/' + R[d][3]);
 }

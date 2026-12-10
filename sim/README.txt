@@ -51,7 +51,7 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  brydz-automa.js  Brydż z automą (stara automa, przed 2026-12-09): cała gra (kto gra, kontrakt z bilansu, rozgrywka/obrona, zapis), do gry/brydz-nauka/brydz-z-automa.txt
  automa2.js  automa z karty pomocy Brydża z automą: obrońca defA, rozgrywająca declA, każda reguła z przełącznikiem ("obrona N", "rozgr N"; WAR=warianty;...). DEF_FLAGS / DECL_FLAGS = reguły z karty
  brydz-dane.js    baza rozdań dla Brydża z automą (AUTOMA=2: nowa automa): lewy w kilku mianach obu stron, mocny i prosty; jsonl
- brydz-analiza.js na bazie z brydz-dane.js: bilans (krótkości), podbicie, przebicie (kontra), rober (polityki podbijania), sesje / seria (zapis porównawczy, norma), chicago (chicago vs porównawczy, 4 i 8 rozdań), szacunek
+ brydz-analiza.js na bazie z brydz-dane.js: ktogra (która strona gra: PH czy punkty z krótkościami; KTO=ph daje starą zasadę w każdym trybie), bilans (krótkości), podbicie, przebicie (kontra), rober (polityki podbijania), sesje / seria (zapis porównawczy, norma), chicago (chicago vs porównawczy, 4 i 8 rozdań), szacunek
  kontrakt-test.js  kontrakt z koszulek partnera (kropki) a z odkrytym partnerem
  koncowki.js zadania-końcówki w otwarte karty z jednym rozwiązaniem
  zaklady.js  Zakłady o kolor: dwa sposoby rozegrania koloru na tych samych rozkładach
@@ -129,6 +129,8 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node tryby.js skat 300 X ; stosiki 200 turnover X ; stosiki 200 oficer X ; emissary 200 X h ; ohhell 150 X 4
  node tryby2.js kanasta 300 X 2 13 ; scopa 2000 X
  node teoria.js wycena 3000                       wycena ręki (też: kontrakt 1, wyjscia 500)
+ node teoria.js punkty-dane 1500 1 > p1.jsonl ; node teoria.js punkty p1.jsonl ...   wycena punktami brydżowymi (PH + krótkości + atuty), progi kontraktów
+ node teoria.js reka 800 "AKT8 A9 K7 -" 3         jedna ręka: lewy i netto przy 4-8 (miano 0-3 trefl..pik, 4 BA)
 
  node pom-lew.js german 200 bid 12 ; cross 200 proste 12 ; stosiki 150 kontrakt 10 ; skat3 150 10 ; slim 300 proste 10 ; f500 300 lzej 8 (G5=60) ; pikieta 600 prosta 10 ; bezik 300 kryt 10
  node pom-pb.js etapy 2000 ; node pom-solo.js gongor 1000 32 X (FULL=1) ; node pom-inne.js cuttle 400 4 8 ; node pom-machi.js rynek 400 (MID=1) ; node pom-wsp.js tichu 100 male 8

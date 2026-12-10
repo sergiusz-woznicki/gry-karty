@@ -34,7 +34,9 @@ if (require.main === module) {
     const G = rot(H, 3); const se = strainOf(G[2], G[0]);
     const em = B.playDeal(G, se, { 1: DEFN, 3: 'klub' }, { rnd: D.rng(7 * i + 5), dotT: DOT, ddFrom: 99, decl: DECLN });
     const ep = B.playDeal(G, se, { 1: DEFN, 3: 'custom' }, { rnd: D.rng(7 * i + 5), dotT: DOT, ddFrom: 99, decl: DECLN });
-    rec.ew = { st: se, t: [em, ep] };
+    // s: te same rece EW rozgrywane tak jak NS (mocny / prosty, obrona automa): do pytania, czyj kontrakt jest lepszy (kto gra)
+    const sm = B.playDeal(G, se, DEFN, { rnd: D.rng(7 * i + 6), dotT: DOT, ddFrom: 4 }), sp = B.playDeal(G, se, DEFN, { rnd: D.rng(7 * i + 6), dotT: DOT, ddFrom: 99, decl: 'heur' });
+    rec.ew = { st: se, t: [em, ep], s: [sm, sp] };
     process.stdout.write(JSON.stringify(rec) + '\n');
   }
 }

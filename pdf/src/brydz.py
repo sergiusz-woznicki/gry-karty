@@ -55,7 +55,7 @@ ZAPIS = '''<section class="strona zgiecie"><div class="pol"><h2>Brydż z automą
 <h3>Kto gra</h3><p>Twoje PH (A 4, K 3, D 2, W 1) + PH partnera N z kropek:</p>
 <table class="t"><tr><th>kropki N</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
 <tr><th>PH</th><td>2</td><td>3</td><td>5</td><td>7</td><td>8</td><td>10</td><td>12</td><td>13</td><td>15</td><td>17</td><td>18</td><td>20</td></tr></table>
-<p><b>21+</b> wy (rozgrywasz ty, dziadek N). <b>do 19</b> oni (rozgrywa E, dziadek W, wistujesz ty). <b>20</b> nowe rozdanie.</p>
+<p><b>23+</b> wy (rozgrywasz ty, dziadek N). <b>do 17</b> oni (rozgrywa E, dziadek W, wistujesz ty). <b>18-22:</b> obie strony ustalają miano i punkty strony (niżej); gra ta z większą liczbą, remis: starsze miano; obie BA po 20: nowe rozdanie.</p>
 <h3>Kontrakt</h3><p><b>Miano</b> (rozgrywający + dziadek): 8+ kier/pik (dłuższy, remis pik) &gt; każda ręka osobno bez singla i renonsu: BA &gt; 8+ trefl/karo (dłuższy, remis karo) &gt; BA.</p>
 <p><b>Punkty strony:</b> PH obu rąk (oni: 40 minus wasze); w kontrakcie kolorowym plus krótkości każdej ręki: dubel 1, singiel 2, renons 3 (nie w atu).</p>
 <table class="t"><tr><th></th><th>20-22</th><th>23-24</th><th>25</th><th>26-28</th><th>29-32</th></tr><tr><th>BA</th><td>1</td><td>2</td><td>3</td><td>3</td><td>3</td></tr><tr><th>♥ ♠</th><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td></tr><tr><th>♣ ♦</th><td>2</td><td>3</td><td>3</td><td>3</td><td>5</td></tr></table>
@@ -74,7 +74,7 @@ ZAPIS = '''<section class="strona zgiecie"><div class="pol"><h2>Brydż z automą
 <h3>Porównawczy</h3><p>Seria 4 albo 8 rozdań, bez podbijania. Rozgrywasz: wasze lewy minus norma. Bronisz: norma minus ich lewy. Norma (lewy do punktów strony):</p>
 %s
 <p>Suma serii: 0 przeciętny; dobry +2 (4 rozdania) / +3 (8), świetny +4 / +6.</p>
-<p><b>Ile losu</b> (lepszy gracz wygrywa ze słabszym na innych kartach): chicago 67%% (4 rozdania) / 76%% (8); porównawczy 73%% / 82%%; rober 73%%.</p></div></section>'''
+<p><b>Ile losu</b> (lepszy gracz wygrywa ze słabszym na innych kartach): chicago 65%% (4 rozdania) / 73%% (8); porównawczy 73%% / 84%%; rober 71%%.</p></div></section>'''
 CCSS = '''h1{break-before:page}h1:first-of-type{break-before:auto}.strona{break-before:page;font-size:.92em}.strona h2{margin-top:0}.strona h2 span{font-weight:400;font-size:.75em;color:#444;margin-left:.6em}
 .strona h3{margin:.1em 0 .15em;font-size:1.05em}.strona p{margin:.15em 0}.strona ol{margin:.1em 0;padding-left:1.3em}.strona li{margin:.08em 0}
 .stol{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-areas:". N ." "W C E" ". S .";gap:3mm}

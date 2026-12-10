@@ -29,9 +29,12 @@ Kto gra
  * Policz swoje punkty honorowe (PH): A 4, K 3, D 2, W 1.
  * Policz kropki N i odczytaj jego PH (kropki: PH): 1: 2, 2: 3, 3: 5, 4: 7, 5: 8, 6: 10, 7: 12, 8: 13, 9: 15, 10: 17, 11: 18, 12: 20.
  * Wasze PH = twoje + N.
-   21 i więcej: gracie wy. Rozgrywasz ty, N jest dziadkiem.
-   19 i mniej: grają oni. Rozgrywa E, dziadkiem jest W.
-   Dokładnie 20: rozdaj jeszcze raz.
+   23 i więcej: gracie wy.
+   17 i mniej: grają oni.
+   18-22 (blisko): obie strony ustalają swoje miano i punkty strony, z krótkościami (sekcja Kontrakt). Gra strona z większą liczbą punktów. Remis: ta, której miano jest starsze (trefl < karo < kier < pik < BA). Obie mają BA i po 20: rozdaj jeszcze raz.
+ * Gracie wy: rozgrywasz ty, N jest dziadkiem. Grają oni: rozgrywa E, dziadkiem jest W.
+
+   Przykład: wasze PH 19, ich 21. Wy: 9 pików razem, w twojej ręce singiel, u N dwa duble: 19 + 4 = 23. Oni: 8 kierów razem, po jednym dublu: 21 + 2 = 23. Remis, pik starszy od kiera: gracie wy, 3 piki.
 
 
 
@@ -161,17 +164,17 @@ Jak na turnieju, gdzie cała sala gra twój kontrakt: liczą się lewy, nie kart
  * Norma: ile lew średnio bierze z takimi punktami strony gracz przeciętny (z symulatora, przeciw tej automie). Punkty strony jak w bilansie.
    Gracie wy, kolor: 9 lew do 24 pkt, 10 do 29, 11 do 34, 12 od 35.
    Gracie wy, BA: 8 lew do 23 pkt, 9 do 27, 10 do 31, 11 do 35, 12 od 36.
-   Grają oni, kolor: 8 lew do 23 pkt, 9 do 28, 10 do 33, 11 do 38, 12 od 39.
-   Grają oni, BA: 7 lew do 22 pkt, 8 do 26, 9 do 29, 10 do 32, 11 do 36, 12 od 37.
+   Grają oni, kolor: 8 lew do 24 pkt, 9 do 28, 10 do 33, 11 do 38, 12 od 39.
+   Grają oni, BA: 7 lew do 22 pkt, 8 do 26, 9 do 29, 10 do 32, 11 do 35, 12 od 36.
  * Rozgrywasz: wasze lewy minus norma. Bronisz: norma minus ich lewy.
  * Wynik serii: suma. 4 rozdania: 0 przeciętny, +2 dobry, +4 świetny. 8 rozdań: 0, +3, +6.
 
 Ile losu
 
 Jak często lepszy gracz (komputer mocny) ma lepszy wynik od słabszego (prosty), gdy grają inne karty:
- * Chicago: 4 rozdania 67%, 8 rozdań (dwie rundy) 76%.
- * Porównawczy: 4 rozdania 73%, 8 rozdań 82%.
- * Rober (średnio 7 rozdań): 73%.
+ * Chicago: 4 rozdania 65%, 8 rozdań (dwie rundy) 73%.
+ * Porównawczy: 4 rozdania 73%, 8 rozdań 84%.
+ * Rober (średnio 7 rozdań): 71%.
 
 
 
@@ -182,14 +185,16 @@ Jak często lepszy gracz (komputer mocny) ma lepszy wynik od słabszego (prosty)
 Skąd te liczby (sim/brydz-dane.js, brydz-analiza.js, automa2.js; 5600 rozdań)
 
  * Mocny = komputer, który rozgrywa 4 lewy prostymi zasadami, a potem w otwarte karty; prosty = proste zasady przez całą grę. W obronie mocny gra podręcznikowo (druga ręka nisko, trzecia wysoko, honor na honor), prosty jak automa bez kropek. To nie ludzie: liczby orientacyjne.
- * Kto gra: wy 50%, oni 50%, nowe rozdanie 9%. Z odkrytym N strona zgadza się w 76%, a częściówka / dograna / szlem w 62%.
- * Bilans z krótkościami: dograna w 53% waszych kontraktów (same PH: 31%), wykonana w 76% (mocny) / 53% (prosty). Mocny zyskuje średnio 50 pkt na rozdaniu, prosty tyle samo co przy samych PH. Automa z krótkościami też częściej gra dograną (48% zamiast 26%), więc w obronie częściej jest co obalać.
+ * Kto gra: wy 50%, oni 50%, nowe rozdanie 1%. Z odkrytym N strona zgadza się w 78%, a częściówka / dograna / szlem w 61%.
+ * Krótkości przy wyborze strony (poprzednio samo PH, a przy 20 nowe rozdanie): zmieniają coś tylko przy PH 18-22 (42% rozdań), bo gdy wy macie długi wspólny kolor, oni zwykle też. Dlatego dalej od 20 nie trzeba ich liczyć. Gdy zmieniają stronę albo rozstrzygają 20:20, lepszy kontrakt ma nowa strona w 379 rozdaniach, gorszy w 197 (reszta po równo). Ogółem gra strona z lepszym kontraktem w 75% rozdań, tyle co przedtem; reszta błędów bierze się głównie z szacowania N z kropek (z odkrytym N: 85%). Zysk: rozdania 20:20 się gra, zamiast tasować od nowa.
+ * Wasz kontrakt był lepszy, a grają oni: 26% takich rozdań. Od tego jest przebicie.
+ * Bilans z krótkościami: dograna w 49% waszych kontraktów (same PH: 28%), wykonana w 76% (mocny) / 53% (prosty). Mocny zyskuje średnio 50 pkt na rozdaniu, prosty tyle samo co przy samych PH. Automa z krótkościami też częściej gra dograną (45% zamiast 24%), więc w obronie częściej jest co obalać.
  * Podbicie własnego kontraktu do dogranej, gdy brakuje 1-2 pkt: w pojedynczym rozdaniu mocny zyskuje średnio ok. 150, prosty ok. 45; w robrze nic (częściówka też buduje partię). Decyzja, nie automat.
- * Przebicie ich częściówki (bez kontry): przy waszych 20+ pkt strony zysk średnio 50-130 na rozdanie, przy 17-19 strata ok. 50. Rozgrywasz wtedy 69% rozdań zamiast 50%.
- * Przebicie ich dogranej bez kontry to darmowa obrona przed nią: przebijając wszystko, mocny wygrywa 93% robrów (bez podbijania 77%). Dlatego kontra. Z kontrą przebicie dogranej opłaca się tylko przy 10+ atutach i dobrej rozgrywce (mocny +172 na rozdanie, prosty -138); przebijanie wszystkiego daje w robrze +237 zamiast +693.
- * Rober (7 rozdań): bez podbijania mocny +693 (wygrany 77%, 1000+ 48%), prosty +53 (51%, 18%). Z rozsądnym podbijaniem (dograna od 2 pkt poniżej progu, częściówki od 20 pkt, dograne przy 10+ atutach) mocny +761 (88%), prosty +177 (65%).
- * Chicago (runda 4 rozdań, bez podbijania): mocny średnio +444 (na plus w 71% rund), prosty +39 (50%).
- * Porównawczy (8 rozdań): mocny średnio +3,0 (0 i więcej w 81% serii, +6 w 27%), prosty -2,3 (35%, 3%). Obrona waży tyle co rozgrywka (mocny +0,37 i +0,39 lewy na rozdanie). Mocny ma lepszy wynik od prostego grającego inne karty w 83% serii porównawczych, a w 73% robrów: mniej losu. IMP-y względem średniego zapisu dają tu mniej (80%), więc wystarczą lewy.
+ * Przebicie ich częściówki (bez kontry): przy waszych 20+ pkt strony zysk średnio 35-90 na rozdanie, przy 17-19 strata ok. 50. Rozgrywasz wtedy 71% rozdań zamiast 50%.
+ * Przebicie ich dogranej bez kontry to darmowa obrona przed nią: przebijając wszystko, mocny wygrywa 93% robrów (bez podbijania 77%). Dlatego kontra. Z kontrą przebicie dogranej opłaca się tylko przy 10+ atutach i dobrej rozgrywce (mocny +191 na rozdanie, prosty -128); przebijanie wszystkiego daje w robrze +290 zamiast +701.
+ * Rober (7 rozdań): bez podbijania mocny +701 (wygrany 77%, 1000+ 48%), prosty +75 (53%, 20%). Z rozsądnym podbijaniem (dograna od 2 pkt poniżej progu, częściówki od 20 pkt, dograne przy 10+ atutach) mocny +777 (89%), prosty +206 (67%).
+ * Chicago (runda 4 rozdań, bez podbijania): mocny średnio +448 (na plus w 73% rund), prosty +52 (52%).
+ * Porównawczy (8 rozdań): mocny średnio +2,6 (0 i więcej w 77% serii, +6 w 27%), prosty -2,8 (31%, 3%). Obrona waży prawie tyle co rozgrywka (mocny +0,29 i +0,37 lewy na rozdanie). Mocny ma lepszy wynik od prostego grającego inne karty w 84% serii porównawczych, a w 71% robrów: mniej losu. IMP-y względem średniego zapisu dają tu mniej (79%), więc wystarczą lewy.
  * Automa obrońca oddaje ok. 0,2 lewy na rozdanie więcej niż podręcznikowy obrońca, który zna swoje karty (poprzednia wersja reguł 0,33; obrońca z Bridge for One bez kropek 1,2). Automa rozgrywająca bierze ok. 1,4 lewy mniej niż mocny rozgrywający (poprzednia 1,6): gra jak początkujący.
  * Z poprzedniej wersji wypadły reguły, które nic nie dawały: wist z singla, omijanie asa i renonsu dziadka, zasada dla dziadka grającego drugi (po 0,00-0,02 lewy). Jedna szkodziła: "figura z dziadka, druga ręka kropką" (-0,14). Zmiany, które pomogły: wyjście w najdłuższy kolor pary zamiast własnego (+0,07), rozgrywający zrzuca z najdłuższego, nie najkrótszego (+0,19).
  * Kropki pokazują wysokie karty, więc impasy są pewniejsze niż przy stole.

@@ -94,7 +94,7 @@ Do tego dwie małe gry na technikę
 Szkic gry
 
  * Talia znaczona (kolor na koszulce, kropka = wysoka karta). Cztery ręce po 13; ty S. Ręce E i W zakryte, w rzędach wg koszulek, w rzędzie przetasowane. N zakryty do wistu (widać jego koszulki).
- * Kto gra: twoje punkty liczysz dokładnie, N szacujesz z kropek (kropki od 9: kropka = ok. 1,7 pkt; od J: 2,5). Razem 21+: gracie wy, rozgrywa S. Do 19: grają oni, rozgrywa E, dziadkiem W, wistujesz ty. 20: nowe rozdanie.
+ * Kto gra: twoje punkty liczysz dokładnie, N szacujesz z kropek (kropki od 9: kropka = ok. 1,7 pkt; od J: 2,5). Razem 23+: gracie wy, rozgrywa S. Do 17: grają oni, rozgrywa E, dziadkiem W, wistujesz ty. 18-22: porównanie punktów z krótkościami, każda strona w swoim mianie.
  * Kontrakt bez licytacji, z prawdziwego bilansu (Jassem 13): miano z rozkładu (osemka w starszym; BA z zatrzymaniami; inaczej młodszy), wysokość z punktów (do 24 częściówka, 25+ dograna, 33+ szlemik, 37+ szlem). Ich kontrakt tak samo, z ich koszulek.
  * Rozgrywka prawdziwa, dziadek odkryty po wiście. Obrońcy (albo partner i rozgrywający w obronie) to automa.
  * Zapis prawdziwy, chicago po 4 rozdania.
