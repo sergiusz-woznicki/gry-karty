@@ -1,7 +1,8 @@
 // Rozkaz: bitewniak bez planszy na siatce 4x3; karta to oddział albo rozkaz. Zasady: gry/wybrane/inne-rozkaz.txt, symulator sim/rozkaz.js.
 import { S, R, K, usun, ZNAK, ile_, DRUGA } from '../wspolne/karty.js'; import { los, tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 const ARMIE = { mur: [1, 4, 2, 6], artyleria: [1, 5, 2, 5], jazda: [6, 2, 2, 3] }, NAZWA_A = { mur: 'Mur', artyleria: 'Artyleria', jazda: 'Jazda' };
-const RODZ = ['jazda', 'działa', '', 'piechota'], KOLOR = ['♣ jazda', '♦ działa', '♥ zapał', '♠ piechota'];
+// klimat: te same zasady, inne nazwy oddziałów (♣ ♦ ♥ ♠)
+const KLIMAT = { sredniowiecze: ['konnica', 'kusznicy', 'zapał', 'pikinierzy'], nowsze: ['pojazdy', 'działa', 'zapał', 'saperzy'] }, KOLOR = (s, c) => `${'♣♦♥♠'[c]} ${KLIMAT[s.klimat || 'sredniowiecze'][c]}`;
 const RZ = [2, 4, 6, 8, 10, 3, 5, 7, 9];
 // armia: liczba kart w kolorach ♣ ♦ ♥ ♠; w najdłuższym kolorze pierwsza karta to figura (K)
 export function armia(f, p) { const t = [], L = Math.max(...f), ls = f.indexOf(L); for (let s = 0; s < 4; s++) for (let i = 0; i < f[s]; i++) t.push(K(s, s === ls && i === 0 ? 13 : RZ[(i - (s === ls ? 1 : 0)) % 9]) + (p ? DRUGA : 0)); return t; }
@@ -32,13 +33,13 @@ const odpory = (s, q) => { const a = s.atak, u = s.b[a.x]; return s.reka[q].filt
 function ocenaPola(s, p) { let v = 0; for (let k = 0; k < 12; k++) { const u = s.b[k]; if (!u) continue; const z = u.p === p ? 1 : -1; v += z * (1 + .55 * (u.c.length - 1)); if ((k >> 2) === 1) v += z * 1.1; } const g = cele(s, p), q = cele(s, 1 - p); if (g >= 3) v += 3; if (q >= 3) v -= 4; const kart = x => s.reka[x].length + s.talia[x].length + s.zuz[x].length; return v + .18 * (kart(p) - kart(1 - p)); }
 const G = {
   id: 'rozkaz', nazwa: 'Rozkaz', krotko: 'Bitewniak na siatce 4×3: karta to oddział albo rozkaz', plik: 'wybrane/inne-rozkaz.txt',
-  wersja: 'we dwoje z botem, gotowe armie (Mur, Artyleria, Jazda). Gdy bot cię atakuje, sam decydujesz, czy odpierasz. Remis po 120 turach każdego. Bez wariantu 2 na 2 i bez składania armii.',
-  opcje: [{ id: 'ty', nazwa: 'Twoja armia', lista: [['mur', 'Mur: 6♠ 4♦ 1♣ 2♥'], ['artyleria', 'Artyleria: 5♠ 5♦ 1♣ 2♥'], ['jazda', 'Jazda: 3♠ 2♦ 6♣ 2♥']] },
+  wersja: 'we dwoje z botem, gotowe armie (Mur, Artyleria, Jazda), klimat do wyboru (same nazwy, zasady te same). Gdy bot cię atakuje, sam decydujesz, czy odpierasz. Remis po 120 turach każdego. Bez wariantu 2 na 2 i bez składania armii.',
+  opcje: [{ id: 'klimat', nazwa: 'Klimat', lista: [['sredniowiecze', 'średniowiecze: pikinierzy, kusznicy, konnica'], ['nowsze', 'nowsze czasy: saperzy, działa, pojazdy']] }, { id: 'ty', nazwa: 'Twoja armia', lista: [['mur', 'Mur: 6♠ 4♦ 1♣ 2♥'], ['artyleria', 'Artyleria: 5♠ 5♦ 1♣ 2♥'], ['jazda', 'Jazda: 3♠ 2♦ 6♣ 2♥']] },
     { id: 'bot', nazwa: 'Armia bota', lista: [['los', 'losowa'], ['mur', 'Mur'], ['artyleria', 'Artyleria'], ['jazda', 'Jazda']] },
     { id: 'fory', nazwa: 'Fory', lista: [['nie', 'bez forów'], ['ty', 'ty dobierasz do 5'], ['bot', 'bot dobiera do 5']] }],
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2), armie: [o.ty, o.bot === 'los' ? ['mur', 'artyleria', 'jazda'][Math.floor(l() * 3)] : o.bot] }), nazwy: () => ['Ty', 'Bot'],
   rozdaj(m, l) {
-    const s = { n: 2, b: Array(12).fill(null), reka: [[], []], talia: [0, 1].map(p => tasuj(armia(ARMIE[m.armie[p]], p), l)), zuz: [[], []], H: [m.o.fory === 'ty' ? 5 : 4, m.o.fory === 'bot' ? 5 : 4], ziarno: Math.floor(l() * 1e9), tura: m.start, faza: 'gra', atak: null, ost: null, ruchow: 0, wygral: null, pauza: 0, koniec: false, armie: m.armie };
+    const s = { n: 2, b: Array(12).fill(null), reka: [[], []], talia: [0, 1].map(p => tasuj(armia(ARMIE[m.armie[p]], p), l)), zuz: [[], []], H: [m.o.fory === 'ty' ? 5 : 4, m.o.fory === 'bot' ? 5 : 4], ziarno: Math.floor(l() * 1e9), tura: m.start, faza: 'gra', atak: null, ost: null, ruchow: 0, wygral: null, pauza: 0, koniec: false, armie: m.armie, klimat: m.o.klimat };
     dobierz(s, 0); dobierz(s, 1); return s;
   },
   ruchy(s) { if (s.faza === 'odparcie') return [...odpory(s, s.tura), 'nie']; return ruchyGry(s); },
@@ -68,9 +69,9 @@ const G = {
   potwierdz: (s, r) => opisRuchu(r),
   wyjasnij(s, ja) {
     const o = ['Tura: zagrywasz jedną kartę i dobierasz do 4. Karta może stanąć jako oddział (pusty pole twojego rzędu, nie ♥), wzmocnić oddział swojego koloru (najwyżej 3 karty = 3 życia), wydać rozkaz oddziałowi swojego koloru albo pójść do odrzuconych.',
-      '♥ i K rozkazują oddziałowi dowolnego koloru. Rozkaz: ruch albo atak, zależnie od rodzaju.', '♠ piechota: ruch o pole albo uderzenie w sąsiada. Kto uderzy w piechotę z sąsiedztwa (poza działami), sam traci kartę.', '♦ działa: ruch o pole albo strzał dokładnie o dwa pola w linii, nad czymkolwiek.', '♣ jazda: ruch do dwóch pól (przez puste), potem może uderzyć w sąsiada.',
+      '♥ i K rozkazują oddziałowi dowolnego koloru. Rozkaz: ruch albo atak, zależnie od rodzaju.', `${KOLOR(s, 3)}: ruch o pole albo uderzenie w sąsiada. Kto uderzy w nich z sąsiedztwa (poza ${KOLOR(s, 1).slice(2)}), sam traci kartę.`, `${KOLOR(s, 1)}: ruch o pole albo strzał dokładnie o dwa pola w linii, nad czymkolwiek.`, `${KOLOR(s, 0)}: ruch do dwóch pól (przez puste), potem może uderzyć w sąsiada.`,
       'Trafiony oddział traci kartę (wraca do zużytych właściciela). Odparcie: obrońca odrzuca z ręki kartę koloru zaatakowanego oddziału, wyższą od karty rozkazu (K = 13).', 'Wygrywa, kto na początku swojej tury stoi na trzech z czterech celów (środkowy rząd).', 'Klikanie: karta z ręki, potem pole oddziału, potem pole docelowe i pole celu ataku. „Odrzuć”: karta, potem kosz.'];
-    if (s.faza === 'odparcie' && s.tura === ja) o.unshift(`Bot atakuje twój oddział kartą ${nazwaK(s.atak.c)}: możesz odeprzeć wyższą kartą koloru ${KOLOR[s.b[s.atak.x].s]}.`);
+    if (s.faza === 'odparcie' && s.tura === ja) o.unshift(`Bot atakuje twój oddział kartą ${nazwaK(s.atak.c)}: możesz odeprzeć wyższą kartą koloru ${KOLOR(s, s.b[s.atak.x].s)}.`);
     return o;
   },
   widok(s, ja, U) {
@@ -80,8 +81,8 @@ const G = {
     const reka = s.reka[ja].slice().sort((x, y) => S(x) - S(y) || R(x) - R(y)).map(c => U.cel('k' + c, nazwaK(c), `karta k${S(c)}`)).join('') + (s.faza === 'gra' && s.tura === ja ? U.cel('kosz', 'Odrzuć', 'kosz') : '');
     const ostatni = s.ost ? (s.ost.a === 'm' && s.ost.x >= 0 && (s.ost.odparl !== undefined || s.ost.trafiony !== undefined) ? `${s.ost.p === ja ? 'Ty' : 'Bot'}: ${opisRuchu(s.ost)}; ${s.ost.odparl !== undefined ? `odparte (${nazwaK(s.ost.odparl)})` : `trafiony (${nazwaK(s.ost.trafiony)})`}${s.ost.pik !== undefined ? '; piechota: atakujący traci kartę' : ''}` : `${s.ost.p === ja ? 'Ty' : 'Bot'}: ${opisRuchu(s.ost)}`) : '';
     const g = { [q]: { info: `${NAZWA_A[s.armie[q]]} · cele ${cele(s, q)}/4 · ręka ${s.reka[q].length}, talia ${s.talia[q].length}, zużyte ${s.zuz[q].length}` }, [ja]: { info: `${NAZWA_A[s.armie[ja]]} · cele ${cele(s, ja)}/4 · talia ${s.talia[ja].length}, zużyte ${s.zuz[ja].length}` } };
-    const pyt = s.koniec ? '' : s.tura !== ja ? '' : s.faza === 'odparcie' ? `Bot atakuje kartą ${nazwaK(s.atak.c)} twój oddział ${KOLOR[s.b[s.atak.x].s]}: odpierasz?` : 'Zaznacz kartę, potem pola (oddział, dokąd, w kogo) albo kosz.';
-    return { info: [`tura ${Math.floor(s.ruchow / 2) + 1}`], gracze: g, srodek: `${siatka}<div class="opis">${ostatni}${zaz.length ? '' : ''}</div>`, reka: s.koniec ? '' : `<div class="karty">${reka}</div>`, pytanie: pyt };
+    const pyt = s.koniec ? '' : s.tura !== ja ? '' : s.faza === 'odparcie' ? `Bot atakuje kartą ${nazwaK(s.atak.c)} twój oddział ${KOLOR(s, s.b[s.atak.x].s)}: odpierasz?` : 'Zaznacz kartę, potem pola (oddział, dokąd, w kogo) albo kosz.';
+    return { info: [`tura ${Math.floor(s.ruchow / 2) + 1}`], gracze: g, srodek: `${siatka}<div class="opis"><small>${[3, 1, 0].map(c => KOLOR(s, c)).join(' · ')}</small></div><div class="opis">${ostatni}${zaz.length ? '' : ''}</div>`, reka: s.koniec ? '' : `<div class="karty">${reka}</div>`, pytanie: pyt };
   },
 };
 function opisRuchu(r) { const pole = k => `${'ABCD'[k & 3]}${(k >> 2) + 1}`; if (r.a === 'o') return `odrzuca ${nazwaK(r.c)}`; if (r.a === 'r') return `${nazwaK(r.c)}: nowy oddział na ${pole(r.k)}`; if (r.a === 'w') return `${nazwaK(r.c)}: wzmacnia ${pole(r.k)}`; return `${nazwaK(r.c)}: rozkaz ${pole(r.k)}${r.t !== r.k ? ` → ${pole(r.t)}` : ''}${r.x >= 0 ? `, atak na ${pole(r.x)}` : ''}`; }

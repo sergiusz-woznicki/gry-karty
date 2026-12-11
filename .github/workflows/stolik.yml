@@ -1,10 +1,10 @@
 # Buduje gry z katalogu stolik/ i wystawia je na GitHub Pages.
 name: Stolik
 on:
-  push: { branches: [main], paths: ['stolik/**', '.github/workflows/stolik.yml'] }
+  push: { branches: [main], paths: ['stolik/**', 'info/_spis.txt', '.github/workflows/stolik.yml'] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: true }
+concurrency: { group: pages, cancel-in-progress: false } # rozpoczęte budowanie kończy się publikacją; z czekających zostaje najnowsze
 jobs:
   strona:
     runs-on: ubuntu-latest
