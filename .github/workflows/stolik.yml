@@ -15,7 +15,9 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci && npm test && npm run build
         working-directory: stolik/czwarty
-      - run: mkdir -p _site/czwarty && cp stolik/index.html stolik/sw.js _site/ && cp stolik/czwarty/dist/index.html _site/czwarty/
+      - run: npm ci && npm test && npm run build
+        working-directory: stolik
+      - run: mkdir -p _site && cp -r stolik/dist/. _site/ && mkdir -p _site/czwarty && cp stolik/czwarty/dist/index.html _site/czwarty/
       - uses: actions/upload-pages-artifact@v3
       - id: p
         uses: actions/deploy-pages@v4

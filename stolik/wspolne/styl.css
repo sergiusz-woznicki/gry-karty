@@ -76,4 +76,5 @@ button small { display: block; font-size: calc(13px * var(--u)); line-height: 1.
 .zasady { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; } .maly { font-size: .85em; }
 .male .karta { min-width: calc(32px * var(--u)); min-height: calc(38px * var(--u)); font-size: calc(20px * var(--u)); }
 .rewers { display: inline-block; border: 1.5px solid var(--tusz); border-radius: 4px; min-width: 1em; text-align: center; padding: 0 .1em; line-height: 1.15; } .rewers.kropka::after { content: '●'; font-size: .6em; vertical-align: middle; }
+.koniec .bok .kolor, .koniec :is(#N, #N2, #S) .kolor { font-size: calc(20px * var(--u)); font-weight: 600; }
 table.punkty { margin: 4px auto; border-collapse: collapse; } table.punkty :is(td, th) { padding: 1px 8px; border-bottom: 1px solid var(--linia); text-align: center; font-weight: 400; } table.punkty th { font-weight: 600; }

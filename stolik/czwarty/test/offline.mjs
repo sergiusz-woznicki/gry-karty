@@ -1,6 +1,6 @@
 // Układ jak na GitHub Pages: gra działa po odłączeniu sieci, a nowa wersja wchodzi po odświeżeniu. node test/offline.mjs [adres]
 import { chromium } from 'playwright-core'; import assert from 'node:assert/strict'; import http from 'node:http'; import { readFileSync } from 'node:fs';
-let dopisek = ''; const PLIKI = { '/gry-karty/': ['../index.html', 'text/html'], '/gry-karty/sw.js': ['../sw.js', 'text/javascript'], '/gry-karty/czwarty/': ['dist/index.html', 'text/html'] };
+let dopisek = ''; const PLIKI = { '/gry-karty/': ['../dist/index.html', 'text/html'], '/gry-karty/sw.js': ['../sw.js', 'text/javascript'], '/gry-karty/czwarty/': ['dist/index.html', 'text/html'] };
 const srv = http.createServer((q, o) => { const p = PLIKI[q.url]; if (!p) { o.statusCode = 404; return o.end(); } o.setHeader('content-type', p[1] + '; charset=utf-8'); o.setHeader('cache-control', 'max-age=600'); o.end(readFileSync(p[0], 'utf8') + (p[1] === 'text/html' ? dopisek : '')); }).listen(0);
 const adres = process.argv[2] || `http://localhost:${srv.address().port}/gry-karty/`, br = await chromium.launch({ channel: 'chrome' });
 const gotowa = p => p.waitForSelector('[data-b=P]:not(:disabled)', { timeout: 60000 });

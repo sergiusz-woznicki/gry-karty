@@ -10,5 +10,5 @@ self.addEventListener('fetch', e => {
     catch (x) { const z = await pudlo.match(klucz); if (z) return z; throw x; }
   })());
 });
-// pierwsze wejście omija ten skrypt, więc otwarta strona prosi o zapisanie siebie
-self.addEventListener('message', e => e.waitUntil(caches.open(PUDLO).then(p => p.add(e.data))));
+// pierwsze wejście omija ten skrypt, więc otwarta strona prosi o zapisanie siebie, a spis gier o zapisanie wszystkich (czego jeszcze nie ma)
+self.addEventListener('message', e => e.waitUntil(caches.open(PUDLO).then(async p => { if (!await p.match(e.data)) await p.add(e.data); })));

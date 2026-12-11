@@ -1,0 +1,147 @@
+// Wspólny stół: przebieg, ekran, zapis, cofanie, bot w tle. Gra dostarcza same zasady.
+//
+// Gra (domyślny eksport pliku gry/<id>.js), wszystko na zwykłych danych (JSON), bez dostępu do ekranu:
+//   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji), figury ('WDKA' albo domyślnie 'JQKA')
+//   opcje: [{ id, nazwa, lista: [[wartość, 'opis'], ...] }]     pierwsza domyślna
+//   mecz(o, los) -> m                                           stan całej gry; pola wspólne: n (graczy), nr (rozdanie od 0), punkty[], historia[]
+//   rozdaj(m, los) -> s                                         stan rozdania; pola wspólne: tura, koniec, pauza (rośnie, gdy warto się zatrzymać, np. po lewie)
+//   ruchy(s) -> [ruch]                                          ruch: liczba (karta), tekst (przycisk) albo obiekt z tokenami
+//   graj(s, ruch)                                               zmienia s
+//   wynik(s) -> { punkty: [], opis }                            po końcu rozdania
+//   zamknij(m, s)                                               dopisuje rozdanie do meczu (domyślnie: suma punktów)
+//   koniecMeczu(m) -> null | { wygrana: true|false|null, tekst } null = remis
+//   losuj(s, kto, los) -> s'                                    kopia s z ukrytymi kartami wylosowanymi z punktu widzenia gracza
+//   steruje(s, p) -> gracz decydujący za miejsce p              (dziadek); domyślnie p
+//   szybki(s, L, los), kandydaci(s, L), ocena(s), horyzont, miesza(s), automat(s, los)   dla bota (bot.js); automat: ruch miejsca, które gra według reguł
+//   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
+//   etykieta(s, r), tokeny(s, r) -> ['k37', ...], kolumny(s), opis(s, r) -> tekst do dziennika, zapisHTML(m)
+import { $, bezInternetu, dopasuj, esc, okno, pilnujRozmiaru, prz, przelacznik, stempel, zamknijOkno, zmienMotyw, zZnakiem } from './ekran.js';
+import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
+
+export const MIEJSCA = { 1: [], 2: ['N'], 3: ['W', 'E'], 4: ['W', 'N', 'E'], 5: ['W', 'N', 'N2', 'E'] };
+export const NAZWY = { 1: ['Ty'], 2: ['Ty', 'Bot'], 3: ['Ty', 'Lewy', 'Prawy'], 4: ['Ty', 'Lewy', 'Górny', 'Prawy'], 5: ['Ty', 'Lewy', 'Górny 1', 'Górny 2', 'Prawy'] };
+export const nazwy = (G, m) => G.nazwy ? G.nazwy(m) : NAZWY[m.n];
+export const domyslne = G => Object.fromEntries((G.opcje || []).map(o => [o.id, o.lista[0][0]]));
+export function nowyMecz(G, o, ziarno) { const l = los(ziarno), m = G.mecz ? G.mecz(o, l) : { n: 2 }; return { nr: 0, punkty: Array(m.n).fill(0), historia: [], o, ...m }; }
+export function zamknij(G, m, s) { const w = G.wynik(s); m.historia.push(w.punkty); w.punkty.forEach((x, i) => { m.punkty[i] += x; }); if (G.zamknij) G.zamknij(m, s, w); m.nr++; return w; }
+export function odtworz(G, m, ziarno, ruchy) { const s = G.rozdaj(m, los(ziarno)); for (const r of ruchy) G.graj(s, r); return s; }
+export const tokeny = (G, s, r) => typeof r === 'number' ? ['k' + r] : typeof r === 'string' ? null : G.tokeny(s, r);
+export const etykieta = (G, s, r) => G.etykieta ? G.etykieta(s, r) : String(r);
+
+// --- obraz stanu jako tekst: bez dostępu do ekranu, żeby test mógł sprawdzić, czy nie widać cudzych kart ---
+// ruchy podzielone na klikane w karty i pola (tokeny) oraz na przyciski; zaznaczone: dotknięte dotąd tokeny
+export function podziel(G, s, L, zazn) {
+  const zTokenem = [], przyciski = []; for (const r of L) { const t = tokeny(G, s, r); t ? zTokenem.push({ r, t }) : przyciski.push(r); }
+  const zawiera = t => { const a = t.slice(); for (const z of zazn) { const i = a.indexOf(z); if (i < 0) return null; a.splice(i, 1); } return a; };
+  const pasuje = zTokenem.map(x => ({ ...x, reszta: zawiera(x.t) })).filter(x => x.reszta), mozna = new Set(pasuje.flatMap(x => x.reszta)), gotowy = pasuje.find(x => !x.reszta.length);
+  return { przyciski, pasuje, mozna, gotowy };
+}
+export function pomoce({ mozna = new Set(), zazn = [], podp = null, gram = false } = {}) {
+  const cel = (t, h, kl = '') => { const z = zazn.includes(t), moze = gram && (mozna.has(t) || z), q = podp && podp.get(t); return `<button class="cel ${kl}${z ? ' zazn' : ''}${gram && !moze && mozna.size ? ' nie' : ''}${q && q.naj ? ' naj' : ''}" data-t="${t}" ${moze ? '' : 'aria-disabled="true"'}>${h}${q ? `<small>${q.tekst}</small>` : ''}</button>`; };
+  const k = (x, kl = '') => cel('k' + x, C.S(x) === 4 ? '★' : C.ranga(C.R(x)), `karta k${C.S(x) === 4 ? 3 : C.S(x)} ${kl}`), kz = (x, kl = '') => cel('k' + x, C.S(x) === 4 ? '★' : C.ranga(C.R(x)) + C.ZNAK[C.S(x)], `karta k${C.S(x) === 4 ? 3 : C.S(x)} ${kl}`);
+  const KOL = [3, 2, 0, 1, 4];
+  // ręka: karty w kolorach; grupa(k) przenosi kartę do innego koloru (walety jako atu), klik: karty do dotykania
+  const reka = (t, { klik = true, grupa = C.S, sila = C.R, kolejnosc = KOL } = {}) => '<div class="karty">' + kolejnosc.map(c => { const g = t.filter(x => grupa(x) === c).sort((a, b) => sila(b) - sila(a)); if (!g.length) return ''; return `<div class="kolor">${c < 4 ? `<b class="k${c}">${C.ZNAK[c]}</b>` : ''}${g.map(x => klik ? (C.S(x) === c || C.S(x) === 4 ? k(x) : kz(x)) : `<span class="k${C.S(x) === 4 ? 3 : C.S(x)}">${C.S(x) === 4 ? '★' : C.ranga(C.R(x)) + (C.S(x) === c ? '' : C.ZNAK[C.S(x)])}</span>`).join('')}</div>`; }).join('') + '</div>';
+  // karty w rzędzie, każda ze znakiem koloru
+  const rzad = (t, kl = '') => `<div class="karty">${t.map(x => kz(x, kl)).join('')}</div>`;
+  const lewa = (n, t, { bierze = -1, tura = -1, miejsca = null } = {}) => { const M = miejsca || ({ 2: 'sn', 3: 'swe', 4: 'swne' }[n] || ''); if (!M) return `<div class="lewa lista">${Array.from({ length: n }, (_, p) => { const x = t.find(y => y.p === p); return `<span class="${bierze === p ? 'bierze' : ''}"><small>${NAZWY[n][p]}</small><br>${x ? C.karta(x.k) : tura === p ? '?' : '·'}</span>`; }).join('')}</div>`; return `<div class="lewa${n === 2 ? ' dwie' : ''}">${[...M].map((g, p) => { const x = t.find(y => y.p === p); return `<span class="${bierze === p ? 'bierze' : ''}" style="grid-area:${g}">${x ? C.karta(x.k) : tura === p ? '?' : ''}</span>`; }).join('')}</div>`; };
+  // ręka odkryta po rozdaniu, jako tekst
+  const tekst = (t, o = {}) => reka(t, { ...o, klik: false });
+  return { cel, k, kz, reka, rzad, lewa, tekst, karta: C.karta, karty: C.karty, kolor: C.kolor };
+}
+export function obraz(G, s, m, ja, st = {}) {
+  const kon = s.koniec, gram = !kon && !st.mysli && kto(G, s) === ja, L = gram ? G.ruchy(s) : [], d = podziel(G, s, L, st.zazn || []), U = { ...pomoce({ ...d, zazn: st.zazn || [], podp: st.podp, gram }), gram, zazn: st.zazn || [] }, w = G.widok(s, ja, U, m), N = nazwy(G, m);
+  const M = G.miejsca ? G.miejsca(m) : MIEJSCA[m.n], gracze = {}; for (let i = 1; i < m.n; i++) { const p = (ja + i) % m.n, x = (w.gracze && w.gracze[p]) || {}; gracze[M[i - 1]] = `<div class="kto${!kon && s.tura === p ? ' tura' : ''}">${x.nazwa || (ja ? 'gracz ' + p : N[p])}${x.rola ? ' · ' + x.rola : ''}</div>${x.info ? `<div class="opis">${x.info}</div>` : ''}${x.karty || ''}`; }
+  const ty = (w.gracze && w.gracze[ja]) || {};
+  return { w, d, L, gram, gora: (w.info || []).map(x => `<span>${x}</span>`).join(''), gracze, srodek: w.srodek || '', reka: `<div class="kto${!kon && s.tura === ja ? ' tura' : ''}">${ty.nazwa || 'Ty'}${ty.rola ? ' · ' + ty.rola : ''}${ty.info ? ` · ${ty.info}` : ''}</div>${w.reka || ''}` };
+}
+
+// --- wątek bota: ten sam skrypt, uruchomiony bez strony ---
+function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms } = e.data; try { self.postMessage({ id, w: mysl(G, odtworz(G, m, ziarno, ruchy), { ms }) }); } catch (x) { self.postMessage({ id, blad: x.message }); } }; }
+
+export function stolik(G) {
+  if (typeof document === 'undefined') return watek(G);
+  C.ustawFigury(G.figury); const PAM = 'stolik-' + G.id, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
+  let T = null, s = null, gen = 0, zazn = [], podp = null, info = '', mysli = false, blad = '', pauza = 0, log = [], numer = 0, wynik = null;
+  let W = null; const czeka = new Map();
+  const bot = (ms) => new Promise((ok, zle) => {
+    if (!W) { W = new Worker(URL.createObjectURL(new Blob([$('kod').textContent], { type: 'text/javascript' }))); W.onmessage = e => { const c = czeka.get(e.data.id); czeka.delete(e.data.id); if (c) e.data.blad ? c[1](new Error(e.data.blad)) : c[0](e.data.w); }; W.onerror = e => { for (const c of czeka.values()) c[1](new Error(e.message || 'wątek nie wystartował')); czeka.clear(); W = null; }; }
+    const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms });
+  });
+  const zapamietaj = () => pisz(PAM, T);
+  function nowa(o) { T = { v: G.v || 1, o, m: nowyMecz(G, o, noweZiarno()), ziarno: noweZiarno(), ruchy: [], ms: T ? T.ms : 800, gotowe: false }; start(); }
+  function start() { czysc(); log = []; wynik = null; s = odtworz(G, T.m, T.ziarno, T.ruchy); pauza = s.pauza || 0; if (T.gotowe) wynik = G.wynik(s); }
+  function czysc() { zazn = []; podp = null; info = ''; blad = ''; mysli = false; }
+  const mecz = () => T.gotowe ? T.m2 : T.m, koniecMeczu = () => T.gotowe ? G.koniecMeczu(T.m2) : null;
+
+  async function dalej() {
+    const g = ++gen; czysc();
+    try {
+      for (;;) {
+        if (s.koniec) { if (!T.gotowe) { T.m2 = kopia(T.m); wynik = zamknij(G, T.m2, s); T.gotowe = true; const k = koniecMeczu(); if (k) zapiszWynik(k); } zapamietaj(); rysuj(); return; }
+        zapamietaj(); rysuj(); if (kto(G, s) === 0) return;
+        if ((s.pauza || 0) !== pauza) return; // np. lewa czeka na obejrzenie
+        let r = G.automat ? G.automat(s, los((T.ziarno + T.ruchy.length * 7919) >>> 0)) : null;
+        if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(T.ms); if (g !== gen) return; mysli = false; r = w.r; }
+        zagraj(r);
+      }
+    } catch (x) { if (g === gen) { mysli = false; blad = x.message; console.warn(x.stack || x.message); rysuj(); } }
+  }
+  function zagraj(r) { const p = s.tura, moj = kto(G, s) === 0; if (moj) log = []; const o = G.opis && G.opis(s, r); if (o) log.push(`${nazwy(G, T.m)[p]}: ${o}`); T.ruchy.push(r); G.graj(s, r); if (moj) pauza = s.pauza || 0; if (log.length > 12) log.shift(); }
+  function mojRuch(r) { const przed = s.pauza || 0; zagraj(r); pauza = przed; if (G.bezPauzy) pauza = s.pauza || 0; zazn = []; podp = null; dalej(); }
+  function cofnij() {
+    if (T.gotowe) { const k = koniecMeczu(); if (k) { const a = czytaj(WYN, []); a.pop(); pisz(WYN, a); } T.gotowe = false; delete T.m2; wynik = null; }
+    let n = T.ruchy.length - 1; const t = G.rozdaj(T.m, los(T.ziarno)), moje = []; for (let i = 0; i <= n; i++) { if (kto(G, t) === 0 && G.ruchy(t).length > 1) moje.push(i); G.graj(t, T.ruchy[i]); }
+    if (!moje.length) n = -1; else n = moje.at(-1); if (n < 0) return dalej(); T.ruchy.length = n; start(); pauza = s.pauza || 0; dalej();
+  }
+  const moznaCofnac = () => { const t = G.rozdaj(T.m, los(T.ziarno)); for (const r of T.ruchy) { if (kto(G, t) === 0 && G.ruchy(t).length > 1) return true; G.graj(t, r); } return false; };
+  function nastepne() { if (!T.gotowe) return; if (koniecMeczu()) return okna.nowa(); T.m = T.m2; delete T.m2; T.gotowe = false; T.ziarno = noweZiarno(); T.ruchy = []; start(); dalej(); }
+  function zapiszWynik(k) { const a = czytaj(WYN, []); a.push({ d: stempel(), o: T.o, w: k.wygrana, t: k.tekst, p: T.m2.punkty }); pisz(WYN, a.slice(-300)); }
+
+  async function podpowiedz() {
+    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(1500, T.ms * 2)); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
+    podp = new Map(); const naj = w.r, t = tokeny(G, s, naj); if (t) for (const x of t) podp.set(x, { naj: true, tekst: '' }); else podp.set('r' + klucz(naj), { naj: true, tekst: '' });
+    const f = typeof G.jednostka === 'function' ? G.jednostka(s) : G.jednostka || 'punkty', wart = w.oceny.filter(x => x.n > 3); if (!G.bezOcen) for (const x of wart) { const t = tokeny(G, s, x.r), k = t ? (t.length === 1 ? t[0] : null) : 'r' + klucz(x.r); if (k) podp.set(k, { naj: klucz(x.r) === klucz(naj), tekst: wart.some(y => Math.abs(y.sr) >= 30) ? String(Math.round(x.sr)) : x.sr.toFixed(1).replace('.', ',').replace('-0,0', '0,0') }); }
+    info = `Najlepiej: <b>${nazwaRuchu(naj)}</b>.${w.n && !G.bezOcen && wart.length > 1 ? ` Liczby: przewaga na koniec rozdania (${f}), średnio z ${w.n} prób bez podglądania.` : ''}`; rysuj();
+  }
+  const nazwaRuchu = r => typeof r === 'number' ? C.karta(r) : etykieta(G, s, r);
+
+  const tytul = () => G.tytul ? G.tytul(mecz(), s) : `Rozdanie ${T.m.nr + 1}`;
+  function rysuj() {
+    const o = obraz(G, s, T.m, 0, { zazn, podp, mysli }), b = document.body; b.className = `gra-${G.id} graczy-${T.m.n}${s.koniec ? ' koniec' : ''}`;
+    $('gora').innerHTML = `<b>${tytul()}</b>${o.gora}<button class="menu" data-a="menu">Menu</button>`;
+    for (const id of ['N', 'N2', 'W', 'E']) { $(id).innerHTML = o.gracze[id] || ''; $(id).hidden = o.gracze[id] === undefined; }
+    $('S').innerHTML = o.reka; $('srodek').innerHTML = (s.koniec ? koncowka() : '') + o.srodek; $('srodek').hidden = !$('srodek').innerHTML;
+    let h = blad ? `<div class="info"><b>Coś poszło nie tak:</b> ${esc(blad)} <button data-a="ponow">Spróbuj jeszcze raz</button></div>` : ''; const stoi = !s.koniec && kto(G, s) !== 0 && (s.pauza || 0) !== pauza && !mysli;
+    if (log.length && !G.bezDziennika) h += `<div class="info log">${log.join(' · ')}</div>`;
+    h += `<div class="info">${info || (mysli ? `${nazwy(G, T.m)[s.tura]} myśli…` : o.gram ? o.w.pytanie || 'Twój ruch.' : stoi && o.w.stop ? o.w.stop : '')}</div>`;
+    if (o.gram && o.d.przyciski.length) { const kol = G.kolumny ? G.kolumny(s) : 0; const guzik = r => { const q = podp && podp.get('r' + klucz(r)); return `<button data-r="${esc(klucz(r))}" class="${q && q.naj ? 'naj' : ''}">${etykieta(G, s, r)}${q && q.tekst ? `<small>${q.tekst}</small>` : ''}</button>`; }; h += `<div class="${kol ? 'odzywki' : 'rzad'}" ${kol ? `style="grid-template-columns:repeat(${kol},1fr)"` : ''}>${o.d.przyciski.map(guzik).join('')}</div>`; }
+    const potw = zazn.length && o.d.gotowy; h += '<div class="rzad">' + (s.koniec ? prz(koniecMeczu() ? 'nowa' : 'nastepne', koniecMeczu() ? 'Nowa gra' : 'Dalej', 1) + prz('zapis', 'Zapis') : '') + (potw ? prz('potwierdz', G.potwierdz ? G.potwierdz(s, o.d.gotowy.r) : 'Zagraj', 1) : '') + (zazn.length ? prz('odznacz', 'Odznacz') : '') + (stoi ? prz('dalej', 'Dalej', 1) : '') + (o.gram && o.L.length > 1 ? prz('podpowiedz', 'Podpowiedź') : '') + (moznaCofnac() && !mysli ? prz('cofnij', 'Cofnij') : '') + '</div>';
+    $('panel').innerHTML = h; dopasuj((s.koniec ? 'k' : G.etap ? G.etap(s) : 'g') + T.ziarno);
+  }
+  function koncowka() { const k = koniecMeczu(), N = nazwy(G, T.m); return `<div class="wynik">${wynik.opis || ''}${k ? `<br><strong>${k.tekst}</strong>` : ''}${G.bezPunktow ? '' : `<br>${N.map((x, i) => G.punktyNazwa ? G.punktyNazwa(T.m2, i) : `${x} <b>${T.m2.punkty[i]}</b>`).filter(Boolean).join(', ')}`}</div>`; }
+
+  const wartosci = () => (G.opcje || []).map(o => { const x = o.lista.find(y => String(y[0]) === String(T.o[o.id])); return x ? x[1] : ''; }).filter(Boolean).join(', ');
+  const okna = {
+    menu() { okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci() ? `<br>Teraz: ${wartosci()}.` : ''}</p><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('zasady', 'Zasady')}${prz('wyniki', 'Wyniki')}${przelacznik()}</div><label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label><p><a href="../">Wszystkie gry</a></p><p><small>Wersja ${window.WERSJA}.</small></p>`); },
+    nowa() { okno('nowa', `<h2>${G.nazwa}: nowa gra</h2>${T.ruchy.length || T.m.nr ? '<p>Trwająca gra przepadnie.</p>' : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(T.o[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Graj', 1)}</div>`); },
+    zapis() { const m = mecz(), N = nazwy(G, m); okno('zapis', `<h2>Zapis</h2>${G.zapisHTML ? G.zapisHTML(m) : `<table><tr><th></th>${N.map(x => `<th>${x}</th>`).join('')}</tr>${m.historia.map((p, i) => `<tr><td>${i + 1}.</td>${p.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}<tr><th>razem</th>${m.punkty.map(x => `<th>${x}</th>`).join('')}</tr></table>`}`); },
+    zasady() { okno('zasady', `<h2>Zasady</h2><p><b>W aplikacji:</b> ${G.wersja}</p><div class="zasady">${esc($('zasady').textContent)}</div>`); },
+    wyniki() { const a = czytaj(WYN, []), w = a.filter(x => x.w === true).length, r = a.filter(x => x.w === null).length; okno('wyniki', `<h2>Wyniki</h2>${a.length ? `<p>Skończonych gier ${a.length}, wygranych <b>${w}</b>${r ? `, remisów ${r}` : ''}.</p><table>${a.slice().reverse().slice(0, 60).map(x => `<tr><td>${+x.d.slice(6, 8)}.${x.d.slice(4, 6)} ${x.d.slice(9, 11)}:${x.d.slice(11, 13)}</td><td>${x.t}</td></tr>`).join('')}</table>` : '<p>Jeszcze nic: skończone gry zapisują się same.</p>'}`); },
+  };
+  const A = { ...okna, zamknij() { zamknijOkno(); rysuj(); }, motyw() { zmienMotyw(); okna.menu(); }, podpowiedz, cofnij, nastepne, ponow: () => dalej(), dalej() { pauza = s.pauza || 0; dalej(); }, odznacz() { zazn = []; rysuj(); },
+    potwierdz() { const d = podziel(G, s, G.ruchy(s), zazn); if (d.gotowy) mojRuch(d.gotowy.r); },
+    graj() { const o = { ...T.o }; for (const e of document.querySelectorAll('[data-op]')) { const l = G.opcje.find(x => x.id === e.dataset.op).lista; o[e.dataset.op] = l[e.selectedIndex][0]; } zamknijOkno(); nowa(o); dalej(); } };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.a) return A[b.dataset.a] && A[b.dataset.a](); if (s.koniec || mysli || kto(G, s) !== 0) return;
+    if (b.dataset.r !== undefined) { const r = G.ruchy(s).find(x => String(klucz(x)) === b.dataset.r); if (r !== undefined) mojRuch(r); return; }
+    const t = b.dataset.t; if (!t) return; const L = G.ruchy(s), i = zazn.indexOf(t); if (i >= 0) zazn.splice(i, 1); else if (podziel(G, s, L, zazn).mozna.has(t)) zazn.push(t); else return; // drugi raz to samo: odznacza
+    const d = podziel(G, s, L, zazn);
+    if (i < 0 && d.gotowy && d.pasuje.length === 1) return mojRuch(d.gotowy.r); info = ''; rysuj();
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } });
+  pilnujRozmiaru(); T = czytaj(PAM, null); let pierwszy = false;
+  try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = null; pierwszy = !!(G.opcje && G.opcje.length); T = { ms: 800 }; nowa(domyslne(G)); }
+  window.gra = { G, stan: () => T, s: () => s, ziarno(z, o) { if (o) T = { ...T, o, m: nowyMecz(G, o, z) }; delete T.m2; T.gotowe = false; T.ziarno = z; T.ruchy = []; zamknijOkno(); start(); dalej(); }, spokoj: () => !mysli }; // do testów
+  dalej(); if (pierwszy) okna.nowa(); bezInternetu(G.id);
+}

@@ -66,7 +66,7 @@ Kolejność:
  1. ZROBIONE: Czwarty (brydż), stół, boty, licytacja SAYC. stolik/czwarty/README.txt
  2. ZROBIONE: Czwarty: zapis (rober, chicago), historia gier, tutor (analiza w aplikacji, przycisk "Omów", skill dla Claude'a z przeglądem systemów licytacyjnych: .claude/skills/brydz-tutor), nazwy reguł po polsku
  3. ZROBIONE: Czwarty: porównawczy (boczne stoły botów), tryb ciemny
- 4. Brydż z automą
+ 4. ZROBIONE: Brydż z automą (stolik/gry/automa.js) i wspólny stół dla następnych gier (stolik/README.txt)
  5. Gry z kolekcji, od najtańszych:
     a) lewowe, wspólny stół i jeden ogólny bot (losowanie ukrytych kart, jak w sim/pomfw.js):
     najpierw Półbrydż, potem:
