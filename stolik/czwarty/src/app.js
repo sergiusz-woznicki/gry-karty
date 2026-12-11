@@ -1,6 +1,6 @@
 import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
 import { watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak } from './napisy.js';
-import { $, bezInternetu, dopasuj, esc, liczba, odmiana, okno, pilnujRozmiaru, prz, przelacznik, stanOkien, stempel, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
+import { $, bezInternetu, dopasuj, esc, liczba, naglowek, odmiana, okno, pilnujRozmiaru, prz, stanOkien, stempel, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
 
 const licyt = watek('kod-licytacja'), gra = watek('kod-gra'), tlo = watek('kod-gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
 
@@ -207,8 +207,8 @@ function rysuj() {
 }
 function rysujStol() {
   const x = X(), l = L(), s = l.koniec && !l.pas ? S() : null, kon = l.koniec && (l.pas || s.koniec), [a, b] = x.zal;
-  $('gora').innerHTML = `<b>${tytul()}</b><span>rozdaje ${KTO[x.dealer]}</span><span>po partii: ${a && b ? 'wszyscy' : a ? 'wy' : b ? 'oni' : 'nikt'}</span>`
-    + (s ? `<span>kontrakt <b>${odz(l.kontrakt)}${[' ', ' ktr ', ' rktr '][l.kontra]}${KTO[l.rozgrywajacy]}</b></span><span>lewy wy <b>${s.lewy[0]}</b>, oni <b>${s.lewy[1]}</b></span>` : '') + `<button class="menu" data-a="menu">Menu</button>`;
+  $('gora').innerHTML = naglowek(tytul(), `<span>rozdaje ${KTO[x.dealer]}</span><span>po partii: ${a && b ? 'wszyscy' : a ? 'wy' : b ? 'oni' : 'nikt'}</span>`
+    + (s ? `<span>kontrakt <b>${odz(l.kontrakt)}${[' ', ' ktr ', ' rktr '][l.kontra]}${KTO[l.rozgrywajacy]}</b></span><span>lewy wy <b>${s.lewy[0]}</b>, oni <b>${s.lewy[1]}</b></span>` : ''));
   for (const p of [0, 1, 2, 3]) rysujReke(p, l, s);
   let c = '';
   if (kon) c = wynik(l, s);
@@ -276,7 +276,7 @@ function opisBocznych(r, d) {
 const okna = {
   menu() {
     const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)];
-    okno('menu', `<h2>Czwarty</h2><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}${przelacznik()}</div>
+    okno('menu', `<h2>Czwarty</h2><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>
 <label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <p>Ty grasz na S, partner na N. Licytacja: SAYC. Gdy rozgrywacie wy, prowadzisz obie ręce. A as, K król, D dama, W walet, BA bez atu, PH punkty honorowe.</p>
 <p><small>Na tym urządzeniu: ${m[0] === null ? 'jeszcze bez pomiaru' : `odzywka ${m[0]} ms${m[1] === null ? '' : `, zagranie ${m[1]} ms, losowań ${m[2]}`}`}. Wersja ${window.WERSJA}.</small></p>`);
@@ -338,7 +338,7 @@ async function kopiuj(t) { try { await navigator.clipboard.writeText(t); return 
 const zBazy = f => d => B.wez(d.id).then(r => r && f(r, d));
 const A = {
   ...okna, analiza: () => okna.analiza(), 'analiza-z': d => okna.analiza(d.id), wiecej() { T.ileGrup = (T.ileGrup || 12) + 20; okna.historia(); }, zamknij() { zamknijOkno(); rysuj(); },
-  motyw() { zmienMotyw(); okna.menu(); },
+  motyw() { zmienMotyw(); rysuj(); },
   podpowiedz, cofnij, nastepne, wroc: wrocDoGry, ponow: dalej, dalej() { pauza = false; dalej(); },
   powtorz() { B.wez(T.rec).then(r => r && cwicz(r, [], [])); }, 'od-nowa': zBazy(r => cwicz(r, [], [])),
   sam() { T.samOd = T.zagrania.length; sam = true; pauza = false; dalej(); },

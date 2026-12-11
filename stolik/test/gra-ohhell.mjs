@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict'; import G from '../gry/ohhell.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const s = G.rozdaj(nowyMecz(G, { osob: 4, ciag: '10' }, 3), los(3)); assert.equal(s.ile, 10); for (const r of ['3', '2', '4']) G.graj(s, r); assert.ok(!G.ruchy(s).includes('1') && G.ruchy(s).length === 10); G.graj(s, '2'); assert.deepEqual([s.faza, s.tura], ['gra', s.od]);
+assert.deepEqual(G.wynik({ lewy: [3, 0, 7], zap: [3, 1, 7] }).punkty, [13, 0, 17]); const t = G.rozdaj(nowyMecz(G, { osob: 4, ciag: '5' }, 3), los(3)); for (let i = 0; i < 3; i++) G.graj(t, '0'); assert.equal(G.ruchy(t).length, 2);

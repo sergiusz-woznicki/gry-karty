@@ -1,6 +1,11 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stolik</title>
-<style>body{margin:0 auto;padding:12px;max-width:640px;font:20px/1.4 system-ui,sans-serif;color:var(--tusz);background:var(--tlo)}:root{--tlo:#fff;--tusz:#000;color-scheme:light}:root.ciemny{--tlo:#121212;--tusz:#ececec;color-scheme:dark}h1{font-size:28px;border-bottom:1.5px solid var(--tusz);padding-bottom:6px}a{display:block;color:var(--tusz);text-decoration:none;border:1.5px solid var(--tusz);border-radius:8px;padding:10px 14px;margin:9px 0}a b{font-size:22px}h2{font-size:21px;margin:22px 0 4px}</style><script>try{if(localStorage.getItem('stolik-motyw')==='ciemny')document.documentElement.classList.add('ciemny')}catch{}</script></head>
-<body><h1>Stolik</h1><p>Gry karciane solo: brakujących graczy zastępują boty.</p>
-<!--GRY--><script>navigator.serviceWorker && navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => [location.href, ...[...document.links].map(a => a.href)].forEach(u => r.active.postMessage(u.split(/[?#]/)[0]))).catch(() => {});</script>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stolik</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>♠</text></svg>">
+<style>/*STYL*/
+/* spis gier */
+body { max-width: 680px; padding: 10px 12px; font-size: 19px; display: block; } #gora { justify-content: space-between; } h1 { font-size: 26px; margin: 0; } h2 { font-size: 20px; margin: 20px 0 2px; }
+main a { display: block; text-decoration: none; border: 1.5px solid var(--tusz); border-radius: 8px; padding: 8px 14px; margin: 8px 0; line-height: 1.3; } main a b { font-size: 21px; } main a small { float: right; }</style><script>try { if (localStorage.getItem('stolik-motyw') === 'ciemny') document.documentElement.classList.add('ciemny'); } catch {}</script></head>
+<body><header id="gora"><h1>Stolik</h1><span class="nav" id="nav"></span></header><p>Gry karciane solo: brakujących graczy zastępują boty.</p>
+<main><!--GRY--></main>
+<p><small>Wersja /*WERSJA*/. Wyniki i ustawienia zostają w tej przeglądarce.</small></p>
+<script>/*APP*/</script>
 </body></html>

@@ -12,6 +12,10 @@ const SLONCE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 export const przelacznik = () => `<button class="motyw" data-a="motyw" role="switch" aria-checked="${ciemny()}" aria-label="Tryb ciemny"><span class="${ciemny() ? '' : 'jest'}">${SLONCE}</span><span class="${ciemny() ? 'jest' : ''}">${KSIEZYC}</span></button>`;
 export function zmienMotyw() { const c = document.documentElement.classList.toggle('ciemny'); try { localStorage.setItem('stolik-motyw', c ? 'ciemny' : 'jasny'); } catch { /* tylko do odświeżenia */ } }
 
+// Nagłówek każdej gry: to, co wspólne dla całego Stolika (powrót do spisu, jasny / ciemny), i Menu tej gry.
+const spis = () => location.protocol === 'file:' ? '../index.html' : '../';
+export const naglowek = (tytul, info = '') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${przelacznik()}<button class="menu" data-a="menu">Menu</button></span>`;
+
 // okna na cały ekran; stanOkien.nr: okno liczone z opóźnieniem nie może przykryć nowszego
 export const stanOkien = { nr: 0 };
 export function okno(co, h, d = {}) { const o = $('okno'), gora = o.dataset.co === co && o.dataset.id === d.id ? o.scrollTop : 0; stanOkien.nr++; delete o.dataset.id; Object.assign(o.dataset, { co, ...d }); o.innerHTML = `<div>${h}<div class="rzad">${prz('zamknij', 'Zamknij', 1)}</div></div>`; o.hidden = false; o.scrollTop = gora; }

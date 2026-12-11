@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict'; import G from '../gry/german.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const s = G.rozdaj(nowyMecz(G, { talia: 52 }, 1), los(1)); assert.deepEqual([s.rece[0].length, s.talon.length, s.atu], [13, 26, s.talon[0] >> 4]); const o = s.talon[0], z = s.talon[1]; G.graj(s, G.ruchy(s)[0]); G.graj(s, G.ruchy(s)[0]); const w = s.ost.bierze; assert.ok(s.rece[w].includes(o) && s.rece[1 - w].includes(z) && s.tura === w && s.wie[1 - w].some(x => x.k === o));
+while (s.talon.length) G.graj(s, G.ruchy(s)[0]); assert.deepEqual([s.rece[0].length, s.lewy], [13, [0, 0]]); while (!s.koniec) G.graj(s, G.ruchy(s)[0]); assert.equal(s.lewy[0] + s.lewy[1], 13);

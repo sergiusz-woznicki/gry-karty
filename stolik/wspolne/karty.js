@@ -16,3 +16,7 @@ export const karta = k => S(k) === 4 ? '<span class="k3">★</span>' : `<span cl
 export const karty = t => t.map(karta).join(' ');
 export const ile_ = (n, a, b, c) => `${n} ${n === 1 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c}`;
 export const lew = n => ile_(n, 'lewa', 'lewy', 'lew'), kart = n => ile_(n, 'karta', 'karty', 'kart'), pkt = n => ile_(n, 'punkt', 'punkty', 'punktów');
+// oczka i starszeństwo A 10 K Q J 9 8 7 (Schnapsen, Skat, Tysiąc)
+export const oczka = k => S(k) === 4 ? 0 : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 2, 3, 4, 11][R(k)], sumaOczek = t => t.reduce((a, k) => a + oczka(k), 0), SILA10 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 10, 11, 12, 14], silaSkat = k => SILA10[R(k)];
+export const koniecPartii = (m, prog) => { const naj = Math.max(...m.punkty); if (naj < prog) return null; return wynikPartii(m); };
+export const wynikPartii = m => { const naj = Math.max(...m.punkty), ja = m.punkty[0] === naj, remis = ja && m.punkty.filter(x => x === naj).length > 1; return { wygrana: remis ? null : ja, tekst: `${remis ? 'Remis' : ja ? 'Wygrałeś' : 'Przegrałeś'} ${m.punkty.join(' : ')}` }; };

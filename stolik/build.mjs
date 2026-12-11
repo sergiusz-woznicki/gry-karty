@@ -11,4 +11,5 @@ for (const { grupa, gry } of SPIS) {
     mkdirSync(`dist/${G.id}`, { recursive: true }); writeFileSync(`dist/${G.id}/index.html`, html);
   }
 }
-writeFileSync('dist/index.html', readFileSync('index.html', 'utf8').replace('<!--GRY-->', () => lista)); copyFileSync('sw.js', 'dist/sw.js'); console.log('dist: spis i gry', tylko.join(' '));
+const strona = (await build({ entryPoints: ['wspolne/strona.js'], bundle: true, write: false, format: 'iife', target: 'es2022', minify: true, logLevel: 'error' })).outputFiles[0].text;
+writeFileSync('dist/index.html', readFileSync('index.html', 'utf8').replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*APP*/', () => bez(strona)).replace('<!--GRY-->', () => lista)); copyFileSync('sw.js', 'dist/sw.js'); console.log('dist: spis i gry', tylko.join(' '));

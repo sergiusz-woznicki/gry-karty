@@ -20,4 +20,10 @@ jobs:
       - run: mkdir -p _site && cp -r stolik/dist/. _site/ && mkdir -p _site/czwarty && cp stolik/czwarty/dist/index.html _site/czwarty/
       - uses: actions/upload-pages-artifact@v3
       - id: p
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # publikacja bywa zawodna (chwilowo nie widać artefaktu): druga próba po minucie
+      - if: steps.p.outcome == 'failure'
+        run: sleep 60
+      - if: steps.p.outcome == 'failure'
         uses: actions/deploy-pages@v4
