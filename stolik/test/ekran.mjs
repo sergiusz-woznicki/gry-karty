@@ -21,6 +21,7 @@ for (const { id, G, w: war, v } of zadania) {
     if (rnd() < .03 && await pg.$('#panel [data-a=cofnij]')) { await pg.click('#panel [data-a=cofnij]'); await czekaj(); assert.ok(await pg.evaluate(() => gra.stan().ruchy.length) <= st.ruchow); cof++; continue; }
     if (rnd() < .03) { await pg.reload(); await czekaj(); odsw++; assert.equal(await pg.evaluate(() => gra.stan().ruchy.length), st.ruchow); continue; }
     if (podp < 3 && rnd() < .2 && await pg.$('#panel [data-a=podpowiedz]')) { await pg.click('#panel [data-a=podpowiedz]'); await czekaj(); podp++; assert.match(await pg.textContent('#panel'), /Najlepiej/); if (podp === 1) await foto('podpowiedz'); }
+    if (krok > 120 && await pg.$('#panel [data-a=podpowiedz]')) { await pg.click('#panel [data-a=podpowiedz]'); await czekaj(); const n = await pg.evaluate(() => { const e = document.querySelector('#panel [data-r].naj, .cel.naj:not(.zazn), #panel [data-a=potwierdz]'); if (e) e.click(); return !!e; }); klik++; if (n) continue; } // długie rozdanie: dalej za podpowiedzią
     const ok = await pg.evaluate(x => { const a = [...document.querySelectorAll('#panel [data-r], #panel [data-a=potwierdz], .cel[data-t]:not([aria-disabled]):not(.zazn)')]; if (!a.length) { const o = document.querySelector('[data-a=odznacz]'); if (o) { o.click(); return true; } return false; } a[Math.floor(x * a.length)].click(); return true; }, rnd()); klik++;
     assert.ok(ok, `${id}: nie ma w co kliknąć: ${await pg.textContent('#panel')}`);
   }
