@@ -1,7 +1,7 @@
-// Prawdziwa przeglądarka klika całe rozdania: node test/ekran.mjs [rozdań] [spowolnienie procesora] [file|http] [katalog na zrzuty]
+// Prawdziwa przeglądarka klika całe rozdania: node test/ekran.mjs [rozdań] [spowolnienie procesora] [file|http|adres] [katalog na zrzuty]
 import { chromium } from 'playwright-core'; import assert from 'node:assert/strict'; import http from 'node:http'; import { readFileSync } from 'node:fs'; import { pathToFileURL } from 'node:url'; import * as G from '../src/gra.js';
 const [N, wolno, skad, kat] = [+process.argv[2] || 3, +process.argv[3] || 1, process.argv[4] || 'http', process.argv[5]];
-const srv = http.createServer((q, o) => { o.setHeader('content-type', 'text/html; charset=utf-8'); o.end(readFileSync('dist/index.html')); }).listen(0); const url = skad === 'file' ? pathToFileURL('dist/index.html').href : `http://localhost:${srv.address().port}/`;
+const srv = http.createServer((q, o) => { o.setHeader('content-type', 'text/html; charset=utf-8'); o.end(readFileSync('dist/index.html')); }).listen(0); const url = skad.startsWith('http') && skad !== 'http' ? skad : skad === 'file' ? pathToFileURL('dist/index.html').href : `http://localhost:${srv.address().port}/`;
 const br = await chromium.launch({ channel: 'chrome' }), ctx = await br.newContext({ viewport: { width: 800, height: 1180 }, hasTouch: true }), pg = await ctx.newPage(); const bledy = [];
 pg.on('pageerror', e => bledy.push(e.message)); pg.on('console', m => m.type() === 'error' && bledy.push(m.text()));
 const cdp = await ctx.newCDPSession(pg); if (wolno > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: wolno });

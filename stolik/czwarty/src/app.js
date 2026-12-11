@@ -201,3 +201,5 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } });
 window.czwarty = { stan: () => T, licyt, gra, rozdanie }; // do testów
 dalej();
+// bez internetu (tylko pod adresem stolika; plik z dysku i tak działa)
+if (location.protocol !== 'file:' && location.pathname.includes('/czwarty/') && navigator.serviceWorker) navigator.serviceWorker.register('../sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage(location.href.split(/[?#]/)[0])).catch(() => {});

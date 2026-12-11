@@ -5,6 +5,7 @@ Budowa:  npm install ; node build.mjs            -> dist/index.html
 Testy:   npm test                                zapis, licytacja, lewy, bot nie podgląda
          node test/ekran.mjs 10                  przeglądarka (Chrome) klika 10 rozdań; [spowolnienie] [http|file] [katalog zrzutów], Z=ziarno
          node test/malpa.mjs 350 1               klikanie na oślep, także gdy boty myślą
+         node test/offline.mjs                   bez internetu i aktualizacja po odświeżeniu; [adres]
          node test/sam.mjs 40 1                  cztery boty licytują
          node test/gracz.mjs gra 20 400          cztery boty grają (ms na kartę); "dziwny 150": człowiek licytuje poza systemem
 

@@ -3,4 +3,5 @@
 <style>body{margin:0 auto;padding:12px;max-width:640px;font:20px/1.4 system-ui,sans-serif;color:#000;background:#fff}h1{font-size:28px;border-bottom:1.5px solid #000;padding-bottom:6px}a{display:block;color:#000;text-decoration:none;border:1.5px solid #000;border-radius:8px;padding:14px 16px;margin:12px 0}a b{font-size:24px}</style></head>
 <body><h1>Stolik</h1><p>Gry karciane solo: brakujących graczy zastępują boty.</p>
 <a href="czwarty/"><b>Czwarty</b><br>Brydż: ty i trzy boty, licytacja SAYC</a>
+<script>navigator.serviceWorker && navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage(location.href.split(/[?#]/)[0])).catch(() => {});</script>
 </body></html>

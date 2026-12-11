@@ -68,8 +68,16 @@ Kolejność:
  3. Czwarty: porównawczy (boczne stoły botów)
  4. Brydż z automą
  5. Gry z kolekcji, od najtańszych:
-    a) lewowe, wspólny stół i jeden ogólny bot (losowanie ukrytych kart, jak w sim/pomfw.js): najpierw Półbrydż, potem Spades, Ninety-Nine, Skat, Kierki, 358, Tysiąc, 500, Oh Hell, German Whist, MiniBridge
-    b) solo bez botów: Regicide, The Emissary, Optrita, Lonely Hearts, Scoundrel, Gridcannon, pasjanse
-    c) układowe i pozostałe (każda własny ekran i bot): Gin, Remik-rynek, Machiavelli, Łańcuch, Sąsiedzi, Zaciąg...
+    a) lewowe, wspólny stół i jeden ogólny bot (losowanie ukrytych kart, jak w sim/pomfw.js):
+    najpierw Półbrydż, potem:
+    Slim tricks, Ninety-Nine, German Whist, The crew, Schnapsen, 66, Skat, Skat oficer, 
+    500, Oh hell, Kierki, Tysiac, 358.
+    reszta - nie.
+    b) solo bez botów: The Emissary, Optrita, Cross purp.
+    reszta - nie.
+    c) układowe i pozostałe (każda własny ekran i bot): 
+    Machiavelli (+ wersja z lewami), Haggis, Tichu, 
+    Rozkaz, Front, Scopone, Kamienice, Patroni, Sąsiedzi, Łańcuch, GOPS, Zaciąg, Pogranicze. 
+    reszta - nie.
  6. Dalsze systemy licytacyjne w Czwartym (moduły w src/systemy; wybór po przeglądzie)
 Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grze, nie wcześniej.
