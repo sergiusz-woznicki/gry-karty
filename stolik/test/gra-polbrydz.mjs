@@ -13,3 +13,22 @@ const nowe = (sklad, punkty, z = 1) => { const m = nowyMecz(G, { sklad, punkty }
   const [, s] = nowe('2d', 'zwykla'); const r = s.tura; G.graj(s, '6N'); G.graj(s, 'pas'); const k = []; for (let i = 0; i < 3; i++) { k.push([s.tura, G.steruje(s, s.tura)]); G.graj(s, G.ruchy(s)[0]); } assert.deepEqual(k, [[r, r], [1 - r, 1 - r], [2, r]]);
 }
 { const m = { o: { punkty: 'zwykla' }, n: 2, nr: 3, punkty: [52, 10] }; assert.equal(G.koniecMeczu(m), null); m.nr = 4; assert.equal(G.koniecMeczu(m).wygrana, true); m.punkty = [50, 50]; assert.equal(G.koniecMeczu(m), null); }
+// --- rozszerzenia ---
+const graj = (s, L) => { for (const r of L) G.graj(s, r); };
+const doKonca = s => { while (!s.koniec) G.graj(s, G.szybki(s, G.ruchy(s), () => .5)); };
+{ // Dwie tajemnice: przykłady z zasad (zapowiedzi 5 i 4)
+  const m = nowyMecz(G, { sklad: '2', punkty: 'zwykla', odmiana: 'tajemnice' }, 3), s = G.rozdaj(m, los(3)); s.zap = [5, 4];
+  s.lewy = [5, 3]; s.koniec = true; assert.deepEqual(G.wynik(s).punkty, [14, 0]); s.lewy = [4, 4]; assert.deepEqual(G.wynik(s).punkty, [0, 14]); s.zap = [5, 3]; s.lewy = [5, 3]; assert.deepEqual(G.wynik(s).punkty, [10, 10]); }
+{ // Przetarg: remis rozgrywa otwierający, wyższa oferta wygrywa
+  const m = nowyMecz(G, { sklad: '3', punkty: 'zwykla', odmiana: 'przetarg' }, 4), s = G.rozdaj(m, los(4)); const st = s.start; s.tura = st; graj(s, ['o5', 'o6', 'o6']); assert.equal(s.faza, 'atu'); assert.equal(s.rozgrywa, (st + 1) % 3); assert.equal(s.K, 6);
+  const s2 = G.rozdaj(m, los(4)); s2.tura = s2.start; graj(s2, ['o5', 'o5', 'o5']); assert.equal(s2.rozgrywa, s2.start); }
+{ // Drabina: dokładnie = szczebel, nadróbki = pół, wpadka = połówki dla obrońcy
+  const m = nowyMecz(G, { sklad: '2', punkty: 'drabina', odmiana: 'licytacja' }, 5); const s = G.rozdaj(m, los(5)); Object.assign(s, { koniec: true, faza: 'gra', rozgrywa: 0, K: 5, atu: 4, lewy: [5, 3] }); zamknij(G, m, s); assert.deepEqual(m.dr[0], { 4: 0, 5: 2, 6: 0 });
+  const s2 = G.rozdaj(m, los(6)); Object.assign(s2, { koniec: true, faza: 'gra', rozgrywa: 0, K: 6, atu: 4, lewy: [7, 1] }); zamknij(G, m, s2); assert.deepEqual(m.dr[0], { 4: 0, 5: 2, 6: 1 });
+  const s3 = G.rozdaj(m, los(7)); Object.assign(s3, { koniec: true, faza: 'gra', rozgrywa: 0, K: 6, atu: 4, lewy: [4, 4] }); zamknij(G, m, s3); assert.deepEqual(m.dr[1], { 4: 2, 5: 0, 6: 0 }); // 2 brakujące = dwa pół = 4 cały
+  const s4 = G.rozdaj(m, los(8)); Object.assign(s4, { koniec: true, faza: 'gra', rozgrywa: 0, K: 4, atu: 4, lewy: [4, 4] }); zamknij(G, m, s4); assert.deepEqual(m.dr[0], { 4: 2, 5: 2, 6: 1 }); assert.equal(G.koniecMeczu(m), null);
+  const s5 = G.rozdaj(m, los(9)); Object.assign(s5, { koniec: true, faza: 'gra', rozgrywa: 0, K: 8, atu: 4, lewy: [8, 0] }); zamknij(G, m, s5); assert.equal(G.koniecMeczu(m).wygrana, true); } // 8: dowolny szczebel, tu brakujące pół 6
+{ // Połówki: drugie rozdanie z reszty pierwszego tasowania, bez kart pierwszego
+  const m = nowyMecz(G, { sklad: '2', punkty: 'zwykla', odmiana: 'polowki' }, 11), s = G.rozdaj(m, los(11)); doKonca(s); const pierwsze = [...s.rozdane.flat()]; zamknij(G, m, s);
+  if (!s.pasy) { const s2 = G.rozdaj(m, los(12)); const drugie = s2.rozdane.flat(); assert.equal(drugie.length, 16); assert.ok(drugie.every(k => !pierwsze.includes(k))); assert.deepEqual(s2.zakryte, []); } }
+console.log('gra-polbrydz: rozszerzenia OK');
