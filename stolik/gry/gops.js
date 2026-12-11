@@ -17,7 +17,7 @@ const G = {
     s.tura = 0; dalej(s);
   },
   wynik(s) { const naj = Math.max(...s.pkt), N = G.nazwy(s); return { punkty: s.pkt.slice(), opis: `<strong>${s.pkt[0] === naj ? (s.pkt.filter(x => x === naj).length > 1 ? 'Remis' : 'Wygrana') : 'Przegrana'}</strong><br>${N.map((x, i) => `${x} ${s.pkt[i]}`).join(', ')}` }; }, nazwy: m => m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Bot'],
-  koniecMeczu: m => { const p = m.punkty, naj = Math.max(...p), ja = p[0] === naj, remis = ja && p.filter(x => x === naj).length > 1; return { wygrana: remis ? null : ja, tekst: `${remis ? 'Remis' : ja ? 'Wygrałeś' : 'Przegrałeś'} ${p.join(' : ')}` }; },
+  koniecMeczu: m => { if (!m.nr) return null; const p = m.punkty, naj = Math.max(...p), ja = p[0] === naj, remis = ja && p.filter(x => x === naj).length > 1; return { wygrana: remis ? null : ja, tekst: `${remis ? 'Remis' : ja ? 'Wygrałeś' : 'Przegrałeś'} ${p.join(' : ')}` }; },
   losuj(s, kto, los) { const d = kopia(s); d.wyb.forEach((k, p) => { if (k !== null && p !== kto) { d.tura = p; d.wyb[p] = G.szybki(d, d.rece[p], los); } }); d.tura = s.tura; return d; }, // ręce są jawne, cudzy wybór w tej kolejce nie: zgaduje go jak w szybkiej grze
   szybki(s, L, los) { if (s.faza === 'odzysk') return L.reduce((a, b) => R(b) > R(a) ? b : a); const n = wart(R(s.nagrody[0])) + s.pula.reduce((a, k) => a + wart(R(k)), 0), c = L.map(R).sort((a, b) => a - b), cel = Math.min(14, n + (los() < .5 ? 1 : 0) + Math.floor(los() * 3) - 1), x = c.find(r => r >= cel) ?? c[0]; return los() < .2 ? L[Math.floor(los() * L.length)] : L.find(k => R(k) === x); },
   etap: s => s.faza, bezDziennika: true, jednostka: 'punkty', jawna: true, testM: 200, bezPunktow: true,
