@@ -3,7 +3,7 @@ BRYDŻ: NAUKA SOLO (koncepcja, 2026-11-29)
 Cel osobny od zbioru: nauczyć się prawdziwego brydża i poznać jego smaczki, grając samemu, na kartach i papierze, bez ekranu. Dwa kierunki:
  * a/x: jak najbliżej doświadczenia całej gry (kosztem wierności zasad),
  * b/y: wyjęte elementy prawdziwego brydża, ćwiczone w formie gry (zasady prawdziwe). Priorytet: b/y.
-Podręczniki są (Jassem, Brydż dla samouków 1-2, od lekcji 10 ćwiczenia; Pottage w drodze). To nie ma ich zastępować, tylko dać do nich grę przy stole.
+Podręczników jest dużo; seria nie trzyma się żadnego. Dorzuca do nich grę przy stole, a system i zasady, których wymaga, ma u siebie.
 
 Znaki: [S] sprawdzone symulatorem (sim/dd4.js, sim/brydz-nauka.js, sim/kontrakt-test.js).
 
@@ -18,16 +18,16 @@ Pod b/y (wyjęte elementy, prawdziwe zasady)
  2. Paragrafówka licytacyjna (twój pomysł): jak 1, ale złe odzywki kończą rozdanie od razu, a dobre i dopuszczalne prowadzą różnymi drogami. Ciekawsza, ale 3-4 razy więcej pisania na rozdanie. Pomysł mieszany: liniowo, a rozgałęzienie tylko tam, gdzie dwie odzywki są naprawdę dobre i prowadzą do różnych kontraktów (wtedy oba kończą się rozgrywką z wynikiem).
  3. Wist pod zasłoną: licytacja dana, twoja ręka, wybierasz wist; potem odsłaniasz cały rozkład i co dał każdy wist (liczone w otwarte karty, więc pewne).
  4. Rozgrywka pod zasłoną (gra z mistrzem): wykładasz z talii S i dziadka, wist dany. Przy kluczowych lewach pytanie: co teraz? Odsłaniasz odpowiedź; dalej grasz wg książki. Zakryte ręce obrońców odsłaniasz na końcu.
- 5. Zakłady o kolor (kombinacje). Jeden kolor: ułożone karty N i S, np. A Q 10 5 naprzeciw 7 4 3. Wybierasz sposób rozegrania (impas, z góry, podwójny impas), zanim zobaczysz brakujące. Rozdajesz resztę talii po 13 dla E i W i grasz kolor w otwarte karty. 10 rozdań: ile razy twój sposób dał tyle lew, ile trzeba? Uczy procentów z tabeli Jassema (tom 2, s. 208) na kartach, nie na liczbach. Dla dwojga (z 8-latkiem): każdy obstawia inny sposób.
+ 5. Zakłady o kolor (kombinacje). Jeden kolor: ułożone karty N i S, np. A Q 10 5 naprzeciw 7 4 3. Wybierasz sposób rozegrania (impas, z góry, podwójny impas), zanim zobaczysz brakujące. Rozdajesz resztę talii po 13 dla E i W i grasz kolor w otwarte karty. 10 rozdań: ile razy twój sposób dał tyle lew, ile trzeba? Uczy procentów na kartach, nie na liczbach. Dla dwojga (z 8-latkiem): każdy obstawia inny sposób.
  6. Końcówki w otwarte karty (5-7 kart w ręce): zadania z symulatora, sprawdzone w otwarte karty: wpustka, przymus, przebitka, wyrabianie, "liczba wejść". Rozkładasz karty, grasz za wszystkich czterech, obrońcy też najlepiej. Rozwiązanie na odwrocie.
- 7. Liczenie: rozdanie z książeczki, rozgrywka zapisana lewa po lewie; zakryj resztę, po 4-5 lewach pytanie: ile kierów ma E? gdzie jest dama pik? (Jassem 48-49).
- 8. Bilans błyskawiczny: rozdaj 2 ręce (S i N odkryte), w 15 s wybierz kontrakt; sprawdź tabelą bilansu (Jassem 13, 21-22) i potem rozegraj przeciw automie (pkt 10). Łączy licytację w uproszczeniu z grą.
+ 7. Liczenie: rozdanie z książeczki, rozgrywka zapisana lewa po lewie; zakryj resztę, po 4-5 lewach pytanie: ile kierów ma E? gdzie jest dama pik?.
+ 8. Bilans błyskawiczny: rozdaj 2 ręce (S i N odkryte), w 15 s wybierz kontrakt; sprawdź tabelą bilansu i potem rozegraj przeciw automie (pkt 10). Łączy licytację w uproszczeniu z grą.
 
 Pod a/x (doświadczenie całości)
 
  9. Bridge for One / Solo custom (odrzucone): licytacja botów z wzoru. Daje poczucie licytacji, ale to nie jest licytacja: wzór nie uczy niczego, co przenosi się do stołu.
  10. Brydż z automą (talia znaczona): rozdajesz cztery ręce, kontrakt ustalasz prosto z tego, co widać (twoja ręka + koszulki partnera = mniej więcej to, co wiedziałbyś po licytacji), potem prawdziwa rozgrywka z dziadkiem przeciw automie albo obrona, prawdziwy zapis (chicago: 4 rozdania, założenia po kolei). Rozwinięcie MiniBridge solo, które już jest w zbiorze. Szczegóły i liczby w sekcji 3.
- 11. Rozdania z prawdziwych turniejów: wydruk zapisu rozdań (PZBS / kluby publikują rozkłady, często z tabelą kontraktów w otwarte karty i wynikami sali). Układasz karty wg wydruku, licytujesz kartkowo za S (zapisz), grasz kontrakt sali, porównujesz z wynikiem sali i z tabelą. Najbliżej "prawdziwego" porównawczego (Jassem 51), ale obrońców trzeba grać automą albo w otwarte karty.
+ 11. Rozdania z prawdziwych turniejów: wydruk zapisu rozdań (PZBS / kluby publikują rozkłady, często z tabelą kontraktów w otwarte karty i wynikami sali). Układasz karty wg wydruku, licytujesz kartkowo za S (zapisz), grasz kontrakt sali, porównujesz z wynikiem sali i z tabelą. Najbliżej "prawdziwego" porównawczego, ale obrońców trzeba grać automą albo w otwarte karty.
  12. Gra z mistrzami: rozdania z rubryk brydżowych (gazety, książki Pottage'a?) przerobione na zasłonę (1, 3, 4): to klasyczna forma nauki solo, od lat 30.
 
 Odrzucone od razu
@@ -41,11 +41,11 @@ Odrzucone od razu
 
 Licytacja: paragrafówka (twój pomysł) - trzyma się, z jedną zmianą formy
 
- * To jedyny sposób, żeby partner i przeciwnicy licytowali bez człowieka: ich odzywki są w książeczce, ułożone z ich prawdziwych rąk. Ćwiczenia Jassema są jednokrokowe; wielokrokowe dodają to, co przy stole najtrudniejsze: drugą odzywkę i czytanie odpowiedzi partnera.
+ * To jedyny sposób, żeby partner i przeciwnicy licytowali bez człowieka: ich odzywki są w książeczce, ułożone z ich prawdziwych rąk. Ćwiczenia w podręcznikach są zwykle jednokrokowe; wielokrokowe dodają to, co przy stole najtrudniejsze: drugą odzywkę i czytanie odpowiedzi partnera.
  * Pełne drzewo rozrasta się za szybko. Propozycja: ścieżka główna + punkty za każdą decyzję (10 najlepsza, 5-6 dobra, 2-3 słaba, 0 zła). Zła, ale prawdopodobna odzywka nie kończy rozdania: komentarz, "zakładamy, że zalicytowałeś X", grasz dalej. Koniec od razu tylko za odzywkę sprzeczną z systemem (np. pas na odzywkę forsującą). Gałąź tylko tam, gdzie dwie odzywki są naprawdę dobre i prowadzą do różnych kontraktów.
  * Na końcu: cały rozkład i liczba lew w otwarte karty dla końcowego kontraktu i dla 1-2 innych (policzone, nie z głowy). Wtedy widać, czy "dobra licytacja" naprawdę popłaca.
  * Rozdanie jest zapisane w książeczce, więc możesz je ułożyć na kartach i od razu rozegrać przeciw automie (sekcja 3). Licytacja i rozgrywka w jednym rozdaniu, tylko odzywki są z książki.
- * System: Wspólny Język (Jassem; WJ2005 w _ref ma tekst, da się z niego pisać). Poziomy wg lekcji (sekcja 4).
+ * System: Wspólny Język (WJ2005 w _ref ma tekst, da się z niego pisać). Poziomy: sekcja 4.
  * Ryzyko: piszę ja, a ja mogę się mylić w szczegółach WJ. Każde rozdanie jest policzone w otwarte karty (karty się zgadzają), ale odzywki trzeba sprawdzić z książką. Na początek 5 rozdań, ty sprawdzasz pierwsze.
 
 Prototyp (format, nie treść docelowa; odzywki do sprawdzenia z WJ):
@@ -83,7 +83,7 @@ Zapis
 
 Do tego dwie małe gry na technikę
 
- * Zakłady o kolor (kombinacje kolorów, Jassem 17-18, 26, 34-35, 38): pkt 5 z burzy. Sprawdzenie tego samego rozkładu oboma sposobami pokazuje różnicę szybciej niż liczenie wygranych. Daje się grać z 8-latkiem.
+ * Zakłady o kolor (kombinacje kolorów): pkt 5 z burzy. Sprawdzenie tego samego rozkładu oboma sposobami pokazuje różnicę szybciej niż liczenie wygranych. Daje się grać z 8-latkiem.
  * Końcówki w otwarte karty: generator działa [S] (sim/koncowki.js znajduje końcówki z jednym rozwiązaniem), ale losowe końcówki wyglądają sztucznie (przypadkowe blotki). Lepiej: końcówki z całych rozdań rozegranych w otwarte karty i filtr tematu (wpustka, przymus). Na później.
 
 
@@ -95,7 +95,7 @@ Szkic gry
 
  * Talia znaczona (kolor na koszulce, kropka = wysoka karta). Cztery ręce po 13; ty S. Ręce E i W zakryte, w rzędach wg koszulek, w rzędzie przetasowane. N zakryty do wistu (widać jego koszulki).
  * Kto gra: twoje punkty liczysz dokładnie, N szacujesz z kropek (kropki od 9: kropka = ok. 1,7 pkt; od J: 2,5). Razem 23+: gracie wy, rozgrywa S. Do 17: grają oni, rozgrywa E, dziadkiem W, wistujesz ty. 18-22: porównanie punktów z krótkościami, każda strona w swoim mianie.
- * Kontrakt bez licytacji, z prawdziwego bilansu (Jassem 13): miano z rozkładu (osemka w starszym; BA z zatrzymaniami; inaczej młodszy), wysokość z punktów (do 24 częściówka, 25+ dograna, 33+ szlemik, 37+ szlem). Ich kontrakt tak samo, z ich koszulek.
+ * Kontrakt bez licytacji, z prawdziwego bilansu: miano z rozkładu (osemka w starszym; BA z zatrzymaniami; inaczej młodszy), wysokość z punktów (do 24 częściówka, 25+ dograna, 33+ szlemik, 37+ szlem). Ich kontrakt tak samo, z ich koszulek.
  * Rozgrywka prawdziwa, dziadek odkryty po wiście. Obrońcy (albo partner i rozgrywający w obronie) to automa.
  * Zapis prawdziwy, chicago po 4 rozdania.
 
@@ -128,19 +128,19 @@ Wady, których nie da się usunąć
 
 
 ==============================================
-4. SERIA OBOK JASSEMA
+4. SERIA OBOK PODRĘCZNIKÓW
 ==============================================
 
-Jassem: 60 lekcji w 6 częściach. Co z serii pasuje do której:
+Typowa kolejność tematów w podręcznikach i co z serii do niej pasuje:
 
- * Cz. 1 (lekcje 1-10: zasady, pierwsza licytacja, zapis): karta zapisu chicago; MiniBridge i półbrydż ze zbioru jako wstęp.
- * Cz. 2 (11-20: punkty i otwarcie, bilans, lewy na figury, dojścia, wyrabianie, przebitki, ściąganie atutów): Brydż z automą (rozgrywka), Zakłady o kolor (wyrabianie), licytacja pod zasłoną poziom 1 (otwarcia i pierwsze odpowiedzi).
- * Cz. 3 (21-30: kiedy pas, siła ręki, pytanie o asy, liczenie lew swoich i cudzych, impas, przepuszczanie, atuty, wist, obrona): licytacja poziom 2, Zakłady o kolor (impas), wist pod zasłoną, Brydż z automą (obrona).
- * Cz. 4 (31-40: trefl przygotowawczy, Stayman, Texas, impas głęboki, ekspas, blotki, niebezpieczny przeciwnik, szanse, gra na skrót, sygnały): licytacja poziom 3 (konwencje), Zakłady o kolor (ekspas, lekcja 38 wprost), rozgrywka pod zasłoną (niebezpieczny przeciwnik). Sygnały (40): tylko zasłona.
- * Cz. 5 (41-50: trefl wieloznaczny, otwarcia WJ, wejścia, licytacja w obronie, wpustka, promocja atutowa, odwrócona ręka, liczenie punktów i układu, pierwsza lewa): licytacja poziom 4 (z odzywkami przeciwników, czego nie da żadna automa), końcówki (wpustka), rozgrywka pod zasłoną (pierwsza lewa, liczenie).
- * Cz. 6 (51-60: porównawczy, szlemy, cue bidy, przymus, mistrzowskie): rozdania turniejowe z zapisem porównawczym (pkt 11), końcówki (przymus), licytacja szlemowa.
+ * Etap 1 (zasady, pierwsza licytacja, zapis): karta zapisu chicago; MiniBridge i półbrydż ze zbioru jako wstęp.
+ * Etap 2 (punkty i otwarcie, bilans, lewy na figury, dojścia, wyrabianie, przebitki, ściąganie atutów): Brydż z automą (rozgrywka), Zakłady o kolor (wyrabianie), licytacja pod zasłoną poziom 1 (otwarcia i pierwsze odpowiedzi).
+ * Etap 3 (kiedy pas, siła ręki, pytanie o asy, liczenie lew swoich i cudzych, impas, przepuszczanie, atuty, wist, obrona): licytacja poziom 2, Zakłady o kolor (impas), wist pod zasłoną, Brydż z automą (obrona).
+ * Etap 4 (trefl przygotowawczy, Stayman, Texas, impas głęboki, ekspas, blotki, niebezpieczny przeciwnik, szanse, gra na skrót, sygnały): licytacja poziom 3 (konwencje), Zakłady o kolor (ekspas), rozgrywka pod zasłoną (niebezpieczny przeciwnik). Sygnały (40): tylko zasłona.
+ * Etap 5 (trefl wieloznaczny, otwarcia WJ, wejścia, licytacja w obronie, wpustka, promocja atutowa, odwrócona ręka, liczenie punktów i układu, pierwsza lewa): licytacja poziom 4 (z odzywkami przeciwników, czego nie da żadna automa), końcówki (wpustka), rozgrywka pod zasłoną (pierwsza lewa, liczenie).
+ * Etap 6 (porównawczy, szlemy, cue bidy, przymus, mistrzowskie): rozdania turniejowe z zapisem porównawczym (pkt 11), końcówki (przymus), licytacja szlemowa.
 
-Produkt: osobny PDF "brydż-nauka" obok "standard" i "spec": karta zapisu, tabela bilansu, Brydż z automą (zasady + karta automy), Zakłady o kolor, zeszyty zasłon (licytacja, wist, rozgrywka) dokładane w miarę lekcji.
+Produkt: osobny PDF "brydż-nauka" obok "standard" i "spec": karta zapisu, tabela bilansu, Brydż z automą (zasady + karta automy), Zakłady o kolor, zeszyty zasłon (licytacja, wist, rozgrywka) dokładane z czasem.
 
 
 ==============================================
@@ -166,8 +166,8 @@ Do zbioru głównego
 Proponowana kolejność
 
  1. Brydż z automą: zasady na 1-2 strony, karta automy, karta zapisu chicago z tabelą bilansu.
- 2. Prototyp 5 rozdań licytacji pod zasłoną (poziom tomu 1); ty sprawdzasz z Jassemem.
- 3. Zakłady o kolor: 15-20 kombinacji z lekcji 17-18, 26, 34-35, 38, z procentami.
+ 2. Prototyp 5 rozdań licytacji pod zasłoną (poziom tomu 1); sprawdzone z opisem systemu.
+ 3. Zakłady o kolor: 15-20 kombinacji z procentami.
  4. Wist pod zasłoną.
  Wszystko do osobnego PDF "brydż-nauka".
 
@@ -178,4 +178,4 @@ Do decyzji
  * Od czego zacząć.
 
 Podjęte 2026-11-29: kropki od 9; ścieżka z punktami (rozgałęzienia tylko przy dwóch dobrych odzywkach); start od Brydża z automą (gotowy: gry/brydz-nauka/brydz-z-automa.txt). W wersji gotowej zapis jest porównawczy (każde rozdanie osobno), nie chicago z przenoszeniem częściówek.
-Zrobione 2026-11-29 (dalej): Licytacja pod zasłoną (5 rozdań, system z Jassema cz. 1: lekcje 12-13 s. 61-68, 21-22 s. 110-118, sprawdzone ze skanem; w tomie 1 otwarcie 12-19 z najdłuższego koloru, przy równych starszym, 1BA 16-19, otwarcie na wysokości dwóch silne; WJ2005 dopiero od tomu 2). Rozgałęzień nie było trzeba: odzywki kończące licytację (pas, dograna) same prowadzą do wyniku w otwarte karty. Zakłady o kolor (10 kombinacji, sim/kombinacje.js: szanse dokładne, obrońcy najlepiej; pułapka: sposób zapisany na sztywno nie reaguje na karty obrońców, więc kombinacje, gdzie trzeba reagować (K W x, A D 9 x), wyrzucone). Wist pod zasłoną (5 zadań, sim/wist.js: średnia na rozkładach zgodnych z licytacją, punkty: 1 za każde 0,1 lewy straty).
+Zrobione 2026-11-29 (dalej): Licytacja pod zasłoną (5 rozdań, system prosty naturalny: otwarcie 12-19 z najdłuższego koloru, przy równych starszym, 1BA 16-19, otwarcie na wysokości dwóch silne; WJ2005 dopiero w dalszych rozdaniach). Rozgałęzień nie było trzeba: odzywki kończące licytację (pas, dograna) same prowadzą do wyniku w otwarte karty. Zakłady o kolor (10 kombinacji, sim/kombinacje.js: szanse dokładne, obrońcy najlepiej; pułapka: sposób zapisany na sztywno nie reaguje na karty obrońców, więc kombinacje, gdzie trzeba reagować (K W x, A D 9 x), wyrzucone). Wist pod zasłoną (5 zadań, sim/wist.js: średnia na rozkładach zgodnych z licytacją, punkty: 1 za każde 0,1 lewy straty).

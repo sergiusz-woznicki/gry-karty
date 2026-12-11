@@ -9,8 +9,8 @@ BRYDŻ: NAUKA SOLO (osobny cel, nie dla zbioru głównego)
 Koncepcja, wyniki symulacji i decyzje do podjęcia: info/brydz-nauka.txt.
 Decyzje (2026-11-29): talia z kropkami od 9; licytacja jako ścieżka z punktami, rozgałęzienie tylko przy dwóch naprawdę dobrych odzywkach.
  * ZROBIONE: Brydż z automą (gry/brydz-nauka/brydz-z-automa.txt, pdf/brydz/brydz-z-automa.pdf + -karta.pdf + -a4-ksiazka.pdf, python pdf/src/brydz.py). Czeka na próbę przy stole.
- * ZROBIONE: Licytacja pod zasłoną (5 rozdań, system z Jassema cz. 1, lekcje 12-13, 21-22; sprawdzone ze skanem), Zakłady o kolor (10 kombinacji, procenty dokładne), Wist pod zasłoną (5 zadań, średnia z rozkładów zgodnych z licytacją). Każde osobno w pdf/brydz/. Czeka na próbę.
- * Dalej (gdy próba wypadnie dobrze): kolejne rozdania licytacji (cz. 2 Jassema: trefl przygotowawczy, Stayman), rozgrywka pod zasłoną, końcówki z filtrem tematu.
+ * ZROBIONE: Licytacja pod zasłoną (5 rozdań, system prosty naturalny, ściąga w grze), Zakłady o kolor (10 kombinacji, procenty dokładne), Wist pod zasłoną (5 zadań, średnia z rozkładów zgodnych z licytacją). Każde osobno w pdf/brydz/. Czeka na próbę.
+ * Dalej (gdy próba wypadnie dobrze): kolejne rozdania licytacji (Stayman, trefl przygotowawczy), rozgrywka pod zasłoną, końcówki z filtrem tematu.
 Brydż solo CUSTOM (gry/odrzucone) zostaje w odrzuconych.
 
 ---
@@ -24,7 +24,7 @@ precyzuje wymagania:
 1. brydz prawdziwy/pełny: ja solo + trzy boty jako partner + para przeciwna;
     pełna gra z licyt, rozgr, zapisem.
     rozne systemy licytacyjne: tu rozszerzalnosc, zeby latwo mozna bylo dorzucic kolejne;
-    na start jakies standardowo uzywane (w Polsce i na swiecie, teraz i dawniej - m. in. zeby pasowalo do systemu z ksiazki Jassema);
+    na start jakies standardowo uzywane (w Polsce i na swiecie, teraz i dawniej);
     rober/chicago + porownanwczy: w tle odpalane jest iles tam bocznych "stolików": boty grające to samo rozdanie.
     boty najprosciej chyba zrobic przez reuzycie gotowca, jest np. jakis DDS (doble dummy solver),
     np. w Rust, wtedy mozna go w webassembly odpalic?

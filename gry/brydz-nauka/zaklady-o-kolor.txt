@@ -3,7 +3,7 @@ Zakłady o kolor
 
 W skrócie: masz kolor u siebie (S) i w dziadku (N). Zanim zobaczysz karty przeciwników, obstawiasz jeden z dwóch sposobów rozegrania. Potem rozdajesz resztę talii E i W i grasz kolor oboma sposobami na tym samym rozkładzie. Po 10 rozkładach widać, który sposób jest lepszy i o ile. Procenty są na końcu (do sprawdzenia po grze).
 
-Pochodzenie: kombinacje kolorów z podręczników (Jassem, Brydż dla samouków, lekcje o impasie, wyrabianiu i szansach). Forma gry i procenty moje, policzone dokładnie (sim/kombinacje.js).
+Pochodzenie: kombinacje kolorów z podręczników (impas, wyrabianie, szanse podziałów). Forma gry i procenty moje, policzone dokładnie (sim/kombinacje.js).
 
 
 

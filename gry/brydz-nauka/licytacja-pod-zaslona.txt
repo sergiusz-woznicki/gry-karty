@@ -1,9 +1,9 @@
 Licytacja pod zasłoną
-1 os., kartka do zasłaniania, ołówek; talia, jeśli chcesz potem rozegrać. 5 rozdań, ok. 30 min. Seria "brydż-nauka": licytacja na poziomie tomu 1 Jassema (lekcje 12, 13, 21, 22), partner i przeciwnicy licytują z książki.
+1 os., kartka do zasłaniania, ołówek; talia, jeśli chcesz potem rozegrać. 5 rozdań, ok. 30 min. Seria "brydż-nauka": licytacja naturalna, pierwsze odzywki; partner i przeciwnicy licytują tym samym systemem (ściąga niżej).
 
 W skrócie: widzisz swoją rękę i licytację do twojej kolejki. Wybierasz odzywkę, zapisujesz ją i dopiero wtedy idziesz do wskazanego paragrafu. Tam są punkty za każdą odzywkę, komentarz i dalsza licytacja. Na końcu rozdania cały rozkład i ile lew daje każdy kontrakt w otwarte karty.
 
-Pochodzenie: forma klasyczna (rozdania "pod zasłoną" z rubryk brydżowych). System z podręcznika: J. Jassem, Brydż dla samouków, cz. 1, lekcje 12-13 (s. 61-68), 21-22 (s. 110-118). Rozdania i punkty moje; wyniki policzone w otwarte karty (sim/zaslona.js).
+Pochodzenie: forma klasyczna (rozdania "pod zasłoną" z rubryk brydżowych). System: prosty naturalny, jak w ściądze (twój podręcznik albo partner może grać inaczej: tu liczy się ściąga). Rozdania i punkty moje; wyniki policzone w otwarte karty (sim/zaslona.js).
 
 
 
@@ -11,7 +11,7 @@ Pochodzenie: forma klasyczna (rozdania "pod zasłoną" z rubryk brydżowych). Sy
 
 
 
-Ściąga z tomu 1
+Ściąga: system tych rozdań
 
  * Otwarcie 1 w kolorze: 12-19 pkt, cztery karty lub więcej. Otwierasz najdłuższym kolorem; dwa równej długości: starszym. 1BA: 16-19, bez koloru pięciokartowego, bez singla. Otwarcie na wysokości dwóch w kolorze to inna, silna odzywka (nie wolno na nią pasować).
  * Odpowiedź na 1 w kolorze: do 6 pkt pas. 7-10: podniesienie koloru partnera (cztery karty), albo swój kolor na wysokości jednego, albo 1BA. 11-13: swój najlepszy kolor najniżej, jak można (na wysokości jednego albo dwóch). 14+: skok w swój kolor (pięć kart), bez niego 2BA.
@@ -30,7 +30,7 @@ Jak grać
  * Zasłoń stronę kartką. Odsłaniaj rozdanie do pytania. Ręce partnera i przeciwników nie widzisz.
  * Zapisz swoją odzywkę. Idź do paragrafu ze strzałki (→ §). Odczytaj punkty za swoją odzywkę i komentarz.
  * Licytacja idzie dalej tak, jakbyś zalicytował najlepiej (jak przy stole z mądrzejszym sobą). Wyjątek: odzywka, która kończy licytację (np. pas): wtedy kończy się rozdanie i patrzysz na wynik tego kontraktu w paragrafie z rozkładem.
- * Za rozdanie maks. 20 pkt, za wszystkie 100. 90+: świetnie, 70+: dobrze, mniej: wróć do lekcji 13 i 22.
+ * Za rozdanie maks. 20 pkt, za wszystkie 100. 90+: świetnie, 70+: dobrze, mniej: wróć do ściągi.
  * Rozkład z ostatniego paragrafu możesz ułożyć z talii i rozegrać kontrakt (zasady rozgrywki i automy: Brydż z automą).
 
 
@@ -100,7 +100,7 @@ Wist: E. Rozgrywasz za N, dziadkiem jest S.
 § 2 (rozdanie 4, pierwsza odzywka)
  * 1♠: 10. 9 pkt to 7-10: pokazujesz swój kolor na wysokości jednego.
  * 1BA: 5. Też 7-10, ale masz piki, które da się pokazać na wysokości jednego.
- * 2♥: 4. Do podniesienia koloru partnera trzeba czterech kart (lekcja 13), masz trzy.
+ * 2♥: 4. Do podniesienia koloru partnera trzeba czterech kart, masz trzy.
  * 2♠: 0. Skok to 14+ i pięć kart.
  * pas: 0. Od 7 pkt odpowiadasz.
 Licytacja: S 1♠, W pas, N 2♦, E pas. Twoja odzywka? → §8
@@ -112,7 +112,7 @@ Licytacja: S 1♠, W pas, N 2♦, E pas. Twoja odzywka? → §8
  * 2♥: 4. Też dolny przedział, ale piki są pewniejsze.
  * 3♠: 2. Skok to górny przedział (16-19).
  * 4♠: 0. Ty 13, partner 7-10: razem 20-23, na dograną za mało.
- * pas: 0. Partner zgłosił nowy kolor: nie wolno spasować (lekcja 21).
+ * pas: 0. Partner zgłosił nowy kolor: nie wolno spasować.
 Licytacja: S 2♠, W pas, N pas, E pas. Kontrakt 2♠, rozgrywa N (pierwszy zgłosił piki).
 Cały rozkład:
  N: ♠ A 9 8 2  ♥ 7 4  ♦ D 10 6 3  ♣ K 8 5
@@ -151,7 +151,7 @@ Wist: W. Rozgrywasz za S, dziadkiem jest N.
 
 § 6 (rozdanie 5, pierwsza odzywka)
  * 1♠: 10. 18 pkt (12-19) i najdłuższy kolor: piki.
- * 1BA: 4. Siła się zgadza (16-19), ale z piątką otwierasz kolor (lekcja 12).
+ * 1BA: 4. Siła się zgadza (16-19), ale z piątką otwierasz kolor.
  * 2♠: 0. Otwarcie na wysokości dwóch to inna, silna odzywka.
  * pas: 0. 18 pkt.
 Licytacja: S 1♠, W pas, N 1BA, E pas. Twoja odzywka? → §5
@@ -171,7 +171,7 @@ Licytacja: S 1♥, W pas, N 1♠, E pas. Twoja odzywka? → §3
  * 3♦: 5. Też dolny przedział, ale kiery to pewniej osiem kart razem.
  * 2BA: 3. Na BA brak zatrzymania w treflach i za mało punktów.
  * 2♠: 2. Pięciu pików nie masz, a partner piki wyraźnie omija.
- * pas: 0. Partner zgłosił nowy kolor: nie wolno spasować (lekcja 21).
+ * pas: 0. Partner zgłosił nowy kolor: nie wolno spasować.
 Licytacja: S 2♥, wszyscy pas. Kontrakt 2♥, rozgrywa N.
 Cały rozkład:
  N: ♠ 6  ♥ A K 10 7 3  ♦ A D 8 4  ♣ 10 7 5

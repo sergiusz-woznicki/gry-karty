@@ -132,7 +132,6 @@ Kartka: My / Oni, kreska pozioma.
  * Nad kreską: nadróbki (jak lewa w mianie, BA 30); wpadka: przeciwnicy dostają 50 za każdą brakującą lewę, gdy grający są przed partią, 100 po partii; szlemik 500 / po partii 750, szlem 1000 / 1500; rober 700, gdy przeciwnicy nie mają partii, inaczej 500.
  * Z kontrą: pod kreską dwa razy tyle, nad kreską 50 za wykonanie i po 100 za nadróbkę (po partii 200). Wpadka: 100, 200, 200, dalej po 300 za lewę; po partii 200, dalej po 300.
  * Bez premii za honory.
-Jassem (cz. 1, lekcja 8) upraszcza: 200 za każdą partię i 500 za robra. Tu zapis standardowy, jak w przepisach.
 
 Wynik: wszystkie zapisy wasze minus ich. Plus: wygrany rober. 1000+: świetny.
 Jeden rober to w dużej mierze karty; patrz na kilka.

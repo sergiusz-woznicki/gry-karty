@@ -15,7 +15,7 @@ Znaki: [L] policzone, bez znaku: rozumowanie i zasady gry. Ręce: S ty, N partne
  9. Obrona
  10. Wersja zaawansowana (kropki)
  11. Zapis prosty: gra na styk
- 12. Z podręcznikiem: Jassem, Brydż dla samouków
+ 12. Techniki z podręczników brydża
  13. Ćwiczenia
  14. Rozwiązania
 
@@ -226,33 +226,33 @@ W zapisie prostym kontrakt daje 1 punkt za zalicytowaną lewę, a nadróbka -1. 
 
 
 ==============================================
-12. Z PODRĘCZNIKIEM: JASSEM, BRYDŻ DLA SAMOUKÓW
+12. TECHNIKI Z PODRĘCZNIKÓW BRYDŻA
 ==============================================
 
-Podręcznik prowadzi przez 60 lekcji. Rozgrywkę ćwiczy się w nim na przykładach, które łatwo przenieść do gry solo. Poniżej: które lekcje i co się w nich zmienia przy grze z botami.
+Co z typowych technik działa tak samo, a co się zmienia przy grze z botami.
 
-Tom 1
+Podstawy
 
- * Lekcje 13-14 (bilans punktów, lewy na figury) i 24-25 (liczenie swoich i cudzych lew): bez zmian, to rozdział 4 tutaj.
- * Lekcja 15 (dojścia): bez zmian. Wejścia to najczęstsza przyczyna wpadek także w solo.
- * Lekcje 17-18 (wyrabianie lew na figury i na blotki): bez zmian, tylko podział brakujących kart znasz, więc wiesz z góry, ile rund trzeba.
- * Lekcja 19 (przebitki) i 20 (ściąganie atutów): w solo ważniejsze niż w brydżu, bo bot przebija zawsze, gdy może (rozdział 7).
- * Lekcja 26 (impas): zasada ta sama, ale kierunek wybierasz z rozkładu, nie z zgadywania (rozdział 6).
- * Lekcja 27 (przepuszczanie): działa jak w brydżu, a kolor wyjścia botów znasz z góry (rozdział 8).
- * Lekcja 28 (operowanie atutami): bez zmian; licz rundy wg dłuższego bota.
- * Lekcje 29-30 (wist i obrona): w solo bronisz dwiema rękami naraz, więc część o współpracy z partnerem odpada; zostaje liczenie i przebitki (rozdział 9).
+ * Bilans punktów, lewy na figury, liczenie swoich i cudzych lew: bez zmian, to rozdział 4 tutaj.
+ * Dojścia: bez zmian. Wejścia to najczęstsza przyczyna wpadek także w solo.
+ * Wyrabianie lew na figury i na blotki: bez zmian, tylko podział brakujących kart znasz, więc wiesz z góry, ile rund trzeba.
+ * Przebitki, ściąganie atutów: w solo ważniejsze niż w brydżu, bo bot przebija zawsze, gdy może (rozdział 7).
+ * Impas: zasada ta sama, ale kierunek wybierasz z rozkładu, nie z zgadywania (rozdział 6).
+ * Przepuszczanie: działa jak w brydżu, a kolor wyjścia botów znasz z góry (rozdział 8).
+ * Operowanie atutami: bez zmian; licz rundy wg dłuższego bota.
+ * Wist i obrona: w solo bronisz dwiema rękami naraz, więc część o współpracy z partnerem odpada; zostaje liczenie i przebitki (rozdział 9).
 
-Tom 2
+Dalej
 
- * Lekcja 34 (impas głęboki) i 35 (ekspas): w wersji podstawowej bot dokłada losowo, więc ekspas daje mniej (bot czasem sam wyda figurę). W zaawansowanej pierwszy bot gra nisko, jak podręcznikowy obrońca, i ekspas działa jak w książce.
- * Lekcja 36 (uwaga na blotki): w zaawansowanej blotki to karty bez kropki, a liczba wysokich kart u botów jest widoczna.
- * Lekcja 37 (niebezpieczny przeciwnik): w solo zawsze wiesz, który bot jest groźny, bo widzisz, kto jest długi w kolorze wyjścia.
- * Lekcje 38-39 (szansa na sukces, gra na skrót): procenty podziałów z tabeli w podręczniku tu nie są potrzebne, bo podział znasz. Zostają szanse na położenie figur (rozdział 6).
- * Lekcja 45 (wpustka): z botami łatwiejsza niż z ludźmi. Bot, który musi wyjść, wychodzi zawsze najdłuższym kolorem swojej strony; zostaw mu w końcówce tylko karty, którymi musi wyjść pod twoje widełki.
- * Lekcja 46 (promocja atutowa): w obronie przeciw botom działa często, bo bot rozgrywający nie unika przebitek.
- * Lekcja 47 (rozgrywka na odwrotną rękę): bez zmian.
- * Lekcja 55 (pierwszy przymus): zasady te same; bot nie wie, co zatrzymywać, i zrzuca z najdłuższego koloru swojej strony, więc przymus czasem robi się sam.
- * Licytacji (lekcje 5-12, 21-23, 31-33, 41-44, 52-54) w solo nie poćwiczysz z partnerem, ale za N licytujesz według tych samych zasad, a w zaawansowanej wersji z dobrym oszacowaniem siły N.
+ * Impas głęboki, ekspas: w wersji podstawowej bot dokłada losowo, więc ekspas daje mniej (bot czasem sam wyda figurę). W zaawansowanej pierwszy bot gra nisko, jak podręcznikowy obrońca, i ekspas działa.
+ * Uwaga na blotki: w zaawansowanej blotki to karty bez kropki, a liczba wysokich kart u botów jest widoczna.
+ * Niebezpieczny przeciwnik: w solo zawsze wiesz, który bot jest groźny, bo widzisz, kto jest długi w kolorze wyjścia.
+ * Szansa na sukces, gra na skrót: procenty podziałów tu nie są potrzebne, bo podział znasz. Zostają szanse na położenie figur (rozdział 6).
+ * Wpustka: z botami łatwiejsza niż z ludźmi. Bot, który musi wyjść, wychodzi zawsze najdłuższym kolorem swojej strony; zostaw mu w końcówce tylko karty, którymi musi wyjść pod twoje widełki.
+ * Promocja atutowa: w obronie przeciw botom działa często, bo bot rozgrywający nie unika przebitek.
+ * Rozgrywka na odwrotną rękę: bez zmian.
+ * Pierwszy przymus: zasady te same; bot nie wie, co zatrzymywać, i zrzuca z najdłuższego koloru swojej strony, więc przymus czasem robi się sam.
+ * Licytacji w solo nie poćwiczysz z partnerem, ale za N licytujesz według tych samych zasad, a w zaawansowanej wersji z dobrym oszacowaniem siły N.
 
 
 ==============================================

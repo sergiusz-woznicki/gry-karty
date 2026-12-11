@@ -3,7 +3,7 @@ Wist pod zasłoną
 
 W skrócie: znasz licytację przeciwników i swoją rękę. Wybierasz wist i idziesz do paragrafu. Tam jest, ile lew bierze obrona po każdym wiście: średnio na wielu rozkładach zgodnych z licytacją, nie na jednym. Tak liczą autorzy książek o wiście, bo jeden rozkład potrafi nagrodzić zły wist.
 
-Pochodzenie: zasady wistu z podręczników (Jassem, Brydż dla samouków, cz. 1, lekcje 21-30). Zadania moje; wyniki policzone w otwarte karty na rozkładach zgodnych z licytacją (sim/wist.js). Licytacja jak w Licytacji pod zasłoną (system z tomu 1).
+Pochodzenie: zasady wistu z podręczników. Zadania moje; wyniki policzone w otwarte karty na rozkładach zgodnych z licytacją (sim/wist.js). Licytacja jak w Licytacji pod zasłoną (ta sama ściąga).
 
 
 

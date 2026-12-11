@@ -23,7 +23,7 @@ Do tego osobno:
 
 - **Standard:** zwykłe karty, 52 lub mniej, czasem dwie talie.
 - **Spec:** tylko koop i tylko gry mocno klimatyczne: talia opowiada historię, a mechanika jej służy.
-- **Brydż-nauka ma własne założenia:** zasady prawdziwego brydża zamiast minimum reguł; każda gra ćwiczy jeden element (licytację, wist, rozgrywkę koloru, rozgrywkę z dziadkiem, zapis) i daje do niego grę samemu na kartach i papierze. System licytacyjny za podręcznikiem (Jassem, Brydż dla samouków). Odpowiedzi liczone w otwarte karty albo dokładnie, więc są faktem, nie opinią. Koncepcja: [info/brydz-nauka.txt](info/brydz-nauka.txt).
+- **Brydż-nauka ma własne założenia:** zasady prawdziwego brydża zamiast minimum reguł; każda gra ćwiczy jeden element (licytację, wist, rozgrywkę koloru, rozgrywkę z dziadkiem, zapis) i daje do niego grę samemu na kartach i papierze. Licytacja naturalna, prosta; zasady systemu są w samej grze, bez sięgania do książek. Odpowiedzi liczone w otwarte karty albo dokładnie, więc są faktem, nie opinią. Koncepcja: [info/brydz-nauka.txt](info/brydz-nauka.txt).
 
 ## Od czego zacząć
 

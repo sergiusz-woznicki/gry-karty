@@ -119,9 +119,8 @@ def a4():
     cz = [x.strip('\n') for x in re.split(r'\n\* \* \*\n', body)]
     by = {x.split('\n')[0].split(' (')[0]: x for x in cz}
     prz = re.search(r'Przykład: (wasze PH .*)', by['Kto gra'])[1]
-    jas = re.search(r'Jassem .*', by['Zapis robrowy'])[0]
     pomoc = '<h3>Kto gra: przykład (18-22)</h3><p>%s</p>' % esc(prz[0].upper() + prz[1:])
-    zapis = '<h3>Zapis: dopowiedzenia</h3><ul><li>Rober: bez premii za honory. %s</li><li>Chicago: 100 pod kreską zbiera się od razu albo na raty w obrębie rundy.</li><li>Porównawczy: wysokość kontraktu i założenia nie mają znaczenia, liczą się lewy.</li><li>Ile losu (okładka): jak często komputer mocny ma lepszy wynik od prostego, gdy grają inne karty.</li></ul>' % esc(jas)
+    zapis = '<h3>Zapis: dopowiedzenia</h3><ul><li>Rober: bez premii za honory.</li><li>Chicago: 100 pod kreską zbiera się od razu albo na raty w obrębie rundy.</li><li>Porównawczy: wysokość kontraktu i założenia nie mają znaczenia, liczą się lewy.</li><li>Ile losu (okładka): jak często komputer mocny ma lepszy wynik od prostego, gdy grają inne karty.</li></ul>'
     flow = '<h1 class="t">%s</h1><p>%s</p>' % (esc(L[0]), esc(L[1])) + to_html(cz[0], True) + '<p><b>Przygotowanie, kontrakt:</b> okładka z przodu. <b>Zapis:</b> okładka z tyłu.</p>' + pomoc + to_html(by['Rozgrywka'] + '\n\n' + by['Automa'], True) + zapis
     ksiazka8(DIR + 'brydz-z-automa-a4-ksiazka', PRZOD, flow, TYL % norma(), 'table.t{margin:.2em 0}h1.t{font-size:1.6em}', (10, 13.4, 10))
 
