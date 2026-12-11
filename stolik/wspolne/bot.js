@@ -10,7 +10,7 @@ function dograj(G, d, los) { let h = G.horyzont || 1e5; while (!d.koniec && h-- 
 
 /** Wybór ruchu w stanie s: { r, n: ile prób, oceny: [{ r, n, sr }] od najlepszej }. */
 export function mysl(G, s, { ms = 800, prob = Infinity, los = Math.random } = {}) {
-  if (G.rada) return { r: G.rada(s), n: 0, oceny: [] }; // gra z gotową radą (np. Machiavelli: najwięcej kart na stół)
+  const rada = G.rada && G.rada(s); if (rada !== undefined && rada !== null) return { r: rada, n: 0, oceny: [] }; // gra z gotową radą (np. Machiavelli: najwięcej kart na stół)
   const ja = kto(G, s), wszystkie = G.ruchy(s), L0 = G.kandydaci ? G.kandydaci(s, wszystkie) : wszystkie; if (wszystkie.length === 1 || L0.length === 1) return { r: L0[0], n: 0, oceny: [] };
   const korzen = { dzieci: new Map(), n: 0 }, dozw = new Set(L0.map(klucz)), start = performance.now(); let n = 0, min = Infinity, max = -Infinity;
   while (n < prob && (n < 8 || performance.now() - start < ms)) {
