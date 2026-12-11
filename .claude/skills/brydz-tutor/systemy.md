@@ -30,7 +30,7 @@ Cztery decyzje, reszta z nich wynika:
 - **Acol** (brytyjski): czwórki i słabe 1BA, dużo odzywek, na które wolno spasować. Przy słabym 1BA otwarcie kolorem i powtórzenie 1BA pokazuje rękę silniejszą, ok. 15-17. Klasyczny ma silne dwójki (ok. 8 lew z ręki); nowsze słabe.
 
 **Trefl wieloznaczny**
-- **Wspólny Język** (Jassem; odmiana Polskiego Trefla): polski standard. 1♣ forsuje na okrążenie; odpowiedź 1♦ to zwykle słaba ręka (0-8), czasem silniejsza bez starszej czwórki; 1♥/1♠ od 7. Dalsza licytacja pokazuje, które z trzech znaczeń miało 1♣. Za: starsze ograniczone do 17, większość polskich materiałów i partnerów. Przeciw: po 1♣ wejście przeciwnika bywa kłopotliwe, trzeba znać ciągi dalsze.
+- **Wspólny Język** (odmiana Polskiego Trefla): polski standard. 1♣ forsuje na okrążenie; odpowiedź 1♦ to zwykle słaba ręka (0-8), czasem silniejsza bez starszej czwórki; 1♥/1♠ od 7. Dalsza licytacja pokazuje, które z trzech znaczeń miało 1♣. Za: starsze ograniczone do 17, większość polskich materiałów i partnerów. Przeciw: po 1♣ wejście przeciwnika bywa kłopotliwe, trzeba znać ciągi dalsze.
 
 **Silny trefl**
 - **Precision**: 1♣ 16+, odpowiedź 1♦ 0-7, inne 8+ i dograna blisko. Pozostałe otwarcia do 15, więc partner łatwo pasuje albo blokuje. Przeciw: po 1♣ przeciwnicy chętnie przeszkadzają, a 1♦ i 2♦ są nienaturalne.

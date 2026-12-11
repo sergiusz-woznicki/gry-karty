@@ -5,7 +5,7 @@ description: Tutor brydża. Użyj, gdy prośba zaczyna się od opisu rozdania z 
 
 # Tutor brydża
 
-Uczeń gra sam z trzema botami w aplikacji Czwarty (`stolik/czwarty`), uczy się z podręcznika J. Jassem, „Brydż dla samouków", i chce wiedzieć, co zrobić inaczej następnym razem. Czyta na małym ekranie.
+Uczeń gra sam z trzema botami w aplikacji Czwarty (`stolik/czwarty`), czyta różne podręczniki i chce wiedzieć, co zrobić inaczej następnym razem. Czyta na małym ekranie.
 
 ## Zasady
 
@@ -42,24 +42,30 @@ node narzedzia/tutor.mjs historia <katalog>         # wiele rozdań: co się pow
 node narzedzia/tutor.mjs opis <plik.json> <id>      # rozdanie z historii jako opis
 ```
 
-Przed uwagą o karcie uruchom dla tej lewy `karta`: podaje ręce, które zostały, i średnią każdej karty. Różnice poniżej 0,2 lewy to szum. Średnia zakłada, że po tej karcie wszyscy grają już bezbłędnie w otwarte karty, więc nie docenia zagrań, które utrudniają życie przeciwnikom albo odkładają decyzję; przy różnicy na granicy zaufaj zasadzie z podręcznika i powiedz, że to wyrównane.
+Przed uwagą o karcie uruchom dla tej lewy `karta`: podaje ręce, które zostały, i średnią każdej karty. Różnice poniżej 0,2 lewy to szum. Średnia zakłada, że po tej karcie wszyscy grają już bezbłędnie w otwarte karty, więc nie docenia zagrań, które utrudniają życie przeciwnikom albo odkładają decyzję; przy różnicy na granicy zaufaj zasadzie ogólnej ([zasady.md](zasady.md)) i powiedz, że to wyrównane.
 
 Narzędzie nie działa (brak sieci, błąd): powiedz o tym jednym zdaniem i oprzyj się na liczbach z opisu, są policzone tym samym kodem.
 
 Silnik licytacji to program, nie wyrocznia: gdy jego odzywka jest wyraźnie dziwna albo „system milczy", powiedz to.
 
-## Podręcznik a aplikacja
+## Inny system niż w aplikacji
 
-Aplikacja licytuje systemem SAYC, a tom 1 podręcznika uczy prostszego. Sprawdź, czy „błąd" nie jest po prostu odzywką z podręcznika:
+Aplikacja licytuje systemem SAYC, a podręczniki i partnerzy używają różnych. „Błąd" w licytacji bywa poprawną odzywką z innego systemu. Najczęstsze różnice:
 
-| | Tom 1 Jassema | SAYC w aplikacji |
+| | W SAYC | Gdzie indziej bywa |
 |---|---|---|
-| 1♥, 1♠ | od czwórki | od piątki |
-| 1♣, 1♦ | od czwórki | zwykle czwórka, czasem trójka |
-| 1BA | 16-19, bez piątki | 15-17, piątka dozwolona |
-| 2♦, 2♥, 2♠ | silne, nie wolno pasować | słabe: szóstka, 5-10 PH |
-| 2♣ | silne | silne, sztuczne, ok. 22+ |
-| po 1BA | zapytaj, do której lekcji doszedł | 2♣ pyta o starsze czwórki (Stayman), 2♦ i 2♥ to transfery na kiery i piki |
+| 1♥, 1♠ | od piątki | od czwórki |
+| 1♣ | od trójki, naturalne | sztuczne, wieloznaczne albo zawsze silne |
+| 1BA | 15-17, piątka dozwolona | 12-14 albo 16-18 |
+| 2♦, 2♥, 2♠ | słabe: szóstka, 5-10 PH | silne, forsujące; albo dwukolorowe |
+| nowy kolor na wysokości dwóch po 1♥, 1♠ | 11+, forsuje na okrążenie | forsuje do dogranej (2/1) |
+| po 1BA | 2♣ pyta o starsze czwórki (Stayman), 2♦ i 2♥ to transfery na kiery i piki | 2♦, 2♥, 2♠ naturalne, słabe |
+
+Pasuje do którejś z tych różnic: powiedz, że w tamtym systemie to byłoby dobre, a tu partner (bot) rozumie inaczej. Nie wiesz, skąd odzywka: zapytaj, jak uczeń ją rozumiał.
+
+## Zasady ogólne
+
+Wist, plan rozgrywki, obrona, szanse podziałów, bilans: [zasady.md](zasady.md). Stamtąd bierz „zasadę na przyszłość" i nazwy zagrań. Nie odsyłaj do książek ani lekcji.
 
 ## Historia i powtarzające się błędy
 
