@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict'; import G from '../gry/cuttle.js'; import { K } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const [C, D, H, P] = [0, 1, 2, 3], stan = (r0, r1, o = {}) => Object.assign(G.rozdaj(nowyMecz(G, { start: 'pelna' }, 1), los(1)), { rece: [r0, r1], tura: 0, ...o }), ma = (s, f) => G.ruchy(s).some(f);
+let s = stan([K(H, 7)], [K(C, 2)], { pkt: [{ k: K(D, 7), wl: 1, j: [] }, { k: K(P, 7), wl: 1, j: [] }] }); assert.ok(ma(s, r => r.a === 'zat' && r.c === K(D, 7)) && !ma(s, r => r.a === 'zat' && r.c === K(P, 7))); // zatopienie: ta sama ranga tylko starszym kolorem
+s = stan([K(H, 5)], [K(C, 2), K(D, 2)]); G.graj(s, G.ruchy(s).find(r => r.a === '5')); assert.equal(s.faza, 'kontra'); G.graj(s, { kontra: K(C, 2) }); G.graj(s, 'nie'); assert.equal(s.rece[0].length, 0); // skontrowana piątka
+s = stan([K(H, 11)], [K(C, 3)], { pkt: [{ k: K(D, 9), wl: 1, j: [] }], trw: [[], [K(P, 12)]] }); assert.ok(!ma(s, r => r.a === 'J')); // królowa chroni
+s = stan([K(H, 13), K(C, 10)], [K(C, 3)], { trw: [[K(D, 13), K(P, 13), K(C, 13)], []], pkt: [{ k: K(D, 5), wl: 0, j: [] }] }); assert.ok(!s.koniec); G.graj(s, G.ruchy(s).find(r => r.a === 'K')); assert.ok(s.koniec && s.wygral === 0); // czwarty król: cel 5
