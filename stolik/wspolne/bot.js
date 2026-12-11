@@ -16,6 +16,7 @@ export function mysl(G, s, { ms = 800, prob = Infinity, los = Math.random } = {}
     const d = G.losuj(s, ja, los), sciezka = []; let w = korzen, glebia = 0;
     while (!d.koniec && glebia++ < (G.horyzont || 1e5)) {
       if (w !== korzen && G.automat) { const r = G.automat(d, los); if (r !== undefined && r !== null && r !== false) { G.graj(d, r); continue; } }
+      if (w !== korzen && G.naraz && G.naraz(d) && kto(G, d) !== ja) { const L = G.ruchy(d); G.graj(d, G.szybki(d, L, los)); continue; } // ruchy naraz: inni gracze nie widzą wyborów z tej kolejki, więc nie rozwija dla nich drzewa
       let L = G.ruchy(d); if (w === korzen) L = L.filter(r => dozw.has(klucz(r))); else if (G.kandydaci && L.length > 1) L = G.kandydaci(d, L);
       if (!L.length) throw new Error('bot: brak ruchów w wylosowanym stanie');
       const p = kto(G, d);
