@@ -35,7 +35,7 @@ export const etykieta = (G, s, r) => G.etykieta ? G.etykieta(s, r) : String(r);
 // ruchy podzielone na klikane w karty i pola (tokeny) oraz na przyciski; zaznaczone: dotknięte dotąd tokeny
 export function podziel(G, s, L, zazn) {
   if (G.zaznacz) { // gry, w których zaznacza się dowolne karty z ręki (wspinaczkowe): ruch składa G.zaznacz z zaznaczonych kart
-    const przyciski = L.filter(r => typeof r !== 'object'), m = zazn.length ? G.zaznacz(s, zazn.map(t => +t.slice(1))) : null; return { przyciski, pasuje: [], mozna: new Set(L.length ? s.rece[s.tura].map(k => 'k' + k) : []), gotowy: m ? { r: m } : null }; }
+    const przyciski = L.filter(r => typeof r === 'string'), m = zazn.length ? G.zaznacz(s, zazn.map(t => +t.slice(1))) : null; return { przyciski, pasuje: [], mozna: new Set(L.some(r => typeof r !== 'string') ? s.rece[s.tura].map(k => 'k' + k) : []), gotowy: m ? { r: m } : null }; }
   const zTokenem = [], przyciski = []; for (const r of L) { const t = tokeny(G, s, r); t ? zTokenem.push({ r, t }) : przyciski.push(r); }
   const zawiera = t => { const a = t.slice(); for (const z of zazn) { const i = a.indexOf(z); if (i < 0) return null; a.splice(i, 1); } return a; };
   const pasuje = zTokenem.map(x => ({ ...x, reszta: zawiera(x.t) })).filter(x => x.reszta), mozna = new Set(pasuje.flatMap(x => x.reszta)), gotowy = pasuje.find(x => !x.reszta.length);
