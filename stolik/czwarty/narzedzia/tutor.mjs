@@ -32,7 +32,7 @@ if (co === 'rozdanie' || co === 'karta') {
   const l = G.stanLicytacji(r.o, r.dealer), d = M[r.dealer], zal = T.zalTekst(r.zal), zag = T.karty(r.z);
   if (co === 'rozdanie') {
     r.rece.forEach((h, p) => console.log(`${M[p]}  ${pokazReke(h)}  (${G.PH(h)} PH)`));
-    console.log(`\nRozdaje ${d}, po partii: ${zal}\nLICYTACJA`);
+    console.log(`\nRozdaje ${d}, po partii: ${{ None: 'nikt', 'N-S': 'my', 'E-W': 'oni', Both: 'wszyscy' }[zal]}\nLICYTACJA`);
     r.o.forEach((o, i) => {
       const p = (r.dealer + i) & 3, przed = r.o.slice(0, i), z = o === 'P' ? null : SYSTEMY[r.system].znaczenie(r.o.slice(0, i + 1), d, zal); console.log(`${M[p]} ${o2(o)}${o === 'P' ? '' : ': ' + (z ? `${znaczy(z.wiedza)} [${regulaPL(z.regula)}]` : 'spoza systemu')}`);
       if (p === 2) { const x = zdanie(licytuj, SYSTEMY, r.system, r.rece[2], przed, d, zal, o); if (x.o !== o) for (const t of x.w) console.log('     ' + t); }
@@ -41,6 +41,7 @@ if (co === 'rozdanie' || co === 'karta') {
     for (const s of [0, 1]) { const b = T.najlepszy(t, s, r.zal[s]); console.log(`Najlepszy kontrakt ${s ? 'EW' : 'NS'} (bez kontry): ${b && b.z > 0 ? `${o2(b.w + 'CDHSN'[b.m])} ${M[b.p]}, ${b.t} lew, ${b.z}` : 'żaden'}`); }
     if (l.pas) process.exit(0);
     console.log(`\nKontrakt ${o2(l.kontrakt)}${[' ', ' z kontrą ', ' z rekontrą '][l.kontra]}${M[l.rozgrywajacy]}: wziął ${r.wynik.lew}, w otwarte karty ${t[l.rozgrywajacy][l.miano]}; dla mnie ${r.wynik.w}`);
+    if (r.samOd !== undefined && r.samOd !== null) console.log(`Od lewy ${(r.samOd >> 2) + 1} grał za mnie bot: tych kart nie oceniam`);
     const a = await T.analizuj(r, { licyt, gra }, { ms: 1500, wszystkie: true }); console.log(`MOJE ZAGRANIA: ${a.decyzji} decyzji, łączna strata ${f1(a.strata)} lewy`);
     for (const x of a.wszystkie) if (x.sr > 0.02) console.log(`  lewa ${(x.i >> 2) + 1} ${M[x.p]}: ${k2(T.zKodu(x.k))}, lepiej ${k2(T.zKodu(x.lepsza))}: średnio ${f1(x.sr)} lewy, przy tym rozkładzie ${x.otw}${a.karty.some(y => y.i === x.i) ? '  <- wyraźny błąd' : ''}`);
   } else {

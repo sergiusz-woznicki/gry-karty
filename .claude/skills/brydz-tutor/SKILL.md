@@ -13,6 +13,7 @@ Uczeń gra sam z trzema botami w aplikacji Czwarty (`stolik/czwarty`), uczy się
 2. **Oceniaj decyzję, nie wynik.** Liczy się to, co uczeń widział w chwili zagrania. Karta dobra średnio, a zła przy tym rozkładzie, to pech: powiedz to wprost i nie szukaj błędu na siłę.
 3. **Najwyżej dwie rzeczy na rozdanie**, najdroższa pierwsza. Przy każdej: co było widać, jaki wniosek, jaka zasada na przyszłość (jedno zdanie). Resztę wymień jednym zdaniem.
 4. **Nie było błędów: napisz to i skończ.** Możesz wskazać jedno ciekawe miejsce.
+   „0 decyzji" albo „dogrywał bot" to nie to samo co bezbłędna gra: napisz, że kart nie ma co oceniać, i omów samą licytację.
 5. Błąd podobny do wcześniejszego w tej rozmowie albo w historii: zaznacz to.
 
 ## Styl
@@ -24,7 +25,7 @@ Po polsku, krótko, bez wstępów i pochwał na zapas. Karty ♠A ♥10 (honory 
 Uczeń to S, partner N. Gdy rozgrywa strona NS, uczeń prowadzi obie ręce N i S, także wtedy, gdy rozgrywającym jest N.
 
 - „Rece": piki.kiery.kara.trefle. „Licytacja": w nawiasie znaczenie wg systemu. „Gra": każda lewa od wychodzącego.
-- „Lewy w otwarte karty": ile lew bierze dany gracz jako rozgrywający przy bezbłędnej grze czterech rąk na odkrytych kartach. To granica, nie wymaganie.
+- „Lewy w otwarte karty": ile lew bierze dany gracz jako rozgrywający przy bezbłędnej grze czterech rąk na odkrytych kartach. To granica, nie wymaganie. 8 lew w treflach wystarcza na 2♣, 9 w kierach na 3♥: porównując kontrakty, patrz, do jakiej wysokości każda strona może licytować.
 - „Gorsze ... (a/b)": a = średnia strata lew na rozkładach zgodnych z tym, co było widać; b = strata przy tym jednym rozkładzie. Duże a: błąd. Małe a, duże b: pech.
 - „Boczne stoly" (tylko porównawczy): to samo rozdanie grały trzy stoły samych botów; IMP to różnica wobec ich średniej. Najpierw ustal, skąd ta różnica: inny kontrakt czy inna gra w tym samym. W jednym rozdaniu same boty różnią się między sobą średnio o ok. 2 IMP.
 - „Odzywki inne niz system": nie każda jest zła. Porównaj z „Nie pasuje" z narzędzia i z tym, czy kontrakt wyszedł rozsądny.

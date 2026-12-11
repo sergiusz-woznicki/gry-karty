@@ -1,0 +1,8 @@
+System SAYC. Ja = S, partner N (bot), przeciwnicy E i W (boty). Rozdaje N, po partii: nikt. Zapis: rober. Id 20261211-182337-r01, ziarno 310371631
+Rece (S.H.D.C): N Q42.AQT54.AK74.9 (15 PH); E A.762.J53.AK8763 (12 PH); S JT863.KJ3.Q98.42 (7 PH); W K975.98.T62.QJT5 (6 PH)
+Licytacja: N 1H [8-21 hcp, 5+H], E 2C [9-34 hcp, 5+C 0-4D], S 2H [0-9 hcp, 6-15 support pts, 3-4H], W P, N P, E P
+Kontrakt 2H N, wzial 10 lew, zapis dla nas 170. Rozgrywalem obie rece N i S.
+Gra: 1. E:CK S:C2 W:C5 N:C9 | 2. E:SA S:S3 W:S5 N:S2 | 3. E:DJ S:D8 W:D2 N:DK | 4. N:H4 E:H2 S:HJ W:H8 | 5. S:H3 W:H9 N:HT E:H6 | 6. N:H5 E:H7 S:HK W:D6 | 7. S:C4 W:CT N:HQ E:C3 | 8. N:S4 E:D3 S:ST W:SK | 9. W:CQ N:HA E:C6 S:S6 | 10. N:D4 E:D5 S:DQ W:DT | 11. S:S8 W:S7 N:SQ E:C7 | 12. N:D7 E:C8 S:D9 W:S9 | 13. S:SJ W:CJ N:DA E:CA
+Od lewy 1 dogrywal za mnie bot.
+Lewy w otwarte karty (C D H S BA): N 4 9 9 9 5; E 8 4 3 3 4; S 4 9 9 9 5; W 8 4 3 3 4
+Moje zagrania: 0 decyzji, laczna strata 0 lewy. Bez wyraznych bledow.

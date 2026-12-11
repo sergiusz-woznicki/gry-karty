@@ -14,7 +14,7 @@ const blad = x => x.sr >= 0.3 || (x.pkt >= 60 && x.sr >= 0.1);
 
 /** Analiza rozdania. wykonaj = { licyt(f, ...a), gra(f, ...a) } zwracają { w }. dalej() === false przerywa. */
 export async function analizuj(r, { licyt, gra }, { ms = 1500, dalej = () => true, wszystkie = false } = {}) {
-  const rece = r.rece || rozdaj(r.ziarno), d = MIEJSCA[r.dealer], zal = zalTekst(r.zal), l = stanLicytacji(r.o, r.dealer), w = { v: 1, karty: [], decyzji: 0, strata: 0, licytacja: [], odzywek: 0, tabela: null };
+  const rece = r.rece || rozdaj(r.ziarno), d = MIEJSCA[r.dealer], zal = zalTekst(r.zal), l = stanLicytacji(r.o, r.dealer), w = { v: 1, karty: [], decyzji: 0, strata: 0, licytacja: [], odzywek: 0, tabela: null, ...(wszystkie ? { wszystkie: [] } : {}) };
   const C = zapisReki(rece[2], [0, 1, 2, 3]);
   for (let i = 0; i < r.o.length; i++) {
     if (((r.dealer + i) & 3) !== 2) continue;
@@ -32,15 +32,15 @@ export async function analizuj(r, { licyt, gra }, { ms = 1500, dalej = () => tru
     const { w: p } = await gra('podpowiedz', { rece, zagrania: zag.slice(0, i), kontrakt, poPartii: r.zal[strona(l.rozgrywajacy)], zakresy }, { ms, ziarno: r.ziarno + i }); if (!dalej()) return null;
     const naj = p.karty[0], moja = p.karty.find(x => kod(x.k) === kod(zag[i])), najO = Math.max(...p.karty.map(x => x.otwarte));
     const x = { i, k: kod(zag[i]), lepsza: kod(naj.k), sr: +(naj.lewy - moja.lewy).toFixed(2), pkt: Math.round(naj.zapis - moja.zapis), otw: najO - moja.otwarte };
-    w.decyzji++; if (x.sr > 0) w.strata += x.sr; if (blad(x)) w.karty.push(x); if (wszystkie) (w.wszystkie ??= []).push({ ...x, p: s.tura });
+    w.decyzji++; if (x.sr > 0) w.strata += x.sr; if (blad(x)) w.karty.push(x); if (wszystkie) w.wszystkie.push({ ...x, p: s.tura });
   }
   w.strata = +w.strata.toFixed(1); return w;
 }
 
-/** Najlepszy kontrakt strony w otwarte karty (bez kontry) wg tabeli lew [gracz][miano]. */
+/** Najlepszy kontrakt strony w otwarte karty (bez kontry) wg tabeli lew [gracz][miano]; przy równym zapisie najwyższy, jaki wychodzi (3♥, nie 1♥ z nadróbkami). */
 export function najlepszy(tabela, str, poPartii) {
   let b = null;
-  for (const p of [str, str + 2]) for (let m = 0; m < 5; m++) { const t = tabela[p][m]; for (let w = 1; w + 6 <= t; w++) { const z = zapis({ wysokosc: w, miano: m, kontra: 0 }, t, poPartii); if (!b || z > b.z) b = { p, m, w, t, z }; } }
+  for (const p of [str, str + 2]) for (let m = 0; m < 5; m++) { const t = tabela[p][m]; for (let w = 1; w + 6 <= t; w++) { const z = zapis({ wysokosc: w, miano: m, kontra: 0 }, t, poPartii); if (!b || z > b.z || (z === b.z && p === b.p && m === b.m)) b = { p, m, w, t, z }; } }
   return b;
 }
 
