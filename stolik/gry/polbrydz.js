@@ -1,11 +1,15 @@
 // Półbrydż: 2-4 osoby, także z dziadkiem; punktacja zwykła i porównawcza. Zasady: gry/wybrane/tt-polbrydz.txt, sekcja 1.
 import { S, R, BA, talia, kolor, karty, lew as lewT, ile } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js';
-import { nowaGraLewowa, poloz, doKoloru, losujRece, szybkaKarta, srodekLewy } from '../wspolne/lewy.js'; import { nowaLicytacja, licytuj, wyzsze, zOdz, odz, punktyPB, opisKontraktu, ostatnieOdzywki } from '../wspolne/licytacja.js';
+import { nowaGraLewowa, poloz, doKoloru, losujRece, szybkaKarta, srodekLewy } from '../wspolne/lewy.js'; import { nowaLicytacja, licytuj, wyzsze, zOdz, odz, punktyPB, opisKontraktu, ostatnieOdzywki, zgodnyUklad, slowa, wycena, rozsadne, szybkaOdzywka } from '../wspolne/licytacja.js';
 const PH = r => r.reduce((a, k) => a + Math.max(0, R(k) - 10), 0), T32 = talia(7);
 const DZIADEK = 2; // numer ręki dziadka (gdy gra we dwoje z dziadkiem)
 // strona: 0 rozgrywający (i jego partner / dziadek), 1 obrona
 const strona = (s, p) => s.rozgrywa === p || (s.dz ? p === DZIADEK : s.n === 4 && ((p - s.rozgrywa) & 1) === 0) ? 0 : 1;
+const strona2 = (s, a, b) => s.n === 4 && a === (b + 2) % 4;
 const lewR = s => s.lewy.reduce((a, x, p) => a + (strona(s, p) === 0 ? x : 0), 0);
+const WAGI = { 2: [[1.14, .79, .08, .58, .47, .34], [2.27, 0, 0, .73, .56, .42]], '2d': [[1.52, .52, .1, .5, .27, .13], [2.29, 0, 0, .75, .48, .3]], 3: [[-.04, .68, .15, .67, .35, .18], [.69, 0, 0, .99, .63, .35]], 4: [[2.36, .41, .12, .47, .13, .04], [2.7, 0, 0, .79, .37, .14]] };
+// wycena ręki gracza na ruchu; w parach kolor partnera jest wart więcej
+function wyceniacz(s) { const p = s.tura, r = s.dz ? s.rece[p].concat(s.rece[DZIADEK]) : s.rece[p], W = WAGI[s.dz ? '2d' : s.n], x = s.n === 4 && slowa(s.lic, p, 4).find(y => y.p === (p + 2) % 4); return m => wycena(r, m, W) + (x && x.m !== null ? (x.m === m ? 1.3 : .3) : 0); }
 const G = {
   id: 'polbrydz', nazwa: 'Półbrydż', krotko: 'Licytacja i lewy na małej talii: trafić dokładnie w kontrakt', plik: 'wybrane/tt-polbrydz.txt',
   wersja: 'sekcja 1 (kompetytywny): 2 osoby z półotwartą pulą, 2 osoby z dziadkiem, 3 osoby (1 na 2), 4 osoby w parach; punktacja zwykła do 50 albo porównawczy. Automa z sekcji 2 i 3 jest do grania kartami: tutaj zastępują ją boty.',
@@ -34,12 +38,12 @@ const G = {
     const kto = p.map((x, i) => x === naj ? i : -1).filter(i => i >= 0), remis = m.n === 4 ? kto.length === 4 : kto.length > 1; if (remis && m.o.punkty !== 'por') return null;
     return { wygrana: remis && kto.includes(0) ? null : kto.includes(0), tekst: `${remis && kto.includes(0) ? 'Remis' : kto.includes(0) ? (m.n === 4 ? 'Wygraliście' : 'Wygrałeś') : m.n === 4 ? 'Przegraliście' : 'Przegrałeś'} ${m.n === 4 ? `${p[0]} : ${p[1]}` : p.join(' : ')}` };
   },
-  losuj: (s, kto, los) => losujRece(G, s, kto, los, { widoczne: s.dz ? [DZIADEK] : [], dodatkowe: s.zakryte.length ? [{ karty: s.zakryte, daj: (d, t) => { d.zakryte = t; } }] : [] }),
+  losuj: (s, kto, los) => zgodnyUklad(() => losujRece(G, s, kto, los, { widoczne: s.dz ? [DZIADEK] : [], dodatkowe: s.zakryte.length ? [{ karty: s.zakryte, daj: (d, t) => { d.zakryte = t; } }] : [] }), slowa(s.lic, kto, s.n), (d, p) => d.rece[p]),
   szybki(s, L, los) {
-    if (s.faza === 'licytacja') { if (los() < .7) return 'pas'; const r = s.rece[s.tura].concat(s.dz ? s.rece[DZIADEK] : []), dl = [0, 1, 2, 3].map(c => ile(r, k => S(k) === c)), m = dl.indexOf(Math.max(...dl)); return L.find(o => o !== 'pas' && zOdz(o).m === m) || 'pas'; }
+    if (s.faza === 'licytacja') { return s.lic.ost && strona2(s, s.lic.ost.p, s.tura) ? 'pas' : szybkaOdzywka(L, wyceniacz(s), los); }
     return szybkaKarta(G, s, L, los, { chce: s.por || lewR(s) < s.K, razem: (a, b) => strona(s, a) === strona(s, b) });
   },
-  kandydaci(s, L) { if (s.faza !== 'licytacja') return L; const min = L.length > 1 ? zOdz(L[1]).w : 0, r = s.rece[s.tura]; return L.filter(o => o === 'pas' || (zOdz(o).w <= min + 2 && (zOdz(o).m === BA || s.dz || s.n === 4 || ile(r, k => S(k) === zOdz(o).m) >= 2))); },
+  kandydaci: (s, L) => s.faza === 'licytacja' ? rozsadne(L, wyceniacz(s)) : L,
   kolumny: s => s.faza === 'licytacja' ? 5 : 0, etap: s => s.faza, etykieta: (s, r) => odz(r),
   opis: (s, r) => s.faza === 'licytacja' ? odz(r) : null, bezDziennika: true,
   punktyNazwa: (m, i) => m.n === 4 ? (i > 1 ? '' : `${i ? 'oni' : 'wy'} <b>${m.punkty[i]}</b>`) : `${['Ty', 'Lewy', 'Prawy'][i] && m.n === 2 && i ? 'Bot' : ['Ty', 'Lewy', 'Prawy'][i]} <b>${m.punkty[i]}</b>`,

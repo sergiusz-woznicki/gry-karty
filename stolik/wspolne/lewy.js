@@ -47,6 +47,15 @@ export function szybkaKarta(G, s, L, los, { chce = true, razem = (a, b) => a ===
   if (chce) { if (razem(w.p, p) && (ostatni || los() < .7)) return minPo(L, v); if (bijace.length) return ostatni || los() < .5 ? minPo(bijace, v) : maxPo(bijace, v); return minPo(L, v); }
   const nizej = L.filter(k => !bije(G, s, k, w.k)); return nizej.length ? maxPo(nizej, v) : ostatni ? maxPo(L, v) : minPo(L, v);
 }
+// to samo dla gier na oczka: pełne karty do pewnej lewy swoich, tanio bić, nie wyrzucać dobrych kart
+export function szybkaNaOczka(G, s, L, los, { wart, razem = (a, b) => a === b } = {}) {
+  if (L.length === 1) return L[0]; if (los() < .12) return L[Math.floor(los() * L.length)];
+  const p = s.tura, atut = k => kolorK(G, s, k) === s.atu, v = k => wart(k) * 3 + silaK(G, s, k) + (atut(k) ? 30 : 0);
+  if (!s.lewa.length) { const inne = s.rece.flatMap((r, q) => q === p ? [] : r), szef = L.filter(k => !inne.some(x => kolorK(G, s, x) === kolorK(G, s, k) && silaK(G, s, x) > silaK(G, s, k))); return szef.length && los() < .7 ? maxPo(szef, v) : minPo(L, v); }
+  const w = bierze(G, s), n = G.wLewie ? G.wLewie(s) : s.rece.length, ostatni = s.lewa.length === n - 1, b = L.filter(k => bije(G, s, k, w.k)), nie = L.filter(k => !bije(G, s, k, w.k)), lezy = s.lewa.reduce((a, x) => a + wart(x.k), 0);
+  if (razem(w.p, p) && nie.length && (ostatni || los() < .6)) return maxPo(nie, k => wart(k) * 3 - (atut(k) ? 30 : 0));
+  if (b.length && (ostatni || lezy >= wart(b[0]) || los() < .5)) return ostatni ? maxPo(b, k => wart(k) * 3 - (atut(k) ? 20 : 0)) : los() < .5 ? minPo(b, v) : maxPo(b, v); return minPo(L, v);
+}
 /** Środek stołu: bieżąca albo ostatnia lewa. */
 export function srodekLewy(s, U, n, ja = 0) { const o = !s.lewa.length && s.ost, t = (o ? o.lewa : s.lewa).map(x => ({ ...x, p: (x.p - ja + n) % n })); return U.lewa(n, t, { bierze: o ? (o.bierze - ja + n) % n : -1, tura: s.koniec || o ? -1 : (s.tura - ja + n) % n }); }
 export { sortuj };
