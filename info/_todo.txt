@@ -82,36 +82,37 @@ Kolejność:
     ZROBIONE z c): GOPS, Scopa i Scopone, Front, Łańcuch, Machiavelli, Haggis, Tichu, Rozkaz. Dalej: Kamienice, Patroni, Sąsiedzi, Zaciąg, Pogranicze, Machiavelli z lewami.
     reszta - nie.
     d) jednak cala reszta :)  (zaznacz [x] te, ktore warto; reszte pomine)
-       [ ] Cuttle (2 os): karta to punkty albo działanie
-       [ ] Duel 52 (2 os, też solo): bitwa na trzech torach, każda ranga ma moc
-       [ ] Mgła (2 os, 26 kart)
-       [ ] Trzy rzędy (2-4 os): układy pokerowe w trzech rzędach
-       [ ] Kasyno (2-4 os): budowanie, dokładka do Scopy
-       [ ] Skitgubbe (2-4 os): najpierw zbierasz rękę lewami, potem się jej pozbywasz
-       [ ] Area 52 (solo): obcy atakują, obrońcy oddają
-       [ ] Card Capture (solo): budowanie talii, zbijasz karty wroga
-       [ ] Cztery stosy (koop 2-4, solo): pasjans z zakrytymi rękami
-       [ ] Gridcannon (solo): siatka 3x3, zabijasz 12 figur ostrzałem
-       [ ] Mahjong pasjans (solo, otwarty)
-       [ ] Pasjanse otwarte (solo): FreeCell, Bisley, Beleaguered Castle, Black Hole
-       [ ] Peasant's Revolt (solo, 60 min): chłopi szturmują Tower
-       [ ] Russian Bank / Crapette (2 os): pasjans na wyścigi
-       [ ] Scoundrel (solo): loch
-       [ ] Brydż na dwoje / Honeymoon Bridge (2 os): pięć odmian
-       [ ] Lonely Hearts (solo): kierki przeciw piramidzie kart
-       [ ] MiniBridge (4 os, też 1-3): brydż bez licytacji
-       [ ] Open Whist / Open Bridge (1-4 os): lewowa bez ukrytych kart
-       [ ] Półbrydż: rozszerzenia (dodatki do Półbrydża w aplikacji)
-       [ ] Regicide (koop 1-4): wspólne bicie dwunastu figur
-       [ ] Gongor Whist (solo): talia za przeciwnika
-       [ ] Spades (4 os w parach, też 1-3)
-       [ ] Turnover Bridge (2 os): stałe atu, bez licytacji
-       [ ] 8 zamków (koop 1-3): lewowa kampania na wieczór
-       [ ] Conquian (2-3 os): remik, talia 40
-       [ ] Gin (2 os): remik
-       [ ] Kanasta (4 w parach, też 2-3; i odchudzona)
-       [ ] Mahjong karciany (2-4, też solo/koop): dwie talie
-       [ ] Remik z rynkiem (2-5 os): bez ślepego dobierania
-       [ ] Big Two (4 os, też 2-3): najprostsza wspinaczka
+       po || metryki z _spis.txt: osoby, talia, czas, tryby (K/S/C), mechaniki, okazje; Miary los·zasady·strategia, miód = 2×strategia - los - zasady
+       [v] Cuttle (2 os): karta to punkty albo działanie || 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 3·3·3 +0.
+       [ ] Duel 52 (2 os, też solo): bitwa na trzech torach, każda ranga ma moc || 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 3·4·3 -1.
+       [ ] Mgła (2 os, 26 kart) || 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2.
+       [v] Trzy rzędy (2-4 os): układy pokerowe w trzech rzędach || 2-4 os, 52k, szybka, K. POK ODK RYN. Okazje: NKD. Miary: 3·2·3 +1. Nowa (Open-Face Chinese Poker z rynkiem).
+       [v] Kasyno (2-4 os): budowanie, dokładka do Scopy || 2-4 os, 52k, szybka, K. ZBI. Okazje: 8KD. Miary: 3·3·3 +0.
+       [v] Skitgubbe (2-4 os): najpierw zbierasz rękę lewami, potem się jej pozbywasz || 2-4 os, 52k, szybka, K. LEW WSP. Okazje: 8NK. Miary: 3·2·3 +1.
+       [v] Area 52 (solo): obcy atakują, obrońcy oddają || 1 os, 52k, szybka, S. BIT. Okazje: S. Miary: 3·2·3 +1. Kolejność obcych do wyboru [P].
+       [v] Card Capture (solo): budowanie talii, zbijasz karty wroga || 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 3·2·3 +1.
+       [v] Cztery stosy (koop 2-4, solo): pasjans z zakrytymi rękami || 1-4 os, 52k, szybka, C S. PAS. Okazje: Ż8NKS. Miary: 3·1·3 +2. Nowa (w stronę The Game).
+       [ ] Gridcannon (solo): siatka 3x3, zabijasz 12 figur ostrzałem || 1 os, 54k, szybka, S. SIA. Okazje: S. Miary: 4·3·2 -3.
+       [v] Mahjong pasjans (solo, otwarty) || 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S. Miary: 2·1·3 +3.
+       [v] Pasjanse otwarte (solo): FreeCell, Bisley, Beleaguered Castle, Black Hole || 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6.
+       [v] Peasant's Revolt (solo, 60 min): chłopi szturmują Tower || 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0.
+       [v] Russian Bank / Crapette (2 os): pasjans na wyścigi || 2 os, 2×52k, średnia, K. PAS ODK. Okazje: D. Miary: 3·2·3 +1.
+       [v] Scoundrel (solo): loch || 1 os, 44k, szybka, S. MOC. Okazje: Ż8S. Miary: 3·1·3 +2. Z plecakiem [P].
+       [ ] Brydż na dwoje / Honeymoon Bridge (2 os): pięć odmian || 2 os, 52k, średnia, K. LEW LIC DZI DOB. Okazje: D. Miary: 3·3·4 +2.
+       [ ] Lonely Hearts (solo): kierki przeciw piramidzie kart || 1-2 os, 52k, średnia, S C* K*. LEW CEL SIA. Okazje: Ż8DS. Miary: 2·3·4 +3.
+       [ ] MiniBridge (4 os, też 1-3): brydż bez licytacji || 1-4 os, 52k, szybka, K S* C*. LEW DZI. Okazje: Ż8KDS. Miary: 3·3·3 +0.
+       [v] Open Whist / Open Bridge (1-4 os): lewowa bez ukrytych kart || 1-4 os, 52k, średnia, K S* C*. LEW ODK DZI. Okazje: Ż8DS. Miary: 1·2·4 +5.
+       [v] Półbrydż: rozszerzenia (dodatki do Półbrydża w aplikacji) || 1-4 os, 32k, średnia, K S* C*. LEW LIC. Okazje: 8KD. Miary: 2·3·4 +3.
+       [v] Regicide (koop 1-4): wspólne bicie dwunastu figur || 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3.
+       [ ] Gongor Whist (solo): talia za przeciwnika || 1 os, 32k, szybka, S. LEW ZAP DZI. Okazje: S. Miary: 3·3·3 +0.
+       [ ] Spades (4 os w parach, też 1-3) || 1-4 os, 52k, średnia, K S* C*. LEW ZAP. Okazje: ŻKS. Miary: 3·3·3 +0.
+       [ ] Turnover Bridge (2 os): stałe atu, bez licytacji || 1-2 os, 52k, szybka, K S*. LEW ODK. Okazje: 8DS. Miary: 2·2·3 +2.
+       [v] 8 zamków (koop 1-3): lewowa kampania na wieczór || 1-3 os, 52k, długa, S* C*. LEW CEL DZI MOC KAM. Okazje: Ż8S. Miary: 2·3·4 +3.
+       [v] Conquian (2-3 os): remik, talia 40 || 2-3 os, 40k, szybka, K. UKŁ DOB. Okazje: D. Miary: 3·2·3 +1.
+       [v] Gin (2 os): remik || 2 os, 52k, średnia, K. UKŁ DOB. Okazje: D. Miary: 2·2·3 +2.
+       [v] Kanasta (4 w parach, też 2-3; i odchudzona) || 2-4 os, 108k, średnia, K. UKŁ DOB RYN. Okazje: NK. Miary: 3·4·3 -1.
+       [v] Mahjong karciany (2-4, też solo/koop): dwie talie || 1-4 os, 2×52k, średnia, K S C. UKŁ DOB. Okazje: NKDS. Miary: 3·3·3 +0.
+       [v] Remik z rynkiem (2-5 os): bez ślepego dobierania || 2-5 os, 52-104k, średnia, K. UKŁ RYN. Okazje: 8NKD. Miary: 2·2·3 +2.
+       [v] Big Two (4 os, też 2-3): najprostsza wspinaczka || 2-4 os, 52k, szybka, K. WSP POK. Okazje: NK. Miary: 3·2·3 +1.
  6. Dalsze systemy licytacyjne w Czwartym (moduły w src/systemy; wybór po przeglądzie)
 Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grze, nie wcześniej.
