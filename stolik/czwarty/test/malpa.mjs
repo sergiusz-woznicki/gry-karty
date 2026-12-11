@@ -1,18 +1,13 @@
-// Klikanie na oślep, bez czekania: node test/malpa.mjs [kliknięć] [ziarno]. Stan ma zawsze być legalny, a gra ma się dać dokończyć.
-import { chromium } from 'playwright-core'; import assert from 'node:assert/strict'; import { pathToFileURL } from 'node:url'; import * as G from '../src/gra.js';
-const N = +process.argv[2] || 500, rnd = G.los(+process.argv[3] || 1), br = await chromium.launch({ channel: 'chrome' }), pg = await br.newPage({ viewport: { width: 800, height: 1180 } }), bledy = [];
-pg.on('pageerror', e => bledy.push((e.stack || e.message).slice(0, 700))); pg.on('console', m => m.type() === 'error' && bledy.push(m.text())); await pg.goto(pathToFileURL('dist/index.html').href);
-const sprawdz = async () => {
-  const t = await pg.evaluate(() => JSON.parse(JSON.stringify(czwarty.stan()))), d = G.rozdajacy(t.nr);
-  t.odzywki.forEach((o, i) => assert.ok(G.wolno(t.odzywki.slice(0, i), d, o), `odzywka ${o} po ${t.odzywki.slice(0, i)}`)); const l = G.stanLicytacji(t.odzywki, d);
-  if (t.zagrania.length) { assert.ok(l.koniec); t.zagrania.forEach((k, i) => { const s = G.stanGry(G.rozdaj(t.ziarno), l.rozgrywajacy, l.miano, t.zagrania.slice(0, i)); assert.ok(G.dozwolone(s.zostalo[s.tura], s.lewa).some(x => G.taSama(x, k)), 'zagranie ' + i); }); }
-  assert.ok(!/Coś poszło/.test(await pg.textContent('#panel'))); return t;
-};
-let roz = 0, zag = 0;
+// Klikanie na oślep, bez czekania, także w oknach: node test/malpa.mjs [kliknięć] [ziarno]. Stan ma zawsze być legalny, a gra ma się dać dokończyć.
+import { G, assert, otworz } from './wspolne.mjs';
+const N = +process.argv[2] || 500, rnd = G.los(+process.argv[3] || 1), g = await otworz({ skad: 'file', rodzaj: ['rober', 'chicago', 'pojedyncze'][(+process.argv[3] || 0) % 3] }), { pg, T } = g; let zag = 0, roz = 0, okien = new Set();
+const legalne = (o, d, z, ziarno) => { o.forEach((x, i) => assert.ok(G.wolno(o.slice(0, i), d, x), `odzywka ${x} po ${o.slice(0, i)}`)); const l = G.stanLicytacji(o, d); if (z.length) { assert.ok(l.koniec); z.forEach((k, i) => { const s = G.stanGry(G.rozdaj(ziarno), l.rozgrywajacy, l.miano, z.slice(0, i)); assert.ok(G.dozwolone(s.zostalo[s.tura], s.lewa).some(x => G.taSama(x, k)), 'zagranie ' + i); }); } };
+const sprawdz = async () => { const t = await T(); legalne(t.odzywki, t.dealer, t.zagrania, t.ziarno); if (t.odlozone) legalne(t.odlozone.odzywki, t.odlozone.dealer, t.odlozone.zagrania, t.odlozone.ziarno); assert.ok(!/Coś poszło/.test(await pg.textContent('#panel')), await pg.textContent('#panel')); return t; };
 for (let i = 0; i < N; i++) {
-  await pg.evaluate(x => { const o = document.querySelector('#okno'), b = [...(o.hidden ? document : o).querySelectorAll('button:not(:disabled)')].filter(b => !(b.dataset.a === 'zeruj') && !(/nastepne|powtorz|sam|menu/.test(b.dataset.a || '') && Math.random() < .8)); const c = b[Math.floor(x * b.length)]; if (c) { c.click(); if (Math.random() < .2) c.click(); } }, rnd());
-  if (rnd() < .6) await pg.waitForTimeout(rnd() * 200); if (i % 10 === 0) { const t = await sprawdz(); roz = Math.max(roz, t.wyniki.length); zag = Math.max(zag, t.zagrania.length); }
+  await pg.evaluate(([x, y, z]) => { const o = document.querySelector('#okno'), b = [...(o.hidden ? document : o).querySelectorAll('button:not(:disabled)')].filter(b => !/^(omow|do-pliku|omow-historie|kopiuj|gh-)/.test(b.dataset.a || '') && !(/^(graj|sam|wroc)$/.test(b.dataset.a || '') && y < .7)), c = b[Math.floor(x * b.length)]; if (c) { c.click(); if (z < .2 && c.isConnected) c.click(); } }, [rnd(), rnd(), rnd()]);
+  if (rnd() < .6) await pg.waitForTimeout(rnd() * 200); const co = await pg.evaluate(() => document.querySelector('#okno').dataset.co || (czwarty.przeglad() ? 'przeglad' : czwarty.stan().cw ? 'cwiczenie' : '')); okien.add(co); if (i % 8 === 0) { const t = await sprawdz(); zag = Math.max(zag, t.zagrania.length); roz = Math.max(roz, t.rozdania.length); }
 }
-// po wszystkim: daj botom dokończyć
-for (let i = 0; i < 80; i++) { const st = await pg.evaluate(() => { const q = s => document.querySelector(s); if (!q('#okno').hidden) { q('#okno [data-a=zamknij]').click(); return; } if (q('[data-a=nastepne]')) return 'koniec'; (q('[data-a=sam]') || q('[data-a=dalej]') || q('[data-b=P]:not(:disabled)'))?.click(); }); if (st) break; await pg.waitForTimeout(400); if (i === 79) throw new Error('gra nie doszła do końca: ' + await pg.textContent('body')); }
-await sprawdz(); assert.deepEqual(bledy, []); console.log('OK, rozdań', roz, 'najdłużej zagrań', zag); await br.close();
+for (let i = 0; ; i++) { // po wszystkim: gra daje się dokończyć
+  const st = await pg.evaluate(() => { const q = s => document.querySelector(s), k = s => { const e = q(s); if (e) e.click(); return !!e; }; if (!q('#okno').hidden) { k('#okno [data-a=zamknij]'); return; } if (q('#panel [data-a=analiza]')) return 'koniec'; k('#panel [data-a=wyjdz]') || k('[data-a=sam]') || k('#panel [data-a=dalej]') || k('[data-b=P]:not(:disabled)'); }); if (st) break; if (i > 120) throw new Error('gra nie doszła do końca: ' + await pg.textContent('body')); await pg.waitForTimeout(400);
+}
+await sprawdz(); console.log('OK, najdłużej zagrań', zag, 'rozdań w grze', roz, 'odwiedzone:', [...okien].join(' ')); await g.koniec();

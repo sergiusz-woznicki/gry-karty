@@ -47,3 +47,20 @@ for (let i = 1; i <= 40; i++) {
 }
 console.log('prawdziwe ręce zgodne z zakresami z licytacji:', (100 * zgodne.reduce((a, b) => a + b, 0) / zgodne.length).toFixed(0) + '%', '| próbki: najmniej', Math.min(...tp.map(x => x[0])), 'najdłużej', Math.max(...tp.map(x => x[1])).toFixed(0), 'ms');
 console.log('OK');
+// zapis robra i chicago
+{
+  const { stanZapisu } = await import('../src/zapis.js'), { REGULY } = await import('../src/reguly-pl.js');
+  const r = (o, strona, lew, kontra = 0) => ({ wysokosc: +o[0], miano: 'CDHSN'.indexOf(o[1]), kontra, strona, lew }), P = { pas: true };
+  let s = stanZapisu('rober', [r('2S', 0, 9), r('3N', 1, 9), r('2H', 0, 8), P, r('4S', 0, 9), r('4H', 0, 10)]); // 60+30 | oni 100 partia | 60 (od zera) | pas | wpadka bez 1 przed partią 50 | 120 partia
+  assert.deepEqual([s.suma, s.partie, s.koniec, s.pod, s.dealer, s.zal], [[60 + 30 + 60 + 120, 100 + 50], [1, 1], false, [0, 0], 2, [true, true]]);
+  s = stanZapisu('rober', [...[r('2S', 0, 9), r('3N', 1, 9), r('2H', 0, 8), P, r('4S', 0, 9), r('4H', 0, 10)], r('6S', 0, 12)]); assert.deepEqual([s.suma, s.koniec], [[270 + 180 + 750 + 500, 150], true]);
+  s = stanZapisu('rober', [r('4S', 0, 10), r('1N', 0, 7, 1), r('1C', 0, 7), r('1C', 0, 7)]); assert.deepEqual([s.suma, s.koniec], [[120 + 80 + 50 + 20 + 700, 0], true]); // 80 + 20 = druga partia
+  s = stanZapisu('rober', [r('4S', 0, 10), r('3H', 0, 7, 1)]); assert.deepEqual(s.suma, [120, 500]); // po partii, z kontrą, bez 2
+  s = stanZapisu('chicago', [r('2S', 0, 8), P, r('2S', 0, 8), r('3N', 1, 10), r('1N', 0, 7)]); // 60, (pasy: to samo rozdający), 60 -> 120 dograna 300; oni przed partią w 3.: 100+30+300; 40 + 100 częściówka
+  assert.deepEqual([s.suma, s.koniec, s.rozdan], [[60 + 60 + 300 + 40 + 100, 430], true, 4]);
+  assert.deepEqual([1, 2, 3].map(n => stanZapisu('chicago', Array(n).fill(r('1C', 0, 7))).zal), [[false, true], [true, false], [true, true]]); assert.equal(stanZapisu('chicago', [P]).dealer, 0); assert.equal(stanZapisu('rober', [P]).dealer, 1);
+  s = stanZapisu('pojedyncze', [r('4S', 0, 10), r('3N', 1, 8), P]); assert.deepEqual([s.suma, s.koniec, s.rozdan], [[420 + 50, 0], false, 3]);
+  assert.equal(G.zalozenia(4).join(), stanZapisu('pojedyncze', [P, P, P]).zal.join());
+  const src = SYSTEMY.sayc.reguly(); assert.deepEqual(src.filter(n => !REGULY.has(n)), [], 'reguły bez tłumaczenia'); assert.deepEqual([...REGULY.keys()].filter(n => !src.includes(n)), []); console.log('zapis robra i chicago, tłumaczenia reguł:', src.length);
+}
+console.log('WSZYSTKO OK');

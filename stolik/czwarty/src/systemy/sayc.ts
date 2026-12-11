@@ -4,6 +4,8 @@ import { getCallInterpretations, getHandAnalysis, _hand, _callHistory } from "..
 import { Bidder, Interpreter, setBidderLog } from "../../vendor/yarborough/src/engine/z3b/bidder";
 import { annotations } from "../../vendor/yarborough/src/engine/z3b/preconditions";
 import { SUITS } from "../../vendor/yarborough/src/engine/core/suit";
+import { StandardAmericanYellowCard } from "../../vendor/yarborough/src/engine/z3b/sayc";
+import { formatRuleName } from "../../vendor/yarborough/src/engine/categories";
 import { bidSuits, choose } from "../../vendor/yarborough/src/engine/leads";
 
 setBidderLog(() => {});
@@ -60,3 +62,6 @@ export function wist(rekaSHDC: string, calls: string[], dealer: string, zal: str
 export function analiza(reka: string, calls: string[], dealer: string, zal: string) {
   try { return getHandAnalysis(reka, calls.join(" "), dealer, zal); } catch { return null; }
 }
+
+/** Wszystkie reguły systemu, po angielsku (do sprawdzenia tłumaczeń). */
+export const reguly = () => [...new Set(StandardAmericanYellowCard.rules.map(r => formatRuleName(r.name)))];
