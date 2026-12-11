@@ -15,6 +15,7 @@
 //   szybki(s, L, los), kandydaci(s, L), ocena(s), horyzont, miesza(s), automat(s, los)   dla bota (bot.js); automat: ruch miejsca, które gra według reguł
 //   wyjasnij(s, ja) -> ['html', ...]                          okno „?”: co znaczy to, co teraz na ekranie (zadania, przyciski, pojęcia)
 //   zaznacz(s, karty) -> ruch | null                            zamiast tokenów: gracz zaznacza dowolne karty z ręki, gra składa z nich ruch (null: nie da się)
+//   sam(s): ruch gracza jest wymuszony i oczywisty (jedyny), gra go aplikacja
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
 //   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
 //   etykieta(s, r), tokeny(s, r) -> ['k37', ...], kolumny(s), opis(s, r) -> tekst do dziennika, zapisHTML(m)
@@ -84,7 +85,7 @@ export function stolik(G) {
     try {
       for (;;) {
         if (s.koniec) { if (!T.gotowe) { T.m2 = kopia(T.m); wynik = zamknij(G, T.m2, s); T.gotowe = true; const k = koniecMeczu(); if (k) zapiszWynik(k); } zapamietaj(); rysuj(); return; }
-        zapamietaj(); rysuj(); if (kto(G, s) === 0) return;
+        zapamietaj(); rysuj(); if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0]); continue; } return; }
         if ((s.pauza || 0) !== pauza) return; // np. lewa czeka na obejrzenie
         let r = G.automat ? G.automat(s, los((T.ziarno + T.ruchy.length * 7919) >>> 0)) : null;
         if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(T.ms); if (g !== gen) return; mysli = false; r = w.r; }
