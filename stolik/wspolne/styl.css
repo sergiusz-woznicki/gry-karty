@@ -116,3 +116,6 @@ header button[data-a=wyjasnij] { padding: 0 calc(10px * var(--u)); font-weight: 
 @media (max-width: 400px) { .ot .karta { font-size: calc(13px * var(--u)); } } .ot .karta span[class^=k] { padding-left: 0; padding-right: 0; } span.karta.pole { display: inline-grid; place-content: center; border: 2px solid var(--linia); border-radius: 6px; min-width: calc(40px * var(--u)); min-height: calc(44px * var(--u)); }
 .ot button, .ot button.karta.cel { padding: 0; min-width: 0; }
 .ot span.karta { min-height: calc(20px * var(--u)); line-height: 1; }
+/* Open Whist: ręka w kolumnach, każda kolumna w wierszu, wierzch z prawej */
+.ow { display: grid; gap: 1px; justify-content: center; } .ow > div { display: flex; gap: 1px; } .ow .karta { min-width: calc(30px * var(--u)); min-height: calc(28px * var(--u)); font-size: calc(15px * var(--u)); padding: 0 1px; display: grid; place-content: center; box-sizing: border-box; } .ow button.karta.cel { min-height: calc(34px * var(--u)); } .ow span.karta { border: 1px solid var(--linia); border-radius: 4px; opacity: .75; } .ow span.karta.wz { opacity: 1; border: 2px solid var(--tusz); }
+.karta.mala, button.cel.mala { min-width: calc(32px * var(--u)); min-height: calc(34px * var(--u)); font-size: calc(16px * var(--u)); padding: 0 1px; }
