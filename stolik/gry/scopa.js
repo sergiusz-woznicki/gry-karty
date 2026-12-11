@@ -39,6 +39,7 @@ const G = {
     return { info: [`talia ${s.talia.length}`, `stół: suma ${s.stol.reduce((a, k) => a + W(k), 0)}`], gracze: g, srodek: stol + (o ? `<div class="opis">${N[o.p]}: ${karta(o.k)}${o.z.length ? ` bierze ${karty(o.z)}${o.sc ? ' — <b>scopa!</b>' : ''}` : ' na stół'}</div>` : '') + (s.koniec && s.reszta && s.reszta.length ? `<div class="opis">resztę ze stołu (${karty(s.reszta)}) bierze ${N[s.ostatni]}</div>` : ''),
       reka: s.koniec ? '' : `<div class="karty">${s.rece[ja].slice().sort((a, b) => W(a) - W(b) || S(a) - S(b)).map(k => U.kz(k)).join('')}</div>`, pytanie: s.koniec ? '' : 'Zagraj kartę; jeśli bierzesz, zaznacz też karty ze stołu. Figury: J 8, Q 9, K 10.' };
   },
+  wyjasnij: () => ['Zagraną kartą bierzesz ze stołu kartę równą albo kilka o tej sumie (pojedyncza równa ma pierwszeństwo). Figury: J 8, Q 9, K 10.', 'Scopa: wyczyszczony stół, 1 punkt. Na koniec po punkcie za najwięcej kart, najwięcej karo, 7♦ (i primierę, jeśli włączona).'],
   karty: s => [...s.rece.flat(), ...s.stol, ...s.talia, ...s.zebrane.flat()], talia: T40,
 };
 export default G;

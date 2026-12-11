@@ -14,7 +14,7 @@ export function zmienMotyw() { const c = document.documentElement.classList.togg
 
 // Nagłówek każdej gry: to, co wspólne dla całego Stolika (powrót do spisu, jasny / ciemny), i Menu tej gry.
 const spis = () => location.protocol === 'file:' ? '../index.html' : '../';
-export const naglowek = (tytul, info = '') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${przelacznik()}<button class="menu" data-a="menu">Menu</button></span>`;
+export const naglowek = (tytul, info = '', dodatkowy = '') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${przelacznik()}${dodatkowy}<button class="menu" data-a="menu">Menu</button></span>`;
 
 // okna na cały ekran; stanOkien.nr: okno liczone z opóźnieniem nie może przykryć nowszego
 export const stanOkien = { nr: 0 };

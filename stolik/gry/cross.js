@@ -57,6 +57,7 @@ const G = {
     return { info, gracze: g, srodek: s.faza === 'gra' ? srodekLewy(s, U, s.n, ja) : s.n === 2 && s.etapGry === 2 && s.faza === 'wybor' ? `<div class="wynik">Faza 2: reszta talii. Bot ma: ${karty(s.rece[1 - ja].slice().sort((a, b) => b - a))}</div>` : '',
       reka: s.koniec ? U.tekst(s.zagrane[ja].slice(-13), { sila: k => G.silaKarty(s, k) }) : U.reka(s.rece[ja], { sila: k => G.silaKarty(s, k) }), pytanie: s.faza !== 'wybor' ? '' : s.n === 4 ? (s.para ? `Para już jest. Zaproponuj ${typ === 'atu' ? 'atu' : 'najstarszą rangę'}: zgoda, gdy powtórzysz cudzą.` : 'Zaproponuj atu albo najstarszą rangę. Kto powtórzy cudzą propozycję, gra z jej autorem.') : `Wybierz ${typ === 'atu' ? 'atu' : 'najstarszą rangę'}.` };
   },
+  wyjasnij: s => ['Jeden wybiera atu, drugi rangę, która staje się najstarsza: pod nią dalej w dół i w koło (przy ósemkach: 8 7 6 5 4 3 2 A K Q J 10 9).', ...(s.n === 2 ? ['Dwie fazy po 13 lew; wynik: lewy z fazy 2 × (lewy z fazy 1 + 1).'] : ['Kto powtórzy cudzą propozycję, gra w parze z jej autorem; pozostali dwaj uzgadniają drugą rzecz. Wynik pary: (lewy jednego + 1) × (lewy drugiego + 1).'])],
   karty: s => [...s.rece.flat(), ...s.zeszlo, ...s.druga], talia: T52,
 };
 export default G;

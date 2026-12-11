@@ -21,6 +21,7 @@ const G = {
   losuj(s, kto, los) { const d = kopia(s); d.wyb.forEach((k, p) => { if (k !== null && p !== kto) { d.tura = p; d.wyb[p] = G.szybki(d, d.rece[p], los); } }); d.tura = s.tura; return d; }, // ręce są jawne, cudzy wybór w tej kolejce nie: zgaduje go jak w szybkiej grze
   szybki(s, L, los) { if (s.faza === 'odzysk') return L.reduce((a, b) => R(b) > R(a) ? b : a); const n = wart(R(s.nagrody[0])) + s.pula.reduce((a, k) => a + wart(R(k)), 0), c = L.map(R).sort((a, b) => a - b), cel = Math.min(14, n + (los() < .5 ? 1 : 0) + Math.floor(los() * 3) - 1), x = c.find(r => r >= cel) ?? c[0]; return los() < .2 ? L[Math.floor(los() * L.length)] : L.find(k => R(k) === x); },
   etap: s => s.faza, bezDziennika: true, jednostka: 'punkty', jawna: true, testM: 200, bezPunktow: true,
+  wyjasnij: () => ['Wszyscy kładą kartę naraz; najwyższa bierze nagrodę (karo). Remis: nagroda przechodzi do następnej. As = 1, J 11, Q 12, K 13.'],
   widok(s, ja, U) {
     const N = G.nazwy(s), o = s.ost, g = {}; for (let p = 0; p < s.n; p++) g[p] = { info: `<b>${pkt(s.pkt[p])}</b>${p !== ja ? `<br>zostały: ${karty(s.rece[p].slice().sort((a, b) => wart(R(a)) - wart(R(b))))}` : ''}${s.faza === 'licytacja' && p !== ja && s.wyb[p] !== null ? '<br>już wybrał' : ''}` };
     const nag = s.nagrody[0], pula = s.pula.length ? ` + w puli ${karty(s.pula)}` : '';

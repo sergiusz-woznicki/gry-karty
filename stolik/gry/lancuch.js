@@ -33,6 +33,7 @@ const G = {
     const o = s.ost ? s.ost.map((x, p) => p === ja ? '' : `${N[p]} ${x.b ? 'buduje' : 'przerabia'} ${karta(x.k)}`).filter(Boolean).join('; ') : '';
     return { info: [`w talii ${s.talia.length}`], gracze: g, srodek: `${plan(ja)}${o ? `<div class="opis">ostatnio: ${o}</div>` : ''}`, reka: s.koniec ? '' : `<div class="karty">${s.rece[ja].slice().sort((a, b) => S(a) - S(b) || R(a) - R(b)).map(k => U.kz(k)).join('')}</div><div class="rzad">${U.cel('xb', 'Buduj')}${U.cel('xp', 'Przerób na monetę')}</div>`, pytanie: s.koniec ? '' : `Weź kartę: buduj albo przerób na monetę jej koloru. Karta n kosztuje n monet: ${kolor(1)} i ${kolor(0)} płaci się ${kolor(0)}, ${kolor(2)} ${kolor(1)}, ${kolor(3)} ${kolor(2)}; figura 4.` };
   },
+  wyjasnij: () => ['Bierzesz jedną kartę z ręki, resztę dostaje sąsiad. Kartę budujesz albo przerabiasz na monetę jej koloru.', 'Budowa: karta n kosztuje n monet poprzedniego koloru (♦ i ♣ płaci się ♣, ♥ ♦, ♠ ♥), as 1, figura 4. Monety same trafiają na budowę.', 'Po każdej rundzie produkcja ♣ ♦ ♥ ♠: każda ukończona karta daje monetę swojego koloru, plus 3 darmowe ♣.', 'Punkty: liczba na ukończonej karcie; figura: tyle, ile masz ukończonych kart jej koloru; każda moneta ♠ 1.'],
   karty: s => [...s.talia, ...s.rece.flat(), ...s.g.flatMap(g => [...g.gotowe, ...g.bud.map(x => x.k)])], talia: null,
 };
 delete G.talia; export default G;

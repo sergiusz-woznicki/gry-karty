@@ -13,6 +13,8 @@
 //   losuj(s, kto, los) -> s'                                    kopia s z ukrytymi kartami wylosowanymi z punktu widzenia gracza
 //   steruje(s, p) -> gracz decydujący za miejsce p              (dziadek); domyślnie p
 //   szybki(s, L, los), kandydaci(s, L), ocena(s), horyzont, miesza(s), automat(s, los)   dla bota (bot.js); automat: ruch miejsca, które gra według reguł
+//   wyjasnij(s, ja) -> ['html', ...]                          okno „?”: co znaczy to, co teraz na ekranie (zadania, przyciski, pojęcia)
+//   zaznacz(s, karty) -> ruch | null                            zamiast tokenów: gracz zaznacza dowolne karty z ręki, gra składa z nich ruch (null: nie da się)
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
 //   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
 //   etykieta(s, r), tokeny(s, r) -> ['k37', ...], kolumny(s), opis(s, r) -> tekst do dziennika, zapisHTML(m)
@@ -32,6 +34,8 @@ export const etykieta = (G, s, r) => G.etykieta ? G.etykieta(s, r) : String(r);
 // --- obraz stanu jako tekst: bez dostępu do ekranu, żeby test mógł sprawdzić, czy nie widać cudzych kart ---
 // ruchy podzielone na klikane w karty i pola (tokeny) oraz na przyciski; zaznaczone: dotknięte dotąd tokeny
 export function podziel(G, s, L, zazn) {
+  if (G.zaznacz) { // gry, w których zaznacza się dowolne karty z ręki (wspinaczkowe): ruch składa G.zaznacz z zaznaczonych kart
+    const przyciski = L.filter(r => typeof r !== 'object'), m = zazn.length ? G.zaznacz(s, zazn.map(t => +t.slice(1))) : null; return { przyciski, pasuje: [], mozna: new Set(L.length ? s.rece[s.tura].map(k => 'k' + k) : []), gotowy: m ? { r: m } : null }; }
   const zTokenem = [], przyciski = []; for (const r of L) { const t = tokeny(G, s, r); t ? zTokenem.push({ r, t }) : przyciski.push(r); }
   const zawiera = t => { const a = t.slice(); for (const z of zazn) { const i = a.indexOf(z); if (i < 0) return null; a.splice(i, 1); } return a; };
   const pasuje = zTokenem.map(x => ({ ...x, reszta: zawiera(x.t) })).filter(x => x.reszta), mozna = new Set(pasuje.flatMap(x => x.reszta)), gotowy = pasuje.find(x => !x.reszta.length);
@@ -110,7 +114,7 @@ export function stolik(G) {
   const tytul = () => G.tytul ? G.tytul(mecz(), s) : `Rozdanie ${T.m.nr + 1}`;
   function rysuj() {
     const o = obraz(G, s, T.m, 0, { zazn, podp, mysli }), b = document.body; b.className = `gra-${G.id} graczy-${T.m.n}${s.koniec ? ' koniec' : ''}`;
-    $('gora').innerHTML = naglowek(tytul(), o.gora);
+    $('gora').innerHTML = naglowek(tytul(), o.gora, '<button class="menu" data-a="wyjasnij" aria-label="Wyjaśnij">?</button>');
     for (const id of ['N', 'N2', 'W', 'E']) { $(id).innerHTML = o.gracze[id] || ''; $(id).hidden = o.gracze[id] === undefined; }
     $('S').innerHTML = o.reka; $('srodek').innerHTML = (s.koniec ? koncowka() : '') + o.srodek; $('srodek').hidden = !$('srodek').innerHTML;
     let h = blad ? `<div class="info"><b>Coś poszło nie tak:</b> ${esc(blad)} <button data-a="ponow">Spróbuj jeszcze raz</button></div>` : ''; const stoi = !s.koniec && kto(G, s) !== 0 && (s.pauza || 0) !== pauza && !mysli;
@@ -131,9 +135,17 @@ export function stolik(G) {
     nowa() { okno('nowa', `<h2>${G.nazwa}: nowa gra</h2>${T.ruchy.length || T.m.nr ? '<p>Trwająca gra przepadnie.</p>' : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(T.o[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Graj', 1)}</div>`); },
     zapis() { const m = mecz(), N = nazwy(G, m); okno('zapis', `<h2>Zapis</h2>${G.zapisHTML ? G.zapisHTML(m) : `<table><tr><th></th>${N.map(x => `<th>${x}</th>`).join('')}</tr>${m.historia.map((p, i) => `<tr><td>${i + 1}.</td>${p.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}<tr><th>razem</th>${m.punkty.map(x => `<th>${x}</th>`).join('')}</tr></table>`}`); },
     zasady() { okno('zasady', `<h2>Zasady</h2><p><b>W aplikacji:</b> ${G.wersja}</p><div class="zasady">${esc($('zasady').textContent)}</div>`); },
+    // „?”: objaśnienie bieżącej sytuacji, a gdy to nie wystarczy, pytanie do Claude'a (Claude Code z tym repozytorium: czyta zasady i kod gry)
+    wyjasnij() { const o = obraz(G, s, T.m, 0, { mysli }), lista = G.wyjasnij ? G.wyjasnij(s, 0, T.m) : [], przyc = o.gram ? o.d.przyciski.map(r => etykieta(G, s, r)) : [];
+      okno('wyjasnij', `<h2>Co tu się dzieje</h2>${o.w.pytanie ? `<p>${o.w.pytanie}</p>` : ''}${lista.length ? `<ul>${lista.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${przyc.length ? `<p>Możesz teraz: ${przyc.join(', ')}.</p>` : ''}<p><b>W aplikacji:</b> ${G.wersja}</p><div class="rzad lewo">${prz('zasady', 'Pełne zasady')}</div>
+        <h2>Zapytaj Claude'a</h2><p>Otworzy Claude Code z tym repozytorium: Claude przeczyta zasady i kod gry i zobaczy opis tej sytuacji.</p><textarea id="pytanie" rows="3" placeholder="np. co znaczy to zadanie?"></textarea><div class="rzad lewo"><a id="doClaude" class="przycisk" target="_blank" rel="noopener" href="${esc(linkClaude(''))}">Zapytaj Claude'a</a>${prz('kopiujPytanie', 'Kopiuj')}</div><p id="kopia"></p>`); },
     wyniki() { const a = czytaj(WYN, []), w = a.filter(x => x.w === true).length, r = a.filter(x => x.w === null).length; okno('wyniki', `<h2>Wyniki</h2>${a.length ? `<p>Skończonych gier ${a.length}, wygranych <b>${w}</b>${r ? `, remisów ${r}` : ''}.</p><table>${a.slice().reverse().slice(0, 60).map(x => `<tr><td>${+x.d.slice(6, 8)}.${x.d.slice(4, 6)} ${x.d.slice(9, 11)}:${x.d.slice(11, 13)}</td><td>${x.t}</td></tr>`).join('')}</table>` : '<p>Jeszcze nic: skończone gry zapisują się same.</p>'}`); },
   };
-  const A = { ...okna, zamknij() { zamknijOkno(); rysuj(); }, motyw() { zmienMotyw(); rysuj(); }, podpowiedz, cofnij, nastepne, ponow: () => dalej(), dalej() { pauza = s.pauza || 0; dalej(); }, odznacz() { zazn = []; rysuj(); },
+  const opisSytuacji = () => { const t = x => ($(x) ? $(x).innerText : '').replace(/\s*\n\s*/g, ' ').trim(); return [`Gra: ${G.nazwa} (zasady: gry/${G.plik}, kod: stolik/gry/${G.id}.js, wspólny stół: stolik/wspolne/). Ustawienia: ${wartosci() || 'domyślne'}. Wersja aplikacji ${window.WERSJA}.`, `Ekran:\n${t('gora')}\n${[...['N', 'N2', 'W', 'E']].map(t).filter(Boolean).join('\n')}\n${t('srodek')}\n${t('S')}\n${t('panel')}`].join('\n\n'); };
+  const promptClaude = q => `Gram w aplikacji Stolik. ${opisSytuacji()}\n\nPytanie: ${q || '(wpiszę w rozmowie)'}\n\nOdpowiedz krótko po polsku, prostym językiem. Przeczytaj zasady i kod gry, jeśli trzeba. Niczego nie zmieniaj w repozytorium; jeśli to wygląda na błąd aplikacji, opisz go.`;
+  const linkClaude = q => `https://claude.ai/code?prompt=${encodeURIComponent(promptClaude(q))}&repositories=${encodeURIComponent('sergiusz-woznicki/gry-karty')}`;
+  document.addEventListener('input', e => { if (e.target.id === 'pytanie' && $('doClaude')) $('doClaude').href = linkClaude(e.target.value); });
+  const A = { ...okna, kopiujPytanie() { const t = promptClaude($('pytanie') ? $('pytanie').value : ''); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('kopia').textContent = 'Skopiowane: wklej w rozmowie z Claude’em.'; }, () => { $('kopia').textContent = 'Nie udało się skopiować.'; }); }, zamknij() { zamknijOkno(); rysuj(); }, motyw() { zmienMotyw(); rysuj(); }, podpowiedz, cofnij, nastepne, ponow: () => dalej(), dalej() { pauza = s.pauza || 0; dalej(); }, odznacz() { zazn = []; rysuj(); },
     potwierdz() { const d = podziel(G, s, G.ruchy(s), zazn); if (d.gotowy) mojRuch(d.gotowy.r); },
     graj() { const o = { ...T.o }; for (const e of document.querySelectorAll('[data-op]')) { const l = G.opcje.find(x => x.id === e.dataset.op).lista; o[e.dataset.op] = l[e.selectedIndex][0]; } zamknijOkno(); nowa(o); dalej(); } };
   document.addEventListener('click', e => {

@@ -79,6 +79,7 @@ Kolejność:
     c) układowe i pozostałe (każda własny ekran i bot): 
     Machiavelli (+ wersja z lewami), Haggis, Tichu, 
     Rozkaz, Front, Scopone, Kamienice, Patroni, Sąsiedzi, Łańcuch, GOPS, Zaciąg, Pogranicze. 
+    ZROBIONE z c): GOPS, Scopa i Scopone, Front, Łańcuch, Machiavelli; w toku: Haggis (Node OK, przeglądarka jeszcze nie). Dalej: Tichu, Rozkaz, Kamienice, Patroni, Sąsiedzi, Zaciąg, Pogranicze, Machiavelli z lewami.
     reszta - nie.
     d) jednak cala reszta :)
  6. Dalsze systemy licytacyjne w Czwartym (moduły w src/systemy; wybór po przeglądzie)

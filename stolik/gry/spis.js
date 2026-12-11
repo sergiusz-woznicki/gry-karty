@@ -4,5 +4,5 @@ export const SPIS = [
   { grupa: 'Lewowe', gry: ['polbrydz', 'slim', 'ninety', 'german', 'schnapsen', 'ohhell', 'kierki', 'trzy58', 'skat', 'oficer', 'piecset', 'tysiac', 'crew', 'cross'] },
   { grupa: 'W pojedynkę', gry: ['emissary', 'optrita'] },
   { grupa: 'Inne', gry: ['scopa', 'front', 'lancuch', 'gops'] },
-  { grupa: 'Układanie', gry: ['machiavelli'] },
+  { grupa: 'Układanie', gry: ['machiavelli', 'haggis'] },
 ];

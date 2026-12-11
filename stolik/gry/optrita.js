@@ -43,6 +43,7 @@ const G = {
     const o = s.ost; return { info: [s.atu === null ? 'wybór atu' : `atu <b>${kolor(s.atu)}</b> (dla siatki)`, `ty <b>${s.ja}</b>`, `siatka <b>${s.siatka}</b>`], gracze: {}, srodek: h + `<div class="opis">${o ? `ostatnio ${karta(o.k)} na ${karta(o.x)}: <b>${o.w ? 'twoja' : 'siatki'}</b>; ` : ''}w talii ${s.talia.length}</div>`,
       reka: U.reka(s.reka), pytanie: s.faza === 'atu' ? 'Którą kartę odkładasz? Jej kolor będzie atu siatki.' : s.faza === 'zabierz' ? 'W linii nie ma twojego koloru ani atu: wybierz kartę, którą zabierasz.' : s.koniec ? '' : 'Wybierz kartę i strzałkę (linię).' };
   },
+  wyjasnij: () => ['Wybierz kartę i strzałkę: atakujesz linię od tego brzegu. Odkrywasz karty po kolei; pierwsza w twoim kolorze zatrzymuje atak, wyższa bierze.', 'Brak twojego koloru w linii: jeśli jest atu siatki, przegrywasz z najniższym atu; jeśli nie, wygrywasz i sam wybierasz kartę.', 'Atakować można tylko pełną linię (bez dziur).'],
   karty: s => [...s.reka, ...s.talia, ...s.out, ...s.g.filter(Boolean).map(x => x.k), ...(s.atuK === null ? [] : [s.atuK]), ...(s.wyb ? [s.wyb.k] : [])], talia: T48,
 };
 const POZ_W = () => 1;

@@ -36,6 +36,7 @@ const G = {
     const c = s.c, opis = ['każda lewa ' + c.lewa, 'każdy kier ' + c.kier, 'dama ' + c.dama, 'król albo walet ' + c.pan, 'K♥ ' + c.krol, `siódma i ostatnia lewa po ${c.lewa7}`, `lewa ${c.lewa}, kier ${c.kier}, dama ${c.dama}, pan ${c.pan}, K♥ ${c.krol}, siódma i ostatnia ${c.lewa7}`][s.rozd];
     return { info: [s.rozd < 7 ? `kary: ${opis}` : atu ? '' : `atu <b>${kolor(s.atu)}</b>, lewa +${c.plus}`, atu ? '' : `lewa ${Math.min(s.lew, s.nrLewy + 1)} z ${s.lew}`].filter(Boolean), gracze: g, srodek: atu ? '<div class="wynik">Widzisz pierwsze karty. Wybierz atu, reszta przyjdzie potem.</div>' : srodekLewy(s, U, n, ja), reka: U.reka(atu ? s.rece[ja].slice(0, s.widac) : s.rece[ja]), pytanie: atu ? 'Jakie atu?' : s.rozd < 7 ? 'Nie bierz tego, co boli.' : 'Bierz lewy.' };
   },
+  wyjasnij: s => ['Rozdania 1-7 na minus: bez lew, bez kierów, bez dam, bez panów (K i J), bez króla kier, bez siódmej i ostatniej lewy, rozbójnik (wszystko naraz). Rozdania 8-11: z atu, każda lewa na plus.', 'W rozdaniach bez kierów, bez króla kier i rozbójniku nie wolno wychodzić w kiery, dopóki masz inny kolor.'],
   karty: s => [...s.rece.flat(), ...s.zeszlo, ...s.reszta], talia: s => talia().filter(k => s.rece.length !== 3 || k !== K(0, 2)),
 };
 export default G;

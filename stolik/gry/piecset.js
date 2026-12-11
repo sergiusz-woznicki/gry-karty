@@ -61,6 +61,7 @@ const G = {
     const odl = s.odl.length && ja === s.gracz ? `<div class="opis">odłożone: ${karty(s.odl)}</div>` : ''; return { info: lic || s.pasy ? ['licytacja'] : [`kontrakt <b>${nazwaK(s.kontrakt)}</b>`, ...(gra && !misera(s) ? [`lewy rozgrywającego <b>${lewR(s)}</b> z ${s.K}`] : [])], gracze: g, srodek: (gra ? srodekLewy(s, U, s.n, ja) : '') + odl,
       reka: s.koniec ? U.tekst(s.rece[ja].concat(s.zagrane[ja]), pokaz) : U.reka(s.rece[ja], pokaz), pytanie: lic ? `Ile lew weźmie${s.n === 4 ? 'cie' : 'sz'} i w jakim atu? Pas jest ostateczny.` : s.faza === 'odklada' ? `Masz już talon. Odłóż jeszcze ${3 - s.odl.length}.` : misera(s) ? (zNim(s, ja) ? 'Nie weź żadnej lewy.' : 'Rozgrywający ma wziąć lewę.') : '' };
   },
+  wyjasnij: s => ['Licytujesz liczbę lew (6-10) i atu. Pas jest ostateczny. Rozgrywający bierze talon i odkłada 3 karty.', 'Atu od góry: joker, walet atu, walet drugiego koloru tej samej barwy (przy ♥ walet ♦), potem A K Q 10…', ...(s.lekka ? [] : ['Misera: nie weźmiesz żadnej lewy, grasz sam (partner pauzuje). Otwarta misera: to samo z kartami na stole po pierwszej lewie.']), 'Joker w BA: najwyższa karta; wychodząc nim, nazywasz kolor.'],
   karty: s => [...s.rece.flat(), ...s.zeszlo, ...s.talon, ...s.odl], talia: s => s.n === 4 ? T43 : T33,
 };
 export default G;
