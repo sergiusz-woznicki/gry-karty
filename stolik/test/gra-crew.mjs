@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict'; import G, { MISJE, pkt, rodzaj, stan, stanKolejnosci } from '../gry/crew.js'; import { K } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const [C, D, H, P] = [0, 1, 2, 3], J = c => K(c, 11), nowe = (osob, misje, poziom, z = 1) => { const m = nowyMecz(G, { osob, misje }, 1); if (poziom) m.poziom = poziom; return G.rozdaj(m, los(z)); };
+for (const n of ['3', '4', '5']) for (let c = 2; c < 10; c++) for (let z = 0; z < 20; z++) { const s = nowe(n, 'c9', c, z); assert.equal(s.zad.reduce((a, x) => a + pkt(x, +n), 0), c); assert.ok(s.rece[s.dow].includes(J(P)) && s.tura === s.dow); }
+for (let i = 1; i <= 14; i++) { const s = nowe('4', 'm', i); assert.equal(s.zad.filter(z => z.t === 'k').length, MISJE[i][0]); } assert.equal(nowe('3', 'c5').ileLew, 13); assert.equal(nowe('5', 'c5').ileLew, 8);
+// rakiety to atu, walet pik najwyższy; meldunek
+assert.equal(G.kolorKarty(null, J(H)), 4); assert.ok(G.silaKarty(null, J(P)) > G.silaKarty(null, J(H))); const r = [K(H, 9), K(H, 2), K(C, 5), K(D, 3), K(D, 4), K(D, 6), J(C)]; assert.deepEqual(r.map(k => rodzaj(r, k)), ['najwyższa', 'najniższa', 'jedyna', 'najniższa', null, 'najwyższa', null]);
+// zadania na gotowych układach lew
+const s0 = (wt, wc, tk, o = {}) => { const s = nowe('4', 'c5'); Object.assign(s, { wt, wc, tk: {}, kiedy: {}, lz: [0, 1, 2, 3].map(() => [0, 0, 0, 0, 0]), lewy: [0, 1, 2, 3].map(p => wt.filter(x => x === p).length) }); for (const [k, p, i] of tk) { s.tk[k] = p; s.kiedy[k] = i || 1; s.lz[p][(k & 15) === 11 ? 4 : k >> 4]++; } return Object.assign(s, o); }, z = (t, c, p = 0) => ({ t, c, p });
+let s = s0([0, 1], [K(H, 7), K(C, 9)], [[K(H, 7), 0], [K(H, 5), 0], [K(C, 9), 1], [K(C, 1), 1], [K(D, 4), 1]]); assert.deepEqual([z('7', H), z('7', C), z('5', H), z('A', C), z('9', C, 1), z('2', H), z('10', H), z('10', D), z('3', 0), z('3', 2), z('6', H)].map(x => stan(s, x)), [1, 0, 1, -1, 1, 0, -1, 0, 1, -1, 0]);
+assert.equal(stan(s, z('K', 0, 0)), 0); const kon = s0([0, 1, 1, 2, 2, 2, 3, 3, 3, 3], Array(10).fill(K(H, 9)), [[J(C), 0], [J(D), 0]]); assert.deepEqual([z('K', 0), z('K', 1, 1), z('K', 2), z('K', 3, 3), z('K', 3, 2), z('X', 0), z('J', 2), z('J', 0, 1), z('3', 1, 3), z('3', 3, 3), z('8', C, 0)].map(x => stan(kon, x)), [1, 1, 1, 1, -1, -1, 1, 1, 1, 1, 1]);
+// para: tyle samo w obu kolorach
+assert.equal(stan(s0(Array(10).fill(0), Array(10).fill(K(H, 9)), [[K(C, 2), 0], [K(D, 2), 0]]), z('Q', C)), 1); assert.equal(stan(s0(Array(10).fill(0), Array(10).fill(K(H, 9)), []), z('Q', C)), -1);
+// kolejność: a przed b; ta sama lewa nie wystarcza; ostatnie na końcu
+const kol = (war, zad, tk) => stanKolejnosci(s0([0], [K(H, 9)], tk, { war, zad: zad.map(k => ({ t: 'k', k, p: 0 })) })), [a, b, c] = [K(H, 5), K(C, 5), K(D, 5)];
+assert.deepEqual([kol('ab', [a, b], [[a, 0, 1]]), kol('ab', [a, b], [[b, 0, 1]]), kol('ab', [a, b], [[a, 0, 1], [b, 0, 1]]), kol('ab', [a, b], []), kol('pierwsze', [a, b, c], [[c, 0, 1]]), kol('ostatnie', [a, b, c], [[a, 0, 1], [b, 0, 2], [c, 0, 3]]), kol('ostatnie', [a, b, c], [[a, 0, 1], [c, 0, 3]])], [1, -1, -1, 0, -1, 1, -1]);
+// pas: gdy zadań mniej niż graczy, ale po jednej kolejce wszystkie rozdane
+s = nowe('4', 'm', 2); assert.deepEqual(G.ruchy(s), ['Z0', 'Z1', 'pas']); G.graj(s, 'pas'); G.graj(s, 'pas'); assert.deepEqual(G.ruchy(s), ['Z0', 'Z1']); G.graj(s, 'Z1'); assert.deepEqual(G.ruchy(s), ['Z0']); G.graj(s, 'Z0'); assert.equal(s.faza, 'meldunki'); assert.equal(s.tura, s.dow);
+assert.equal(stanKolejnosci(nowe('4', 'm', 13)), 1); assert.equal(stanKolejnosci(nowe('4', 'm', 9)), 1);

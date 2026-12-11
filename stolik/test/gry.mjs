@@ -22,7 +22,7 @@ for (const g of SPIS.flatMap(x => x.gry)) {
     assert.equal(JSON.stringify(odtworz(G, m, z, JSON.parse(JSON.stringify(ruchy)))), JSON.stringify(s), 'odtworzenie z zapisu'); assert.ok(G.ruchy(s) !== undefined);
     const w = G.wynik(s); assert.ok(w.punkty.length === m.n && w.punkty.every(Number.isFinite), JSON.stringify(w)); ruchow += n; maks = Math.max(maks, n); rozdan++;
     if (i < 2) { // cały mecz się kończy
-      let k = null, q = 0; zamknij(G, m, s); while (!(k = G.koniecMeczu(m))) { const t = G.rozdaj(m, los(z + ++q)); let c = 0; while (!t.koniec) { const a = G.automat && G.automat(t, rnd), L = G.ruchy(t); G.graj(t, a ?? (G.szybki ? G.szybki(t, L, rnd) : L[Math.floor(rnd() * L.length)])); assert.ok(c++ < 5000); } zamknij(G, m, t); m = JSON.parse(JSON.stringify(m)); assert.ok(q < 400, 'mecz się nie kończy'); } assert.ok(k.tekst); if (G.zapisHTML) assert.ok(G.zapisHTML(m)); meczy++;
+      let k = null, q = 0; zamknij(G, m, s); while (!(k = G.koniecMeczu(m)) && !(G.bezKonca && q > 60)) { const t = G.rozdaj(m, los(z + ++q)); let c = 0; while (!t.koniec) { const a = G.automat && G.automat(t, rnd), L = G.ruchy(t); G.graj(t, a ?? (G.szybki ? G.szybki(t, L, rnd) : L[Math.floor(rnd() * L.length)])); assert.ok(c++ < 5000); } zamknij(G, m, t); m = JSON.parse(JSON.stringify(m)); assert.ok(q < 400, 'mecz się nie kończy'); } assert.ok(G.bezKonca || k.tekst); if (G.zapisHTML) assert.ok(G.zapisHTML(m)); meczy++;
     }
   }
   // siła: bot na jednym miejscu, reszta losowo, kontra to samo rozdanie z graczem losowym na tym miejscu
