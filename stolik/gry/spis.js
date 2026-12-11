@@ -1,6 +1,7 @@
-// Kolejność na stronie głównej. Gra = nazwa pliku w gry/ (bez .js); gotowa: osobny projekt z własną budową.
+// Gry Stolika. Pierwsza grupa (Brydż) stoi na górze strony głównej; resztę build.mjs układa w rodziny z info/_spis.txt (wpis po pliku zasad i nazwie).
+// Gra = nazwa pliku w gry/ (bez .js); gotowa: osobny projekt z własną budową. dane: wiersz jak w _spis.txt, gdy gry tam nie ma.
 export const SPIS = [
-  { grupa: 'Brydż', gry: [{ gotowa: true, id: 'czwarty', nazwa: 'Czwarty', krotko: 'Prawdziwy brydż: ty i trzy boty, licytacja, rober, chicago, porównawczy, analiza' }, 'automa'] },
+  { grupa: 'Brydż', gry: [{ gotowa: true, id: 'czwarty', nazwa: 'Czwarty', krotko: 'Prawdziwy brydż: ty i trzy boty, licytacja, rober, chicago, porównawczy, analiza', dane: '1 os, 52k, długa, K. LEW LIC.' }, 'automa'] },
   { grupa: 'Lewowe', gry: ['polbrydz', 'slim', 'ninety', 'german', 'schnapsen', 'ohhell', 'kierki', 'trzy58', 'skat', 'oficer', 'piecset', 'tysiac', 'crew', 'cross'] },
   { grupa: 'W pojedynkę', gry: ['emissary', 'optrita'] },
   { grupa: 'Inne', gry: ['scopa', 'front', 'lancuch', 'gops', 'rozkaz', 'kamienice', 'patroni', 'sasiedzi', 'zaciag', 'pogranicze'] },

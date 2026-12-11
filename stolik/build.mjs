@@ -1,15 +1,22 @@
 // node build.mjs [id...]  -> dist/<id>/index.html (każda gra jeden plik), dist/index.html (spis), dist/sw.js
 import { build } from 'esbuild'; import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'; import { SPIS } from './gry/spis.js';
 const tylko = process.argv.slice(2), wersja = new Date().toLocaleString('sv').slice(0, 16), bez = s => s.replaceAll('</script', '<\\/script'), styl = readFileSync('wspolne/styl.css', 'utf8'), wzor = readFileSync('wspolne/gra.html', 'utf8'); let lista = '';
-for (const { grupa, gry } of SPIS) {
-  lista += `<h2>${grupa}</h2>\n`;
-  for (const g of gry) {
-    if (g.gotowa) { lista += `<a href="${g.id}/"><b>${g.nazwa}</b><br>${g.krotko}</a>\n`; continue; }
-    const G = (await import(`./gry/${g}.js`)).default; lista += `<a href="${G.id}/"><b>${G.nazwa}</b><br>${G.krotko}</a>\n`; if (tylko.length && !tylko.includes(g)) continue;
-    const kod = (await build({ stdin: { contents: `import { stolik } from './wspolne/stol.js'; import G from './gry/${g}.js'; stolik(G);`, resolveDir: '.' }, bundle: true, write: false, format: 'iife', target: 'es2022', minify: !process.env.JAWNY, logLevel: 'error', legalComments: 'none' })).outputFiles[0].text;
-    const html = wzor.replace('/*NAZWA*/', G.nazwa).replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*ZASADY*/', () => bez(readFileSync(`../gry/${G.plik}`, 'utf8'))).replace('/*APP*/', () => bez(kod));
-    mkdirSync(`dist/${G.id}`, { recursive: true }); writeFileSync(`dist/${G.id}/index.html`, html);
-  }
+// spis z info/_spis.txt: rodziny (B..N) i dane gier (osoby, czas, tryby, mechaniki, miary); Brydż (pierwsza grupa w gry/spis.js) zostaje na górze
+const SEK = [], WPISY = []; { let sek = null; for (const w of readFileSync('../info/_spis.txt', 'utf8').split(/\r?\n/)) { let m = w.match(/^([B-N])\. (.+?)(?: \((.+)\))?$/); if (m) { sek = { lit: m[1], nazwa: m[2][0] + m[2].slice(1).toLowerCase(), opis: m[3] || '' }; SEK.push(sek); continue; } m = w.match(/^\s*\* (.+?) \[([^\]]+)\]: (.+)$/); if (m && sek) WPISY.push({ nazwa: m[1], plik: m[2], sek: sek.lit, dane: m[3] }); } }
+const CZAS = { szybka: '◔', średnia: '◑', długa: '●' }, norm = x => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+function dane(t) { const m = (t || '').match(/^(.+?) os(?: \(.+?\))?, (.+?), (szybka|średnia|długa), ([^.]+)\.(?: ([A-ZĄĆĘŁŃÓŚŹŻ ]+)\.)?(?: Okazje: (\S+)\.)?(?: Miary: ([\d·]+) ([+−-]?\d+))?/); if (!m) return null; return { os: m[1], talia: m[2], czas: CZAS[m[3]], tryby: m[4].trim(), mech: (m[5] || '').trim(), miary: m[7] ? `${m[7]} ${m[8]}` : '' }; }
+const osoby = t => { const z = new Set(); for (const c of t.split(/,\s*/)) { const [a, b] = c.split('-').map(Number); for (let i = a; i <= (b || a); i++) z.add(i); } return [...z].join(' '); };
+const karta = (id, nazwa, krotko, d) => `<a href="${id}/"${d ? ` data-czas="${d.czas}" data-tryby="${d.tryby.replace(/\*/g, '')}" data-mech="${d.mech}" data-os="${osoby(d.os)}"` : ''}><span class="nz"><b>${nazwa}</b><br>${krotko}</span>${d ? `<span class="dane"><span class="cz" title="czas">${d.czas}</span> ${d.os} os · <b>${d.tryby}</b><br>${d.mech.split(' ').filter(x => x).map(x => `<span class="tag">${x}</span>`).join(' ')}${d.miary ? ` <span class="mi" title="los · zasady · strategia, miód">${d.miary}</span>` : ''}</span>` : ''}</a>\n`;
+const grupy = new Map([['brydz', { nazwa: SPIS[0].grupa, opis: '', gry: [] }], ...SEK.map(x => [x.lit, { nazwa: x.nazwa, opis: x.opis, gry: [] }]), ['inne', { nazwa: 'Inne', opis: '', gry: [] }]]);
+for (const [i, { gry }] of SPIS.entries()) for (const g of gry) {
+  if (g.gotowa) { grupy.get('brydz').gry.push([0, karta(g.id, g.nazwa, g.krotko, dane(g.dane))]); continue; }
+  const G = (await import(`./gry/${g}.js`)).default, plik = G.plik.split('/').pop().replace('.txt', ''), kand = WPISY.filter(w => w.plik === plik), w = kand.find(x => norm(x.nazwa) === norm(G.nazwa)) || kand.find(x => norm(x.nazwa).startsWith(norm(G.nazwa)) || norm(G.nazwa).startsWith(norm(x.nazwa))) || kand[0];
+  grupy.get(i === 0 ? 'brydz' : w ? w.sek : 'inne').gry.push([w ? WPISY.indexOf(w) : 1e3, karta(G.id, G.nazwa, G.krotko, dane(w ? w.dane : G.dane))]);
+  if (tylko.length && !tylko.includes(g)) continue;
+  const kod = (await build({ stdin: { contents: `import { stolik } from './wspolne/stol.js'; import G from './gry/${g}.js'; stolik(G);`, resolveDir: '.' }, bundle: true, write: false, format: 'iife', target: 'es2022', minify: !process.env.JAWNY, logLevel: 'error', legalComments: 'none' })).outputFiles[0].text;
+  const html = wzor.replace('/*NAZWA*/', G.nazwa).replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*ZASADY*/', () => bez(readFileSync(`../gry/${G.plik}`, 'utf8'))).replace('/*APP*/', () => bez(kod));
+  mkdirSync(`dist/${G.id}`, { recursive: true }); writeFileSync(`dist/${G.id}/index.html`, html);
 }
+for (const g of grupy.values()) if (g.gry.length) lista += `<section><h2>${g.nazwa}${g.opis ? ` <small>${g.opis}</small>` : ''}</h2>\n${g.gry.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('')}</section>\n`;
 const strona = (await build({ entryPoints: ['wspolne/strona.js'], bundle: true, write: false, format: 'iife', target: 'es2022', minify: true, logLevel: 'error' })).outputFiles[0].text;
 writeFileSync('dist/index.html', readFileSync('index.html', 'utf8').replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*APP*/', () => bez(strona)).replace('<!--GRY-->', () => lista)); copyFileSync('sw.js', 'dist/sw.js'); console.log('dist: spis i gry', tylko.join(' '));

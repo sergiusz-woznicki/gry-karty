@@ -1,0 +1,7 @@
+// Strona główna z dist/: zrzuty 1000 i 390 px, nic nie wystaje w bok, filtry działają. node test/glowna.mjs katalog
+import { chromium } from 'playwright-core'; import http from 'node:http'; import { readFileSync, existsSync } from 'node:fs';
+const D = 'C:/serg/data/gry-karty/stolik/dist', srv = http.createServer((q, o) => { const p = D + q.url.split('?')[0] + (q.url.endsWith('/') ? 'index.html' : ''); if (!existsSync(p)) { o.statusCode = 404; return o.end(); } o.setHeader('content-type', p.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8'); o.end(readFileSync(p)); }).listen(0);
+const br = await chromium.launch({ channel: 'chrome' }); const K = process.argv[2];
+for (const [w, h] of [[1000, 1400], [390, 1600]]) { const pg = await br.newPage({ viewport: { width: w, height: h } }); await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForTimeout(300); const sz = await pg.evaluate(() => document.documentElement.scrollWidth); console.log(w, 'scrollWidth', sz); await pg.screenshot({ path: `${K}/glowna-${w}.png` });
+  if (w === 1000) { await pg.click('#filtry button[data-v="S"]'); await pg.click('#filtry button[data-v="◔"]'); await pg.screenshot({ path: `${K}/glowna-filtr.png` }); console.log('widoczne po filtrze', await pg.evaluate(() => [...document.querySelectorAll('main a')].filter(a => !a.hidden).map(a => a.querySelector('b').textContent).join(', '))); await pg.click('#filtry button[data-f="zero"]'); } }
+await br.close(); srv.close();

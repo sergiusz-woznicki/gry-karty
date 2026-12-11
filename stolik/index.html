@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stolik</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>♠</text></svg>">
 <style>/*STYL*/
-/* spis gier */
-body { max-width: 680px; padding: 10px 12px; font-size: 19px; display: block; } #gora { justify-content: space-between; } h1 { font-size: 26px; margin: 0; } h2 { font-size: 20px; margin: 20px 0 2px; }
-main a { display: block; text-decoration: none; border: 1.5px solid var(--tusz); border-radius: 8px; padding: 8px 14px; margin: 8px 0; line-height: 1.3; } main a b { font-size: 21px; } main a small { float: right; }</style><script>try { if (localStorage.getItem('stolik-motyw') === 'ciemny') document.documentElement.classList.add('ciemny'); } catch {}</script></head>
+/* spis gier: na szerokim ekranie dwie kolumny (gra | dane ze spisu), na wąskim dane pod spodem */
+body { max-width: 900px; padding: 10px 12px; font-size: 19px; display: block; } #gora { justify-content: space-between; } h1 { font-size: 26px; margin: 0; } h2 { font-size: 20px; margin: 20px 0 2px; } h2 small { font-weight: 400; font-size: 15px; color: var(--slaby); }
+main a { display: grid; grid-template-columns: 1fr 270px; gap: 4px 16px; align-items: center; text-decoration: none; border: 1.5px solid var(--tusz); border-radius: 8px; padding: 8px 14px; margin: 8px 0; line-height: 1.3; } main a b { font-size: 21px; } main a small.wyn { display: block; font-size: 15px; }
+main a .dane { font-size: 16px; line-height: 1.5; } .dane b { font-size: 16px; } .dane .cz { font-size: 20px; } .tag { border: 1px solid var(--linia); border-radius: 4px; padding: 0 3px; font-size: 13px; white-space: nowrap; } .mi { white-space: nowrap; }
+@media (max-width: 620px) { main a { grid-template-columns: 1fr; } }
+#filtry { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 6px 0 4px; font-size: 16px; } #filtry span { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; } #filtry button { min-height: 34px; padding: 2px 9px; font-size: 16px; } #filtry button.wl { background: var(--tusz); color: var(--tlo); } #filtry .tag { font-size: 14px; } #legenda { font-size: 14px; color: var(--slaby); }
+</style><script>try { if (localStorage.getItem('stolik-motyw') === 'ciemny') document.documentElement.classList.add('ciemny'); } catch {}</script></head>
 <body><header id="gora"><h1>Stolik</h1><span class="nav" id="nav"></span></header><p>Gry karciane solo: brakujących graczy zastępują boty.</p>
+<div id="filtry"></div><p id="legenda">◔ do 15 min, ◑ 15-40, ● dłużej · K kompetytywnie, S solo, C koop (* tryb dopisany) · miary: los · zasady · strategia, miód</p>
 <main><!--GRY--></main>
 <p><small>Wersja /*WERSJA*/. Wyniki i ustawienia zostają w tej przeglądarce.</small></p>
 <script>/*APP*/</script>
