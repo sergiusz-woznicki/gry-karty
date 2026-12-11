@@ -69,7 +69,7 @@ Kolejność:
  4. ZROBIONE: Brydż z automą (stolik/gry/automa.js) i wspólny stół dla następnych gier (stolik/README.txt)
  5. Gry z kolekcji, od najtańszych:
     a) lewowe, wspólny stół i jeden ogólny bot (losowanie ukrytych kart, jak w sim/pomfw.js):
-    ZROBIONE: Półbrydż, Slim tricks, Ninety-Nine, German Whist, Schnapsen i 66, Oh hell, Kierki, 358, Skat, Skat oficer, 500, Tysiac. Został z listy: The crew.
+    ZROBIONE: Półbrydż, Slim tricks, Ninety-Nine, German Whist, Schnapsen i 66, Oh hell, Kierki, 358, Skat, Skat oficer, 500, Tysiac, The crew.
     najpierw Półbrydż, potem:
     Slim tricks, Ninety-Nine, German Whist, The crew, Schnapsen, 66, Skat, Skat oficer, 
     500, Oh hell, Kierki, Tysiac, 358.
