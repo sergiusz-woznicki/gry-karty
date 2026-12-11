@@ -4,13 +4,16 @@ Gry karciane w przeglądarce, solo: brakujących graczy zastępują boty. Każda
 czwarty/     brydż (własny opis: czwarty/README.txt)
 gry/         pozostałe gry: sam zestaw zasad i opis ekranu, jeden plik na grę; spis.js = kolejność na stronie głównej
 wspolne/     stol.js (przebieg, ekran, cofanie, zapis, podpowiedź; opis pól gry na górze pliku), bot.js (jeden bot do wszystkich gier),
-             lewy.js (gry lewowe), karty.js, los.js, ekran.js i styl.css (także dla Czwartego), gra.html (wzór strony)
+             lewy.js (gry lewowe), licytacja.js (odzywki, punktacja półbrydża, wycena ręki i wnioski z cudzych odzywek dla bota), karty.js, los.js, ekran.js i styl.css (także dla Czwartego), gra.html (wzór strony)
 
 Budowa:  npm ci ; node build.mjs [id...]      -> dist/<id>/index.html, dist/index.html (spis), dist/sw.js
 Testy:   npm test                             każda gra: zasady, karty się zgadzają, bot i ekran nie znają cudzych kart, mecz się kończy, bot lepszy od losowego
          node test/ekran.mjs [id...]          Chrome: klikanie całych rozdań, rozmiary ekranów, kontrast; KAT=katalog zrzutów, N=rozdań, ADRES=https://...
          test/gra-<id>.mjs                    przykłady z zasad danej gry (uruchamia je npm test)
 
-Bot: losuje ukryte karty zgodnie z tym, co widać z jego miejsca, i rozgrywa z nich drzewo (ISMCTS). Zasady gier: katalog gry/ w głównym katalogu, ten sam tekst jest w aplikacji (Menu, Zasady).
+Bot: losuje ukryte karty zgodnie z tym, co widać z jego miejsca, i rozgrywa z nich drzewo (ISMCTS).
+     Licytacja: sam ISMCTS przelicytowuje (rywale w próbach licytują na oślep, partnera uważa za losową rękę). Dlatego w grach z licytacją:
+     odzywki ograniczone wyceną ręki (regresja lew z szybkich dogrywek, wagi w pliku gry), a losowanie wybiera z kilku układów ten, który pasuje do odzywek.
+     Sprawdzian: ile kontraktów boty wykonują między sobą (Półbrydż 60-90%, Skat odchudzony 70%). Zasady gier: katalog gry/ w głównym katalogu, ten sam tekst jest w aplikacji (Menu, Zasady).
 Nowa gra: plik w gry/, wpis w spis.js, test/gra-<id>.mjs z przykładami z zasad.
 Publikacja: push do main buduje i testuje wszystko (.github/workflows/stolik.yml).

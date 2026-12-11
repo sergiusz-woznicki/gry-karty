@@ -74,7 +74,7 @@ Kolejność:
     Slim tricks, Ninety-Nine, German Whist, The crew, Schnapsen, 66, Skat, Skat oficer, 
     500, Oh hell, Kierki, Tysiac, 358.
     reszta - nie.
-    b) solo bez botów: The Emissary, Optrita, Cross purp.
+    b) ZROBIONE: The Emissary (solo i koop z botem), Optrita, Cross Purposes (2 i 4 os, z botami).
     reszta - nie.
     c) układowe i pozostałe (każda własny ekran i bot): 
     Machiavelli (+ wersja z lewami), Haggis, Tichu, 
