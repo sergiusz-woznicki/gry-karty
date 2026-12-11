@@ -5,6 +5,8 @@ const tx = async (tryb, f) => { const d = await db; return new Promise((ok, zle)
 export const trwala = async () => { await db; return !pamiec; };
 export async function zapisz(...r) { await db; if (pamiec) return r.forEach(x => pamiec.set(x.id, x)); await tx('readwrite', s => { r.forEach(x => s.put(x)); }); }
 export async function usun(id) { await db; if (pamiec) return pamiec.delete(id); await tx('readwrite', s => { s.delete(id); }); }
+/** Dopisuje pola do istniejącego rozdania w jednej transakcji (analiza i boczne stoły kończą się niezależnie); skasowanego nie wskrzesza. */
+export async function zmien(id, pola) { await db; if (pamiec) { if (pamiec.has(id)) pamiec.set(id, { ...pamiec.get(id), ...pola }); return; } await tx('readwrite', s => { const q = s.get(id); q.onsuccess = () => { if (q.result) s.put({ ...q.result, ...pola }); }; }); }
 export async function wez(id) { await db; return pamiec ? pamiec.get(id) : tx('readonly', s => s.get(id)); }
 export async function wszystkie() { await db; const a = pamiec ? [...pamiec.values()] : await tx('readonly', s => s.getAll()); return a.sort((x, y) => x.id < y.id ? -1 : 1); }
 
@@ -29,10 +31,10 @@ export async function synchronizuj(u) {
   const moje = await wszystkie(); let tam = new Map(), wyslane = 0, pobrane = 0;
   try { const t = await gh(u, '/git/trees/HEAD?recursive=1', { cache: 'no-store' }); tam = new Map(t.tree.filter(x => /^rozdania\/.+\.json$/.test(x.path)).map(x => [x.path.split('/').pop().slice(0, -5), x])); } catch (e) { if (e.status !== 409 && e.status !== 404) throw e; } // puste repo
   for (const r of moje) {
-    const jest = tam.get(r.id), pelne = !!r.analiza; if (jest && (r.gh === 2 || !pelne || r.gh === undefined)) continue; // gh: 1 wysłane bez analizy, 2 z analizą
+    const jest = tam.get(r.id), pelne = !!r.analiza && (r.rodzaj !== 'porownawczy' || !!r.boczne); if (jest && (r.gh === 2 || !pelne || r.gh === undefined)) continue; // gh: 1 wysłane niepełne (bez analizy albo bocznych stołów), 2 pełne
     const { gh: _, ...tresc } = r;
     await gh(u, '/contents/' + sciezka(r), { method: 'PUT', body: JSON.stringify({ message: `rozdanie ${r.id}`, content: b64(JSON.stringify(tresc)), ...(jest ? { sha: jest.sha } : {}) }) });
-    await zapisz({ ...(await wez(r.id)), gh: pelne ? 2 : 1 }); wyslane++;
+    await zmien(r.id, { gh: pelne ? 2 : 1 }); wyslane++;
   }
   const mam = new Set(moje.map(r => r.id));
   for (const [id, x] of tam) if (!mam.has(id)) { const p = await gh(u, '/git/blobs/' + x.sha), r = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p.content.replace(/\s/g, '')), c => c.charCodeAt(0)))); if (dobry(r)) { await zapisz({ ...r, gh: r.analiza ? 2 : 1 }); pobrane++; } }

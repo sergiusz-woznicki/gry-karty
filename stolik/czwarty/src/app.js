@@ -1,7 +1,7 @@
-import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { RODZAJE, stanZapisu } from './zapis.js';
+import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
 import { watek } from './watki.js'; import { $, KTO, OPIS, ZNAK, esc, karta, kolor, liczba, odmiana, odz, ranga, zZnakiem, poPolsku, regula, brak } from './napisy.js';
 
-const licyt = watek('kod-licytacja'), gra = watek('kod-gra'), tlo = watek('kod-gra'); // tlo: analiza po rozdaniu, równolegle z następnym
+const licyt = watek('kod-licytacja'), gra = watek('kod-gra'), tlo = watek('kod-gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
 
 // --- stan ---
 // T.gra: trwająca gra (rober...), T.rozdania: jej skończone rozdania w skrócie; dalej bieżące rozdanie: ziarno + odzywki + zagrania, reszta jest z tego liczona
@@ -70,13 +70,13 @@ function dodaj(k) { T.zagrania.push(k); podp = null; info = ''; pauza = T.zagran
 const wynikNS = (l, lew, zal) => l.pas ? 0 : G.zapis(l, lew, zal[G.strona(l.rozgrywajacy)]) * (G.strona(l.rozgrywajacy) ? -1 : 1);
 function koniec(l, lew) {
   if (T.rec) return;
-  const cw = T.cw, r = { v: 1, id: `${stempel()}-${cw ? 'c' : 'r'}${String(T.nr).padStart(2, '0')}`, gra: cw ? null : T.gra.id, rodzaj: cw ? 'cwiczenie' : T.gra.rodzaj, data: new Date().toISOString(), nr: T.nr, ziarno: T.ziarno, dealer: T.dealer, zal: T.zal, system: T.ust.system, o: T.odzywki.slice(), z: T.zagrania.map(U.kod).join(''), samOd: T.samOd, wynik: { lew, w: wynikNS(l, lew, T.zal) }, analiza: null, ...(cw ? { zrodlo: cw.id } : {}) };
-  T.rec = r.id; if (!cw) T.rozdania.push(l.pas ? { id: r.id, pas: true } : { id: r.id, wysokosc: l.wysokosc, miano: l.miano, kontra: l.kontra, strona: G.strona(l.rozgrywajacy), lew });
+  const cw = T.cw, r = { v: 1, id: `${stempel()}-${cw ? 'c' : 'r'}${String(T.nr).padStart(2, '0')}`, gra: cw ? null : T.gra.id, rodzaj: cw ? 'cwiczenie' : T.gra.rodzaj, data: new Date().toISOString(), nr: T.nr, ziarno: T.ziarno, dealer: T.dealer, zal: T.zal, system: T.ust.system, o: T.odzywki.slice(), z: T.zagrania.map(U.kod).join(''), samOd: T.samOd, wynik: { lew, w: wynikNS(l, lew, T.zal) }, analiza: null, ...(cw ? { zrodlo: cw.id } : {}), ...(naIMP() && !cw ? { boczne: gotoweBoczne(T) } : {}) };
+  T.rec = r.id; if (!cw) T.rozdania.push({ ...(l.pas ? { id: r.id, pas: true } : { id: r.id, wysokosc: l.wysokosc, miano: l.miano, kontra: l.kontra, strona: G.strona(l.rozgrywajacy), lew }), ...(r.boczne ? { imp: porownaj(r.wynik.w, r.boczne).imp } : {}) });
   zapamietaj(); rysuj();
-  B.zapisz(r).then(() => { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); analizujKolejke(); }).catch(e => { blad = 'nie udało się zapisać historii: ' + e.message; rysuj(); });
+  B.zapisz(r).then(() => { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); analizujKolejke(); grajBoczne(); }).catch(e => { blad = 'nie udało się zapisać historii: ' + e.message; rysuj(); });
 }
 function cofnijKoniec() { if (!T.rec) return; B.usun(T.rec).catch(() => {}); if (!T.cw) T.rozdania.pop(); T.rec = null; }
-function nastepne() { if (T.cw) return wrocDoGry(); if (!T.rec) return; if (zapis().koniec) return okna.nowa(); poczatek(); czysc(); dalej(); }
+function nastepne() { if (T.cw) return wrocDoGry(); if (!T.rec) return; if (zapis().koniec) return okna.nowa(); poczatek(); czysc(); dalej(); grajBoczne(); }
 function cofnij() { // do ostatniej własnej decyzji (po "Dograj za mnie": do miejsca, w którym zaczął bot)
   const odtad = T.samOd; cofnijKoniec(); czysc(); T.samOd = null; const l = L();
   if (T.zagrania.length) {
@@ -96,7 +96,26 @@ function cwicz(r, odzywki, zagrania) {
   if (!T.cw) T.odlozone = Object.fromEntries(POLA.map(p => [p, T[p]]));
   Object.assign(T, { cw: { id: r.id }, nr: r.nr, ziarno: r.ziarno, dealer: r.dealer, zal: r.zal, odzywki: odzywki.slice(), zagrania: zagrania.slice(), samOd: null, rec: null }); zamknijOkno(); czysc(); dalej();
 }
-function wrocDoGry() { if (!T.cw) return; Object.assign(T, T.odlozone); T.cw = T.odlozone = null; zamknijOkno(); czysc(); if (T.rec && !zapis().koniec) return nastepne(); sam = T.samOd !== null && !T.rec; dalej(); }
+function wrocDoGry() { if (!T.cw) return; Object.assign(T, T.odlozone); T.cw = T.odlozone = null; zamknijOkno(); czysc(); if (T.rec && !zapis().koniec) return nastepne(); sam = T.samOd !== null && !T.rec; dalej(); grajBoczne(); }
+
+// --- porównawczy: boczne stoły grają w tle bieżące rozdanie, zanim je skończysz; wynik widać dopiero po nim ---
+const naIMP = () => T.gra.rodzaj === 'porownawczy', kluczB = r => [r.ziarno, r.dealer, r.zal].join();
+const gotoweBoczne = r => T.boczne && T.boczne.klucz === kluczB(r) ? { o: T.boczne.o, stoly: T.boczne.stoly } : null;
+let graBoczne = false; const bledneB = new Set();
+async function grajBoczne() {
+  if (graBoczne) return; graBoczne = true;
+  try {
+    for (;;) {
+      const r = (await B.wszystkie()).find(x => x.rodzaj === 'porownawczy' && !x.boczne && !bledneB.has(x.id)) || (naIMP() && !T.cw && !T.rec && !gotoweBoczne(T) && !bledneB.has(kluczB(T)) ? { ziarno: T.ziarno, dealer: T.dealer, zal: T.zal, system: T.ust.system } : null); if (!r) break;
+      let b = gotoweBoczne(r);
+      try { b ||= await grajStoly(r, { licyt, gra: tlo }); } catch (e) { bledneB.add(r.id || kluczB(r)); console.warn('boczne stoły', r.id, e.message); continue; }
+      if (!r.id) { T.boczne = { klucz: kluczB(r), ...b }; zapamietaj(); continue; }
+      await B.zmien(r.id, { boczne: b }); const x = T.rozdania.find(x => x.id === r.id); if (x) { x.imp = porownaj(r.wynik.w, b).imp; zapamietaj(); if (!P && T.rec === r.id) rysuj(); }
+      const o = $('okno').dataset; if (o.co === 'zapis') okna.zapis(); else if (o.co === 'analiza' && o.id === r.id) await okna.analiza(r.id);
+    }
+  } finally { graBoczne = false; }
+  if (T.ust.repo) synchro(true);
+}
 
 // --- analiza w tle: po kolei wszystko, co jeszcze jej nie ma ---
 let pracuje = false; const bledne = new Set();
@@ -105,7 +124,7 @@ async function analizujKolejke() {
   try {
     for (;;) {
       const r = (await B.wszystkie()).reverse().find(x => !x.analiza && !bledne.has(x.id)); if (!r) break;
-      try { const a = await U.analizuj(r, { licyt, gra: tlo }, { ms: 1500 }), jest = await B.wez(r.id); if (jest) await B.zapisz({ ...jest, analiza: a }); } catch (e) { bledne.add(r.id); console.warn('analiza', r.id, e.message); }
+      try { const a = await U.analizuj(r, { licyt, gra: tlo }, { ms: 1500 }); await B.zmien(r.id, { analiza: a }); } catch (e) { bledne.add(r.id); console.warn('analiza', r.id, e.message); }
       const o = $('okno').dataset; if (o.co === 'analiza' && o.id === r.id) await okna.analiza(r.id);
     }
   } finally { pracuje = false; }
@@ -180,8 +199,8 @@ function tabelaLicytacji() {
 }
 const prz = (a, t, g, d = '') => `<button data-a="${a}" ${d} class="${g ? 'glowny' : ''}">${t}</button>`;
 function tytul() {
-  if (P) return 'Przegląd'; if (T.cw) return 'Ćwiczenie'; if (T.gra.rodzaj === 'pojedyncze') return `Rozdanie ${T.nr}`;
-  if (T.gra.rodzaj === 'rober') return `Rober, rozdanie ${T.nr}`;
+  if (P) return P.stol ? `Boczny stół ${P.stol}` : 'Przegląd'; if (T.cw) return 'Ćwiczenie'; if (T.gra.rodzaj === 'pojedyncze') return `Rozdanie ${T.nr}`;
+  if (T.gra.rodzaj === 'rober') return `Rober, rozdanie ${T.nr}`; if (naIMP()) return `Rozdanie ${T.nr} z ${ROZDAN}`;
   const n = zapis().rozdan, skonczone = T.rec && !T.rozdania.at(-1).pas; return `Chicago, rozdanie ${skonczone ? n : n + 1} z 4`;
 }
 // Największy rozmiar, przy którym wszystko mieści się na ekranie. W obrębie etapu rozdania tylko maleje, żeby nic nie skakało.
@@ -230,6 +249,10 @@ function rysujStol() {
 const opisWyniku = (l, lew) => { const r = lew - l.wysokosc - 6; return `${odz(l.kontrakt)}${['', ' ktr', ' rktr'][l.kontra]} ${KTO[l.rozgrywajacy]}: ${r === 0 ? 'swoje' : r > 0 ? `+${r}` : `bez ${-r}`}`; };
 function skrotZapisu() {
   const z = zapis(), [a, b] = z.suma; if (T.gra.rodzaj === 'pojedyncze') return `razem po ${T.rozdania.length}: <b>${zZnakiem(a - b)}</b>`;
+  if (naIMP()) {
+    const x = T.rozdania.at(-1); return (x && x.id === T.rec ? x.imp === undefined ? (bledneB.has(x.id) ? 'bocznych stołów nie udało się policzyć<br>' : 'boczne stoły jeszcze grają…<br>') : `ze średnią ${STOLOW} stołów: <b>${zZnakiem(x.imp)} IMP</b><br>` : '')
+      + (z.koniec && !z.czeka ? `<b>Koniec meczu: ${a > b ? 'wygraliście' : a < b ? 'przegraliście' : 'remis'} ${a} : ${b}</b>` : `mecz: wy <b>${a}</b>, oni <b>${b}</b> IMP`);
+  }
   if (z.koniec) return `<b>Koniec: ${a > b ? 'wygraliście' : a < b ? 'przegraliście' : 'remis'} ${a} : ${b}</b>`;
   return `wy <b>${a}</b>, oni <b>${b}</b>` + (z.pod[0] || z.pod[1] ? ` · do partii wy ${z.pod[0]}, oni ${z.pod[1]}` : '') + (T.gra.rodzaj === 'rober' && (z.partie[0] || z.partie[1]) ? ` · partie ${z.partie[0]} : ${z.partie[1]}` : '');
 }
@@ -252,10 +275,24 @@ function tabelaZapisu(z) {
   const pole = (s, pod) => z.wiersze.filter(x => pod ? x.kreska || (x.pod && x.strona === s) : !x.kreska && !x.pod && x.strona === s).map(w).join('');
   return `<table class="zapis"><tr><th>My</th><th>Oni</th></tr><tr class="nad"><td>${pole(0)}</td><td>${pole(1)}</td></tr>${z.rodzaj === 'pojedyncze' ? '' : `<tr class="pod"><td>${pole(0, 1)}</td><td>${pole(1, 1)}</td></tr>`}<tr><th>${z.suma[0]}</th><th>${z.suma[1]}</th></tr></table>`;
 }
+async function zapisIMP(z) {
+  const nr = ++oknoNr, a = await Promise.all(T.rozdania.map(x => B.wez(x.id))); if (nr !== oknoNr) return;
+  okno('zapis', `<h2>Zapis: porównawczy</h2>${a.length ? '' : '<p>Jeszcze nic.</p>'}${a.map((r, i) => { if (!r) return ''; const p = r.boczne && porownaj(r.wynik.w, r.boczne); return `<button class="wpis" data-a="analiza-z" data-id="${esc(r.id)}"><span>${i + 1}.</span><span>${krotko(r)}: ${zZnakiem(r.wynik.w)}</span><span>${p ? `${zZnakiem(p.imp)} IMP` : '…'}</span><small>${p ? `średnia ${zZnakiem(p.srednia)}` : 'boczne stoły grają'}</small></button>`; }).join('')}
+<table class="zapis"><tr><th>My</th><th>Oni</th></tr><tr><th>${z.suma[0]}</th><th>${z.suma[1]}</th></tr></table><p><small>Dotknij rozdania, żeby zobaczyć boczne stoły. IMP: różnica punktów przeliczona na małe liczby (20 pkt to 1, 100 to 3, 420 to 9), więc jedno rozdanie nie rozstrzyga meczu.</small></p>`);
+}
+function opisBocznych(r, d) {
+  if (r.rodzaj !== 'porownawczy') return ''; if (!r.boczne) return `<h3>Boczne stoły</h3><p>${bledneB.has(r.id) ? 'Nie udało się policzyć.' : 'Jeszcze grają…'}</p>`;
+  const b = r.boczne, l = G.stanLicytacji(b.o, r.dealer), p = porownaj(r.wynik.w, b);
+  return `<h3>Boczne stoły</h3><p>Ty ${zZnakiem(r.wynik.w)}, średnia botów ${zZnakiem(p.srednia)}: <b>${zZnakiem(p.imp)} IMP</b>. ${b.o.join() === r.o.join() ? `Licytowały tak samo jak ty${p.imp ? ', różnica jest w grze' : ''}.` : `Licytowały inaczej: ${b.o.map(odz).join(' ')}.`}</p>` + (l.pas ? '<p>Cztery pasy.</p>' : b.stoly.map((x, i) => `<button class="wpis" data-a="stol" ${d} data-s="${i}"><span>stół ${i + 1}</span><span>${opisWyniku(l, x.lew)}</span><span>${zZnakiem(x.w)}</span><small>pokaż grę</small></button>`).join(''));
+}
+// jasny / ciemny: wspólne dla całego Stolika (index.html czyta to samo), domyślnie jasny
+const ciemny = () => document.documentElement.classList.contains('ciemny');
+const SLONCE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>', KSIEZYC = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
+const przelacznik = () => `<button class="motyw" data-a="motyw" role="switch" aria-checked="${ciemny()}" aria-label="Tryb ciemny"><span class="${ciemny() ? '' : 'jest'}">${SLONCE}</span><span class="${ciemny() ? 'jest' : ''}">${KSIEZYC}</span></button>`;
 const okna = {
   menu() {
     const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)];
-    okno('menu', `<h2>Czwarty</h2><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>
+    okno('menu', `<h2>Czwarty</h2><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}${przelacznik()}</div>
 <label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <p>Ty grasz na S, partner na N. Licytacja: SAYC. Gdy rozgrywacie wy, prowadzisz obie ręce. A as, K król, D dama, W walet, BA bez atu, PH punkty honorowe.</p>
 <p><small>Na tym urządzeniu: ${m[0] === null ? 'jeszcze bez pomiaru' : `odzywka ${m[0]} ms${m[1] === null ? '' : `, zagranie ${m[1]} ms, losowań ${m[2]}`}`}. Wersja ${window.WERSJA}.</small></p>`);
@@ -263,10 +300,10 @@ const okna = {
   nowa() {
     const n = T.rozdania.length, trwa = n && !zapis().koniec;
     okno('nowa', `<h2>Nowa gra</h2>${trwa ? `<p>Trwa ${RODZAJE[T.gra.rodzaj].toLowerCase()} (${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')}). Nowa gra kończy ją w tym miejscu; rozegrane rozdania zostają w historii.</p>` : ''}
-<div class="wybor"><button data-a="graj" data-r="rober"><b>Rober</b><br>do dwóch partii, zwykle 4-8 rozdań</button><button data-a="graj" data-r="chicago"><b>Chicago</b><br>zawsze 4 rozdania, założenia z góry</button><button data-a="graj" data-r="pojedyncze"><b>Rozdania pojedyncze</b><br>bez końca, każde liczone osobno (zapis turniejowy)</button></div>`);
+<div class="wybor"><button data-a="graj" data-r="rober"><b>Rober</b><br>do dwóch partii, zwykle 4-8 rozdań</button><button data-a="graj" data-r="chicago"><b>Chicago</b><br>zawsze 4 rozdania, założenia z góry</button><button data-a="graj" data-r="porownawczy"><b>Porównawczy</b><br>${ROZDAN} rozdań; te same karty grają ${STOLOW} stoły samych botów, liczy się różnica (IMP)</button><button data-a="graj" data-r="pojedyncze"><b>Rozdania pojedyncze</b><br>bez końca, każde liczone osobno (zapis turniejowy)</button></div>`);
   },
   zapis() {
-    const z = zapis(); okno('zapis', `<h2>Zapis: ${RODZAJE[T.gra.rodzaj].toLowerCase()}</h2>${tabelaZapisu(z)}<p><small>${T.gra.rodzaj === 'pojedyncze' ? '' : 'Nad grubą kreską premie, nadróbki i wpadki, pod nią wygrane kontrakty; cienka kreska kończy partię. '}W nawiasie numer rozdania.</small></p>`);
+    const z = zapis(); if (naIMP()) return zapisIMP(z); okno('zapis', `<h2>Zapis: ${RODZAJE[T.gra.rodzaj].toLowerCase()}</h2>${tabelaZapisu(z)}<p><small>${T.gra.rodzaj === 'pojedyncze' ? '' : 'Nad grubą kreską premie, nadróbki i wpadki, pod nią wygrane kontrakty; cienka kreska kończy partię. '}W nawiasie numer rozdania.</small></p>`);
   },
   licytacja() { okno('licytacja', `<h2>Licytacja</h2>${tabelaLicytacji()}<div class="info">${info}</div>`); },
   async historia() {
@@ -274,13 +311,13 @@ const okna = {
     const st = U.statystyka(a), grupy = [], ile = T.ileGrup || 12; for (const r of a) { const k = r.gra || 'c', g = grupy.at(-1); if (g && g.k === k) g.r.push(r); else grupy.push({ k, r: [r] }); }
     const sr = x => x[0] ? `${liczba(x[1] / x[0])} lewy na rozdanie (rozdań ${x[0]})` : 'jeszcze nic';
     okno('historia', `<h2>Historia</h2>${a.length ? '' : '<p>Jeszcze pusto: rozdania zapisują się same po skończeniu.</p>'}${trwala ? '' : '<p><b>Ta przeglądarka nie pozwala zapisać historii na stałe. Zapisuj ją do pliku.</b></p>'}
-${st.rozdan ? `<p>Strata względem najlepszej gry, bez podglądania kart:<br>rozgrywka <b>${sr(st.rozgrywka)}</b><br>obrona <b>${sr(st.obrona)}</b><br>odzywki inne niż system: <b>${st.inne} z ${st.odzywek}</b>${st.reguly.length ? `, najczęściej pominięte: ${st.reguly.slice(0, 3).map(x => `${esc(regulaPL(x.regula))} (${x.ile})`).join('; ')}` : ''}</p>` : ''}
+${st.rozdan ? `<p>Strata względem najlepszej gry, bez podglądania kart:<br>rozgrywka <b>${sr(st.rozgrywka)}</b><br>obrona <b>${sr(st.obrona)}</b><br>${st.imp[0] ? `porównawczy: <b>${zZnakiem(st.imp[1])} IMP</b> wobec botów (rozdań ${st.imp[0]})<br>` : ''}odzywki inne niż system: <b>${st.inne} z ${st.odzywek}</b>${st.reguly.length ? `, najczęściej pominięte: ${st.reguly.slice(0, 3).map(x => `${esc(regulaPL(x.regula))} (${x.ile})`).join('; ')}` : ''}</p>` : ''}
 <div class="rzad lewo">${a.length ? prz('omow-historie', 'Omów z Claude’em') + prz('do-pliku', 'Zapisz do pliku') : ''}<label class="przycisk">Wczytaj z pliku<input type="file" id="plik" accept=".json,application/json" hidden></label></div><p id="kopia"></p>
-${grupy.slice(0, ile).map(g => { const x = g.r[0]; return `<h3>${x.rodzaj === 'cwiczenie' ? 'Ćwiczenia' : `${RODZAJE[x.rodzaj]} <small>${dataPL(g.r.at(-1))}</small>`}</h3>` + g.r.map(r => `<button class="wpis" data-a="analiza-z" data-id="${esc(r.id)}"><span>${dataPL(r)}</span><span>${krotko(r)}</span><span>${zZnakiem(r.wynik.w)}</span><small>${r.analiza ? (n => n ? `${n} ${odmiana(n, 'uwaga', 'uwagi', 'uwag')}` : 'bez uwag')(r.analiza.karty.length + r.analiza.licytacja.length) : bledne.has(r.id) ? '' : 'liczę…'}</small></button>`).join(''); }).join('')}${grupy.length > ile ? `<div class="rzad">${prz('wiecej', 'Starsze')}</div>` : ''}`);
+${grupy.slice(0, ile).map(g => { const x = g.r[0]; return `<h3>${x.rodzaj === 'cwiczenie' ? 'Ćwiczenia' : `${RODZAJE[x.rodzaj]} <small>${dataPL(g.r.at(-1))}</small>`}</h3>` + g.r.map(r => `<button class="wpis" data-a="analiza-z" data-id="${esc(r.id)}"><span>${dataPL(r)}</span><span>${krotko(r)}</span><span>${r.boczne ? `${zZnakiem(porownaj(r.wynik.w, r.boczne).imp)} IMP` : zZnakiem(r.wynik.w)}</span><small>${r.analiza ? (n => n ? `${n} ${odmiana(n, 'uwaga', 'uwagi', 'uwag')}` : 'bez uwag')(r.analiza.karty.length + r.analiza.licytacja.length) : bledne.has(r.id) ? '' : 'liczę…'}</small></button>`).join(''); }).join('')}${grupy.length > ile ? `<div class="rzad">${prz('wiecej', 'Starsze')}</div>` : ''}`);
   },
   async analiza(id = T.rec) {
     const nr = ++oknoNr, r = await B.wez(id); if (!r || nr !== oknoNr) return; const a = r.analiza, l = G.stanLicytacji(r.o, r.dealer), d = `data-id="${esc(id)}"`;
-    let h = `<h2>Analiza: ${krotko(r)}</h2>`;
+    let h = `<h2>Analiza: ${krotko(r)}</h2>${opisBocznych(r, d)}`;
     if (!a) h += bledne.has(id) ? '<p>Tego rozdania nie udało się policzyć.</p>' : '<p>Liczę… Zwykle kilkanaście sekund. Możesz grać dalej, analiza będzie w historii.</p>';
     else {
       h += '<h3>Licytacja</h3>' + (a.licytacja.length ? a.licytacja.map(x => `<p>${x.i ? `Po „${r.o.slice(0, x.i).map(odz).join(' ')}” dałeś` : 'Otworzyłeś:'} <b>${odz(x.moja)}</b>. System: <b>${odz(x.sys)}</b> (${poPolsku(x.sysZnaczy)}).${regula(x.sysRegula)}<br>${x.ocena === 'possible' ? `${odz(x.moja)} też pasuje do ręki, ale system woli ${odz(x.sys)}.` : x.ocena === 'planned' ? `${odz(x.moja)} to w systemie pytanie, dobre tylko z planem na dalszą licytację.` : x.ocena === 'unfit' ? `${odz(x.moja)} znaczy: ${poPolsku(x.znaczy)}. ${x.braki.map(brak).join('; ') || 'Ręka nie pasuje'}.` : `${odz(x.moja)} nic tu w systemie nie znaczy, partner może nie zrozumieć.`}</p>`).join('') : `<p>${a.odzywek ? 'Wszystkie odzywki zgodne z systemem.' : 'Nie było twojej odzywki.'}</p>`);
@@ -317,10 +354,12 @@ async function kopiuj(t) { try { await navigator.clipboard.writeText(t); return 
 const zBazy = f => d => B.wez(d.id).then(r => r && f(r, d));
 const A = {
   ...okna, analiza: () => okna.analiza(), 'analiza-z': d => okna.analiza(d.id), wiecej() { T.ileGrup = (T.ileGrup || 12) + 20; okna.historia(); }, zamknij() { zamknijOkno(); rysuj(); },
+  motyw() { const c = document.documentElement.classList.toggle('ciemny'); try { localStorage.setItem('stolik-motyw', c ? 'ciemny' : 'jasny'); } catch { /* tylko do odświeżenia */ } okna.menu(); },
   podpowiedz, cofnij, nastepne, wroc: wrocDoGry, ponow: dalej, dalej() { pauza = false; dalej(); },
   powtorz() { B.wez(T.rec).then(r => r && cwicz(r, [], [])); }, 'od-nowa': zBazy(r => cwicz(r, [], [])),
   sam() { T.samOd = T.zagrania.length; sam = true; pauza = false; dalej(); },
-  graj(d) { nowaGra(d.r); poczatek(); zamknijOkno(); czysc(); dalej(); },
+  graj(d) { nowaGra(d.r); poczatek(); zamknijOkno(); czysc(); dalej(); grajBoczne(); },
+  stol: zBazy((r, d) => { const b = r.boczne; przeglad({ ...r, o: b.o, z: b.stoly[+d.s].z, samOd: null, analiza: null }, 0); P.stol = +d.s + 1; rysuj(); }),
   pokaz: zBazy((r, d) => przeglad(r, +d.n)), 'p-1': () => przejdz(P.n - 1), 'p+1': () => przejdz(P.n + 1), 'p-lewa': () => przejdz(P.n % 4 ? P.n - P.n % 4 : P.n - 4), 'p+lewa': () => przejdz(P.n - P.n % 4 + 4),
   'p-blad': () => { const k = P.r.analiza.karty.find(k => k.i > P.n); if (k) przejdz(k.i); }, wyjdz: wyjdzZPrzegladu, 'zagraj-stad': () => cwicz(P.r, P.r.o, P.z.slice(0, P.n)),
   omow: d => otworz(() => tresc(d.id)), 'omow-historie': () => otworz(historiaDlaClaude),
@@ -346,8 +385,8 @@ document.addEventListener('change', async e => {
 });
 
 const pierwszy = wczytaj(); sam = T.samOd !== null && !T.rec;
-window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); }, spokoj: () => !pracuje && !synchroTrwa }; // do testów
-dalej(); if (pierwszy) okna.nowa(); setTimeout(analizujKolejke, 3000);
+window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !synchroTrwa }; // do testów
+dalej(); if (pierwszy) okna.nowa(); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000);
 
 // bez internetu (tylko pod adresem stolika; plik z dysku i tak działa)
 if (location.protocol !== 'file:' && location.pathname.includes('/czwarty/') && navigator.serviceWorker) navigator.serviceWorker.register('../sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage(location.href.split(/[?#]/)[0])).catch(() => {});

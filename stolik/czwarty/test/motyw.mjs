@@ -1,0 +1,15 @@
+// Jasny i ciemny: node test/motyw.mjs [katalog zrzutów]. Domyślnie jasny, wybór przeżywa odświeżenie, każdy tekst ma kontrast co najmniej 4,5 w obu trybach.
+import { G, assert, gotowe, otworz, rozegraj } from './wspolne.mjs'; import { readFileSync } from 'node:fs'; import { pathToFileURL } from 'node:url';
+const g = await otworz({ rodzaj: 'porownawczy', kat: process.argv[2] }), { pg, T } = g, rnd = G.los(4), ciemny = () => pg.evaluate(() => document.documentElement.classList.contains('ciemny'));
+const kontrast = etap => pg.evaluate(() => {
+  const rgb = s => { const m = s.match(/[\d.]+/g).map(Number); return m.length > 3 && m[3] === 0 ? null : m; }, lum = c => { const [r, g, b] = c.slice(0, 3).map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }; let min = [99];
+  for (const e of document.querySelectorAll('body *')) { if (e.closest('script,style,noscript') || !e.getClientRects().length || e.disabled || e.closest('button:disabled') || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) continue; let t = null; for (let p = e; p && !t; p = p.parentElement) t = rgb(getComputedStyle(p).backgroundColor); const a = lum(rgb(getComputedStyle(e).color)), b = lum(t || [255, 255, 255]), k = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); if (k < min[0]) min = [k, e.textContent.slice(0, 30), e.className]; }
+  return min;
+}).then(m => { assert.ok(m[0] >= 4.5, `${etap}: ${m}`); return +m[0].toFixed(1); });
+assert.equal(await ciemny(), false, 'domyślnie jasny'); await pg.evaluate(() => czwarty.ziarno(7401)); await gotowe(pg); const w = {};
+async function oba(etap) { for (const c of [false, true]) { if (await ciemny() !== c) { await pg.click('#gora [data-a=menu]'); await pg.click('[data-a=motyw]'); assert.equal(await ciemny(), c); await kontrast('menu'); await g.foto('menu-' + (c ? 'ciemny' : 'jasny')); await pg.click('[data-a=zamknij]'); } (w[etap] ??= {})[c ? 'ciemny' : 'jasny'] = await kontrast(etap); await g.foto(`${etap}-${c ? 'ciemny' : 'jasny'}`); } }
+await oba('licytacja'); await pg.reload(); await gotowe(pg); assert.equal(await ciemny(), true, 'po odświeżeniu'); assert.equal(await pg.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(18, 18, 18)');
+let raz = 0; await rozegraj(g, rnd, { losowo: 0, dograj: 30, poTurze: async (t, l, s) => { if (s && t.zagrania.length > 6 && !raz++) { await pg.click('[data-a=podpowiedz]'); await gotowe(pg); await oba('gra'); } } }); await oba('koniec'); await pg.waitForFunction(() => czwarty.spokoj(), null, { timeout: 120000 });
+for (const a of ['analiza', 'zapis']) { await pg.click(`#panel [data-a=${a}]`); await pg.waitForSelector(`#okno[data-co=${a}]`); await kontrast(a); await g.foto(a + '-ciemny'); await pg.click('[data-a=zamknij]'); }
+await pg.route('**/lista', q => q.fulfill({ contentType: 'text/html', body: readFileSync('../index.html', 'utf8').replace(/<script>navigator[^]*?<\/script>/, '') })); await pg.goto(g.url + 'lista'); assert.equal(await ciemny(), true, 'lista gier'); await kontrast('lista'); await g.foto('lista-ciemna');
+console.table(w); console.log('OK'); await g.koniec();

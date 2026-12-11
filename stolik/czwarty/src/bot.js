@@ -54,9 +54,9 @@ export function probki(w, zakresy, ile, rnd, doKiedy) {
   return dobre;
 }
 
-// srednie: dla każdej dozwolonej karty średni zapis i średnie lewy swojej strony, od najlepszej
+// srednie: dla każdej dozwolonej karty średni zapis i średnie lewy swojej strony, od najlepszej; z ziarnem wynik da się powtórzyć
 export function srednie(dds, { rece, zagrania, kontrakt, poPartii, zakresy }, opcje = {}) {
-  const { ms = 1200, ile = 48, rnd = Math.random } = opcje, t0 = performance.now();
+  const { ms = 1200, ile = 48, ziarno, rnd = ziarno === undefined ? Math.random : los(ziarno) } = opcje, t0 = performance.now();
   const st = stanGry(rece, kontrakt.rozgrywajacy, kontrakt.miano, zagrania), p = st.tura, w = widok(rece, st, zagrania, p);
   const legalne = dozwolone(st.zostalo[p], st.lewa), gra = strona(p) === strona(kontrakt.rozgrywajacy);
   const wziete = st.lewy[strona(p)], suma = legalne.map(k => ({ k, zapis: 0, lewy: 0, swoje: 0 }));
@@ -84,9 +84,9 @@ export function zagraj(dds, dane, opcje = {}) {
   return { k, n: w.n, ms: w.ms };
 }
 
-// srednie + wartość każdej karty w otwarte karty; z ziarnem wynik da się powtórzyć
+// srednie + wartość każdej karty w otwarte karty
 export function podpowiedz(dds, d, o = {}) {
-  const w = srednie(dds, d, o.ziarno !== undefined ? { ...o, rnd: los(o.ziarno) } : o), st = stanGry(d.rece, d.kontrakt.rozgrywajacy, d.kontrakt.miano, d.zagrania), otw = ocenKarty(dds, st.zostalo, st.lewa, st.tura, st.atu), moje = st.lewy[strona(st.tura)];
+  const w = srednie(dds, d, o), st = stanGry(d.rece, d.kontrakt.rozgrywajacy, d.kontrakt.miano, d.zagrania), otw = ocenKarty(dds, st.zostalo, st.lewa, st.tura, st.atu), moje = st.lewy[strona(st.tura)];
   for (const x of w.karty) x.otwarte = moje + otw.find(y => taSama(y.k, x.k)).lewy; return w;
 }
 // lewy w otwarte karty [gracz][trefl karo kier pik BA]

@@ -1,8 +1,16 @@
-// Zapis całej gry: rober, chicago albo rozdania pojedyncze (turniejowo). Wszystko liczone od nowa z listy rozdań.
-// Rozdanie: { pas } albo { wysokosc, miano, kontra, strona (0 my, 1 oni), lew }. Zasady jak w gry/brydz-nauka/brydz-z-automa.txt.
+// Zapis całej gry: rober, chicago, porównawczy (IMP ze średnią bocznych stołów) albo rozdania pojedyncze (turniejowo). Wszystko liczone od nowa z listy rozdań.
+// Rozdanie: { pas } albo { wysokosc, miano, kontra, strona (0 my, 1 oni), lew }; w porównawczym także imp (brak: boczne stoły jeszcze grają). Zasady jak w gry/brydz-nauka/brydz-z-automa.txt.
 import { zalozenia, zapis } from './gra.js';
 
-export const RODZAJE = { rober: 'Rober', chicago: 'Chicago', pojedyncze: 'Rozdania pojedyncze' };
+export const RODZAJE = { rober: 'Rober', chicago: 'Chicago', porownawczy: 'Porównawczy', pojedyncze: 'Rozdania pojedyncze' };
+
+// porównawczy: mecz ROZDAN rozdań, w każdym różnica między własnym wynikiem a średnią bocznych stołów (boczne.js) w IMP
+export const ROZDAN = 8;
+const PROGI = [20, 50, 90, 130, 170, 220, 270, 320, 370, 430, 500, 600, 750, 900, 1100, 1300, 1500, 1750, 2000, 2250, 2500, 3000, 3500, 4000];
+export const imp = roznica => { const n = PROGI.filter(p => Math.abs(roznica) >= p).length; return roznica < 0 && n ? -n : n; };
+/** Porównanie: { srednia, imp } wyniku w (dla NS) ze stołami. */
+export function porownaj(w, boczne) { const srednia = Math.round(boczne.stoly.reduce((a, x) => a + x.w, 0) / boczne.stoly.length / 10) * 10; return { srednia, imp: imp(w - srednia) }; }
+
 
 // punkty jednego rozdania: pod kreską (lewy kontraktu), nad kreską dla grających, wpadka dla przeciwników
 export function punkty({ wysokosc, miano, kontra, lew }, poPartii) {
@@ -16,11 +24,15 @@ export function punkty({ wysokosc, miano, kontra, lew }, poPartii) {
 }
 
 export function stanZapisu(rodzaj, rozdania, dealer0 = 0) {
-  const st = { rodzaj, suma: [0, 0], pod: [0, 0], partie: [0, 0], wiersze: [], koniec: false, rozdan: 0 }; // wiersze: { nr, strona, ile, opis, pod } albo { kreska }
+  const st = { rodzaj, suma: [0, 0], pod: [0, 0], partie: [0, 0], wiersze: [], koniec: false, rozdan: 0, czeka: 0 }; // wiersze: { nr, strona, ile, opis, pod } albo { kreska }
   const dopisz = (nr, strona, ile, opis, pod = false) => { if (ile) { st.suma[strona] += ile; st.wiersze.push({ nr, strona, ile, opis, pod }); } };
   let dealer = dealer0;
   rozdania.forEach((r, i) => {
     const nr = i + 1; if (st.koniec) return;
+    if (rodzaj === 'porownawczy') {
+      st.rozdan++; dealer = (dealer + 1) & 3; st.koniec = st.rozdan === ROZDAN;
+      if (r.imp === undefined) st.czeka++; else dopisz(nr, r.imp > 0 ? 0 : 1, Math.abs(r.imp), r.pas ? 'pasy' : `${r.wysokosc}${'CDHSN'[r.miano]}`); return;
+    }
     if (r.pas) { if (rodzaj !== 'chicago') dealer = (dealer + 1) & 3; if (rodzaj === 'pojedyncze') st.rozdan++; return; } // chicago: cztery pasy rozdaje się jeszcze raz
     const zal = zalozeniaDla(st, rodzaj, nr), po = zal[r.strona], opis = `${r.wysokosc}${'CDHSN'[r.miano]}`;
     st.rozdan++; dealer = (dealer + 1) & 3;

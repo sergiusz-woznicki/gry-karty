@@ -1,6 +1,6 @@
 // Tutor: analiza własnych decyzji (karty i odzywki) oraz opis rozdania dla Claude'a. Bez ekranu; używane też przez narzedzia/ w Node.
 import { KOLORY, MIEJSCA, PH, dozwolone, los, rozdaj, stanGry, stanLicytacji, strona, zapis, zapisReki } from './gra.js';
-import { regulaPL } from './reguly-pl.js';
+import { regulaPL } from './reguly-pl.js'; import { porownaj } from './zapis.js';
 
 const RANGI = '..23456789TJQKA';
 export const kod = k => KOLORY[k.s] + RANGI[k.r];
@@ -57,6 +57,10 @@ export function opisRozdania(r, { odzywki = null } = {}) {
     const s = stanGry(rece, l.rozgrywajacy, l.miano, zag); w.push('Gra: ' + s.historia.map((h, i) => `${i + 1}. ${h.lewa.map(x => MIEJSCA[x.p] + ':' + kod(x.k)).join(' ')}`).join(' | '));
     if (r.samOd !== undefined && r.samOd !== null) w.push(`Od lewy ${(r.samOd >> 2) + 1} dogrywal za mnie bot.`);
   }
+  if (r.boczne) {
+    const b = r.boczne, lb = stanLicytacji(b.o, r.dealer), p = porownaj(r.wynik.w, b);
+    w.push(`Boczne stoly (te same karty, cztery boty): ${b.o.join(' ') === r.o.join(' ') ? 'licytacja jak u mnie' : `licytacja ${b.o.join(' ')}`}, ${lb.pas ? 'cztery pasy' : `kontrakt ${lb.kontrakt}${'X'.repeat(lb.kontra)} ${MIEJSCA[lb.rozgrywajacy]}, lew ${b.stoly.map(x => x.lew).join(' ')}`}; zapis dla NS ${b.stoly.map(x => x.w).join(' ')}, srednia ${p.srednia}. Ja ${p.imp > 0 ? '+' : ''}${p.imp} IMP.`);
+  }
   if (a) {
     if (a.tabela) w.push('Lewy w otwarte karty (C D H S BA): ' + a.tabela.map((t, p) => MIEJSCA[p] + ' ' + t.join(' ')).join('; '));
     if (a.licytacja.length) w.push('Moje odzywki inne niz system: ' + a.licytacja.map(x => `po "${r.o.slice(0, x.i).join(' ') || '-'}" ja ${x.moja}${x.znaczy ? ` [${wiedza(x.znaczy)}]` : ' [system nie zna]'}, system ${x.sys} [${wiedza(x.sysZnaczy)}${x.sysRegula ? ', ' + x.sysRegula : ''}]`).join('; '));
@@ -80,9 +84,9 @@ export const link = (tekst, repa = [REPO]) => `https://claude.ai/code?prompt=${e
 
 /** Podsumowanie wielu rozdań: co się powtarza. */
 export function statystyka(rozdania) {
-  const a = rozdania.filter(r => r.analiza && r.rodzaj !== 'cwiczenie'), s = { rozdan: a.length, rozgrywka: [0, 0, 0], obrona: [0, 0, 0], odzywek: 0, inne: 0, reguly: [], kontrakty: [0, 0] }, reg = new Map();
+  const a = rozdania.filter(r => r.analiza && r.rodzaj !== 'cwiczenie'), s = { rozdan: a.length, rozgrywka: [0, 0, 0], obrona: [0, 0, 0], odzywek: 0, inne: 0, imp: [0, 0], reguly: [], kontrakty: [0, 0] }, reg = new Map();
   for (const r of a) {
-    const l = stanLicytacji(r.o, r.dealer); s.odzywek += r.analiza.odzywek; s.inne += r.analiza.licytacja.length;
+    const l = stanLicytacji(r.o, r.dealer); s.odzywek += r.analiza.odzywek; s.inne += r.analiza.licytacja.length; if (r.boczne) { s.imp[0]++; s.imp[1] += porownaj(r.wynik.w, r.boczne).imp; }
     for (const x of r.analiza.licytacja) { const n = x.sysRegula || '?', q = reg.get(n) || { regula: n, ile: 0, ostatnie: null }; q.ile++; q.ostatnie = r.id; reg.set(n, q); }
     if (l.pas) continue; const gram = strona(l.rozgrywajacy) === 0, g = gram ? s.rozgrywka : s.obrona; g[0]++; g[1] += r.analiza.strata; g[2] += r.analiza.karty.length;
     if (gram) { s.kontrakty[0]++; if (r.wynik.w > 0) s.kontrakty[1]++; }
@@ -91,5 +95,5 @@ export function statystyka(rozdania) {
 }
 export function opisStatystyki(s) {
   const g = (n, x) => !x[0] ? `${n}: 0 rozdan` : `${n}: ${x[0]} rozdan, srednio strata ${(x[1] / x[0]).toFixed(2)} lewy, wyraznych bledow ${x[2]}`;
-  return [`Rozdan z analiza: ${s.rozdan}.`, g('Rozgrywka', s.rozgrywka) + `, wygranych kontraktow ${s.kontrakty[1]} z ${s.kontrakty[0]}`, g('Obrona', s.obrona), `Odzywki: ${s.odzywek}, innych niz system ${s.inne}. Najczesciej pominiete: ${s.reguly.slice(0, 8).map(r => `${r.regula} (${regulaPL(r.regula)}) x${r.ile}`).join('; ') || '-'}`].join('\n');
+  return [`Rozdan z analiza: ${s.rozdan}.`, g('Rozgrywka', s.rozgrywka) + `, wygranych kontraktow ${s.kontrakty[1]} z ${s.kontrakty[0]}`, g('Obrona', s.obrona), ...(s.imp[0] ? [`Porownawczy (moj wynik wobec stolow samych botow): ${s.imp[0]} rozdan, razem ${s.imp[1]} IMP`] : []), `Odzywki: ${s.odzywek}, innych niz system ${s.inne}. Najczesciej pominiete: ${s.reguly.slice(0, 8).map(r => `${r.regula} (${regulaPL(r.regula)}) x${r.ile}`).join('; ') || '-'}`].join('\n');
 }

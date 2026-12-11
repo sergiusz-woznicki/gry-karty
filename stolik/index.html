@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stolik</title>
-<style>body{margin:0 auto;padding:12px;max-width:640px;font:20px/1.4 system-ui,sans-serif;color:#000;background:#fff}h1{font-size:28px;border-bottom:1.5px solid #000;padding-bottom:6px}a{display:block;color:#000;text-decoration:none;border:1.5px solid #000;border-radius:8px;padding:14px 16px;margin:12px 0}a b{font-size:24px}</style></head>
+<style>body{margin:0 auto;padding:12px;max-width:640px;font:20px/1.4 system-ui,sans-serif;color:var(--tusz);background:var(--tlo)}:root{--tlo:#fff;--tusz:#000;color-scheme:light}:root.ciemny{--tlo:#121212;--tusz:#ececec;color-scheme:dark}h1{font-size:28px;border-bottom:1.5px solid var(--tusz);padding-bottom:6px}a{display:block;color:var(--tusz);text-decoration:none;border:1.5px solid var(--tusz);border-radius:8px;padding:14px 16px;margin:12px 0}a b{font-size:24px}</style><script>try{if(localStorage.getItem('stolik-motyw')==='ciemny')document.documentElement.classList.add('ciemny')}catch{}</script></head>
 <body><h1>Stolik</h1><p>Gry karciane solo: brakujących graczy zastępują boty.</p>
 <a href="czwarty/"><b>Czwarty</b><br>Brydż: ty i trzy boty, licytacja SAYC</a>
 <script>navigator.serviceWorker && navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage(location.href.split(/[?#]/)[0])).catch(() => {});</script>

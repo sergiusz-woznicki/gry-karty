@@ -6,6 +6,6 @@ if (!existsSync(plik)) { if (!existsSync(cwd + 'node_modules/esbuild')) { consol
 globalThis.self ??= {};
 const { SYSTEMY, licytuj } = await import(pathToFileURL(plik).href);
 export const dds = new Dds(await loadDds()); export { SYSTEMY, licytuj };
-const F = { podpowiedz: B.podpowiedz, tabela: B.tabela };
+const F = { podpowiedz: B.podpowiedz, tabela: B.tabela, zagraj: B.zagraj };
 export const licyt = async (f, ...a) => ({ w: f === 'licytuj' ? licytuj(...a) : SYSTEMY[a[0]][f](...a.slice(1)) });
 export const gra = async (f, ...a) => ({ w: F[f](dds, ...a) });

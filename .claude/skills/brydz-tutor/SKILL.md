@@ -26,6 +26,7 @@ Uczeń to S, partner N. Gdy rozgrywa strona NS, uczeń prowadzi obie ręce N i S
 - „Rece": piki.kiery.kara.trefle. „Licytacja": w nawiasie znaczenie wg systemu. „Gra": każda lewa od wychodzącego.
 - „Lewy w otwarte karty": ile lew bierze dany gracz jako rozgrywający przy bezbłędnej grze czterech rąk na odkrytych kartach. To granica, nie wymaganie.
 - „Gorsze ... (a/b)": a = średnia strata lew na rozkładach zgodnych z tym, co było widać; b = strata przy tym jednym rozkładzie. Duże a: błąd. Małe a, duże b: pech.
+- „Boczne stoly" (tylko porównawczy): to samo rozdanie grały trzy stoły samych botów; IMP to różnica wobec ich średniej. Najpierw ustal, skąd ta różnica: inny kontrakt czy inna gra w tym samym. W jednym rozdaniu same boty różnią się między sobą średnio o ok. 2 IMP.
 - „Odzywki inne niz system": nie każda jest zła. Porównaj z „Nie pasuje" z narzędzia i z tym, czy kontrakt wyszedł rozsądny.
 
 ## Narzędzia

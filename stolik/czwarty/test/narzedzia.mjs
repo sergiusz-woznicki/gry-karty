@@ -10,6 +10,7 @@ for (const [a, re] of [[[], /rozdanie <plik>/], [['karta', 'test/opis.txt', '14'
 ma(u(['rozdanie', '-'], opis.replace('T84.', 'T8.').replace('K3.Q53', 'K.Q53')), 1, /talie/); ma(u(['rozdanie', '-'], 'cos innego'), 1, /brakuje/);
 // opis <-> historia
 const r = { ...T.zOpisu(opis), rece: undefined, id: '20261211-000002-r01', rodzaj: 'rober', ziarno: 602 }; assert.deepEqual(rozdaj(602).map(h => h.map(T.kod)), T.zOpisu(opis).rece.map(h => h.map(T.kod))); r.analiza = await T.analizuj(r, { licyt, gra }, { ms: 100 });
+r.rodzaj = 'porownawczy'; r.boczne = { o: r.o, stoly: [{ z: r.z, lew: 8, w: -50 }, { z: r.z, lew: 9, w: 400 }, { z: r.z, lew: 8, w: -50 }] };
 mkdirSync('test/tmp/rozdania/2026-12', { recursive: true }); writeFileSync('test/tmp/rozdania/2026-12/a.json', JSON.stringify(r)); writeFileSync('test/tmp/plik.json', JSON.stringify({ czwarty: 1, rozdania: [r] }));
-ma(u(['historia', 'test/tmp/rozdania', 'test/tmp/plik.json']), 0, /^Rozdań 1:/, /Rozgrywka: 1 rozdan/, /Obrona: 0 rozdan/); ma(u(['rozdanie', '-'], u(['opis', 'test/tmp/plik.json', r.id]).t), 0, /wziął 10/);
+ma(u(['historia', 'test/tmp/rozdania', 'test/tmp/plik.json']), 0, /^Rozdań 1:/, /Rozgrywka: 1 rozdan/, /Obrona: 0 rozdan/, /Porownawczy.*razem 8 IMP/); assert.match(T.opisRozdania(r), /Boczne stoly .*lew 8 9 8.*srednia 100. Ja \+8 IMP/); ma(u(['rozdanie', '-'], u(['opis', 'test/tmp/plik.json', r.id]).t), 0, /wziął 10/);
 rmSync('test/tmp/rozdania', { recursive: true }); rmSync('test/tmp/plik.json'); console.log('narzędzia OK');
