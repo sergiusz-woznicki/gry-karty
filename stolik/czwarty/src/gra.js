@@ -2,18 +2,14 @@
 // Gracze: 0 N, 1 E, 2 S, 3 W. Kolory: 0 trefl, 1 karo, 2 kier, 3 pik, 4 BA. Karta: { s, r }, r 2-14.
 // Odzywki jak w silniku licytacji: 'P', 'X', 'XX', '1C' ... '7N'.
 
+import { los, tasuj } from '../../wspolne/los.js'; export { los, tasuj };
+
 export const MIEJSCA = 'NESW', KOLORY = 'CDHSN';
 export const strona = p => p & 1; // 0 NS, 1 EW
 export const partner = p => (p + 2) & 3;
 export const taSama = (a, b) => a.s === b.s && a.r === b.r;
 
-// --- los z ziarna (rozdanie da się odtworzyć z numeru) ---
-export function los(ziarno) {
-  let a = ziarno >>> 0;
-  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
 export function talia() { const t = []; for (let s = 0; s < 4; s++) for (let r = 2; r <= 14; r++) t.push({ s, r }); return t; }
-export function tasuj(t, rnd) { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; }
 export function rozdaj(ziarno) {
   const t = tasuj(talia(), los(ziarno));
   return [0, 1, 2, 3].map(p => t.slice(p * 13, p * 13 + 13).sort((a, b) => b.s - a.s || b.r - a.r));

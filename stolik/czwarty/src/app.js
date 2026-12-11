@@ -1,13 +1,12 @@
 import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
-import { watek } from './watki.js'; import { $, KTO, OPIS, ZNAK, esc, karta, kolor, liczba, odmiana, odz, ranga, zZnakiem, poPolsku, regula, brak } from './napisy.js';
+import { watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak } from './napisy.js';
+import { $, bezInternetu, dopasuj, esc, liczba, odmiana, okno, pilnujRozmiaru, prz, przelacznik, stanOkien, stempel, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
 
 const licyt = watek('kod-licytacja'), gra = watek('kod-gra'), tlo = watek('kod-gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
 
 // --- stan ---
 // T.gra: trwająca gra (rober...), T.rozdania: jej skończone rozdania w skrócie; dalej bieżące rozdanie: ziarno + odzywki + zagrania, reszta jest z tego liczona
 const PAMIEC = 'czwarty-2';
-const nowe = () => Math.floor(Math.random() * 2 ** 31);
-const stempel = () => new Date().toLocaleString('sv').replace(/[-:]/g, '').replace(' ', '-'); // 20261211-170501
 let T = null, gen = 0, wybrana = -1, info = '', podp = null, zakresy = null, pauza = false, sam = false, optimum = null, blad = '', mysli = false;
 let P = null; // przegląd: { r: rozdanie z historii, n: ile zagrań pokazać, z: zagrania, skad }
 const pomiar = { odzywka: [], zagranie: [], losowan: [] };
@@ -197,22 +196,14 @@ function tabelaLicytacji() {
   for (let i = 0; i < pola.length; i += 4) h += '<tr>' + [0, 1, 2, 3].map(j => { const x = pola[i + j]; return `<td>${!x ? '' : x === '?' ? '?' : `<button data-o="${x[1]}" class="${x[1] === wybrana ? 'wybrana' : ''}">${odz(x[0])}</button>`}</td>`; }).join('') + '</tr>';
   return h + '</table>';
 }
-const prz = (a, t, g, d = '') => `<button data-a="${a}" ${d} class="${g ? 'glowny' : ''}">${t}</button>`;
 function tytul() {
   if (P) return P.stol ? `Boczny stół ${P.stol}` : 'Przegląd'; if (T.cw) return 'Ćwiczenie'; if (T.gra.rodzaj === 'pojedyncze') return `Rozdanie ${T.nr}`;
   if (T.gra.rodzaj === 'rober') return `Rober, rozdanie ${T.nr}`; if (naIMP()) return `Rozdanie ${T.nr} z ${ROZDAN}`;
   const n = zapis().rozdan, skonczone = T.rec && !T.rozdania.at(-1).pas; return `Chicago, rozdanie ${skonczone ? n : n + 1} z 4`;
 }
-// Największy rozmiar, przy którym wszystko mieści się na ekranie. W obrębie etapu rozdania tylko maleje, żeby nic nie skakało.
-let uKlucz = '', uTeraz = 1, uEtap = 'l';
-function dopasuj(etap) {
-  const d = document.documentElement, k = [etap, X().ziarno, d.clientWidth, d.clientHeight].join(), miesci = u => { d.style.setProperty('--u', u); return document.body.offsetHeight <= d.clientHeight && d.scrollWidth <= d.clientWidth; };
-  uEtap = etap; if (k !== uKlucz) { uKlucz = k; uTeraz = 1.3; }
-  while (!miesci(uTeraz) && uTeraz > .5) uTeraz = Math.round((uTeraz - .04) * 100) / 100;
-}
-addEventListener('resize', () => dopasuj(uEtap));
+pilnujRozmiaru();
 function rysuj() {
-  const l = L(), kon = l.koniec && (l.pas || S().koniec), k = document.body.classList; k.toggle('licytuje', !l.koniec && !P); k.toggle('koniec', !!kon); rysujStol(); dopasuj(P ? 'p' : !l.koniec ? 'l' : kon ? 'k' : 'g');
+  const l = L(), kon = l.koniec && (l.pas || S().koniec), k = document.body.classList; k.toggle('licytuje', !l.koniec && !P); k.toggle('koniec', !!kon); rysujStol(); dopasuj((P ? 'p' : !l.koniec ? 'l' : kon ? 'k' : 'g') + X().ziarno);
 }
 function rysujStol() {
   const x = X(), l = L(), s = l.koniec && !l.pas ? S() : null, kon = l.koniec && (l.pas || s.koniec), [a, b] = x.zal;
@@ -265,9 +256,6 @@ function wynik(l, s) {
 
 // --- okna ---
 const sred = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
-let oknoNr = 0; // okna liczone z bazy przychodzą z opóźnieniem: spóźnione nie może przykryć nowszego
-function okno(co, h, d = {}) { const o = $('okno'), gora = o.dataset.co === co && o.dataset.id === d.id ? o.scrollTop : 0; oknoNr++; delete o.dataset.id; Object.assign(o.dataset, { co, ...d }); o.innerHTML = `<div>${h}<div class="rzad">${prz('zamknij', 'Zamknij', 1)}</div></div>`; o.hidden = false; o.scrollTop = gora; }
-function zamknijOkno() { const o = $('okno'); oknoNr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; }
 const dataPL = r => `${+r.id.slice(6, 8)}.${r.id.slice(4, 6)} ${r.id.slice(9, 11)}:${r.id.slice(11, 13)}`;
 const krotko = r => { const l = G.stanLicytacji(r.o, r.dealer); return l.pas ? 'cztery pasy' : opisWyniku(l, r.wynik.lew); };
 function tabelaZapisu(z) {
@@ -276,7 +264,7 @@ function tabelaZapisu(z) {
   return `<table class="zapis"><tr><th>My</th><th>Oni</th></tr><tr class="nad"><td>${pole(0)}</td><td>${pole(1)}</td></tr>${z.rodzaj === 'pojedyncze' ? '' : `<tr class="pod"><td>${pole(0, 1)}</td><td>${pole(1, 1)}</td></tr>`}<tr><th>${z.suma[0]}</th><th>${z.suma[1]}</th></tr></table>`;
 }
 async function zapisIMP(z) {
-  const nr = ++oknoNr, a = await Promise.all(T.rozdania.map(x => B.wez(x.id))); if (nr !== oknoNr) return;
+  const nr = ++stanOkien.nr, a = await Promise.all(T.rozdania.map(x => B.wez(x.id))); if (nr !== stanOkien.nr) return;
   okno('zapis', `<h2>Zapis: porównawczy</h2>${a.length ? '' : '<p>Jeszcze nic.</p>'}${a.map((r, i) => { if (!r) return ''; const p = r.boczne && porownaj(r.wynik.w, r.boczne); return `<button class="wpis" data-a="analiza-z" data-id="${esc(r.id)}"><span>${i + 1}.</span><span>${krotko(r)}: ${zZnakiem(r.wynik.w)}</span><span>${p ? `${zZnakiem(p.imp)} IMP` : '…'}</span><small>${p ? `średnia ${zZnakiem(p.srednia)}` : 'boczne stoły grają'}</small></button>`; }).join('')}
 <table class="zapis"><tr><th>My</th><th>Oni</th></tr><tr><th>${z.suma[0]}</th><th>${z.suma[1]}</th></tr></table><p><small>Dotknij rozdania, żeby zobaczyć boczne stoły. IMP: różnica punktów przeliczona na małe liczby (20 pkt to 1, 100 to 3, 420 to 9), więc jedno rozdanie nie rozstrzyga meczu.</small></p>`);
 }
@@ -285,10 +273,6 @@ function opisBocznych(r, d) {
   const b = r.boczne, l = G.stanLicytacji(b.o, r.dealer), p = porownaj(r.wynik.w, b);
   return `<h3>Boczne stoły</h3><p>Ty ${zZnakiem(r.wynik.w)}, średnia botów ${zZnakiem(p.srednia)}: <b>${zZnakiem(p.imp)} IMP</b>. ${b.o.join() === r.o.join() ? `Licytowały tak samo jak ty${p.imp ? ', różnica jest w grze' : ''}.` : `Licytowały inaczej: ${b.o.map(odz).join(' ')}.`}</p>` + (l.pas ? '<p>Cztery pasy.</p>' : b.stoly.map((x, i) => `<button class="wpis" data-a="stol" ${d} data-s="${i}"><span>stół ${i + 1}</span><span>${opisWyniku(l, x.lew)}</span><span>${zZnakiem(x.w)}</span><small>pokaż grę</small></button>`).join(''));
 }
-// jasny / ciemny: wspólne dla całego Stolika (index.html czyta to samo), domyślnie jasny
-const ciemny = () => document.documentElement.classList.contains('ciemny');
-const SLONCE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>', KSIEZYC = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
-const przelacznik = () => `<button class="motyw" data-a="motyw" role="switch" aria-checked="${ciemny()}" aria-label="Tryb ciemny"><span class="${ciemny() ? '' : 'jest'}">${SLONCE}</span><span class="${ciemny() ? 'jest' : ''}">${KSIEZYC}</span></button>`;
 const okna = {
   menu() {
     const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)];
@@ -307,7 +291,7 @@ const okna = {
   },
   licytacja() { okno('licytacja', `<h2>Licytacja</h2>${tabelaLicytacji()}<div class="info">${info}</div>`); },
   async historia() {
-    const nr = ++oknoNr, a = (await B.wszystkie()).reverse(), trwala = await B.trwala(); if (nr !== oknoNr) return;
+    const nr = ++stanOkien.nr, a = (await B.wszystkie()).reverse(), trwala = await B.trwala(); if (nr !== stanOkien.nr) return;
     const st = U.statystyka(a), grupy = [], ile = T.ileGrup || 12; for (const r of a) { const k = r.gra || 'c', g = grupy.at(-1); if (g && g.k === k) g.r.push(r); else grupy.push({ k, r: [r] }); }
     const sr = x => x[0] ? `${liczba(x[1] / x[0])} lewy na rozdanie (rozdań ${x[0]})` : 'jeszcze nic';
     okno('historia', `<h2>Historia</h2>${a.length ? '' : '<p>Jeszcze pusto: rozdania zapisują się same po skończeniu.</p>'}${trwala ? '' : '<p><b>Ta przeglądarka nie pozwala zapisać historii na stałe. Zapisuj ją do pliku.</b></p>'}
@@ -316,7 +300,7 @@ ${st.rozdan ? `<p>Strata względem najlepszej gry, bez podglądania kart:<br>roz
 ${grupy.slice(0, ile).map(g => { const x = g.r[0]; return `<h3>${x.rodzaj === 'cwiczenie' ? 'Ćwiczenia' : `${RODZAJE[x.rodzaj]} <small>${dataPL(g.r.at(-1))}</small>`}</h3>` + g.r.map(r => `<button class="wpis" data-a="analiza-z" data-id="${esc(r.id)}"><span>${dataPL(r)}</span><span>${krotko(r)}</span><span>${r.boczne ? `${zZnakiem(porownaj(r.wynik.w, r.boczne).imp)} IMP` : zZnakiem(r.wynik.w)}</span><small>${r.analiza ? (n => n ? `${n} ${odmiana(n, 'uwaga', 'uwagi', 'uwag')}` : 'bez uwag')(r.analiza.karty.length + r.analiza.licytacja.length) : bledne.has(r.id) ? '' : 'liczę…'}</small></button>`).join(''); }).join('')}${grupy.length > ile ? `<div class="rzad">${prz('wiecej', 'Starsze')}</div>` : ''}`);
   },
   async analiza(id = T.rec) {
-    const nr = ++oknoNr, r = await B.wez(id); if (!r || nr !== oknoNr) return; const a = r.analiza, l = G.stanLicytacji(r.o, r.dealer), d = `data-id="${esc(id)}"`;
+    const nr = ++stanOkien.nr, r = await B.wez(id); if (!r || nr !== stanOkien.nr) return; const a = r.analiza, l = G.stanLicytacji(r.o, r.dealer), d = `data-id="${esc(id)}"`;
     let h = `<h2>Analiza: ${krotko(r)}</h2>${opisBocznych(r, d)}`;
     if (!a) h += bledne.has(id) ? '<p>Tego rozdania nie udało się policzyć.</p>' : '<p>Liczę… Zwykle kilkanaście sekund. Możesz grać dalej, analiza będzie w historii.</p>';
     else {
@@ -354,7 +338,7 @@ async function kopiuj(t) { try { await navigator.clipboard.writeText(t); return 
 const zBazy = f => d => B.wez(d.id).then(r => r && f(r, d));
 const A = {
   ...okna, analiza: () => okna.analiza(), 'analiza-z': d => okna.analiza(d.id), wiecej() { T.ileGrup = (T.ileGrup || 12) + 20; okna.historia(); }, zamknij() { zamknijOkno(); rysuj(); },
-  motyw() { const c = document.documentElement.classList.toggle('ciemny'); try { localStorage.setItem('stolik-motyw', c ? 'ciemny' : 'jasny'); } catch { /* tylko do odświeżenia */ } okna.menu(); },
+  motyw() { zmienMotyw(); okna.menu(); },
   podpowiedz, cofnij, nastepne, wroc: wrocDoGry, ponow: dalej, dalej() { pauza = false; dalej(); },
   powtorz() { B.wez(T.rec).then(r => r && cwicz(r, [], [])); }, 'od-nowa': zBazy(r => cwicz(r, [], [])),
   sam() { T.samOd = T.zagrania.length; sam = true; pauza = false; dalej(); },
@@ -388,5 +372,4 @@ const pierwszy = wczytaj(); sam = T.samOd !== null && !T.rec;
 window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !synchroTrwa }; // do testów
 dalej(); if (pierwszy) okna.nowa(); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000);
 
-// bez internetu (tylko pod adresem stolika; plik z dysku i tak działa)
-if (location.protocol !== 'file:' && location.pathname.includes('/czwarty/') && navigator.serviceWorker) navigator.serviceWorker.register('../sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage(location.href.split(/[?#]/)[0])).catch(() => {});
+bezInternetu('czwarty');

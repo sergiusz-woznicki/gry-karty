@@ -16,7 +16,7 @@ if (process.argv[2] === 'test') {
   const licencje = readFileSync('vendor/README.txt', 'utf8') + '\n' + readFileSync('vendor/yarborough/THIRD_PARTY_NOTICES.md', 'utf8');
   const bez = s => s.replaceAll('</script', '<\\/script');
   const html = readFileSync('src/index.html', 'utf8')
-    .replace('/*STYL*/', () => readFileSync('src/styl.css', 'utf8')).replace('/*LICENCJE*/', () => licencje.replaceAll('--', '- -').replaceAll('<', '&lt;'))
+    .replace('/*STYL*/', () => readFileSync('../wspolne/styl.css', 'utf8')).replace('/*LICENCJE*/', () => licencje.replaceAll('--', '- -').replaceAll('<', '&lt;'))
     .replace('/*WERSJA*/', wersja).replace('/*LICYTACJA*/', () => pak(lic)).replace('/*GRA*/', () => pak(gra)).replace('/*APP*/', () => bez(app));
   mkdirSync('dist', { recursive: true }); writeFileSync('dist/index.html', html); console.log('dist/index.html', (html.length / 1e6).toFixed(1), 'MB');
 }

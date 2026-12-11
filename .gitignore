@@ -51,3 +51,5 @@ _ref/brydz/pottage.jpg
 stolik/*/node_modules/
 stolik/*/dist/
 stolik/*/test/tmp/
+stolik/node_modules/
+stolik/dist/
