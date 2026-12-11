@@ -9,6 +9,7 @@ Testy:   npm test                                zasady, zapis, licytacja, bot n
          node test/malpa.mjs 400 1               klikanie na oślep, także w oknach i gdy boty myślą
          node test/offline.mjs                   bez internetu i aktualizacja po odświeżeniu; [adres]
          node test/tutor.mjs 6                   analiza i opis dla Claude'a w Node
+         node test/narzedzia.mjs                 narzędzia tutora na przykładzie test/opis.txt (też w npm test)
          node test/sam.mjs 40 1                  cztery boty licytują
          node test/gracz.mjs gra 20 400          cztery boty grają (ms na kartę); "dziwny 150": człowiek licytuje poza systemem
 
@@ -18,6 +19,7 @@ src/awaryjna.js   odzywka, gdy system milczy
 src/bot.js        rozgrywka: losowe rozkłady zgodne z licytacją i zagranymi kartami, każdy rozwiązany w otwarte karty, najlepszy średni zapis
 src/zapis.js      rober, chicago, rozdania pojedyncze: wszystko liczone z listy rozdań
 src/tutor.js      analiza własnych kart i odzywek, statystyka, opis rozdania i link do Claude'a
+narzedzia/        dla Claude'a (skill .claude/skills/brydz-tutor): rozdanie, karta, odzywka, historia; opis: node narzedzia/tutor.mjs
 src/baza.js       historia: IndexedDB, plik, opcjonalnie prywatne repo na GitHubie (rozdania/<rok-miesiąc>/<id>.json)
 src/reguly-pl.js  nazwy reguł SAYC po polsku
 src/app.js        ekran i przebieg; stan = ziarno rozdania, lista odzywek, lista zagrań (napisy.js: karty i odzywki jako tekst)

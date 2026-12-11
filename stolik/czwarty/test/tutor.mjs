@@ -1,11 +1,6 @@
 // Analiza na rozdaniach, w których S gra losowo: node test/tutor.mjs [N]. Sprawdza spójność analizy i pokazuje opis dla Claude'a.
-import assert from 'node:assert/strict'; import * as G from '../src/gra.js'; import * as B from '../src/bot.js'; import * as T from '../src/tutor.js'; import { SYSTEMY, licytuj } from './tmp/licytacja.mjs'; import { loadDds, Dds } from '../vendor/bridge-dds/dist/api.js';
-globalThis.self = {}; const N = +process.argv[2] || 4, dds = new Dds(await loadDds()), rnd = G.los(5);
-const licyt = async (f, ...a) => ({ w: f === 'licytuj' ? licytuj(...a) : SYSTEMY[a[0]][f](...a.slice(1)) });
-export const gra = async (f, ...a) => {
-  if (f === 'tabela') { const t = dds.CalcDDTablePBN({ cards: G.zapisPBN(a[0]) }).resTable; return { w: [0, 1, 2, 3].map(p => [3, 2, 1, 0, 4].map(m => t[m][p])) }; }
-  const [d, o] = a, w = B.srednie(dds, d, { ...o, rnd: G.los(o.ziarno) }), st = G.stanGry(d.rece, d.kontrakt.rozgrywajacy, d.kontrakt.miano, d.zagrania), otw = B.ocenKarty(dds, st.zostalo, st.lewa, st.tura, st.atu); for (const x of w.karty) x.otwarte = st.lewy[st.tura & 1] + otw.find(y => G.taSama(y.k, x.k)).lewy; return { w };
-};
+import assert from 'node:assert/strict'; import * as G from '../src/gra.js'; import * as B from '../src/bot.js'; import * as T from '../src/tutor.js'; import { SYSTEMY, dds, gra, licyt, licytuj } from '../narzedzia/silnik.mjs';
+const N = +process.argv[2] || 4, rnd = G.los(5);
 const stat = [];
 for (let i = 1; i <= N; i++) {
   const ziarno = 600 + i, dealer = i & 3, zal = [false, i % 2 > 0], rece = G.rozdaj(ziarno), o = []; let l;
@@ -16,6 +11,8 @@ for (let i = 1; i <= N; i++) {
   r.analiza = await T.analizuj(r, { licyt, gra }, { ms: 400 }); const a = r.analiza; stat.push(r);
   assert.deepEqual(T.karty(r.z).map(T.kod).join(''), r.z); assert.ok(a.strata >= 0 && a.karty.length <= a.decyzji); for (const x of a.licytacja) assert.notEqual(x.moja, x.sys);
   if (!l.pas) { const p = T.najlepszy(a.tabela, 0, zal[0]); assert.ok(!p || p.t >= p.w + 6); assert.equal(a.tabela[l.rozgrywajacy][l.miano], 13 - Math.max(...B.ocenKarty(dds, rece, [], (l.rozgrywajacy + 1) & 3, l.miano).map(x => x.lewy))); }
-  const t = T.opisRozdania(r); if (i <= 2) console.log(t + '\n'); console.log(i, 'długość linku', T.link(T.prosba(t)).length, '| decyzji', a.decyzji, 'strata', a.strata, 'błędy', a.karty.length, 'odzywki', a.licytacja.map(x => x.moja + '/' + x.sys + ' ' + x.ocena).join(', '));
+  const t = T.opisRozdania(r, { odzywki: r.o.map((x, j) => x === 'P' ? null : (SYSTEMY.sayc.znaczenie(r.o.slice(0, j + 1), 'NESW'[dealer], T.zalTekst(zal)) || {}).wiedza) }), q = T.zOpisu(t); // opis da się odczytać z powrotem i daje te same liczby
+  for (const k of ['id', 'rodzaj', 'system', 'ziarno', 'dealer', 'zal', 'o', 'z', 'samOd']) assert.deepEqual(q[k], r[k], k); assert.deepEqual(q.rece.map(h => h.map(T.kod)), rece.map(h => h.map(T.kod))); if (!l.pas) assert.deepEqual(q.wynik, r.wynik);
+  if (i <= 2) console.log(t + '\n'); console.log(i, 'długość linku', T.link(T.prosba(t)).length, '| decyzji', a.decyzji, 'strata', a.strata, 'błędy', a.karty.length, 'odzywki', a.licytacja.map(x => x.moja + '/' + x.sys + ' ' + x.ocena).join(', '));
 }
 console.log(T.opisStatystyki(T.statystyka(stat)));

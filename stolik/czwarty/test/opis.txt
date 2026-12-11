@@ -1,0 +1,7 @@
+Uzyj skilla brydz-tutor i omow ze mna to rozdanie brydzowe z aplikacji Czwarty.
+
+System SAYC. Ja = S, partner N (bot), przeciwnicy E i W (boty). Rozdaje S, po partii: nikt. Zapis: rober. Id 20261211-000002
+Rece (S.H.D.C): N K3.Q53.8765.7632 (5 PH); E T7542.K962.KQ.Q9 (10 PH); S AQJ.87.AJT9.AKJ8 (20 PH); W 986.AJT4.432.T54 (5 PH)
+Licytacja: S 2N [20-21 hcp, 2+C 2+D], W P, N 3N, E P, S P, W P
+Kontrakt 3N S, wzial 10 lew, zapis dla nas 430. Rozgrywalem obie rece N i S.
+Gra: 1. W:H4 N:HQ E:HK S:H8 | 2. E:S2 S:SJ W:S6 N:S3 | 3. S:SQ W:S8 N:SK E:S4 | 4. N:D7 E:DQ S:DJ W:D2 | 5. E:S5 S:SA W:S9 N:C2 | 6. S:CA W:C4 N:C3 E:C9 | 7. S:DA W:D3 N:D5 E:DK | 8. S:D9 W:D4 N:D6 E:S7 | 9. S:DT W:C5 N:D8 E:ST | 10. S:CK W:CT N:C6 E:CQ | 11. S:C8 W:HT N:C7 E:H2 | 12. S:CJ W:HJ N:H5 E:H6 | 13. S:H7 W:HA N:H3 E:H9

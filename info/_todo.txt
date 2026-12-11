@@ -64,7 +64,7 @@ STOLIK (wspólna nazwa gier elektronicznych, katalog stolik/; każda gra osobny 
 
 Kolejność:
  1. ZROBIONE: Czwarty (brydż), stół, boty, licytacja SAYC. stolik/czwarty/README.txt
- 2. Czwarty: zapis (rober, chicago), historia gier, tutor (analiza w aplikacji, przycisk "Omów", skill dla Claude'a z przeglądem systemów licytacyjnych), nazwy reguł po polsku
+ 2. ZROBIONE: Czwarty: zapis (rober, chicago), historia gier, tutor (analiza w aplikacji, przycisk "Omów", skill dla Claude'a z przeglądem systemów licytacyjnych: .claude/skills/brydz-tutor), nazwy reguł po polsku
  3. Czwarty: porównawczy (boczne stoły botów)
  4. Brydż z automą
  5. Gry z kolekcji, od najtańszych:

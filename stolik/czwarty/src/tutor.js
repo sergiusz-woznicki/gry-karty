@@ -13,8 +13,8 @@ export const mojaReka = (p, rozgrywajacy) => p === 2 || (p === 0 && strona(rozgr
 const blad = x => x.sr >= 0.3 || (x.pkt >= 60 && x.sr >= 0.1);
 
 /** Analiza rozdania. wykonaj = { licyt(f, ...a), gra(f, ...a) } zwracają { w }. dalej() === false przerywa. */
-export async function analizuj(r, { licyt, gra }, { ms = 1500, dalej = () => true } = {}) {
-  const rece = rozdaj(r.ziarno), d = MIEJSCA[r.dealer], zal = zalTekst(r.zal), l = stanLicytacji(r.o, r.dealer), w = { v: 1, karty: [], decyzji: 0, strata: 0, licytacja: [], odzywek: 0, tabela: null };
+export async function analizuj(r, { licyt, gra }, { ms = 1500, dalej = () => true, wszystkie = false } = {}) {
+  const rece = r.rece || rozdaj(r.ziarno), d = MIEJSCA[r.dealer], zal = zalTekst(r.zal), l = stanLicytacji(r.o, r.dealer), w = { v: 1, karty: [], decyzji: 0, strata: 0, licytacja: [], odzywek: 0, tabela: null };
   const C = zapisReki(rece[2], [0, 1, 2, 3]);
   for (let i = 0; i < r.o.length; i++) {
     if (((r.dealer + i) & 3) !== 2) continue;
@@ -32,7 +32,7 @@ export async function analizuj(r, { licyt, gra }, { ms = 1500, dalej = () => tru
     const { w: p } = await gra('podpowiedz', { rece, zagrania: zag.slice(0, i), kontrakt, poPartii: r.zal[strona(l.rozgrywajacy)], zakresy }, { ms, ziarno: r.ziarno + i }); if (!dalej()) return null;
     const naj = p.karty[0], moja = p.karty.find(x => kod(x.k) === kod(zag[i])), najO = Math.max(...p.karty.map(x => x.otwarte));
     const x = { i, k: kod(zag[i]), lepsza: kod(naj.k), sr: +(naj.lewy - moja.lewy).toFixed(2), pkt: Math.round(naj.zapis - moja.zapis), otw: najO - moja.otwarte };
-    w.decyzji++; if (x.sr > 0) w.strata += x.sr; if (blad(x)) w.karty.push(x);
+    w.decyzji++; if (x.sr > 0) w.strata += x.sr; if (blad(x)) w.karty.push(x); if (wszystkie) (w.wszystkie ??= []).push({ ...x, p: s.tura });
   }
   w.strata = +w.strata.toFixed(1); return w;
 }
@@ -47,8 +47,8 @@ export function najlepszy(tabela, str, poPartii) {
 // --- tekst dla Claude'a: zwykłe litery, kolory S H D C, honory A K Q J T ---
 const wiedza = w => (w || '').replaceAll('hcp', 'PH').replace('support pts', 'PH z ukladem').replace('NotrumpSystemsOn', '').trim();
 export function opisRozdania(r, { odzywki = null } = {}) {
-  const rece = rozdaj(r.ziarno), l = stanLicytacji(r.o, r.dealer), zag = karty(r.z), a = r.analiza, w = [];
-  w.push(`System ${r.system.toUpperCase()}. Ja = S, partner N (bot), przeciwnicy E i W (boty). Rozdaje ${MIEJSCA[r.dealer]}, po partii: ${{ None: 'nikt', 'N-S': 'my', 'E-W': 'oni', Both: 'wszyscy' }[zalTekst(r.zal)]}. Zapis: ${r.rodzaj}. Id ${r.id}`);
+  const rece = r.rece || rozdaj(r.ziarno), l = stanLicytacji(r.o, r.dealer), zag = karty(r.z), a = r.analiza, w = [];
+  w.push(`System ${r.system.toUpperCase()}. Ja = S, partner N (bot), przeciwnicy E i W (boty). Rozdaje ${MIEJSCA[r.dealer]}, po partii: ${{ None: 'nikt', 'N-S': 'my', 'E-W': 'oni', Both: 'wszyscy' }[zalTekst(r.zal)]}. Zapis: ${r.rodzaj}. Id ${r.id}, ziarno ${r.ziarno}`);
   w.push('Rece (S.H.D.C): ' + rece.map((h, p) => `${MIEJSCA[p]} ${zapisReki(h, [3, 2, 1, 0])} (${PH(h)} PH)`).join('; '));
   w.push('Licytacja: ' + r.o.map((o, i) => `${MIEJSCA[(r.dealer + i) & 3]} ${o}${odzywki && odzywki[i] && o !== 'P' ? ` [${odzywki[i]}]` : ''}`).join(', '));
   if (l.pas) w.push('Cztery pasy.');
@@ -63,6 +63,16 @@ export function opisRozdania(r, { odzywki = null } = {}) {
     if (!l.pas) w.push(`Moje zagrania: ${a.decyzji} decyzji, laczna strata ${a.strata} lewy. ` + (a.karty.length ? 'Gorsze (strata srednia przy nieznanych rekach / w otwarte karty): ' + a.karty.map(x => `lewa ${(x.i >> 2) + 1}: ${x.k}, lepiej ${x.lepsza} (${x.sr}/${x.otw})`).join('; ') : 'Bez wyraznych bledow.'));
   }
   return w.join('\n');
+}
+// Odwrotność opisRozdania: z tekstu z powrotem rozdanie (analizę trzeba policzyć na nowo).
+export function zOpisu(t) {
+  const m = (re, co) => { const x = t.match(re); if (!x) throw new Error('W opisie brakuje: ' + co); return x; };
+  const dealer = MIEJSCA.indexOf(m(/Rozdaje ([NESW])/, 'Rozdaje')[1]), zal = { nikt: [false, false], my: [true, false], oni: [false, true], wszyscy: [true, true] }[m(/po partii: (nikt|my|oni|wszyscy)/, 'po partii')[1]];
+  const wiersz = m(/Rece \(S\.H\.D\.C\): (.*)/, 'Rece')[1], rece = [...MIEJSCA].map(p => { const x = wiersz.match(new RegExp(`(?:^|; )${p} ([AKQJT2-9.]+) \\(`)); if (!x) throw new Error('W opisie brakuje reki ' + p); return x[1].split('.').flatMap((k, i) => [...k].map(c => ({ s: 3 - i, r: RANGI.indexOf(c) }))); });
+  if (rece.some(h => h.length !== 13) || new Set(rece.flat().map(kod)).size !== 52) throw new Error('Rece w opisie nie skladaja sie na talie');
+  const o = m(/Licytacja: (.*)/, 'Licytacja')[1].replace(/\[[^\]]*\]/g, '').split(',').map(x => x.trim().split(' ')[1]).filter(Boolean), l = stanLicytacji(o, dealer); if (!l.koniec) throw new Error('Licytacja w opisie jest niepelna');
+  const gra = t.match(/^Gra: (.*)/m), z = gra ? (gra[1].match(/[NESW]:[CDHS][AKQJT2-9]/g) || []).map(x => x.slice(2)).join('') : '', sam = t.match(/Od lewy (\d+) dogrywal/), id = t.match(/Id ([\w-]+)/), zi = t.match(/ziarno (\d+)/);
+  return { id: id ? id[1] : '?', rodzaj: (t.match(/Zapis: ([^.\s]+)/) || [])[1] || '?', system: m(/System (\w+)/, 'System')[1].toLowerCase(), ziarno: zi ? +zi[1] : 0, rece, dealer, zal, o, z, samOd: sam ? (+sam[1] - 1) * 4 : null, wynik: l.pas ? { lew: 0, w: 0 } : { lew: +m(/wzial (\d+) lew/, 'wzial ... lew')[1], w: +m(/zapis dla nas (-?\d+)/, 'zapis')[1] } };
 }
 export const REPO = 'sergiusz-woznicki/gry-karty';
 export const prosba = tresc => `Uzyj skilla brydz-tutor i omow ze mna to rozdanie brydzowe z aplikacji Czwarty.\n\n${tresc}`;
@@ -80,6 +90,6 @@ export function statystyka(rozdania) {
   s.reguly = [...reg.values()].sort((x, y) => y.ile - x.ile); return s;
 }
 export function opisStatystyki(s) {
-  const g = (n, x) => `${n}: ${x[0]} rozdan, srednio strata ${x[0] ? (x[1] / x[0]).toFixed(2) : '-'} lewy, wyraznych bledow ${x[2]}`;
+  const g = (n, x) => !x[0] ? `${n}: 0 rozdan` : `${n}: ${x[0]} rozdan, srednio strata ${(x[1] / x[0]).toFixed(2)} lewy, wyraznych bledow ${x[2]}`;
   return [`Rozdan z analiza: ${s.rozdan}.`, g('Rozgrywka', s.rozgrywka) + `, wygranych kontraktow ${s.kontrakty[1]} z ${s.kontrakty[0]}`, g('Obrona', s.obrona), `Odzywki: ${s.odzywek}, innych niz system ${s.inne}. Najczesciej pominiete: ${s.reguly.slice(0, 8).map(r => `${r.regula} (${regulaPL(r.regula)}) x${r.ile}`).join('; ') || '-'}`].join('\n');
 }

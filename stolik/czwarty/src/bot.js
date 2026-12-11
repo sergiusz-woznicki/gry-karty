@@ -1,6 +1,6 @@
 // Bot w rozgrywce: losuje rozkłady zgodne z tym, co widać i co powiedziała licytacja, każdy rozwiązuje w otwarte karty (DDS)
 // i gra kartę o najlepszym średnim zapisie. Zna tylko swoje karty, dziadka, zagrane karty i licytację (funkcja widok).
-import { PH, bierze, dozwolone, partner, stanGry, strona, taSama, talia, zapis, zapisPBN } from './gra.js';
+import { PH, dozwolone, los, stanGry, strona, taSama, zapis, zapisPBN } from './gra.js';
 
 export function ocenKarty(dds, rece, lewa, tura, atu) { // lewy strony gracza na posunięciu (z bieżącą włącznie) dla każdej dozwolonej karty
   const first = lewa.length ? lewa[0].p : tura;
@@ -83,3 +83,11 @@ export function zagraj(dds, dane, opcje = {}) {
   if (!st.lewa.length) while (k.r > 9) { const wyzsza = rowne.find(x => x.s === k.s && x.r === k.r + 1); if (!wyzsza) break; k = wyzsza; } // ...ale wychodząc z sekwensu honorów: najwyższa
   return { k, n: w.n, ms: w.ms };
 }
+
+// srednie + wartość każdej karty w otwarte karty; z ziarnem wynik da się powtórzyć
+export function podpowiedz(dds, d, o = {}) {
+  const w = srednie(dds, d, o.ziarno !== undefined ? { ...o, rnd: los(o.ziarno) } : o), st = stanGry(d.rece, d.kontrakt.rozgrywajacy, d.kontrakt.miano, d.zagrania), otw = ocenKarty(dds, st.zostalo, st.lewa, st.tura, st.atu), moje = st.lewy[strona(st.tura)];
+  for (const x of w.karty) x.otwarte = moje + otw.find(y => taSama(y.k, x.k)).lewy; return w;
+}
+// lewy w otwarte karty [gracz][trefl karo kier pik BA]
+export function tabela(dds, rece) { const t = dds.CalcDDTablePBN({ cards: zapisPBN(rece) }).resTable; return [0, 1, 2, 3].map(p => [3, 2, 1, 0, 4].map(m => t[m][p])); }
