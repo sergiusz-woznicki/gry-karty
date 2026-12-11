@@ -15,11 +15,61 @@ Brydż solo CUSTOM (gry/odrzucone) zostaje w odrzuconych.
 
 ---
 
-[2026-12-10] Półbrydż bliżej brydża (nadróbki nie szkodzą):
+[2026-12-11] werjsa elektroniczna:
+Masz gotowe duzo kodu do symulacji a ja mam potrzebe zagrania solo online,
+ale w jak najprostszej formie, tak, zebym mogl to odpalic na czytniku z browserem,
+wiec najlepiej standalone html/js - twoj kod i tak jest juz w js.
 
-Zbadać, czy da się i czy ma sens wersja półbrydża, która zachowa prostotę, ale jak w brydżu nadróbki nie szkodzą.
- * Obecna zasada (nadróbki dla obrońcy) jest po to, żeby słaba ręka też miała szanse. Ale ręce i tak są nierówne, więc sama słabo broni przed losem, a kosztuje nie-brydżowość.
- * Zamiast niej: wersja porównawcza jak w Brydżu z automą (wynik względem tego, co powinna dać karta).
- * Różnica: w półbrydża gra się głównie w 2 os, kompet i koop, nie solo. Kompet: porównujemy się oboje; koop: jako para.
- * Przeliczyć, przesymulować. Jeśli ma sens: dopisać jako wariant wszędzie, też w PDF-ach (gry-zwykle, polbrydz-a4-ksiazka, teoria).
- * ZROBIONE 2026-12-10: ma sens, ale z wyrównaniem za PH i premią za dograną. Wariant "Porównawczy" w tt-polbrydz.txt (sekcje 1-4), teoria w rozdziale 9. Los taki sam jak w zwykłym w 2 os i z dziadkiem, w parach trochę większy, w 3 os większy (sim/polbrydz-por.js, polbrydz-por-n.js). Czeka na próbę przy stole.
+precyzuje wymagania:
+1. brydz prawdziwy/pełny: ja solo + trzy boty jako partner + para przeciwna;
+    pełna gra z licyt, rozgr, zapisem.
+    rozne systemy licytacyjne: tu rozszerzalnosc, zeby latwo mozna bylo dorzucic kolejne;
+    na start jakies standardowo uzywane (w Polsce i na swiecie, teraz i dawniej - m. in. zeby pasowalo do systemu z ksiazki Jassema);
+    rober/chicago + porownanwczy: w tle odpalane jest iles tam bocznych "stolików": boty grające to samo rozdanie.
+    boty najprosciej chyba zrobic przez reuzycie gotowca, jest np. jakis DDS (doble dummy solver),
+    np. w Rust, wtedy mozna go w webassembly odpalic?
+    one liczą w otwarte karty wiec moze to nie jest dobre do porownania? natomiast to jest na pewno dobre do opcjonalnych podpowiedzi:
+    jaki ruch teraz da potencjalnie ile lew max przy optymalnym rozegraniu kolejnych ruchow w otwarte karty.
+    a moze masz sam cos lepszego w gotowym kodzie dla botów?
+    plus licytacja: to pewnie tez nie jest trywialny task, moze tez są gotowce?
+2. brydz z automą: ja solo + trzy automy jak teraz, obsługiwane przez aplikacje
+3. gry z kolekcji głównej: kazda albo wybrane, w głównych wersjach (np. Skat w wersji 3 os), 
+    wszedzie: ja solo + boty uzupełniają komplet graczy.
+
+Cel dla 3: dac solo elektroniczne zamiast samoobłsugiwanej automy w realu.
+Cel dla 2: dac solo elektroniczne - wersję jak z automą real, ale bez uciążliwosci jej samoobłsugi.
+Cel dla 1: dac solo elektroniczne dla prawdziwego brydza. są gotowe apki ale płatne albo z reklamami.
+Cel dalszy dla 1: mozliwosc latwego podlaczenia do AI w celu analizy i komentowania rozgrywki: AI jako tutor. 
+    opcja najprostsza: export sesji (rozdanie, przebieg licytacji, przebieg rozgrywki) 
+    do formatu, ktory potem przeczyta claude code lokalnie. upierliwe, bo chodzilo o to, zebym mogl tego
+    uzywac na czytnkiu z przegladarka - a tu trzeba przejsc na lapka. łamie ciąglosc ux.
+    dlatego lepiej: export do repo na gh i otwieram sobie https://claude.ai/code w drugim tabie, ten ma dostep do gh.
+    a moze sam kod moze jakos analizowac, nie tylko podpowiadac optymalne?
+
+Priorytety: bardzo nierówne: 
+tak naprawde zalezy mi na 1, razem z tym rozszerzeniem tutora AI.
+reszta - bardziej dla kompletu, priorytet bardzo niski: tylko jesli effort niewielki.
+
+Wszedzie UI minimalistyczny:
+zadnej grafiki, wystarczy tekstowa reprezentacja kart (A♠, K♥ albo z kolorami: D♦️, W♣️)
+i układ przestrzenny (gracze z miejscami jak przy stole).
+
+zautomatyzowany zapis na bieżąco: calych rozdan i wiekszych calosci (robrów, 4/8-rozdaniowych meczy itp).
+
+dopowiedz sobie reszte. ma byc funkclonalnie, wygodnie i uzytecznie a nie wodotryskowe wizualnie: to dla mnie, do nauki.
+
+---
+
+STOLIK (wspólna nazwa gier elektronicznych, katalog stolik/; każda gra osobny plik HTML, spis gier na stronie głównej)
+
+Kolejność:
+ 1. ZROBIONE: Czwarty (brydż), stół, boty, licytacja SAYC. stolik/czwarty/README.txt
+ 2. Czwarty: zapis (rober, chicago), historia gier, tutor (analiza w aplikacji, przycisk "Omów", skill dla Claude'a z przeglądem systemów licytacyjnych), nazwy reguł po polsku
+ 3. Czwarty: porównawczy (boczne stoły botów)
+ 4. Brydż z automą
+ 5. Gry z kolekcji, od najtańszych:
+    a) lewowe, wspólny stół i jeden ogólny bot (losowanie ukrytych kart, jak w sim/pomfw.js): najpierw Półbrydż, potem Spades, Ninety-Nine, Skat, Kierki, 358, Tysiąc, 500, Oh Hell, German Whist, MiniBridge
+    b) solo bez botów: Regicide, The Emissary, Optrita, Lonely Hearts, Scoundrel, Gridcannon, pasjanse
+    c) układowe i pozostałe (każda własny ekran i bot): Gin, Remik-rynek, Machiavelli, Łańcuch, Sąsiedzi, Zaciąg...
+ 6. Dalsze systemy licytacyjne w Czwartym (moduły w src/systemy; wybór po przeglądzie)
+Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grze, nie wcześniej.

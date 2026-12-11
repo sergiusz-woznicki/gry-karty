@@ -6,6 +6,8 @@ Trzy zbiory gier karcianych, wszystko po polsku: zasady w zwykłych plikach `.tx
 - **spec**: gry kooperacyjne z klimatem na talie specjalne (muminkowe, All In: Predictions);
 - **brydż-nauka**: osobna seria do nauki prawdziwego brydża samemu, przy stole, bez ekranu.
 
+Osobno, na ekran: **Stolik** (katalog stolik/), gry w przeglądarce z botami w miejsce brakujących graczy. Pierwsza: **[Czwarty](stolik/czwarty/README.txt)**, prawdziwy brydż, ty i trzy boty (w budowie).
+
 Główna gra to **[Półbrydż](gry/wybrane/tt-polbrydz.txt)** (*Wciskany, Na styk*): licytacja i lewy jak w brydżu, ale na małej talii i bez systemów licytacyjnych. Liczy się trafienie dokładnie w kontrakt, a słaba ręka może wcisnąć przeciwnikowi nadróbki. Wariant porównawczy jest bliżej brydża: nadróbki nie szkodzą, a kto miał słabszą kartę, dostaje za to punkty wyrównania.
 
 ## Założenia

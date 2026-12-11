@@ -1,0 +1,21 @@
+# Buduje gry z katalogu stolik/ i wystawia je na GitHub Pages.
+name: Stolik
+on:
+  push: { branches: [main], paths: ['stolik/**', '.github/workflows/stolik.yml'] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  strona:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm test && npm run build
+        working-directory: stolik/czwarty
+      - run: mkdir -p _site/czwarty && cp stolik/index.html _site/ && cp stolik/czwarty/dist/index.html _site/czwarty/
+      - uses: actions/upload-pages-artifact@v3
+      - id: p
+        uses: actions/deploy-pages@v4

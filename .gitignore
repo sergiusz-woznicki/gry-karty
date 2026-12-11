@@ -48,3 +48,6 @@ pdf/src/*.html
 pdf/src/brydz/*.html
 __pycache__/
 _ref/brydz/pottage.jpg
+stolik/*/node_modules/
+stolik/*/dist/
+stolik/*/test/tmp/
