@@ -1,5 +1,5 @@
 // Wszystkie gry w Node: node test/gry.mjs [id...]. Zasady się domykają, karty się nie gubią, bot i ekran nie znają cudzych kart, bot wygrywa z losowym.
-import assert from 'node:assert/strict'; import { readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { los } from '../wspolne/los.js'; import { klucz, kopia, kto, mysl } from '../wspolne/bot.js'; import { domyslne, nowyMecz, obraz, odtworz, zamknij } from '../wspolne/stol.js';
+import assert from 'node:assert/strict'; import { readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { los } from '../wspolne/los.js'; import { klucz, kopia, kto, mysl } from '../wspolne/bot.js'; import { domyslne, nowyMecz, obraz, odtworz, przebieg, zamknij } from '../wspolne/stol.js'; import { karta } from '../wspolne/karty.js';
 const tylko = process.argv.slice(2), N = +process.env.N || 30, PROB = +process.env.PROB || 60, szczegolowe = new Set(readdirSync('test').filter(x => x.startsWith('gra-')).map(x => x.slice(4, -4)));
 const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => o.lista.map(([v]) => ({ ...x, [o.id]: v }))), [{}]);
 const posortuj = t => t.slice().sort((a, b) => a - b), widok = (G, s, m, ja) => { const o = obraz(G, s, m, ja); return JSON.stringify([o.gora, o.gracze, o.srodek, o.reka, o.L, o.d.przyciski.map(r => G.etykieta ? G.etykieta(s, r) : r), o.w.pytanie]); };
@@ -14,13 +14,14 @@ for (const g of SPIS.flatMap(x => x.gry)) {
         if (G.talia) assert.deepEqual(posortuj(G.karty(s)), posortuj(typeof G.talia === 'function' ? G.talia(s) : G.talia), 'karty się nie zgadzają');
         if (n % (i < 3 ? 3 : 11) === i % 3 && !G.automat?.(s, rnd)) for (let p = 0; p < (G.tylkoMoje ? 1 : m.n); p++) { // losowanie zachowuje wszystko, co gracz widzi, i nie zdradza reszty
           const d = G.losuj(s, p, rnd); const a1 = widok(G, d, m, p), a2 = widok(G, s, m, p); if (a1 !== a2) { let q = 0; while (a1[q] === a2[q]) q++; assert.fail(`widok gracza ${p} zdradza albo gubi informację: ...${a2.slice(q - 120, q + 80)}... zamiast ...${a1.slice(q - 20, q + 80)}`); } if (G.talia) assert.deepEqual(posortuj(G.karty(d)), posortuj(typeof G.talia === 'function' ? G.talia(s) : G.talia), 'losuj gubi karty'); proby++; if (JSON.stringify(d) !== JSON.stringify(s)) inne++;
+          if (p === 0 && Array.isArray(s.rece)) { const tx = przebieg(G, m, z, ruchy, 0).split('\n').filter(x => x.startsWith('Lewa')).join('\n'), tk = k => karta(k).replace(/<[^>]*>/g, ''); for (let q = 1; q < s.rece.length; q++) for (const k of Array.isArray(s.rece[q]) ? s.rece[q] : []) if (typeof k === 'number' && tk(k) !== '★' && !(Array.isArray(d.rece[q]) && d.rece[q].includes(k)) && tx.includes(' ' + tk(k))) assert.fail(`przebieg zdradza ukrytą kartę ${tk(k)} gracza ${q}:\n${tx}`); }
         }
         const r = i % 2 && G.szybki ? (a ?? G.szybki(s, L, rnd)) : L[Math.floor(rnd() * L.length)]; assert.ok(L.some(x => klucz(x) === klucz(r)), 'szybki: ruch spoza listy'); if (G.opis) assert.ok(typeof (G.opis(s, r) ?? '') === 'string');
         G.graj(s, r); ruchy.push(r); n++; assert.ok(n < 5000, 'rozdanie się nie kończy');
       }
     } catch (e) { console.error('BŁĄD', ctx()); throw e; }
     assert.equal(JSON.stringify(odtworz(G, m, z, JSON.parse(JSON.stringify(ruchy)))), JSON.stringify(s), 'odtworzenie z zapisu'); assert.ok(G.ruchy(s) !== undefined);
-    const w = G.wynik(s); assert.ok(w.punkty.length === m.n && w.punkty.every(Number.isFinite), JSON.stringify(w)); ruchow += n; maks = Math.max(maks, n); rozdan++;
+    assert.ok(przebieg(G, m, z, ruchy, 0).includes('Przebieg rozdania:'), 'przebieg po końcu rozdania'); const w = G.wynik(s); assert.ok(w.punkty.length === m.n && w.punkty.every(Number.isFinite), JSON.stringify(w)); ruchow += n; maks = Math.max(maks, n); rozdan++;
     if (i < 2) { // cały mecz się kończy
       let k = null, q = 0; zamknij(G, m, s); while (!(k = G.koniecMeczu(m)) && !(G.bezKonca && q > 60)) { const t = G.rozdaj(m, los(z + ++q)); let c = 0; while (!t.koniec) { const a = G.automat && G.automat(t, rnd), L = G.ruchy(t); G.graj(t, a ?? (G.szybki ? G.szybki(t, L, rnd) : L[Math.floor(rnd() * L.length)])); assert.ok(c++ < 5000); } zamknij(G, m, t); m = JSON.parse(JSON.stringify(m)); assert.ok(q < 400, 'mecz się nie kończy'); } assert.ok(G.bezKonca || k.tekst); if (G.zapisHTML) assert.ok(G.zapisHTML(m)); meczy++;
     }

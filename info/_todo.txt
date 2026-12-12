@@ -1,8 +1,5 @@
 TODO
 Stan 2026-12-12. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
 
-NISKI PRIORYTET
-- [4] (niski) Stolik: "Zapytaj Claude'a" o całe bieżące rozdanie, nie tylko o ekran. Teraz (wspólne dla wszystkich gier, stol.js) w pytaniu idzie tylko tekst ekranu: ręka, stół, bieżąca lewa i krótki dziennik ruchów od twojego ostatniego. Zakres (decyzja usera 2026-12-12): wystarczy całe rozdanie, cały mecz niepotrzebny. Plan: odtworzyć T.ruchy bieżącego rozdania jako tekst (G.opis albo etykieta, kto co zagrał); w trakcie tylko ruchy jawne, po końcu rozdania także wszystkie ręce; Półbrydż ładniej (lewy po kolei). Za długie na link: kopiowanie do schowka. Wycena: mała, ok. pół sesji.
-
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
