@@ -80,7 +80,7 @@ Kolejność:
     Machiavelli (+ wersja z lewami), Haggis, Tichu, 
     Rozkaz, Front, Scopone, Kamienice, Patroni, Sąsiedzi, Łańcuch, GOPS, Zaciąg, Pogranicze. 
     ZROBIONE c) całe: GOPS, Scopa i Scopone, Front, Łańcuch, Machiavelli, Haggis, Tichu, Rozkaz, Kamienice, Patroni, Sąsiedzi, Zaciąg, Pogranicze, Machiavelli z lewami. Strona główna: rodziny i dane ze spisu, filtry.
-    ZROBIONE z d): Cuttle, Trzy rzędy, Kasyno, Skitgubbe, Area 52, Card Capture, Cztery stosy, Mahjong pasjans, Pasjanse otwarte, Russian Bank, Open Whist (bez licytacji), Półbrydż: Drabina, Przetarg, Dwie tajemnice, Połówki, Regicide, Scoundrel (bot: dogrywki chciwego gracza, 39% lochów z plecakiem), 8 Zamków (solo, koop 2-3 z botami; bot solo 6+ zamków w 70% kampanii, sim 65%; koop 2 50%), Gin (bez oczek i na oczka; bot = mocny gracz z sim, 60% rozdań z prostym). DO ROZMOWY: Peasant's Revolt - opis niepełny (szturm na Tower, pokonane figury); przy mojej interpretacji 1% partii dochodzi do Tower. Dalej: Conquian, Kanasta, Mahjong karciany, Remik z rynkiem, Big Two, potem krok 6.
+    ZROBIONE z d): Cuttle, Trzy rzędy, Kasyno, Skitgubbe, Area 52, Card Capture, Cztery stosy, Mahjong pasjans, Pasjanse otwarte, Russian Bank, Open Whist (bez licytacji), Półbrydż: Drabina, Przetarg, Dwie tajemnice, Połówki, Regicide, Scoundrel (bot: dogrywki chciwego gracza, 39% lochów z plecakiem), 8 Zamków (solo, koop 2-3 z botami; bot solo 6+ zamków w 70% kampanii, sim 65%; koop 2 50%), Gin (bez oczek i na oczka; bot = mocny gracz z sim, 60% rozdań z prostym), Remik z rynkiem (2-5 os), Conquian (bot 75% z prostym), Big Two (2-4 os), Mahjong karciany (2-4 os i solo z wiatrami; bot = mocny gracz z sim). DO ROZMOWY: Peasant's Revolt - opis niepełny (szturm na Tower, pokonane figury); przy mojej interpretacji 1% partii dochodzi do Tower. Zostaje: Kanasta. Kolejność (2026-12-12): 7, potem 6, potem 8 (z Kanastą).
     reszta - nie.
     d) jednak cala reszta :)  (zaznacz [x] te, ktore warto; reszte pomine)
        po || metryki z _spis.txt: osoby, talia, czas, tryby (K/S/C), mechaniki, okazje; Miary los·zasady·strategia, miód = 2×strategia - los - zasady
@@ -127,6 +127,8 @@ Kolejność:
 Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grze, nie wcześniej.
 
  7. zbadać „Zapytaj Gemini” obok „Zapytaj Claude'a” w oknie „?”.
+
+8. domkniecie kompletnosci gier z koleckcji glownej: jesli cos zostalo nie zrobione (bo bylo przeze mnie odrzucone), jednak dorób, ale na prawach "bez zmóżdżania", na lekko.
 
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
