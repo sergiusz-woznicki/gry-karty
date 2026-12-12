@@ -6,7 +6,7 @@ Trzy zbiory gier karcianych, wszystko po polsku: zasady w zwykłych plikach `.tx
 - **spec**: gry kooperacyjne z klimatem na talie specjalne (muminkowe, All In: Predictions);
 - **brydż-nauka**: osobna seria do nauki prawdziwego brydża samemu, przy stole, bez ekranu.
 
-Osobno, na ekran: **[Stolik](https://sergiusz-woznicki.github.io/gry-karty/)**, gry w przeglądarce z botami w miejsce brakujących graczy; działa też bez internetu po pierwszym otwarciu. Pierwsza gra: **[Czwarty](https://sergiusz-woznicki.github.io/gry-karty/czwarty/)**, prawdziwy brydż, ty i trzy boty ([opis](stolik/czwarty/README.txt)).
+Osobno, na ekran: **[Stolik](https://sergiusz-woznicki.github.io/gry-karty/)**, gry w przeglądarce z botami w miejsce brakujących graczy; działa też bez internetu po pierwszym otwarciu. Pierwsza gra: **[Brydż](https://sergiusz-woznicki.github.io/gry-karty/brydz/)**, prawdziwy brydż, ty i trzy boty ([opis](stolik/czwarty/README.txt)).
 
 Główna gra to **[Półbrydż](gry/wybrane/tt-polbrydz.txt)** (*Wciskany, Na styk*): licytacja i lewy jak w brydżu, ale na małej talii i bez systemów licytacyjnych. Liczy się trafienie dokładnie w kontrakt, a słaba ręka może wcisnąć przeciwnikowi nadróbki. Wariant porównawczy jest bliżej brydża: nadróbki nie szkodzą, a kto miał słabszą kartę, dostaje za to punkty wyrównania.
 

@@ -208,7 +208,7 @@ function rysuj() {
 function rysujStol() {
   const x = X(), l = L(), s = l.koniec && !l.pas ? S() : null, kon = l.koniec && (l.pas || s.koniec), [a, b] = x.zal;
   $('gora').innerHTML = naglowek(tytul(), `<span>rozdaje ${KTO[x.dealer]}</span><span>po partii: ${a && b ? 'wszyscy' : a ? 'wy' : b ? 'oni' : 'nikt'}</span>`
-    + (s ? `<span>kontrakt <b>${odz(l.kontrakt)}${[' ', ' ktr ', ' rktr '][l.kontra]}${KTO[l.rozgrywajacy]}</b></span><span>lewy wy <b>${s.lewy[0]}</b>, oni <b>${s.lewy[1]}</b></span>` : ''));
+    + (s ? `<span>kontrakt <b>${odz(l.kontrakt)}${[' ', ' ktr ', ' rktr '][l.kontra]}${KTO[l.rozgrywajacy]}</b></span><span>lewy wy <b>${s.lewy[0]}</b>, oni <b>${s.lewy[1]}</b></span>` : ''), P ? '' : '<button class="menu" data-a="pomoc" aria-label="Wyjaśnij">?</button>');
   for (const p of [0, 1, 2, 3]) rysujReke(p, l, s);
   let c = '';
   if (kon) c = wynik(l, s);
@@ -277,6 +277,24 @@ function opisBocznych(r, d) {
   return `<h3>Boczne stoły</h3><p>Ty ${zZnakiem(r.wynik.w)}, średnia botów ${zZnakiem(p.srednia)}: <b>${zZnakiem(p.imp)} IMP</b>. ${b.o.join() === r.o.join() ? `Licytowały tak samo jak ty${p.imp ? ', różnica jest w grze' : ''}.` : `Licytowały inaczej: ${b.o.map(odz).join(' ')}.`}</p>` + (l.pas ? '<p>Cztery pasy.</p>' : b.stoly.map((x, i) => `<button class="wpis" data-a="stol" ${d} data-s="${i}"><span>stół ${i + 1}</span><span>${opisWyniku(l, x.lew)}</span><span>${zZnakiem(x.w)}</span><small>pokaż grę</small></button>`).join(''));
 }
 const okna = {
+  // „?”: co się teraz dzieje i pytanie do Claude'a (skill brydz-tutor) albo Gemini; w opisie tylko to, co widać przy stole
+  async pomoc() {
+    const nr = ++stanOkien.nr, x = X(), l = L(), s = l.koniec && !l.pas ? S() : null, R = rece(), kon = l.koniec && (l.pas || s.koniec);
+    const zn = []; for (let i = 0; i < x.odzywki.length; i++) if (x.odzywki[i] !== 'P') { try { const { w } = await licyt('znaczenie', T.ust.system, x.odzywki.slice(0, i + 1), KTO[x.dealer], zal()); zn[i] = w && w.wiedza; } catch { /* bez znaczenia */ } }
+    if (nr !== stanOkien.nr) return;
+    const widac = p => p === 2 || kon || (s && ((s.dziadekWidoczny && p === s.dziadek) || (p === 0 && moj(0, l) && (l.rozgrywajacy === 0 || s.dziadekWidoczny))));
+    const reka = p => G.zapisReki(kon ? R[p] : s ? s.zostalo[p] : R[p], [3, 2, 1, 0]);
+    const co = kon ? 'Rozdanie skończone.' : !l.koniec ? (l.tura === 2 ? 'Licytacja: twoja odzywka.' : `Licytacja: mówi ${OPIS[l.tura]}.`) : `Rozgrywka: kontrakt ${odz(l.kontrakt)}${['', ' z kontrą', ' z rekontrą'][l.kontra]}, rozgrywa ${OPIS[l.rozgrywajacy]}, dziadek ${OPIS[s.dziadek]}. ${moj(s.tura, l) ? `Twój ruch${s.tura === 0 ? ' (za dziadka N)' : ''}.` : `Gra ${OPIS[s.tura]}.`}`;
+    const w = [`System ${T.ust.system.toUpperCase()}. Ja = S, partner N (bot), przeciwnicy E i W (boty). Rozdaje ${KTO[x.dealer]}, po partii: ${{ None: 'nikt', 'N-S': 'my', 'E-W': 'oni', Both: 'wszyscy' }[zal()]}.`, co];
+    w.push('Widoczne rece (S.H.D.C): ' + [0, 1, 2, 3].filter(widac).map(p => `${KTO[p]} ${reka(p)}`).join('; '));
+    w.push('Licytacja: ' + (x.odzywki.map((o, i) => `${KTO[(x.dealer + i) & 3]} ${o}${zn[i] ? ` [${zn[i]}]` : ''}`).join(', ') || 'jeszcze nikt nie mowil'));
+    if (s && s.historia.length + s.lewa.length) w.push('Gra: ' + [...s.historia.map(h => h.lewa), ...(s.lewa.length ? [s.lewa] : [])].map((lw, i) => `${i + 1}. ${lw.map(y => KTO[y.p] + ':' + U.kod(y.k)).join(' ')}`).join(' | '));
+    const opis = w.join('\n');
+    pomocTekst = { claude: U.prosba(opis) + '\n\nPytanie: ', gemini: `Jestes tutorem brydza. Gram w aplikacji Brydz (przegladarka, ja S i trzy boty, system licytacyjny ${T.ust.system.toUpperCase()}). Odpowiedz krotko po polsku, prostym jezykiem; nie zgaduj kart, ktorych nie widac.\n\n${opis}\n\nPytanie: ` };
+    okno('pomoc', `<h2>Co tu się dzieje</h2><p>${esc(co)}</p><p>Podpowiedź (przycisk przy stole) mówi, co zrobiłby bot. Znaczenie odzywki: dotknij jej w tabeli licytacji. Po rozdaniu: Analiza.</p>
+<h2>Zapytaj Claude'a lub Gemini</h2><p>W pytaniu idzie opis stołu: twoja ręka, dziadek, licytacja ze znaczeniami i zagrane karty. Ręce, których nie widzisz, zostają ukryte.</p><textarea id="pytanie" rows="3" placeholder="np. czemu partner nie podniósł mojego koloru?"></textarea>
+<div class="rzad lewo">${prz('pomoc-claude', 'Zapytaj Claude\'a')}${prz('pomoc-gemini', 'Zapytaj Gemini')}</div><p id="kopia"></p><p><small>Gemini nie przyjmuje pytania z linku: przycisk kopiuje je i otwiera Gemini; wklej tam (Ctrl+V).</small></p>`);
+  },
   menu() {
     const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)];
     okno('menu', `<h2>Brydż</h2><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>
@@ -338,10 +356,13 @@ async function historiaDlaClaude() {
 }
 async function kopiuj(t) { try { await navigator.clipboard.writeText(t); return true; } catch { const p = document.createElement('textarea'); p.value = t; document.body.append(p); p.select(); const ok = document.execCommand('copy'); p.remove(); return ok; } }
 
+let pomocTekst = null; const pytanie = () => ($('pytanie') ? $('pytanie').value.trim() : '') || '(dopisze w rozmowie)';
 const zBazy = f => d => B.wez(d.id).then(r => r && f(r, d));
 const A = {
   ...okna, analiza: () => okna.analiza(), 'analiza-z': d => okna.analiza(d.id), wiecej() { T.ileGrup = (T.ileGrup || 12) + 20; okna.historia(); }, zamknij() { zamknijOkno(); rysuj(); },
   motyw() { zmienMotyw(); rysuj(); },
+  'pomoc-claude'() { if (!pomocTekst) return; const u = U.link(pomocTekst.claude + pytanie(), repa()); window.open(u, '_blank', 'noopener'); },
+  'pomoc-gemini'() { if (!pomocTekst) return; const t = pomocTekst.gemini + pytanie(), k = navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject(); window.open('https://gemini.google.com/app', '_blank', 'noopener'); k.then(() => { $('kopia').textContent = 'Skopiowane: wklej w Gemini (Ctrl+V).'; }, () => kopiuj(t).then(ok => { $('kopia').textContent = ok ? 'Skopiowane: wklej w Gemini (Ctrl+V).' : 'Nie udało się skopiować.'; })); },
   podpowiedz, cofnij, nastepne, wroc: wrocDoGry, ponow: dalej, dalej() { pauza = false; dalej(); },
   powtorz() { B.wez(T.rec).then(r => r && cwicz(r, [], [])); }, 'od-nowa': zBazy(r => cwicz(r, [], [])),
   sam() { T.samOd = T.zagrania.length; sam = true; pauza = false; dalej(); },
@@ -378,4 +399,4 @@ const pierwszy = wczytaj(); sam = T.samOd !== null && !T.rec;
 window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !synchroTrwa }; // do testów
 dalej(); if (pierwszy) okna.nowa(); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000);
 
-bezInternetu('czwarty');
+bezInternetu(location.pathname.includes('/czwarty/') ? 'czwarty' : 'brydz');
