@@ -116,6 +116,10 @@ group(OPENING, "One of a suit", "OneLevelSuitOpening");
 group(OPENING, "1NT, 2NT and 3NT", "NotrumpOpening", "ThreeNotrumpOpening");
 group(OPENING, "Strong 2♣", "StrongTwoClubs");
 group(OPENING, "Preempts", "PreemptiveOpen");
+// gry-karty: Wspólny Język (z3b/wj.ts)
+group(OPENING, "Wspólny Język", "WJOneClub", "WJOneLevelSuitOpening", "WJNotrumpOpening", "WJTwoClubs", "WJMulti", "WJTwoSuiter", "WJTwoNotrumpMinors", "WJPreemptiveOpen");
+group(RESPONDING, "Wspólny Język", "WJNegativeResponse", "WJOneMajorResponse", "WJNotrumpResponseToClub", "WJTwoMinorResponseToClub", "WJThreeLevelResponseToClub", "WJResponseToTwoClubs", "WJResponseToMulti", "WJResponseToTwoSuiter", "WJResponseToMinors");
+group(OPENER_REBID, "Wspólny Język", "WJRebidAfterNegative", "WJRebidAfterMajor", "WJAnswerTwoClubsRelay", "WJAnswerMulti", "WJAnswerTwoSuiterAsk", "WJMultiRescue", "WJAfterAskAnswer");
 group(RESPONDING, "Raises", "Raise", "Jacoby2N", "RaiseOverTakeoutDouble");
 group(
   RESPONDING,

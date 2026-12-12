@@ -67,6 +67,9 @@ export const annotations = makeEnum(
 
   // 2/1: the call forces to game (ACTIVE.system.gameForce).
   "GameForcing",
+  // gry-karty, Wspólny Język: 2♣ (Precision) i polskie dwukolorówki 2♥/2♠ są naturalne
+  "PrecisionTwoClubs",
+  "PolishTwoSuiter",
   "Artificial",
   // NOTE: RuleCompiler._compileAnnotations will automatically imply
   // "Artificial" when encountering any annotations > Artificial.
@@ -88,6 +91,13 @@ export const annotations = makeEnum(
   "Jordan",
   "Lebensohl",
   "LeadDirectingDouble",
+  // gry-karty, Wspólny Język (sztuczne): 1♣ wieloznaczne, 1♦ negat, Multi, 2BA na młodszych, pytania, „do koloru”
+  "PolishClub",
+  "WJNegative",
+  "Multi",
+  "WJMinors",
+  "WJRelay",
+  "WJPassOrCorrect",
 );
 
 // Used by RuleCompiler._compileAnnotations.

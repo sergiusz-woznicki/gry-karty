@@ -218,7 +218,31 @@ Unforced Rebid Original Suit By Opener|powtórzenie koloru otwarcia
 Unusual 2NT|2BA: dwa kolory młodsze (Unusual)
 Unusual 2 N Simple Preference Response|wybór młodszego po 2BA (Unusual)
 Waiting Response To Strong Two Clubs|2♦ wyczekujące po silnym 2♣
-Weak New Suit After One Notrump Response|nowy kolor po odpowiedzi 1BA: słaby`;
+Weak New Suit After One Notrump Response|nowy kolor po odpowiedzi 1BA: słaby
+W J One Club|WJ: 1♣ polski (12-14 zrównoważone, 15-17 z treflami albo 18+)
+W J One Level Suit Opening|WJ: otwarcie jeden w kolor
+W J Notrump Opening|WJ: otwarcie 1BA 15-17
+W J Two Clubs|WJ: 2♣ 11-14 z treflami
+W J Multi|WJ: 2♦ Multi, słaba szóstka starsza
+W J Two Suiter|WJ: 2♥/2♠ słaby dwukolorowiec
+W J Two Notrump Minors|WJ: 2BA słaby na młodszych
+W J Preemptive Open|WJ: otwarcie blokujące
+W J Negative Response|WJ: 1♦ negatywne po 1♣
+W J One Major Response|WJ: starsza czwórka po 1♣
+W J Notrump Response To Club|WJ: bez atu po 1♣
+W J Two Minor Response To Club|WJ: młodsza piątka po 1♣ (do dogranej)
+W J Three Level Response To Club|WJ: kolor na poziomie trzech po 1♣
+W J Response To Two Clubs|WJ: odpowiedź na 2♣
+W J Response To Multi|WJ: odpowiedź na Multi
+W J Response To Two Suiter|WJ: odpowiedź na dwukolorowca
+W J Response To Minors|WJ: wybór młodszego po 2BA
+W J Rebid After Negative|WJ: powtórzenie po 1♣ 1♦
+W J Rebid After Major|WJ: powtórzenie po 1♣ i starszym
+W J Answer Two Clubs Relay|WJ: odpowiedź na pytanie 2♦ po 2♣
+W J Answer Multi|WJ: otwierający Multi pokazuje kolor
+W J Answer Two Suiter Ask|WJ: dwukolorowiec pokazuje drugi kolor
+W J Multi Rescue|WJ: Multi z kontrą, ucieczka w kolor
+W J After Ask Answer|WJ: po odpowiedzi na pytanie: dograna albo 3BA`;
 const MAPA = new Map(T.trim().split('\n').map(w => w.split('|')));
 export const regulaPL = n => MAPA.get(n) || n;
 export const REGULY = MAPA;

@@ -11,10 +11,12 @@
 // Ręce "trefl.karo.kier.pik"; odzywki 'P', 'X', 'XX', '1C' ... '7N'; dealer 'N' 'E' 'S' 'W'; zal 'None' | 'N-S' | 'E-W' | 'Both'.
 import * as sayc from "./sayc";
 import * as dwanajeden from "./dwanajeden";
+import * as wj from "./wj";
 import { awaryjna } from "../awaryjna.js";
 
 export const SYSTEMY = {
   sayc: { nazwa: "SAYC", pelna: "Standard American Yellow Card", ...sayc },
+  wj: { nazwa: "WJ", pelna: "Wspólny Język 2005 (etap 1: otwarcia, odpowiedzi na 1♣ i dwójki; dalej jak SAYC)", ...wj },
   "2/1": { nazwa: "2/1", pelna: "2/1: dwa na jeden, nowy kolor na poziomie dwóch forsuje do dogranej", ...dwanajeden },
 };
 type Id = keyof typeof SYSTEMY;
