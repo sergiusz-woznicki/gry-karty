@@ -279,6 +279,9 @@ function opisBocznych(r, d) {
   const b = r.boczne, l = G.stanLicytacji(b.o, r.dealer), p = porownaj(r.wynik.w, b);
   return `<h3>Boczne stoły</h3><p>Ty ${zZnakiem(r.wynik.w)}, średnia botów ${zZnakiem(p.srednia)}: <b>${zZnakiem(p.imp)} IMP</b>. ${b.o.join() === r.o.join() ? `Licytowały tak samo jak ty${p.imp ? ', różnica jest w grze' : ''}.` : `Licytowały inaczej: ${b.o.map(odz).join(' ')}.`}</p>` + (l.pas ? '<p>Cztery pasy.</p>' : b.stoly.map((x, i) => `<button class="wpis" data-a="stol" ${d} data-s="${i}"><span>stół ${i + 1}</span><span>${opisWyniku(l, x.lew)}</span><span>${zZnakiem(x.w)}</span><small>pokaż grę</small></button>`).join(''));
 }
+// Gemini nie czyta repozytorium: w prompcie wskazówki tutora (wkompilowane z .claude/skills/brydz-tutor), opis systemu i linki do reszty
+const REPO = 'https://github.com/sergiusz-woznicki/gry-karty', RAW = 'https://raw.githubusercontent.com/sergiusz-woznicki/gry-karty/main/';
+const promptGemini = opis => `Jesteś tutorem brydża. Gram w aplikacji Brydż (${location.href.split(/[?#]/)[0]}; kod i opisy: ${REPO}): ja S i trzy boty. System licytacyjny przy stole: ${SYSTEMY_LISTA.find(x => x[0] === T.ust.system)[1]}; partner (N) licytuje tym systemem. Odpowiedz według wskazówek poniżej; nie zgaduj kart, których nie widać. Nie masz narzędzi aplikacji: czego nie policzysz pewnie, oznacz „moim zdaniem”, a polecenia node w tekście pomiń. Jeśli umiesz pobierać strony: przegląd systemów ${RAW}.claude/skills/brydz-tutor/systemy.md${T.ust.system === 'wj' ? `, reguły WJ w aplikacji ${RAW}stolik/czwarty/vendor/yarborough/src/engine/z3b/wj.ts` : ''}.\n\nWSKAZÓWKI TUTORA:\n${__TUTOR}\n\nSYTUACJA PRZY STOLE:\n${opis}\n\nPytanie: `;
 const okna = {
   // „?”: co się teraz dzieje i pytanie do Claude'a (skill brydz-tutor) albo Gemini; w opisie tylko to, co widać przy stole
   async pomoc() {
@@ -293,7 +296,7 @@ const okna = {
     w.push('Licytacja: ' + (x.odzywki.map((o, i) => `${KTO[(x.dealer + i) & 3]} ${o}${zn[i] ? ` [${zn[i]}]` : ''}`).join(', ') || 'jeszcze nikt nie mowil'));
     if (s && s.historia.length + s.lewa.length) w.push('Gra: ' + [...s.historia.map(h => h.lewa), ...(s.lewa.length ? [s.lewa] : [])].map((lw, i) => `${i + 1}. ${lw.map(y => KTO[y.p] + ':' + U.kod(y.k)).join(' ')}`).join(' | '));
     const opis = w.join('\n');
-    pomocTekst = { claude: U.prosba(opis) + '\n\nPytanie: ', gemini: `Jestes tutorem brydza. Gram w aplikacji Brydz (przegladarka, ja S i trzy boty, system licytacyjny ${T.ust.system.toUpperCase()}). Odpowiedz krotko po polsku, prostym jezykiem; nie zgaduj kart, ktorych nie widac.\n\n${opis}\n\nPytanie: ` };
+    pomocTekst = { claude: U.prosba(opis) + '\n\nPytanie: ', gemini: promptGemini(opis) };
     okno('pomoc', `<h2>Co tu się dzieje</h2><p>${esc(co)}</p><p>Podpowiedź (przycisk przy stole) mówi, co zrobiłby bot. Znaczenie odzywki: dotknij jej w tabeli licytacji. Po rozdaniu: Analiza.</p>
 <h2>Zapytaj Claude'a lub Gemini</h2><p>W pytaniu idzie opis stołu: twoja ręka, dziadek, licytacja ze znaczeniami i zagrane karty. Ręce, których nie widzisz, zostają ukryte.</p><textarea id="pytanie" rows="3" placeholder="np. czemu partner nie podniósł mojego koloru?"></textarea>
 <div class="rzad lewo">${prz('pomoc-claude', 'Zapytaj Claude\'a')}${prz('pomoc-gemini', 'Zapytaj Gemini')}</div><p id="kopia"></p><p><small>Gemini nie przyjmuje pytania z linku: przycisk kopiuje je i otwiera Gemini; wklej tam (Ctrl+V).</small></p>`);

@@ -10,7 +10,12 @@ const txt = async (plik, o = {}) => (await build({ ...wspolne, entryPoints: [pli
 if (process.argv[2] === 'test') {
   mkdirSync('test/tmp', { recursive: true }); writeFileSync('test/tmp/licytacja.mjs', await txt('src/systemy/index.ts', { minify: false }));
 } else {
-  const [lic, gra, app] = await Promise.all([txt('src/watek-licytacja.js', watek), txt('src/watek-gra.js', watek), txt('src/app.js')]);
+  // Dla Gemini (nie czyta repo): wskazówki tutora z .claude/skills/brydz-tutor bez części o narzędziach Claude Code
+  const skill = f => readFileSync('../../.claude/skills/brydz-tutor/' + f, 'utf8').replace(/\r/g, '').replace(/^---[\s\S]*?---\n/, '');
+  const sekcje = (t, n) => t.split(/^(?=## )/m).filter(s => n.some(x => s.startsWith('## ' + x + '\n'))).join('').trim();
+  const tutor = sekcje(skill('SKILL.md'), ['Zasady', 'Styl', 'Opis rozdania', 'Inny system niż w aplikacji']) + '\n\n' + skill('zasady.md').slice(skill('zasady.md').indexOf('## ')).trim();
+  if (tutor.length < 3000) throw new Error('skill brydz-tutor: brak sekcji dla Gemini');
+  const [lic, gra, app] = await Promise.all([txt('src/watek-licytacja.js', watek), txt('src/watek-gra.js', watek), txt('src/app.js', { define: { __TUTOR: JSON.stringify(tutor) } })]);
   const wersja = new Date().toLocaleString('sv').slice(0, 16);
   const licencje = readFileSync('vendor/README.txt', 'utf8') + '\n' + readFileSync('vendor/yarborough/THIRD_PARTY_NOTICES.md', 'utf8');
   const bez = s => s.replaceAll('</script', '<\\/script');
