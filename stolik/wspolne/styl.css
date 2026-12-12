@@ -127,3 +127,8 @@ header button[data-a=wyjasnij] { padding: 0 calc(10px * var(--u)); font-weight: 
 .karta.mala, button.cel.mala { min-width: calc(32px * var(--u)); min-height: calc(34px * var(--u)); font-size: calc(16px * var(--u)); padding: 0 1px; }
 .karty .uklad { border: 1px solid var(--linia); border-radius: 6px; padding: 1px calc(3px * var(--u)); }
 #okno .drobne { font-size: .85em; opacity: .8; }
+/* Duel 52: trzy tory, przeciwnik u góry */
+.tory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(4px * var(--u)); } .tory .tor { display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid var(--linia); border-radius: 6px; padding: 2px; }
+.tory .strona { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; align-content: flex-end; min-height: calc(58px * var(--u)); } .tory .strona:last-of-type { align-content: flex-start; }
+.tory .tk { display: inline-block; min-width: calc(42px * var(--u)); min-height: calc(44px * var(--u)); border: 2px solid var(--tusz); border-radius: 6px; font-size: calc(20px * var(--u)); font-weight: 700; text-align: center; padding: 0 2px; } .tory button.tk { padding: 0 2px; } .tory .tk.zak { border-style: dashed; border-color: var(--linia); } .tory .tk small { display: block; font-size: calc(11px * var(--u)); font-weight: 400; }
+.tory button.fl { min-height: calc(36px * var(--u)); } .nrtor { font-weight: 700; }
