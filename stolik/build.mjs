@@ -11,7 +11,7 @@ const grupy = new Map([['brydz', { nazwa: SPIS[0].grupa, opis: '', gry: [] }], .
 for (const [i, { gry }] of SPIS.entries()) for (const g of gry) {
   if (g.gotowa) { grupy.get('brydz').gry.push([0, karta(g.id, g.nazwa, g.krotko, dane(g.dane))]); continue; }
   const G = (await import(`./gry/${g}.js`)).default, plik = G.plik.split('/').pop().replace('.txt', ''), kand = WPISY.filter(w => w.plik === plik), w = kand.find(x => norm(x.nazwa) === norm(G.nazwa)) || kand.find(x => norm(x.nazwa).startsWith(norm(G.nazwa)) || norm(G.nazwa).startsWith(norm(x.nazwa))) || kand[0];
-  grupy.get(i === 0 ? 'brydz' : w ? w.sek : 'inne').gry.push([w ? WPISY.indexOf(w) : 1e3, karta(G.id, G.nazwa, G.krotko, dane(w ? w.dane : G.dane))]);
+  grupy.get(i === 0 ? 'brydz' : w ? w.sek : 'inne').gry.push([i === 0 ? SPIS[0].gry.indexOf(g) : w ? WPISY.indexOf(w) : 1e3, karta(G.id, G.nazwa, G.krotko, dane(w ? w.dane : G.dane))]);
   if (tylko.length && !tylko.includes(g)) continue;
   const kod = (await build({ stdin: { contents: `import { stolik } from './wspolne/stol.js'; import G from './gry/${g}.js'; stolik(G);`, resolveDir: '.' }, bundle: true, write: false, format: 'iife', target: 'es2022', minify: !process.env.JAWNY, logLevel: 'error', legalComments: 'none' })).outputFiles[0].text;
   const html = wzor.replace('/*NAZWA*/', G.nazwa).replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*ZASADY*/', () => bez(readFileSync(`../gry/${G.plik}`, 'utf8'))).replace('/*APP*/', () => bez(kod));

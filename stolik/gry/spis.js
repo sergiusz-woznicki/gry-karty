@@ -1,7 +1,7 @@
 // Gry Stolika. Pierwsza grupa (Brydż) stoi na górze strony głównej; resztę build.mjs układa w rodziny z info/_spis.txt (wpis po pliku zasad i nazwie).
 // Gra = nazwa pliku w gry/ (bez .js); gotowa: osobny projekt z własną budową. dane: wiersz jak w _spis.txt, gdy gry tam nie ma.
 export const SPIS = [
-  { grupa: 'Brydż', gry: [{ gotowa: true, id: 'brydz', nazwa: 'Brydż', krotko: 'Prawdziwy brydż: ty i trzy boty, licytacja, rober, chicago, porównawczy, analiza', dane: '1 os, 52k, długa, K. LEW LIC.' }, 'automa', 'minibridge', 'dwoje', 'openwhist'] },
+  { grupa: 'Brydż', gry: [{ gotowa: true, id: 'brydz', nazwa: 'Brydż', krotko: 'Prawdziwy brydż: ty i trzy boty, licytacja, rober, chicago, porównawczy, analiza', dane: '1 os, 52k, długa, K. LEW LIC.' }, 'automa', 'minibridge', 'openwhist', 'dwoje'] },
   { grupa: 'Lewowe', gry: ['polbrydz', 'slim', 'ninety', 'german', 'schnapsen', 'ohhell', 'kierki', 'trzy58', 'spades', 'turnover', 'lonely', 'skat', 'oficer', 'piecset', 'tysiac', 'crew', 'cross'] },
   { grupa: 'W pojedynkę', gry: ['emissary', 'optrita', 'area52', 'capture', 'stosy', 'mahjong', 'otwarte', 'scoundrel', 'regicide', 'zamki', 'gridcannon', 'gongor'] },
   { grupa: 'Inne', gry: ['scopa', 'kasyno', 'skitgubbe', 'front', 'duel52', 'mgla', 'lancuch', 'gops', 'rozkaz', 'kamienice', 'patroni', 'sasiedzi', 'zaciag', 'pogranicze', 'cuttle', 'rzedy', 'russian'] },
