@@ -38,9 +38,9 @@ export const dwaKolory = (tak) => document.documentElement.classList.toggle('tal
 // Największy rozmiar (--u), przy którym wszystko mieści się na ekranie. W obrębie etapu (klucz) tylko maleje, żeby nic nie skakało.
 let uKlucz = '', uTeraz = 1, ostatnio = null;
 export function dopasuj(etap) {
-  const d = document.documentElement, k = [etap, d.clientWidth, d.clientHeight].join(), miesci = u => { d.style.setProperty('--u', u); return document.body.offsetHeight <= d.clientHeight && d.scrollWidth <= d.clientWidth; };
-  ostatnio = etap; if (k !== uKlucz) { uKlucz = k; uTeraz = 1.3; }
-  while (!miesci(uTeraz) && uTeraz > .5) uTeraz = Math.round((uTeraz - .04) * 100) / 100;
+  const d = document.documentElement, k = [etap, d.clientWidth, d.clientHeight].join(), miesci = u => { d.style.setProperty('--u', u); return document.body.offsetHeight <= d.clientHeight && d.scrollWidth <= d.clientWidth && [...document.querySelectorAll('#stol > section, #panel')].every(e => e.hidden || e.scrollWidth <= e.clientWidth + 1); };
+  ostatnio = etap; if (k !== uKlucz) { uKlucz = k; uTeraz = 2.4; }
+  while (!miesci(uTeraz) && uTeraz > .5) uTeraz = Math.round((uTeraz - (uTeraz > 1.4 ? .1 : .04)) * 100) / 100;
 }
 export const pilnujRozmiaru = () => addEventListener('resize', () => ostatnio !== null && dopasuj(ostatnio));
 
