@@ -12,11 +12,13 @@
 import * as sayc from "./sayc";
 import * as dwanajeden from "./dwanajeden";
 import * as wj from "./wj";
+import * as naturalny from "./naturalny";
 import { awaryjna } from "../awaryjna.js";
 
 export const SYSTEMY = {
   sayc: { nazwa: "SAYC", pelna: "Standard American Yellow Card", ...sayc },
   wj: { nazwa: "WJ", pelna: "Wspólny Język 2005 (otwarcia, odpowiedzi i dalsza licytacja po 1♣ i dwójkach, podniesienia 1♦/1♥/1♠, wejście przeciwnika po 1♣; reszta jak SAYC)", ...wj },
+  naturalny: { nazwa: "Naturalny (Jassem)", pelna: "Naturalny (Jassem): system z tomu 1 podręcznika Brydż dla samouków (otwarcie 1 w kolor 12-19 z czwórki, 1BA 16-19, silne dwójki, pytanie o asy 4♣); wejścia i dalsze okrążenia jak SAYC", ...naturalny },
   "2/1": { nazwa: "2/1", pelna: "2/1: dwa na jeden, nowy kolor na poziomie dwóch forsuje do dogranej", ...dwanajeden },
 };
 type Id = keyof typeof SYSTEMY;

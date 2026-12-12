@@ -71,6 +71,10 @@ export const annotations = makeEnum(
   "PrecisionTwoClubs",
   "PolishTwoSuiter",
   "WJPreemptRaise",
+  // gry-karty, Naturalny (Jassem): otwarcia BA 16-19/20-23/24+, silne dwójki, silna odpowiedź (skok, 2BA) do dogranej; naturalne
+  "NJNotrump",
+  "NJStrongTwo",
+  "NJGameForce",
   "Artificial",
   // NOTE: RuleCompiler._compileAnnotations will automatically imply
   // "Artificial" when encountering any annotations > Artificial.

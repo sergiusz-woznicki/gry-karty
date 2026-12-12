@@ -9,7 +9,7 @@ import { setActiveSystem } from "../../vendor/yarborough/src/engine/z3b/active";
 import { formatRuleName } from "../../vendor/yarborough/src/engine/categories";
 import { bidSuits, choose } from "../../vendor/yarborough/src/engine/leads";
 
-setBidderLog(() => {});
+setBidderLog((globalThis as { __debugLicytacji?: boolean }).__debugLicytacji ? null : () => {});
 const MIEJSCA = "NESW";
 
 export function zSilnika(sys: BiddingSystem) {
@@ -21,7 +21,7 @@ function odzywka(reka: string, calls: string[], dealer: string, zal: string) {
   try {
     const s = new Bidder().callSelectionFor(_hand(reka), _callHistory(calls.join(" "), dealer, zal));
     return s && s.call ? s.call.name : null;
-  } catch { return null; }
+  } catch (e) { if ((globalThis as { __debugLicytacji?: boolean }).__debugLicytacji) console.error(e); return null; }
 }
 
 /** Znaczenie ostatniej odzywki: { regula, opis, wiedza } albo null. */

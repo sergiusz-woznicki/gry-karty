@@ -261,7 +261,38 @@ W J Opener Reopen|WJ: otwierający 1♣ po wejściu i pasie partnera
 W J Opener Double After Interference|WJ: kontra otwierającego 18+ po wejściu
 W J Strong Club After Two Notrump|WJ: silne 1♣ po 2BA partnera: 3BA
 W J After Game Try|WJ: po inwicie 3 w kolor: dograna od 9
-W J Responder After Fit|WJ: odpowiadający po odpowiedzi na podniesienie inwit+`;
+W J Responder After Fit|WJ: odpowiadający po odpowiedzi na podniesienie inwit+
+N J One Level Suit Opening|Naturalny: otwarcie 1 w kolor 12-19 z czwórki, najdłuższy kolor
+N J Notrump Opening|Naturalny: otwarcie BA zrównoważone bez piątki (1BA 16-19, 2BA 20-23, 3BA 24+)
+N J Two Level Opening|Naturalny: otwarcie 2 w kolor od 20, forsuje
+N J Raise|Naturalny: podniesienie koloru partnera z czwórką (2: 7-10, 3: 11-13)
+N J New Suit|Naturalny: nowy kolor z czwórki (na jedynce od 7, na dwójce od 11), forsuje
+N J One Notrump Response|Naturalny: 1BA 7-10 bez poparcia i bez koloru na jedynce
+N J Strong Response|Naturalny: skok w kolor z piątki albo 2BA, od 14, do dogranej
+N J Weak Takeout|Naturalny: 2 w kolor po 1BA: słaba piątka do gry
+N J Response To One Notrump|Naturalny: po 1BA: 2BA 7-8, 3BA 9-14, 4 w starszy z szóstki, 6BA 15-17
+N J Five Card After One Notrump|Naturalny: 3 w starszy po 1BA: piątka, 9-14, forsuje
+N J Response To Two Notrump|Naturalny: po 2BA: 3BA 3-10, 4 w starszy z szóstki, 6BA 11-13
+N J Five Card After Two Notrump|Naturalny: 3 w kolor po 2BA: piątka, forsuje
+N J Support Two|Naturalny: po dwójce poparcie z trójki, najniżej
+N J Suit After Two|Naturalny: po dwójce swój kolor z piątki, najniżej
+N J Notrump After Two|Naturalny: po dwójce BA najniżej (bez poparcia i piątki)
+N J Opener After Raise|Naturalny: po podniesieniu: inwit 16-17, dograna 18-19 (po skoku od 13)
+N J Opener Raises Partner|Naturalny: podniesienie koloru partnera z czwórką (bez skoku 12-15, skokiem 16-19)
+N J Opener Notrump|Naturalny: BA otwierającego (bez skoku 12-15, skokiem 16-19; po 1BA: 2BA 16-17, 3BA 18-19)
+N J Opener New Suit|Naturalny: nowy kolor otwierającego (młodszy 12-19, starszy 16-19), forsuje
+N J Opener Jump New Suit|Naturalny: nowy kolor skokiem z piątki, 16-19, forsuje
+N J Opener Rebids Suit|Naturalny: powtórzenie koloru (bez skoku 12-15, skokiem 16-19)
+N J Opener After Strong|Naturalny: po silnej odpowiedzi naturalnie i najniżej, do dogranej
+N J Opener After Two|Naturalny: po otwarciu dwójką i odpowiedzi: naturalnie, najniżej
+N J Opener After Notrump Response|Naturalny: otwierający BA po odpowiedzi: wybór dogranej
+N J Responder Support|Naturalny: odpowiadający wraca do koloru partnera (bez skoku dolny przedział, skokiem górny)
+N J Responder Own Suit|Naturalny: odpowiadający powtarza kolor (bez skoku dolny, skokiem górny)
+N J Responder New Suit|Naturalny: odpowiadający, nowy kolor: górny przedział, forsuje
+N J Responder Notrump|Naturalny: odpowiadający, BA (najniżej dolny przedział, 3BA skokiem od 13)
+N J Responder Preference|Naturalny: wybór koloru partnera z dwiema kartami
+N J Gerber|Naturalny: 4♣ pytanie o asy
+N J Response To Gerber|Naturalny: odpowiedź na 4♣: 4♦ 0 asów, 4♥ 1, 4♠ 2, 4BA 3, 5♣ 4`;
 const MAPA = new Map(T.trim().split('\n').map(w => w.split('|')));
 export const regulaPL = n => MAPA.get(n) || n;
 export const REGULY = MAPA;

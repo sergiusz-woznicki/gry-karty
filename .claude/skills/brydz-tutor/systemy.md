@@ -18,6 +18,7 @@ Cztery decyzje, reszta z nich wynika:
 | **SAYC** | 3+, naturalne | 4+ (rzadko 3) | 5+ | 15-17 | silne, 22+ | słabe, 6 kart | słabe, 6 kart | 20-21 |
 | **2/1** | jak SAYC | jak SAYC | 5+ | 15-17 | silne | zwykle słabe | słabe | 20-21 |
 | **Acol** | 4+ | 4+ | 4+ | 12-14 | silne, 23+ | zależy od odmiany | zależy od odmiany | 20-22 |
+| **Naturalny (Jassem)** | 4+, 12-19, najdłuższy kolor (równe: starszy) | 4+, 12-19 | 4+, 12-19 | 16-19, bez piątki | silne, 20+, forsuje | silne, 20+ | silne, 20+ | 20-23 (3BA 24+) |
 | **Wspólny Język 2005** | 12-14 zrównoważone, 15-17 z treflami, albo 18+ dowolne | 4+, 12-17 | 5+, 12-17 | 15-17 | 11-14: 6 trefli albo 5 i starsza czwórka | 6-11, szóstka w kierach albo pikach | 6-11, 5-5: 2♥ kiery i inny, 2♠ piki i młodszy | 6-11, 5-5 w młodszych |
 | **Precision** | 16+, dowolne | 11-15, czasem tylko 2 kara | 5+, 11-15 | 13-15 | 11-15: 6 trefli albo 5 i starsza czwórka | 11-15, krótkie karo, trzy pozostałe kolory | słabe, 6 kart | 22-24 |
 | **Blue Club** | 17+, dowolne | 4+, 12-16 | 4+, 12-16 | 13-17, w odmianach węziej | zależy od odmiany | zależy od odmiany | zależy od odmiany | zależy od odmiany |
@@ -29,6 +30,7 @@ Cztery decyzje, reszta z nich wynika:
 | **SAYC** | 10+, forsuje na okrążenie | 6-10, nieforsujące | 2♣, 22+ |
 | **2/1** | 12+, forsuje do dogranej | 6-12, forsuje na okrążenie (albo prawie) | 2♣ |
 | **Acol** | ok. 10+, forsuje na okrążenie | ok. 6-9, nieforsujące | 2♣, 23+ |
+| **Naturalny (Jassem)** | 11-13 z czwórki, forsuje na okrążenie | 7-10, bez poparcia i bez koloru na jedynce | skok w kolor z piątki albo 2BA, od 14 |
 | **Wspólny Język** | forsuje na okrążenie | nieforsujące (w aplikacji 6-10, jak SAYC) | 1♣ w wersji 18+ |
 | **Precision** | forsuje na okrążenie | zależy od odmiany, często półforsujące | 1♣, 16+ |
 
