@@ -3,7 +3,7 @@
 export const SPIS = [
   { grupa: 'Brydż', gry: [{ gotowa: true, id: 'czwarty', nazwa: 'Brydż', krotko: 'Prawdziwy brydż: ty i trzy boty, licytacja, rober, chicago, porównawczy, analiza', dane: '1 os, 52k, długa, K. LEW LIC.' }, 'automa', 'minibridge', 'dwoje', 'openwhist'] },
   { grupa: 'Lewowe', gry: ['polbrydz', 'slim', 'ninety', 'german', 'schnapsen', 'ohhell', 'kierki', 'trzy58', 'skat', 'oficer', 'piecset', 'tysiac', 'crew', 'cross'] },
-  { grupa: 'W pojedynkę', gry: ['emissary', 'optrita', 'area52', 'capture', 'stosy', 'mahjong', 'otwarte', 'scoundrel', 'regicide'] },
+  { grupa: 'W pojedynkę', gry: ['emissary', 'optrita', 'area52', 'capture', 'stosy', 'mahjong', 'otwarte', 'scoundrel', 'regicide', 'zamki'] },
   { grupa: 'Inne', gry: ['scopa', 'kasyno', 'skitgubbe', 'front', 'lancuch', 'gops', 'rozkaz', 'kamienice', 'patroni', 'sasiedzi', 'zaciag', 'pogranicze', 'cuttle', 'rzedy', 'russian'] },
   { grupa: 'Układanie', gry: ['machiavelli', 'machlewy', 'haggis', 'tichu'] },
 ];
