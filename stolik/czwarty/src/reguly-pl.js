@@ -242,7 +242,21 @@ W J Answer Two Clubs Relay|WJ: odpowiedź na pytanie 2♦ po 2♣
 W J Answer Multi|WJ: otwierający Multi pokazuje kolor
 W J Answer Two Suiter Ask|WJ: dwukolorowiec pokazuje drugi kolor
 W J Multi Rescue|WJ: Multi z kontrą, ucieczka w kolor
-W J After Ask Answer|WJ: po odpowiedzi na pytanie: dograna albo 3BA`;
+W J After Ask Answer|WJ: po odpowiedzi na pytanie: dograna albo 3BA
+W J After Multi Weak|WJ: po słabszym Multi: 3 albo 4 w kolor partnera
+W J After Strong Relay|WJ: odpowiedź na silne 2♦ po 1♣ 1♦
+W J Rebid After One Notrump|WJ: powtórzenie po 1♣ 1BA
+W J Rebid After Two Notrump|WJ: powtórzenie po 1♣ 2BA
+W J Rebid After Two Clubs|WJ: powtórzenie po 1♣ 2♣ (do dogranej)
+W J Rebid After Two Diamonds|WJ: powtórzenie po 1♣ 2♦ (do dogranej)
+W J Rebid After Three Level|WJ: powtórzenie po odpowiedzi na wysokości trzech
+W J Raise Hearts|WJ: podniesienie kierów (2♥, blok, 2BA z fitem, splinter)
+W J Raise Spades|WJ: podniesienie pików (2♠, blok, 2BA z fitem, splinter)
+W J Raise Diamonds|WJ: podniesienie karo (2♦ od 10 forsuje, 3♦ blok)
+W J Opener After Fit|WJ: otwierający po podniesieniu inwit+
+W J Opener After Raise|WJ: otwierający po splinterze albo bloku
+W J After Game Try|WJ: po inwicie 3 w kolor: dograna od 9
+W J Responder After Fit|WJ: odpowiadający po odpowiedzi na podniesienie inwit+`;
 const MAPA = new Map(T.trim().split('\n').map(w => w.split('|')));
 export const regulaPL = n => MAPA.get(n) || n;
 export const REGULY = MAPA;

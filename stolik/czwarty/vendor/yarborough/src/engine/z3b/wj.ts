@@ -1,5 +1,6 @@
-// gry-karty: Wspólny Język 2005, etap 1 (otwarcia, odpowiedzi na 1♣ i na otwarcia dwójkowe, pierwsze powtórzenie po 1♣).
-// Reszta jak w SAYC (odpowiedzi na 1♦/1♥/1♠, 1BA ze Staymanem i transferami, licytacja z przeciwnikiem),
+// gry-karty: Wspólny Język 2005: otwarcia, odpowiedzi na 1♣ i na otwarcia dwójkowe, powtórzenie po 1♣ (etap 1),
+// dalsza licytacja po 1♣ (etap 2), podniesienia 1♦/1♥/1♠ i Multi ze stopniami (etap 3).
+// Reszta jak w SAYC (nowe kolory i 1BA po 1♦/1♥/1♠, 1BA ze Staymanem i transferami, licytacja z przeciwnikiem),
 // a czego brak, uzupełnia licytacja naturalna silnika i odzywka awaryjna.
 //
 //  1♣  12-14 zrównoważone bez starszej piątki i czwórki karo (też 4-4-1-4); 15-17 z piątką trefl
@@ -17,13 +18,23 @@
 //  po 2♣: 2♦ pytanie (11+) -> 2♥/2♠ czwórka, 2BA 13-14 bez czwórki, 3♣ 11-12 bez czwórki; 2♥ 2♠ z piątki do 10; 3♣ 9-10 z fitem
 //  po 2♦: 2♥ do koloru (pas z kierami, 2♠ z pikami); 2BA pytanie 15+ -> 3♥ kiery, 3♠ piki
 //  po 2♦ z kontrą i pasie partnera: otwierający mówi swój kolor; po 2BA i odpowiedzi 3♥/3♠: 4 w kolor z fitem, 3BA bez
+//  Multi 2♦ 2BA: 3♣ kiery 6-8, 3♦ piki 6-8, 3♥ kiery 9-11, 3♠ piki 9-11; po słabszej pytający 3 albo 4 w kolor (18+ z fitem)
+//  etap 2, po 1♣ 1♦ 2♦: 2♥ 0-4, 2♠ 5+ z czwórką pików, 3♥ 5+ z czwórką kierów, 3♣ 3♦ 5+ z piątki, 2BA 5+ reszta
+//      po 1♣ 1BA: pas 12-13, 2BA 14, 3BA 15+; po 1♣ 2BA: 3♣ piątka trefl, 3♦ 3♥ 3♠ 18+ z koloru, 3BA reszta
+//      po 1♣ 2♣/2♦ (do dogranej): starsza czwórka, fit (trzy karty), druga młodsza, 2BA reszta
+//      po 1♣ 3♣/3♦: 3BA od 13, inaczej pas; po 1♣ 3♥/3♠: 4 w kolor od 16 z dwiema kartami
+//  etap 3, po 1♥/1♠ (ręka niespasowana, bez wejścia): 2 w kolor 6-10 z trójką, 3 w kolor blok do 8 z czwórką,
+//      4 w kolor blok do 9 z piątką, 2BA 11+ z fitem (inwit lub silniej; otwierający 3 w kolor 12-13, 4 od 14),
+//      splinter 12-15 z czwórką: skok w krótkość (po 1♥: 3♠ 4♣ 4♦; po 1♠: 4♣ 4♦ 4♥), otwierający 4 w kolor
+//      po 1♦: 2♦ 10+ z czwórką karo bez starszej czwórki (forsuje; otwierający 2BA zrównoważone, 2♥/2♠ czwórka,
+//      3♣ czwórka trefl, 3♦ reszta; odpowiadający 3BA od 13), 3♦ blok do 9 z piątką
 //  po 2♥/2♠: 2BA pytanie 11+ -> drugi kolor; 3 w kolor otwarcia inwit 9-11 z fitem; po 2BA otwarcia: 3♣/3♦ do koloru
 import type { Call } from "../core/call";
 import { compileSystem, RULE_CLASSES } from "./sayc";
 import type { History } from "./history";
 import { MinLength, OpeningRuleConstraint } from "./constraints";
-import { balanced, clubs, diamonds, hearts, points, positions, spades } from "./model";
-import { annotations, EitherPrecondition, InvertedPrecondition, LastBidHasAnnotation, LastBidWas, Precondition } from "./preconditions";
+import { balanced, clubs, diamonds, hearts, NO_CONSTRAINTS, points, positions, spades } from "./model";
+import { AndPrecondition, annotations, EitherPrecondition, InvertedPrecondition, LastBidHasAnnotation, LastBidWas, Precondition } from "./preconditions";
 import { Cheapest, Highest, Longest } from "./prefer";
 import { Rule, rule, type RuleClass } from "./rule_compiler";
 import * as rules from "./rules";
@@ -207,7 +218,7 @@ export class WJRebidAfterNegative extends OtwierajacyPoKlubie {
   static override dsl = rule({
     purpose: "Answer",
     preconditions: new LastBidHasAnnotation(positions.Partner, annotations.WJNegative),
-    annotationsPerCall: { "1H": annotations.BidHearts, "1S": annotations.BidSpades, "2C": annotations.BidClubs, "2H": annotations.BidHearts, "2S": annotations.BidSpades, "3C": annotations.BidClubs },
+    annotationsPerCall: { "1H": annotations.BidHearts, "1S": annotations.BidSpades, "2C": annotations.BidClubs, "2D": annotations.WJStrong, "2H": annotations.BidHearts, "2S": annotations.BidSpades, "3C": annotations.BidClubs },
     constraints: {
       "1H": And(pc(12, 14), hearts.eq(4)),
       "1S": And(pc(12, 14), spades.eq(4), hearts.le(3)),
@@ -230,7 +241,7 @@ export class WJRebidAfterMajor extends OtwierajacyPoKlubie {
       "2S 3S 4S": new LastBidWas(positions.Partner, "1S"),
       "1S": new LastBidWas(positions.Partner, "1H"),
     },
-    preconditions: new InvertedPrecondition(new LastBidHasAnnotation(positions.Partner, annotations.WJNegative)),
+    preconditions: new EitherPrecondition(new LastBidWas(positions.Partner, "1H"), new LastBidWas(positions.Partner, "1S")),
     annotationsPerCall: { "1S": annotations.BidSpades, "2C": annotations.BidClubs, "2D": annotations.GameForcing },
     constraints: {
       "2H": And(pc(12, 14), hearts.ge(4)),
@@ -301,10 +312,10 @@ export class WJAnswerMulti extends Rule {
     preconditions: [new LastBidHasAnnotation(positions.Me, annotations.Multi), new LastBidWas(positions.RHO, "P")],
     preconditionsPerCall: {
       "P 2S": new LastBidHasAnnotation(positions.Partner, annotations.WJPassOrCorrect),
-      "3H 3S": new LastBidHasAnnotation(positions.Partner, annotations.WJRelay),
+      "3C 3D 3H 3S": new LastBidHasAnnotation(positions.Partner, annotations.WJRelay),
     },
-    annotationsPerCall: { "2S": annotations.BidSpades, "3H": annotations.BidHearts, "3S": annotations.BidSpades },
-    constraints: { P: hearts.eq(6), "2S": spades.eq(6), "3H": hearts.eq(6), "3S": spades.eq(6) },
+    annotationsPerCall: { "2S": annotations.BidSpades, "3C": annotations.WJMultiWeak, "3D": annotations.WJMultiWeak, "3H": annotations.BidHearts, "3S": annotations.BidSpades },
+    constraints: { P: hearts.eq(6), "2S": spades.eq(6), "3C": And(hearts.eq(6), pc(6, 8)), "3D": And(spades.eq(6), pc(6, 8)), "3H": And(hearts.eq(6), pc(9, 11)), "3S": And(spades.eq(6), pc(9, 11)) },
   });
 }
 
@@ -367,19 +378,220 @@ export class WJResponseToMinors extends PoOtwarciu {
   });
 }
 
+// --- Multi 2♦ 2BA: pytający po odpowiedzi słabszej -------------------------------------------
+
+export class WJAfterMultiWeak extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: [new LastBidHasAnnotation(positions.Me, annotations.WJRelay), new LastBidHasAnnotation(positions.Partner, annotations.WJMultiWeak), new LastBidWas(positions.RHO, "P")],
+    preconditionsPerCall: { "3H 4H": new LastBidWas(positions.Partner, "3C"), "3S 4S": new LastBidWas(positions.Partner, "3D") },
+    constraints: { "3H": NO_CONSTRAINTS, "3S": NO_CONSTRAINTS, "4H": And(points.ge(18), hearts.ge(2)), "4S": And(points.ge(18), spades.ge(2)) },
+    prefer: ["4H", "4S", "3H", "3S"],
+  });
+}
+
+// --- Etap 2: dalsza licytacja po 1♣ ------------------------------------------------------
+
+// 1♣ 1♦ 2♦ (18+, forsuje): odpowiadający mówi siłę i kolor.
+export class WJAfterStrongRelay extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: [new LastBidHasAnnotation(positions.Partner, annotations.WJStrong), new LastBidWas(positions.RHO, "P")],
+    annotationsPerCall: { "2H": annotations.WJNegative, "2S": annotations.BidSpades, "3H": annotations.BidHearts, "3C": annotations.BidClubs, "3D": annotations.BidDiamonds },
+    constraints: {
+      "2H": points.le(4),
+      "2S": spades.ge(4),
+      "3H": And(hearts.ge(4), spades.le(3)),
+      "3C": clubs.ge(5),
+      "3D": diamonds.ge(5),
+      "2N": NO_CONSTRAINTS,
+    },
+    prefer: ["2H", "2S", "3H", new Longest("3C", "3D"), "3C", "3D", "2N"],
+  });
+}
+
+// 1♣ 1BA (9-11 zrównoważone bez starszej czwórki).
+export class WJRebidAfterOneNotrump extends OtwierajacyPoKlubie {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: new LastBidWas(positions.Partner, "1N"),
+    constraints: { P: points.le(13), "2N": points.eq(14), "3N": points.ge(15) },
+  });
+}
+
+// 1♣ 2BA (12+ zrównoważone bez starszej czwórki, do dogranej).
+export class WJRebidAfterTwoNotrump extends OtwierajacyPoKlubie {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: new LastBidWas(positions.Partner, "2N"),
+    annotationsPerCall: { "3C": annotations.BidClubs, "3D": annotations.BidDiamonds, "3H": annotations.BidHearts, "3S": annotations.BidSpades },
+    constraints: {
+      "3H": And(points.ge(18), hearts.ge(5), hearts.ge(spades)),
+      "3S": And(points.ge(18), spades.ge(5), spades.gt(hearts)),
+      "3C": clubs.ge(5),
+      "3D": And(points.ge(18), diamonds.ge(4)),
+      "3N": NO_CONSTRAINTS,
+    },
+    prefer: ["3H", "3S", "3C", "3D", "3N"],
+  });
+}
+
+// 1♣ 2♣ / 1♣ 2♦ (12+ z piątki, do dogranej): starsza czwórka, fit (trzy karty), druga młodsza, 2BA reszta.
+const poMlodszej = (kolor: "C" | "D") => class extends OtwierajacyPoKlubie {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: new LastBidWas(positions.Partner, "2" + kolor),
+    annotationsPerCall: { "2D": annotations.BidDiamonds, "2H": annotations.BidHearts, "2S": annotations.BidSpades, "3C": annotations.BidClubs, "3D": annotations.BidDiamonds },
+    constraints: {
+      "2H": hearts.ge(4),
+      "2S": And(spades.ge(4), hearts.le(3)),
+      ...(kolor === "C" ? { "3C": clubs.ge(3), "2D": diamonds.ge(4) } : { "3D": diamonds.ge(3), "3C": clubs.ge(5) }),
+      "2N": NO_CONSTRAINTS,
+    },
+    prefer: kolor === "C" ? ["2H", "2S", "3C", "2D", "2N"] : ["2H", "2S", "3D", "3C", "2N"],
+  });
+};
+export const WJRebidAfterTwoClubs = poMlodszej("C");
+export const WJRebidAfterTwoDiamonds = poMlodszej("D");
+
+// 1♣ 3♣/3♦ (9-11 z szóstki): 3BA od 13; 1♣ 3♥/3♠ (słabe z siódemki): dograna od 16 z dwiema kartami.
+export class WJRebidAfterThreeLevel extends OtwierajacyPoKlubie {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditionsPerCall: {
+      "3N": new EitherPrecondition(new LastBidWas(positions.Partner, "3C"), new LastBidWas(positions.Partner, "3D")),
+      "4H": new LastBidWas(positions.Partner, "3H"),
+      "4S": new LastBidWas(positions.Partner, "3S"),
+    },
+    constraints: { "3N": points.ge(13), "4H": And(points.ge(16), hearts.ge(2)), "4S": And(points.ge(16), spades.ge(2)) },
+  });
+}
+
+// --- Etap 3: podniesienia otwarć 1♦/1♥/1♠ ---------------------------------------------------
+
+/** Pierwsza odpowiedź na otwarcie partnera WJ jeden w kolor (z listy), przeciwnik spasował, nie spasowałem wcześniej. */
+class PierwszaNaKolor extends Precondition {
+  constructor(readonly otwarcia: string[]) { super(); }
+  fits(history: History, _call: Call): boolean {
+    const p = history.partner;
+    return !!p.lastCall && this.otwarcia.includes(p.lastCall.name) && p.annotationsForLastCall.includes(annotations.OneLevelSuitOpening)
+      && !!history.rho.lastCall && history.rho.lastCall.isPass() && history.me.lastCall === null;
+  }
+}
+
+const podniesienie = (M: "H" | "S", kol: typeof hearts, krotkie: Record<string, typeof hearts>) => {
+  const sp = Object.keys(krotkie);
+  return class extends Rule {
+    static override dsl = rule({
+      purpose: "SupportMajors",
+      preconditions: new PierwszaNaKolor(["1" + M]),
+      annotationsPerCall: { ["3" + M]: annotations.WJPreemptRaise, "2N": annotations.WJFit, [sp.join(" ")]: annotations.WJSplinter },
+      constraints: {
+        ["2" + M]: And(pc(6, 10), kol.ge(3), Not(And(points.le(8), kol.ge(4)))),
+        ["3" + M]: And(points.le(8), points.ge(3), kol.ge(4)),
+        ["4" + M]: And(points.le(9), kol.ge(5)),
+        "2N": And(points.ge(11), kol.ge(3)),
+        ...Object.fromEntries(sp.map(c => [c, And(pc(12, 15), kol.ge(4), krotkie[c].le(1))])),
+      },
+      prefer: [...sp, "2N", "4" + M, "3" + M, "2" + M],
+    });
+  };
+};
+export const WJRaiseHearts = podniesienie("H", hearts, { "3S": spades, "4C": clubs, "4D": diamonds });
+export const WJRaiseSpades = podniesienie("S", spades, { "4C": clubs, "4D": diamonds, "4H": hearts });
+
+export class WJRaiseDiamonds extends Rule {
+  static override dsl = rule({
+    purpose: "SupportMajors",
+    preconditions: new PierwszaNaKolor(["1D"]),
+    annotationsPerCall: { "2D": [annotations.BidDiamonds, annotations.WJFit], "3D": annotations.WJPreemptRaise },
+    constraints: { "2D": And(points.ge(10), diamonds.ge(4), bezStarszej4), "3D": And(points.le(9), points.ge(3), diamonds.ge(5), bezStarszej4) },
+    prefer: ["2D", "3D"],
+  });
+}
+
+// 1♥ 2♥ 3♥ (inwit): podnoszący 6-10 przyjmuje od 9.
+export class WJAfterGameTry extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: [new LastBidWas(positions.RHO, "P"), new EitherPrecondition(new AndPrecondition(new LastBidWas(positions.Me, "2H"), new LastBidWas(positions.Partner, "3H")), new AndPrecondition(new LastBidWas(positions.Me, "2S"), new LastBidWas(positions.Partner, "3S")))],
+    preconditionsPerCall: { "4H": new LastBidWas(positions.Me, "2H"), "4S": new LastBidWas(positions.Me, "2S") },
+    constraints: { "4H": points.ge(9), "4S": points.ge(9), P: points.le(8) },
+  });
+}
+
+// Otwierający po podniesieniu WJ.
+export class WJOpenerAfterFit extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: [new LastBidHasAnnotation(positions.Partner, annotations.WJFit), new LastBidWas(positions.RHO, "P")],
+    preconditionsPerCall: {
+      "3H 4H": new LastBidWas(positions.Me, "1H"),
+      "3S 4S": new LastBidWas(positions.Me, "1S"),
+      "2H 2S 3C 3D 3N": new LastBidWas(positions.Me, "1D"),
+      "2N": new LastBidWas(positions.Me, "1D"),
+    },
+    constraints: {
+      "3H": points.le(13), "3S": points.le(13), "4H": points.ge(14), "4S": points.ge(14),
+      "2N": balanced,
+      "2H": And(hearts.ge(4), Not(balanced)),
+      "2S": And(spades.ge(4), hearts.le(3), Not(balanced)),
+      "3C": And(clubs.ge(4), bezStarszej4, Not(balanced)),
+      "3D": NO_CONSTRAINTS,
+    },
+    prefer: ["4H", "4S", "3H", "3S", "2N", "2H", "2S", "3C", "3D"],
+  });
+}
+export class WJOpenerAfterRaise extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: [new EitherPrecondition(new LastBidHasAnnotation(positions.Partner, annotations.WJSplinter), new LastBidHasAnnotation(positions.Partner, annotations.WJPreemptRaise)), new LastBidWas(positions.RHO, "P")],
+    preconditionsPerCall: {
+      "4H": new LastBidWas(positions.Me, "1H"),
+      "4S": new LastBidWas(positions.Me, "1S"),
+      "P": new LastBidHasAnnotation(positions.Partner, annotations.WJPreemptRaise),
+    },
+    constraints: { "4H": NO_CONSTRAINTS, "4S": NO_CONSTRAINTS, P: points.le(15) },
+    prefer: ["P", "4H", "4S"], // po splinterze zawsze dograna, po bloku od 16
+  });
+}
+// Odpowiadający po odpowiedzi otwierającego na fit inwit+.
+export class WJResponderAfterFit extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: [new LastBidHasAnnotation(positions.Me, annotations.WJFit), new LastBidWas(positions.RHO, "P")],
+    preconditionsPerCall: {
+      "4H": new LastBidWas(positions.Partner, "3H"),
+      "4S": new LastBidWas(positions.Partner, "3S"),
+      "3N": new LastBidWas(positions.Me, "2D"),
+      "3D": new EitherPrecondition(new LastBidWas(positions.Partner, "2H"), new LastBidWas(positions.Partner, "2S"), new LastBidWas(positions.Partner, "3C")),
+      P: new EitherPrecondition(new LastBidWas(positions.Partner, "3H"), new LastBidWas(positions.Partner, "3S"), new LastBidWas(positions.Partner, "2N"), new LastBidWas(positions.Partner, "3D")),
+    },
+    constraints: { "4H": points.ge(13), "4S": points.ge(13), "3N": points.ge(13), "3D": NO_CONSTRAINTS, P: NO_CONSTRAINTS },
+    prefer: ["4H", "4S", "3N", "3D", "P"],
+  });
+}
+
 // --- System -------------------------------------------------------------------------------
 
-// Tam, gdzie działa Wspólny Język (odpowiedź na 1♣ i na dwójki, powtórzenie otwierającego po nich, bez wejścia),
-// reguły SAYC milkną: inaczej te same odzywki miałyby dwa znaczenia i silnik odrzuciłby obie. Zostają pasy.
+// Tam, gdzie działa Wspólny Język (odpowiedź na 1♣ i na dwójki, powtórzenie otwierającego po nich, dalsze odzywki
+// z etapów 2-3, bez wejścia), reguły SAYC milkną: inaczej te same odzywki miałyby dwa znaczenia i silnik odrzuciłby obie.
+// Zostają pasy. Przy pierwszej odpowiedzi na 1♦/1♥/1♠ milkną tylko odzywki, które WJ zmienia (podniesienia, 2BA, splintery).
 const WJ_OTWARCIA = [annotations.PolishClub, annotations.PrecisionTwoClubs, annotations.Multi, annotations.PolishTwoSuiter, annotations.WJMinors];
 export class WJContext extends Precondition {
-  fits(history: History, _call: Call): boolean {
+  fits(history: History, call: Call): boolean {
     if (!history.rho.lastCall || !history.rho.lastCall.isPass()) return false;
     const p = history.partner.annotationsForLastCall, m = history.me.annotationsForLastCall;
     if (WJ_OTWARCIA.some(a => p.includes(a)) && (history.me.lastCall === null || history.me.lastCall.isPass())) return true; // odpowiadam na otwarcie
-    return WJ_OTWARCIA.some(a => m.includes(a)) && history.partner.lastCall !== null && !history.partner.lastCall.isPass(); // powtarzam po odpowiedzi
+    const partnerMowil = history.partner.lastCall !== null && !history.partner.lastCall.isPass();
+    if (WJ_OTWARCIA.some(a => m.includes(a)) && partnerMowil) return true; // powtarzam po odpowiedzi
+    if ([annotations.WJStrong, annotations.WJFit, annotations.WJSplinter, annotations.WJPreemptRaise, annotations.WJMultiWeak].some(a => p.includes(a))) return true;
+    if (m.includes(annotations.WJFit) && partnerMowil) return true;
+    return (ZMIENIONE[history.partner.lastCall?.name ?? ""] ?? []).includes(call.name) && PIERWSZA.fits(history, call);
   }
 }
+const ZMIENIONE: Record<string, string[]> = { "1H": ["2H", "3H", "4H", "2N", "3S", "4C", "4D"], "1S": ["2S", "3S", "4S", "2N", "4C", "4D", "4H"], "1D": ["2D", "3D"] };
+const PIERWSZA = new PierwszaNaKolor(["1D", "1H", "1S"]);
 const ZOSTAJA = new Set(["DefaultPass", "NaturalPass"]);
 const bezWJ = (nazwa: string, k: RuleClass): RuleClass => {
   if (ZOSTAJA.has(nazwa)) return k;
@@ -416,6 +628,20 @@ export const RULE_CLASSES_WJ: Readonly<Record<string, RuleClass>> = {
   WJMultiRescue,
   WJAfterAskAnswer,
   WJResponseToMinors,
+  WJAfterMultiWeak,
+  WJAfterStrongRelay,
+  WJRebidAfterOneNotrump,
+  WJRebidAfterTwoNotrump,
+  WJRebidAfterTwoClubs,
+  WJRebidAfterTwoDiamonds,
+  WJRebidAfterThreeLevel,
+  WJRaiseHearts,
+  WJRaiseSpades,
+  WJRaiseDiamonds,
+  WJOpenerAfterFit,
+  WJOpenerAfterRaise,
+  WJResponderAfterFit,
+  WJAfterGameTry,
 };
 
 export const WspolnyJezyk = compileSystem(RULE_CLASSES_WJ, { gameForce: true });

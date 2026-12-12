@@ -70,6 +70,7 @@ export const annotations = makeEnum(
   // gry-karty, Wspólny Język: 2♣ (Precision) i polskie dwukolorówki 2♥/2♠ są naturalne
   "PrecisionTwoClubs",
   "PolishTwoSuiter",
+  "WJPreemptRaise",
   "Artificial",
   // NOTE: RuleCompiler._compileAnnotations will automatically imply
   // "Artificial" when encountering any annotations > Artificial.
@@ -98,6 +99,11 @@ export const annotations = makeEnum(
   "WJMinors",
   "WJRelay",
   "WJPassOrCorrect",
+  // gry-karty, Wspólny Język, etapy 2-3: 2♦ silne po negacie, fit inwit+ (2BA na starszy, 2♦ na 1♦), splinter, Multi słabsze
+  "WJStrong",
+  "WJFit",
+  "WJSplinter",
+  "WJMultiWeak",
 );
 
 // Used by RuleCompiler._compileAnnotations.

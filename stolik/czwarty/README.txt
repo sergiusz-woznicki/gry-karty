@@ -17,7 +17,7 @@ Testy:   npm test                                zasady, zapis, licytacja, bot n
          node test/gracz.mjs gra 20 400          cztery boty grają (ms na kartę); "dziwny 150": człowiek licytuje poza systemem
 
 src/gra.js        zasady: rozdanie, licytacja, lewy, zapis
-src/systemy/      systemy licytacyjne (SAYC, 2/1, Wspólny Język etap 1; wybór w menu); nowy system = plik z funkcjami z index.ts + wpis tam i w SYSTEMY_LISTA w app.js.
+src/systemy/      systemy licytacyjne (SAYC, 2/1, Wspólny Język; wybór w menu); nowy system = plik z funkcjami z index.ts + wpis tam i w SYSTEMY_LISTA w app.js.
                   SAYC i 2/1 to ten sam silnik vendor/yarborough (silnik.ts); reguły 2/1: vendor/.../z3b/dwanajeden.ts, WJ: z3b/wj.ts, przełączanie z3b/active.ts
                   porównanie systemów na tych samych rozdaniach (lewy z otwartych kart, IMP): node test/systemy.mjs 300, B=wj dla WJ (po node build.mjs test)
 src/awaryjna.js   odzywka, gdy system milczy
