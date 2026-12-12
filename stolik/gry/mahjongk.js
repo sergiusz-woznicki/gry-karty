@@ -1,9 +1,9 @@
 // Mahjong karciany: 2-4 os i solo z dwoma wiatrami; dwie talie, barwy czerwona i czarna, smoki 10-K. Cztery układy i para. Zasady: gry/wybrane/uk-mahjong.txt.
 // Typ karty: barwa (0 czarne, 1 czerwone) * 16 + ranga (A = 1). Bot: mocny gracz z symulatora (odległość od wygranej i liczba kart, które ją skracają).
-import { S, R, talia, karta, DRUGA } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
+import { S, R, talia, karta, ranga, DRUGA } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 
 const TALIA = [...talia(1, 13), ...talia(1, 13).map(k => k + DRUGA)], typ = k => (S(k) === 1 || S(k) === 2 ? 16 : 0) + R(k), smok = t => (t & 15) >= 10;
-const nazwaT = t => `${['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'][(t & 15) - 1]}${t & 16 ? '<span class="k2">♥♦</span>' : '♠♣'}`;
+const nazwaT = t => `${ranga(t & 15)}${t & 16 ? '<span class="k2">♥♦</span>' : '♠♣'}`;
 const liczniki = t => { const c = new Array(32).fill(0); for (const k of t) c[typ(k)]++; return c; };
 // odległość od wygranej: 2*potrzebne - 2*układy - zaczątki - para (-1 = wygrana)
 function odleglosc(c, potrz) {

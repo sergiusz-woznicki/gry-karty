@@ -1,7 +1,8 @@
 // Karty, odzywki i objaśnienia systemu jako tekst na ekran.
 import { KOLORY } from './gra.js'; import { regulaPL } from './reguly-pl.js'; import { esc } from '../../wspolne/ekran.js';
 export const ZNAK = ['♣', '♦', '♥', '♠', 'BA'], KTO = ['N', 'E', 'S', 'W'], OPIS = ['N (partner)', 'E', 'S (ty)', 'W'];
-export const ranga = r => r <= 10 ? String(r) : 'WDKA'[r - 11];
+let FIG = 'WDKA'; export const ustawFigury = f => { FIG = f; }; // z preferencji Figury (ekran.js figury)
+export const ranga = r => r <= 10 ? String(r) : FIG[r - 11];
 export const kolor = s => s === 4 ? 'BA' : `<span class="k${s}">${ZNAK[s]}</span>`;
 export const karta = k => `<span class="k${k.s}">${ranga(k.r)}${ZNAK[k.s]}</span>`;
 export const odz = o => o === 'P' ? 'pas' : o === 'X' ? 'ktr' : o === 'XX' ? 'rktr' : o[0] + kolor(KOLORY.indexOf(o[1]));

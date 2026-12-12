@@ -130,7 +130,8 @@ Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grz
  7. zbadać „Zapytaj Gemini” obok „Zapytaj Claude'a” w oknie „?”.
     ZROBIONE 2026-12-12: Gemini nie ma oficjalnego parametru z promptem w linku (?q= nieudokumentowane, zawodne), czyta za to adresy URL. Przycisk kopiuje prompt (stan gry + pełny tekst zasad, adres kodu jako dodatek: Gemini nie zawsze pobiera URL) i otwiera gemini.google.com/app; wkleja się Ctrl+V. Import repo do Gemini (aplikacja GitHub) tylko ręcznie, nie z linku. Czwarty (tutor) bez Gemini: tam prompt wymaga repo i skilla brydz-tutor.
 
- 7b. (przed 8) Preferencja globalna oznaczeń figur (Ustawienia na stronie głównej i w menu każdej gry, obok talii i licytacji): polskie (A K D W) albo angielskie (A K Q J); działa we wszystkich grach Stolika i w Brydżu. Dziś Stolik pokazuje angielskie, Brydż polskie; pliki zasad piszą angielskie (README: „Oznaczenia w plikach” zgodne z plikami).
+ 7b. ZROBIONE 2026-12-12. Preferencja globalna oznaczeń figur (Ustawienia na stronie głównej i w menu każdej gry, obok talii i licytacji): polskie (A K D W) albo angielskie (A K Q J); działa we wszystkich grach Stolika i w Brydżu. Dziś Stolik pokazuje angielskie, Brydż polskie; pliki zasad piszą angielskie (README: „Oznaczenia w plikach” zgodne z plikami).
+ 7c. (przed 8) PWA: manifest, ikony, instalacja Stolika jako aplikacji (offline już jest: sw.js).
 
 8. domkniecie kompletnosci gier z koleckcji glownej: jesli cos zostalo nie zrobione (bo bylo przeze mnie odrzucone), jednak dorób, ale na prawach "bez zmóżdżania", na lekko.
 

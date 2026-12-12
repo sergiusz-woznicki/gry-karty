@@ -1,7 +1,7 @@
 // Wspólny stół: przebieg, ekran, zapis, cofanie, bot w tle. Gra dostarcza same zasady.
 //
 // Gra (domyślny eksport pliku gry/<id>.js), wszystko na zwykłych danych (JSON), bez dostępu do ekranu:
-//   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji), figury ('WDKA' albo domyślnie 'JQKA')
+//   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji), figury ('WDKA' albo domyślnie 'JQKA'; preferencja Figury może to zmienić)
 //   opcje: [{ id, nazwa, lista: [[wartość, 'opis'], ...] }]     pierwsza domyślna
 //   mecz(o, los) -> m                                           stan całej gry; pola wspólne: n (graczy), nr (rozdanie od 0), punkty[], historia[]
 //   rozdaj(m, los) -> s                                         stan rozdania; pola wspólne: tura, koniec, pauza (rośnie, gdy warto się zatrzymać, np. po lewie)
@@ -19,7 +19,7 @@
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
 //   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
 //   etykieta(s, r), tokeny(s, r) -> ['k37', ...], kolumny(s), opis(s, r) -> tekst do dziennika, zapisHTML(m)
-import { $, bezInternetu, dopasuj, dwaKolory, esc, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, zamknijOkno, zmienMotyw } from './ekran.js';
+import { $, bezInternetu, dopasuj, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, zamknijOkno, zmienMotyw } from './ekran.js';
 import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
 
 export const MIEJSCA = { 1: [], 2: ['N'], 3: ['W', 'E'], 4: ['W', 'N', 'E'], 5: ['W', 'N', 'N2', 'E'] };
@@ -67,7 +67,7 @@ function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms } =
 
 export function stolik(G) {
   if (typeof document === 'undefined') return watek(G);
-  C.ustawFigury(G.figury); const PAM = 'stolik-' + G.id, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
+  C.ustawFigury(figury(G.figury)); const PAM = 'stolik-' + G.id, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
   let T = null, s = null, gen = 0, poziom = null, zazn = [], podp = null, info = '', mysli = false, blad = '', pauza = 0, log = [], numer = 0, wynik = null;
   let W = null; const czeka = new Map();
   const bot = (ms) => new Promise((ok, zle) => {
@@ -161,7 +161,7 @@ export function stolik(G) {
     const d = podziel(G, s, L, zazn);
     if (i < 0 && d.gotowy && d.pasuje.length === 1) return mojRuch(d.gotowy.r); info = ''; rysuj();
   });
-  document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); poziom = null; } });
+  document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); poziom = null; C.ustawFigury(figury(G.figury)); } });
   poWstecz(() => rysuj());
   pilnujRozmiaru(); T = czytaj(PAM, null); let pierwszy = false;
   try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = null; T = { ms: 800 }; nowa(domyslne(G)); }
