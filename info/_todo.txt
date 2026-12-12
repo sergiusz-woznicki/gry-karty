@@ -143,5 +143,7 @@ Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grz
 11. PWA: u usera nie działa (instalacja Stolika jako aplikacji) - sprawdzić na jego urządzeniu/przeglądarce; przy okazji offline Brydża po podziale na pliki.
 12. domkniecie kompletnosci gier z koleckcji glownej: jesli cos zostalo nie zrobione (bo bylo przeze mnie odrzucone), jednak dorób, ale na prawach "bez zmóżdżania", na lekko.
 
+13. ZROBIONE 2026-12-12 (Ustawienia na stronie głównej: panel w całości na ekranie). poprawki UI: np. Ustawienia na małym screenie na komorce: ucina lewy skraj okna (wraz z początkami napisów).
+
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
