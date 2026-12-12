@@ -7,6 +7,9 @@ export async function zapisz(...r) { await db; if (pamiec) return r.forEach(x =>
 export async function usun(id) { await db; if (pamiec) return pamiec.delete(id); await tx('readwrite', s => { s.delete(id); }); }
 /** Dopisuje pola do istniejącego rozdania w jednej transakcji (analiza i boczne stoły kończą się niezależnie); skasowanego nie wskrzesza. */
 export async function zmien(id, pola) { await db; if (pamiec) { if (pamiec.has(id)) pamiec.set(id, { ...pamiec.get(id), ...pola }); return; } await tx('readwrite', s => { const q = s.get(id); q.onsuccess = () => { if (q.result) s.put({ ...q.result, ...pola }); }; }); }
+// usunięte przez użytkownika: pamiętane, żeby synchronizacja nie ściągnęła ich z GitHuba z powrotem (i skasowała tam przy następnej)
+const USUNIETE = 'czwarty-usuniete', usuniete = () => { try { return new Set(JSON.parse(localStorage.getItem(USUNIETE)) || []); } catch { return new Set(); } };
+export async function wyrzuc(...id) { const u = usuniete(); id.forEach(x => u.add(x)); try { localStorage.setItem(USUNIETE, JSON.stringify([...u])); } catch { /* bez pamięci: najwyżej wróci z GitHuba */ } for (const x of id) await usun(x); }
 export async function wez(id) { await db; return pamiec ? pamiec.get(id) : tx('readonly', s => s.get(id)); }
 export async function wszystkie() { await db; const a = pamiec ? [...pamiec.values()] : await tx('readonly', s => s.getAll()); return a.sort((x, y) => x.id < y.id ? -1 : 1); }
 
@@ -36,7 +39,8 @@ export async function synchronizuj(u) {
     await gh(u, '/contents/' + sciezka(r), { method: 'PUT', body: JSON.stringify({ message: `rozdanie ${r.id}`, content: b64(JSON.stringify(tresc)), ...(jest ? { sha: jest.sha } : {}) }) });
     await zmien(r.id, { gh: pelne ? 2 : 1 }); wyslane++;
   }
-  const mam = new Set(moje.map(r => r.id));
-  for (const [id, x] of tam) if (!mam.has(id)) { const p = await gh(u, '/git/blobs/' + x.sha), r = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p.content.replace(/\s/g, '')), c => c.charCodeAt(0)))); if (dobry(r)) { await zapisz({ ...r, gh: r.analiza ? 2 : 1 }); pobrane++; } }
+  const mam = new Set(moje.map(r => r.id)), wyrzucone = usuniete();
+  for (const [id, x] of tam) if (wyrzucone.has(id)) await gh(u, '/contents/' + x.path, { method: 'DELETE', body: JSON.stringify({ message: `usunięte ${id}`, sha: x.sha }) });
+  for (const [id, x] of tam) if (!mam.has(id) && !wyrzucone.has(id)) { const p = await gh(u, '/git/blobs/' + x.sha), r = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p.content.replace(/\s/g, '')), c => c.charCodeAt(0)))); if (dobry(r)) { await zapisz({ ...r, gh: r.analiza ? 2 : 1 }); pobrane++; } }
   return { wyslane, pobrane };
 }

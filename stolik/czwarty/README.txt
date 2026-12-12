@@ -27,7 +27,7 @@ src/boczne.js     porównawczy: 3 stoły samych botów grają to samo rozdanie w
 src/zapis.js      rober, chicago, porównawczy (8 rozdań, IMP ze średnią bocznych stołów), rozdania pojedyncze: wszystko liczone z listy rozdań
 src/tutor.js      analiza własnych kart i odzywek, statystyka, opis rozdania i link do Claude'a
 narzedzia/        dla Claude'a (skill .claude/skills/brydz-tutor): rozdanie, karta, odzywka, historia; opis: node narzedzia/tutor.mjs
-src/baza.js       historia: IndexedDB, plik, opcjonalnie prywatne repo na GitHubie (rozdania/<rok-miesiąc>/<id>.json)
+src/baza.js       historia: IndexedDB, plik, opcjonalnie prywatne repo na GitHubie (rozdania/<rok-miesiąc>/<id>.json); usunięte pamiętane w localStorage czwarty-usuniete, żeby nie wróciły z GitHuba
 src/reguly-pl.js  nazwy reguł SAYC, 2/1 i WJ po polsku
 src/app.js        ekran i przebieg; stan = ziarno rozdania, lista odzywek, lista zagrań (napisy.js: karty i odzywki jako tekst)
 src/styl.css      rozmiary z --u, dobieranego do ekranu; kolor kart na tle (e-ink); jasny i ciemny jako zmienne na górze pliku, wybór w localStorage stolik-motyw, wspólny dla Stolika

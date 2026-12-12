@@ -333,7 +333,7 @@ ${prefHTML()}<label>System licytacji (wszyscy przy stole): <select id="system">$
     const sr = x => x[0] ? `${liczba(x[1] / x[0])} lewy na rozdanie (rozdań ${x[0]})` : 'jeszcze nic';
     okno('historia', `<h2>Historia</h2>${a.length ? '' : '<p>Jeszcze pusto: rozdania zapisują się same po skończeniu.</p>'}${trwala ? '' : '<p><b>Ta przeglądarka nie pozwala zapisać historii na stałe. Zapisuj ją do pliku.</b></p>'}
 ${st.rozdan ? `<p>Strata względem najlepszej gry, bez podglądania kart:<br>rozgrywka <b>${sr(st.rozgrywka)}</b><br>obrona <b>${sr(st.obrona)}</b><br>${st.imp[0] ? `porównawczy: <b>${zZnakiem(st.imp[1])} IMP</b> wobec botów (rozdań ${st.imp[0]})<br>` : ''}odzywki inne niż system: <b>${st.inne} z ${st.odzywek}</b>${st.reguly.length ? `, najczęściej pominięte: ${st.reguly.slice(0, 3).map(x => `${esc(regulaPL(x.regula))} (${x.ile})`).join('; ')}` : ''}</p>` : ''}
-<div class="rzad lewo">${a.length ? prz('omow-historie', 'Omów z Claude’em') + prz('do-pliku', 'Zapisz do pliku') : ''}<label class="przycisk">Wczytaj z pliku<input type="file" id="plik" accept=".json,application/json" hidden></label></div><p id="kopia"></p>
+${(n => n ? `<p>Czeka na analizę: ${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')} (liczy się w tle).</p>` : '')(a.filter(r => !r.analiza && !bledne.has(r.id)).length)}<div class="rzad lewo">${a.length ? prz('omow-historie', 'Omów z Claude’em') + prz('do-pliku', 'Zapisz do pliku') : ''}<label class="przycisk">Wczytaj z pliku<input type="file" id="plik" accept=".json,application/json" hidden></label>${a.length ? prz('usun-wszystko', 'Usuń całą historię') : ''}</div><p id="kopia"></p>
 ${grupy.slice(0, ile).map(g => { const x = g.r[0]; return `<h3>${x.rodzaj === 'cwiczenie' ? 'Ćwiczenia' : `${RODZAJE[x.rodzaj]} <small>${dataPL(g.r.at(-1))}</small>`}</h3>` + g.r.map(r => `<button class="wpis" data-a="analiza-z" data-id="${esc(r.id)}"><span>${dataPL(r)}</span><span>${krotko(r)}</span><span>${r.boczne ? `${zZnakiem(porownaj(r.wynik.w, r.boczne).imp)} IMP` : zZnakiem(r.wynik.w)}</span><small>${r.analiza ? (n => n ? `${n} ${odmiana(n, 'uwaga', 'uwagi', 'uwag')}` : 'bez uwag')(r.analiza.karty.length + r.analiza.licytacja.length) : bledne.has(r.id) ? '' : 'liczę…'}</small></button>`).join(''); }).join('')}${grupy.length > ile ? `<div class="rzad">${prz('wiecej', 'Starsze')}</div>` : ''}`);
   },
   async analiza(id = T.rec) {
@@ -346,7 +346,7 @@ ${grupy.slice(0, ile).map(g => { const x = g.r[0]; return `<h3>${x.rodzaj === 'c
       const b = [0, 1].map(s => U.najlepszy(a.tabela, s, r.zal[s]));
       h += `<h3>Ile lew w otwarte karty</h3><table class="lewy"><tr><th></th>${[0, 1, 2, 3, 4].map(m => `<th>${m === 4 ? 'BA' : kolor(m)}</th>`).join('')}</tr>${[0, 2, 1, 3].map(p => `<tr><th>${KTO[p]}</th>${a.tabela[p].map(t => `<td>${t}</td>`).join('')}</tr>`).join('')}</table><p>Najlepszy kontrakt: ${b.map((x, s) => `${s ? 'oni' : 'wy'} ${x ? `<b>${odz(x.w + G.KOLORY[x.m])} ${KTO[x.p]}</b> (${x.z})` : 'żaden'}`).join(', ')}.</p>`;
     }
-    h += `<div class="rzad">${a ? prz('omow', 'Omów z Claude’em', 0, d) + prz('kopiuj', 'Kopiuj opis', 0, d) : ''}${l.pas ? '' : prz('pokaz', 'Przejrzyj grę', 0, d + ' data-n="0"')}${prz('od-nowa', 'Zagraj jeszcze raz', 0, d)}${prz('historia', 'Historia')}</div><p id="kopia"></p>`;
+    h += `<div class="rzad">${a ? prz('omow', 'Omów z Claude’em', 0, d) + prz('kopiuj', 'Kopiuj opis', 0, d) : ''}${l.pas ? '' : prz('pokaz', 'Przejrzyj grę', 0, d + ' data-n="0"')}${prz('od-nowa', 'Zagraj jeszcze raz', 0, d)}${prz('historia', 'Historia')}${prz('usun', 'Usuń z historii', 0, d)}</div><p id="kopia"></p>`;
     okno('analiza', h, { id });
   },
   github() {
@@ -393,6 +393,10 @@ const A = {
     const u = { repo: $('gh-repo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/(\.git)?\/?$/, ''), token: $('gh-token').value.trim() }; $('gh-info').textContent = 'Sprawdzam…';
     try { if (!/^[\w.-]+\/[\w.-]+$/.test(u.repo) || !u.token) throw new Error('podaj repo jako właściciel/nazwa oraz token'); u.repo = await B.sprawdzRepo(u); T.ust.repo = u; zapamietaj(); await synchro(); } catch (e) { if ($('gh-info')) $('gh-info').textContent = `Nie udało się: ${e.message}.`; }
   },
+  usun: zBazy(r => okno('usun', `<h2>Usunąć z historii?</h2><p>${dataPL(r)}: ${krotko(r)}. Na pewno? Tego nie da się cofnąć${T.ust.repo ? ' (zniknie też z kopii na GitHubie)' : ''}.</p><div class="rzad lewo">${prz('usun-tak', 'Tak, usuń', 0, `data-id="${esc(r.id)}"`)}${prz('analiza-z', 'Nie', 0, `data-id="${esc(r.id)}"`)}</div>`)),
+  async 'usun-tak'(d) { await B.wyrzuc(d.id); synchro(true); okna.historia(); },
+  async 'usun-wszystko'() { const n = (await B.wszystkie()).length; okno('usun', `<h2>Usunąć całą historię?</h2><p>Rozdań: ${n}. Na pewno? Tego nie da się cofnąć${T.ust.repo ? ' (znikną też z kopii na GitHubie)' : ''}. Bieżąca gra i jej zapis zostają.</p><div class="rzad lewo">${prz('usun-wszystko-tak', 'Tak, usuń wszystko')}${prz('historia', 'Nie')}</div>`); },
+  async 'usun-wszystko-tak'() { await B.wyrzuc(...(await B.wszystkie()).map(r => r.id)); synchro(true); okna.historia(); },
   'gh-teraz': () => synchro(), 'gh-odlacz'() { delete T.ust.repo; synchroInfo = ''; zapamietaj(); okna.github(); },
 };
 document.addEventListener('click', e => {
