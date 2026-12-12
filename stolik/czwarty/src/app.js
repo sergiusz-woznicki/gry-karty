@@ -141,10 +141,17 @@ async function synchro(cicho) {
 }
 
 // --- objaśnienia ---
+// znaczenie odzywki z wątku licytacji (ok. 0,5 s na laptopie, na tablecie kilka razy dłużej), zapamiętane: te same pytania zadają tabela, podpowiedź, „?” i Claude
+const znacz = new Map();
+function znaczenie(sys, calls, dealer, z) {
+  const k = [sys, dealer, z, ...calls].join(' ');
+  if (!znacz.has(k)) znacz.set(k, licyt('znaczenie', sys, calls, dealer, z).then(r => r.w, () => { znacz.delete(k); return null; }));
+  return znacz.get(k);
+}
 async function objasnij(i) {
   const x = X(), o = x.odzywki[i]; if (!o) return;
   wybrana = i; const g = gen; info = `${odz(o)}: …`; rysuj();
-  let w = null; try { w = (await licyt('znaczenie', T.ust.system, x.odzywki.slice(0, i + 1), KTO[x.dealer], zal())).w; } catch { /* bez objaśnienia */ } if (g !== gen || wybrana !== i) return;
+  const w = await znaczenie(T.ust.system, x.odzywki.slice(0, i + 1), KTO[x.dealer], zal()); if (g !== gen || wybrana !== i) return;
   info = `${odz(o)}: ` + (w ? `${poPolsku(w.wiedza)}.${regula(w.regula)}` : 'system nie zna tej odzywki w tym miejscu'); rysuj();
 }
 async function podpowiedz() {
@@ -152,7 +159,7 @@ async function podpowiedz() {
   try {
     if (!l.koniec) {
       const { w } = await licyt('licytuj', T.ust.system, C(rece()[2]), T.odzywki, KTO[T.dealer], zal()); if (g !== gen) return;
-      const z = w.awaryjna ? null : (await licyt('znaczenie', T.ust.system, [...T.odzywki, w.o], KTO[T.dealer], zal())).w; if (g !== gen) return;
+      const z = w.awaryjna ? null : await znaczenie(T.ust.system, [...T.odzywki, w.o], KTO[T.dealer], zal()); if (g !== gen) return;
       podp = { o: w.o }; info = `System: ${odz(w.o)}` + (w.awaryjna ? ' (z bilansu, system nie ma tu reguły)' : z ? `: ${poPolsku(z.wiedza)}.${regula(z.regula)}` : '');
     } else {
       const z = P ? (P.zakresy ||= (await licyt('zakresy', P.r.system, P.r.o, KTO[P.r.dealer], zal())).w.zakresy) : zakresy; if (g !== gen) return;
@@ -284,22 +291,26 @@ const REPO = 'https://github.com/sergiusz-woznicki/gry-karty', RAW = 'https://ra
 const promptGemini = opis => `Jesteś tutorem brydża. Gram w aplikacji Brydż (${location.href.split(/[?#]/)[0]}; kod i opisy: ${REPO}): ja S i trzy boty. System licytacyjny przy stole: ${SYSTEMY_LISTA.find(x => x[0] === T.ust.system)[1]}; partner (N) licytuje tym systemem. Odpowiedz według wskazówek poniżej; nie zgaduj kart, których nie widać. Nie masz narzędzi aplikacji: czego nie policzysz pewnie, oznacz „moim zdaniem”, a polecenia node w tekście pomiń. Jeśli umiesz pobierać strony: przegląd systemów ${RAW}.claude/skills/brydz-tutor/systemy.md${T.ust.system === 'wj' ? `, reguły WJ w aplikacji ${RAW}stolik/czwarty/vendor/yarborough/src/engine/z3b/wj.ts` : ''}.\n\nWSKAZÓWKI TUTORA:\n${__TUTOR}\n\nSYTUACJA PRZY STOLE:\n${opis}\n\nPytanie: `;
 const okna = {
   // „?”: co się teraz dzieje i pytanie do Claude'a (skill brydz-tutor) albo Gemini; w opisie tylko to, co widać przy stole
-  async pomoc() {
-    const nr = ++stanOkien.nr, x = X(), l = L(), s = l.koniec && !l.pas ? S() : null, R = rece(), kon = l.koniec && (l.pas || s.koniec);
-    const zn = []; for (let i = 0; i < x.odzywki.length; i++) if (x.odzywki[i] !== 'P') { try { const { w } = await licyt('znaczenie', T.ust.system, x.odzywki.slice(0, i + 1), KTO[x.dealer], zal()); zn[i] = w && w.wiedza; } catch { /* bez znaczenia */ } }
-    if (nr !== stanOkien.nr) return;
+  async pomoc() { // okno od razu; znaczenia odzywek (kontekst dla Claude'a i Gemini) dolicza w tle, bo wątek licytacji bywa zajęty botem
+    const x = X(), l = L(), s = l.koniec && !l.pas ? S() : null, R = rece(), kon = l.koniec && (l.pas || s.koniec), zal0 = zal(), sys = T.ust.system;
     const widac = p => p === 2 || kon || (s && ((s.dziadekWidoczny && p === s.dziadek) || (p === 0 && moj(0, l) && (l.rozgrywajacy === 0 || s.dziadekWidoczny))));
     const reka = p => G.zapisReki(kon ? R[p] : s ? s.zostalo[p] : R[p], [3, 2, 1, 0]);
     const co = kon ? 'Rozdanie skończone.' : !l.koniec ? (l.tura === 2 ? 'Licytacja: twoja odzywka.' : `Licytacja: mówi ${OPIS[l.tura]}.`) : `Rozgrywka: kontrakt ${odz(l.kontrakt)}${['', ' z kontrą', ' z rekontrą'][l.kontra]}, rozgrywa ${OPIS[l.rozgrywajacy]}, dziadek ${OPIS[s.dziadek]}. ${moj(s.tura, l) ? `Twój ruch${s.tura === 0 ? ' (za dziadka N)' : ''}.` : `Gra ${OPIS[s.tura]}.`}`;
-    const w = [`System ${T.ust.system.toUpperCase()}. Ja = S, partner N (bot), przeciwnicy E i W (boty). Rozdaje ${KTO[x.dealer]}, po partii: ${{ None: 'nikt', 'N-S': 'my', 'E-W': 'oni', Both: 'wszyscy' }[zal()]}.`, co];
-    w.push('Widoczne rece (S.H.D.C): ' + [0, 1, 2, 3].filter(widac).map(p => `${KTO[p]} ${reka(p)}`).join('; '));
-    w.push('Licytacja: ' + (x.odzywki.map((o, i) => `${KTO[(x.dealer + i) & 3]} ${o}${zn[i] ? ` [${zn[i]}]` : ''}`).join(', ') || 'jeszcze nikt nie mowil'));
-    if (s && s.historia.length + s.lewa.length) w.push('Gra: ' + [...s.historia.map(h => h.lewa), ...(s.lewa.length ? [s.lewa] : [])].map((lw, i) => `${i + 1}. ${lw.map(y => KTO[y.p] + ':' + U.kod(y.k)).join(' ')}`).join(' | '));
-    const opis = w.join('\n');
-    pomocTekst = { claude: U.prosba(opis) + '\n\nPytanie: ', gemini: promptGemini(opis) };
+    const opis = zn => {
+      const w = [`System ${sys.toUpperCase()}. Ja = S, partner N (bot), przeciwnicy E i W (boty). Rozdaje ${KTO[x.dealer]}, po partii: ${{ None: 'nikt', 'N-S': 'my', 'E-W': 'oni', Both: 'wszyscy' }[zal0]}.`, co];
+      w.push('Widoczne rece (S.H.D.C): ' + [0, 1, 2, 3].filter(widac).map(p => `${KTO[p]} ${reka(p)}`).join('; '));
+      w.push('Licytacja: ' + (x.odzywki.map((o, i) => `${KTO[(x.dealer + i) & 3]} ${o}${zn[i] ? ` [${zn[i]}]` : ''}`).join(', ') || 'jeszcze nikt nie mowil'));
+      if (s && s.historia.length + s.lewa.length) w.push('Gra: ' + [...s.historia.map(h => h.lewa), ...(s.lewa.length ? [s.lewa] : [])].map((lw, i) => `${i + 1}. ${lw.map(y => KTO[y.p] + ':' + U.kod(y.k)).join(' ')}`).join(' | '));
+      const t = w.join('\n'); pomocTekst = { claude: U.prosba(t) + '\n\nPytanie: ', gemini: promptGemini(t) };
+    };
+    const ile = x.odzywki.filter(o => o !== 'P').length; opis([]);
     okno('pomoc', `<h2>Co tu się dzieje</h2><p>${esc(co)}</p><p>Podpowiedź (przycisk przy stole) mówi, co zrobiłby bot. Znaczenie odzywki: dotknij jej w tabeli licytacji. Po rozdaniu: Analiza.</p>
 <h2>Zapytaj Claude'a lub Gemini</h2><p>W pytaniu idzie opis stołu: twoja ręka, dziadek, licytacja ze znaczeniami i zagrane karty. Ręce, których nie widzisz, zostają ukryte.</p><textarea id="pytanie" rows="3" placeholder="np. czemu partner nie podniósł mojego koloru?"></textarea>
-<div class="rzad lewo">${prz('pomoc-claude', 'Zapytaj Claude\'a')}${prz('pomoc-gemini', 'Zapytaj Gemini')}</div><p id="kopia"></p><p><small>Gemini nie przyjmuje pytania z linku: przycisk kopiuje je i otwiera Gemini; wklej tam (Ctrl+V).</small></p>`);
+<div class="rzad lewo">${prz('pomoc-claude', 'Zapytaj Claude\'a')}${prz('pomoc-gemini', 'Zapytaj Gemini')}</div><p id="kopia"></p>${ile ? '<p id="pomoc-stan">Dopisuję do opisu znaczenia odzywek…</p>' : ''}<p><small>Gemini nie przyjmuje pytania z linku: przycisk kopiuje je i otwiera Gemini; wklej tam (Ctrl+V).</small></p>`);
+    if (!ile) return;
+    const nr = stanOkien.nr, zn = [];
+    for (let i = 0; i < x.odzywki.length; i++) if (x.odzywki[i] !== 'P') { const w = await znaczenie(sys, x.odzywki.slice(0, i + 1), KTO[x.dealer], zal0); if (nr !== stanOkien.nr) return; zn[i] = w && w.wiedza; }
+    opis(zn); const p = $('pomoc-stan'); if (p) p.textContent = 'Opis gotowy, ze znaczeniami odzywek.';
   },
   menu() {
     const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)];
@@ -348,7 +359,7 @@ ${u ? `<p>Repo: <b>${esc(u.repo)}</b>. ${esc(synchroInfo)}</p><div class="rzad l
 
 // --- Claude ---
 async function tresc(id) {
-  const r = await B.wez(id), zn = []; for (let i = 0; i < r.o.length; i++) if (r.o[i] !== 'P') { const { w } = await licyt('znaczenie', r.system, r.o.slice(0, i + 1), KTO[r.dealer], U.zalTekst(r.zal)); zn[i] = w && w.wiedza; }
+  const r = await B.wez(id), zn = []; for (let i = 0; i < r.o.length; i++) if (r.o[i] !== 'P') { const w = await znaczenie(r.system, r.o.slice(0, i + 1), KTO[r.dealer], U.zalTekst(r.zal)); zn[i] = w && w.wiedza; }
   return U.prosba(U.opisRozdania(r, { odzywki: zn }));
 }
 const repa = () => [U.REPO, ...(T.ust.repo ? [T.ust.repo.repo] : [])];

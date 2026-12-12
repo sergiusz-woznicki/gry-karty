@@ -4,6 +4,7 @@ Brydż w przeglądarce: ty (S) i trzy boty. Bez konta; spod adresu, po pierwszym
 Budowa:  npm install ; node build.mjs            -> dist/index.html (strona), dist/licytacja.js (wątek licytacji z Z3, ok. 4 MB po kompresji serwera), dist/gra.js; wszystkie trzy razem do brydz/
 Testy:   npm test                                zasady, zapis, licytacja, bot nie podgląda (też na GitHubie przed publikacją)
          node test/ekran.mjs rober 12            przeglądarka (Chrome) gra całą grę; [rober|chicago|porownawczy|pojedyncze] [rozdań] [http|adres] [katalog zrzutów], Z=ziarno
+         node test/pomoc-ekran.mjs               „?” w roberze i chicago: okno od razu, znaczenia odzywek w tle, potem w pytaniu do Claude'a
          node test/tutor-ekran.mjs               historia, analiza, przegląd, ćwiczenie, plik, GitHub i Claude (atrapy)
          node test/porownawczy-ekran.mjs         cały mecz porównawczy, boczne stoły i przegląd ich gry
          node test/motyw.mjs                     jasny i ciemny: przełącznik, kontrast tekstu

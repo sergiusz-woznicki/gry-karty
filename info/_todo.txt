@@ -1,5 +1,12 @@
 TODO
 Stan 2026-12-12. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
 
+WYSOKI PRIORYTET (z testów 2026-12-12; kolejność decyduje user)
+- [1] Brydż: system "Naturalny" w menu, obok SAYC/2/1/WJ. Odniesienie: Jassem, Brydż dla samouków (_ref/brydz, skany). Trzon tom 1, lekcje 5-12, 21-23 (jak ściąga w gry/odrzucone/brydz-licytacja-pod-zaslona.txt: otwarcie 12-19 z czwórki, najdłuższym, przy równych starszym; 1BA 16-19; dwójki silne; odpowiedzi 7-10 / 11-13 / 14+; dograna 25, szlemik 33; czego nie wolno spasować; druga odzywka dolny/górny przedział) plus lekcja 23 (pytanie o asy). Rozszerzenia z tomu 2 wg spisu: 31 trefl przygotowawczy, 32 Stayman, 33 Texas, 43 wejścia, 44 licytacja współzawodnicząca, 52 dalsze okrążenia, 53 szlemik, 54 cue bidy. Pominąć 41-42 (WJ, już jest). Do zrobienia: przeczytać te lekcje ze skanu (strony ze spisu), ustalić warstwy (trzon tom 1, potem tom 2), reguły jak 2/1 w z3b/naturalny.ts (SAYC z podmianami, bez słabych dwójek i transferów), nazwy reguł, systemy.md, porównanie A=sayc B=naturalny. Wycena: trzon jedna sesja; z tomem 2 dwie.
+- [3] Brydż, Historia: usuwanie wpisu z potwierdzeniem. Wycena: mała. Uwaga: z kopią na GitHubie usunięte wróciłoby przy synchronizacji; trzeba usuwać też plik w repo (albo pamiętać usunięte).
+
+NISKI PRIORYTET
+- [4] Stolik: "Zapytaj Claude'a" o całą grę, nie tylko bieżące rozdanie. Stan gry to ziarno + lista ruchów, więc wystarczy pamiętać je dla każdego rozdania meczu i odtworzyć przebieg jako tekst. Wspólne dla wszystkich gier w stol.js, z prostym opisem ruchów; ładniejszy opis (ręce, kontrakt, lewy) per gra, najpierw Półbrydż. Cała gra nie zmieści się w linku: kopiowanie do schowka (jak przy Gemini). Wycena: średnia, jedna sesja na wspólne + Półbrydż; inne gry po trochu, tylko te, o które user poprosi.
+
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
