@@ -18,4 +18,4 @@ function filtruj() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === 'zero') F = {}; else { const t = F[b.dataset.f] ||= [], i = t.indexOf(b.dataset.v); if (i >= 0) t.splice(i, 1); else t.push(b.dataset.v); } filtruj(); });
 filtruj(); rysuj();
-if (navigator.serviceWorker && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => [location.href, ...[...document.links].map(a => a.href)].forEach(u => r.active.postMessage(u.split(/[?#]/)[0]))).catch(() => {});
+if (navigator.serviceWorker && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => [location.href, ...[...document.links].map(a => a.href), ...['licytacja.js', 'gra.js'].map(p => new URL('brydz/' + p, location.href).href)].forEach(u => r.active.postMessage(u.split(/[?#]/)[0]))).catch(() => {});

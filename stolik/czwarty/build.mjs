@@ -1,4 +1,4 @@
-// node build.mjs        -> dist/czwarty.html (jeden plik, wszystko w środku)
+// node build.mjs        -> dist/index.html + dist/licytacja.js (wątek licytacji z Z3) + dist/gra.js (wątek rozgrywki); stronę i oba pliki kopiuje się razem
 // node build.mjs test   -> test/licytacja.mjs (systemy licytacyjne dla Node)
 import { build } from 'esbuild'; import { gzipSync } from 'node:zlib'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const wspolne = { bundle: true, write: false, format: 'esm', target: 'es2022', minify: !process.env.JAWNY, external: ['node:*', 'module'], logLevel: 'error', legalComments: 'none' };
@@ -10,13 +10,13 @@ const txt = async (plik, o = {}) => (await build({ ...wspolne, entryPoints: [pli
 if (process.argv[2] === 'test') {
   mkdirSync('test/tmp', { recursive: true }); writeFileSync('test/tmp/licytacja.mjs', await txt('src/systemy/index.ts', { minify: false }));
 } else {
-  const pak = s => gzipSync(s, { level: 9 }).toString('base64');
   const [lic, gra, app] = await Promise.all([txt('src/watek-licytacja.js', watek), txt('src/watek-gra.js', watek), txt('src/app.js')]);
   const wersja = new Date().toLocaleString('sv').slice(0, 16);
   const licencje = readFileSync('vendor/README.txt', 'utf8') + '\n' + readFileSync('vendor/yarborough/THIRD_PARTY_NOTICES.md', 'utf8');
   const bez = s => s.replaceAll('</script', '<\\/script');
   const html = readFileSync('src/index.html', 'utf8')
     .replace('/*STYL*/', () => readFileSync('../wspolne/styl.css', 'utf8')).replace('/*LICENCJE*/', () => licencje.replaceAll('--', '- -').replaceAll('<', '&lt;'))
-    .replace('/*WERSJA*/', wersja).replace('/*LICYTACJA*/', () => pak(lic)).replace('/*GRA*/', () => pak(gra)).replace('/*APP*/', () => bez(app));
-  mkdirSync('dist', { recursive: true }); writeFileSync('dist/index.html', html); console.log('dist/index.html', (html.length / 1e6).toFixed(1), 'MB');
+    .replace('/*WERSJA*/', wersja).replace('/*APP*/', () => bez(app));
+  mkdirSync('dist', { recursive: true }); writeFileSync('dist/index.html', html); writeFileSync('dist/licytacja.js', lic); writeFileSync('dist/gra.js', gra);
+  for (const [n, s] of [['index.html', html], ['licytacja.js', lic], ['gra.js', gra]]) console.log('dist/' + n, (s.length / 1e6).toFixed(2), 'MB, gzip', (gzipSync(s).length / 1e6).toFixed(2), 'MB');
 }

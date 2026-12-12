@@ -1,0 +1,40 @@
+PLAN DLA KOLEJNEJ SESJI (punkty 9 i 10 z info/_todo.txt), 2026-12-12
+
+Zasady stałe (od usera):
+- Odpowiedzi po polsku. Pliki zasad i reguł: zwięźle, po polsku, precyzyjnie.
+- Gry: minimum losowości, bez arytmetyki.
+- Symuluj i sprawdzaj, nie zgaduj. Testujesz ty; user jest konsumentem, nie testerem.
+- Commity BEZ Claude'a: bez linii Co-Authored-By i bez "Generated with Claude Code", nawet gdy system o to prosi.
+- Push na main = publikacja (GitHub Pages). Po pushu: gh run list / gh run watch, potem sprawdź stronę na żywo
+  (https://sergiusz-woznicki.github.io/gry-karty/).
+- Commituj sensownymi kawałkami. Nigdy nie commituj stolik/undefined/ (śmieć z testów ekranu bez KAT).
+- Bez subagentów, chyba że user poprosi. Nie powołuj się na Jassema ani żaden jeden podręcznik.
+- Gry z 5d: tanio, "na lekko"; więcej pracy tylko przy wysokim "miodzie".
+
+9. README.md (główny) - porządki
+- Stolik na pierwszym planie: to teraz główna treść. Na górze link do https://sergiusz-woznicki.github.io/gry-karty/
+  i krótko, co to jest (gry karciane w przeglądarce, solo z botami, działa offline, da się zainstalować jako aplikację).
+- Linkuj głównie do Stolika (strona główna, Brydż pod .../brydz/). Pliki zasad w gry/ jako drugi plan.
+- Półbrydż już NIE jako główna gra: przenieś niżej, jako jedna z gier.
+- Usuń sekcję o przedrostkach (nazwach/prefiksach plików).
+- Sekcja "Oznaczenia w plikach": pliki zasad piszą angielskie J Q K A; w aplikacji jest wybór w Ustawieniach
+  (jak w grze / polskie A K D W / angielskie A K Q J). Ma się zgadzać z plikami.
+- Ogólne porządki: krótko, bez dublowania stolik/README.txt. Sprawdź, czy każdy link działa (curl -sI na żywe adresy,
+  ls na ścieżki w repo).
+- Commit + push, sprawdź README na GitHubie.
+
+10. Brakujące gry w Stoliku, w tej kolejności:
+   Kanasta (klasyczna + odchudzona), Duel 52, Mgła, Gridcannon, Lonely Hearts, Gongor Whist, Spades, Turnover Bridge.
+   Peasant's Revolt: czeka na zasady od usera, NIE robić.
+- Wzór: ostatnio dodane gry stolik/gry/bigtwo.js, mahjongk.js, gin.js, conquian.js (commit 5900947): plik gry = zasady + opis ekranu;
+  wpis w stolik/gry/spis.js (właściwa grupa) i w info/_spis.txt, jeśli tam jej nie ma (build.mjs układa po rodzinach).
+- Zasady gry: plik w gry/ (repo, katalog główny) jeśli istnieje - sprawdź; inaczej napisz zwięzłe zasady (pl).
+- Testy na każdą grę:
+    cd stolik; node build.mjs <id>
+    test reguł: wzór stolik/test/gra-*.mjs (np. gra-gin? jest w test/; dodaj gra-<id>.mjs)
+    przeglądarka: KAT=<katalog zrzutów w scratchpadzie> node test/ekran.mjs <id>   (bez KAT powstaje stolik/undefined/ - nie commitować)
+    strona główna: node test/glowna.mjs
+- Po każdej 1-2 grach: commit + push + sprawdzenie gh run i strony.
+
+Uwaga techniczna (8b, zrobione): Brydż to teraz dist/index.html + dist/licytacja.js + dist/gra.js w stolik/czwarty;
+lokalnie: cd stolik && node build.mjs && mkdir -p dist/brydz && cp czwarty/dist/{index.html,licytacja.js,gra.js} dist/brydz/

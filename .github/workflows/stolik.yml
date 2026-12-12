@@ -17,7 +17,7 @@ jobs:
         working-directory: stolik/czwarty
       - run: npm ci && npm test && npm run build
         working-directory: stolik
-      - run: mkdir -p _site && cp -r stolik/dist/. _site/ && mkdir -p _site/brydz _site/czwarty && cp stolik/czwarty/dist/index.html _site/brydz/ && cp stolik/czwarty/przekierowanie.html _site/czwarty/index.html
+      - run: mkdir -p _site && cp -r stolik/dist/. _site/ && mkdir -p _site/brydz _site/czwarty && cp stolik/czwarty/dist/index.html stolik/czwarty/dist/licytacja.js stolik/czwarty/dist/gra.js _site/brydz/ && cp stolik/czwarty/przekierowanie.html _site/czwarty/index.html
       - uses: actions/upload-pages-artifact@v3
       - id: p
         continue-on-error: true

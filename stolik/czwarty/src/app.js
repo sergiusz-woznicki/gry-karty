@@ -1,9 +1,9 @@
 import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
-import { watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak, ustawFigury } from './napisy.js';
+import { PLIKI_WATKOW, watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak, ustawFigury } from './napisy.js';
 import { $, bezInternetu, dopasuj, dwaKolory, esc, figury, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stanOkien, stempel, ustawPref, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
 ustawFigury(figury('WDKA')); // preferencja Figury (W D K A albo J Q K A)
 
-const licyt = watek('kod-licytacja'), gra = watek('kod-gra'), tlo = watek('kod-gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
+const licyt = watek('licytacja'), gra = watek('gra'), tlo = watek('gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
 
 // --- stan ---
 // T.gra: trwająca gra (rober...), T.rozdania: jej skończone rozdania w skrócie; dalej bieżące rozdanie: ziarno + odzywki + zagrania, reszta jest z tego liczona
@@ -403,4 +403,4 @@ const pierwszy = wczytaj(); sam = T.samOd !== null && !T.rec;
 window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !synchroTrwa }; // do testów
 dalej(); if (pierwszy) okna.nowa(); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000);
 
-bezInternetu(location.pathname.includes('/czwarty/') ? 'czwarty' : 'brydz');
+bezInternetu(location.pathname.includes('/czwarty/') ? 'czwarty' : 'brydz', PLIKI_WATKOW);

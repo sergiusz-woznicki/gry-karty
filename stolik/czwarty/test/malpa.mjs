@@ -1,6 +1,6 @@
 // Klikanie na oślep, bez czekania, także w oknach: node test/malpa.mjs [kliknięć] [ziarno]. Stan ma zawsze być legalny, a gra ma się dać dokończyć.
 import { G, assert, otworz } from './wspolne.mjs';
-const N = +process.argv[2] || 500, rnd = G.los(+process.argv[3] || 1), g = await otworz({ skad: 'file', rodzaj: ['rober', 'chicago', 'pojedyncze'][(+process.argv[3] || 0) % 3] }), { pg, T } = g; let zag = 0, roz = 0, okien = new Set();
+const N = +process.argv[2] || 500, rnd = G.los(+process.argv[3] || 1), g = await otworz({ rodzaj: ['rober', 'chicago', 'pojedyncze'][(+process.argv[3] || 0) % 3] }), { pg, T } = g; let zag = 0, roz = 0, okien = new Set();
 const legalne = (o, d, z, ziarno) => { o.forEach((x, i) => assert.ok(G.wolno(o.slice(0, i), d, x), `odzywka ${x} po ${o.slice(0, i)}`)); const l = G.stanLicytacji(o, d); if (z.length) { assert.ok(l.koniec); z.forEach((k, i) => { const s = G.stanGry(G.rozdaj(ziarno), l.rozgrywajacy, l.miano, z.slice(0, i)); assert.ok(G.dozwolone(s.zostalo[s.tura], s.lewa).some(x => G.taSama(x, k)), 'zagranie ' + i); }); } };
 const sprawdz = async () => { const t = await T(); legalne(t.odzywki, t.dealer, t.zagrania, t.ziarno); if (t.odlozone) legalne(t.odlozone.odzywki, t.odlozone.dealer, t.odlozone.zagrania, t.odlozone.ziarno); assert.ok(!/Coś poszło/.test(await pg.textContent('#panel')), await pg.textContent('#panel')); return t; };
 for (let i = 0; i < N; i++) {

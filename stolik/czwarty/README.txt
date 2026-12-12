@@ -1,9 +1,9 @@
 CZWARTY
-Brydż w przeglądarce: ty (S) i trzy boty. Jeden plik HTML, bez serwera i bez konta; działa z dysku i z adresu.
+Brydż w przeglądarce: ty (S) i trzy boty. Bez konta; spod adresu, po pierwszym wejściu także bez internetu (sw.js Stolika).
 
-Budowa:  npm install ; node build.mjs            -> dist/index.html
+Budowa:  npm install ; node build.mjs            -> dist/index.html (strona), dist/licytacja.js (wątek licytacji z Z3, ok. 4 MB po kompresji serwera), dist/gra.js; wszystkie trzy razem do brydz/
 Testy:   npm test                                zasady, zapis, licytacja, bot nie podgląda (też na GitHubie przed publikacją)
-         node test/ekran.mjs rober 12            przeglądarka (Chrome) gra całą grę; [rober|chicago|porownawczy|pojedyncze] [rozdań] [http|file|adres] [katalog zrzutów], Z=ziarno
+         node test/ekran.mjs rober 12            przeglądarka (Chrome) gra całą grę; [rober|chicago|porownawczy|pojedyncze] [rozdań] [http|adres] [katalog zrzutów], Z=ziarno
          node test/tutor-ekran.mjs               historia, analiza, przegląd, ćwiczenie, plik, GitHub i Claude (atrapy)
          node test/porownawczy-ekran.mjs         cały mecz porównawczy, boczne stoły i przegląd ich gry
          node test/motyw.mjs                     jasny i ciemny: przełącznik, kontrast tekstu

@@ -47,4 +47,4 @@ export function dopasuj(etap) {
 export const pilnujRozmiaru = () => addEventListener('resize', () => ostatnio !== null && dopasuj(ostatnio));
 
 // bez internetu (tylko pod adresem stolika; plik z dysku i tak działa)
-export const bezInternetu = id => { if (location.protocol !== 'file:' && location.pathname.includes(`/${id}/`) && navigator.serviceWorker) navigator.serviceWorker.register('../sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active.postMessage(location.href.split(/[?#]/)[0])).catch(() => {}); };
+export const bezInternetu = (id, pliki = []) => { if (location.protocol !== 'file:' && location.pathname.includes(`/${id}/`) && navigator.serviceWorker) navigator.serviceWorker.register('../sw.js').then(() => navigator.serviceWorker.ready).then(r => [location.href, ...pliki.map(p => new URL(p, location.href).href)].forEach(u => r.active.postMessage(u.split(/[?#]/)[0]))).catch(() => {}); };

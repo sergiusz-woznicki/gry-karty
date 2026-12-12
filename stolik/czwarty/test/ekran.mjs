@@ -1,4 +1,4 @@
-// Całe gry w prawdziwej przeglądarce: node test/ekran.mjs [rober|chicago|pojedyncze] [najwyżej rozdań] [http|file|adres] [katalog zrzutów]; Z=ziarno
+// Całe gry w prawdziwej przeglądarce: node test/ekran.mjs [rober|chicago|pojedyncze] [najwyżej rozdań] [http|adres] [katalog zrzutów]; Z=ziarno
 import { G, assert, gotowe, otworz, rozegraj } from './wspolne.mjs'; import { stanZapisu } from '../src/zapis.js';
 const [rodzaj, N, skad, kat] = [process.argv[2] || 'rober', +process.argv[3] || 99, process.argv[4], process.argv[5]], z = +process.env.Z || 3, rnd = G.los(z), g = await otworz({ skad, rodzaj, kat }), { pg, T } = g; let cof = 0, zew = 0, odsw = 0; const kto = {};
 for (let i = 0; i < N; i++) {

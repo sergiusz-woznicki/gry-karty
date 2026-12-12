@@ -1,5 +1,5 @@
 STOLIK
-Gry karciane w przeglądarce, solo: brakujących graczy zastępują boty. Każda gra to jeden plik HTML bez serwera i konta.
+Gry karciane w przeglądarce, solo: brakujących graczy zastępują boty. Każda gra to jeden plik HTML bez konta (Brydż: strona i dwa pliki wątków).
 
 czwarty/     brydż (własny opis: czwarty/README.txt)
 gry/         pozostałe gry: sam zestaw zasad i opis ekranu, jeden plik na grę; spis.js = kolejność na stronie głównej
