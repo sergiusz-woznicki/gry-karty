@@ -7,6 +7,7 @@ wspolne/     stol.js (przebieg, ekran, cofanie, zapis, podpowiedź; opis pól gr
              lewy.js (gry lewowe), licytacja.js (odzywki, punktacja półbrydża, wycena ręki i wnioski z cudzych odzywek dla bota), karty.js, los.js, ekran.js i styl.css (także dla Czwartego), gra.html (wzór strony)
 
 Budowa:  npm ci ; node build.mjs [id...]      -> dist/<id>/index.html, dist/index.html (spis), dist/sw.js
+Aplikacja (PWA): jedna na cały Stolik, manifest.webmanifest + ikony/ (ikona.svg; PNG 192 i 512 z niej przez Chrome), start ze spisu; bez internetu: sw.js.
 Testy:   npm test                             każda gra: zasady, karty się zgadzają, bot i ekran nie znają cudzych kart, mecz się kończy, bot lepszy od losowego
          node test/ekran.mjs [id...]          Chrome: klikanie całych rozdań, rozmiary ekranów, kontrast; KAT=katalog zrzutów, N=rozdań, ADRES=https://...
          test/gra-<id>.mjs                    przykłady z zasad danej gry (uruchamia je npm test)

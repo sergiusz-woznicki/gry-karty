@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1f5a35"/>
+  <g transform="rotate(-12 256 256)"><rect x="118" y="96" width="200" height="290" rx="22" fill="#fff" stroke="#0b2414" stroke-width="6"/>
+    <text x="172" y="215" font-family="Segoe UI Symbol, DejaVu Sans, sans-serif" font-size="110" text-anchor="middle" fill="#111">♠</text></g>
+  <g transform="rotate(12 256 256)"><rect x="200" y="130" width="200" height="290" rx="22" fill="#fff" stroke="#0b2414" stroke-width="6"/>
+    <text x="300" y="320" font-family="Segoe UI Symbol, DejaVu Sans, sans-serif" font-size="150" text-anchor="middle" fill="#c00000">♥</text></g>
+</svg>
