@@ -133,9 +133,10 @@ Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grz
  7b. ZROBIONE 2026-12-12. Preferencja globalna oznaczeń figur (Ustawienia na stronie głównej i w menu każdej gry, obok talii i licytacji): polskie (A K D W) albo angielskie (A K Q J); działa we wszystkich grach Stolika i w Brydżu. Dziś Stolik pokazuje angielskie, Brydż polskie; pliki zasad piszą angielskie (README: „Oznaczenia w plikach” zgodne z plikami).
  7c. ZROBIONE 2026-12-12. PWA: manifest, ikony, instalacja Stolika jako aplikacji (offline już jest: sw.js).
 
+8. (po 9) Zostało: Kanasta (klasyczna + odchudzona), Duel 52, Mgła, Gridcannon, Lonely Hearts, Gongor Whist, Spades, Turnover Bridge; Peasant's Revolt czeka na zasady od usera.
 8. domkniecie kompletnosci gier z koleckcji glownej: jesli cos zostalo nie zrobione (bo bylo przeze mnie odrzucone), jednak dorób, ale na prawach "bez zmóżdżania", na lekko.
 
- 9. Wspólny Język w Brydżu (po 8; etapami: otwarcia i odpowiedzi, dalsza licytacja po 1♣, otwarcia dwójkowe; ok. 60-100 reguł silnika).
+ 9. Wspólny Język w Brydżu (PRZED 8, decyzja 2026-12-12: 8 to osiem gier, kilka godzin, a 9 ważniejsze; etapami: otwarcia i odpowiedzi, dalsza licytacja po 1♣, otwarcia dwójkowe; ok. 60-100 reguł silnika).
 10. Porządki w README głównym: Stolik na pierwszym planie (to teraz główna treść, linki głównie do niego), Półbrydż już nie jako główna gra, bez sekcji o przedrostkach.
 
 DALEKA PRZYSZŁOŚĆ
