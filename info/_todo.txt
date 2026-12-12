@@ -99,9 +99,9 @@ Kolejność:
        [v] Peasant's Revolt (solo, 60 min): chłopi szturmują Tower || 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0.
        [v] Russian Bank / Crapette (2 os): pasjans na wyścigi || 2 os, 2×52k, średnia, K. PAS ODK. Okazje: D. Miary: 3·2·3 +1.
        [v] Scoundrel (solo): loch || 1 os, 44k, szybka, S. MOC. Okazje: Ż8S. Miary: 3·1·3 +2. Z plecakiem [P].
-       [ ] Brydż na dwoje / Honeymoon Bridge (2 os): pięć odmian || 2 os, 52k, średnia, K. LEW LIC DZI DOB. Okazje: D. Miary: 3·3·4 +2.
+       [v] Brydż na dwoje / Honeymoon Bridge (2 os): pięć odmian || 2 os, 52k, średnia, K. LEW LIC DZI DOB. Okazje: D. Miary: 3·3·4 +2.
        [ ] Lonely Hearts (solo): kierki przeciw piramidzie kart || 1-2 os, 52k, średnia, S C* K*. LEW CEL SIA. Okazje: Ż8DS. Miary: 2·3·4 +3.
-       [ ] MiniBridge (4 os, też 1-3): brydż bez licytacji || 1-4 os, 52k, szybka, K S* C*. LEW DZI. Okazje: Ż8KDS. Miary: 3·3·3 +0.
+       [v] MiniBridge (4 os, też 1-3): brydż bez licytacji || 1-4 os, 52k, szybka, K S* C*. LEW DZI. Okazje: Ż8KDS. Miary: 3·3·3 +0.
        [v] Open Whist / Open Bridge (1-4 os): lewowa bez ukrytych kart || 1-4 os, 52k, średnia, K S* C*. LEW ODK DZI. Okazje: Ż8DS. Miary: 1·2·4 +5.
        [v] Półbrydż: rozszerzenia (dodatki do Półbrydża w aplikacji) || 1-4 os, 32k, średnia, K S* C*. LEW LIC. Okazje: 8KD. Miary: 2·3·4 +3.
        [v] Regicide (koop 1-4): wspólne bicie dwunastu figur || 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3.
@@ -115,5 +115,17 @@ Kolejność:
        [v] Mahjong karciany (2-4, też solo/koop): dwie talie || 1-4 os, 2×52k, średnia, K S C. UKŁ DOB. Okazje: NKDS. Miary: 3·3·3 +0.
        [v] Remik z rynkiem (2-5 os): bez ślepego dobierania || 2-5 os, 52-104k, średnia, K. UKŁ RYN. Okazje: 8NKD. Miary: 2·2·3 +2.
        [v] Big Two (4 os, też 2-3): najprostsza wspinaczka || 2-4 os, 52k, szybka, K. WSP POK. Okazje: NK. Miary: 3·2·3 +1.
+ 5e. Wsad 2026-12-12 (przed resztą 5d). ZROBIONE: 1, 2, 3, 4, 5, 7, z 6 MiniBridge (solo z automą i 4 os; bot solo 239 pkt na rozdanie, sim mocny 283). Filtr mechanik: AND.
+    1) ekrany pod główną gry: przycisk wstecz przeglądarki i × u góry
+    2) landscape: panel boczny nie może zjadać pół ekranu (RWD, szerokość dynamiczna)
+    3) licytacja kompaktowa: rząd wysokości + rząd miana (portrait rzędy, landscape kolumny); preferencja globalna kompaktowa/pełna, menu też na stronie startowej
+    4) Czwarty -> Brydż
+    5) kolory: karo złote, pik granatowy; gry dwukolorowe zawsze czarne/czerwone; preferencja talia 4-/2-kolorowa
+    6) do kategorii Brydż, przed resztą 5d: Open brydż (z licytacją), MiniBridge (jeśli różny od Open Whist), Brydż we dwoje (głównie wersje z dziadkiem; dobierany i z odrzucaniem tylko jako szybka nauka, bez wodotrysków)
+    7) Półbrydż: nie wchodzi w ustawienia, od razu gra; brak rozszerzeń
+ 5f. Bliżej: zbadać „Zapytaj Gemini” obok „Zapytaj Claude'a” w oknie „?”.
  6. Dalsze systemy licytacyjne w Czwartym (moduły w src/systemy; wybór po przeglądzie)
 Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grze, nie wcześniej.
+
+DALEKA PRZYSZŁOŚĆ
+- Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.

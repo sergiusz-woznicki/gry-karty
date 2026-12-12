@@ -19,7 +19,7 @@
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
 //   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
 //   etykieta(s, r), tokeny(s, r) -> ['k37', ...], kolumny(s), opis(s, r) -> tekst do dziennika, zapisHTML(m)
-import { $, bezInternetu, dopasuj, esc, naglowek, okno, pilnujRozmiaru, prz, stempel, zamknijOkno, zmienMotyw } from './ekran.js';
+import { $, bezInternetu, dopasuj, dwaKolory, esc, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, zamknijOkno, zmienMotyw } from './ekran.js';
 import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
 
 export const MIEJSCA = { 1: [], 2: ['N'], 3: ['W', 'E'], 4: ['W', 'N', 'E'], 5: ['W', 'N', 'N2', 'E'] };
@@ -68,7 +68,7 @@ function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms } =
 export function stolik(G) {
   if (typeof document === 'undefined') return watek(G);
   C.ustawFigury(G.figury); const PAM = 'stolik-' + G.id, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
-  let T = null, s = null, gen = 0, zazn = [], podp = null, info = '', mysli = false, blad = '', pauza = 0, log = [], numer = 0, wynik = null;
+  let T = null, s = null, gen = 0, poziom = null, zazn = [], podp = null, info = '', mysli = false, blad = '', pauza = 0, log = [], numer = 0, wynik = null;
   let W = null; const czeka = new Map();
   const bot = (ms) => new Promise((ok, zle) => {
     if (!W) { W = new Worker(URL.createObjectURL(new Blob([$('kod').textContent], { type: 'text/javascript' }))); W.onmessage = e => { const c = czeka.get(e.data.id); czeka.delete(e.data.id); if (c) e.data.blad ? c[1](new Error(e.data.blad)) : c[0](e.data.w); }; W.onerror = e => { for (const c of czeka.values()) c[1](new Error(e.message || 'wątek nie wystartował')); czeka.clear(); W = null; }; }
@@ -77,7 +77,7 @@ export function stolik(G) {
   const zapamietaj = () => pisz(PAM, T);
   function nowa(o) { T = { v: G.v || 1, o, m: nowyMecz(G, o, noweZiarno()), ziarno: noweZiarno(), ruchy: [], ms: T ? T.ms : 800, gotowe: false }; start(); }
   function start() { czysc(); log = []; wynik = null; s = odtworz(G, T.m, T.ziarno, T.ruchy); pauza = s.pauza || 0; if (T.gotowe) wynik = G.wynik(s); }
-  function czysc() { zazn = []; podp = null; info = ''; blad = ''; mysli = false; }
+  function czysc() { poziom = null; zazn = []; podp = null; info = ''; blad = ''; mysli = false; }
   const mecz = () => T.gotowe ? T.m2 : T.m, koniecMeczu = () => T.gotowe ? G.koniecMeczu(T.m2) : null;
 
   async function dalej() {
@@ -114,7 +114,7 @@ export function stolik(G) {
 
   const tytul = () => G.tytul ? G.tytul(mecz(), s) : `Rozdanie ${T.m.nr + 1}`;
   function rysuj() {
-    const o = obraz(G, s, T.m, 0, { zazn, podp, mysli }), b = document.body; b.className = `gra-${G.id} graczy-${T.m.n}${s.koniec ? ' koniec' : ''}`;
+    dwaKolory(G.dwaKolory && G.dwaKolory(T.o) ? true : undefined); const o = obraz(G, s, T.m, 0, { zazn, podp, mysli }), b = document.body; b.className = `gra-${G.id} graczy-${T.m.n}${s.koniec ? ' koniec' : ''}`;
     $('gora').innerHTML = naglowek(tytul(), o.gora, '<button class="menu" data-a="wyjasnij" aria-label="Wyjaśnij">?</button>');
     for (const id of ['N', 'N2', 'W', 'E']) { $(id).innerHTML = o.gracze[id] || ''; $(id).hidden = o.gracze[id] === undefined; }
     $('S').innerHTML = o.reka; $('srodek').innerHTML = (s.koniec ? koncowka() : '') + o.srodek; $('srodek').hidden = !$('srodek').innerHTML;
@@ -124,7 +124,9 @@ export function stolik(G) {
     if (o.gram && o.d.przyciski.length) { const kol = G.kolumny ? G.kolumny(s) : 0, M = G.kolejnoscMian || 'CDHSN', lic = r => kol && /^\d+[CDHSN]$/.test(r);
       const guzik = r => { const q = podp && podp.get('r' + klucz(r)); return `<button data-r="${esc(klucz(r))}" class="${q && q.naj ? 'naj' : ''}" ${lic(r) ? `style="grid-column:${M.indexOf(r.at(-1)) + 1}"` : ''}>${etykieta(G, s, r)}${q && q.tekst ? `<small>${q.tekst}</small>` : ''}</button>`; }, P = o.d.przyciski, sa = P.some(lic), poza = sa ? P.filter(r => !lic(r)) : [], siatka = sa ? P.filter(lic) : P;
       if (poza.length) h += `<div class="rzad">${poza.map(guzik).join('')}</div>`;
-      h += `<div class="${kol ? 'odzywki' : 'rzad'}" ${kol ? `style="grid-template-columns:repeat(${kol},1fr);margin-top:calc(6px * var(--u))"` : ''}>${siatka.map(guzik).join('')}</div>`; }
+      if (sa && pref('licytacja') === 'kompakt') { const wys = [...new Set(siatka.map(r => r.slice(0, -1)))]; if (!wys.includes(poziom)) poziom = null; const naj = podp && siatka.find(r => (podp.get('r' + klucz(r)) || {}).naj);
+        h += `<div class="kompakt"><div>${wys.map(w => `<button data-poziom="${w}" class="${poziom === w ? 'glowny' : ''}${naj && naj.slice(0, -1) === w ? ' naj' : ''}">${w}</button>`).join('')}</div><div>${[...M].slice(0, kol).map(c => { const r = poziom && siatka.find(x => x === poziom + c); return `<button ${r ? `data-r="${esc(klucz(r))}"` : 'disabled'} class="${r && naj === r ? 'naj' : ''}">${c === 'N' ? 'BA' : C.kolor('CDHS'.indexOf(c))}</button>`; }).join('')}</div></div>`; }
+      else h += `<div class="${kol ? 'odzywki' : 'rzad'}" ${kol ? `style="grid-template-columns:repeat(${kol},1fr);margin-top:calc(6px * var(--u))"` : ''}>${siatka.map(guzik).join('')}</div>`; }
     const potw = zazn.length && o.d.gotowy; h += '<div class="rzad">' + (s.koniec ? prz(koniecMeczu() ? 'nowa' : 'nastepne', koniecMeczu() ? 'Nowa gra' : 'Dalej', 1) + prz('zapis', 'Zapis') : '') + (potw ? prz('potwierdz', G.potwierdz ? G.potwierdz(s, o.d.gotowy.r) : 'Zagraj', 1) : '') + (zazn.length ? prz('odznacz', 'Odznacz') : '') + (stoi ? prz('dalej', 'Dalej', 1) : '') + (o.gram && o.L.length > 1 ? prz('podpowiedz', 'Podpowiedź') : '') + (moznaCofnac() && !mysli ? prz('cofnij', 'Cofnij') : '') + '</div>';
     $('panel').innerHTML = h; dopasuj((s.koniec ? 'k' : G.etap ? G.etap(s) : 'g') + T.ziarno);
   }
@@ -132,7 +134,7 @@ export function stolik(G) {
 
   const wartosci = () => (G.opcje || []).map(o => { const x = o.lista.find(y => String(y[0]) === String(T.o[o.id])); return x ? x[1] : ''; }).filter(Boolean).join(', ');
   const okna = {
-    menu() { okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci() ? `<br>Teraz: ${wartosci()}.` : ''}</p><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('zasady', 'Zasady')}${prz('wyniki', 'Wyniki')}</div><label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label><p><small>Wersja ${window.WERSJA}.</small></p>`); },
+    menu() { okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci() ? `<br>Teraz: ${wartosci()}.` : ''}</p><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('zasady', 'Zasady')}${prz('wyniki', 'Wyniki')}</div>${prefHTML()}<label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label><p><small>Wersja ${window.WERSJA}.</small></p>`); },
     nowa() { okno('nowa', `<h2>${G.nazwa}: nowa gra</h2>${T.ruchy.length || T.m.nr ? '<p>Trwająca gra przepadnie.</p>' : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(T.o[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Graj', 1)}</div>`); },
     zapis() { const m = mecz(), N = nazwy(G, m); okno('zapis', `<h2>Zapis</h2>${G.zapisHTML ? G.zapisHTML(m) : `<table><tr><th></th>${N.map(x => `<th>${x}</th>`).join('')}</tr>${m.historia.map((p, i) => `<tr><td>${i + 1}.</td>${p.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}<tr><th>razem</th>${m.punkty.map(x => `<th>${x}</th>`).join('')}</tr></table>`}`); },
     zasady() { okno('zasady', `<h2>Zasady</h2><p><b>W aplikacji:</b> ${G.wersja}</p><div class="zasady">${esc($('zasady').textContent)}</div>`); },
@@ -151,14 +153,17 @@ export function stolik(G) {
     graj() { const o = { ...T.o }; for (const e of document.querySelectorAll('[data-op]')) { const l = G.opcje.find(x => x.id === e.dataset.op).lista; o[e.dataset.op] = l[e.selectedIndex][0]; } zamknijOkno(); nowa(o); dalej(); } };
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.a) return A[b.dataset.a] && A[b.dataset.a](); if (s.koniec || mysli || kto(G, s) !== 0) return;
+    if (b.dataset.poziom !== undefined) { poziom = poziom === b.dataset.poziom ? null : b.dataset.poziom; return rysuj(); }
     if (b.dataset.r !== undefined) { const r = G.ruchy(s).find(x => String(klucz(x)) === b.dataset.r); if (r !== undefined) mojRuch(r); return; }
     const t = b.dataset.t; if (!t) return; const L = G.ruchy(s), i = zazn.indexOf(t); if (i >= 0) zazn.splice(i, 1); else if (podziel(G, s, L, zazn).mozna.has(t)) zazn.push(t); else return; // drugi raz to samo: odznacza
     const d = podziel(G, s, L, zazn);
     if (i < 0 && d.gotowy && d.pasuje.length === 1) return mojRuch(d.gotowy.r); info = ''; rysuj();
   });
-  document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } });
+  document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); poziom = null; } });
+  poWstecz(() => rysuj());
   pilnujRozmiaru(); T = czytaj(PAM, null); let pierwszy = false;
-  try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = null; pierwszy = !!(G.opcje && G.opcje.length); T = { ms: 800 }; nowa(domyslne(G)); }
+  try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = null; T = { ms: 800 }; nowa(domyslne(G)); }
+  if (G.opcje && G.opcje.length) { const brak = G.opcje.filter(o => !(o.id in T.o)); for (const o of brak) T.o[o.id] = o.lista[0][0]; pierwszy = brak.length > 0 || (!T.ruchy.length && !T.m.nr && !T.gotowe); }
   window.gra = { G, stan: () => T, s: () => s, ziarno(z, o) { if (o) T = { ...T, o, m: nowyMecz(G, o, z) }; delete T.m2; T.gotowe = false; T.ziarno = z; T.ruchy = []; zamknijOkno(); start(); dalej(); }, spokoj: () => !mysli }; // do testów
   dalej(); if (pierwszy) okna.nowa(); bezInternetu(G.id);
 }

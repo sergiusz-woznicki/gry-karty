@@ -17,9 +17,23 @@ const spis = () => location.protocol === 'file:' ? '../index.html' : '../';
 export const naglowek = (tytul, info = '', dodatkowy = '') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${przelacznik()}${dodatkowy}<button class="menu" data-a="menu">Menu</button></span>`;
 
 // okna na cały ekran; stanOkien.nr: okno liczone z opóźnieniem nie może przykryć nowszego
+// otwarte okno to wpis w historii: wstecz przeglądarki je zamyka; × u góry i Zamknij na dole
 export const stanOkien = { nr: 0 };
-export function okno(co, h, d = {}) { const o = $('okno'), gora = o.dataset.co === co && o.dataset.id === d.id ? o.scrollTop : 0; stanOkien.nr++; delete o.dataset.id; Object.assign(o.dataset, { co, ...d }); o.innerHTML = `<div>${h}<div class="rzad">${prz('zamknij', 'Zamknij', 1)}</div></div>`; o.hidden = false; o.scrollTop = gora; }
-export function zamknijOkno() { const o = $('okno'); stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; }
+let wHistorii = false, cofam = false, poZamknieciu = () => {};
+export const poWstecz = f => { poZamknieciu = f; };
+export function okno(co, h, d = {}) { const o = $('okno'), gora = o.dataset.co === co && o.dataset.id === d.id ? o.scrollTop : 0; stanOkien.nr++; delete o.dataset.id; Object.assign(o.dataset, { co, ...d }); o.innerHTML = `<div><button class="x" data-a="zamknij" aria-label="Zamknij">×</button>${h}<div class="rzad">${prz('zamknij', 'Zamknij', 1)}</div></div>`; o.hidden = false; o.scrollTop = gora;
+  if (!wHistorii) { try { history.pushState({ okno: 1 }, ''); wHistorii = true; } catch { /* bez historii */ } } }
+export function zamknijOkno() { const o = $('okno'); stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; if (wHistorii) { wHistorii = false; cofam = true; history.back(); } }
+if (typeof window !== 'undefined' && typeof document !== 'undefined') addEventListener('popstate', () => {
+  if (cofam) { cofam = false; if ($('okno') && !$('okno').hidden && !wHistorii) { history.pushState({ okno: 1 }, ''); wHistorii = true; } return; } // okno otwarte zaraz po zamknięciu
+  wHistorii = false; if ($('okno') && !$('okno').hidden) { zamknijOkno(); poZamknieciu(); } });
+
+// preferencje wspólne dla całego Stolika (każda strona czyta to samo)
+export const PREF = { talia: ['Talia', [['4', 'czterokolorowa'], ['2', 'dwukolorowa: czarne i czerwone']]], licytacja: ['Licytacja', [['pelna', 'pełna tabela'], ['kompakt', 'kompaktowa: wysokość i miano']]] };
+export const pref = k => { try { const v = localStorage.getItem('stolik-' + k); if (PREF[k][1].some(x => x[0] === v)) return v; } catch { /* brak */ } return PREF[k][1][0][0]; };
+export const ustawPref = (k, v) => { try { localStorage.setItem('stolik-' + k, v); } catch { /* do odświeżenia */ } };
+export const prefHTML = () => Object.entries(PREF).map(([k, [n, l]]) => `<label>${n}: <select data-pref="${k}">${l.map(([v, t]) => `<option value="${v}" ${pref(k) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('');
+export const dwaKolory = (tak) => document.documentElement.classList.toggle('talia2', tak === undefined ? pref('talia') === '2' : tak);
 
 // Największy rozmiar (--u), przy którym wszystko mieści się na ekranie. W obrębie etapu (klucz) tylko maleje, żeby nic nie skakało.
 let uKlucz = '', uTeraz = 1, ostatnio = null;

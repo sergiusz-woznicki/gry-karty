@@ -15,7 +15,7 @@ function tura(s) { // początek tury: dobierz obrońców, odkryj trzech obcych; 
   s.pend = s.ali.splice(0, 3); s.dol = Math.min(s.dol, s.ali.length);
   if (!s.tab.length) { s.koniec = true; s.wygrana = false; } }
 const G = {
-  id: 'area52', nazwa: 'Area 52', krotko: 'Solo: czarni obrońcy odpierają czerwonych obcych parą o sumie, wyższą kartą albo ofiarą', plik: 'wybrane/solo-area-52.txt',
+  dwaKolory: () => true, id: 'area52', nazwa: 'Area 52', krotko: 'Solo: czarni obrońcy odpierają czerwonych obcych parą o sumie, wyższą kartą albo ofiarą', plik: 'wybrane/solo-area-52.txt',
   wersja: 'solo, pełne zasady. Domyślnie kolejność trzech obcych wybierasz sam.',
   opcje: [{ id: 'kolejnosc', nazwa: 'Kolejność obcych', lista: [['wybor', 'do wyboru (zmiana)'], ['po_kolei', 'po kolei, jak przyszli (oryginał, dużo losu)']] },
     { id: 'zwiad', nazwa: 'Zwiad', lista: [['nie', 'bez zwiadu'], ['tak', 'następna trójka obcych odkryta (łatwiej)']] }],

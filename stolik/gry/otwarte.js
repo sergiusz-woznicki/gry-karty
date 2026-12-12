@@ -43,7 +43,7 @@ function rozwiaz(s, LIM = 400000) { const k0 = klucz(s); if (DROGA.has(k0)) retu
     for (const m of M) { const d = kopia(st); grajO(d, m); const a = auto(d), r = rec(d, gl + 1); if (r) return [m, ...a, ...r]; if (r === null) return null; } return false; };
   const s0 = kopia(s), a0 = auto(s0), p0 = rec(s0, 0), p = p0 ? [...a0, ...p0] : p0; if (!p) return null; let st = kopia(s); for (const m of p) { DROGA.set(klucz(st), m); grajO(st, m); } if (DROGA.size > 5000) DROGA.clear(); return p[0] || null; }
 const G = {
-  id: 'otwarte', nazwa: 'Pasjanse otwarte', krotko: 'Solo: FreeCell, Bisley, Beleaguered Castle, Black Hole; wszystko na widoku', plik: 'wybrane/solo-pasjanse-otwarte.txt',
+  dwaKolory: o => o.wersja === 'freecell', id: 'otwarte', nazwa: 'Pasjanse otwarte', krotko: 'Solo: FreeCell, Bisley, Beleaguered Castle, Black Hole; wszystko na widoku', plik: 'wybrane/solo-pasjanse-otwarte.txt',
   wersja: 'cztery pasjanse, pełne zasady. Podpowiedź szuka rozwiązania do końca (gdy zdąży). 120 ruchów bez nowej karty na bazie kończy rozdanie.',
   opcje: [{ id: 'wersja', nazwa: 'Pasjans', lista: [['freecell', 'FreeCell'], ['zamek', 'Beleaguered Castle (Oblężony zamek)'], ['bisley', 'Bisley'], ['dziura', 'Black Hole (Czarna dziura)']] },
     { id: 'pola', nazwa: 'Wolne pola (FreeCell)', lista: [['4', '4'], ['6', '6 (z dzieckiem)'], ['3', '3 (trudniej)']] }],

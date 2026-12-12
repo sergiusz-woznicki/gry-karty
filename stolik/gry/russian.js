@@ -18,7 +18,7 @@ function grajR(s, m) { const p = s.tura, g = s.g[p], go = s.g[1 - p];
   if (m.d[0] === 'b') { const i = s.b.findIndex((x, i) => S(m.k) === i >> 1 && x === R(m.k) - 1); s.b[i]++; s.baza.push(m.k); } else if (m.d[0] === 'c') s.k[+m.d.slice(1)].push(m.k); else if (m.d === 'zo') go.zapas.push(m.k); else go.odrz.push(m.k);
   s.hist.push({ ...m, p }); }
 const G = {
-  id: 'russian', nazwa: 'Russian Bank', krotko: 'Pasjans we dwoje na wyścigi: wspólne bazy i kolumny, zawalasz zapas przeciwnika', plik: 'wybrane/solo-russian-bank.txt',
+  dwaKolory: () => true, id: 'russian', nazwa: 'Russian Bank', krotko: 'Pasjans we dwoje na wyścigi: wspólne bazy i kolumny, zawalasz zapas przeciwnika', plik: 'wybrane/solo-russian-bank.txt',
   wersja: 'wersja uproszczona (bez obowiązkowej kolejności i bez „stop”), jedna partia.',
   mecz: () => ({ n: 2 }),
   rozdaj(m, l) { const g = [0, 1].map(p => { const t = tasuj(TAL[p].slice(), l); return { zapas: t.splice(0, 12), kol: t.splice(0, 4), talia: t, odrz: [], odk: null }; });

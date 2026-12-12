@@ -1,6 +1,6 @@
 import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
 import { watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak } from './napisy.js';
-import { $, bezInternetu, dopasuj, esc, liczba, naglowek, odmiana, okno, pilnujRozmiaru, prz, stanOkien, stempel, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
+import { $, bezInternetu, dopasuj, dwaKolory, esc, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stanOkien, stempel, ustawPref, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
 
 const licyt = watek('kod-licytacja'), gra = watek('kod-gra'), tlo = watek('kod-gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
 
@@ -229,7 +229,10 @@ function rysujStol() {
   h += `<div class="info">${info || (mysli ? (pomiar.odzywka.length || l.koniec ? `${KTO[s ? s.tura : l.tura]} myśli…` : `Wczytuję, pierwszy raz trwa to kilka sekund. ${KTO[l.tura]} myśli…`) : !l.koniec && l.tura === 2 ? 'Twoja odzywka. Dotknij odzywki w tabeli, żeby zobaczyć jej znaczenie.' : s && !kon && moj(s.tura, l) ? `Grasz z ręki ${KTO[s.tura]}.` : '')}</div>`;
   if (!l.koniec) {
     const moja = l.tura === 2 && !mysli, p = (o, t) => `<button data-b="${o}" ${moja && G.wolno(T.odzywki, T.dealer, o) ? '' : 'disabled'} class="${o.length === 2 && o !== 'XX' ? `k${G.KOLORY.indexOf(o[1])}` : ''}${podp && podp.o === o ? ' naj' : ''}">${t}</button>`, od = l.kontrakt ? l.wysokosc + (l.miano === 4 ? 1 : 0) : 1;
-    h += '<div class="odzywki">' + [1, 2, 3, 4, 5, 6, 7].filter(w => w >= od).map(w => [0, 1, 2, 3, 4].map(m => p(w + G.KOLORY[m], odz(w + G.KOLORY[m]))).join('')).join('') + '</div><div class="odzywki dol">' + p('P', 'pas') + p('X', 'kontra') + p('XX', 'rekontra') + '</div>';
+    if (pref('licytacja') === 'kompakt') { const wys = [1, 2, 3, 4, 5, 6, 7].filter(w => w >= od && [0, 1, 2, 3, 4].some(m => G.wolno(T.odzywki, T.dealer, w + G.KOLORY[m]))); if (!wys.includes(poziom)) poziom = null; const pn = podp && /^\d/.test(podp.o) ? +podp.o[0] : 0;
+      h += `<div class="kompakt"><div>${wys.map(w => `<button data-poziom="${w}" ${moja ? '' : 'disabled'} class="${poziom === w ? 'glowny' : ''}${pn === w ? ' naj' : ''}">${w}</button>`).join('')}</div><div>${[0, 1, 2, 3, 4].map(m => poziom ? p(poziom + G.KOLORY[m], m === 4 ? 'BA' : kolor(m)) : `<button disabled>${m === 4 ? 'BA' : kolor(m)}</button>`).join('')}</div></div><div class="odzywki dol">`; }
+    else h += '<div class="odzywki">' + [1, 2, 3, 4, 5, 6, 7].filter(w => w >= od).map(w => [0, 1, 2, 3, 4].map(m => p(w + G.KOLORY[m], odz(w + G.KOLORY[m]))).join('')).join('') + '</div><div class="odzywki dol">';
+    h += p('P', 'pas') + p('X', 'kontra') + p('XX', 'rekontra') + '</div>';
   }
   const moja = !mysli && !kon && (l.koniec ? moj(s.tura, l) : l.tura === 2);
   h += '<div class="rzad">' + (kon ? (T.cw ? prz('wroc', 'Wróć do gry', 1) : zapis().koniec ? prz('nowa', 'Nowa gra', 1) : prz('nastepne', 'Następne rozdanie', 1)) + prz('analiza', 'Analiza') + (T.cw ? '' : prz('zapis', 'Zapis')) + prz('powtorz', 'To samo jeszcze raz') : '')
@@ -276,8 +279,8 @@ function opisBocznych(r, d) {
 const okna = {
   menu() {
     const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)];
-    okno('menu', `<h2>Czwarty</h2><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>
-<label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    okno('menu', `<h2>Brydż</h2><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>
+${prefHTML()}<label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <p>Ty grasz na S, partner na N. Licytacja: SAYC. Gdy rozgrywacie wy, prowadzisz obie ręce. A as, K król, D dama, W walet, BA bez atu, PH punkty honorowe.</p>
 <p><small>Na tym urządzeniu: ${m[0] === null ? 'jeszcze bez pomiaru' : `odzywka ${m[0]} ms${m[1] === null ? '' : `, zagranie ${m[1]} ms, losowań ${m[2]}`}`}. Wersja ${window.WERSJA}.</small></p>`);
   },
@@ -360,14 +363,17 @@ document.addEventListener('click', e => {
   if (d.a) return A[d.a](d);
   if (d.o !== undefined) { objasnij(+d.o).then(() => { if ($('okno').dataset.co === 'licytacja') okna.licytacja(); }); return; }
   if (P) return;
-  if (d.b) { const l = L(); if (l.koniec || l.tura !== 2 || mysli || !G.wolno(T.odzywki, T.dealer, d.b)) return; T.odzywki.push(d.b); info = ''; wybrana = -1; return dalej(); }
+  if (d.poziom) { poziom = poziom === +d.poziom ? null : +d.poziom; return rysuj(); }
+  if (d.b) { poziom = null; const l = L(); if (l.koniec || l.tura !== 2 || mysli || !G.wolno(T.odzywki, T.dealer, d.b)) return; T.odzywki.push(d.b); info = ''; wybrana = -1; return dalej(); }
   if (d.k) { const l = L(); if (!l.koniec || l.pas || mysli || sam) return; const s = S(), [c, r] = d.k.split(',').map(Number), k = { s: c, r }, p = KTO.indexOf(b.closest('section').id); if (s.koniec || p !== s.tura || !moj(p, l) || !G.dozwolone(s.zostalo[p], s.lewa).some(x => G.taSama(x, k))) return; dodaj(k); dalej(); }
 });
 document.addEventListener('change', async e => {
   if (e.target.id === 'ms') { T.ust.ms = +e.target.value; zapamietaj(); }
+  if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); dwaKolory(); poziom = null; }
   if (e.target.id === 'plik' && e.target.files[0]) { let t; try { t = `Nowych rozdań: ${await B.zPliku(await e.target.files[0].text())}.`; analizujKolejke(); } catch (x) { t = `Nie udało się wczytać: ${x.message}.`; } await okna.historia(); if ($('kopia')) $('kopia').textContent = t; }
 });
 
+poWstecz(() => rysuj()); let poziom = null;
 const pierwszy = wczytaj(); sam = T.samOd !== null && !T.rec;
 window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !synchroTrwa }; // do testów
 dalej(); if (pierwszy) okna.nowa(); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000);
