@@ -31,4 +31,16 @@ const doKonca = s => { while (!s.koniec) G.graj(s, G.szybki(s, G.ruchy(s), () =>
 { // Połówki: drugie rozdanie z reszty pierwszego tasowania, bez kart pierwszego
   const m = nowyMecz(G, { sklad: '2', punkty: 'zwykla', odmiana: 'polowki' }, 11), s = G.rozdaj(m, los(11)); doKonca(s); const pierwsze = [...s.rozdane.flat()]; zamknij(G, m, s);
   if (!s.pasy) { const s2 = G.rozdaj(m, los(12)); const drugie = s2.rozdane.flat(); assert.equal(drugie.length, 16); assert.ok(drugie.every(k => !pierwsze.includes(k))); assert.deepEqual(s2.zakryte, []); } }
+{ // Drabina w ciemno: oferta tylko z brakujących szczebli, wpadka daje obrońcy połówki
+  const m = nowyMecz(G, { sklad: '2', punkty: 'zwykla', odmiana: 'ciemno' }, 3); m.dr[0][4] = 2; const s = G.rozdaj(m, los(3)); s.tura = 0; assert.deepEqual(G.ruchy(s), ['o5', 'o6']);
+  Object.assign(s, { koniec: true, faza: 'gra', rozgrywa: 0, K: 5, atu: 4, lewy: [3, 5] }); zamknij(G, m, s); assert.deepEqual(m.dr[1], { 4: 2, 5: 0, 6: 0 }); }
+{ // Draft 16: po pierwszym rozdaniu 16 pozostałych kart, wężem 1-2-2-...-1, licytację otwiera drugi
+  const m = nowyMecz(G, { sklad: '2', punkty: 'zwykla', odmiana: 'draft' }, 21), s = G.rozdaj(m, los(21)); Object.assign(s, { koniec: true, faza: 'gra', rozgrywa: 0, K: 5, atu: 4, lewy: [5, 3] }); zamknij(G, m, s);
+  const d = G.rozdaj(m, los(22)), pierwszy = d.tura, kto = []; assert.equal(pierwszy, 1); assert.equal(d.pula.length, 16); while (d.faza === 'draft') { kto.push(d.tura); G.graj(d, d.pula[0]); }
+  assert.deepEqual(kto, [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1]); assert.deepEqual([d.tura, d.rece[0].length, d.rece[1].length], [0, 8, 8]); }
+{ // Fotorewanż: po sześciu rozdaniach te same ręce, zamienione
+  const m = nowyMecz(G, { sklad: '2', punkty: 'zwykla', odmiana: 'rewanz' }, 31), rozdane = [];
+  for (let i = 0; i < 6; i++) { const s = G.rozdaj(m, los(40 + i)); rozdane.push(s.rece.map(r => r.slice())); Object.assign(s, { koniec: true, faza: 'gra', rozgrywa: 0, K: 5, atu: 4, lewy: [5, 3] }); zamknij(G, m, s); }
+  assert.equal(G.koniecMeczu(m), null); const r = G.rozdaj(m, los(99)), o = rozdane[m.kol[0]]; assert.deepEqual([r.rece[0], r.rece[1]], [o[1], o[0]]);
+  Object.assign(r, { koniec: true, pasy: true }); zamknij(G, m, r); assert.equal(m.nr, 7); }
 console.log('gra-polbrydz: rozszerzenia OK');

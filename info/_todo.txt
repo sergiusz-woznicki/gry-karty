@@ -142,6 +142,9 @@ Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grz
 10. ZROBIONE 2026-12-12: wszystkie osiem gier w Stoliku (Kanasta w obu wersjach). Było: (po 9) Zostało: Kanasta (klasyczna + odchudzona), Duel 52, Mgła, Gridcannon, Lonely Hearts, Gongor Whist, Spades, Turnover Bridge; Peasant's Revolt czeka na zasady od usera.
 11. PWA: u usera nie działa (instalacja Stolika jako aplikacji) - sprawdzić na jego urządzeniu/przeglądarce; przy okazji offline Brydża po podziale na pliki.
 12. domkniecie kompletnosci gier z koleckcji glownej: jesli cos zostalo nie zrobione (bo bylo przeze mnie odrzucone), jednak dorób, ale na prawach "bez zmóżdżania", na lekko.
+    Stan 2026-12-12: rozszerzenia Półbrydża ZROBIONE (Drabina w ciemno, Draft 16, Fotorewanż). Całych gier brakuje: Peasant's Revolt. Tryby i składy, których brak:
+    Półbrydż solo/koop przeciw automie (też talia znaczona), The Crew we dwoje, Ninety-Nine solo, 2 i 4 os; Haggis 3; Conquian 3; Tichu 3; Cuttle 4; Rozkaz 2 na 2;
+    Oh Hell 6-7; 500 2 i 5; Tysiąc 4; Optrita we dwoje; Duel 52 solo, 3, 2x2.
 
 13. ZROBIONE 2026-12-12 (Ustawienia na stronie głównej: panel w całości na ekranie). poprawki UI: np. Ustawienia na małym screenie na komorce: ucina lewy skraj okna (wraz z początkami napisów).
 
