@@ -5,5 +5,5 @@ export const SPIS = [
   { grupa: 'Lewowe', gry: ['polbrydz', 'slim', 'ninety', 'german', 'schnapsen', 'ohhell', 'kierki', 'trzy58', 'skat', 'oficer', 'piecset', 'tysiac', 'crew', 'cross'] },
   { grupa: 'W pojedynkę', gry: ['emissary', 'optrita', 'area52', 'capture', 'stosy', 'mahjong', 'otwarte', 'scoundrel', 'regicide', 'zamki'] },
   { grupa: 'Inne', gry: ['scopa', 'kasyno', 'skitgubbe', 'front', 'lancuch', 'gops', 'rozkaz', 'kamienice', 'patroni', 'sasiedzi', 'zaciag', 'pogranicze', 'cuttle', 'rzedy', 'russian'] },
-  { grupa: 'Układanie', gry: ['machiavelli', 'machlewy', 'haggis', 'tichu'] },
+  { grupa: 'Układanie', gry: ['machiavelli', 'machlewy', 'haggis', 'tichu', 'gin'] },
 ];
