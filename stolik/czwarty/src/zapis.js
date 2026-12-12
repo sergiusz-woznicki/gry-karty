@@ -1,5 +1,5 @@
 // Zapis całej gry: rober, chicago, porównawczy (IMP ze średnią bocznych stołów) albo rozdania pojedyncze (turniejowo). Wszystko liczone od nowa z listy rozdań.
-// Rozdanie: { pas } albo { wysokosc, miano, kontra, strona (0 my, 1 oni), lew }; w porównawczym także imp (brak: boczne stoły jeszcze grają). Zasady jak w gry/brydz-nauka/brydz-z-automa.txt.
+// Rozdanie: { pas } albo { wysokosc, miano, kontra, strona (0 my, 1 oni), lew }; w porównawczym także imp (brak: boczne stoły jeszcze grają). Zasady jak w gry/wybrane/solo-brydz-z-automa.txt.
 import { zalozenia, zapis } from './gra.js';
 
 export const RODZAJE = { rober: 'Rober', chicago: 'Chicago', porownawczy: 'Porównawczy', pojedyncze: 'Rozdania pojedyncze' };

@@ -1,17 +1,5 @@
 TODO
-Stan 2026-12-12. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita.
-
-==============================================
-BRYDŻ: NAUKA SOLO (kwarantanna: pewnie do odrzutu, skoro jest Stolik)
-==============================================
-
-Koncepcja, wyniki symulacji i decyzje do podjęcia: info/brydz-nauka.txt.
-Decyzje (2026-11-29): talia z kropkami od 9; licytacja jako ścieżka z punktami, rozgałęzienie tylko przy dwóch naprawdę dobrych odzywkach.
- * ZROBIONE: Brydż z automą (gry/brydz-nauka/brydz-z-automa.txt, pdf/brydz/brydz-z-automa.pdf + -karta.pdf + -a4-ksiazka.pdf, python pdf/src/brydz.py). Czeka na próbę przy stole.
- * ZROBIONE: Licytacja pod zasłoną (5 rozdań, system prosty naturalny, ściąga w grze), Zakłady o kolor (10 kombinacji, procenty dokładne), Wist pod zasłoną (5 zadań, średnia z rozkładów zgodnych z licytacją). Każde osobno w pdf/brydz/. Czeka na próbę.
- * Dalej (gdy próba wypadnie dobrze): kolejne rozdania licytacji (Stayman, trefl przygotowawczy), rozgrywka pod zasłoną, końcówki z filtrem tematu.
-Brydż solo CUSTOM (gry/odrzucone) zostaje w odrzuconych.
-
+Stan 2026-12-12. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
 
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.

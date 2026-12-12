@@ -1,4 +1,4 @@
-// Wist pod zasłoną (gry/brydz-nauka/wist-pod-zaslona.txt): twoja reka S, licytacja E-W; dla kazdego wistu srednia lew obrony
+// Wist pod zasłoną (gry/odrzucone/brydz-wist-pod-zaslona.txt): twoja reka S, licytacja E-W; dla kazdego wistu srednia lew obrony
 // na rozkladach zgodnych z licytacja (E rozgrywa, W dziadek, N partner; w otwarte karty od pierwszej lewy po wiscie).
 // node wist.js nr [ile rozkladow] [seed]
 const D = require('./dd4.js'); const { pc } = D; const Z = require('./zaslona.js'); const { parse, show, hcp } = Z;

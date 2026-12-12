@@ -5,11 +5,10 @@
 * **[Brydż](https://sergiusz-woznicki.github.io/gry-karty/brydz/)**: prawdziwy brydż, ty i trzy boty grające twoim systemem (SAYC, 2/1 albo Wspólny Język), rober, chicago, porównawczy, analiza i tutor AI ([opis](stolik/czwarty/README.txt)).
 * **[Spis gier](https://sergiusz-woznicki.github.io/gry-karty/)**: brydż z automą i lewowe, pasjanse, układanie, pojedynki; filtry po osobach, czasie, trybie i mechanice. Jak to zbudowane: [stolik/README.txt](stolik/README.txt).
 
-Poza ekranem są tu zasady po polsku w plikach `.txt` (czytelnych na czytniku) i w PDF-ach do druku (zeszyty A4 i książeczki A5), w trzech zbiorach:
+Poza ekranem są tu zasady po polsku w plikach `.txt` (czytelnych na czytniku) i w PDF-ach do druku (zeszyty A4 i książeczki A5), w dwóch zbiorach:
 
 - **standard**: gry na zwykłą talię: własne pomysły, adaptacje i krótkie zasady gier wartych grania;
-- **spec**: gry kooperacyjne z klimatem na talie specjalne (muminkowe, All In: Predictions);
-- **brydż-nauka**: osobna seria do nauki prawdziwego brydża samemu, przy stole, bez ekranu.
+- **spec**: gry kooperacyjne z klimatem na talie specjalne (muminkowe, All In: Predictions).
 
 ## Założenia
 
@@ -24,7 +23,6 @@ Do tego osobno:
 
 - **Standard:** zwykłe karty, 52 lub mniej, czasem dwie talie.
 - **Spec:** tylko koop i tylko gry mocno klimatyczne: talia opowiada historię, a mechanika jej służy.
-- **Brydż-nauka ma własne założenia:** zasady prawdziwego brydża zamiast minimum reguł; każda gra ćwiczy jeden element (licytację, wist, rozgrywkę koloru, rozgrywkę z dziadkiem, zapis) i daje do niego grę samemu na kartach i papierze. Licytacja naturalna, prosta; zasady systemu są w samej grze, bez sięgania do książek. Odpowiedzi liczone w otwarte karty albo dokładnie, więc są faktem, nie opinią. Koncepcja: [info/brydz-nauka.txt](info/brydz-nauka.txt).
 
 ## Od czego zacząć
 
@@ -35,7 +33,6 @@ Linki prowadzą do gry w Stoliku (w grze: Menu, Zasady); te do plików `.txt` to
 | Ośmiolatek | [German Whist](https://sergiusz-woznicki.github.io/gry-karty/german/), [Open Whist](https://sergiusz-woznicki.github.io/gry-karty/openwhist/), [Półbrydż](https://sergiusz-woznicki.github.io/gry-karty/polbrydz/) |
 | Koop i klimat | [Muminki i All In: spis](gry/spec-coop-klimat/coop-klimat-karty.txt), [Regicide](https://sergiusz-woznicki.github.io/gry-karty/regicide/), [8 Zamków](https://sergiusz-woznicki.github.io/gry-karty/zamki/), [The Emissary](https://sergiusz-woznicki.github.io/gry-karty/emissary/) |
 | Solo | [The Emissary](https://sergiusz-woznicki.github.io/gry-karty/emissary/), [Brydż z automą](https://sergiusz-woznicki.github.io/gry-karty/automa/), [Półbrydż](https://sergiusz-woznicki.github.io/gry-karty/polbrydz/) |
-| Nauka brydża przy stole | [Brydż z automą](gry/brydz-nauka/brydz-z-automa.txt), [Licytacja pod zasłoną](gry/brydz-nauka/licytacja-pod-zaslona.txt), [Wist pod zasłoną](gry/brydz-nauka/wist-pod-zaslona.txt), [Zakłady o kolor](gry/brydz-nauka/zaklady-o-kolor.txt) |
 | Cztery osoby | [Spades](gry/wybrane/tt-spades.txt), Półbrydż w parach, [MiniBridge](https://sergiusz-woznicki.github.io/gry-karty/minibridge/) |
 | Trzy osoby | [Ninety-Nine](https://sergiusz-woznicki.github.io/gry-karty/ninety/) |
 | 14-latek, komplet | [Rozkaz](https://sergiusz-woznicki.github.io/gry-karty/rozkaz/), [Łańcuch](https://sergiusz-woznicki.github.io/gry-karty/lancuch/), [Sąsiedzi](https://sergiusz-woznicki.github.io/gry-karty/sasiedzi/), [Zaciąg](https://sergiusz-woznicki.github.io/gry-karty/zaciag/) |
@@ -45,7 +42,7 @@ Do druku:
 
 - **standard:** [gry na zwykłe karty](pdf/gry-zwykle-karty.pdf) (spis wg rodzin, indeksy, gra na stronę) i to samo jako [książeczka A5](pdf/gry-zwykle-karty-ksiazka.pdf) (trzy zeszyty: arkusze 1-7, 8-14, 15-21, każdy zszyty osobno), [karty pomocy do gier z mocami i układami](pdf/pomoce-zwykle.pdf); [półbrydż: książeczka A6 z jednej kartki](pdf/polbrydz-a4-ksiazka.pdf); [teoria półbrydża z zadaniami](pdf/polbrydz-teoria.pdf), też jako [książeczka A5](pdf/polbrydz-teoria-ksiazka.pdf);
 - **spec:** [gry muminkowe](pdf/spec-muminki-ksiazka.pdf) i [All In](pdf/spec-allin-ksiazka.pdf) jako książeczki A5, [karty pomocy do nich](pdf/spec-pomoce.pdf);
-- **brydż-nauka** (pdf/brydz/, każdy rozdział osobno, A4 i książeczka A5): Brydż z automą ([A4](pdf/brydz/brydz-z-automa.pdf), [A5](pdf/brydz/brydz-z-automa-ksiazka.pdf), [A6 z jednej kartki A4](pdf/brydz/brydz-z-automa-a4-ksiazka.pdf), [karta przy stole](pdf/brydz/brydz-z-automa-karta.pdf)), Licytacja pod zasłoną ([A4](pdf/brydz/licytacja-pod-zaslona.pdf), [A5](pdf/brydz/licytacja-pod-zaslona-ksiazka.pdf)), Wist pod zasłoną ([A4](pdf/brydz/wist-pod-zaslona.pdf), [A5](pdf/brydz/wist-pod-zaslona-ksiazka.pdf)), Zakłady o kolor ([A4](pdf/brydz/zaklady-o-kolor.pdf), [A5](pdf/brydz/zaklady-o-kolor-ksiazka.pdf)).
+- **brydż z automą** (pdf/brydz/): [A4](pdf/brydz/brydz-z-automa.pdf), [A5](pdf/brydz/brydz-z-automa-ksiazka.pdf), [A6 z jednej kartki A4](pdf/brydz/brydz-z-automa-a4-ksiazka.pdf), [karta przy stole](pdf/brydz/brydz-z-automa-karta.pdf).
 
 Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spis.txt)**.
 
@@ -72,7 +69,7 @@ Własne gry i rozwinięcia:
 
 ### Reszta
 
-- `gry/wybrane/`: opisy gier (standard); `gry/spec-coop-klimat/`: zbiór spec; `gry/odrzucone/`: gry wyjęte ze zbioru (za dużo losu, zasad albo dublują inne), na potem; `gry/brydz-nauka/`: zbiór brydż-nauka (koncepcja: `info/brydz-nauka.txt`); `info/`: spis, teoria, notatki; `pdf/`: wersje do druku (źródła: `pdf/src`)
+- `gry/wybrane/`: opisy gier (standard); `gry/spec-coop-klimat/`: zbiór spec; `gry/odrzucone/`: gry wyjęte ze zbioru (za dużo losu, zasad albo dublują inne) i odłożona brydż-nauka (licytacja i wist pod zasłoną, zakłady o kolor, koncepcja), na potem; `info/`: spis, teoria, notatki; `pdf/`: wersje do druku (źródła: `pdf/src`)
 - [sim/](sim/README.txt): symulator (Node.js), z którego pochodzą liczby w plikach
 - `_ref/`: cudze materiały, tylko lokalnie, poza repozytorium
 - `*-OLD*`: starsze wersje, zachowane dla historii (w `gry/odrzucone/`)

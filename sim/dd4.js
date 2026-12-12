@@ -1,4 +1,4 @@
-// Brydz w otwarte karty (double dummy), 4 rece, 52 karty. Uzywany przez brydz-nauka.js.
+// Brydz w otwarte karty (double dummy), 4 rece, 52 karty. Uzywany przez brydz-nauka.js (symulacje do gry/odrzucone/brydz-nauka-koncepcja.txt).
 // Reka: H[p][s] = maska 13 bitow (bit r: ranga r, 0 = dwojka, 12 = as). Gracze: 0 N, 1 E, 2 S, 3 W. NS = parzyste.
 // trump: 0-3 (trefl, karo, kier, pik), 4 = BA.
 const pc = x => { let n = 0; while (x) { x &= x - 1; n++; } return n; };

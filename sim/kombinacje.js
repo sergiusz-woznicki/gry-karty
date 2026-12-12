@@ -1,4 +1,4 @@
-// Zaklady o kolor (gry/brydz-nauka/zaklady-o-kolor.txt): dokladne szanse sposobow rozegrania jednego koloru.
+// Zaklady o kolor (gry/odrzucone/brydz-zaklady-o-kolor.txt): dokladne szanse sposobow rozegrania jednego koloru.
 // Wszystkie podzialy brakujacych kart (waga jak w brydzu: E i W po 13 z 26), obroncy w otwarte karty (najlepiej przeciw opisanemu sposobowi).
 // Dojsc dosc: kazda lewe moze zaczac S albo N. node kombinacje.js
 // Sposob: lista lew {z: 'S'|'N', k: 'nisko'|'wysoko'|figura, d: 'nisko'|'wysoko'|'kryj'|figura (impas: ta karta albo najtansza wyzsza, ktora bije druga reke)}.

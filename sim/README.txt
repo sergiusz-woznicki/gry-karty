@@ -47,11 +47,11 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  tryby2.js   tryby dopisane nielewowe: Kanasta koop, Scopa solo (oba odrzucone)
  dd.js       półbrydż w otwarte karty: zasady kolejności, zadania i partie do _teoria-polbrydz.txt (stat, kryt, szukaj, obrona, mniejsze, partie)
  dd4.js      brydż w otwarte karty, 4 ręce, 52 karty (wolny: od 1 s do 90 s na pełne rozdanie, końcówki ms)
- brydz-nauka.js  do info/brydz-nauka.txt: "obrona N" (automy obrońców na talii znaczonej, DOT=7/9/10, DEFS=...), "rozgr N" (automa rozgrywająca)
+ brydz-nauka.js  do gry/odrzucone/brydz-nauka-koncepcja.txt: "obrona N" (automy obrońców na talii znaczonej, DOT=7/9/10, DEFS=...), "rozgr N" (automa rozgrywająca)
  zaslona.js  licytacja pod zasłoną: S i N z rozdań, E i W losowo (pasujący), kontrakty w otwarte karty (node zaslona.js nr próby)
  kombinacje.js  Zakłady o kolor: dokładne szanse sposobów rozegrania koloru, obrońcy najlepiej, i jak często dwa sposoby różnią się wynikiem
  wist.js     wist pod zasłoną: rozkłady zgodne z licytacją, średnia lew obrony po każdym wiście (node wist.js nr ile seed)
- brydz-automa.js  Brydż z automą (stara automa, przed 2026-12-09): cała gra (kto gra, kontrakt z bilansu, rozgrywka/obrona, zapis), do gry/brydz-nauka/brydz-z-automa.txt
+ brydz-automa.js  Brydż z automą (stara automa, przed 2026-12-09): cała gra (kto gra, kontrakt z bilansu, rozgrywka/obrona, zapis), do gry/wybrane/solo-brydz-z-automa.txt
  automa2.js  automa z karty pomocy Brydża z automą: obrońca defA, rozgrywająca declA, każda reguła z przełącznikiem ("obrona N", "rozgr N"; WAR=warianty;...). DEF_FLAGS / DECL_FLAGS = reguły z karty
  brydz-dane.js    baza rozdań dla Brydża z automą (AUTOMA=2: nowa automa): lewy w kilku mianach obu stron, mocny i prosty; jsonl
  brydz-analiza.js na bazie z brydz-dane.js: ktogra (która strona gra: PH czy punkty z krótkościami; KTO=ph daje starą zasadę w każdym trybie), bilans (krótkości), podbicie, przebicie (kontra), rober (polityki podbijania), sesje / seria (zapis porównawczy, norma), chicago (chicago vs porównawczy, 4 i 8 rozdań), szacunek

@@ -99,7 +99,7 @@ function declA(F) {
     return disc();
   };
 }
-// reguly z karty pomocy (gry/brydz-nauka/brydz-z-automa.txt)
+// reguly z karty pomocy (gry/wybrane/solo-brydz-z-automa.txt)
 const DEF_FLAGS = 'partner,comb,lead2,mem,psure', DECL_FLAGS = 'draw,cash,lead2,drawl2,cashl2,dlong,mem,psure,dsame';
 module.exports = { defA, declA, flags, DEF_FLAGS, DECL_FLAGS };
 

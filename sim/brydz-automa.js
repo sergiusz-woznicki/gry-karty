@@ -1,4 +1,4 @@
-// Brydz z automa (gry/brydz-nauka/brydz-z-automa.txt): cala gra, kontrakt z bilansu, rozgrywka/obrona przeciw automie, zapis.
+// Brydz z automa (gry/wybrane/solo-brydz-z-automa.txt): cala gra, kontrakt z bilansu, rozgrywka/obrona przeciw automie, zapis.
 // node brydz-automa.js N [seed]      env: EST=prosty|warunek (szacunek N), ZAPIS=rober (standard: bez premii za partie, rober 700 / 500 gdy przeciwnicy maja partie; Jassem cz. 1 upraszcza: partia 200, rober 500) albo chicago
 const D = require('./dd4.js'), B = require('./brydz-nauka.js'); const { pc } = D; const { hcp, len, rot, playDeal } = B;
 const DOT = 7; // kropka od 9

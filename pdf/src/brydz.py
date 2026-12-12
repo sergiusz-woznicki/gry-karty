@@ -1,4 +1,4 @@
-# brydz-nauka: osobny zeszyt obok zbioru (gry/brydz-nauka/*.txt): Brydz z automa, licytacja i wist pod zaslona, zaklady o kolor + karta przy stole.
+# Brydz z automa (gry/wybrane/solo-brydz-z-automa.txt) + karta przy stole. Licytacja i wist pod zaslona, zaklady o kolor: gry/odrzucone (od 2026-12-12).
 # pdf/brydz/: kazdy rozdzial osobno: <gra>.pdf (A4) i <gra>-ksiazka.pdf (A5, arkusze A4 poziomo, druk dwustronny po krotkiej krawedzi). python brydz.py
 # brydz/brydz-z-automa-karta.pdf: karta przy stole, 2 strony A4 poziomo: automa, druk dwustronny (jedna kartka; na stole lezy strona
 # "Gracie wy" albo "Grają oni"), rece rozlozone jak przy stole: N u gory, W z lewej, E z prawej, ty na dole.
@@ -7,13 +7,14 @@ import io, re
 from common import *
 import teoria as T
 
-SRC = ROOT / 'gry' / 'brydz-nauka'
-GAMES = ['brydz-z-automa', 'licytacja-pod-zaslona', 'wist-pod-zaslona', 'zaklady-o-kolor']
+SRC = ROOT / 'gry' / 'wybrane'
+GAMES = ['brydz-z-automa']
+plik = lambda g: SRC / ('solo-' + g + '.txt')
 
 
 def norma():
     # tabela normy z tekstu gry (jedno zrodlo): wiersze "   Gracie wy, kolor: 9 lew do 24 pkt, 10 do 30, ..."
-    s = io.open(SRC / 'brydz-z-automa.txt', encoding='utf8').read()
+    s = io.open(plik('brydz-z-automa'), encoding='utf8').read()
     rows = re.findall(r'^ +((?:Gracie wy|Grają oni), (?:kolor|BA)): (.*)\.$', s, re.M)
     assert len(rows) == 4, rows
     return '<table class="t">%s</table>' % ''.join('<tr><th>%s</th><td>%s</td></tr>' % (esc(a), esc(b.replace(' lew ', ' ').replace(' pkt', ''))) for a, b in rows)
@@ -97,7 +98,7 @@ BOLD = {'brydz-z-automa': ['punkty strony, z krótkościami', 'dolicz krótkośc
 
 def doc(g):
     # jeden rozdzial = osobny PDF; bez "Skad te liczby" i bez karty (karta osobno)
-    s = io.open(SRC / (g + '.txt'), encoding='utf8').read().replace('\r\n', '\n')
+    s = io.open(plik(g), encoding='utf8').read().replace('\r\n', '\n')
     L = s.split('\n')
     body, _ = split_stats('\n'.join(L[2:]))
     h = to_html(body, True)
@@ -113,7 +114,7 @@ def card():
 
 # ksiazeczka A4: w srodku tekst gry bez czesci, ktore sa na okladkach (przygotowanie, kontrakt, zapis); z nich tylko to, czego tam brak
 def a4():
-    s = io.open(SRC / 'brydz-z-automa.txt', encoding='utf8').read().replace('\r\n', '\n')
+    s = io.open(plik('brydz-z-automa'), encoding='utf8').read().replace('\r\n', '\n')
     L = s.split('\n')
     body, _ = split_stats('\n'.join(L[2:]))
     cz = [x.strip('\n') for x in re.split(r'\n\* \* \*\n', body)]

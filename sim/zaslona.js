@@ -1,4 +1,4 @@
-// Licytacja pod zasloną (gry/brydz-nauka/licytacja-pod-zaslona.txt): S i N ustalone, E i W losowe (slabe, pasuja),
+// Licytacja pod zasloną (gry/odrzucone/brydz-licytacja-pod-zaslona.txt): S i N ustalone, E i W losowe (slabe, pasuja),
 // liczy w otwarte karty podane kontrakty. node zaslona.js [nr rozdania] [ile prob]
 const D = require('./dd4.js'); const { pc } = D;
 const RK = { A: 12, K: 11, D: 10, W: 9, '10': 8 };
