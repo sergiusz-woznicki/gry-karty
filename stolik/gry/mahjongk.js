@@ -34,7 +34,7 @@ function poOdrzucie(s, p, k) { // kto może porwać kartę k odrzuconą przez p;
 function sekwensy(s, q, k) { const t = typ(k), h = s.rece[q], ma = x => h.find(y => typ(y) === x), out = []; if (smok(t)) return out;
   for (const [a, b] of [[t - 2, t - 1], [t - 1, t + 1], [t + 1, t + 2]]) { if ((a & 15) < 1 || (b & 15) > 9 || (a >> 4) !== (t >> 4) || (b >> 4) !== (t >> 4)) continue; const x = ma(a), y = ma(b); if (x !== undefined && y !== undefined) out.push([x, y]); } return out; }
 const G = {
-  id: 'mahjongk', nazwa: 'Mahjong karciany', krotko: 'Cztery układy i para z dwóch talii; cudzą odrzuconą kartę wolno porwać poza kolejką', plik: 'wybrane/uk-mahjong.txt',
+  dwaKolory: () => true, id: 'mahjongk', nazwa: 'Mahjong karciany', krotko: 'Cztery układy i para z dwóch talii; cudzą odrzuconą kartę wolno porwać poza kolejką', plik: 'wybrane/uk-mahjong.txt',
   wersja: 'kompetytywnie 2-4 os i solo z dwoma wiatrami (talia 40, cel 6 z 8 rozdań). Koop nie.',
   opcje: [{ id: 'tryb', nazwa: 'Tryb', lista: [['4', '4 osoby'], ['3', '3 osoby'], ['2', '2 osoby'], ['solo', 'solo z dwoma wiatrami']] }],
   mecz: o => ({ n: o.tryb === 'solo' ? 3 : +o.tryb }),

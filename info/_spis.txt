@@ -249,7 +249,7 @@ P. CZEGO NIE MA
 ==============================================
 R. ODRZUCONE (gry/odrzucone/, poza PDF i README)
 ==============================================
-Wyjęte ze zbioru: za dużo losu albo zasad, albo dublują inne. Pliki zostają, utrzymywane z niskim priorytetem. Powody: info/_todo.txt, CZARNA LISTA.
+Wyjęte ze zbioru: za dużo losu albo zasad, albo dublują inne. Pliki zostają, utrzymywane z niskim priorytetem. Powody: CZARNA LISTA w historii gita info/_todo.txt.
  * Brydż solo (talia znaczona) [odrzucone/tt-solo-bridge-CUSTOM]: 1 os, 52k, średnia, S. LEW LIC DZI. Okazje: S. Miary: 3·5·3 -2.
  * Bridge for One (boty) [odrzucone/tt-bridge-for-one]: 1 os, 52k, średnia, S. LEW LIC DZI. Okazje: S. Miary: 3·4·3 -1.
  * Wizard [odrzucone/tt-wizard]: 1-6 os, 36-60k, średnia, K S. LEW ZAP. Okazje: 8NKS. Miary: 4·2·3 +0.

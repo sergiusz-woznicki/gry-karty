@@ -1,7 +1,7 @@
 // Wspólny stół: przebieg, ekran, zapis, cofanie, bot w tle. Gra dostarcza same zasady.
 //
 // Gra (domyślny eksport pliku gry/<id>.js), wszystko na zwykłych danych (JSON), bez dostępu do ekranu:
-//   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji), figury ('WDKA' albo domyślnie 'JQKA'; preferencja Figury może to zmienić)
+//   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji), (litery figur z preferencji Figury, wspólnej dla Stolika; pole figury gry nieużywane)
 //   opcje: [{ id, nazwa, lista: [[wartość, 'opis'], ...] }]     pierwsza domyślna
 //   mecz(o, los) -> m                                           stan całej gry; pola wspólne: n (graczy), nr (rozdanie od 0), punkty[], historia[]
 //   rozdaj(m, los) -> s                                         stan rozdania; pola wspólne: tura, koniec, pauza (rośnie, gdy warto się zatrzymać, np. po lewie)

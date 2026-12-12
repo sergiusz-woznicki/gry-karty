@@ -43,7 +43,7 @@ function dalej(s) {
 }
 function zagrane(s) { s.karta = null; s.tryb = null; dalej(s); }
 const G = {
-  id: 'gridcannon', nazwa: 'Gridcannon', krotko: 'Pasjans: kładziesz karty na siatce 3×3 i ostrzałem z dwóch pól zabijasz dwanaście figur', plik: 'wybrane/solo-gridcannon.txt',
+  dwaKolory: () => true, id: 'gridcannon', nazwa: 'Gridcannon', krotko: 'Pasjans: kładziesz karty na siatce 3×3 i ostrzałem z dwóch pól zabijasz dwanaście figur', plik: 'wybrane/solo-gridcannon.txt',
   wersja: 'pełne zasady, solo. Gdy figura z pancerzem przekroczy próg, a masz asa albo jokera w zapasie, aplikacja zużywa jedną kartę zapasu i zdejmuje pancerz.',
   mecz: () => ({ n: 1 }), nazwy: () => ['Ty'],
   rozdaj(m, l) {

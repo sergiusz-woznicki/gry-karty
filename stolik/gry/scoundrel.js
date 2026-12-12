@@ -8,7 +8,7 @@ function zaloz(s, k) { if (s.w !== null) s.odrz.push(s.w, ...s.naBroni); s.w = k
 function pokoj(s) { while (s.pokoj.length < 4 && s.talia.length) { s.pokoj.push(s.talia.shift()); s.dol = Math.min(s.dol, s.talia.length); } s.wziete = 0; s.miksUzyta = false; s.plecakUzyty = false; s.pauza++;
   if (!s.pokoj.length) { s.koniec = true; s.wygrana = true; } }
 const G = {
-  id: 'scoundrel', nazwa: 'Scoundrel', krotko: 'Solo: loch pokojami po cztery karty, broń się tępi, życie 20', plik: 'wybrane/solo-scoundrel.txt',
+  dwaKolory: () => true, id: 'scoundrel', nazwa: 'Scoundrel', krotko: 'Solo: loch pokojami po cztery karty, broń się tępi, życie 20', plik: 'wybrane/solo-scoundrel.txt',
   wersja: 'pełne zasady; domyślnie z plecakiem (zmiana).',
   opcje: [{ id: 'plecak', nazwa: 'Plecak', lista: [['tak', 'z plecakiem (zmiana: mniej losu)'], ['nie', 'bez plecaka (oryginał, dużo losu)']] }],
   mecz: () => ({ n: 1 }), nazwy: () => ['Ty'],

@@ -62,7 +62,7 @@ Moja kolejność, do omówienia, nie reguła:
 
 Pytaj najpierw o cel: z kim i gdzie chce grać, ile chce pamiętać. Jeden system naraz.
 
-Gdy wybierze system do dodania w aplikacji: wpis trafia do `info/_todo.txt` (STOLIK, pkt 6), a moduł do `stolik/czwarty/src/systemy` (interfejs opisany na górze `index.ts`). Silnik ma reguły SAYC; 2/1 to ich przeróbka (z3b/dwanajeden.ts), WJ osobny zestaw na SAYC (z3b/wj.ts), Precision byłby kolejnym takim zestawem.
+Gdy wybierze system do dodania w aplikacji: wpis trafia do `info/_todo.txt`, a moduł do `stolik/czwarty/src/systemy` (interfejs opisany na górze `index.ts`). Silnik ma reguły SAYC; 2/1 to ich przeróbka (z3b/dwanajeden.ts), WJ osobny zestaw na SAYC (z3b/wj.ts), Precision byłby kolejnym takim zestawem.
 
 ## Źródła
 

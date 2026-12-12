@@ -29,9 +29,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') addEventLi
   wHistorii = false; if ($('okno') && !$('okno').hidden) { zamknijOkno(); poZamknieciu(); } });
 
 // preferencje wspólne dla całego Stolika (każda strona czyta to samo)
-export const PREF = { talia: ['Talia', [['4', 'czterokolorowa'], ['2', 'dwukolorowa: czarne i czerwone']]], licytacja: ['Licytacja', [['pelna', 'pełna tabela'], ['kompakt', 'kompaktowa: wysokość i miano']]], figury: ['Figury', [['gra', 'jak w grze (brydż po polsku)'], ['pl', 'polskie: A K D W'], ['ang', 'angielskie: A K Q J']]] };
-// litery figur W D K A albo J Q K A: z preferencji, a przy „jak w grze” domyślne gry
-export const figury = domyslne => ({ pl: 'WDKA', ang: 'JQKA' })[pref('figury')] || domyslne || 'JQKA';
+export const PREF = { talia: ['Talia', [['4', 'czterokolorowa'], ['2', 'dwukolorowa: czarne i czerwone']]], licytacja: ['Licytacja', [['pelna', 'pełna tabela'], ['kompakt', 'kompaktowa: wysokość i miano']]], figury: ['Figury', [['pl', 'polskie: A K D W'], ['ang', 'angielskie: A K Q J']]] };
+// litery figur W D K A albo J Q K A: z preferencji (domyślnie polskie; dawne „jak w grze” też daje polskie)
+export const figury = () => pref('figury') === 'ang' ? 'JQKA' : 'WDKA';
 export const pref = k => { try { const v = localStorage.getItem('stolik-' + k); if (PREF[k][1].some(x => x[0] === v)) return v; } catch { /* brak */ } return PREF[k][1][0][0]; };
 export const ustawPref = (k, v) => { try { localStorage.setItem('stolik-' + k, v); } catch { /* do odświeżenia */ } };
 export const prefHTML = () => Object.entries(PREF).map(([k, [n, l]]) => `<label>${n}: <select data-pref="${k}">${l.map(([v, t]) => `<option value="${v}" ${pref(k) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('');

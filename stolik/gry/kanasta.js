@@ -77,7 +77,7 @@ function poWylozeniu(s) { if (!s.rece[s.tura].length) return koniecRozdania(s, s
 function nastepny(s) { s.tura = (s.tura + 1) % s.n; s.faza = 'bierz'; s.pauza++; s.ost = s.log; s.log = []; }
 
 const G = {
-  id: 'kanasta', nazwa: 'Kanasta', krotko: 'Zbierasz siódemki tej samej rangi: odchudzona bez oczek albo klasyczna', plik: 'wybrane/uk-kanasta.txt',
+  dwaKolory: () => true, id: 'kanasta', nazwa: 'Kanasta', krotko: 'Zbierasz siódemki tej samej rangi: odchudzona bez oczek albo klasyczna', plik: 'wybrane/uk-kanasta.txt',
   wersja: 'odchudzona i klasyczna, 2-4 os (4: pary; 3: każdy sobie). Klasyczna w skrócie: sterta, dzikie 2 i jokery, czerwone trójki, próg pierwszego wyłożenia, bez układów z czarnych trójek; przy braniu sterty jako pierwszym wyłożeniu aplikacja sama dokłada układy potrzebne do progu.',
   opcje: [{ id: 'wersja', nazwa: 'Wersja', lista: [['odchudzona', 'odchudzona: rynek, kanasta = 1, trzy rozdania'], ['klasyczna', 'klasyczna: sterta, dzikie, punkty']] }, { id: 'osob', nazwa: 'Graczy', lista: [['4', '4, w parach'], ['2', '2'], ['3', '3, każdy sobie']] }, { id: 'cel', nazwa: 'Klasyczna do', lista: [['5000', '5000'], ['3000', '3000'], ['1500', '1500']] }],
   mecz: (o, l) => ({ n: +o.osob, start: Math.floor(l() * +o.osob) }), nazwy: m => m.n === 4 ? ['Ty', 'Lewy', 'Partner', 'Prawy'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Bot'],
