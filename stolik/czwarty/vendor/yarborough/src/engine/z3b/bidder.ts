@@ -46,6 +46,7 @@ import { annotations, didBidAnnotation } from "./preconditions";
 import { printedForm } from "./printed";
 import type { Priority } from "./purposes";
 import type { CompiledRule, PriorityOrdering } from "./rule_compiler";
+import { ACTIVE } from "./active";
 import { type BiddingSystem, StandardAmericanYellowCard } from "./sayc";
 import { type Expr, type Solver, z3 } from "./z3";
 
@@ -1141,7 +1142,7 @@ export class Bidder {
 
   constructor() {
     // Assuming SAYC for all sides.
-    this.system = StandardAmericanYellowCard;
+    this.system = ACTIVE.system ?? StandardAmericanYellowCard;
   }
 
   callSelectionFor(
@@ -1467,13 +1468,14 @@ export class HistoryCache {
 }
 
 export const historyCache = new HistoryCache();
+ACTIVE.onSwitch = () => { historyCache.lru.length = 0; };
 
 export class Interpreter {
   readonly system: BiddingSystem;
 
   constructor() {
     // Assuming SAYC for all sides.
-    this.system = StandardAmericanYellowCard;
+    this.system = ACTIVE.system ?? StandardAmericanYellowCard;
   }
 
   extendHistory(history: History, call: Call, explain = false): History {

@@ -28,6 +28,8 @@ function poczatek(ziarno = nowe()) { const z = zapis(); Object.assign(T, { nr: T
 function czysc() { zakresy = optimum = null; wybrana = -1; info = ''; podp = null; pauza = sam = false; P = null; }
 
 // rozdanie na ekranie: bieżące albo przeglądane
+// systemy w src/systemy/index.ts (tam silnik; tu tylko nazwy do menu)
+const SYSTEMY_LISTA = [['sayc', 'SAYC (Standard American)'], ['2/1', '2/1: nowy kolor na poziomie dwóch forsuje do dogranej']];
 const X = () => P ? P.x : T;
 let receZ = null, receW = null; const rece = () => { const z = X().ziarno; if (receZ !== z) { receZ = z; receW = G.rozdaj(z); } return receW; };
 const zal = () => U.zalTekst(X().zal), C = reka => G.zapisReki(reka, [0, 1, 2, 3]);
@@ -298,7 +300,7 @@ const okna = {
   menu() {
     const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)];
     okno('menu', `<h2>Brydż</h2><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>
-${prefHTML()}<label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+${prefHTML()}<label>System licytacji (wszyscy przy stole): <select id="system">${SYSTEMY_LISTA.map(([v, t]) => `<option value="${v}" ${v === T.ust.system ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <p>Ty grasz na S, partner na N. Licytacja: SAYC. Gdy rozgrywacie wy, prowadzisz obie ręce. A as, K król, D dama, W walet, BA bez atu, PH punkty honorowe.</p>
 <p><small>Na tym urządzeniu: ${m[0] === null ? 'jeszcze bez pomiaru' : `odzywka ${m[0]} ms${m[1] === null ? '' : `, zagranie ${m[1]} ms, losowań ${m[2]}`}`}. Wersja ${window.WERSJA}.</small></p>`);
   },
@@ -390,6 +392,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', async e => {
   if (e.target.id === 'ms') { T.ust.ms = +e.target.value; zapamietaj(); }
+  if (e.target.id === 'system') { T.ust.system = e.target.value; zapamietaj(); }
   if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); dwaKolory(); poziom = null; }
   if (e.target.id === 'plik' && e.target.files[0]) { let t; try { t = `Nowych rozdań: ${await B.zPliku(await e.target.files[0].text())}.`; analizujKolejke(); } catch (x) { t = `Nie udało się wczytać: ${x.message}.`; } await okna.historia(); if ($('kopia')) $('kopia').textContent = t; }
 });

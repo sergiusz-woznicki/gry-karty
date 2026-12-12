@@ -4,7 +4,7 @@ import * as G from '../src/gra.js'; import * as T from '../src/tutor.js'; import
 const UZYCIE = `node narzedzia/tutor.mjs ...
   rozdanie <plik>                           opis z aplikacji -> rozkład, licytacja ze znaczeniem i zdaniem systemu, lewy w otwarte karty, wszystkie moje zagrania
   karta <plik> <lewa 1-13> [N|E|S|W]        każda karta, którą ta ręka mogła wtedy zagrać (bez gracza: S, a gdy gram ja, obie moje ręce)
-  odzywka <ręka> <rozdaje> <po partii> [odzywki]   co mówi system, np. odzywka AK942.K7.Q83.J52 N nikt "P P"; ręka piki.kiery.kara.trefle; po partii: nikt|NS|EW|wszyscy; odzywki P X XX 1C..7N
+  odzywka <ręka> <rozdaje> <po partii> [odzywki]   co mówi system (SAYC; inny: SYSTEM=2/1), np. odzywka AK942.K7.Q83.J52 N nikt "P P"; ręka piki.kiery.kara.trefle; po partii: nikt|NS|EW|wszyscy; odzywki P X XX 1C..7N
   historia <katalog albo plik...>           statystyka z plików JSON (repo z historią: katalog rozdania/; albo plik zapisany z gry)
   opis <plik.json> [id]                     rozdanie z historii -> opis, który czytają rozdanie i karta
 <plik> "-" = standardowe wejście.`;
@@ -64,7 +64,7 @@ if (co === 'rozdanie' || co === 'karta') {
   o.forEach((x, i) => { if (!/^(P|X|XX|[1-7][CDHSN])$/.test(x) || !G.wolno(o.slice(0, i), d, x)) koniec('Niedozwolona odzywka: ' + x); }); const l = G.stanLicytacji(o, d); if (l.koniec) koniec('Licytacja już skończona.');
   const { licytuj, SYSTEMY } = await import('./silnik.mjs'), p = l.tura;
   console.log(`${M[p]}  ${pokazReke(h)}  (${G.PH(h)} PH)`); if (o.length) SYSTEMY.sayc.zakresy(o, M[d], z).zakresy.forEach((q, i) => { if (i !== p) console.log(`  ${M[i]} pokazał: ${opisZ(q)}`); });
-  for (const t of zdanie(licytuj, SYSTEMY, 'sayc', h, o, M[d], z).w) console.log(t);
+  for (const t of zdanie(licytuj, SYSTEMY, process.env.SYSTEM || 'sayc', h, o, M[d], z).w) console.log(t);
 } else if (co === 'historia') {
   if (!arg.length) koniec(UZYCIE); const pliki = p => statSync(p).isDirectory() ? readdirSync(p).filter(x => x !== 'node_modules' && x[0] !== '.').flatMap(x => pliki(join(p, x))) : p.endsWith('.json') ? [p] : [], po = new Map();
   for (const p of arg) if (!existsSync(p)) koniec('Nie ma: ' + p);

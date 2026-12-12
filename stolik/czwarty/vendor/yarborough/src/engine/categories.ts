@@ -122,6 +122,7 @@ group(
   "New suits",
   "OneLevelNewSuitResponse",
   "NewSuitAtTheTwoLevel",
+  "TwoOverOneGameForce", // gry-karty: 2/1
   "NewSuitAtTheThreeLevelOverJumpOvercall",
   "NewSuitAtTheTwoLevelAfterRHODouble",
   "JumpShiftResponseToOpen",
@@ -131,6 +132,7 @@ group(
   RESPONDING,
   "Notrump responses",
   "OneNotrumpResponse",
+  "ForcingNotrumpResponse", // gry-karty: 2/1
   "ThreeNotrumpMajorResponse",
   "NotrumpResponseToMinorOpen",
 );

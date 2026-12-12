@@ -76,7 +76,7 @@ export function zOpisu(t) {
   if (rece.some(h => h.length !== 13) || new Set(rece.flat().map(kod)).size !== 52) throw new Error('Rece w opisie nie skladaja sie na talie');
   const o = m(/Licytacja: (.*)/, 'Licytacja')[1].replace(/\[[^\]]*\]/g, '').split(',').map(x => x.trim().split(' ')[1]).filter(Boolean), l = stanLicytacji(o, dealer); if (!l.koniec) throw new Error('Licytacja w opisie jest niepelna');
   const gra = t.match(/^Gra: (.*)/m), z = gra ? (gra[1].match(/[NESW]:[CDHS][AKQJT2-9]/g) || []).map(x => x.slice(2)).join('') : '', sam = t.match(/Od lewy (\d+) dogrywal/), id = t.match(/Id ([\w-]+)/), zi = t.match(/ziarno (\d+)/);
-  return { id: id ? id[1] : '?', rodzaj: (t.match(/Zapis: ([^.\s]+)/) || [])[1] || '?', system: m(/System (\w+)/, 'System')[1].toLowerCase(), ziarno: zi ? +zi[1] : 0, rece, dealer, zal, o, z, samOd: sam ? (+sam[1] - 1) * 4 : null, wynik: l.pas ? { lew: 0, w: 0 } : { lew: +m(/wzial (\d+) lew/, 'wzial ... lew')[1], w: +m(/zapis dla nas (-?\d+)/, 'zapis')[1] } };
+  return { id: id ? id[1] : '?', rodzaj: (t.match(/Zapis: ([^.\s]+)/) || [])[1] || '?', system: m(/System ([^\s.]+)/, 'System')[1].toLowerCase(), ziarno: zi ? +zi[1] : 0, rece, dealer, zal, o, z, samOd: sam ? (+sam[1] - 1) * 4 : null, wynik: l.pas ? { lew: 0, w: 0 } : { lew: +m(/wzial (\d+) lew/, 'wzial ... lew')[1], w: +m(/zapis dla nas (-?\d+)/, 'zapis')[1] } };
 }
 export const REPO = 'sergiusz-woznicki/gry-karty';
 export const prosba = tresc => `Uzyj skilla brydz-tutor i omow ze mna to rozdanie brydzowe z aplikacji Czwarty.\n\n${tresc}`;

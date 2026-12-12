@@ -17,7 +17,9 @@ Testy:   npm test                                zasady, zapis, licytacja, bot n
          node test/gracz.mjs gra 20 400          cztery boty grają (ms na kartę); "dziwny 150": człowiek licytuje poza systemem
 
 src/gra.js        zasady: rozdanie, licytacja, lewy, zapis
-src/systemy/      systemy licytacyjne; nowy system = plik z pięcioma funkcjami + wpis w index.ts (opis na górze pliku)
+src/systemy/      systemy licytacyjne (SAYC, 2/1; wybór w menu); nowy system = plik z funkcjami z index.ts + wpis tam i w SYSTEMY_LISTA w app.js.
+                  SAYC i 2/1 to ten sam silnik vendor/yarborough (silnik.ts); reguły 2/1: vendor/.../z3b/dwanajeden.ts, przełączanie z3b/active.ts
+                  porównanie 2/1 z SAYC na tych samych rozdaniach (lewy z otwartych kart, IMP): node test/systemy.mjs 300 (po node build.mjs test)
 src/awaryjna.js   odzywka, gdy system milczy
 src/bot.js        rozgrywka: losowe rozkłady zgodne z licytacją i zagranymi kartami, każdy rozwiązany w otwarte karty, najlepszy średni zapis
 src/boczne.js     porównawczy: 3 stoły samych botów grają to samo rozdanie w tle (16 losowań na kartę: lewy jak w otwarte karty, ok. 4 s na laptopie)
@@ -25,7 +27,7 @@ src/zapis.js      rober, chicago, porównawczy (8 rozdań, IMP ze średnią bocz
 src/tutor.js      analiza własnych kart i odzywek, statystyka, opis rozdania i link do Claude'a
 narzedzia/        dla Claude'a (skill .claude/skills/brydz-tutor): rozdanie, karta, odzywka, historia; opis: node narzedzia/tutor.mjs
 src/baza.js       historia: IndexedDB, plik, opcjonalnie prywatne repo na GitHubie (rozdania/<rok-miesiąc>/<id>.json)
-src/reguly-pl.js  nazwy reguł SAYC po polsku
+src/reguly-pl.js  nazwy reguł SAYC i 2/1 po polsku
 src/app.js        ekran i przebieg; stan = ziarno rozdania, lista odzywek, lista zagrań (napisy.js: karty i odzywki jako tekst)
 src/styl.css      rozmiary z --u, dobieranego do ekranu; kolor kart na tle (e-ink); jasny i ciemny jako zmienne na górze pliku, wybór w localStorage stolik-motyw, wspólny dla Stolika
 src/watek-*.js    obliczenia poza ekranem (zwykłe skrypty, nie moduły: inaczej nie działa z dysku)

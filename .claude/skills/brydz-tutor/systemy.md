@@ -1,6 +1,6 @@
 # Systemy licytacyjne: przegląd
 
-Siła w PH. W aplikacji działa dziś tylko SAYC; reszta to mapa, z której wybiera się następny. Zakresy to wersje typowe: pary grają odmiany, więc przy konkretnej parze pytaj o jej kartę konwencyjną.
+Siła w PH. W aplikacji działają SAYC i 2/1 (wybór w menu); reszta to mapa, z której wybiera się następny. Zakresy to wersje typowe: pary grają odmiany, więc przy konkretnej parze pytaj o jej kartę konwencyjną.
 
 ## Co odróżnia systemy
 

@@ -50,7 +50,7 @@ Silnik licytacji to program, nie wyrocznia: gdy jego odzywka jest wyraźnie dziw
 
 ## Inny system niż w aplikacji
 
-Aplikacja licytuje systemem SAYC, a podręczniki i partnerzy używają różnych. „Błąd" w licytacji bywa poprawną odzywką z innego systemu. Najczęstsze różnice:
+Aplikacja licytuje systemem SAYC albo 2/1 (który: pierwsza linia opisu, „System ...”; narzędzie odzywka dla 2/1: `SYSTEM=2/1 node narzedzia/tutor.mjs odzywka ...`). 2/1 to SAYC, w którym po 1♥/1♠ nowy kolor na wysokości dwóch daje 12+ i forsuje do dogranej, 1BA (6-12) forsuje na okrążenie, a otwierający odpowiada na nie młodszym kolorem już z trójki. Podręczniki i partnerzy używają różnych. „Błąd" w licytacji bywa poprawną odzywką z innego systemu. Najczęstsze różnice:
 
 | | W SAYC | Gdzie indziej bywa |
 |---|---|---|

@@ -1,4 +1,4 @@
-// Nazwy reguł SAYC z silnika -> po polsku. W nawiasie nazwa, pod którą konwencja jest znana. Brak wpisu: nazwa angielska.
+// Nazwy reguł SAYC i 2/1 z silnika -> po polsku. W nawiasie nazwa, pod którą konwencja jest znana. Brak wpisu: nazwa angielska.
 const T = `
 Accept Transfer To Clubs|przyjęcie transferu na trefle
 Accept Transfer To Hearts|przyjęcie transferu na kiery
@@ -118,6 +118,7 @@ One Level New Suit Response|nowy kolor na poziomie jednego
 One Level Standard Overcall|wejście kolorem na poziomie jednego
 One Level Suit Opening|otwarcie jeden w kolor
 One Level Takeout Double|kontra wywoławcza
+Forcing Notrump Response|odpowiedź 1BA forsująca (2/1)
 One Notrump Response|odpowiedź 1BA
 Opener Suited Jump Rebid After Strong Two Clubs|kolor z przeskokiem po silnym 2♣
 Opener Suited Rebid After Strong Two Clubs|kolor po silnym 2♣
@@ -204,6 +205,7 @@ Three Level Stayman|pytanie o starszą czwórkę 3♣ (Stayman)
 Three Level Suit Rebid By Responder|własny kolor odpowiadającego na poziomie trzech
 Three Notrump Major Response|3BA po otwarciu starszym
 Three Notrump Opening|otwarcie 3BA
+Two Over One Game Force|nowy kolor na poziomie dwóch: forsuje do dogranej (2/1)
 Two Level Negative Double|kontra negatywna na poziomie dwóch
 Two Level Standard Overcall|wejście kolorem na poziomie dwóch
 Two Level Stayman|pytanie o starszą czwórkę 2♣ (Stayman)

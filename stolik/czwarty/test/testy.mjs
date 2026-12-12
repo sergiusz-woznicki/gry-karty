@@ -61,6 +61,6 @@ console.log('OK');
   assert.deepEqual([1, 2, 3].map(n => stanZapisu('chicago', Array(n).fill(r('1C', 0, 7))).zal), [[false, true], [true, false], [true, true]]); assert.equal(stanZapisu('chicago', [P]).dealer, 0); assert.equal(stanZapisu('rober', [P]).dealer, 1);
   s = stanZapisu('pojedyncze', [r('4S', 0, 10), r('3N', 1, 8), P]); assert.deepEqual([s.suma, s.koniec, s.rozdan], [[420 + 50, 0], false, 3]);
   assert.equal(G.zalozenia(4).join(), stanZapisu('pojedyncze', [P, P, P]).zal.join());
-  const src = SYSTEMY.sayc.reguly(); assert.deepEqual(src.filter(n => !REGULY.has(n)), [], 'reguły bez tłumaczenia'); assert.deepEqual([...REGULY.keys()].filter(n => !src.includes(n)), []); console.log('zapis robra i chicago, tłumaczenia reguł:', src.length);
+  const src = [...new Set(Object.values(SYSTEMY).flatMap(x => x.reguly()))]; assert.deepEqual(src.filter(n => !REGULY.has(n)), [], 'reguły bez tłumaczenia'); assert.deepEqual([...REGULY.keys()].filter(n => !src.includes(n)), []); console.log('zapis robra i chicago, tłumaczenia reguł:', src.length);
 }
 console.log('WSZYSTKO OK');

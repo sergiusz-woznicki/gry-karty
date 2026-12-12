@@ -17,5 +17,5 @@ for (let i = 0; i < N; i++) {
   if (st.koniec) { await pg.click('#panel [data-a=nowa]'); await pg.click('[data-r=chicago]'); await gotowe(pg); assert.deepEqual([(await T()).rozdania.length, (await T()).gra.rodzaj], [0, 'chicago']); console.log('gra skończona'); break; }
   await pg.click('#panel [data-a=nastepne]');
 }
-for (const [n, w, h] of [['poziom', 1180, 760], ['telefon', 390, 800]]) { await pg.setViewportSize({ width: w, height: h }); await g.foto(n); const sz = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert.ok(sz <= 0, `${n}: za szeroko o ${sz}`); }
+for (const [n, w, h] of [['poziom', 1180, 760], ['telefon', 390, 800]]) { await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(300); await g.foto(n); const sz = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert.ok(sz <= 0, `${n}: za szeroko o ${sz}`); }
 console.log(`OK. objaśnienia ${zew}, cofnięcia ${cof}, odświeżenia ${odsw}, rozgrywali ${Object.keys(kto)}`); await g.koniec();

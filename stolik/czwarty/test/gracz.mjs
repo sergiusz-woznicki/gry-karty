@@ -1,6 +1,6 @@
 // node test/gracz.mjs dziwny N    S licytuje losowo w 30% tur: ile razy boty nie znają odpowiedzi
 // node test/gracz.mjs gra N ms    cztery boty do końca: lewy względem otwartych kart; wist: podręcznik / losowania
-import * as G from '../src/gra.js'; import * as B from '../src/bot.js'; import { SYSTEMY, licytuj as bot } from './tmp/licytacja.mjs'; const L = SYSTEMY.sayc; import { loadDds, Dds } from '../vendor/bridge-dds/dist/api.js';
+import * as G from '../src/gra.js'; import * as B from '../src/bot.js'; import { SYSTEMY, licytuj as bot } from './tmp/licytacja.mjs'; const L = SYSTEMY[process.env.SYSTEM || 'sayc']; import { loadDds, Dds } from '../vendor/bridge-dds/dist/api.js';
 const M = 'NESW', ZN = a => a[0] && a[1] ? 'Both' : a[0] ? 'N-S' : a[1] ? 'E-W' : 'None', cd = r => G.zapisReki(r, [0, 1, 2, 3]);
 const [tryb, N, ms] = [process.argv[2], +process.argv[3] || 50, +process.argv[4] || 300], rnd = G.los(77);
 const pol = (a) => { a = a.slice().sort((x, y) => x - y); return a.length ? `mediana ${a[a.length >> 1].toFixed(0)} 90% ${a[a.length * .9 | 0].toFixed(0)} max ${a.at(-1).toFixed(0)}` : '-'; };

@@ -47,6 +47,24 @@ export const RULE_CLASSES: Readonly<Record<string, RuleClass>> = {
 export interface BiddingSystem {
   readonly rules: readonly CompiledRule[];
   readonly priorityOrdering: typeof priorityOrdering;
+  /** 2/1: a call annotated GameForcing keeps the partnership bidding until game. */
+  readonly gameForce?: boolean;
+}
+
+/** Compile a registry of rule classes into a system (sorted by name, see below). */
+export function compileSystem(
+  classes: Readonly<Record<string, RuleClass>>,
+  extra: { gameForce?: boolean } = {},
+): BiddingSystem {
+  return {
+    rules: Object.entries(classes)
+      .map(([name, descriptionClass]) =>
+        RuleCompiler.compile(descriptionClass, name),
+      )
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)),
+    priorityOrdering,
+    ...extra,
+  };
 }
 
 const registryNames = [
@@ -74,3 +92,7 @@ export const StandardAmericanYellowCard: BiddingSystem = {
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)),
   priorityOrdering,
 };
+
+// gry-karty: the system in use lives in active.ts; SAYC is the default.
+import { setDefaultSystem } from "./active";
+setDefaultSystem(StandardAmericanYellowCard);

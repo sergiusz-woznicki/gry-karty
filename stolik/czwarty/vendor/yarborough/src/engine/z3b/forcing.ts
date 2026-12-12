@@ -5,7 +5,8 @@
 // Ported from python/z3b/forcing.py.
 
 import { assert } from "../core/assert";
-import { NOTRUMP } from "../core/suit";
+import { MAJORS, MINORS, NOTRUMP } from "../core/suit";
+import { ACTIVE } from "./active";
 import type { History } from "./history";
 import { positions } from "./model";
 import { annotations } from "./preconditions";
@@ -99,6 +100,18 @@ export class SAYCForcingOracle {
     if (
       history.partner.annotationsForLastCall.includes(annotations.OpenerReverse)
     ) {
+      return true;
+    }
+    // 2/1: after a game-forcing call by either of us, nobody passes below game.
+    if (ACTIVE.system && ACTIVE.system.gameForce && history.us.annotations.includes(annotations.GameForcing)) {
+      const c = history.lastContract;
+      if (c && c.level! < (MINORS.includes(c.strain!) ? 5 : MAJORS.includes(c.strain!) ? 4 : 3)) {
+        return true;
+      }
+    }
+    // A rule may declare its call forcing, notrump too (2/1: the forcing 1N response).
+    const forcingRule = history.partner.ruleForLastCall;
+    if (forcingRule && forcingRule.forcing === true) {
       return true;
     }
     // Natural NT bids are never forcing in SAYC.

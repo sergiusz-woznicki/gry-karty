@@ -65,6 +65,8 @@ export const annotations = makeEnum(
   // as agreed for the natural bids that follow.
   "SupportsPartnersSuit",
 
+  // 2/1: the call forces to game (ACTIVE.system.gameForce).
+  "GameForcing",
   "Artificial",
   // NOTE: RuleCompiler._compileAnnotations will automatically imply
   // "Artificial" when encountering any annotations > Artificial.
