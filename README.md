@@ -2,7 +2,7 @@
 
 **[Stolik](https://sergiusz-woznicki.github.io/gry-karty/)**: gry karciane w przeglądarce, solo, brakujących graczy zastępują boty. Bez konta, działa też bez internetu po pierwszym otwarciu, da się zainstalować jako aplikację.
 
-* **[Brydż](https://sergiusz-woznicki.github.io/gry-karty/brydz/)**: prawdziwy brydż, ty i trzy boty, licytacja, rober, chicago, porównawczy, analiza ([opis](stolik/czwarty/README.txt)).
+* **[Brydż](https://sergiusz-woznicki.github.io/gry-karty/brydz/)**: prawdziwy brydż, ty i trzy boty grające twoim systemem (SAYC, 2/1 albo Wspólny Język), rober, chicago, porównawczy, analiza i tutor AI ([opis](stolik/czwarty/README.txt)).
 * **[Spis gier](https://sergiusz-woznicki.github.io/gry-karty/)**: brydż z automą i lewowe, pasjanse, układanie, pojedynki; filtry po osobach, czasie, trybie i mechanice. Jak to zbudowane: [stolik/README.txt](stolik/README.txt).
 
 Poza ekranem są tu zasady po polsku w plikach `.txt` (czytelnych na czytniku) i w PDF-ach do druku (zeszyty A4 i książeczki A5), w trzech zbiorach:
@@ -79,7 +79,7 @@ Własne gry i rozwinięcia:
 
 ## Oznaczenia w plikach
 
-- **J Q K A**: figury (w aplikacji do wyboru w Ustawieniach: jak w grze, polskie A K D W albo angielskie A K Q J); **BA**: bez atu; **K** przy liczbach w Półbrydżu: liczba lew w kontrakcie
+- **J Q K A**: figury (w aplikacji do wyboru w Ustawieniach: polskie A K D W albo angielskie A K Q J); **BA**: bez atu; **K** przy liczbach w Półbrydżu: liczba lew w kontrakcie
 - **pomysł** lub **[P]**: nie z oryginalnych zasad
 - **sprawdzone**: przepuszczone przez symulator; **niesprawdzone**: ani symulator, ani stół
 - w `_spis.txt`: **K** kompetytywnie, **S** solo, **C** koop; `*` tryb dopisany i symulowany, bez znaku z oryginału albo z gry własnej

@@ -24,7 +24,7 @@ function ocenaMiana(s, p, m) {
   return (ph * n) / 3 + (m === BA ? 0 : (fit * n >= 8 ? fit * n - 6.5 : -1.5));
 }
 const G = {
-  id: 'dwoje', nazwa: 'Brydż we dwoje', krotko: 'Honeymoon Bridge: brydż na dwie osoby, z dziadkami albo z dobieraniem', plik: 'wybrane/tt-honeymoon-bridge.txt', figury: 'WDKA',
+  id: 'dwoje', nazwa: 'Brydż we dwoje', krotko: 'Honeymoon Bridge: brydż na dwie osoby, z dziadkami albo z dobieraniem', plik: 'wybrane/tt-honeymoon-bridge.txt',
   wersja: 'pięć odmian; licytacja i punktacja jak w półbrydżu (lewy 7-13 i miano; ugrane dokładnie 2 × K, nadróbki K i po 2 dla obrońców, wpadka 4 za lewę), do 50. Dobierany z odkrytym wierzchem talonu.',
   opcje: [{ id: 'odmiana', nazwa: 'Odmiana', lista: [['pol', 'półodkryte dziadki (do kombinowania)'], ['dwa', 'dwa dziadki (do nauki brydża)'], ['jeden', 'jeden dziadek jawny'], ['dob', 'dobierany (na szybko)'], ['odrz', 'z odrzucaniem']] }],
   mecz: o => ({ n: DZ(o) ? 4 : 2 }),

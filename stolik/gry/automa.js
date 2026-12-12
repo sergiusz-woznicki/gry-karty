@@ -48,7 +48,7 @@ export function ruchAutomy(s, los) {
 const KOD = 'CDHSN', opisK = s => `${s.w}${kolor(s.atu)}${s.kontra ? ' ktr' : ''}`;
 const zal = (m, strona) => m.o.zapis === 'porownawczy' ? false : stanZapisu(m.o.zapis, m.rozdania).zal[strona];
 const G = {
-  dane: '1 os, 52k, średnia, S. LEW DZI.', id: 'automa', nazwa: 'Brydż z automą', krotko: 'Sama rozgrywka i obrona: kontrakt z bilansu, reszta rąk gra według reguł', plik: 'brydz-nauka/brydz-z-automa.txt', figury: 'WDKA', jednostka: s => s.porown ? 'lewy' : 'punkty jak na turnieju',
+  dane: '1 os, 52k, średnia, S. LEW DZI.', id: 'automa', nazwa: 'Brydż z automą', krotko: 'Sama rozgrywka i obrona: kontrakt z bilansu, reszta rąk gra według reguł', plik: 'brydz-nauka/brydz-z-automa.txt', jednostka: s => s.porown ? 'lewy' : 'punkty jak na turnieju',
   wersja: 'wszystko poniżej; aplikacja tasuje, liczy punkty strony, gra za automę i prowadzi zapis. Koszulki: kolor i kropka (●) od 9. Rozdanie 20:20 w BA tasuje się samo od nowa.',
   opcje: [{ id: 'zapis', nazwa: 'Zapis', lista: [['rober', 'rober'], ['chicago', 'chicago (4 rozdania)'], ['porownawczy', 'porównawczy']] }, { id: 'ile', nazwa: 'Rozdań w porównawczym', lista: [[8, '8'], [4, '4']] }],
   nazwy: () => ['Ty (S)', 'W', 'N (partner)', 'E'],

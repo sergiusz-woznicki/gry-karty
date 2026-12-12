@@ -1,7 +1,7 @@
 // Wspólny stół: przebieg, ekran, zapis, cofanie, bot w tle. Gra dostarcza same zasady.
 //
 // Gra (domyślny eksport pliku gry/<id>.js), wszystko na zwykłych danych (JSON), bez dostępu do ekranu:
-//   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji), (litery figur z preferencji Figury, wspólnej dla Stolika; pole figury gry nieużywane)
+//   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji)
 //   opcje: [{ id, nazwa, lista: [[wartość, 'opis'], ...] }]     pierwsza domyślna
 //   mecz(o, los) -> m                                           stan całej gry; pola wspólne: n (graczy), nr (rozdanie od 0), punkty[], historia[]
 //   rozdaj(m, los) -> s                                         stan rozdania; pola wspólne: tura, koniec, pauza (rośnie, gdy warto się zatrzymać, np. po lewie)
@@ -67,7 +67,7 @@ function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms } =
 
 export function stolik(G) {
   if (typeof document === 'undefined') return watek(G);
-  C.ustawFigury(figury(G.figury)); const PAM = 'stolik-' + G.id, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
+  C.ustawFigury(figury()); const PAM = 'stolik-' + G.id, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
   let T = null, s = null, gen = 0, poziom = null, zazn = [], podp = null, info = '', mysli = false, blad = '', pauza = 0, log = [], numer = 0, wynik = null;
   let W = null; const czeka = new Map();
   const bot = (ms) => new Promise((ok, zle) => {
@@ -161,7 +161,7 @@ export function stolik(G) {
     const d = podziel(G, s, L, zazn);
     if (i < 0 && d.gotowy && d.pasuje.length === 1) return mojRuch(d.gotowy.r); info = ''; rysuj();
   });
-  document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); poziom = null; C.ustawFigury(figury(G.figury)); } });
+  document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); poziom = null; C.ustawFigury(figury()); } });
   poWstecz(() => rysuj());
   pilnujRozmiaru(); T = czytaj(PAM, null); let pierwszy = false;
   try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = null; T = { ms: 800 }; nowa(domyslne(G)); }

@@ -5,7 +5,7 @@ const G = {
   id: 'gops', nazwa: 'GOPS', krotko: 'Licytacja w ciemno o nagrody: każdy ma te same karty, czyste przechytrzanie', plik: 'wybrane/inne-gops.txt',
   wersja: '2 albo 3 osoby (we troje remis najwyższych: wygrywa najwyższa jedyna); zwykły, z mocami (walet) albo krótki A-7. Bot losuje wśród dobrych ruchów, żeby nie był do przewidzenia.',
   opcje: [{ id: 'osob', nazwa: 'Gracze', lista: [['2', '2 osoby'], ['3', '3 osoby']] }, { id: 'wariant', nazwa: 'Wariant', lista: [['zwykly', 'zwykły, A-K'], ['moce', 'z mocami: walet odzyskuje kartę'], ['krotki', 'krótki, A-7']] }],
-  mecz: o => ({ n: +o.osob }), miesza: s => s.faza === 'licytacja', naraz: s => s.faza === 'licytacja', figury: 'JQKA',
+  mecz: o => ({ n: +o.osob }), miesza: s => s.faza === 'licytacja', naraz: s => s.faza === 'licytacja',
   rozdaj(m, los) { const n = m.n, rangi = m.o.wariant === 'krotki' ? [14, 2, 3, 4, 5, 6, 7] : [14, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; return { n, moce: m.o.wariant === 'moce', rece: KOL.slice(0, n).map(c => rangi.map(r => K(c, r))), nagrody: tasuj(rangi.map(r => K(NAG, r)), los), pula: [], wyb: Array(n).fill(null), zagrane: KOL.slice(0, n).map(() => []), pkt: Array(n).fill(0), ost: null, tura: 0, pauza: 0, koniec: false, faza: 'licytacja', odzysk: null }; },
   ruchy: s => s.faza === 'odzysk' ? s.zagrane[s.tura].slice() : s.rece[s.tura].slice(),
   graj(s, r) {

@@ -21,7 +21,7 @@ export function pomoc(a, b) {
   const w = p >= 37 ? 7 : p >= 33 ? 6 : p >= (m < 2 ? 29 : 25) ? DOGRANA[m] : 1; return w + KOD[m];
 }
 const G = {
-  id: 'minibridge', nazwa: 'MiniBridge', krotko: 'Brydż bez licytacji: punkty wskazują rozgrywającego, kontrakt wybiera po obejrzeniu dziadka', plik: 'wybrane/tt-minibridge.txt', figury: 'WDKA',
+  id: 'minibridge', nazwa: 'MiniBridge', krotko: 'Brydż bez licytacji: punkty wskazują rozgrywającego, kontrakt wybiera po obejrzeniu dziadka', plik: 'wybrane/tt-minibridge.txt',
   wersja: 'baza na 4 osoby w parach (ty i partner N przeciw botom; gdy rozgrywa wasza para, prowadzisz obie ręce) i solo z automą: zawsze grasz mocniejszą parą, 8 rozdań, medale. Punktacja minibrydża albo półbrydża (bez tabeli).',
   opcje: [{ id: 'tryb', nazwa: 'Tryb', lista: [['solo', 'solo: mocniejsza para, obrona automa (8 rozdań, medale)'], ['4', '4 osoby w parach, 8 rozdań']] }, { id: 'pkt', nazwa: 'Punktacja', lista: [['mini', 'minibrydż (za lewy i premie)'], ['pb', 'półbrydż: 2 × kontrakt, bez tabeli']] }],
   nazwy: () => ['Ty (S)', 'W', 'N (partner)', 'E'],

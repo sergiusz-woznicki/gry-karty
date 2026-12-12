@@ -11,7 +11,7 @@ const G = {
   id: 'lancuch', nazwa: 'Łańcuch', krotko: 'Draft i silnik: każdy kolor żywi następny', plik: 'wybrane/inne-lancuch.txt',
   wersja: '2-4 osoby, 4 rundy, trzy darmowe ♣. Monety rozkłada aplikacja: na budowę, która ich potrzebuje, najpierw najbliższą końca. Wybieracie naraz: boty nie widzą twojego wyboru.',
   opcje: [{ id: 'osob', nazwa: 'Gracze', lista: [['3', '3 osoby'], ['2', '2 osoby'], ['4', '4 osoby']] }],
-  mecz: o => ({ n: +o.osob }), nazwy: m => m.n === 4 ? ['Ty', 'Lewy', 'Górny', 'Prawy'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Bot'], figury: 'JQKA',
+  mecz: o => ({ n: +o.osob }), nazwy: m => m.n === 4 ? ['Ty', 'Lewy', 'Górny', 'Prawy'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Bot'],
   rozdaj(m, los) { const s = { n: m.n, talia: tasuj(T80.slice(), los), runda: 1, g: Array.from({ length: m.n }, () => ({ bud: [], gotowe: [], pik: 0 })), ost: null, pauza: 0, koniec: false }; rozdajRunde(s); return s; },
   ruchy: s => s.rece[s.tura].flatMap(k => [{ k, b: 1 }, { k, b: 0 }]), naraz: () => true, miesza: () => false,
   graj(s, r) {
