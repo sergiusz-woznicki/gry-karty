@@ -115,7 +115,7 @@ Kolejność:
        [v] Mahjong karciany (2-4, też solo/koop): dwie talie || 1-4 os, 2×52k, średnia, K S C. UKŁ DOB. Okazje: NKDS. Miary: 3·3·3 +0.
        [v] Remik z rynkiem (2-5 os): bez ślepego dobierania || 2-5 os, 52-104k, średnia, K. UKŁ RYN. Okazje: 8NKD. Miary: 2·2·3 +2.
        [v] Big Two (4 os, też 2-3): najprostsza wspinaczka || 2-4 os, 52k, szybka, K. WSP POK. Okazje: NK. Miary: 3·2·3 +1.
- 5e. Wsad 2026-12-12 (przed resztą 5d). ZROBIONE: 1, 2, 3, 4, 5, 7, z 6 MiniBridge (solo z automą i 4 os; bot solo 239 pkt na rozdanie, sim mocny 283). Filtr mechanik: AND.
+ 5e. Wsad 2026-12-12 (przed resztą 5d). ZROBIONE: 1, 2, 3, 4, 5, 7, 6 cały: MiniBridge (solo z automą i 4 os; bot solo 239 pkt na rozdanie, sim mocny 283), Open Bridge jako odmiana Open Whist (2 i 4 os; licytacja i punktacja półbrydża, do 50), Brydż we dwoje (5 odmian, ta sama licytacja i punktacja; bot wyraźnie lepszy od prostego gracza w każdej). Filtr mechanik: AND.
     1) ekrany pod główną gry: przycisk wstecz przeglądarki i × u góry
     2) landscape: panel boczny nie może zjadać pół ekranu (RWD, szerokość dynamiczna)
     3) licytacja kompaktowa: rząd wysokości + rząd miana (portrait rzędy, landscape kolumny); preferencja globalna kompaktowa/pełna, menu też na stronie startowej
@@ -123,9 +123,10 @@ Kolejność:
     5) kolory: karo złote, pik granatowy; gry dwukolorowe zawsze czarne/czerwone; preferencja talia 4-/2-kolorowa
     6) do kategorii Brydż, przed resztą 5d: Open brydż (z licytacją), MiniBridge (jeśli różny od Open Whist), Brydż we dwoje (głównie wersje z dziadkiem; dobierany i z odrzucaniem tylko jako szybka nauka, bez wodotrysków)
     7) Półbrydż: nie wchodzi w ustawienia, od razu gra; brak rozszerzeń
- 5f. Bliżej: zbadać „Zapytaj Gemini” obok „Zapytaj Claude'a” w oknie „?”.
  6. Dalsze systemy licytacyjne w Czwartym (moduły w src/systemy; wybór po przeglądzie)
 Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grze, nie wcześniej.
+
+ 7. zbadać „Zapytaj Gemini” obok „Zapytaj Claude'a” w oknie „?”.
 
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
