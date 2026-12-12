@@ -1,14 +1,15 @@
 # Gry karciane
 
-Trzy zbiory gier karcianych, wszystko po polsku: zasady w zwykłych plikach `.txt` (czytelnych na czytniku) i w PDF-ach do druku (zeszyty A4 i książeczki A5):
+**[Stolik](https://sergiusz-woznicki.github.io/gry-karty/)**: gry karciane w przeglądarce, solo, brakujących graczy zastępują boty. Bez konta, działa też bez internetu po pierwszym otwarciu, da się zainstalować jako aplikację.
+
+* **[Brydż](https://sergiusz-woznicki.github.io/gry-karty/brydz/)**: prawdziwy brydż, ty i trzy boty, licytacja, rober, chicago, porównawczy, analiza ([opis](stolik/czwarty/README.txt)).
+* **[Spis gier](https://sergiusz-woznicki.github.io/gry-karty/)**: brydż z automą i lewowe, pasjanse, układanie, pojedynki; filtry po osobach, czasie, trybie i mechanice. Jak to zbudowane: [stolik/README.txt](stolik/README.txt).
+
+Poza ekranem są tu zasady po polsku w plikach `.txt` (czytelnych na czytniku) i w PDF-ach do druku (zeszyty A4 i książeczki A5), w trzech zbiorach:
 
 - **standard**: gry na zwykłą talię: własne pomysły, adaptacje i krótkie zasady gier wartych grania;
 - **spec**: gry kooperacyjne z klimatem na talie specjalne (muminkowe, All In: Predictions);
 - **brydż-nauka**: osobna seria do nauki prawdziwego brydża samemu, przy stole, bez ekranu.
-
-Osobno, na ekran: **[Stolik](https://sergiusz-woznicki.github.io/gry-karty/)**, gry w przeglądarce z botami w miejsce brakujących graczy; działa też bez internetu po pierwszym otwarciu. Pierwsza gra: **[Brydż](https://sergiusz-woznicki.github.io/gry-karty/brydz/)**, prawdziwy brydż, ty i trzy boty ([opis](stolik/czwarty/README.txt)).
-
-Główna gra to **[Półbrydż](gry/wybrane/tt-polbrydz.txt)** (*Wciskany, Na styk*): licytacja i lewy jak w brydżu, ale na małej talii i bez systemów licytacyjnych. Liczy się trafienie dokładnie w kontrakt, a słaba ręka może wcisnąć przeciwnikowi nadróbki. Wariant porównawczy jest bliżej brydża: nadróbki nie szkodzą, a kto miał słabszą kartę, dostaje za to punkty wyrównania.
 
 ## Założenia
 
@@ -27,16 +28,18 @@ Do tego osobno:
 
 ## Od czego zacząć
 
+Linki prowadzą do gry w Stoliku (w grze: Menu, Zasady); te do plików `.txt` to gry tylko na stół.
+
 | Z kim | W co |
 |---|---|
-| Ośmiolatek | [Półbrydż](gry/wybrane/tt-polbrydz.txt), [German Whist](gry/wybrane/tt-german-whist.txt), [Open Whist](gry/wybrane/tt-open-whist.txt) |
-| Koop i klimat | [Muminki i All In: spis](gry/spec-coop-klimat/coop-klimat-karty.txt), [Regicide](gry/wybrane/tt-regicide.txt), [8 Zamków](gry/wybrane/tt-zamki.txt), [The Emissary](gry/wybrane/tt-the-emissary.txt) |
-| Solo | [The Emissary](gry/wybrane/tt-the-emissary.txt), [Półbrydż z automą](gry/wybrane/tt-polbrydz.txt) |
-| Nauka brydża solo | [Brydż z automą](gry/brydz-nauka/brydz-z-automa.txt), [Licytacja pod zasłoną](gry/brydz-nauka/licytacja-pod-zaslona.txt), [Wist pod zasłoną](gry/brydz-nauka/wist-pod-zaslona.txt), [Zakłady o kolor](gry/brydz-nauka/zaklady-o-kolor.txt) |
-| Cztery osoby | [Spades](gry/wybrane/tt-spades.txt), Półbrydż w parach, [MiniBridge](gry/wybrane/tt-minibridge.txt) |
-| Trzy osoby | [Ninety-Nine](gry/wybrane/tt-ninety-nine.txt) |
-| 14-latek, komplet | [Rozkaz](gry/wybrane/inne-rozkaz.txt), [Łańcuch](gry/wybrane/inne-lancuch.txt), [Sąsiedzi](gry/wybrane/inne-sasiedzi.txt), [Zaciąg](gry/wybrane/inne-zaciag.txt) |
-| Rodzinnie | [Machiavelli](gry/wybrane/uk-machiavelli.txt) |
+| Ośmiolatek | [German Whist](https://sergiusz-woznicki.github.io/gry-karty/german/), [Open Whist](https://sergiusz-woznicki.github.io/gry-karty/openwhist/), [Półbrydż](https://sergiusz-woznicki.github.io/gry-karty/polbrydz/) |
+| Koop i klimat | [Muminki i All In: spis](gry/spec-coop-klimat/coop-klimat-karty.txt), [Regicide](https://sergiusz-woznicki.github.io/gry-karty/regicide/), [8 Zamków](https://sergiusz-woznicki.github.io/gry-karty/zamki/), [The Emissary](https://sergiusz-woznicki.github.io/gry-karty/emissary/) |
+| Solo | [The Emissary](https://sergiusz-woznicki.github.io/gry-karty/emissary/), [Brydż z automą](https://sergiusz-woznicki.github.io/gry-karty/automa/), [Półbrydż](https://sergiusz-woznicki.github.io/gry-karty/polbrydz/) |
+| Nauka brydża przy stole | [Brydż z automą](gry/brydz-nauka/brydz-z-automa.txt), [Licytacja pod zasłoną](gry/brydz-nauka/licytacja-pod-zaslona.txt), [Wist pod zasłoną](gry/brydz-nauka/wist-pod-zaslona.txt), [Zakłady o kolor](gry/brydz-nauka/zaklady-o-kolor.txt) |
+| Cztery osoby | [Spades](gry/wybrane/tt-spades.txt), Półbrydż w parach, [MiniBridge](https://sergiusz-woznicki.github.io/gry-karty/minibridge/) |
+| Trzy osoby | [Ninety-Nine](https://sergiusz-woznicki.github.io/gry-karty/ninety/) |
+| 14-latek, komplet | [Rozkaz](https://sergiusz-woznicki.github.io/gry-karty/rozkaz/), [Łańcuch](https://sergiusz-woznicki.github.io/gry-karty/lancuch/), [Sąsiedzi](https://sergiusz-woznicki.github.io/gry-karty/sasiedzi/), [Zaciąg](https://sergiusz-woznicki.github.io/gry-karty/zaciag/) |
+| Rodzinnie | [Machiavelli](https://sergiusz-woznicki.github.io/gry-karty/machiavelli/) |
 
 Do druku:
 
@@ -56,28 +59,16 @@ Pełna lista z liczbą graczy, talią, czasem i trybami: **[_spis.txt](info/_spi
 
 ### Gry
 
-Przedrostek mówi, co to za gra:
-
-| Przedrostek | Rodzaj | Przykłady |
-|---|---|---|
-| `tt-` | lewowe (i Regicide) | Półbrydż, 8 Zamków, Spades, The Crew, Skat |
-| `coop-klimat-` | koop z klimatem na talie muminkowe i All In: Predictions | Randki w Dolinie, Słońce wraca, Gabinet snów |
-| `mix-` | lewy z układami, zbieranie | Machiavelli + lewy, Skitgubbe, Scopa |
-| `uk-` | układowe | Machiavelli, Remik z rynkiem, Gin |
-| `wsp-` | wspinaczkowe | Haggis, Tichu, Big Two |
-| `solo-` | solo nielewowe | Card Capture, Gridcannon, pasjanse otwarte |
-| `inne-` | pojedynki, licytacja w ciemno | Cuttle, Duel 52, GOPS |
-
 Własne gry i rozwinięcia:
 
-- [Półbrydż](gry/wybrane/tt-polbrydz.txt): 2–4 osoby, solo i koop, także na talii znaczonej
-- [Rozszerzenia](gry/wybrane/tt-polbrydz-ext.txt): Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż
 - [8 Zamków](gry/wybrane/tt-zamki.txt): kampania koop na jeden wieczór
 - [Koop z klimatem](gry/spec-coop-klimat/coop-klimat-karty.txt): dwadzieścia dwie gry muminkowe (z przygodą paragrafową, grą taktyczną i kampaniami) i pięć na talii All In
 - [Rozkaz](gry/wybrane/inne-rozkaz.txt) i [Mgła](gry/wybrane/inne-mgla.txt) (bitewniaki), [Sąsiedzi](gry/wybrane/inne-sasiedzi.txt) i [Łańcuch](gry/wybrane/inne-lancuch.txt) (draft i silnik), [Zaciąg](gry/wybrane/inne-zaciag.txt) (budowanie talii, też koop), [Pogranicze](gry/wybrane/inne-pogranicze.txt) (budowanie talii na mapie), [Front](gry/wybrane/inne-front.txt) (układy pokerowe o flagi, też solo i koop)
 - [Machiavelli + lewy](gry/wybrane/mix-machiavelli-lewy.txt), [Remik z rynkiem](gry/wybrane/uk-remik-rynek.txt)
 - [Kamienice](gry/wybrane/inne-kamienice.txt) (licytacja jawna), [Patroni](gry/wybrane/inne-patroni.txt) (większość, dziel i wybieraj), [Trzy rzędy](gry/wybrane/inne-trzy-rzedy.txt) (poker w trzech rzędach), [Cztery stosy](gry/wybrane/solo-cztery-stosy.txt) (pasjans koop z zakrytymi rękami)
 - [Mahjong karciany](gry/wybrane/uk-mahjong.txt) (2-4 os, solo i koop z wiatrami) i [Mahjong pasjans](gry/wybrane/solo-mahjong-pasjans.txt) (otwarty)
+- [Półbrydż](gry/wybrane/tt-polbrydz.txt): 2–4 osoby, solo i koop, także na talii znaczonej
+- [Rozszerzenia](gry/wybrane/tt-polbrydz-ext.txt): Drabina, Tajny kontrakt, Połówki, Draft 16, Fotorewanż
 
 ### Reszta
 
@@ -88,7 +79,7 @@ Własne gry i rozwinięcia:
 
 ## Oznaczenia w plikach
 
-- **J Q K A**: figury; **BA**: bez atu; **K** przy liczbach w Półbrydżu: liczba lew w kontrakcie
+- **J Q K A**: figury (w aplikacji do wyboru w Ustawieniach: jak w grze, polskie A K D W albo angielskie A K Q J); **BA**: bez atu; **K** przy liczbach w Półbrydżu: liczba lew w kontrakcie
 - **pomysł** lub **[P]**: nie z oryginalnych zasad
 - **sprawdzone**: przepuszczone przez symulator; **niesprawdzone**: ani symulator, ani stół
 - w `_spis.txt`: **K** kompetytywnie, **S** solo, **C** koop; `*` tryb dopisany i symulowany, bez znaku z oryginału albo z gry własnej
