@@ -6,7 +6,7 @@ Siła w PH. W aplikacji działają SAYC, 2/1 i Wspólny Język (wybór w menu; W
 
 Cztery decyzje, reszta z nich wynika:
 
-1. **Co znaczy 1♣.** Naturalne (SAYC, 2/1, Acol) · kilka znaczeń naraz (Wspólny Język, Polski Trefl) · zawsze silne (Precision, Blue Club). Im więcej siły mieści 1♣, tym węższe i dokładniejsze są pozostałe otwarcia.
+1. **Co znaczy 1♣.** Naturalne (SAYC, 2/1, Acol) · kilka znaczeń naraz (Wspólny Język, Polski Trefl) · zawsze silne (Precision, Blue Club). Im więcej siły mieści 1♣, tym węższe i dokładniejsze są pozostałe otwarcia: górna granica otwarć na jedynce to w WJ 17, w Precision 15, w Blue Club 16, a w SAYC, 2/1 i Acolu ok. 21 (silniejsze ręce otwierają 2♣).
 2. **Starsze od piątki czy od czwórki.** Piątka: partner podnosi z trójki. Czwórka: szybciej znajduje się kolor 4-4, trudniej ocenić długość.
 3. **Siła 1BA.** Silne (15-17) czy słabe (12-14). Słabe pada częściej i przeszkadza, ale częściej kosztuje po partii i z kontrą.
 4. **Otwarcia na wysokości dwóch.** Silne, słabe (blok) czy sztuczne z kilkoma znaczeniami.
@@ -22,10 +22,22 @@ Cztery decyzje, reszta z nich wynika:
 | **Precision** | 16+, dowolne | 11-15, czasem tylko 2 kara | 5+, 11-15 | 13-15 | 11-15: 6 trefli albo 5 i starsza czwórka | 11-15, krótkie karo, trzy pozostałe kolory | słabe, 6 kart | 22-24 |
 | **Blue Club** | 17+, dowolne | 4+, 12-16 | 4+, 12-16 | 13-17, w odmianach węziej | zależy od odmiany | zależy od odmiany | zależy od odmiany | zależy od odmiany |
 
+## Odpowiedzi na 1♥/1♠ obok siebie
+
+| | nowy kolor na wysokości dwóch | 1BA | najsilniejsze otwarcie |
+|---|---|---|---|
+| **SAYC** | 10+, forsuje na okrążenie | 6-10, nieforsujące | 2♣, 22+ |
+| **2/1** | 12+, forsuje do dogranej | 6-12, forsuje na okrążenie (albo prawie) | 2♣ |
+| **Acol** | ok. 10+, forsuje na okrążenie | ok. 6-9, nieforsujące | 2♣, 23+ |
+| **Wspólny Język** | forsuje na okrążenie | nieforsujące (w aplikacji 6-10, jak SAYC) | 1♣ w wersji 18+ |
+| **Precision** | forsuje na okrążenie | zależy od odmiany, często półforsujące | 1♣, 16+ |
+
+W WJ i Precision partner otwarcia na jedynce zna jego górną granicę, więc częściej od razu ocenia, czy jest dograna. W SAYC, 2/1 i Acolu otwierający może mieć do ok. 21, dlatego odpowiedzi muszą zostawiać mu miejsce.
+
 ## Rodziny
 
 **Naturalne**
-- **SAYC** (Standard American Yellow Card): amerykański standard w wersji ustalonej, powszechny w grze w internecie. Nowy kolor na wysokości dwóch po 1♥/1♠: 11+, forsuje na jedno okrążenie. Za: najmniej do pamiętania. Przeciw: po takiej odpowiedzi często nie wiadomo, czy dograna jest już pewna.
+- **SAYC** (Standard American Yellow Card): amerykański standard w wersji ustalonej, powszechny w grze w internecie. Nowy kolor na wysokości dwóch po 1♥/1♠: 10+, forsuje na jedno okrążenie. Za: najmniej do pamiętania. Przeciw: po takiej odpowiedzi często nie wiadomo, czy dograna jest już pewna.
 - **2/1** („dwa na jeden"): SAYC z jedną zmianą: nowy kolor na wysokości dwóch po otwarciu 1♥/1♠ (u większości par także 1♦) bez wejścia przeciwnika forsuje do dogranej. Dlatego 1BA po 1♥/1♠ musi pomieścić także ręce do ok. 11-12 i forsuje (albo prawie forsuje) na okrążenie. Za: spokojna licytacja szlemików. Przeciw: kosztuje naturalne 1BA.
 - **Acol** (brytyjski): czwórki i słabe 1BA, dużo odzywek, na które wolno spasować. Przy słabym 1BA otwarcie kolorem i powtórzenie 1BA pokazuje rękę silniejszą, ok. 15-17. Klasyczny ma silne dwójki (ok. 8 lew z ręki); nowsze słabe.
 
