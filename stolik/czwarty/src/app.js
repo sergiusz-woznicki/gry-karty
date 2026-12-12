@@ -110,7 +110,7 @@ async function grajBoczne() {
     for (;;) {
       const r = (await B.wszystkie()).find(x => x.rodzaj === 'porownawczy' && !x.boczne && !bledneB.has(x.id)) || (naIMP() && !T.cw && !T.rec && !gotoweBoczne(T) && !bledneB.has(kluczB(T)) ? { ziarno: T.ziarno, dealer: T.dealer, zal: T.zal, system: T.ust.system } : null); if (!r) break;
       let b = gotoweBoczne(r);
-      try { b ||= await grajStoly(r, { licyt, gra: tlo }); } catch (e) { bledneB.add(r.id || kluczB(r)); console.warn('boczne stoły', r.id, e.message); continue; }
+      try { b ||= await grajStoly(r, { licyt: licyt.tlo, gra: tlo }); } catch (e) { bledneB.add(r.id || kluczB(r)); console.warn('boczne stoły', r.id, e.message); continue; }
       if (!r.id) { T.boczne = { klucz: kluczB(r), ...b }; zapamietaj(); continue; }
       await B.zmien(r.id, { boczne: b }); const x = T.rozdania.find(x => x.id === r.id); if (x) { x.imp = porownaj(r.wynik.w, b).imp; zapamietaj(); if (!P && T.rec === r.id) rysuj(); }
       const o = $('okno').dataset; if (o.co === 'zapis') okna.zapis(); else if (o.co === 'analiza' && o.id === r.id) await okna.analiza(r.id);
@@ -126,7 +126,7 @@ async function analizujKolejke() {
   try {
     for (;;) {
       const r = (await B.wszystkie()).reverse().find(x => !x.analiza && !bledne.has(x.id)); if (!r) break;
-      try { const a = await U.analizuj(r, { licyt, gra: tlo }, { ms: 1500 }); await B.zmien(r.id, { analiza: a }); } catch (e) { bledne.add(r.id); console.warn('analiza', r.id, e.message); }
+      try { const a = await U.analizuj(r, { licyt: licyt.tlo, gra: tlo }, { ms: 1500 }); await B.zmien(r.id, { analiza: a }); } catch (e) { bledne.add(r.id); console.warn('analiza', r.id, e.message); }
       const o = $('okno').dataset; if (o.co === 'analiza' && o.id === r.id) await okna.analiza(r.id);
     }
   } finally { pracuje = false; }
@@ -308,9 +308,8 @@ const okna = {
 <h2>Zapytaj Claude'a lub Gemini</h2><p>W pytaniu idzie opis stołu: twoja ręka, dziadek, licytacja ze znaczeniami i zagrane karty. Ręce, których nie widzisz, zostają ukryte.</p><textarea id="pytanie" rows="3" placeholder="np. czemu partner nie podniósł mojego koloru?"></textarea>
 <div class="rzad lewo">${prz('pomoc-claude', 'Zapytaj Claude\'a')}${prz('pomoc-gemini', 'Zapytaj Gemini')}</div><p id="kopia"></p>${ile ? '<p id="pomoc-stan">Dopisuję do opisu znaczenia odzywek…</p>' : ''}<p><small>Gemini nie przyjmuje pytania z linku: przycisk kopiuje je i otwiera Gemini; wklej tam (Ctrl+V).</small></p>`);
     if (!ile) return;
-    const nr = stanOkien.nr, zn = [];
-    for (let i = 0; i < x.odzywki.length; i++) if (x.odzywki[i] !== 'P') { const w = await znaczenie(sys, x.odzywki.slice(0, i + 1), KTO[x.dealer], zal0); if (nr !== stanOkien.nr) return; zn[i] = w && w.wiedza; }
-    opis(zn); const p = $('pomoc-stan'); if (p) p.textContent = 'Opis gotowy, ze znaczeniami odzywek.';
+    const nr = stanOkien.nr, zn = await Promise.all(x.odzywki.map((o, i) => o === 'P' ? null : znaczenie(sys, x.odzywki.slice(0, i + 1), KTO[x.dealer], zal0).then(w => w && w.wiedza))); // naraz: w kolejce pilnych przed analizą w tle
+    if (nr !== stanOkien.nr) return; opis(zn); const p = $('pomoc-stan'); if (p) p.textContent = 'Opis gotowy, ze znaczeniami odzywek.';
   },
   menu() {
     const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)];
@@ -359,7 +358,7 @@ ${u ? `<p>Repo: <b>${esc(u.repo)}</b>. ${esc(synchroInfo)}</p><div class="rzad l
 
 // --- Claude ---
 async function tresc(id) {
-  const r = await B.wez(id), zn = []; for (let i = 0; i < r.o.length; i++) if (r.o[i] !== 'P') { const w = await znaczenie(r.system, r.o.slice(0, i + 1), KTO[r.dealer], U.zalTekst(r.zal)); zn[i] = w && w.wiedza; }
+  const r = await B.wez(id), zn = await Promise.all(r.o.map((o, i) => o === 'P' ? null : znaczenie(r.system, r.o.slice(0, i + 1), KTO[r.dealer], U.zalTekst(r.zal)).then(w => w && w.wiedza)));
   return U.prosba(U.opisRozdania(r, { odzywki: zn }));
 }
 const repa = () => [U.REPO, ...(T.ust.repo ? [T.ust.repo.repo] : [])];

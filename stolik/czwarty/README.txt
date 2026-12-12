@@ -2,7 +2,7 @@ CZWARTY
 Brydż w przeglądarce: ty (S) i trzy boty. Bez konta; spod adresu, po pierwszym wejściu także bez internetu (sw.js Stolika).
 
 Budowa:  npm install ; node build.mjs            -> dist/index.html (strona), dist/licytacja.js (wątek licytacji z Z3, ok. 4 MB po kompresji serwera), dist/gra.js; wszystkie trzy razem do brydz/
-Testy:   npm test                                zasady, zapis, licytacja, bot nie podgląda (też na GitHubie przed publikacją)
+Testy:   npm test                                zasady, zapis, licytacja, bot nie podgląda, kolejka wątków (analiza w tle ustępuje pilnym) (też na GitHubie przed publikacją)
          node test/ekran.mjs rober 12            przeglądarka (Chrome) gra całą grę; [rober|chicago|porownawczy|pojedyncze] [rozdań] [http|adres] [katalog zrzutów], Z=ziarno
          node test/pomoc-ekran.mjs               „?” w roberze i chicago: okno od razu, znaczenia odzywek w tle, potem w pytaniu do Claude'a
          node test/tutor-ekran.mjs               historia, analiza, przegląd, ćwiczenie, plik, GitHub i Claude (atrapy)
@@ -31,6 +31,7 @@ src/baza.js       historia: IndexedDB, plik, opcjonalnie prywatne repo na GitHub
 src/reguly-pl.js  nazwy reguł SAYC, 2/1 i WJ po polsku
 src/app.js        ekran i przebieg; stan = ziarno rozdania, lista odzywek, lista zagrań (napisy.js: karty i odzywki jako tekst)
 src/styl.css      rozmiary z --u, dobieranego do ekranu; kolor kart na tle (e-ink); jasny i ciemny jako zmienne na górze pliku, wybór w localStorage stolik-motyw, wspólny dla Stolika
+src/watki.js      wątki; zadania w tle (fn.tlo: analiza, boczne stoły) dopiero, gdy nic pilnego (boty, „?”, podpowiedź) nie czeka
 src/watek-*.js    obliczenia poza ekranem (zwykłe skrypty, nie moduły: inaczej nie działa z dysku)
 vendor/           obcy kod z licencjami
 

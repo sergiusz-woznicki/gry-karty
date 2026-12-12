@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs test && node test/testy.mjs && node test/boczne.mjs && node test/narzedzia.mjs"
+    "test": "node build.mjs test && node test/watki.mjs && node test/testy.mjs && node test/boczne.mjs && node test/narzedzia.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
