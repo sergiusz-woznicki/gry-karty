@@ -127,7 +127,7 @@ Kolejność:
 Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grze, nie wcześniej.
 
  7. zbadać „Zapytaj Gemini” obok „Zapytaj Claude'a” w oknie „?”.
-    ZROBIONE 2026-12-12: Gemini nie ma oficjalnego parametru z promptem w linku (?q= nieudokumentowane, zawodne), czyta za to adresy URL. Przycisk kopiuje prompt (stan gry + adresy raw zasad i kodu) i otwiera gemini.google.com/app; wkleja się Ctrl+V. Import repo do Gemini (aplikacja GitHub) tylko ręcznie, nie z linku. Czwarty (tutor) bez Gemini: tam prompt wymaga repo i skilla brydz-tutor.
+    ZROBIONE 2026-12-12: Gemini nie ma oficjalnego parametru z promptem w linku (?q= nieudokumentowane, zawodne), czyta za to adresy URL. Przycisk kopiuje prompt (stan gry + pełny tekst zasad, adres kodu jako dodatek: Gemini nie zawsze pobiera URL) i otwiera gemini.google.com/app; wkleja się Ctrl+V. Import repo do Gemini (aplikacja GitHub) tylko ręcznie, nie z linku. Czwarty (tutor) bez Gemini: tam prompt wymaga repo i skilla brydz-tutor.
 
 8. domkniecie kompletnosci gier z koleckcji glownej: jesli cos zostalo nie zrobione (bo bylo przeze mnie odrzucone), jednak dorób, ale na prawach "bez zmóżdżania", na lekko.
 

@@ -15,6 +15,6 @@ Bot: losuje ukryte karty zgodnie z tym, co widać z jego miejsca, i rozgrywa z n
      Licytacja: sam ISMCTS przelicytowuje (rywale w próbach licytują na oślep, partnera uważa za losową rękę). Dlatego w grach z licytacją:
      odzywki ograniczone wyceną ręki (regresja lew z szybkich dogrywek, wagi w pliku gry), a losowanie wybiera z kilku układów ten, który pasuje do odzywek.
      Sprawdzian: ile kontraktów boty wykonują między sobą (Półbrydż 60-90%, Skat odchudzony 70%). Zasady gier: katalog gry/ w głównym katalogu, ten sam tekst jest w aplikacji (Menu, Zasady).
-Pomoc: przycisk „?” w nagłówku: G.wyjasnij(s) (co znaczy to, co na ekranie) i „Zapytaj Claude'a” (Claude Code z tym repozytorium, w prompcie opis ekranu i pytanie), „Zapytaj Gemini” (Gemini nie bierze promptu z linku: kopiuje prompt z adresami raw zasad i kodu do schowka i otwiera gemini.google.com/app).
+Pomoc: przycisk „?” w nagłówku: G.wyjasnij(s) (co znaczy to, co na ekranie) i „Zapytaj Claude'a” (Claude Code z tym repozytorium, w prompcie opis ekranu i pytanie), „Zapytaj Gemini” (Gemini nie bierze promptu z linku: kopiuje prompt z pełnym tekstem zasad do schowka i otwiera gemini.google.com/app).
 Nowa gra: plik w gry/, wpis w spis.js, test/gra-<id>.mjs z przykładami z zasad.
 Publikacja: push do main buduje i testuje wszystko (.github/workflows/stolik.yml).
