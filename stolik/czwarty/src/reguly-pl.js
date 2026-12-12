@@ -255,6 +255,11 @@ W J Raise Spades|WJ: podniesienie pików (2♠, blok, 2BA z fitem, splinter)
 W J Raise Diamonds|WJ: podniesienie karo (2♦ od 10 forsuje, 3♦ blok)
 W J Opener After Fit|WJ: otwierający po podniesieniu inwit+
 W J Opener After Raise|WJ: otwierający po splinterze albo bloku
+W J Response Over Overcall|WJ: odpowiedź na 1♣ po wejściu przeciwnika
+W J Weak Jump Over Overcall|WJ: słaby skok po 1♣ i wejściu
+W J Opener Reopen|WJ: otwierający 1♣ po wejściu i pasie partnera
+W J Opener Double After Interference|WJ: kontra otwierającego 18+ po wejściu
+W J Strong Club After Two Notrump|WJ: silne 1♣ po 2BA partnera: 3BA
 W J After Game Try|WJ: po inwicie 3 w kolor: dograna od 9
 W J Responder After Fit|WJ: odpowiadający po odpowiedzi na podniesienie inwit+`;
 const MAPA = new Map(T.trim().split('\n').map(w => w.split('|')));

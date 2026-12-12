@@ -1,6 +1,6 @@
 # Systemy licytacyjne: przegląd
 
-Siła w PH. W aplikacji działają SAYC, 2/1 i Wspólny Język (wybór w menu; WJ bez wejścia przeciwnika, poza tym jak SAYC); reszta to mapa, z której wybiera się następny. Zakresy to wersje typowe: pary grają odmiany, więc przy konkretnej parze pytaj o jej kartę konwencyjną.
+Siła w PH. W aplikacji działają SAYC, 2/1 i Wspólny Język (wybór w menu; WJ: przy wejściu przeciwnika własne odzywki tylko po 1♣, poza tym jak SAYC); reszta to mapa, z której wybiera się następny. Zakresy to wersje typowe: pary grają odmiany, więc przy konkretnej parze pytaj o jej kartę konwencyjną.
 
 ## Co odróżnia systemy
 

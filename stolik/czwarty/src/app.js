@@ -30,7 +30,7 @@ function czysc() { zakresy = optimum = null; wybrana = -1; info = ''; podp = nul
 
 // rozdanie na ekranie: bieżące albo przeglądane
 // systemy w src/systemy/index.ts (tam silnik; tu tylko nazwy do menu)
-const SYSTEMY_LISTA = [['sayc', 'SAYC (Standard American)'], ['2/1', '2/1: nowy kolor na poziomie dwóch forsuje do dogranej'], ['wj', 'Wspólny Język (bez wejścia przeciwnika; reszta jak SAYC)']];
+const SYSTEMY_LISTA = [['sayc', 'SAYC (Standard American)'], ['2/1', '2/1: nowy kolor na poziomie dwóch forsuje do dogranej'], ['wj', 'Wspólny Język (WJ 2005)']];
 const X = () => P ? P.x : T;
 let receZ = null, receW = null; const rece = () => { const z = X().ziarno; if (receZ !== z) { receZ = z; receW = G.rozdaj(z); } return receW; };
 const zal = () => U.zalTekst(X().zal), C = reka => G.zapisReki(reka, [0, 1, 2, 3]);

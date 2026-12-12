@@ -1,6 +1,6 @@
 // gry-karty: Wspólny Język 2005: otwarcia, odpowiedzi na 1♣ i na otwarcia dwójkowe, powtórzenie po 1♣ (etap 1),
 // dalsza licytacja po 1♣ (etap 2), podniesienia 1♦/1♥/1♠ i Multi ze stopniami (etap 3).
-// Reszta jak w SAYC (nowe kolory i 1BA po 1♦/1♥/1♠, 1BA ze Staymanem i transferami, licytacja z przeciwnikiem),
+// Reszta jak w SAYC (nowe kolory i 1BA po 1♦/1♥/1♠, 1BA ze Staymanem i transferami, wejścia poza 1♣),
 // a czego brak, uzupełnia licytacja naturalna silnika i odzywka awaryjna.
 //
 //  1♣  12-14 zrównoważone bez starszej piątki i czwórki karo (też 4-4-1-4); 15-17 z piątką trefl
@@ -28,13 +28,17 @@
 //      splinter 12-15 z czwórką: skok w krótkość (po 1♥: 3♠ 4♣ 4♦; po 1♠: 4♣ 4♦ 4♥), otwierający 4 w kolor
 //      po 1♦: 2♦ 10+ z czwórką karo bez starszej czwórki (forsuje; otwierający 2BA zrównoważone, 2♥/2♠ czwórka,
 //      3♣ czwórka trefl, 3♦ reszta; odpowiadający 3BA od 13), 3♦ blok do 9 z piątką
+//  wejście przeciwnika po 1♣: po kontrze odpowiedzi jak bez niej; po kolorze albo 1BA: kontra 7+, nowy kolor 7+ z czwórki na jedynce,
+//      10+ z piątki wyżej, 1BA 7-10, 2BA 11-12, 3BA 13+ z zatrzymaniem, skok 0-6 z szóstki; otwierający po wejściu za odpowiedzią
+//      powtarza jak zwykle (bez atu z zatrzymaniem), z 18+ bez odzywki kontra; po wejściu i pasie partnera: 1BA/2BA 18-19
+//      z zatrzymaniem, 2♣/3♣ 15-17 z piątki, nowy kolor 15+ z piątki, kontra 18+, inaczej pas
 //  po 2♥/2♠: 2BA pytanie 11+ -> drugi kolor; 3 w kolor otwarcia inwit 9-11 z fitem; po 2BA otwarcia: 3♣/3♦ do koloru
 import type { Call } from "../core/call";
 import { compileSystem, RULE_CLASSES } from "./sayc";
 import type { History } from "./history";
-import { MinLength, OpeningRuleConstraint } from "./constraints";
+import { MinLength, OpeningRuleConstraint, StoppersInOpponentsSuits } from "./constraints";
 import { balanced, clubs, diamonds, hearts, NO_CONSTRAINTS, points, positions, spades } from "./model";
-import { AndPrecondition, annotations, EitherPrecondition, InvertedPrecondition, LastBidHasAnnotation, LastBidWas, Precondition } from "./preconditions";
+import { AndPrecondition, annotations, EitherPrecondition, InvertedPrecondition, JumpFromLastContract, LastBidHasAnnotation, LastBidWas, NotJumpFromLastContract, Precondition, UnbidSuit } from "./preconditions";
 import { Cheapest, Highest, Longest } from "./prefer";
 import { Rule, rule, type RuleClass } from "./rule_compiler";
 import * as rules from "./rules";
@@ -45,6 +49,7 @@ const bezStarszej4 = And(hearts.le(3), spades.le(3));
 const bezStarszej5 = And(hearts.le(4), spades.le(4));
 const czw4414 = And(hearts.eq(4), spades.eq(4), clubs.eq(4));
 const pc = (a: number, b: number) => And(points.ge(a), points.le(b));
+const zatrzymanie = new StoppersInOpponentsSuits(); // bez atu po wejściu przeciwnika: zatrzymanie w jego kolorach (bez wejścia nic nie wymaga)
 
 // --- Otwarcia ---------------------------------------------------------------------------
 
@@ -138,9 +143,10 @@ export class WJPreemptiveOpen extends rules.PreemptiveOpen {
 
 // --- Odpowiedzi na 1♣ (bez wejścia) -----------------------------------------------------
 
+// Po kontrze na 1♣ odpowiedzi jak bez niej.
 class PoKlubie extends Rule {
   static override dsl = rule({
-    preconditions: [new LastBidHasAnnotation(positions.Partner, annotations.PolishClub), new LastBidWas(positions.RHO, "P")],
+    preconditions: [new LastBidHasAnnotation(positions.Partner, annotations.PolishClub), new EitherPrecondition(new LastBidWas(positions.RHO, "P"), new LastBidWas(positions.RHO, "X"))],
   });
 }
 
@@ -204,9 +210,10 @@ export class WJThreeLevelResponseToClub extends PoKlubie {
 
 // --- Powtórzenie otwierającego po 1♣ ----------------------------------------------------
 
+// Także po wejściu przeciwnika za odpowiedzią (odzywki, które jeszcze są wolne; bez atu z zatrzymaniem).
 class OtwierajacyPoKlubie extends Rule {
   static override dsl = rule({
-    preconditions: [new LastBidHasAnnotation(positions.Me, annotations.PolishClub), new LastBidWas(positions.RHO, "P")],
+    preconditions: new LastBidHasAnnotation(positions.Me, annotations.PolishClub),
   });
 }
 
@@ -222,9 +229,9 @@ export class WJRebidAfterNegative extends OtwierajacyPoKlubie {
     constraints: {
       "1H": And(pc(12, 14), hearts.eq(4)),
       "1S": And(pc(12, 14), spades.eq(4), hearts.le(3)),
-      "1N": And(pc(12, 14), bezStarszej4),
+      "1N": [And(pc(12, 14), bezStarszej4), zatrzymanie],
       "2C": pc(15, 17),
-      "2N": r1819,
+      "2N": [r1819, zatrzymanie],
       "2H": And(silna5M, hearts.ge(5), hearts.ge(spades)),
       "2S": And(silna5M, spades.ge(5), spades.gt(hearts)),
       "3C": silne6T,
@@ -251,9 +258,9 @@ export class WJRebidAfterMajor extends OtwierajacyPoKlubie {
       "3S": And(pc(15, 17), spades.ge(4)),
       "4S": And(points.ge(18), spades.ge(4)),
       "1S": And(pc(12, 14), spades.eq(4), hearts.le(3)),
-      "1N": pc(12, 14),
+      "1N": [pc(12, 14), zatrzymanie],
       "2C": pc(15, 17),
-      "2N": r1819,
+      "2N": [r1819, zatrzymanie],
       "2D": And(points.ge(18), Not(r1819)),
     },
     // z fitem podnieś; bez fitu: czwórka pików, potem bez atu albo trefle; silne: 2BA albo 2♦
@@ -415,7 +422,7 @@ export class WJRebidAfterOneNotrump extends OtwierajacyPoKlubie {
   static override dsl = rule({
     purpose: "Answer",
     preconditions: new LastBidWas(positions.Partner, "1N"),
-    constraints: { P: points.le(13), "2N": points.eq(14), "3N": points.ge(15) },
+    constraints: { P: points.le(13), "2N": [points.eq(14), zatrzymanie], "3N": [points.ge(15), zatrzymanie] },
   });
 }
 
@@ -430,7 +437,7 @@ export class WJRebidAfterTwoNotrump extends OtwierajacyPoKlubie {
       "3S": And(points.ge(18), spades.ge(5), spades.gt(hearts)),
       "3C": clubs.ge(5),
       "3D": And(points.ge(18), diamonds.ge(4)),
-      "3N": NO_CONSTRAINTS,
+      "3N": zatrzymanie,
     },
     prefer: ["3H", "3S", "3C", "3D", "3N"],
   });
@@ -446,7 +453,7 @@ const poMlodszej = (kolor: "C" | "D") => class extends OtwierajacyPoKlubie {
       "2H": hearts.ge(4),
       "2S": And(spades.ge(4), hearts.le(3)),
       ...(kolor === "C" ? { "3C": clubs.ge(3), "2D": diamonds.ge(4) } : { "3D": diamonds.ge(3), "3C": clubs.ge(5) }),
-      "2N": NO_CONSTRAINTS,
+      "2N": zatrzymanie,
     },
     prefer: kolor === "C" ? ["2H", "2S", "3C", "2D", "2N"] : ["2H", "2S", "3D", "3C", "2N"],
   });
@@ -463,7 +470,7 @@ export class WJRebidAfterThreeLevel extends OtwierajacyPoKlubie {
       "4H": new LastBidWas(positions.Partner, "3H"),
       "4S": new LastBidWas(positions.Partner, "3S"),
     },
-    constraints: { "3N": points.ge(13), "4H": And(points.ge(16), hearts.ge(2)), "4S": And(points.ge(16), spades.ge(2)) },
+    constraints: { "3N": [points.ge(13), zatrzymanie], "4H": And(points.ge(16), hearts.ge(2)), "4S": And(points.ge(16), spades.ge(2)) },
   });
 }
 
@@ -572,6 +579,93 @@ export class WJResponderAfterFit extends Rule {
   });
 }
 
+// --- Wejście przeciwnika po 1♣ -------------------------------------------------------------
+
+/** Partner otworzył 1♣, przeciwnik po prawej odezwał się kolorem albo bez atu (kontra: zwykłe odpowiedzi, PoKlubie). */
+class KlubIWejscie extends Precondition {
+  fits(history: History, _call: Call): boolean {
+    return !!history.partner.lastCall && history.partner.annotationsForLastCall.includes(annotations.PolishClub) && !!history.rho.lastCall && history.rho.lastCall.isContract();
+  }
+}
+const kolory2 = ["2C", "2D", "2H", "2S", "3C", "3D", "3H"];
+export class WJResponseOverOvercall extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: new KlubIWejscie(),
+    preconditionsPerCall: { ["1H 1S " + kolory2.join(" ")]: [new UnbidSuit(), new NotJumpFromLastContract()] },
+    annotationsPerCall: { X: annotations.NegativeDouble },
+    constraints: {
+      "1H 1S": [points.ge(7), new MinLength(4)],
+      [kolory2.join(" ")]: [points.ge(10), new MinLength(5)],
+      "1N": [pc(7, 10), zatrzymanie],
+      "2N": [pc(11, 12), zatrzymanie],
+      "3N": [points.ge(13), zatrzymanie],
+      X: points.ge(7),
+    },
+    prefer: ["1H", "1S", new Longest(...kolory2), "3N", "2N", "1N", "X"],
+  });
+}
+const skoki = ["2D", "2H", "2S", "3C", "3D", "3H", "3S"];
+export class WJWeakJumpOverOvercall extends Rule {
+  static override dsl = rule({
+    purpose: "PreemptWeak",
+    preconditions: new KlubIWejscie(),
+    preconditionsPerCall: { [skoki.join(" ")]: [new UnbidSuit(), new JumpFromLastContract(1)] },
+    callNames: skoki,
+    sharedConstraints: [points.le(6), new MinLength(6)],
+    prefer: [new Longest(...skoki)],
+  });
+}
+
+/** Otwierający po 1♣, wejściu przeciwnika i pasie partnera (przeciwnik mógł podnieść): odzywka znów u niego. */
+class KlubWejsciePas extends Precondition {
+  fits(history: History, _call: Call): boolean {
+    const c = history.lastContract;
+    return history.me.annotationsForLastCall.includes(annotations.PolishClub) && !!history.partner.lastCall && history.partner.lastCall.isPass()
+      && !!c && c.name !== "1C";
+  }
+}
+const kolOtw = ["1H", "1S", "2C", "2D", "2H", "2S", "3C", "3D"];
+export class WJOpenerReopen extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: new KlubWejsciePas(),
+    preconditionsPerCall: { "1N 2N": new NotJumpFromLastContract(), [kolOtw.join(" ")]: [new UnbidSuit(), new NotJumpFromLastContract()] },
+    constraints: {
+      "1N 2N": [r1819, zatrzymanie],
+      "2C 3C": [pc(15, 17), clubs.ge(5)],
+      "1H 1S 2D 2H 2S 3D": [points.ge(15), new MinLength(5)],
+      X: points.ge(18),
+    },
+    prefer: ["1N", "2N", new Longest(...kolOtw), "X"],
+  });
+}
+
+/** Otwierający 1♣ z 17+ (silniejsza wersja), partner w dalszej licytacji mówi 2BA: dograna. */
+class OtwarlemKlubem extends Precondition {
+  fits(history: History, _call: Call): boolean {
+    return history.me.annotations.includes(annotations.PolishClub) && !!history.me.lastCall && history.me.lastCall.name !== "1C";
+  }
+}
+export class WJStrongClubAfterTwoNotrump extends Rule {
+  static override dsl = rule({
+    purpose: "Answer",
+    preconditions: [new OtwarlemKlubem(), new LastBidWas(positions.Partner, "2N"), new LastBidWas(positions.RHO, "P")],
+    callNames: "3N",
+    sharedConstraints: points.ge(17),
+  });
+}
+
+/** Otwierający po odpowiedzi i wejściu przeciwnika: z 18+, gdy nic innego nie pasuje, kontra. */
+export class WJOpenerDoubleAfterInterference extends OtwierajacyPoKlubie {
+  static override dsl = rule({
+    purpose: "Penalize",
+    preconditions: [new InvertedPrecondition(new LastBidWas(positions.Partner, "P")), new InvertedPrecondition(new LastBidWas(positions.RHO, "P"))],
+    callNames: "X",
+    sharedConstraints: points.ge(18),
+  });
+}
+
 // --- System -------------------------------------------------------------------------------
 
 // Tam, gdzie działa Wspólny Język (odpowiedź na 1♣ i na dwójki, powtórzenie otwierającego po nich, dalsze odzywki
@@ -580,8 +674,15 @@ export class WJResponderAfterFit extends Rule {
 const WJ_OTWARCIA = [annotations.PolishClub, annotations.PrecisionTwoClubs, annotations.Multi, annotations.PolishTwoSuiter, annotations.WJMinors];
 export class WJContext extends Precondition {
   fits(history: History, call: Call): boolean {
-    if (!history.rho.lastCall || !history.rho.lastCall.isPass()) return false;
+    if (!history.rho.lastCall) return false;
     const p = history.partner.annotationsForLastCall, m = history.me.annotationsForLastCall;
+    const partnerMowil0 = history.partner.lastCall !== null && !history.partner.lastCall.isPass();
+    if (!history.rho.lastCall.isPass()) { // przeciwnik wszedł albo skontrował: WJ tylko wokół 1♣
+      if (p.includes(annotations.PolishClub)) return true; // odpowiadam na 1♣
+      if (m.includes(annotations.PolishClub) && partnerMowil0) return true; // powtarzam po odpowiedzi
+      return new KlubWejsciePas().fits(history, call); // wznawiam po pasie partnera
+    }
+    if (new KlubWejsciePas().fits(history, call)) return true;
     if (WJ_OTWARCIA.some(a => p.includes(a)) && (history.me.lastCall === null || history.me.lastCall.isPass())) return true; // odpowiadam na otwarcie
     const partnerMowil = history.partner.lastCall !== null && !history.partner.lastCall.isPass();
     if (WJ_OTWARCIA.some(a => m.includes(a)) && partnerMowil) return true; // powtarzam po odpowiedzi
@@ -642,6 +743,11 @@ export const RULE_CLASSES_WJ: Readonly<Record<string, RuleClass>> = {
   WJOpenerAfterRaise,
   WJResponderAfterFit,
   WJAfterGameTry,
+  WJResponseOverOvercall,
+  WJWeakJumpOverOvercall,
+  WJOpenerReopen,
+  WJOpenerDoubleAfterInterference,
+  WJStrongClubAfterTwoNotrump,
 };
 
 export const WspolnyJezyk = compileSystem(RULE_CLASSES_WJ, { gameForce: true });

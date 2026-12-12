@@ -16,7 +16,7 @@ import { awaryjna } from "../awaryjna.js";
 
 export const SYSTEMY = {
   sayc: { nazwa: "SAYC", pelna: "Standard American Yellow Card", ...sayc },
-  wj: { nazwa: "WJ", pelna: "Wspólny Język 2005 (otwarcia, odpowiedzi i dalsza licytacja po 1♣ i dwójkach, podniesienia 1♦/1♥/1♠; reszta jak SAYC)", ...wj },
+  wj: { nazwa: "WJ", pelna: "Wspólny Język 2005 (otwarcia, odpowiedzi i dalsza licytacja po 1♣ i dwójkach, podniesienia 1♦/1♥/1♠, wejście przeciwnika po 1♣; reszta jak SAYC)", ...wj },
   "2/1": { nazwa: "2/1", pelna: "2/1: dwa na jeden, nowy kolor na poziomie dwóch forsuje do dogranej", ...dwanajeden },
 };
 type Id = keyof typeof SYSTEMY;

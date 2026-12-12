@@ -118,8 +118,8 @@ group(OPENING, "Strong 2♣", "StrongTwoClubs");
 group(OPENING, "Preempts", "PreemptiveOpen");
 // gry-karty: Wspólny Język (z3b/wj.ts)
 group(OPENING, "Wspólny Język", "WJOneClub", "WJOneLevelSuitOpening", "WJNotrumpOpening", "WJTwoClubs", "WJMulti", "WJTwoSuiter", "WJTwoNotrumpMinors", "WJPreemptiveOpen");
-group(RESPONDING, "Wspólny Język", "WJNegativeResponse", "WJOneMajorResponse", "WJNotrumpResponseToClub", "WJTwoMinorResponseToClub", "WJThreeLevelResponseToClub", "WJResponseToTwoClubs", "WJResponseToMulti", "WJResponseToTwoSuiter", "WJResponseToMinors", "WJAfterStrongRelay", "WJRaiseHearts", "WJRaiseSpades", "WJRaiseDiamonds", "WJResponderAfterFit", "WJAfterMultiWeak", "WJAfterGameTry");
-group(OPENER_REBID, "Wspólny Język", "WJRebidAfterNegative", "WJRebidAfterMajor", "WJAnswerTwoClubsRelay", "WJAnswerMulti", "WJAnswerTwoSuiterAsk", "WJMultiRescue", "WJAfterAskAnswer", "WJRebidAfterOneNotrump", "WJRebidAfterTwoNotrump", "WJRebidAfterTwoClubs", "WJRebidAfterTwoDiamonds", "WJRebidAfterThreeLevel", "WJOpenerAfterFit", "WJOpenerAfterRaise");
+group(RESPONDING, "Wspólny Język", "WJNegativeResponse", "WJOneMajorResponse", "WJNotrumpResponseToClub", "WJTwoMinorResponseToClub", "WJThreeLevelResponseToClub", "WJResponseToTwoClubs", "WJResponseToMulti", "WJResponseToTwoSuiter", "WJResponseToMinors", "WJAfterStrongRelay", "WJRaiseHearts", "WJRaiseSpades", "WJRaiseDiamonds", "WJResponderAfterFit", "WJAfterMultiWeak", "WJAfterGameTry", "WJResponseOverOvercall", "WJWeakJumpOverOvercall");
+group(OPENER_REBID, "Wspólny Język", "WJRebidAfterNegative", "WJRebidAfterMajor", "WJAnswerTwoClubsRelay", "WJAnswerMulti", "WJAnswerTwoSuiterAsk", "WJMultiRescue", "WJAfterAskAnswer", "WJRebidAfterOneNotrump", "WJRebidAfterTwoNotrump", "WJRebidAfterTwoClubs", "WJRebidAfterTwoDiamonds", "WJRebidAfterThreeLevel", "WJOpenerAfterFit", "WJOpenerAfterRaise", "WJOpenerReopen", "WJOpenerDoubleAfterInterference", "WJStrongClubAfterTwoNotrump");
 group(RESPONDING, "Raises", "Raise", "Jacoby2N", "RaiseOverTakeoutDouble");
 group(
   RESPONDING,
