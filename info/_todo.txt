@@ -137,9 +137,9 @@ Wspólny kod (karty, ekran, zapis) wydzielić do stolik/wspolne przy drugiej grz
 
  8b. ZROBIONE 2026-12-12 (strona 0,1 MB, licytacja.js ok. 3,9 MB po kompresji, offline zostaje). Brydż: silnik licytacji (Z3, 5 MB jako base64 w HTML) do osobnego pliku binarnego, doładowanie w tle; ok. 4 MB zamiast 5,5, stół od razu. Jeden plik HTML już niepotrzebny (decyzja usera 2026-12-12); offline po pierwszym wejściu musi zostać (sw.js).
 
-9. Porządki w README głównym: Stolik na pierwszym planie (to teraz główna treść, linki głównie do niego), Półbrydż już nie jako główna gra, bez sekcji o przedrostkach.
+9. ZROBIONE 2026-12-12. Porządki w README głównym: Stolik na pierwszym planie (to teraz główna treść, linki głównie do niego), Półbrydż już nie jako główna gra, bez sekcji o przedrostkach.
 
-10. (po 9) Zostało: Kanasta (klasyczna + odchudzona), Duel 52, Mgła, Gridcannon, Lonely Hearts, Gongor Whist, Spades, Turnover Bridge; Peasant's Revolt czeka na zasady od usera.
+10. ZROBIONE 2026-12-12: wszystkie osiem gier w Stoliku (Kanasta w obu wersjach). Było: (po 9) Zostało: Kanasta (klasyczna + odchudzona), Duel 52, Mgła, Gridcannon, Lonely Hearts, Gongor Whist, Spades, Turnover Bridge; Peasant's Revolt czeka na zasady od usera.
 11. PWA: u usera nie działa (instalacja Stolika jako aplikacji) - sprawdzić na jego urządzeniu/przeglądarce; przy okazji offline Brydża po podziale na pliki.
 12. domkniecie kompletnosci gier z koleckcji glownej: jesli cos zostalo nie zrobione (bo bylo przeze mnie odrzucone), jednak dorób, ale na prawach "bez zmóżdżania", na lekko.
 
