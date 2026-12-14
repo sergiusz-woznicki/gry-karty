@@ -13,7 +13,7 @@ function widzi(s, kto, p, k) { kto &= 1;
   if (p === kto || (s.zn && s.zn[kto].includes(k))) return true; if (p < 2) return false;
   const o = s.o.odmiana, poWiscie = s.faza === 'gra' && s.zeszlo.length > 0;
   if (o === 'dwa') return poWiscie || (s.faza !== 'licytacja' && wlasciciel(p) === kto);
-  if (o === 'jeden') return poWiscie || p === s.jawny;
+  if (o === 'jeden') return poWiscie || p === s.jawny || (s.faza === 'gra' && wlasciciel(p) === kto); // swojego zakrytego dziadka widzisz od rozgrywki (wist może wyjść z niego)
   return !zakryta(s, p, k); // pol
 }
 function nowaRozgrywka(s) { s.faza = 'licytacja'; s.lic = nowaLicytacja(); s.tura = s.rozd; s.lewa = []; s.ost = null; s.lewy = s.rece.map(() => 0); s.braki = s.rece.map(() => [0, 0, 0, 0, 0]); s.atu = BA; s.pauza++; }
@@ -113,7 +113,7 @@ const G = {
     'Licytacja jak w półbrydżu: liczba lew 7-13 i miano (♣ ♦ ♥ ♠ BA). Kontrakt K ugrany dokładnie: 2 × K; z nadróbkami K, a obrońca po 2 za każdą; wpadka: obrońca 4 za lewę. Gra do 50.',
     ...(!s ? [] : s.o.odmiana === 'pol' ? ['Dziadek: 6 par (zakryta pod odkrytą) i jedna odkryta. Grasz tylko odkrytymi; zagrana odsłania kartę spod niej. Do koloru dokładasz, jeśli masz go wśród odkrytych.']
       : s.o.odmiana === 'dwa' ? ['Licytujesz tylko z własnej ręki. Po licytacji oglądasz swojego dziadka (N), po wiście oba dziadki leżą odkryte. Grasz z ręki i ze swojego dziadka.']
-      : s.o.odmiana === 'jeden' ? ['Jeden dziadek leży odkryty od początku, drugi zakryty. Po licytacji rozgrywający wybiera, którego bierze za partnera; drugi idzie do przeciwnika. Po wiście oba odkryte.']
+      : s.o.odmiana === 'jeden' ? ['Jeden dziadek leży odkryty od początku, drugi zakryty. Po licytacji rozgrywający wybiera, którego bierze za partnera; drugi idzie do przeciwnika. Swojego dziadka widzisz od początku rozgrywki (wist może wyjść z niego), po wiście oba odkryte dla wszystkich.']
       : s.o.odmiana === 'dob' ? ['Najpierw 13 lew bez obowiązku koloru i bez atu, nieliczonych: wygrany bierze odkryty wierzch talonu, przegrany następną (zakrytą). Potem licytacja i zwykła gra.']
       : ['Na zmianę: wierzch bierzesz (następną odrzucasz, widzisz ją) albo odrzucasz (następną bierzesz w ciemno). Po 13 kart, potem licytacja i gra.']),
   ],

@@ -1,8 +1,18 @@
 // Wszystkie gry w Node: node test/gry.mjs [id...]. Zasady się domykają, karty się nie gubią, bot i ekran nie znają cudzych kart, bot wygrywa z losowym.
-import assert from 'node:assert/strict'; import { readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { los } from '../wspolne/los.js'; import { klucz, kopia, kto, mysl } from '../wspolne/bot.js'; import { domyslne, nowyMecz, obraz, odtworz, przebieg, przedRuchem, wpis, zamknij } from '../wspolne/stol.js'; import { karta } from '../wspolne/karty.js';
+import assert from 'node:assert/strict'; import { readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { los } from '../wspolne/los.js'; import { klucz, kopia, kto, mysl } from '../wspolne/bot.js'; import { domyslne, nowyMecz, obraz, odtworz, podziel, przebieg, przedRuchem, tokeny, wpis, zamknij } from '../wspolne/stol.js'; import { karta } from '../wspolne/karty.js';
 const tylko = process.argv.slice(2), N = +process.env.N || 30, PROB = +process.env.PROB || 60, szczegolowe = new Set(readdirSync('test').filter(x => x.startsWith('gra-')).map(x => x.slice(4, -4)));
 const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => (o.dom !== undefined ? [[o.dom]] : o.lista).map(([v]) => ({ ...x, [o.id]: v }))), [{}]); // opcje z dom (liczby, np. własna armia): tylko domyślna
 const posortuj = t => t.slice().sort((a, b) => a - b), widok = (G, s, m, ja) => { const o = obraz(G, s, m, ja); return JSON.stringify([o.gora, o.gracze, o.srodek, o.reka, o.L, o.d.przyciski.map(r => G.etykieta ? G.etykieta(s, r) : r), o.w.pytanie]); };
+// każdy legalny ruch gracza da się wyklikać tak jak na ekranie: jego znaczniki są na ekranie i aktywne po kolei, a na końcu wybiera się właśnie on
+// (tak wyszedł bug kupna w Zaciągu: rynek miał inne znaczniki niż ruchy, a klikający losowo test w Chrome klikał wtedy „Koniec zakupów”)
+function klikalne(G, s, m, rnd) {
+  if (G.zaznacz || kto(G, s) !== 0) return; const L = G.ruchy(s); if (L.length < 2) return; const o = obraz(G, s, m, 0, {}), html = o.gora + Object.values(o.gracze).join('') + o.srodek + o.reka, jest = new Set([...html.matchAll(/data-t="([^"]+)"/g)].map(x => x[1]));
+  const proba = L.length > 30 ? Array.from({ length: 30 }, () => L[Math.floor(rnd() * L.length)]) : L;
+  for (const r of proba) { const t = tokeny(G, s, r); if (!t) continue; const nazwa = () => `ruch „${String(G.etykieta ? G.etykieta(s, r) : r).replace(/<[^>]*>/g, '')}” (${t.join(' ')})`;
+    const brak = t.filter(x => !jest.has(x)); if (brak.length) assert.fail(`${nazwa()}: na ekranie nie ma ${brak.join(' ')}`);
+    const z = []; for (const x of t) { const d = podziel(G, s, L, z); if (!d.mozna.has(x) && !z.includes(x)) assert.fail(`${nazwa()}: po ${z.join(' ') || 'niczym'} nie da się kliknąć ${x}`); z.push(x); }
+    const d = podziel(G, s, L, z); if (!d.gotowy || klucz(d.gotowy.r) !== klucz(r)) assert.fail(`${nazwa()}: po kliknięciu wszystkich wybiera się ${d.gotowy ? `inny ruch (${klucz(d.gotowy.r)})` : 'nic'}`); }
+}
 // tekst ekranu gracza 0 i wszystkie karty jako tekst (dziennik bota nie może wymienić karty, której gracz nie widzi)
 const tekstH = h => String(h).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '), ekranTekst = (G, s, m) => { const o = obraz(G, s, m, 0); return tekstH(o.gora + Object.values(o.gracze).join(' ') + o.srodek + o.reka); };
 const WSZYSTKIE = []; for (let c = 0; c < 4; c++) for (let r = 1; r <= 14; r++) WSZYSTKIE.push([c * 16 + r, tekstH(karta(c * 16 + r)).trim()]);
@@ -19,6 +29,7 @@ for (const g of SPIS.flatMap(x => x.gry)) {
           const d = G.losuj(s, p, rnd); const a1 = widok(G, d, m, p), a2 = widok(G, s, m, p); if (a1 !== a2) { let q = 0; while (a1[q] === a2[q]) q++; assert.fail(`widok gracza ${p} zdradza albo gubi informację: ...${a2.slice(q - 120, q + 80)}... zamiast ...${a1.slice(q - 20, q + 80)}`); } if (G.talia) assert.deepEqual(posortuj(G.karty(d)), posortuj(typeof G.talia === 'function' ? G.talia(s) : G.talia), 'losuj gubi karty'); proby++; if (JSON.stringify(d) !== JSON.stringify(s)) inne++;
           if (p === 0 && Array.isArray(s.rece)) { const tx = przebieg(G, m, z, ruchy, 0).split('\n').filter(x => x.startsWith('Lewa')).join('\n'), tk = k => karta(k).replace(/<[^>]*>/g, ''); for (let q = 1; q < s.rece.length; q++) for (const k of Array.isArray(s.rece[q]) ? s.rece[q] : []) if (typeof k === 'number' && tk(k) !== '★' && !(Array.isArray(d.rece[q]) && d.rece[q].includes(k)) && tx.includes(' ' + tk(k))) assert.fail(`przebieg zdradza ukrytą kartę ${tk(k)} gracza ${q}:\n${tx}`); }
         }
+        if (n % 4 === 0) klikalne(G, s, m, rnd);
         const r = i % 2 && G.szybki ? (a ?? G.szybki(s, L, rnd)) : L[Math.floor(rnd() * L.length)]; assert.ok(L.some(x => klucz(x) === klucz(r)), 'szybki: ruch spoza listy'); if (G.opis) assert.ok(typeof (G.opis(s, r) ?? '') === 'string');
         const bota = kto(G, s) !== 0 && n % 3 === 0 && typeof r !== 'string' && !(G.jawny && G.jawny(s, r, s.tura)), ekranPrzed = bota ? ekranTekst(G, s, m) : '', pre = bota ? przedRuchem(G, s, r) : null, op = bota && G.opis ? G.opis(s, r) : '', przedOst = s.ost, kt = s.tura;
         G.graj(s, r); ruchy.push(r); n++; assert.ok(n < 5000, 'rozdanie się nie kończy');
