@@ -139,3 +139,8 @@ header button[data-a=wyjasnij] { padding: 0 calc(10px * var(--u)); font-weight: 
 /* Lonely Hearts: piramida, każda karta zakrywa dwie z rzędu dalej */
 .pir { display: grid; grid-template-columns: repeat(14, calc(21px * var(--u))); justify-content: center; grid-auto-rows: calc(26px * var(--u)); margin: calc(2px * var(--u)) auto calc(8px * var(--u)); } .pir span { display: grid; place-content: center; border-radius: 5px; font-weight: 700; font-size: calc(17px * var(--u)); height: calc(28px * var(--u)); box-sizing: border-box; }
 .pir .tyl { border: 1px dashed var(--linia); background: var(--tlo); } .pir .jawna { border: 1.5px solid var(--tusz); background: var(--tlo); }
+
+/* znaczniki gry (strona główna i Menu gry): tagi mechanik, moja ocena */
+.tag { border: 1px solid var(--linia); border-radius: 4px; padding: 0 3px; font-size: 13px; white-space: nowrap; }
+.oc { display: inline-flex; white-space: nowrap; vertical-align: middle; } .oc button { min-width: 22px; min-height: 26px; padding: 0; border: 0; background: none; font-size: 16px; line-height: 1.2; color: var(--tusz); } .dane .oc { display: flex; }
+.znaczniki { font-size: 16px; line-height: 1.6; } .znaczniki .cz { font-size: 20px; } .znaczniki .oc { margin-left: 6px; }

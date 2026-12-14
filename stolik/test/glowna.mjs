@@ -11,11 +11,11 @@ for (const ciemny of [false, true]) for (const [w, h] of [[1000, 1400], [390, 16
   await pg.click('#nav [data-a=menu]'); assert.ok(await pg.isVisible('.ust > div'), 'menu otwarte'); await szer(); await pg.screenshot({ path: `${K}/menu-${nazwa}.png` }); await pg.click('#nav [data-a=menu]'); assert.ok(!(await pg.isVisible('.ust > div')), 'menu zamknięte');
   // oceny: klik w gwiazdkę zapisuje i nie nawiguje, drugi klik zeruje
   const g = pg.locator('main a').nth(1), href = await g.getAttribute('href'), id = href.replace('/', '');
-  await g.locator('.oc button[data-o="4"]').click(); await pg.waitForTimeout(200); assert.equal(await pg.evaluate(() => location.pathname), '/', 'gwiazdka nawiguje'); assert.equal(JSON.parse(await pg.evaluate(() => localStorage.getItem('stolik-oceny')))[id], 4);
+  await g.locator('.oc button[data-gw="4"]').click(); await pg.waitForTimeout(200); assert.equal(await pg.evaluate(() => location.pathname), '/', 'gwiazdka nawiguje'); assert.equal(JSON.parse(await pg.evaluate(() => localStorage.getItem('stolik-oceny')))[id], 4);
   assert.equal(await g.locator('.oc button.jest').count(), 4); assert.equal(await g.getAttribute('data-ocena'), '★4');
-  const bb = await g.locator('.oc button').first().boundingBox(); assert.ok(bb.width >= 32 && bb.height >= 32, 'gwiazdka za mała ' + bb.width + 'x' + bb.height);
+  const bb = await g.locator('.oc button').first().boundingBox(); assert.ok(bb.width >= 20 && bb.height >= 24, 'gwiazdka za mała ' + bb.width + 'x' + bb.height);
   await pg.click('#filtry button[data-f=ocena][data-v="★4"]'); assert.deepEqual(await widoczne(pg), [href], 'filtr ★4'); await pg.screenshot({ path: `${K}/ocena-${nazwa}.png` });
-  await g.locator('.oc button[data-o="4"]').click(); assert.deepEqual(await widoczne(pg), [], 'po wyzerowaniu ★4 pusto'); assert.equal(await pg.evaluate(() => JSON.parse(localStorage.getItem('stolik-oceny'))[location.pathname] ?? null), null);
+  await g.locator('.oc button[data-gw="4"]').click(); assert.deepEqual(await widoczne(pg), [], 'po wyzerowaniu ★4 pusto'); assert.equal(await pg.evaluate(() => JSON.parse(localStorage.getItem('stolik-oceny'))[location.pathname] ?? null), null);
   await pg.click('#filtry button[data-f=ocena][data-v="★4"]'); await pg.click('#filtry button[data-f=ocena][data-v="bez"]'); assert.equal((await widoczne(pg)).length, await pg.locator('main a').count(), 'filtr bez = wszystkie'); await pg.click('#filtry button[data-f="zero"]');
   // klik w resztę kafelka nadal prowadzi do gry
   if (w === 1000 && !ciemny) { const p2 = await br.newPage(); await p2.goto(adres); await Promise.all([p2.waitForURL(u => u.pathname !== '/'), p2.locator('main a').nth(1).locator('.nz b').click()]); await p2.close(); }

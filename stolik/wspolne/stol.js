@@ -22,7 +22,7 @@
 //   jawny(s, r, p) -> czy cudzy ruch wolno opisać etykietą (domyślnie: tekst tak, karta i obiekt, gdy ich karty widać na ekranie; naraz: nigdy)
 // Dziennik: każdy ruch bota (opis, etykieta albo „ruch zakryty”) i „lewę bierze”, do twojego następnego ruchu. Gdy s.pauza wzrosła od twojego ruchu,
 // stół staje (Dalej / Cofnij), także gdy teraz twoja kolej: nic, co zrobił bot, nie znika bez obejrzenia.
-import { $, bezInternetu, dopasuj, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, zamknijOkno, zmienMotyw } from './ekran.js';
+import { $, bezInternetu, dopasuj, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, zamknijOkno, zmienMotyw, znaczniki } from './ekran.js';
 import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
 
 export const MIEJSCA = { 1: [], 2: ['N'], 3: ['W', 'E'], 4: ['W', 'N', 'E'], 5: ['W', 'N', 'N2', 'E'] };
@@ -182,7 +182,7 @@ export function stolik(G) {
 
   const wartosci = () => (G.opcje || []).map(o => { const x = o.lista.find(y => String(y[0]) === String(T.o[o.id])); return x ? x[1] : ''; }).filter(Boolean).join(', ');
   const okna = {
-    menu() { okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci() ? `<br>Teraz: ${wartosci()}.` : ''}</p><div class="rzad lewo">${trwa() ? prz('zamknij', 'Wznów aktualną grę', 1) : ''}${prz('nowa', 'Nowa gra')}</div><div class="rzad lewo">${prz('przebieg', 'Przebieg rozdania')}${prz('zapis', 'Zapis gry')}${prz('wyniki', 'Wyniki')}${prz('zasady', 'Zasady')}</div>${prefHTML()}<label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label><p><small>Wersja ${window.WERSJA}.</small></p>`); },
+    menu() { okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci() ? `<br>Teraz: ${wartosci()}.` : ''}</p>${znaczniki()}<div class="rzad lewo">${trwa() ? prz('zamknij', 'Wznów aktualną grę', 1) : ''}${prz('nowa', 'Nowa gra')}</div><div class="rzad lewo">${prz('przebieg', 'Przebieg rozdania')}${prz('zapis', 'Zapis gry')}${prz('wyniki', 'Wyniki')}${prz('zasady', 'Zasady')}</div>${prefHTML()}<label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label><p><small>Wersja ${window.WERSJA}.</small></p>`); },
     nowa() { okno('nowa', `<h2>${G.nazwa}: nowa gra</h2>${trwa() ? '<p>Trwająca gra przepadnie.</p>' : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(T.o[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Graj', 1)}</div>`); },
     zapis() { const m = mecz(), N = nazwy(G, m); okno('zapis', `<h2>Zapis</h2>${G.zapisHTML ? G.zapisHTML(m) : `<table><tr><th></th>${N.map(x => `<th>${x}</th>`).join('')}</tr>${m.historia.map((p, i) => `<tr><td>${i + 1}.</td>${p.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}<tr><th>razem</th>${m.punkty.map(x => `<th>${x}</th>`).join('')}</tr></table>`}`); },
     // przebieg bieżącego rozdania: ten sam tekst, który idzie do Claude'a i Gemini (w trakcie cudze ruchy tylko jawne)

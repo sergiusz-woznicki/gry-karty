@@ -50,3 +50,15 @@ export const pilnujRozmiaru = () => addEventListener('resize', () => ostatnio !=
 
 // bez internetu (tylko pod adresem stolika; plik z dysku i tak działa)
 export const bezInternetu = (id, pliki = []) => { if (location.protocol !== 'file:' && location.pathname.includes(`/${id}/`) && navigator.serviceWorker) navigator.serviceWorker.register('../sw.js').then(() => navigator.serviceWorker.ready).then(r => [location.href, ...pliki.map(p => new URL(p, location.href).href)].forEach(u => r.active.postMessage(u.split(/[?#]/)[0]))).catch(() => {}); };
+
+// moja ocena gry: 1-5 gwiazdek (brak = 0), tylko w tej przeglądarce; wspólna dla strony głównej i Menu gry
+export const oceny = () => { try { return JSON.parse(localStorage.getItem('stolik-oceny')) || {}; } catch { return {}; } };
+export const gwiazdki = id => { const o = oceny()[id] || 0; return `<span class="oc" role="group" aria-label="Moja ocena" data-gra="${id}">${[1, 2, 3, 4, 5].map(n => `<button class="${o >= n ? 'jest' : ''}" data-gw="${n}" aria-label="Ocena ${n}">${o >= n ? '★' : '☆'}</button>`).join('')}</span>`; };
+if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  const b = e.target.closest('.oc [data-gw]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const s = b.closest('.oc'), id = s.dataset.gra, n = +b.dataset.gw, O = oceny(); if (O[id] === n) delete O[id]; else O[id] = n;
+  try { localStorage.setItem('stolik-oceny', JSON.stringify(O)); } catch { /* bez pamięci */ }
+  s.outerHTML = gwiazdki(id); document.dispatchEvent(new CustomEvent('ocena', { detail: id }));
+}, true);
+// znaczniki gry w Menu (z window.DANE, które wstawia build): czas, osoby, tryby, mechaniki, moja ocena
+export const znaczniki = (D = window.DANE) => !D || !D.id ? '' : `<p class="znaczniki">${D.czas ? `<span class="cz" title="czas: ◔ do 15 min, ◑ 15-40, ● dłużej">${D.czas}</span> ${esc(D.os)} os · <b title="K kompetytywnie, S solo, C kooperacyjnie">${esc(D.tryby)}</b> ${D.mech.map(([k, o]) => `<span class="tag" title="${esc(o)}">${k}</span>`).join(' ')} ` : ''}${gwiazdki(D.id)}</p>`;
