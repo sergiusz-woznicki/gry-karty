@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 // node build.mjs        -> dist/index.html + dist/licytacja.js (wątek licytacji z Z3) + dist/gra.js (wątek rozgrywki); stronę i oba pliki kopiuje się razem
 // node build.mjs test   -> test/licytacja.mjs (systemy licytacyjne dla Node)
 import { build } from 'esbuild'; import { gzipSync } from 'node:zlib'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ if (process.argv[2] === 'test') {
   const tutor = sekcje(skill('SKILL.md'), ['Zasady', 'Styl', 'Opis rozdania', 'Inny system niż w aplikacji']) + '\n\n' + skill('zasady.md').slice(skill('zasady.md').indexOf('## ')).trim();
   if (tutor.length < 3000) throw new Error('skill brydz-tutor: brak sekcji dla Gemini');
   const [lic, gra, app] = await Promise.all([txt('src/watek-licytacja.js', watek), txt('src/watek-gra.js', watek), txt('src/app.js', { define: { __TUTOR: JSON.stringify(tutor) } })]);
-  const wersja = new Date().toLocaleString('sv').slice(0, 16);
+  const wersja = new Date().toLocaleString('sv').slice(0, 16) + (() => { try { return ` (${execSync('git rev-parse --short HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()})`; } catch { return ''; } })();
   const licencje = readFileSync('vendor/README.txt', 'utf8') + '\n' + readFileSync('vendor/yarborough/THIRD_PARTY_NOTICES.md', 'utf8');
   const bez = s => s.replaceAll('</script', '<\\/script');
   const html = readFileSync('src/index.html', 'utf8')

@@ -1,6 +1,7 @@
+import { execSync } from 'node:child_process';
 // node build.mjs [id...]  -> dist/<id>/index.html (każda gra jeden plik), dist/index.html (spis), dist/sw.js
 import { build } from 'esbuild'; import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'; import { SPIS } from './gry/spis.js';
-const tylko = process.argv.slice(2), wersja = new Date().toLocaleString('sv').slice(0, 16), bez = s => s.replaceAll('</script', '<\\/script'), styl = readFileSync('wspolne/styl.css', 'utf8'), wzor = readFileSync('wspolne/gra.html', 'utf8'); let lista = '';
+const tylko = process.argv.slice(2), wersja = new Date().toLocaleString('sv').slice(0, 16) + (() => { try { return ` (${execSync('git rev-parse --short HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()})`; } catch { return ''; } })(), bez = s => s.replaceAll('</script', '<\\/script'), styl = readFileSync('wspolne/styl.css', 'utf8'), wzor = readFileSync('wspolne/gra.html', 'utf8'); let lista = '';
 // spis z info/_spis.txt: rodziny (B..N) i dane gier (osoby, czas, tryby, mechaniki, miary); Brydż (pierwsza grupa w gry/spis.js) zostaje na górze
 const SEK = [], WPISY = []; { let sek = null; for (const w of readFileSync('../info/_spis.txt', 'utf8').split(/\r?\n/)) { let m = w.match(/^([B-N])\. (.+?)(?: \((.+)\))?$/); if (m) { sek = { lit: m[1], nazwa: m[2][0] + m[2].slice(1).toLowerCase(), opis: m[3] || '' }; SEK.push(sek); continue; } m = w.match(/^\s*\* (.+?) \[([^\]]+)\]: (.+)$/); if (m && sek) WPISY.push({ nazwa: m[1], plik: m[2], sek: sek.lit, dane: m[3] }); } }
 // objaśnienia skrótów mechanik z linii „ * Mechaniki:” (skrót = 2-3 wielkie litery; przecinki bywają w objaśnieniach)
