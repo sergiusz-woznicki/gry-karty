@@ -7,11 +7,14 @@ main a { display: grid; grid-template-columns: 1fr 270px; gap: 4px 16px; align-i
 main a .dane { font-size: 16px; line-height: 1.5; } .dane b { font-size: 16px; } .dane .cz { font-size: 20px; } .tag { border: 1px solid var(--linia); border-radius: 4px; padding: 0 3px; font-size: 13px; white-space: nowrap; } .mi { white-space: nowrap; }
 @media (max-width: 620px) { main a { grid-template-columns: 1fr; } }
 #filtry { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 6px 0 4px; font-size: 16px; } #filtry span { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; } #filtry button { min-height: 34px; padding: 2px 9px; font-size: 16px; } #filtry button.wl { background: var(--tusz); color: var(--tlo); } #filtry .tag { font-size: 14px; } #legenda { font-size: 14px; color: var(--slaby); }
-#nav { gap: 10px; align-items: flex-start; } .ust summary { cursor: pointer; border: 1.5px solid var(--tusz); border-radius: 6px; padding: 6px 10px; list-style: none; } .ust > div { position: absolute; right: 0; z-index: 2; background: var(--tlo); border: 1.5px solid var(--tusz); border-radius: 8px; padding: 4px 12px; width: min(420px, 100%); box-sizing: border-box; font-size: 16px; } .ust label { display: block; margin: 8px 0; } .ust select { font: inherit; min-height: 40px; max-width: 100%; color: inherit; background: var(--tlo); border: 1.5px solid var(--tusz); border-radius: 6px; }
+#nav { gap: 6px; align-items: flex-start; } .ust > div { position: absolute; right: 0; top: calc(100% + 2px); z-index: 2; background: var(--tlo); border: 1.5px solid var(--tusz); border-radius: 8px; padding: 4px 12px; width: min(420px, 100%); box-sizing: border-box; font-size: 16px; } .ust h3 { margin: 8px 0 0; font-size: 18px; } .ust label { display: block; margin: 8px 0; } .ust select { font: inherit; min-height: 40px; max-width: 100%; color: inherit; background: var(--tlo); border: 1.5px solid var(--tusz); border-radius: 6px; }
+#legmech { margin: 2px 0; font-size: 15px; } main a .nz { min-width: 0; } .oc { display: flex; gap: 2px; margin-top: 2px; } .oc button { min-width: 34px; min-height: 34px; padding: 0; font-size: 22px; line-height: 1; border-color: var(--linia); } .oc button.jest { border-color: var(--tusz); } #okno td:first-child { white-space: nowrap; vertical-align: top; }
 </style><script>try { if (localStorage.getItem('stolik-motyw') === 'ciemny') document.documentElement.classList.add('ciemny'); if (localStorage.getItem('stolik-talia') === '2') document.documentElement.classList.add('talia2'); } catch {}</script></head>
 <body><header id="gora"><h1>Stolik</h1><span class="nav" id="nav"></span></header><p>Gry karciane solo: brakujących graczy zastępują boty.</p>
-<div id="filtry"></div><p id="legenda">◔ do 15 min, ◑ 15-40, ● dłużej · K kompetytywnie, S solo, C koop (* tryb dopisany) · miary: los · zasady · strategia, miód</p>
+<div id="filtry"></div><p id="legmech" hidden></p><p id="legenda">◔ do 15 min, ◑ 15-40, ● dłużej · skróty i miary: przycisk „?” · ★ moja ocena (tylko w tej przeglądarce)</p>
 <main><!--GRY--></main>
 <p><small>Wersja /*WERSJA*/. Wyniki i ustawienia zostają w tej przeglądarce.</small></p>
+<div id="okno" hidden></div>
+<script id="mech" type="application/json">/*MECH*/</script>
 <script>/*APP*/</script>
 </body></html>

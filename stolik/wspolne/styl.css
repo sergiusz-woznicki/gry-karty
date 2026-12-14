@@ -1,7 +1,7 @@
 /* Rozmiary stołu liczone z --u: app.js (dopasuj) zmniejsza je, aż całość zmieści się bez przewijania. Okna (#okno) mają stały rozmiar i się przewijają.
    Kolory kart: tło, nie tylko litera. Kolorowy e-ink i przeglądarki przyciemniające tekst gubią kolor cienkich znaków. */
 * { box-sizing: border-box; }
-:root { --u: 1; color-scheme: light; --tlo: #fff; --tusz: #000; --slaby: #777; --linia: #aaa; --c0: #005c22; --t0: #9adca8; --c1: #6b5000; --t1: #fff1a8; --c2: #8a0000; --t2: #ff9c9c; --c3: #0a2f8a; --t3: var(--tlo); }
+:root { --u: 1; color-scheme: light; --tlo: #fff; --tusz: #000; --slaby: #777; --linia: #aaa; --c0: #005c22; --t0: #9adca8; --c1: #6b5000; --t1: #fff1a8; --c2: #8a0000; --t2: #ff9c9c; --c3: #0a2f8a; --t3: #b4c8ff; }
 :root.ciemny { color-scheme: dark; --tlo: #121212; --tusz: #ececec; --slaby: #8c8c8c; --linia: #5c5c5c; --c0: #9af2b0; --t0: #0d4b23; --c1: #ffe066; --t1: #4a3c00; --c2: #ffb3b3; --t2: #701717; --c3: #b4ccff; --t3: var(--tlo); }
 html { background: var(--tlo); }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -12,7 +12,7 @@ button.glowny { background: var(--tusz); color: var(--tlo); }
 .k0 { color: var(--c0); background-color: var(--t0); } .k1 { color: var(--c1); background-color: var(--t1); } .k2 { color: var(--c2); background-color: var(--t2); } .k3 { color: var(--c3); background-color: var(--t3); }
 /* talia dwukolorowa (preferencja albo gra, w której liczy się tylko czarne / czerwone) */
 .talia2 :is(.k0, .k3) { color: var(--tusz); background-color: var(--tlo); } .talia2 :is(.k1, .k2) { color: var(--c2); background-color: var(--t2); }
-span.k0, span.k1, span.k2, b.k0, b.k1, b.k2 { border-radius: 4px; padding: 0 .12em; }
+span.k0, span.k1, span.k2, span.k3, b.k0, b.k1, b.k2, b.k3 { border-radius: 4px; padding: 0 .12em; }
 header { display: flex; flex-wrap: wrap; gap: 0 calc(14px * var(--u)); align-items: center; border-bottom: 1.5px solid var(--tusz); padding-bottom: calc(3px * var(--u)); }
 header .nav { margin-left: auto; display: flex; gap: calc(6px * var(--u)); } header :is(.menu, .motyw) { min-height: calc(36px * var(--u)); } header .wroc { text-decoration: none; padding: calc(5px * var(--u)) calc(8px * var(--u)) calc(5px * var(--u)) 0; white-space: nowrap; }
 #stol { display: grid; grid-template-columns: minmax(calc(96px * var(--u)), 1fr) minmax(0, 2.4fr) minmax(calc(96px * var(--u)), 1fr); grid-template-areas: "N N N" "W C E" "S S S"; gap: calc(5px * var(--u)); margin-top: calc(4px * var(--u)); }

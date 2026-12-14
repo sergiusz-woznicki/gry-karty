@@ -1,9 +1,9 @@
 // Zaciag (deck-builder, 2 os, dwie talie). node zaciag.js N strat1 strat2 [opcje]   strat = priorytety kolorow c d h s, np. 2315; r losowe zakupy
-// opcje: life 25, hand 5, ord 1 (rynek: najpierw 3-6), pal 1 (ile palisad), combo 1, fig 6, plus 1, mk 5, trash 1, hm 25, start 2, coop 0
+// opcje: sum 0 (sila koloru = suma liczb, figura = sum; odrzucone 2026-12: przewaga samego ataku), life 25, hand 5, ord 1 (rynek: najpierw 3-6), pal 1 (ile palisad), combo 1, fig 6, plus 1, mk 5, trash 1, hm 25, start 2, coop 0
 const E = require('./engine.js'); const { S, R } = E; // kolory 0 c palisada 1 d zloto 2 h leczenie 3 s obrazenia
 const DEF = { life: 25, hand: 5, ord: 1, pal: 1, combo: 1, fig: 6, plus: 1, mk: 5, trash: 1, first: 1, dbl: 1, one: 1, crum: 1, hm: 99, endm: 1 };
 const cost = (c, o) => R(c) > 10 ? o.fig : R(c);
-function power(cards, o) { const P = [0, 0, 0, 0]; for (let s = 0; s < 4; s++) { const n = cards.filter(c => S(c) === s && R(c) <= 10).map(R), f = cards.filter(c => S(c) === s && R(c) > 10).length; if (!n.length && !f) continue; let v = n.length ? Math.max(...n) + (n.length - 1) * o.plus : 0; if (f) v = n.length ? (o.dbl ? v * 2 : v + 4) : 1; P[s] = v; } return P; }
+function power(cards, o) { const P = [0, 0, 0, 0]; for (let s = 0; s < 4; s++) { const n = cards.filter(c => S(c) === s && R(c) <= 10).map(R), f = cards.filter(c => S(c) === s && R(c) > 10).length; if (!n.length && !f) continue; if (o.sum) { P[s] = n.reduce((a, x) => a + x, 0) + f * o.sum; continue; } let v = n.length ? Math.max(...n) + (n.length - 1) * o.plus : 0; if (f) v = n.length ? (o.dbl ? v * 2 : v + 4) : 1; P[s] = v; } return P; }
 function game(strs, o, st) {
   const mk = []; for (let k = 0; k < 2; k++) for (let s = 0; s < 4; s++) for (let r = 3; r <= 13; r++) mk.push(s * 16 + r); let deck; if (o.ord) { const a = E.shuffle(mk.filter(c => R(c) <= 6)), b = E.shuffle(mk.filter(c => R(c) > 6)); deck = b.concat(a); } else deck = E.shuffle(mk);
   const row = []; const fill = () => { while (row.length < o.mk && deck.length) row.push(deck.pop()); }; fill();

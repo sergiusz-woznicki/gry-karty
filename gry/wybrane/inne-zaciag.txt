@@ -19,7 +19,7 @@ Tura
     ♦ złoto: tyle możesz wydać na rynku, na dowolnie wiele kart. Karta kosztuje swoją liczbę, figura 6.
     ♠ obrażenia.
     ♥ leczenie, do początkowego życia.
-    ♣ palisada: nie sumuje się, najwyższa liczba zostaje przed tobą (3 lub więcej, jedna naraz; gdy masz wyższą, stara na zużyte).
+    ♣ palisada działa inaczej niż reszta: siła koloru się nie liczy, tylko jedna karta. Twoja najwyższa ♣ z liczbą od 3 wzwyż (nie A, nie 2) zostaje przed tobą jako palisada, zamiast iść na zużyte. Palisadę masz najwyżej jedną: nowa wchodzi tylko, gdy jest wyższa od obecnej, a stara idzie wtedy na zużyte. Palisada leży między turami, aż ktoś cię zaatakuje (niżej).
  3. Każdy kolor poza ♦ możesz w tej turze zamiast jego działania zamienić w złoto: wtedy każda jego karta to 1 złoto (figura też). Cały kolor naraz: albo działa, albo jest złotem. Przydaje się, gdy np. nie masz czego leczyć albo atak nie przebije palisady.
  4. Po turze wolno jedną zagraną kartę (już użytą) wyrzucić na zawsze z gry, zamiast na zużyte. Reszta i kupione na zużyte. Zużyte tasujesz, gdy talia pusta.
 

@@ -19,6 +19,9 @@
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
 //   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
 //   etykieta(s, r), tokeny(s, r) -> ['k37', ...], kolumny(s), opis(s, r) -> tekst do dziennika, zapisHTML(m)
+//   jawny(s, r, p) -> czy cudzy ruch wolno opisać etykietą (domyślnie: tekst tak, karta i obiekt, gdy ich karty widać na ekranie; naraz: nigdy)
+// Dziennik: każdy ruch bota (opis, etykieta albo „ruch zakryty”) i „lewę bierze”, do twojego następnego ruchu. Gdy s.pauza wzrosła od twojego ruchu,
+// stół staje (Dalej / Cofnij), także gdy teraz twoja kolej: nic, co zrobił bot, nie znika bez obejrzenia.
 import { $, bezInternetu, dopasuj, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, zamknijOkno, zmienMotyw } from './ekran.js';
 import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
 
@@ -63,12 +66,12 @@ export function przebieg(G, m, ziarno, ruchy, ja = 0) {
   const f = odtworz(G, m, ziarno, ruchy), kon = !!f.koniec, s = G.rozdaj(m, los(ziarno)), karty = x => Array.isArray(x) && x.length && x.every(k => typeof k === 'number'), start = Array.isArray(s.rece) ? s.rece.map(x => karty(x) ? x.slice() : null) : [], N = nazwy(G, m), imie = p => N[p] || (s.dz ? 'dziadek' : 'gracz ' + p), w = []; let nr = 0, zakryte = 0;
   const domknij = () => { if (zakryte) w.push(`(${zakryte === 1 ? 'ruch niejawny' : zakryte + ' ruchy niejawne'})`); zakryte = 0; };
   for (const r of ruchy) {
-    const p = s.tura, moj = (G.steruje ? G.steruje(s, p) : p) === ja, przed = s.ost, o = G.opis ? G.opis(s, r) : '', e = typeof r === 'number' ? C.karta(r) : etykieta(G, s, r);
+    const p = s.tura, moj = (G.steruje ? G.steruje(s, p) : p) === ja, przed = s.ost, naraz = !!(G.naraz && G.naraz(s)), o = G.opis && (kon || moj || !naraz) ? G.opis(s, r) : '', e = typeof r === 'number' ? C.karta(r) : etykieta(G, s, r);
     G.graj(s, r);
     const ma = l => Array.isArray(l) && l.some(x => x && x.k === r), lewa = typeof r !== 'number' ? '' : s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa) ? 'koniec' : ma(s.lewa) ? 'w' : ''; // rdzeń gier lewowych (lewy.js)
     if (lewa === 'koniec') { domknij(); w.push(`Lewa ${++nr}: ${s.ost.lewa.map(x => `${imie(x.p)} ${tekstHTML(C.karta(x.k))}`).join(', ')}; bierze ${imie(s.ost.bierze)}`); continue; }
     if (lewa === 'w') continue;
-    if (kon || moj || o || (G.jawny && G.jawny(s, r, p))) { domknij(); w.push(`${imie(p)}: ${tekstHTML(o || e)}`); } else zakryte++;
+    if (kon || moj || o || (!naraz && G.jawny && G.jawny(s, r, p))) { domknij(); w.push(`${imie(p)}: ${tekstHTML(o || e)}`); } else zakryte++;
   }
   domknij();
   if (kon && s.lewa && s.lewa.length) w.push(`Niepełna lewa: ${s.lewa.map(x => `${imie(x.p)} ${tekstHTML(C.karta(x.k))}`).join(', ')}`);
@@ -77,6 +80,24 @@ export function przebieg(G, m, ziarno, ruchy, ja = 0) {
   if (kon) { const o = G.wynik(f).opis; if (o) w.push(`Wynik: ${tekstHTML(String(o).replace(/<br>/g, '; '))}`); }
   return `${rece}Przebieg rozdania${kon ? '' : ' dotąd (cudze ruchy tylko jawne)'}:\n${w.join('\n')}`;
 }
+// wpis do dziennika po ruchu r gracza p (s już po ruchu): karta w lewie, koniec lewy, opis gry; ruch bota opisany etykietą tylko wtedy,
+// gdy nie zdradza kart: tekst (przycisk) albo karty z ruchu widać teraz na ekranie gracza ja; inaczej „ruch zakryty”. '@' na początku = imię gracza.
+// pre: etykieta i znaczniki ruchu policzone przed ruchem (przedRuchem), bo po nim faza gry może być inna
+export const przedRuchem = (G, s, r) => { const naraz = !!(G.naraz && G.naraz(s)); try { return { e: typeof r === 'number' ? C.karta(r) : etykieta(G, s, r), t: tokeny(G, s, r) || [], naraz }; } catch { return { e: 'ruch', t: [], naraz }; } };
+export function wpis(G, s, m, r, p, przed, o, moj, pre, ja = 0) {
+  const N = nazwy(G, m), ma = l => Array.isArray(l) && l.some(x => x && x.k === r), w = [];
+  if (typeof r === 'number' && s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa)) { if (!moj) w.push('@' + C.karta(r)); w.push(`lewę bierze ${N[s.ost.bierze] || 'gracz ' + s.ost.bierze}`); return w; }
+  if (typeof r === 'number' && ma(s.lewa)) return moj ? null : ['@' + C.karta(r)];
+  if (moj) return o ? ['@' + o] : null;
+  if (pre.naraz) return ['@wybiera w ciemno']; // ruchy jednoczesne (GOPS, Łańcuch): wybór widać dopiero po odkryciu
+  if (o) return ['@' + o];
+  if (G.jawny) return ['@' + (G.jawny(s, r, p) ? pre.e : 'ruch zakryty')]; if (typeof r === 'string') return ['@' + pre.e];
+  const karty = pre.t.filter(x => /^k\d+$/.test(x)).map(x => +x.slice(1)); if (!karty.length) return ['@' + pre.e];
+  let ekran = ''; try { const b = obraz(G, s, m, ja); ekran = tekstHTML(Object.values(b.gracze).join(' ') + ' ' + b.srodek); } catch { /* bez ekranu: zakryty */ }
+  return ['@' + (karty.every(k => ekran.includes(tekstHTML(C.karta(k)))) ? pre.e : 'ruch zakryty')];
+}
+// zasady dla gracza: bez „Skąd te liczby” (symulator) i punktów „Poprawione…”, które nic nie mówią o tym, jak grać
+export const dlaGracza = z => { const w = [], L = String(z).split(/\r?\n/); let pomin = false; for (const l of L) { if (/^Skąd te liczby|^Symulacja|^Sprawdzone/.test(l)) { pomin = true; continue; } if (pomin && /^\S/.test(l)) pomin = false; if (!pomin && !/^\s*\* Poprawione/.test(l)) w.push(l); } return w.join('\n').replace(/\n{3,}/g, '\n\n').trim(); };
 export function obraz(G, s, m, ja, st = {}) {
   const kon = s.koniec, gram = !kon && !st.mysli && kto(G, s) === ja, L = gram ? G.ruchy(s) : [], d = podziel(G, s, L, st.zazn || []), U = { ...pomoce({ ...d, zazn: st.zazn || [], podp: st.podp, gram }), gram, zazn: st.zazn || [] }, w = G.widok(s, ja, U, m), N = nazwy(G, m);
   const M = G.miejsca ? G.miejsca(m) : MIEJSCA[m.n], gracze = {}; for (let i = 1; i < m.n; i++) { const p = (ja + i) % m.n, x = (w.gracze && w.gracze[p]) || {}; gracze[M[i - 1]] = `<div class="kto${!kon && s.tura === p ? ' tura' : ''}">${x.nazwa || (ja ? 'gracz ' + p : N[p])}${x.rola ? ' · ' + x.rola : ''}</div>${x.info ? `<div class="opis">${x.info}</div>` : ''}${x.karty || ''}`; }
@@ -100,6 +121,7 @@ export function stolik(G) {
   function nowa(o) { T = { v: G.v || 1, o, m: nowyMecz(G, o, noweZiarno()), ziarno: noweZiarno(), ruchy: [], ms: T ? T.ms : 800, gotowe: false }; start(); }
   function start() { czysc(); log = []; wynik = null; s = odtworz(G, T.m, T.ziarno, T.ruchy); pauza = s.pauza || 0; if (T.gotowe) wynik = G.wynik(s); }
   function czysc() { poziom = null; zazn = []; podp = null; info = ''; blad = ''; mysli = false; }
+  let czekaNowa = null; const trwa = () => !!(T.ruchy.length || T.m.nr) && !(T.gotowe && koniecMeczu()); // jest co stracić
   const mecz = () => T.gotowe ? T.m2 : T.m, koniecMeczu = () => T.gotowe ? G.koniecMeczu(T.m2) : null;
 
   async function dalej() {
@@ -107,15 +129,17 @@ export function stolik(G) {
     try {
       for (;;) {
         if (s.koniec) { if (!T.gotowe) { T.m2 = kopia(T.m); wynik = zamknij(G, T.m2, s); T.gotowe = true; const k = koniecMeczu(); if (k) zapiszWynik(k); } zapamietaj(); rysuj(); return; }
-        zapamietaj(); rysuj(); if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0]); continue; } return; }
-        if ((s.pauza || 0) !== pauza) return; // np. lewa czeka na obejrzenie
+        zapamietaj(); rysuj(); if (stoje()) return; // np. lewa albo tura bota czeka na obejrzenie
+        if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0]); continue; } return; }
         let r = G.automat ? G.automat(s, los((T.ziarno + T.ruchy.length * 7919) >>> 0)) : null;
         if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(T.ms); if (g !== gen) return; mysli = false; r = w.r; }
         zagraj(r);
       }
     } catch (x) { if (g === gen) { mysli = false; blad = x.message; console.warn(x.stack || x.message); rysuj(); } }
   }
-  function zagraj(r) { const p = s.tura, moj = kto(G, s) === 0; if (moj) log = []; const o = G.opis && G.opis(s, r); if (o) log.push(`${nazwy(G, T.m)[p]}: ${o}`); T.ruchy.push(r); G.graj(s, r); if (moj) pauza = s.pauza || 0; if (log.length > 12) log.shift(); }
+  // dziennik: co zrobiły boty od twojego ostatniego ruchu (i kto wziął lewę); zostaje na ekranie do twojego ruchu
+  function zagraj(r) { const p = s.tura, moj = kto(G, s) === 0; if (moj) log = []; const N = nazwy(G, T.m), o = G.opis && G.opis(s, r), przed = s.ost, pre = moj ? null : przedRuchem(G, s, r); T.ruchy.push(r); G.graj(s, r); if (moj) pauza = s.pauza || 0;
+    const t = wpis(G, s, T.m, r, p, przed, o, moj, pre); if (t) log.push(...t.map(x => x.replace(/^@/, (N[p] || 'gracz ' + p) + ': '))); if (log.length > 24) log.splice(0, log.length - 24); }
   function mojRuch(r) { const przed = s.pauza || 0; zagraj(r); pauza = przed; if (G.bezPauzy) pauza = s.pauza || 0; zazn = []; podp = null; dalej(); }
   function cofnij() {
     if (T.gotowe) { const k = koniecMeczu(); if (k) { const a = czytaj(WYN, []); a.pop(); pisz(WYN, a); } T.gotowe = false; delete T.m2; wynik = null; }
@@ -134,14 +158,16 @@ export function stolik(G) {
   }
   const nazwaRuchu = r => typeof r === 'number' ? C.karta(r) : etykieta(G, s, r);
 
-  const tytul = () => G.tytul ? G.tytul(mecz(), s) : `Rozdanie ${T.m.nr + 1}`;
+  const tytul = () => `${G.nazwa} · ${G.tytul ? G.tytul(mecz(), s) : `Rozdanie ${T.m.nr + 1}`}`;
+  // postój: od twojego ostatniego ruchu stało się coś wartego obejrzenia (koniec lewy, koniec tury bota...): czeka na Dalej, także gdy teraz twój ruch
+  const stoje = () => !s.koniec && (s.pauza || 0) !== pauza && !mysli;
   function rysuj() {
-    dwaKolory(G.dwaKolory && G.dwaKolory(T.o) ? true : undefined); const o = obraz(G, s, T.m, 0, { zazn, podp, mysli }), b = document.body; b.className = `gra-${G.id} graczy-${T.m.n}${s.koniec ? ' koniec' : ''}`;
+    dwaKolory(G.dwaKolory && G.dwaKolory(T.o) ? true : undefined); const o = obraz(G, s, T.m, 0, { zazn, podp, mysli: mysli || stoje() }), b = document.body; b.className = `gra-${G.id} graczy-${T.m.n}${s.koniec ? ' koniec' : ''}`;
     $('gora').innerHTML = naglowek(tytul(), o.gora, '<button class="menu" data-a="wyjasnij" aria-label="Wyjaśnij">?</button>');
     for (const id of ['N', 'N2', 'W', 'E']) { $(id).innerHTML = o.gracze[id] || ''; $(id).hidden = o.gracze[id] === undefined; }
     $('S').innerHTML = o.reka; $('srodek').innerHTML = (s.koniec ? koncowka() : '') + o.srodek; $('srodek').hidden = !$('srodek').innerHTML;
-    let h = blad ? `<div class="info"><b>Coś poszło nie tak:</b> ${esc(blad)} <button data-a="ponow">Spróbuj jeszcze raz</button></div>` : ''; const stoi = !s.koniec && kto(G, s) !== 0 && (s.pauza || 0) !== pauza && !mysli;
-    if (log.length && !G.bezDziennika) h += `<div class="info log">${log.join(' · ')}</div>`;
+    let h = blad ? `<div class="info"><b>Coś poszło nie tak:</b> ${esc(blad)} <button data-a="ponow">Spróbuj jeszcze raz</button></div>` : ''; const stoi = stoje();
+    if (log.length) h += `<div class="info log">${log.join(' · ')}</div>`;
     h += `<div class="info">${info || (mysli ? `${nazwy(G, T.m)[s.tura]} myśli…` : o.gram ? o.w.pytanie || 'Twój ruch.' : stoi && o.w.stop ? o.w.stop : '')}</div>`;
     if (o.gram && o.d.przyciski.length) { const kol = G.kolumny ? G.kolumny(s) : 0, M = G.kolejnoscMian || 'CDHSN', lic = r => kol && /^\d+[CDHSN]$/.test(r);
       const guzik = r => { const q = podp && podp.get('r' + klucz(r)); return `<button data-r="${esc(klucz(r))}" class="${q && q.naj ? 'naj' : ''}" ${lic(r) ? `style="grid-column:${M.indexOf(r.at(-1)) + 1}"` : ''}>${etykieta(G, s, r)}${q && q.tekst ? `<small>${q.tekst}</small>` : ''}</button>`; }, P = o.d.przyciski, sa = P.some(lic), poza = sa ? P.filter(r => !lic(r)) : [], siatka = sa ? P.filter(lic) : P;
@@ -156,27 +182,31 @@ export function stolik(G) {
 
   const wartosci = () => (G.opcje || []).map(o => { const x = o.lista.find(y => String(y[0]) === String(T.o[o.id])); return x ? x[1] : ''; }).filter(Boolean).join(', ');
   const okna = {
-    menu() { okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci() ? `<br>Teraz: ${wartosci()}.` : ''}</p><div class="rzad lewo">${prz('nowa', 'Nowa gra')}${prz('zapis', 'Zapis')}${prz('zasady', 'Zasady')}${prz('wyniki', 'Wyniki')}</div>${prefHTML()}<label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label><p><small>Wersja ${window.WERSJA}.</small></p>`); },
-    nowa() { okno('nowa', `<h2>${G.nazwa}: nowa gra</h2>${T.ruchy.length || T.m.nr ? '<p>Trwająca gra przepadnie.</p>' : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(T.o[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Graj', 1)}</div>`); },
+    menu() { okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci() ? `<br>Teraz: ${wartosci()}.` : ''}</p><div class="rzad lewo">${trwa() ? prz('zamknij', 'Wznów aktualną grę', 1) : ''}${prz('nowa', 'Nowa gra')}</div><div class="rzad lewo">${prz('przebieg', 'Przebieg rozdania')}${prz('zapis', 'Zapis gry')}${prz('wyniki', 'Wyniki')}${prz('zasady', 'Zasady')}</div>${prefHTML()}<label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label><p><small>Wersja ${window.WERSJA}.</small></p>`); },
+    nowa() { okno('nowa', `<h2>${G.nazwa}: nowa gra</h2>${trwa() ? '<p>Trwająca gra przepadnie.</p>' : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(T.o[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Graj', 1)}</div>`); },
     zapis() { const m = mecz(), N = nazwy(G, m); okno('zapis', `<h2>Zapis</h2>${G.zapisHTML ? G.zapisHTML(m) : `<table><tr><th></th>${N.map(x => `<th>${x}</th>`).join('')}</tr>${m.historia.map((p, i) => `<tr><td>${i + 1}.</td>${p.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}<tr><th>razem</th>${m.punkty.map(x => `<th>${x}</th>`).join('')}</tr></table>`}`); },
+    // przebieg bieżącego rozdania: ten sam tekst, który idzie do Claude'a i Gemini (w trakcie cudze ruchy tylko jawne)
+    przebieg() { const x = przebieg(G, T.m, T.ziarno, T.ruchy, 0); okno('przebieg', `<h2>Przebieg rozdania</h2>${x ? `<div class="zasady">${esc(x)}</div>` : '<p>Jeszcze nic się nie wydarzyło.</p>'}`); },
     zasady() { okno('zasady', `<h2>Zasady</h2><p><b>W aplikacji:</b> ${G.wersja}</p><div class="zasady">${esc($('zasady').textContent)}</div>`); },
     // „?”: objaśnienie bieżącej sytuacji, a gdy to nie wystarczy, pytanie do Claude'a (Claude Code z tym repozytorium: czyta zasady i kod gry)
     wyjasnij() { const o = obraz(G, s, T.m, 0, { mysli }), lista = G.wyjasnij ? G.wyjasnij(s, 0, T.m) : [], przyc = o.gram ? o.d.przyciski.map(r => etykieta(G, s, r)) : [];
       okno('wyjasnij', `<h2>Co tu się dzieje</h2>${o.w.pytanie ? `<p>${o.w.pytanie}</p>` : ''}${lista.length ? `<ul>${lista.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${przyc.length ? `<p>Możesz teraz: ${przyc.join(', ')}.</p>` : ''}<p><b>W aplikacji:</b> ${G.wersja}</p><div class="rzad lewo">${prz('zasady', 'Pełne zasady')}</div>
-        <h2>Zapytaj Claude'a lub Gemini</h2><p>Claude Code otworzy się z tym repozytorium: przeczyta zasady i kod gry i zobaczy ekran oraz przebieg tego rozdania (cudze ruchy tylko te, które widać; po końcu rozdania wszystko). Bardzo długi przebieg nie zmieści się w linku: wtedy Kopiuj i wklej.</p><textarea id="pytanie" rows="3" placeholder="np. co znaczy to zadanie?"></textarea><div class="rzad lewo"><a id="doClaude" class="przycisk" target="_blank" rel="noopener" href="${esc(linkClaude(''))}">Zapytaj Claude'a</a>${prz('doGemini', 'Zapytaj Gemini')}${prz('kopiujPytanie', 'Kopiuj')}</div><p id="kopia"></p><p class="drobne">Gemini nie przyjmuje pytania z linku: przycisk kopiuje je ze stanem gry i pełnymi zasadami, a potem otwiera Gemini. Wklej tam (Ctrl+V).</p>`); },
+        <h2>Zapytaj Claude'a lub Gemini</h2><p>Claude Code otworzy się z tym repozytorium: przeczyta zasady gry i zobaczy ekran oraz przebieg tego rozdania (cudze ruchy tylko te, które widać; po końcu rozdania wszystko). Bardzo długi przebieg nie zmieści się w linku: wtedy Kopiuj i wklej.</p><textarea id="pytanie" rows="3" placeholder="np. co znaczy to zadanie?"></textarea><div class="rzad lewo"><a id="doClaude" class="przycisk" target="_blank" rel="noopener" href="${esc(linkClaude(''))}">Zapytaj Claude'a</a>${prz('doGemini', 'Zapytaj Gemini')}${prz('kopiujPytanie', 'Kopiuj')}</div><p id="kopia"></p><p class="drobne">Gemini nie przyjmuje pytania z linku: przycisk kopiuje je ze stanem gry i pełnymi zasadami, a potem otwiera Gemini. Wklej tam (Ctrl+V).</p>`); },
     wyniki() { const a = czytaj(WYN, []), w = a.filter(x => x.w === true).length, r = a.filter(x => x.w === null).length; okno('wyniki', `<h2>Wyniki</h2>${a.length ? `<p>Skończonych gier ${a.length}, wygranych <b>${w}</b>${r ? `, remisów ${r}` : ''}.</p><table>${a.slice().reverse().slice(0, 60).map(x => `<tr><td>${+x.d.slice(6, 8)}.${x.d.slice(4, 6)} ${x.d.slice(9, 11)}:${x.d.slice(11, 13)}</td><td>${x.t}</td></tr>`).join('')}</table>` : '<p>Jeszcze nic: skończone gry zapisują się same.</p>'}`); },
   };
-  const opisSytuacji = (zPrzebiegiem = true) => { const t = x => ($(x) ? $(x).innerText : '').replace(/\s*\n\s*/g, ' ').trim(); return [`Gra: ${G.nazwa} (zasady: gry/${G.plik}, kod: stolik/gry/${G.id}.js, wspólny stół: stolik/wspolne/). Ustawienia: ${wartosci() || 'domyślne'}. Wersja aplikacji ${window.WERSJA}.`, `Ekran:\n${t('gora')}\n${[...['N', 'N2', 'W', 'E']].map(t).filter(Boolean).join('\n')}\n${t('srodek')}\n${t('S')}\n${t('panel')}`, zPrzebiegiem ? przebieg(G, T.m, T.ziarno, T.ruchy, 0) : '(Przebieg rozdania jest za długi na link: wkleję go w rozmowie.)'].filter(Boolean).join('\n\n'); };
-  const promptClaude = (q, zPrzebiegiem = true) => `Gram w aplikacji Stolik. ${opisSytuacji(zPrzebiegiem)}\n\nPytanie: ${q || '(wpiszę w rozmowie)'}\n\nOdpowiedz krótko po polsku, prostym językiem. Przeczytaj zasady i kod gry, jeśli trzeba. Niczego nie zmieniaj w repozytorium; jeśli to wygląda na błąd aplikacji, opisz go.`;
-  const RAW = 'https://raw.githubusercontent.com/sergiusz-woznicki/gry-karty/main/';
-  const promptGemini = q => `Gram w aplikacji Stolik (${location.href.split('?')[0]}). ${opisSytuacji()}\n\nPytanie: ${q || '(dopiszę poniżej)'}\n\nOdpowiedz krótko po polsku, prostym językiem, na podstawie zasad poniżej. Jeśli to wygląda na błąd aplikacji, opisz go; kod gry (jeśli umiesz pobrać): ${RAW}stolik/gry/${G.id}.js\n\nW aplikacji: ${G.wersja}\n\nZASADY (${RAW}gry/${G.plik}):\n${$('zasady') ? $('zasady').textContent.trim() : ''}`;
+  const opisSytuacji = (zPrzebiegiem = true) => { const t = x => ($(x) ? $(x).innerText : '').replace(/\s*\n\s*/g, ' ').trim(); return [`Gra: ${G.nazwa}. Ustawienia: ${wartosci() || 'domyślne'}.`, `Ekran:\n${t('gora')}\n${[...['N', 'N2', 'W', 'E']].map(t).filter(Boolean).join('\n')}\n${t('srodek')}\n${t('S')}\n${t('panel')}`, zPrzebiegiem ? przebieg(G, T.m, T.ziarno, T.ruchy, 0) : '(Przebieg rozdania jest za długi na link: wkleję go w rozmowie.)'].filter(Boolean).join('\n\n'); };
+  const promptClaude = (q, zPrzebiegiem = true) => `Gram w aplikacji Stolik. ${opisSytuacji(zPrzebiegiem)}\n\nPytanie: ${q || '(wpiszę w rozmowie)'}\n\n${CEL} Zasady: gry/${G.plik} (sekcje o symulacji pomiń), a co aplikacja upraszcza: ${G.wersja} Niczego nie zmieniaj w repozytorium.`;
+  // cel pytania: zrozumieć grę i grać lepiej (nie szukać błędów aplikacji); zasady bez sekcji o symulacji i poprawkach
+  const CEL = 'Odpowiedz krótko po polsku, prostym językiem: wyjaśnij, co się tu dzieje i dlaczego, a jeśli to pasuje, podpowiedz, jak grać lepiej.';
+  const promptGemini = q => `Gram w aplikacji Stolik (${location.href.split('?')[0]}). ${opisSytuacji()}\n\nPytanie: ${q || '(dopiszę poniżej)'}\n\n${CEL} Opieraj się na zasadach poniżej.\n\nW aplikacji: ${G.wersja}\n\nZASADY:\n${dlaGracza($('zasady') ? $('zasady').textContent : '')}`;
   const LINK_MAX = 7000, linkClaude = q => { const u = x => `https://claude.ai/code?prompt=${encodeURIComponent(x)}&repositories=${encodeURIComponent('sergiusz-woznicki/gry-karty')}`, l = u(promptClaude(q)); return l.length <= LINK_MAX ? l : u(promptClaude(q, false)); }; // długi przebieg nie mieści się w linku: wtedy tylko ekran, całość przez Kopiuj
   document.addEventListener('input', e => { if (e.target.id === 'pytanie' && $('doClaude')) $('doClaude').href = linkClaude(e.target.value); });
   const A = { ...okna, kopiujPytanie() { const t = promptClaude($('pytanie') ? $('pytanie').value : ''); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('kopia').textContent = 'Skopiowane: wklej w rozmowie z Claude’em.'; }, () => { $('kopia').textContent = 'Nie udało się skopiować.'; }); }, doGemini() { const t = promptGemini($('pytanie') ? $('pytanie').value : ''), k = navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject(), w = window.open('https://gemini.google.com/app', '_blank', 'noopener'); k.then(() => { $('kopia').textContent = 'Skopiowane: wklej w Gemini (Ctrl+V).'; }, () => { $('kopia').textContent = 'Nie udało się skopiować: użyj „Kopiuj”.'; }); return w; }, zamknij() { zamknijOkno(); rysuj(); }, motyw() { zmienMotyw(); rysuj(); }, podpowiedz, cofnij, nastepne, ponow: () => dalej(), dalej() { pauza = s.pauza || 0; dalej(); }, odznacz() { zazn = []; rysuj(); },
     potwierdz() { const d = podziel(G, s, G.ruchy(s), zazn); if (d.gotowy) mojRuch(d.gotowy.r); },
-    graj() { const o = { ...T.o }; for (const e of document.querySelectorAll('[data-op]')) { const l = G.opcje.find(x => x.id === e.dataset.op).lista; o[e.dataset.op] = l[e.selectedIndex][0]; } zamknijOkno(); nowa(o); dalej(); } };
+    graj() { const o = { ...T.o }; for (const e of document.querySelectorAll('[data-op]')) { const l = G.opcje.find(x => x.id === e.dataset.op).lista; o[e.dataset.op] = l[e.selectedIndex][0]; } if (trwa()) { czekaNowa = o; return okno('pewno', `<h2>Zacząć nową grę?</h2><p>Trwająca gra przepadnie, nie da się jej przywrócić.</p><div class="rzad lewo">${prz('grajTak', 'Tak, nowa gra', 1)}${prz('menu', 'Nie, wróć do menu')}</div>`); } zamknijOkno(); nowa(o); dalej(); },
+    grajTak() { const o = czekaNowa || { ...T.o }; czekaNowa = null; zamknijOkno(); nowa(o); dalej(); } };
   document.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.a) return A[b.dataset.a] && A[b.dataset.a](); if (s.koniec || mysli || kto(G, s) !== 0) return;
+    const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.a) return A[b.dataset.a] && A[b.dataset.a](); if (s.koniec || mysli || stoje() || kto(G, s) !== 0) return;
     if (b.dataset.poziom !== undefined) { poziom = poziom === b.dataset.poziom ? null : b.dataset.poziom; return rysuj(); }
     if (b.dataset.r !== undefined) { const r = G.ruchy(s).find(x => String(klucz(x)) === b.dataset.r); if (r !== undefined) mojRuch(r); return; }
     const t = b.dataset.t; if (!t) return; const L = G.ruchy(s), i = zazn.indexOf(t); if (i >= 0) zazn.splice(i, 1); else if (podziel(G, s, L, zazn).mozna.has(t)) zazn.push(t); else return; // drugi raz to samo: odznacza
@@ -189,5 +219,5 @@ export function stolik(G) {
   try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = null; T = { ms: 800 }; nowa(domyslne(G)); }
   if (G.opcje && G.opcje.length) { const brak = G.opcje.filter(o => !(o.id in T.o)); for (const o of brak) T.o[o.id] = o.lista[0][0]; pierwszy = brak.length > 0 || (!T.ruchy.length && !T.m.nr && !T.gotowe); }
   window.gra = { G, stan: () => T, s: () => s, ziarno(z, o) { if (o) T = { ...T, o, m: nowyMecz(G, o, z) }; delete T.m2; T.gotowe = false; T.ziarno = z; T.ruchy = []; zamknijOkno(); start(); dalej(); }, spokoj: () => !mysli }; // do testów
-  dalej(); if (pierwszy) okna.nowa(); bezInternetu(G.id);
+  dalej(); if (pierwszy) okna.nowa(); else if (trwa()) okna.menu(); bezInternetu(G.id);
 }

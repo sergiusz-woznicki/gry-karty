@@ -7,6 +7,7 @@ wspolne/     stol.js (przebieg, ekran, cofanie, zapis, podpowiedź; opis pól gr
              lewy.js (gry lewowe), licytacja.js (odzywki, punktacja półbrydża, wycena ręki i wnioski z cudzych odzywek dla bota), karty.js, los.js, ekran.js i styl.css (także dla Czwartego), gra.html (wzór strony)
 
 Budowa:  npm ci ; node build.mjs [id...]      -> dist/<id>/index.html, dist/index.html (spis), dist/sw.js
+Strona główna: filtry (czas, tryb, osoby, mechanika, ocena), „?” = legenda skrótów mechanik (z linii „Mechaniki” w info/_spis.txt, wstrzykiwana przez build.mjs); moja ocena gry 0-5 gwiazdek tylko lokalnie (localStorage stolik-oceny, bez eksportu).
 Aplikacja (PWA): jedna na cały Stolik, manifest.webmanifest + ikony/ (ikona.svg; PNG 192 i 512 z niej przez Chrome), start ze spisu; bez internetu: sw.js.
 Testy:   npm test                             każda gra: zasady, karty się zgadzają, bot i ekran nie znają cudzych kart, mecz się kończy, bot lepszy od losowego
          node test/ekran.mjs [id...]          Chrome: klikanie całych rozdań, rozmiary ekranów, kontrast; KAT=katalog zrzutów, N=rozdań, ADRES=https://...
@@ -17,5 +18,7 @@ Bot: losuje ukryte karty zgodnie z tym, co widać z jego miejsca, i rozgrywa z n
      odzywki ograniczone wyceną ręki (regresja lew z szybkich dogrywek, wagi w pliku gry), a losowanie wybiera z kilku układów ten, który pasuje do odzywek.
      Sprawdzian: ile kontraktów boty wykonują między sobą (Półbrydż 60-90%, Skat odchudzony 70%). Zasady gier: katalog gry/ w głównym katalogu, ten sam tekst jest w aplikacji (Menu, Zasady).
 Pomoc: przycisk „?” w nagłówku: G.wyjasnij(s) (co znaczy to, co na ekranie) i „Zapytaj Claude'a” (Claude Code z tym repozytorium, w prompcie opis ekranu, przebieg bieżącego rozdania i pytanie; przebieg: przebieg() w stol.js, z T.ruchy: pełne lewy, ruchy z G.opis albo G.jawny(s, r, p), własne; cudze inne jako „ruch niejawny”; po końcu rozdania wszystko, ręce z początku i wynik; link do 7000 znaków, dłuższy bez przebiegu, wtedy Kopiuj), „Zapytaj Gemini” (Gemini nie bierze promptu z linku: kopiuje prompt z pełnym tekstem zasad do schowka i otwiera gemini.google.com/app).
+Ruchy botów: dziennik pod stołem (każdy ruch bota, „lewę bierze”), postój z Dalej / Cofnij, gdy s.pauza wzrosła (koniec lewy, koniec tury bota), także przed twoim ruchem. Menu: Wznów, Nowa gra (z potwierdzeniem), Przebieg rozdania, Zapis gry, Wyniki, Zasady; po wejściu w trwającą grę otwiera się Menu.
+Diagnoza: node test/diagnoza.mjs [id...]   czy każdy legalny ruch da się wyklikać, i jak często rodzaje ruchów są dostępne i wybierane w partiach szybkich botów (rodzaj z kodu nigdy niedostępny = reguła martwa, jak kupno w dawnym Pograniczu)
 Nowa gra: plik w gry/, wpis w spis.js, test/gra-<id>.mjs z przykładami z zasad.
 Publikacja: push do main buduje i testuje wszystko (.github/workflows/stolik.yml).

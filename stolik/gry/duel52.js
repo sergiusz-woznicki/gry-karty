@@ -23,7 +23,7 @@ function akcje(s, p) {
     if (s.tor[t] >= 0) continue; const moje = karty_(s, p, t).filter(c => mozeAtakowac(s, p, t, c)), cele = celeAtaku(s, p, t);
     for (const a of moje) for (const c of cele) {
       const drugie = moc(a, 10) && !moc(c, 11) ? karty_(s, 1 - p, t).filter(x => x !== c && !moc(x, 9) && !moc(x, 11)) : [];
-      if (drugie.length) for (const d of drugie) L.push({ a: a.u, c: c.u, d: d.u }); else L.push({ a: a.u, c: c.u });
+      if (drugie.length) for (const d of drugie) { if (cele.includes(d) && d.u < c.u) continue; L.push({ a: a.u, c: c.u, d: d.u }); } else L.push({ a: a.u, c: c.u });
     }
     for (let i = 0; i < moje.length; i++) for (let j = i + 1; j < moje.length; j++) if (R(moje[i].k) === R(moje[j].k)) for (const c of cele) L.push({ p: [moje[i].u, moje[j].u], c: c.u });
   }

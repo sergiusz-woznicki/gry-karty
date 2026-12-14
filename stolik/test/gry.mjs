@@ -1,8 +1,11 @@
 // Wszystkie gry w Node: node test/gry.mjs [id...]. Zasady się domykają, karty się nie gubią, bot i ekran nie znają cudzych kart, bot wygrywa z losowym.
-import assert from 'node:assert/strict'; import { readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { los } from '../wspolne/los.js'; import { klucz, kopia, kto, mysl } from '../wspolne/bot.js'; import { domyslne, nowyMecz, obraz, odtworz, przebieg, zamknij } from '../wspolne/stol.js'; import { karta } from '../wspolne/karty.js';
+import assert from 'node:assert/strict'; import { readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { los } from '../wspolne/los.js'; import { klucz, kopia, kto, mysl } from '../wspolne/bot.js'; import { domyslne, nowyMecz, obraz, odtworz, przebieg, przedRuchem, wpis, zamknij } from '../wspolne/stol.js'; import { karta } from '../wspolne/karty.js';
 const tylko = process.argv.slice(2), N = +process.env.N || 30, PROB = +process.env.PROB || 60, szczegolowe = new Set(readdirSync('test').filter(x => x.startsWith('gra-')).map(x => x.slice(4, -4)));
 const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => o.lista.map(([v]) => ({ ...x, [o.id]: v }))), [{}]);
 const posortuj = t => t.slice().sort((a, b) => a - b), widok = (G, s, m, ja) => { const o = obraz(G, s, m, ja); return JSON.stringify([o.gora, o.gracze, o.srodek, o.reka, o.L, o.d.przyciski.map(r => G.etykieta ? G.etykieta(s, r) : r), o.w.pytanie]); };
+// tekst ekranu gracza 0 i wszystkie karty jako tekst (dziennik bota nie może wymienić karty, której gracz nie widzi)
+const tekstH = h => String(h).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '), ekranTekst = (G, s, m) => { const o = obraz(G, s, m, 0); return tekstH(o.gora + Object.values(o.gracze).join(' ') + o.srodek + o.reka); };
+const WSZYSTKIE = []; for (let c = 0; c < 4; c++) for (let r = 1; r <= 14; r++) WSZYSTKIE.push([c * 16 + r, tekstH(karta(c * 16 + r)).trim()]);
 for (const g of SPIS.flatMap(x => x.gry)) {
   if (g.gotowa || (tylko.length && !tylko.includes(g))) continue;
   const G = (await import(`../gry/${g}.js`)).default, rnd = los(5), opcje = wszystkieOpcje(G); let ruchow = 0, rozdan = 0, maks = 0, inne = 0, proby = 0, meczy = 0, t0 = performance.now(); assert.equal(G.id, g); assert.ok(G.nazwa && G.krotko && G.wersja && G.plik);
@@ -17,7 +20,9 @@ for (const g of SPIS.flatMap(x => x.gry)) {
           if (p === 0 && Array.isArray(s.rece)) { const tx = przebieg(G, m, z, ruchy, 0).split('\n').filter(x => x.startsWith('Lewa')).join('\n'), tk = k => karta(k).replace(/<[^>]*>/g, ''); for (let q = 1; q < s.rece.length; q++) for (const k of Array.isArray(s.rece[q]) ? s.rece[q] : []) if (typeof k === 'number' && tk(k) !== '★' && !(Array.isArray(d.rece[q]) && d.rece[q].includes(k)) && tx.includes(' ' + tk(k))) assert.fail(`przebieg zdradza ukrytą kartę ${tk(k)} gracza ${q}:\n${tx}`); }
         }
         const r = i % 2 && G.szybki ? (a ?? G.szybki(s, L, rnd)) : L[Math.floor(rnd() * L.length)]; assert.ok(L.some(x => klucz(x) === klucz(r)), 'szybki: ruch spoza listy'); if (G.opis) assert.ok(typeof (G.opis(s, r) ?? '') === 'string');
+        const bota = kto(G, s) !== 0 && n % 3 === 0 && typeof r !== 'string' && !(G.jawny && G.jawny(s, r, s.tura)), ekranPrzed = bota ? ekranTekst(G, s, m) : '', pre = bota ? przedRuchem(G, s, r) : null, op = bota && G.opis ? G.opis(s, r) : '', przedOst = s.ost, kt = s.tura;
         G.graj(s, r); ruchy.push(r); n++; assert.ok(n < 5000, 'rozdanie się nie kończy');
+        const wLewie = l => Array.isArray(l) && l.some(x => x && x.k === r); if (bota && !(typeof r === 'number' && (wLewie(s.lewa) || (s.ost && wLewie(s.ost.lewa))))) { const w = (wpis(G, s, m, r, kt, przedOst, op, false, pre) || []).join(' '), ek = ekranPrzed + ' ' + ekranTekst(G, s, m), zdr = WSZYSTKIE.filter(([k, x]) => w.includes(x) && !ek.includes(x)); if (pre.naraz) assert.ok(!WSZYSTKIE.some(([k, x]) => w.includes(x)), `ruch jednoczesny w dzienniku: ${w}`); if (zdr.length) assert.fail(`dziennik ruchu bota zdradza ${zdr.map(x => x[1]).join(' ')}: „${w}”`); }
       }
     } catch (e) { console.error('BŁĄD', ctx()); throw e; }
     assert.equal(JSON.stringify(odtworz(G, m, z, JSON.parse(JSON.stringify(ruchy)))), JSON.stringify(s), 'odtworzenie z zapisu'); assert.ok(G.ruchy(s) !== undefined);

@@ -12,9 +12,9 @@ const SLONCE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 export const przelacznik = () => `<button class="motyw" data-a="motyw" role="switch" aria-checked="${ciemny()}" aria-label="Tryb ciemny"><span class="${ciemny() ? '' : 'jest'}">${SLONCE}</span><span class="${ciemny() ? 'jest' : ''}">${KSIEZYC}</span></button>`;
 export function zmienMotyw() { const c = document.documentElement.classList.toggle('ciemny'); try { localStorage.setItem('stolik-motyw', c ? 'ciemny' : 'jasny'); } catch { /* tylko do odświeżenia */ } }
 
-// Nagłówek każdej gry: to, co wspólne dla całego Stolika (powrót do spisu, jasny / ciemny), i Menu tej gry.
+// Nagłówek każdej gry: powrót do spisu, tytuł, „?” (dodatkowy), Menu tej gry, jasny / ciemny: ta sama kolejność co na stronie głównej.
 const spis = () => location.protocol === 'file:' ? '../index.html' : '../';
-export const naglowek = (tytul, info = '', dodatkowy = '') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${przelacznik()}${dodatkowy}<button class="menu" data-a="menu">Menu</button></span>`;
+export const naglowek = (tytul, info = '', dodatkowy = '') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${dodatkowy}<button class="menu" data-a="menu">Menu</button>${przelacznik()}</span>`;
 
 // okna na cały ekran; stanOkien.nr: okno liczone z opóźnieniem nie może przykryć nowszego
 // otwarte okno to wpis w historii: wstecz przeglądarki je zamyka; × u góry i Zamknij na dole

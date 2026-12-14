@@ -21,13 +21,15 @@ const G = {
   losuj(s, kto, los) { const d = kopia(s); d.wyb.forEach((k, p) => { if (k !== null && p !== kto) { d.tura = p; d.wyb[p] = G.szybki(d, d.rece[p], los); } }); d.tura = s.tura; return d; }, // ręce są jawne, cudzy wybór w tej kolejce nie: zgaduje go jak w szybkiej grze
   szybki(s, L, los) { if (s.faza === 'odzysk') return L.reduce((a, b) => R(b) > R(a) ? b : a); const n = wart(R(s.nagrody[0])) + s.pula.reduce((a, k) => a + wart(R(k)), 0), c = L.map(R).sort((a, b) => a - b), cel = Math.min(14, n + (los() < .5 ? 1 : 0) + Math.floor(los() * 3) - 1), x = c.find(r => r >= cel) ?? c[0]; return los() < .2 ? L[Math.floor(los() * L.length)] : L.find(k => R(k) === x); },
   etap: s => s.faza, bezDziennika: true, jednostka: 'punkty', jawna: true, testM: 200, bezPunktow: true,
-  wyjasnij: () => ['Wszyscy kładą kartę naraz; najwyższa bierze nagrodę (karo). Remis: nagroda przechodzi do następnej. As = 1, J 11, Q 12, K 13.'],
+  wyjasnij: s => ['Wszyscy kładą kartę naraz; najwyższa bierze nagrodę (karo). As = 1 (najniższy), J 11, Q 12, K 13.', s.n > 2 ? 'We troje: gdy dwie najwyższe są równe, obie przepadają i bierze najwyższa jedyna, choćby as. Remis wszystkich: nagroda przechodzi dalej.' : 'Remis: nagroda przechodzi do następnej.', ...(s.moce ? ['Walet: nagroda bez wartości, za to kto ją bierze, odzyskuje jedną swoją zagraną kartę (klikasz ją w ręce).'] : [])],
   widok(s, ja, U) {
     const N = G.nazwy(s), o = s.ost, g = {}; for (let p = 0; p < s.n; p++) g[p] = { info: `<b>${pkt(s.pkt[p])}</b>${p !== ja ? `<br>zostały: ${karty(s.rece[p].slice().sort((a, b) => wart(R(a)) - wart(R(b))))}` : ''}${s.faza === 'licytacja' && p !== ja && s.wyb[p] !== null ? '<br>już wybrał' : ''}` };
     const nag = s.nagrody[0], pula = s.pula.length ? ` + w puli ${karty(s.pula)}` : '';
-    return { info: [`nagród zostało ${s.nagrody.length}`], gracze: g, srodek: (s.koniec ? '' : `<div class="wynik">nagroda <span class="duza">${karta(nag)}</span>${pula}</div>`) + (o ? `<div class="opis">ostatnio: ${o.wyb.map((k, p) => `${N[p]} ${karta(k)}`).join(', ')}; ${o.zw < 0 ? 'remis, nagroda przechodzi dalej' : `bierze ${N[o.zw]} (${karty(o.pula)})`}</div>` : ''),
-      reka: `<div class="karty">${s.rece[ja].slice().sort((a, b) => wart(R(a)) - wart(R(b))).map(k => U.k(k)).join('')}</div>`, pytanie: s.faza === 'odzysk' ? 'Walet: którą zagraną kartę odzyskujesz?' : s.koniec ? '' : `Którą kartą licytujesz? ${s.n > 2 ? 'Rywale wybierają' : 'Bot wybiera'} w ciemno.` };
+    return { info: [`nagród zostało ${s.nagrody.length}`], gracze: g, srodek: (s.koniec ? '' : `<div class="wynik">nagroda <span class="duza">${karta(nag)}</span>${pula}</div>`) + (o ? `<div class="opis">ostatnio: ${o.wyb.map((k, p) => `${N[p]} ${karta(k)}${R(k) === 14 ? ' (= 1)' : ''}`).join(', ')}; ${o.zw < 0 ? 'remis, nagroda przechodzi dalej' : `bierze ${N[o.zw]} (${karty(o.pula)})${remisNaj(o) ? `: ${remisNaj(o)} remisują, wygrywa najwyższa jedyna` : ''}`}</div>` : ''),
+      reka: `<div class="karty">${(s.faza === 'odzysk' && s.tura === ja ? s.zagrane[ja] : s.rece[ja]).slice().sort((a, b) => wart(R(a)) - wart(R(b))).map(k => U.k(k)).join('')}</div>`, pytanie: s.faza === 'odzysk' ? 'Walet: którą zagraną kartę odzyskujesz?' : s.koniec ? '' : `Którą kartą licytujesz? ${s.n > 2 ? 'Rywale wybierają' : 'Bot wybiera'} w ciemno.` };
   },
 };
+// we troje: wartości, które się powtórzyły i były wyższe od wygrywającej (np. „8 i 8”)
+const remisNaj = o => { const w = o.wyb.map(k => wart(R(k))), z = w[o.zw], d = [...new Set(w.filter(x => x > z && w.filter(y => y === x).length > 1))]; return d.length ? d.map(x => w.filter(y => y === x).map(String).join(' i ')).join(', ') : ''; };
 function dalej(s) { if (!s.nagrody.length) s.koniec = true; }
 export default G;
