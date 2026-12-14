@@ -18,7 +18,7 @@ Tura
     ♣ marsz: jeden pionek o pole (od 7: do dwóch). Z bazy wchodzi się na pole swojego pierwszego rzędu. Na zajęte pole nie wolno.
     ♦ zakup: zagraj jedną lub więcej ♦ i dowolne inne karty. Złoto = suma twoich ♦ + 1 za każdą inną kartę (np. ♦2, ♦A, ♣2 = 4). Kup jedną kartę o wartości nie wyższej niż złoto, z pola, na którym stoi twój pionek, albo sąsiedniego. Kupiona na zużyte; pole uzupełnij z talii rynku. Reszta złota przepada.
     ♠ atak: zagraj jedną lub więcej ♠. Wrogi pionek na sąsiednim polu wraca do bazy, jeśli suma twoich ♠ jest równa lub wyższa od pola, na którym stoi.
-    ♥ zaciąg: nowy pionek w bazie (najwyżej 3) albo usuń na zawsze z ręki jedną kartę A albo 2.
+    ♥ zaciąg: nowy pionek w bazie (najwyżej 3), albo +1 życie bazy (najwyżej 4), albo usuń na zawsze z ręki jedną kartę A albo 2.
  3. Wszystko na zużyte.
 
  * Pola sąsiadują bokami. Puste pole (rynek się skończył) ma obronę 0.
@@ -36,12 +36,12 @@ Podpowiedzi
  * Stań na wysokiej karcie i jej nie kupuj: to twoja twierdza. Kup ją wrogowi spod nóg.
  * Najpierw ♦ i ♣, ♠ potem. Słabe ♠ nic nie zrobi pionkowi na damie.
  * Oblężenie liczy się na początku twojej tury: wróg ma jedną turę, żeby cię zrzucić.
- * Dwójki i asy wyrzucaj ♥, gdy masz już trzy pionki.
+ * Dwójki i asy wyrzucaj ♥, gdy masz już trzy pionki. Pod oblężeniem ♥ leczy bazę: kupuje turę na zrzucenie wroga.
 
 
-Skąd te liczby (sim/pogranicze.js, opcje {"sum":1,"gold1":1}; mocny planuje turę i patrzy na odpowiedź wroga, zachłanny ocenia kartę po karcie)
+Skąd te liczby (sim/pogranicze.js, opcje {"sum":1,"gold1":1,"heal":1}; mocny planuje turę i patrzy na odpowiedź wroga, zachłanny ocenia kartę po karcie)
 
- * Mocny wygrywa z zachłannym 93%, z losowym 99%. Zaczynający 49-52%. Ok. 11 tur na gracza; remis ok. 1%. Na partię (obaj razem) ok. 12 zakupów, 2 ataki, 19 marszów.
+ * Mocny wygrywa z zachłannym 96%, z losowym 99%. Zaczynający 51-53%. Ok. 12 tur na gracza; remis ok. 1%. Na partię (obaj razem) ok. 12 zakupów, 2 ataki, 22 marsze, 2-3 leczenia bazy.
  * Mapa 5x5: 79%, partia o 2 tury dłuższa. Życie 3: 79%.
- * Poprawione 2026-12: wcześniej każda karta działała osobno. Talia startowa (A i 2) nie mogła wtedy nic kupić ani zaatakować (rynek 3-K), więc przez całą partię były tylko marsze. Suma ♠ i złoto z sumy ♦ + 1 za inną kartę dają ok. 12 zakupów na partię. Zatrzymywanie niezagranych kart na następną turę nic nie dawało (symulacja: tyle samo zakupów), więc go nie ma. Sama suma ♦ bez +1 za inne karty: 2 zakupy na partię.
+ * Poprawione 2026-12: wcześniej każda karta działała osobno. Talia startowa (A i 2) nie mogła wtedy nic kupić ani zaatakować (rynek 3-K), więc przez całą partię były tylko marsze. Suma ♠ i złoto z sumy ♦ + 1 za inną kartę dają ok. 12 zakupów na partię. Zatrzymywanie niezagranych kart na następną turę nic nie dawało (symulacja: tyle samo zakupów), więc go nie ma. Sama suma ♦ bez +1 za inne karty: 2 zakupy na partię. ♥ dawał coś głównie na początku; leczenie bazy daje mu robotę do końca (wszystkie leczenia w drugiej połowie partii). ♥ jako marsz po skosie odrzucony: drugi ♣, partia o połowę krótsza (6 tur), zakupów 5.
  * Poprawione po symulacji: ♠ na bazę (zamiast oblężenia) i atak bez obrony pola dawały pat w 15-60% partii.

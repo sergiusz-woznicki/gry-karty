@@ -2,7 +2,7 @@
 // karta c: kolor s = c>>4 (0 ♣ 1 ♦ 2 ♥ 3 ♠), wartosc r = c & 15 (1..13). Mapa W x W, baza gracza 0 pod rzedem 0, gracza 1 nad rzedem W-1.
 // opcje: W 4, life 4, pawns 2 (start), maxP 3, hand 5, far 7 (od tej wartosci ♣ idzie o 2), buyAdj 1 (kupno tez z sasiedniego), def 1 (obrona = wartosc pola), MC 40, siege 1 (oblezenie), baseHit 99 (od tej wartosci ♠ bije baze; 99 = nigdy), endMk 1 (koniec po talii rynku), sum 1 (♦ i ♠ zagrane razem sumuja sie), gold1 1 (do zakupu kazda inna karta +1 zloto), atk1 0 (to samo dla ataku), keep 0 (ile niezagranych kart zostaje na nastepna ture). Wypisuje tez akcje na partie.
 const E = require('./engine.js');
-const DEF = { W: 4, life: 4, pawns: 2, maxP: 3, hand: 5, far: 7, buyAdj: 1, def: 1, MC: 40, siege: 1, baseHit: 99, endMk: 1, trash: 1, sum: 1, keep: 0, gold1: 1, atk1: 0 };
+const DEF = { W: 4, life: 4, pawns: 2, maxP: 3, hand: 5, far: 7, buyAdj: 1, def: 1, MC: 40, siege: 1, baseHit: 99, endMk: 1, trash: 1, sum: 1, keep: 0, gold1: 1, atk1: 0, diag: 0, heal: 1 }; // heal 1: ♥ moze tez dodac bazie 1 zycie (najwyzej do poczatkowego) // diag 1: ♥ moze tez ruszyc pionek o jedno pole po skosie (2: od 7 do dwoch)
 const S_ = c => c >> 4, R_ = c => c & 15;
 function setup(o) { const mk = []; for (let k = 0; k < 2; k++) for (let s = 0; s < 4; s++) for (let r = 3; r <= 13; r++) mk.push(s * 16 + r); E.shuffle(mk);
   const map = []; for (let i = 0; i < o.W * o.W; i++) map.push(mk.pop());
@@ -22,13 +22,16 @@ function opts(G, p, c) { const s = S_(c), r = R_(c), o = G.o, P = G.P[p], O = G.
   if (s === 3) { P.pawns.forEach((x, k) => { if (x < 0) return; for (const z of nb(G, x)) { const q = O.pawns.indexOf(z); if (q >= 0 && (!o.def || r >= R_(G.map[z]))) B.push(['hit', q]); } if (row(G, x) === enemyRow(G, p) && (o.baseHit <= 1 || r >= o.baseHit)) B.push(['base']); }); }
   if (s === 1) { const can = new Set(); for (const x of P.pawns) if (x >= 0) { can.add(x); if (o.buyAdj) for (const z of nb(G, x)) can.add(z); } for (const z of can) if (G.map[z] >= 0 && R_(G.map[z]) <= r) B.push(['buy', z]); }
   for (const b of B) { b.ex = ex; A.push(b); } }
+  if (s === 2 && o.diag) { const W = o.W, dg = i => { const r = row(G, i), c = col(G, i), L = []; for (const dr of [-1, 1]) for (const dc of [-1, 1]) { const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < W && cc >= 0 && cc < W) L.push(rr * W + cc); } return L; };
+    P.pawns.forEach((x, k) => { if (x < 0) return; const seen = new Set(); let fr = [x]; for (let st = 0; st < (o.diag === 2 && r >= o.far ? 2 : 1); st++) { const nf = []; for (const y of fr) for (const z of dg(y)) if (!seen.has(z) && occ(G, z) < 0) { seen.add(z); nf.push(z); } fr = nf; } for (const z of seen) A.push(['mv', k, z, 'd']); }); }
+  if (s === 2 && o.heal && P.life < o.life) A.push(['heal']);
   if (s === 2) { if (P.pawns.length < o.maxP) A.push(['new']); if (o.trash) for (const h of P.hand) if (h !== c && R_(h) <= 2) A.push(['trash', h]); }
   if (o.keep && (P.kept || []).length < o.keep) A.push(['keep']); A.push(['nic']); return A; }
 const subsets = a => { let R = [[]]; for (const x of a) R = R.concat(R.map(y => [...y, x])); return R; };
 function act(G, p, c, a) { const P = G.P[p], O = G.P[1 - p]; if (a.ex) for (const h of a.ex) { P.hand.splice(P.hand.indexOf(h), 1); P.disc.push(h); }
-  if (G.st) G.st[a[0]] = (G.st[a[0]] || 0) + 1; if (a[0] === 'keep') { (P.kept ||= []).push(c); return 'trash'; }
+  if (G.st) { const k = a[0] + (a[3] === 'd' ? 'D' : '') + ((G.t || 0) >= 10 ? '_p' : ''); G.st[k] = (G.st[k] || 0) + 1; } if (a[0] === 'keep') { (P.kept ||= []).push(c); return 'trash'; }
   if (a[0] === 'mv') P.pawns[a[1]] = a[2]; else if (a[0] === 'hit') O.pawns[a[1]] = -1; else if (a[0] === 'base') O.life--;
-  else if (a[0] === 'buy') { P.disc.push(G.map[a[1]]); G.map[a[1]] = G.mk.length ? G.mk.pop() : -1; } else if (a[0] === 'new') P.pawns.push(-1); else if (a[0] === 'trash') { P.hand.splice(P.hand.indexOf(a[1]), 1); P.trashed = (P.trashed || 0) + 1; return 'trash'; } }
+  else if (a[0] === 'buy') { P.disc.push(G.map[a[1]]); G.map[a[1]] = G.mk.length ? G.mk.pop() : -1; } else if (a[0] === 'new') P.pawns.push(-1); else if (a[0] === 'heal') P.life++; else if (a[0] === 'trash') { P.hand.splice(P.hand.indexOf(a[1]), 1); P.trashed = (P.trashed || 0) + 1; return 'trash'; } }
 function evalG(G, p) { const o = G.o, me = G.P[p], op = G.P[1 - p]; let v = (me.life - op.life) * 30;
   const dist = (x, q) => x < 0 ? o.W + 1 : (q === 0 ? o.W - 1 - row(G, x) : row(G, x)); // do rzedu wroga
   const deckV = P => { const all = P.deck.concat(P.disc, P.hand); let s = 0; for (const c of all) s += R_(c) * (S_(c) === 3 ? 1.2 : S_(c) === 1 ? 1 : .8); return s / Math.max(1, all.length) * 2 + Math.min(all.length, 20) * .2; };
@@ -52,9 +55,9 @@ function planTurn(G, p) { // losowe plany calej tury (kolejnosc kart i wybory), 
   for (const c of P.hand.splice(0)) P.disc.push(c); }
 function game(types, o, st) { const G = setup(o); G.st = st.akcje ||= {}; let p = 0;
   for (let t = 0; t < 400; t++) { if (o.siege) { for (const x of G.P[p].pawns) if (x >= 0 && row(G, x) === enemyRow(G, p)) G.P[1 - p].life--; if (G.P[1 - p].life <= 0) { st.t += t; return p; } }
-    draw(G, p); const ty = types[p]; if (ty === 'X') planTurn(G, p); else greedyTurn(G, p, ty === 'r'); const P = G.P[p]; P.disc.push(...P.hand.splice(0));
+    G.t = t; draw(G, p); const ty = types[p]; if (ty === 'X') planTurn(G, p); else greedyTurn(G, p, ty === 'r'); const P = G.P[p]; P.disc.push(...P.hand.splice(0));
     if (G.P[1 - p].life <= 0) { st.t += t; return p; } if (o.endMk ? (!G.mk.length && p === 1) : (!G.mk.length && G.map.every(x => x < 0))) break; p = 1 - p; }
   st.lim++; return G.P[0].life > G.P[1].life ? 0 : G.P[1].life > G.P[0].life ? 1 : -1; }
 if (require.main === module) { const a = process.argv; E.setSeed(3); const N = +a[2], T = a[3].split(''), o = { ...DEF, ...(a[4] ? JSON.parse(a[4]) : {}) }; const w = [0, 0, 0], st = { t: 0, lim: 0 }; let fm = 0;
   for (let i = 0; i < N; i++) { const sw = i % 2; const ty = sw ? [T[1], T[0]] : T; const r = game(ty, o, st); if (r < 0) w[2]++; else { const W = sw ? 1 - r : r; w[W]++; if (r === 0) fm++; } }
-  const ak = st.akcje || {}, ng = N; console.log(a[3], a[4] || '', 'na partie: kupna', ((ak.buy || 0) / ng).toFixed(1), 'ataki', ((ak.hit || 0) / ng).toFixed(1), 'marsze', ((ak.mv || 0) / ng).toFixed(1), 'zatrzymane', ((ak.keep || 0) / ng).toFixed(1), 'wygrane', w.map(x => (100 * x / N).toFixed(0)).join('/'), 'zaczynajacy', (100 * fm / Math.max(1, N - w[2])).toFixed(0), 'tur na gracza', (st.t / Math.max(1, N - st.lim) / 2).toFixed(1), 'bez konca', (100 * st.lim / N).toFixed(0) + '%'); }
+  const ak = st.akcje || {}, ng = N; const hs = Object.entries(ak).filter(([k]) => /^(new|trash|mvD|heal)/.test(k)).map(([k, v]) => `${k} ${(v / ng).toFixed(1)}`).join(' '); console.log(a[3], a[4] || '', 'kiery:', hs, '| na partie: kupna', (((ak.buy || 0) + (ak.buy_p || 0)) / ng).toFixed(1), 'ataki', (((ak.hit || 0) + (ak.hit_p || 0)) / ng).toFixed(1), 'marsze', (((ak.mv || 0) + (ak.mv_p || 0)) / ng).toFixed(1), 'zatrzymane', ((ak.keep || 0) / ng).toFixed(1), 'wygrane', w.map(x => (100 * x / N).toFixed(0)).join('/'), 'zaczynajacy', (100 * fm / Math.max(1, N - w[2])).toFixed(0), 'tur na gracza', (st.t / Math.max(1, N - st.lim) / 2).toFixed(1), 'bez konca', (100 * st.lim / N).toFixed(0) + '%'); }

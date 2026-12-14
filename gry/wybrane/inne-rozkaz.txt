@@ -17,7 +17,7 @@ Tura: zagraj jedną kartę, dobierz do 4
  * Rozstaw: karta (nie ♥) staje się oddziałem swojego koloru na pustym polu twojego rzędu.
  * Wzmocnij: dołóż ją do oddziału tego samego koloru, najwyżej trzy karty. Tyle ma życia.
  * Rozkaz: odrzuć ją, a jeden twój oddział tego koloru wykonuje jedno ze swoich działań (ruch albo uderzenie/strzał, niżej). ♥ i figura (oficer) rozkazują oddziałowi dowolnego koloru. Figura w odparciu liczy się za 13, as nie występuje.
- * Albo odrzuć kartę i nic.
+ * Albo odrzuć kartę i nic. Pusta ręka (wszystkie karty w oddziałach): pas.
 
 Oddziały (pola sąsiadują bokami)
 
@@ -38,7 +38,8 @@ Warianty
 
  * Klimat: średniowiecze (pikinierzy, kusznicy, konie) albo nowsze czasy (saperzy, działa, pojazdy). Zasady te same.
  * 2 na 2: partnerzy dzielą armię, każdy ma rękę po 2, grają na zmianę (A, B, A, B); odpiera ten, kto ma kartę. O kartach cisza.
- * Składanie armii: po kolei wybieracie kolor każdej karty. Bez ♥ albo z czterema jest wyraźnie gorzej; zostańcie przy dwóch.
+ * Składanie armii: po kolei wybieracie kolor każdej karty. Mniej ♥ wychodzi lepiej: bez ♥ armia wygrywa z armią z dwoma ♥ ok. 69%, z jednym 61%, z czterema 33%, z sześcioma 8%. Jeśli ♥ mają być pełnoprawne, grajcie z wariantem niżej.
+ * ♥ po skosie: ♥ dalej rozkazuje każdemu oddziałowi, ale może też stanąć jako oddział (harcownicy). Ruch o jedno pole po skosie albo uderzenie w pole po skosie. Piechota nie oddaje uderzenia po skosie (tylko bokiem). Frakcje dalej równe (47-54%), a liczba ♥ w armii przestaje decydować: bez ♥ 64%, z jednym 58%, z czterema 53%, z sześcioma 56%.
  * Fory: słabszy dobiera do 5 (ok. 12 punktów procentowych).
 
 
@@ -54,4 +55,5 @@ Skąd te liczby (sim/rozkaz.js)
  * Gracz liczący kilka ruchów wygrywa z zachłannym 95%: decyzje, nie los. Zaczynający 50-60%. Ok. 28 tur na gracza, 15 ataków, 8% odpartych, pat poniżej 1%.
  * Mur - Artyleria 53:48, Mur - Jazda 55:45, Artyleria - Jazda 55:44.
  * Zaczynający z ręką 5: 67% zamiast 55; 6: 73; 3: 37. 2 na 2 z rękami po 2: Mur - Jazda 48:52, ok. 12 tur na osobę; z rękami po 3 Jazda jest za mocna (39:61).
+ * ♥ po skosie: gracz liczący wygrywa z zachłannym 91% (bez wariantu 85%), długość bez zmian; ♥ stają jako oddział ok. 2-3 razy na partię.
  * Poprawione po symulacji: sanitariusz ♥ był bezużyteczny (armia bez ♥ wygrywała 80%), a karty zdejmowane na zawsze kończyły co piątą partię patem.

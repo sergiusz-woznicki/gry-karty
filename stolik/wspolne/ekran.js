@@ -23,6 +23,8 @@ let wHistorii = false, cofam = false, poZamknieciu = () => {};
 export const poWstecz = f => { poZamknieciu = f; };
 export function okno(co, h, d = {}) { const o = $('okno'), gora = o.dataset.co === co && o.dataset.id === d.id ? o.scrollTop : 0; stanOkien.nr++; delete o.dataset.id; Object.assign(o.dataset, { co, ...d }); o.innerHTML = `<div><button class="x" data-a="zamknij" aria-label="Zamknij">×</button>${h}<div class="rzad">${prz('zamknij', 'Zamknij', 1)}</div></div>`; o.hidden = false; o.scrollTop = gora;
   if (!wHistorii) { try { history.pushState({ okno: 1 }, ''); wHistorii = true; } catch { /* bez historii */ } } }
+// Esc działa jak wstecz: zamyka otwarte okno (tym samym przyciskiem Zamknij, więc strona odświeża się jak po kliknięciu)
+if (typeof document !== 'undefined') document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('okno') || $('okno').hidden) return; const z = $('okno').querySelector('[data-a=zamknij]'); if (z) { e.preventDefault(); z.click(); } });
 export function zamknijOkno() { const o = $('okno'); stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; if (wHistorii) { wHistorii = false; cofam = true; history.back(); } }
 if (typeof window !== 'undefined' && typeof document !== 'undefined') addEventListener('popstate', () => {
   if (cofam) { cofam = false; if ($('okno') && !$('okno').hidden && !wHistorii) { history.pushState({ okno: 1 }, ''); wHistorii = true; } return; } // okno otwarte zaraz po zamknięciu

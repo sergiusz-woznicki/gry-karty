@@ -2,7 +2,7 @@
 //
 // Gra (domyślny eksport pliku gry/<id>.js), wszystko na zwykłych danych (JSON), bez dostępu do ekranu:
 //   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji)
-//   opcje: [{ id, nazwa, lista: [[wartość, 'opis'], ...] }]     pierwsza domyślna
+//   opcje: [{ id, nazwa, lista: [[wartość, 'opis'], ...], dom }]   domyślna: dom albo pierwsza
 //   mecz(o, los) -> m                                           stan całej gry; pola wspólne: n (graczy), nr (rozdanie od 0), punkty[], historia[]
 //   rozdaj(m, los) -> s                                         stan rozdania; pola wspólne: tura, koniec, pauza (rośnie, gdy warto się zatrzymać, np. po lewie)
 //   ruchy(s) -> [ruch]                                          ruch: liczba (karta), tekst (przycisk) albo obiekt z tokenami
@@ -28,7 +28,7 @@ import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } f
 export const MIEJSCA = { 1: [], 2: ['N'], 3: ['W', 'E'], 4: ['W', 'N', 'E'], 5: ['W', 'N', 'N2', 'E'] };
 export const NAZWY = { 1: ['Ty'], 2: ['Ty', 'Bot'], 3: ['Ty', 'Lewy', 'Prawy'], 4: ['Ty', 'Lewy', 'Górny', 'Prawy'], 5: ['Ty', 'Lewy', 'Górny 1', 'Górny 2', 'Prawy'] };
 export const nazwy = (G, m) => G.nazwy ? G.nazwy(m) : NAZWY[m.n];
-export const domyslne = G => Object.fromEntries((G.opcje || []).map(o => [o.id, o.lista[0][0]]));
+export const domyslne = G => Object.fromEntries((G.opcje || []).map(o => [o.id, o.dom !== undefined ? o.dom : o.lista[0][0]])); // o.dom: domyślna, gdy nie pierwsza na liście
 export function nowyMecz(G, o, ziarno) { const l = los(ziarno), m = G.mecz ? G.mecz(o, l) : { n: 2 }; return { nr: 0, punkty: Array(m.n).fill(0), historia: [], o, ...m }; }
 export function zamknij(G, m, s) { const w = G.wynik(s); m.historia.push(w.punkty); w.punkty.forEach((x, i) => { m.punkty[i] += x; }); if (G.zamknij) G.zamknij(m, s, w); m.nr++; return w; }
 export function odtworz(G, m, ziarno, ruchy) { const s = G.rozdaj(m, los(ziarno)); for (const r of ruchy) G.graj(s, r); return s; }
@@ -217,7 +217,7 @@ export function stolik(G) {
   poWstecz(() => rysuj());
   pilnujRozmiaru(); T = czytaj(PAM, null); let pierwszy = false;
   try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = null; T = { ms: 800 }; nowa(domyslne(G)); }
-  if (G.opcje && G.opcje.length) { const brak = G.opcje.filter(o => !(o.id in T.o)); for (const o of brak) T.o[o.id] = o.lista[0][0]; pierwszy = brak.length > 0 || (!T.ruchy.length && !T.m.nr && !T.gotowe); }
+  if (G.opcje && G.opcje.length) { const brak = G.opcje.filter(o => !(o.id in T.o)); for (const o of brak) T.o[o.id] = domyslne({ opcje: [o] })[o.id]; pierwszy = brak.length > 0 || (!T.ruchy.length && !T.m.nr && !T.gotowe); }
   window.gra = { G, stan: () => T, s: () => s, ziarno(z, o) { if (o) T = { ...T, o, m: nowyMecz(G, o, z) }; delete T.m2; T.gotowe = false; T.ziarno = z; T.ruchy = []; zamknijOkno(); start(); dalej(); }, spokoj: () => !mysli }; // do testów
   dalej(); if (pierwszy) okna.nowa(); else if (trwa()) okna.menu(); bezInternetu(G.id);
 }

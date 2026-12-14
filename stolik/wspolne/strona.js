@@ -6,7 +6,7 @@ const rysuj = () => { $('nav').innerHTML = `<button class="menu" data-a="pomoc" 
 const pomoc = () => okno('pomoc', `<h2>Objaśnienia</h2><h3>Czas</h3><p>◔ do 15 min, ◑ 15-40 min, ● dłużej.</p><h3>Tryby</h3><p><b>K</b> kompetytywnie, <b>S</b> solo, <b>C</b> kooperacyjnie (* tryb dopisany).</p><h3>Miary</h3><p>Trzy liczby: los · zasady · strategia, potem miód (jak bardzo wciąga).</p><h3>Moja ocena</h3><p>Gwiazdki przy grze: 1-5, drugi klik w tę samą zeruje. Zapis tylko w tej przeglądarce.</p><h3>Mechaniki</h3><table>${Object.entries(MECH).map(([k, v]) => `<tr><td><span class="tag">${k}</span></td><td>${v}</td></tr>`).join('')}</table>`);
 document.addEventListener('change', e => { if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); dwaKolory(); } });
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (a === 'motyw') { zmienMotyw(); rysuj(); } else if (a === 'menu') { menuOtw = !menuOtw; rysuj(); } else if (a === 'pomoc') pomoc(); else if (a === 'zamknij') zamknijOkno(); });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('okno').hidden) zamknijOkno(); else if (menuOtw) { menuOtw = false; rysuj(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('okno').hidden) return; if (menuOtw) { menuOtw = false; rysuj(); } });
 // oceny: 1-5 gwiazdek, brak = 0; tylko w tej przeglądarce
 let O = {}; try { O = JSON.parse(localStorage.getItem('stolik-oceny')) || {}; } catch { /* brak */ }
 const gwiazdki = id => [1, 2, 3, 4, 5].map(n => `<button class="${O[id] >= n ? 'jest' : ''}" data-o="${n}" aria-label="Ocena ${n}">${O[id] >= n ? '★' : '☆'}</button>`).join('');

@@ -1,7 +1,7 @@
 // Wszystkie gry w Node: node test/gry.mjs [id...]. Zasady się domykają, karty się nie gubią, bot i ekran nie znają cudzych kart, bot wygrywa z losowym.
 import assert from 'node:assert/strict'; import { readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { los } from '../wspolne/los.js'; import { klucz, kopia, kto, mysl } from '../wspolne/bot.js'; import { domyslne, nowyMecz, obraz, odtworz, przebieg, przedRuchem, wpis, zamknij } from '../wspolne/stol.js'; import { karta } from '../wspolne/karty.js';
 const tylko = process.argv.slice(2), N = +process.env.N || 30, PROB = +process.env.PROB || 60, szczegolowe = new Set(readdirSync('test').filter(x => x.startsWith('gra-')).map(x => x.slice(4, -4)));
-const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => o.lista.map(([v]) => ({ ...x, [o.id]: v }))), [{}]);
+const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => (o.dom !== undefined ? [[o.dom]] : o.lista).map(([v]) => ({ ...x, [o.id]: v }))), [{}]); // opcje z dom (liczby, np. własna armia): tylko domyślna
 const posortuj = t => t.slice().sort((a, b) => a - b), widok = (G, s, m, ja) => { const o = obraz(G, s, m, ja); return JSON.stringify([o.gora, o.gracze, o.srodek, o.reka, o.L, o.d.przyciski.map(r => G.etykieta ? G.etykieta(s, r) : r), o.w.pytanie]); };
 // tekst ekranu gracza 0 i wszystkie karty jako tekst (dziennik bota nie może wymienić karty, której gracz nie widzi)
 const tekstH = h => String(h).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' '), ekranTekst = (G, s, m) => { const o = obraz(G, s, m, 0); return tekstH(o.gora + Object.values(o.gracze).join(' ') + o.srodek + o.reka); };
