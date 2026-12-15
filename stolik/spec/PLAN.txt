@@ -65,6 +65,60 @@ KROK 0 SZCZEGÓŁOWO (dla wykonawcy; sprawdzone w kodzie 2026-12-15)
  h) Kontrola na koniec kroku 0: npm test całość OK; node build.mjs && node spec/build.mjs OK; node test/glowna.mjs <scratch> pokazuje link do
     kolekcji i nic więcej się nie zmieniło; zrzut dist/mumin/index.html i gry perly (390/620/936 px, jasny i ciemny) obejrzany; git status czysty.
 
+PACZKA 2 SZCZEGÓŁOWO (dla wykonawcy; zasady, symulatory i silniki przeczytane 2026-12-15). Kolejność: A, B, C, D; commit po każdej.
+Rozstrzyga zawsze: plik zasad, potem sim/<nazwa>.js. Reguły NIE wolno uprościć po cichu: gdy coś nie pasuje do Stolika, zgłoś to w raporcie.
+Wygrane bota porównaj z tabelą "Skąd te liczby" z pliku zasad (ten sam tryb, ok. 40+ gier): różnica ponad ok. 15 punktów = szukaj buga.
+"Wspólna decyzja" (pomoc, jokery): decyduje gracz 0, boty się zgadzają; wpisz to w G.wersja.
+
+ Zapowiedź (wspólny sposób na "wolno przed dowolną lewą", gdy to nie ja wychodzę): w swoim ruchu gracz ma dodatkowy ruch "... po tej lewie", który nie
+ kończy tury i ustawia flagę; po zamknięciu lewy wchodzi faza wyboru (z ruchem "jednak nie"). Gdy sam wychodzę, ruch jest dostępny od razu.
+ Tak nie ma pustego kliknięcia przed każdą lewą. Flagę czyść po użyciu i na końcu rozdania.
+
+ A. Teatr, poprawka: szept ma być raz na przedstawienie między DOWOLNYMI lewami (teraz tylko przed pierwszą). Zostaje pytanie przed pierwszą lewą,
+    "bez szeptu" ma znaczyć "później", a potem zapowiedź jak wyżej (boty tak samo, gdy mają po co: cudza roślina na ręce). Trzecia ręka jawna nie szepcze.
+    Zaktualizuj G.wersja, wyjasnij, test/spec-teatr.mjs (licznik szeptów po pierwszej lewie > 0) i STAN na dole planu.
+
+ B. Zielnik Paszczaka, id 'zielnik', talia 'rosliny', plik coop-klimat-muminki-zielnik.txt. Wzór: gry/emissary.js (prawie to samo: fazy sugestia, krolestwo,
+    przed, debata, joker; wybór karty s.wybor; wiedza s.znane, s.sakwaZna). Skopiuj do spec/mumin/zielnik.js i zmień:
+     - rośliny STAŁE: klucze ROSLINY z talie.js (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣), nie losowane; talia wycieczek = pozostałe 28 blotek 2-10;
+     - nazwy: wycieczka, roślina, ścieżka, kapelusz Tatusia, lewa; A Mała Mi (lewa na odwrót), K Muminek (karta z ręki za następną zakrytą ścieżki),
+       Q Panna Migotka (cała ścieżka; gdy cała odkryta: podgląd kapelusza), J Tatuś (karta za kapelusz w ciemno);
+     - dwa jokery: Włóczykij i Ryjek, każdy raz na grę po nieudanej wycieczce: roślina wraca do rzędu. Więc wycieczek bywa 9-10, a towarzyszy jest 16
+       (po dwóch na wycieczkę): na dziewiątej i dziesiątej nowych już nie ma, kod ma to znieść;
+     - opcja łatwości: ścieżka 3 / cała / cała i ręce odkryte; progi słowne 4-8 ze spisu w zasadach, wygrana od 6.
+    Cel: 2 os 6+ ok. 53%, solo 85%.
+
+ C. Randki w Dolinie, id 'randki', talia 'fiolet', plik coop-klimat-muminki-randki.txt, sim/randki.js. Lewowa na wspolne/lewy.js, bez atu (atu = 4, BA).
+    32 karty 7-A, zawsze cztery ręce po 8. Mecz = 4 rozdania (wiosna, lato, jesień, zima), rozdający się zmienia, w m: serca, użyte jokery, lista.
+     - Osoby (opcja): 2 (domyślnie): 0 ja, 1 bot obok, 2 odkryta naprzeciw mnie (prowadzę ja), 3 odkryta naprzeciw bota (prowadzi bot). 3: odkryta 2, prowadzę ja,
+       grają 0, 1, 3. 4: cztery zakryte. Solo: wszystkie odkryte i moje. Prowadzenie przez G.steruje; losuj z widoczne: [odkryte].
+     - Kolejność przed grą jak w symulatorze: bilecik (tylko "łatwiej"), pomoc, liścik, lewy. Liścik: zakryta ręka musi pokazać jednego K albo jedną Q, jeśli ma
+       (wybór gracza; jedna możliwość = samo); dowiedz() wszystkim. Pokazana karta widoczna przy graczu, póki nie zagrana.
+     - Serca w lewie, dla każdego koloru osobno: K i Q tego koloru = 1, z A tego koloru = 2, z J tego koloru = 0 (także z asem). Wrzutki się liczą.
+     - Hatifnatowie (raz na mecz, przed dowolną lewą): każda ręka wybiera kartę, wybory zakryte do końca, potem wszystkie naraz w lewo (p -> p+1). Podający i biorący
+       znają tę kartę (dowiedz); usuń nieaktualne wpisy wiedzy i braki (s.braki) po zmianie rąk, inaczej losowanie rąk się zatnie.
+     - Bobek (raz na mecz, nie w 4 os): prowadzący odkrytą rękę zamienia jej kartę z jedną swoją; w 2 os wybieram, czy robię to ja, czy bot; solo: pary 0-2 i 1-3.
+     - Bot nie może przepalać pomocy w pierwszym rozdaniu: ruch tylko, gdy w dwóch rękach (w ostatnim rozdaniu w jednej) siedzą pary K-Q tego samego koloru
+       (z tego, co widzi), reszta z kandydaci. ocena = serca w rozdaniu.
+     - Opcje: łatwiej (bilecik, progi o 6 wyżej) i ręce odkryte. Wygrana meczu od 16, koniec pokazuje nazwę progu (8, 12, 16, 20, 24).
+     - Ekran: serca razem i w rozdaniu, w dzienniku po lewie "randka ♣: serce" / "pocałunek: dwa serca" / "Mała Mi ich nakryła".
+    Cel: 4,3-4,6 serca na rozdanie bez pomocy, prosty bot 1,8; mecz 16+: 2 os ok. 97%, 4 os 91%.
+
+ D. Słońce wraca, id 'zima', talia 'fiolet', plik coop-klimat-muminki-zima.txt, sim/zima.js (silnik ten sam, przepisz wiernie). Regicide tylko jako wzór ekranu koop.
+     - Opcje: 1 / 2 / 3 os, poziom (zaspy 8 / 6 / 5). Ręka 5, solo 6. Dwójki leżą od początku jako żar, więc w talii 3-10 i asy (36), jokery wtasowane PO rozdaniu.
+     - Stan na kolor: ognisko (stos), as obok (0/1), poziom śpiącego (J, Q, K, gotowe). Budzenie od razu po każdej karcie: 2 / 3 / 4 karty w ognisku (asy się nie liczą),
+       tyle zdjąć z wierzchu na odrzucone. Po Muminku kolor skończony: reszta ogniska i as na odrzucone.
+     - Fazy tury: 'kwiat' (gdy Migotka wolna; ruch "bez kwiatu"), 'zagraj' (do dwóch kart, ruch "dość"; as wybiera ognisko), 'odrzuc' (tylko gdy jest karta martwa TERAZ:
+       kolor skończony albo liczba nie wyższa niż wierzch; asy nie), dobieranie, zima. Pusta faza = pomiń bez kliknięcia.
+     - Zima: odkryta liczba niższa niż wierzch: nic; inaczej as tego koloru, potem wierzchnie drewno, potem zaspa. Równa nie zdarza się (karty są po jednej).
+       As albo kolor skończony: nic. Zanim zaszkodzi: 'warcz' (Mała Mi, decyduje gracz 0) tylko, gdy jest wolna i karta by zaszkodziła.
+     - Jokery według zasad, także przy dobieraniu; Bobek zabiera najwyższą kartę temu, kto go odkrył. Przetasowanie trzy razy, czwarte = przegrana.
+       Uwaga: symulator ma months 2, zasady mówią trzy razy: wpisz 3 i sprawdź obie wartości w teście, w raporcie podaj wygrane dla obu.
+     - Odrzucone są jawne (kwiat z nich bierze). Ruch zimy zawsze w dzienniku i z postojem Dalej: co odkryła i co zgasło.
+    Cel: 2 os 67 / 56 / 44%, 3 os 66 / 53 / 41%.
+
+ Na koniec paczki: pełne npm test, pełna budowa, push, gh run do końca (success), curl żywych stron mumin/ i mumin/<id>/ dla każdej gry.
+
 ZASADY PRACY (z pamięci projektu)
  * Każda gra: test/gra-<id>.mjs z przykładami z zasad, node test/gry.mjs, diagnoza (każda reguła/akcja zachodzi; martwa reguła = bug), ekran w Chrome
    na 390/620/936 px, obejrzane zrzuty. User jest konsumentem, nie testerem.
