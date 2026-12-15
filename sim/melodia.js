@@ -76,14 +76,14 @@ function options(st, p) {
 function play(nP, o) {
   const st = setup(nP, o); const idle = { idle: 1 };
   while (st.round < o.maxR) {
-    if (won(st)) return { w: 1, r: st.round, left: st.P.reduce((a, p) => a + p.hand.length + p.disc.length, 0) / nP, out: st.P.filter(p => p.out).length };
-    if (st.P.every(p => p.out) || o.strict && st.P.some(p => p.out)) return { w: 0, r: st.round, st };
+    if (st.P.every(p => p.out) || o.strict && st.P.some(p => p.out)) return { w: 0, r: st.round, st }; // przed wygraną: kto zasnął, nie stoi u celu (poprawka 2026-12-15)
+    if (won(st) && !(o.strict && st.P.some(p => p.out))) return { w: 1, r: st.round, left: st.P.reduce((a, p) => a + p.hand.length + p.disc.length, 0) / nP, out: st.P.filter(p => p.out).length };
     const plans = st.P.map(p => idle);
     for (let pass = 0; pass < (nP > 1 ? o.pass || 2 : 1); pass++) for (let i = 0; i < nP; i++) { const p = st.P[i]; if (p.out) continue; const A = options(st, p); if (!A.length) { if (p.hand.length + p.disc.length < 2 || p.hand.length < 2) { if (p.disc.length) plans[i] = { rest: 1 }; else p.out = 1; } continue; }
       if (pass && !plans[i].idle) A.push(plans[i]); let b = A[0], bv = -1e9; for (const a of A) { let v; if (!o.plan) v = E.rnd(); else { const s2 = clone(st); round(s2, plans.map((q, j) => j === i ? a : q)); v = evalS(s2) + E.rnd() * .01; } if (v > bv) { bv = v; b = a; } } plans[i] = b; }
     if (o.dbg) (st.log = st.log || []).push(plans.map((a, i) => a.rest ? "R" : a.idle ? "-" : [R(a.k), "cdhs"[S(a.c)] + R(a.c), a.mv, a.tg].join(" "))); round(st, plans);
   }
-  if (won(st)) return { w: 1, r: st.round, left: st.P.reduce((a, p) => a + p.hand.length + p.disc.length, 0) / nP, out: st.P.filter(p => p.out).length };
+  if (won(st) && !(o.strict && st.P.some(p => p.out))) return { w: 1, r: st.round, left: st.P.reduce((a, p) => a + p.hand.length + p.disc.length, 0) / nP, out: st.P.filter(p => p.out).length };
   return { w: 0, r: st.round, t: 1, st };
 }
 if (require.main === module) {
