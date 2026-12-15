@@ -1,0 +1,44 @@
+PLAN: STOLIK DLA KOLEKCJI SPEC (Muminki, All In)   zamówione 2026-12-15
+
+Cel usera: Stolik to dla niego najłatwiejszy sposób, żeby poznać i przetestować gry z kolekcji, zanim siądą do kart. Kolekcja w fazie alfa/beta: zmiany
+łatwiej utrzymać w elektronice niż w drukach (papier poczeka na "final release"). Zakres: wszystkie gry z gry/spec-coop-klimat/ (spis i talie:
+coop-klimat-karty.txt; mapowanie gra główna -> wersja tematyczna: info/_spec.txt).
+
+ARCHITEKTURA (decyzja usera: kod pod stolik/, ale osobno, żeby nie obciążać głównej strony)
+ * Kod: stolik/spec/mumin/<id>.js i stolik/spec/allin/<id>.js, spis każdej kolekcji: stolik/spec/<kol>/spis.js. Wspólny stół, bot, ekran,
+   karty, testy: z stolik/wspolne/ i stolik/test/ (importy względne). Co wspólne dla obu kolekcji (talie, wygląd kart): stolik/spec/talie.js.
+ * Adresy: https://sergiusz-woznicki.github.io/gry-karty/mumin/ (spis) i .../mumin/<id>/, tak samo allin/. Budowa: node build.mjs dostaje
+   wejście dla kolekcji (np. node build.mjs --kol mumin [id...]) albo osobny stolik/spec/build.mjs, który używa tych samych funkcji;
+   dist/mumin/index.html, dist/mumin/<id>/index.html. Główna strona Stolika: tylko mały link na dole do obu kolekcji, bez ich gier w spisie i filtrach.
+   sw.js: kolekcje też offline. Workflow .github/workflows/stolik.yml buduje i testuje także spec.
+ * Strona spisu kolekcji: jak główna (filtry, oceny, gwiazdki, miary), osobny klucz localStorage na oceny/wyniki nie jest potrzebny (id gier unikalne).
+ * Zasady w aplikacji: tekst z gry/spec-coop-klimat/coop-klimat-<kol>-<nazwa>.txt (jak w głównym Stoliku).
+ * Talie na ekranie: kolory i znaki jak na prawdziwych kartach (coop-klimat-karty.txt): Muminki fioletowa (♣ zielony, ♦ żółty, ♠ bordowy, ♥ morski;
+   figury: K Muminek, Q Panna Migotka, J Mała Mi; jokery Hatifnatowie i Bobek), z roślinami (inne kolory, rośliny na 2-9, jokery Włóczykij i Ryjek),
+   All In (zegar, maska, skarabeusz, drzewo; symbole efektów na każdej karcie: F B W n M S O; dwie karty run). Bez grafik z talii (prawa autorskie):
+   tylko kolor, znak, nazwa postaci/rośliny tekstem i symbole literami albo prostymi znakami. Opcja Talia (czterokolorowa) jak w głównym Stoliku.
+
+KOLEJNOŚĆ (mniejszymi paczkami, commit i push po każdej; user gra między nimi)
+ 0. Infrastruktura: budowa, spis, adresy, link z głównej strony, sw.js, workflow, talie.js, jedna gra na próbę, test/ekran.mjs i diagnoza dla spec.
+ 1. Gry z odpowiednikiem w głównym Stoliku (silnik z gry głównej + różnice z pliku tematycznego; najpierw przeczytać różnice, nie kopiować na ślepo):
+    Teatr (crew), Zielnik Paszczaka (emissary), Słońce wraca (regicide, luźno), Bukiety Mamusi (machiavelli), Wyspy Tatusia (zamki), Latarnie (STARY Zaciąg:
+    stolik/gry/zaciag.js sprzed 842867e, git show 842867e^:stolik/gry/zaciag.js), Powódź (russian), Noc świętojańska (front, 3 karty), Listopad (stosy),
+    Wyprawa do obserwatorium (scoundrel), Zimowi goście (area52), Przyjęcie w ogrodzie (gridcannon), Korale Mamusi (otwarte: Black Hole), Pary do tańca
+    (mahjong), Buka (lonely), Przepowiednie (ninety), Miasto Wyroczni (optrita).
+ 2. Nowe bez odpowiednika: Randki w Dolinie (najlepsza na początek: priorytet), Kapelusz Czarodzieja, Kometa, Melodia Włóczykija, Gabinet snów, Maszyna czasu, Wspólny sen.
+ 3. Na końcu, jeśli się da sensownie: List w butelce (paragrafy), Pamiętniki Tatusia (opowieść), Rok w Dolinie (kampania z pozostałych).
+ Kampanie (Wyspy, Latarnie, Listopad, Buka, Wyrocznia...): mecz = kampania, stan między rozdaniami w m (jak mecze w Stoliku); zapis jak dotąd.
+ Koop z żoną: tryby koop grane przez usera z botem-partnerem (jak koop w głównym Stoliku); ciche zasady (o kartach cisza) bot przestrzega.
+
+ZASADY PRACY (z pamięci projektu)
+ * Każda gra: test/gra-<id>.mjs z przykładami z zasad, node test/gry.mjs, diagnoza (każda reguła/akcja zachodzi; martwa reguła = bug), ekran w Chrome
+   na 390/620/936 px, obejrzane zrzuty. User jest konsumentem, nie testerem.
+ * Ruchy botów zawsze w dzienniku, postój Dalej/Cofnij. Teksty po polsku, zwięźle, imiona jak w książkach.
+ * Wysiłek wg miodu: dopieszczać lepsze (Randki, Zielnik, Słońce wraca, Melodia, Gabinet snów, Miasto Wyroczni), słabsze szybko.
+ * Większe implementacje można zlecać Sonnetowi jako subagentowi, z dobrym planem (pliki, interfejs, testy, czego nie ruszać); równoległe agenty
+   tylko na rozłącznych plikach, budowa tylko własnej gry.
+ * Commity małymi paczkami, bez Co-Authored-By; push na main publikuje (sprawdzić gh run i stronę na żywo).
+ * Gdy zasady w pliku są niejasne lub sprzeczne z symulatorem (sim/<nazwa>.js): poprawić zasady (krótko) i powiedzieć userowi.
+
+STAN
+ * 2026-12-15: plan zapisany, nic nie zaczęte.
