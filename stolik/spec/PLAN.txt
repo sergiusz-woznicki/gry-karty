@@ -131,3 +131,4 @@ ZASADY PRACY (z pamięci projektu)
 
 STAN
  * 2026-12-15: krok 0 gotowy (infrastruktura, gra próbna Korale Mamusi [perly]); Teatr [teatr] gotowy (szept raz na gracza przed pierwszą lewą ("Później") albo między dowolnymi lewami przez zapowiedź, rozdający = gracz 0, Włóczykij = ręce odkryte).
+ * 2026-12-15: Zielnik Paszczaka [zielnik] gotowy (silnik Emissary, rośliny stałe, jokery Włóczykij i Ryjek po kolei; bot z wyszukiwaniem 40 prób: solo 6+ ok. 68-83%, 2 os 58-79% w zależności od liczby prób).
