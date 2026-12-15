@@ -113,7 +113,7 @@ Wygrane bota porównaj z tabelą "Skąd te liczby" z pliku zasad (ten sam tryb, 
      - Zima: odkryta liczba niższa niż wierzch: nic; inaczej as tego koloru, potem wierzchnie drewno, potem zaspa. Równa nie zdarza się (karty są po jednej).
        As albo kolor skończony: nic. Zanim zaszkodzi: 'warcz' (Mała Mi, decyduje gracz 0) tylko, gdy jest wolna i karta by zaszkodziła.
      - Jokery według zasad, także przy dobieraniu; Bobek zabiera najwyższą kartę temu, kto go odkrył. Przetasowanie trzy razy, czwarte = przegrana.
-       Uwaga: symulator ma months 2, zasady mówią trzy razy: wpisz 3 i sprawdź obie wartości w teście, w raporcie podaj wygrane dla obu.
+       (Domyślne months 2 w symulatorze jest stare; tabela w zasadach jest liczona dla 3, sprawdzone.)
      - Odrzucone są jawne (kwiat z nich bierze). Ruch zimy zawsze w dzienniku i z postojem Dalej: co odkryła i co zgasło.
     Cel: 2 os 67 / 56 / 44%, 3 os 66 / 53 / 41%.
 
