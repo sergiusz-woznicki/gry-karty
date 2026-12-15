@@ -30,6 +30,42 @@ KOLEJNOŚĆ (mniejszymi paczkami, commit i push po każdej; user gra między nim
  Kampanie (Wyspy, Latarnie, Listopad, Buka, Wyrocznia...): mecz = kampania, stan między rozdaniami w m (jak mecze w Stoliku); zapis jak dotąd.
  Koop z żoną: tryby koop grane przez usera z botem-partnerem (jak koop w głównym Stoliku); ciche zasady (o kartach cisza) bot przestrzega.
 
+KROK 0 SZCZEGÓŁOWO (dla wykonawcy; sprawdzone w kodzie 2026-12-15)
+ a) Dane gier do spisu: NIE z info/_spis.txt (tam ich nie ma), tylko z gry/spec-coop-klimat/coop-klimat-karty.txt, linie
+    " * Nazwa [muminki-xxx] (z Czegoś): 1-4 os, 25 min. Opis." (czasem "6 dni po 15 min", "cały wieczór"). Nowy moduł stolik/spec/dane.mjs:
+    parsuje te linie; kolekcja z przedrostka (muminki- -> mumin, allin- -> allin); grupa = nagłówek sekcji nad linią ("Muminki, fioletowa",
+    "Muminki, z roślinami", "Muminki, obie talie", "All In: Predictions" oraz sekcja "1. GRY" z Przepowiedniami i Wyrocznią -> grupa "All In").
+    Czas: do 20 min ◔, do 40 ◑, dłużej / kampania ●. Miar brak (pole puste, strona ma to znieść). Tryby: z G.opcje gry ("solo", "koop", "2").
+ b) Id gier = końcówka nazwy pliku: muminki-perly -> 'perly', allin-gabinet -> 'gabinet' itd. Test w gry.mjs (tryb spec): id nie koliduje z
+    żadnym z stolik/gry/*.js. G.plik = 'spec-coop-klimat/coop-klimat-muminki-perly.txt' (build czyta ../gry/${G.plik} jak dotąd).
+ c) Spis kolekcji: stolik/spec/mumin/spis.js i stolik/spec/allin/spis.js, ten sam kształt co stolik/gry/spis.js (export SPIS = [{grupa, gry: [id...]}]).
+ d) Wygląd kart ("skóra"): JEDYNA zmiana w stolik/wspolne/karty.js: let SKORA = null; export const ustawSkore = f => { SKORA = f; };
+    karta = k => SKORA ? SKORA(k) : (dotychczasowe). Nic więcej w głównym kodzie. stolik/spec/talie.js eksportuje SKORY = { fiolet, rosliny, allin }
+    i CSS kolekcji (kolory klas). Każda karta: <span class="kX" title="pełna nazwa">ranga+znak</span>, tekst krótki jak teraz (szerokości się nie
+    zmieniają), nazwa postaci/rośliny/symbole w title oraz, dla All In, symbole efektów małym indeksem (np. 7♠<sub>BM</sub>, gdy gra ich używa).
+    Muminki: zwykłe znaki ♣♦♥♠ w kolorach talii (fioletowa: ♣ zielony, ♦ żółty/ciemnozłoty dla kontrastu, ♠ bordowy, ♥ morski; roślinna: ♣ żółty,
+    ♦ oliwkowy, ♠ niebieski, ♥ różowy); jokery (kolor 4 w karty.js, ★) z nazwą w title. All In: znaki zastępcze tekstowe (zegar ◷, maska ☻,
+    skarabeusz ✦, drzewo ♣ — wybierz czytelne, jeden znak), tabela symboli z coop-klimat-karty.txt sekcja 4 w talie.js. Gra deklaruje G.talia
+    ('fiolet' | 'rosliny' | 'allin'); preferencja Talia (4/2 kolory) w spec nie zmienia kolorów talii. Kolory sprawdź na jasnym i ciemnym motywie.
+ e) Budowa: osobny plik stolik/spec/build.mjs (uruchamiany z katalogu stolik/: node spec/build.mjs [mumin|allin] [id...]), na wzór build.mjs
+    (te same szablony wspolne/gra.html, index.html, styl.css + CSS z talie.js, ten sam strona.js). Wejście esbuild:
+    import { stolik } from './wspolne/stol.js'; import { ustawSkore } from './wspolne/karty.js'; import { SKORY } from './spec/talie.js';
+    import G from './spec/mumin/<id>.js'; ustawSkore(SKORY[G.talia]); stolik(G);
+    Wynik: dist/mumin/index.html (spis kolekcji: nagłówek "Stolik: Muminki", link "← wszystkie gry" do ../), dist/mumin/<id>/index.html,
+    dist/mumin/sw.js (kopia sw.js; strona.js rejestruje 'sw.js' względnie, więc kopia w każdym katalogu kolekcji). index.html ma w strona.js
+    dociąganie brydz/licytacja.js — w spisie kolekcji ma to nie szkodzić (sprawdź, ewentualnie warunek). package.json: "build": "node build.mjs && node spec/build.mjs",
+    workflow uruchamia npm run build, więc nic w nim nie trzeba poza ścieżkami (stolik/** i gry/** już są). Główny build.mjs: tylko link na dole
+    dist/index.html do mumin/ i allin/ (np. w index.html stały akapit), żadnych gier spec w spisie/filtrach.
+ f) Testy: test/gry.mjs, test/diagnoza.mjs, test/ekran.mjs przyjmują zmienną SPEC=mumin|allin: wtedy SPIS z spec/<kol>/spis.js, import
+    ../spec/<kol>/<id>.js, ekran czyta dist/<kol>/<id>/. Bez SPEC działają dokładnie jak dziś. package.json "test": "node test/gry.mjs &&
+    SPEC=mumin node test/gry.mjs && SPEC=allin node test/gry.mjs" (zmienne w stylu cross-platform: użyj node -e lub skryptu test/wszystko.mjs,
+    bo user ma Windows). Testy szczegółowe test/gra-<id>.mjs dla gier spec: test/spec-<id>.mjs (żeby nie mylić z głównymi).
+ g) Gra próbna: Korale Mamusi ('perly', z Black Hole, stolik/gry/otwarte.js). Najpierw przeczytaj coop-klimat-muminki-perly.txt i opisz sobie
+    różnice względem otwarte.js (2 os na zmianę, cisza). Gdy reguła Black Hole wymaga zmian w silniku: kopiuj potrzebny kawałek do pliku spec,
+    nie zmieniaj otwarte.js.
+ h) Kontrola na koniec kroku 0: npm test całość OK; node build.mjs && node spec/build.mjs OK; node test/glowna.mjs <scratch> pokazuje link do
+    kolekcji i nic więcej się nie zmieniło; zrzut dist/mumin/index.html i gry perly (390/620/936 px, jasny i ciemny) obejrzany; git status czysty.
+
 ZASADY PRACY (z pamięci projektu)
  * Każda gra: test/gra-<id>.mjs z przykładami z zasad, node test/gry.mjs, diagnoza (każda reguła/akcja zachodzi; martwa reguła = bug), ekran w Chrome
    na 390/620/936 px, obejrzane zrzuty. User jest konsumentem, nie testerem.
