@@ -212,7 +212,7 @@ Cele w procentach: kolejne części kampanii albo poziomy.
  L. Kometa, id 'kometa', rośliny (sim/kometa.js). Solo do 4 os. Drogi rosną i zmieniają kolor, kometa w dół; roślina na drodze zatrzymuje kometę w tej turze; as tylko na kometę. Cel 2 os 82 / 59 / 39, solo 84 / 47 / 39.
  M. Kapelusz Czarodzieja, id 'kapelusz', fiolet (sim/kapelusz.js). 2-4 os. Zapowiedź rangi, wrzuć, wyjmij (najwyżej trzy zostają), Bobek raz. Bot gra według zapowiedzi i je pamięta. Cel 2 os 98 / 79 / 44 w 8 / 7 / 6 rundach.
  N. Pamiętniki Tatusia, id 'pamietnik', rośliny (gra główna Peasant's Revolt nie ma wersji w Stoliku; silnik z sim/pamietnik.js). Opowieść ±1 albo ten sam kolor, notes daje dobieranie, strony dają wygraną. Cel 75, 63, 75, 59.
- Rok w Dolinie: na końcu, rozpisze prowadzący (łączy gry, a List w butelce wypada).
+ Rok w Dolinie: pominięty (decyzja usera: to tylko zbiór innych gier).
 
 ZASADY PRACY (z pamięci projektu)
  * Każda gra: test/gra-<id>.mjs z przykładami z zasad, node test/gry.mjs, diagnoza (każda reguła/akcja zachodzi; martwa reguła = bug), ekran w Chrome
@@ -225,5 +225,5 @@ ZASADY PRACY (z pamięci projektu)
  * Gdy zasady w pliku są niejasne lub sprzeczne z symulatorem (sim/<nazwa>.js): poprawić zasady (krótko) i powiedzieć userowi.
 
 STAN
- * 2026-12-15: krok 0 i paczka 2 gotowe, przejrzane i opublikowane: perly, teatr, zielnik, randki, zima. W robocie: paczka 3 (All In), 4 (Melodia). Potem 5. List w butelce pominięty (decyzja usera).
+ * 2026-12-15: krok 0 i paczka 2 gotowe, przejrzane i opublikowane: perly, teatr, zielnik, randki, zima. W robocie: paczka 3 (All In), 4 (Melodia). Potem 5. List w butelce i Rok w Dolinie pominięte (decyzja usera).
  * Zielnik we dwoje: mocny bot 6+ 90% (zasady 53%, stary słabszy symulator); próg do decyzji usera po grze.
