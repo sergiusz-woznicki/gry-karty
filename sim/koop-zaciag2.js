@@ -1,0 +1,2 @@
+const { koop, DEF, E } = require('./zaciag2.js'); E.setSeed(5); const a = process.argv, N = +a[2], nP = +a[3], o = { ...DEF, vis: 1, clife: 30, ...(a[4] ? JSON.parse(a[4]) : {}) };
+for (const sx of [{ w: [2, 1, 1, 2], hb: .3, bmin: 1 }, { w: [2, 1, 2, 2], hb: .3, bmin: 3 }, { w: [1, 1, 0, 3], hb: .3, bmin: 1 }]) { let win = 0, T = 0; for (let i = 0; i < N; i++) { const r = koop(nP, sx, o); win += r[0]; T += r[1]; } console.log(nP, JSON.stringify(sx.w), a[4], 'wygrane', (100 * win / N).toFixed(0) + '%', 'tur', (T / N).toFixed(0)); }

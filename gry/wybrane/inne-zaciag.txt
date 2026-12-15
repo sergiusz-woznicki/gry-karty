@@ -1,51 +1,52 @@
 ZACIĄG
-2 os, koop 1-3 os, dwie talie, ok. 30 min. Budowanie talii. Pomysł własny, sprawdzony symulatorem. W stronę Star Realms, ale karta znaczy tylko "ile" i "czego".
+2 os, koop 1-3 os, dwie talie, ok. 30 min. Budowanie talii i zaplecza. Pomysł własny, sprawdzony symulatorem. W stronę Star Realms, ale karta znaczy tylko "ile" i "czego".
 
-Wersja tematyczna (Muminki, Buka i latarnie, kampania): Latarnie, coop-klimat-muminki-latarnie.txt
+Wersja tematyczna (Muminki, Buka i latarnie, kampania): Latarnie, coop-klimat-muminki-latarnie.txt (na pierwszych zasadach Zaciągu, sprzed zaplecza)
 
-W skrócie: kupujesz karty z rynku do swojej talii. Liczba to siła, kolor to rodzaj siły. Budowanie talii: złoto kupuje, miecze ranią, kiery leczą.
+W skrócie: kupujesz karty z rynku do swojej talii. Liczba to siła, kolor to rodzaj siły: złoto kupuje, miecze ranią, kiery leczą, trefle stają w zapleczu jako mury, które co turę dają złoto.
 
 
 Przygotowanie
 
- * Każdy: A (=1) i 2 w czterech kolorach (8 kart), potasowane. Życie 25 (krócej 20).
- * Rynek: reszta obu talii bez A i 2. 7-K potasuj, na wierzch potasowane 3-6. Pięć odkrytych.
+ * Każdy: A (=1) i 2 w czterech kolorach (8 kart), potasowane. Życie 25.
+ * Rynek: reszta obu talii bez A i 2, rozłożona na cztery stosy kolorów, odkryte, od najtańszej na wierzchu: 3 3 4 4 5 5 6 6 W W D D K K 7 7 8 8 9 9 10 10. Losu na rynku nie ma: kupuje się wierzchnią kartę stosu.
 
 Tura
 
  1. Dobierz pięć (zaczynający w pierwszej turze cztery). Za każdy kolor, w którym masz co najmniej dwie karty: dobierz jedną, raz na kolor.
- 2. Zagrywasz całą rękę. Siła koloru = najwyższa liczba wśród jego kart + 1 za każdą inną jego kartę z liczbą. Figury tego koloru (jedna czy kilka) podwajają tę siłę raz; same nie dodają nic. Same figury, bez liczb: siła 1.
-    Przykład ♥ 1, 2, Q, K: 2 + 1 = 3, figury podwajają: 6. ♥ Q, K: 1.
-    ♦ złoto: tyle możesz wydać na rynku, na dowolnie wiele kart. Karta kosztuje swoją liczbę, figura 6.
-    ♠ obrażenia.
-    ♥ leczenie, do początkowego życia.
-    ♣ palisada działa inaczej niż reszta: siła koloru się nie liczy, tylko jedna karta. Twoja najwyższa ♣ z liczbą od 3 wzwyż (nie A, nie 2) zostaje przed tobą jako palisada, zamiast iść na zużyte. Palisadę masz najwyżej jedną: nowa wchodzi tylko, gdy jest wyższa od obecnej, a stara idzie wtedy na zużyte. Palisada leży między turami, aż ktoś cię zaatakuje (niżej).
- 3. Każdy kolor poza ♦ możesz w tej turze zamiast jego działania zamienić w złoto: wtedy każda jego karta to 1 złoto (figura też). Cały kolor naraz: albo działa, albo jest złotem. Przydaje się, gdy np. nie masz czego leczyć albo atak nie przebije palisady.
- 4. Po turze wolno jedną zagraną kartę (już użytą) wyrzucić na zawsze z gry, zamiast na zużyte. Reszta i kupione na zużyte. Zużyte tasujesz, gdy talia pusta.
+ 2. Zaplecze daje 1 złoto za każdą swoją kartę.
+ 3. Zagrywasz całą rękę. Każda karta osobno: działa w swoim kolorze albo daje 1 złoto (figura też).
+    Siła koloru = najwyższa liczba wśród jego działających kart + 1 za każdą inną jego kartę z liczbą. Figury tego koloru (jedna czy kilka) podwajają siłę raz; same nie dodają nic. Same figury: siła 1.
+    Przykład ♥ 1, 2, D, K: 2 + 1 = 3, figury podwajają: 6. ♥ D, K: 1.
+    ♦ złoto: tyle wydajesz na rynku, na dowolnie wiele kart. Karta kosztuje swoją liczbę, figura 6.
+    ♠ atak.
+    ♥ leczenie, do 25.
+    ♣ zaplecze: każda działająca ♣ staje przed tobą jako mur (siła koloru się nie liczy; mur to liczba karty, figura 10). Najwyżej trzy; czwarta wchodzi w miejsce najniższego (ten idzie na zużyte), jeśli jest od niego wyższa; inaczej daje 1 złoto.
+ 4. Atak trafia najpierw w najwyższy mur przeciwnika. Atak nie mniejszy od muru burzy go (mur na zużyte właściciela), a reszta ataku rani. Atak mniejszy: mur stoi, nic nie przechodzi. Pozostałe mury tylko dają złoto.
+ 5. Kupujesz wierzchnie karty stosów rynku, na zużyte. Po turze wolno jedną zagraną kartę wyrzucić na zawsze z gry. Reszta na zużyte. Zużyte tasujesz, gdy talia pusta.
 
- * Atak na palisadę: obrażenia mniejsze o jej liczbę, a ona idzie na zużyte właściciela.
- * Życie 0: koniec. Skończyła się talia rynku: dokończcie kolejkę, wygrywa, kto ma więcej życia.
+ * Życie 0: koniec. Puste dwa stosy rynku: dokończcie kolejkę, wygrywa, kto ma więcej życia (równo: więcej murów).
 
 
 Koop 1-3 os (wspólne życie 30)
 
- * Każdy ma swoją talię i palisadę, reszta jak wyżej. 3 os: trzeci gracz bierze A i 2 z trzeciej talii (w dwóch starcza ich dla dwóch).
- * Po każdej turze wróg odkrywa kartę z talii rynku (figura = 10), potem wypada ona z gry:
-   ♠ rani was o tyle (minus palisada grającego, która się zużywa). ♥ leczy wroga. ♣ mur: zostaje wyższy z odkrytych. ♦ zabiera najdroższą kartę z rynku.
- * Atak silniejszy od muru burzy go, rani nadwyżka.
- * Życie wroga: solo 80, 2 os 60, 3 os 40. Trudniej o 20 więcej (3 os o 10).
- * Przegrana: życie 0 albo koniec talii rynku.
+ * Każdy ma swoją talię i zaplecze, reszta jak wyżej. 3 os: trzeci gracz bierze A i 2 z trzeciej talii.
+ * Po każdej turze wróg bierze dwie wierzchnie karty stosów, po kolei ♠ ♥ ♣ ♦ ♠ ... (pusty stos pomija; figura = 10). Karta wypada z gry:
+   ♠ atak na grającego (jego mury jak wyżej). ♥ leczy wroga, do jego początkowego życia. ♣ mur wroga: zostaje wyższy. ♦ nic: tylko znika z rynku.
+ * Wasz atak na wroga: mur jak wyżej (burzy go atak nie mniejszy, rani reszta).
+ * Życie wroga: solo 80, 2 os 50, 3 os 40. Trudniej: 100, 60, 50.
+ * Przegrana: życie 0 albo pusty rynek.
 
 
 Podpowiedzi
 
- * Na początku ♦ i wszystko, co nieużyte, w złoto. Wyrzucaj dwójki i asy, gdy są już słabe.
- * Kolorów szukaj po dwa: drugi w ręce to dobranie. Samo ♠ przegrywa.
- * Palisada zatrzymuje tylko słabe ataki; nie kupuj samych ♣.
+ * Na początku ♦ i ♣ (mury z asów i dwójek to już złoto co turę), resztę w złoto. Wyrzucaj słabe asy i dwójki, gdy masz lepsze.
+ * Wierzch stosu widzą obaj: tania karta kupiona teraz odsłania droższą dla przeciwnika.
+ * Kolorów szukaj po dwa: drugi w ręce to dobranie. Atak słabszy od muru to zmarnowane karty: daj je w złoto.
 
 
-Skąd te liczby (sim/zaciag.js)
+Skąd te liczby (sim/zaciag2.js, turniej strategii sim/turniej-zaciag2.js, koop sim/koop-zaciag2.js)
 
- * Kupujący z planem wygrywa z losowym 91%. Samo ♠ albo ♠ ze złotem: 10-20% przeciw kupującemu wszystko po trochu. Różne proporcje wszystkich kolorów: prawie po równo, byle nie przesadzić z ♣ (35%). Zaczynający 49-53%. Ok. 22 tury na gracza, z życiem 20 17.
- * Koop: solo 80 67%, 100 52. 2 os 60 71, 80 57. 3 os 40 72, 50 62.
- * Poprawione po symulacji: w szkicu złoto było tylko z ♦ i przez 40 tur kupowało się 6 kart, a palisada i ♥ dawały pat w połowie partii.
+ * Turniej 30 losowych strategii: najlepsza wygrywa 86% partii, najsłabsza 9%; najlepsza z losowym 97%. W czołówce różne drogi: mury z atakiem, sam ♠ z ♦, ♥ z ♠. Ok. 21 tur na gracza, 43% partii kończy się śmiercią, reszta rynkiem; pata nie ma, remisy w lustrzanych partiach 3%.
+ * Koop: solo 80 51-56%, 2 os 50 77-79, 3 os 40 35-85 (zależnie od planu).
+ * Zmiany z 2026-12 (pierwsza wersja grała się nudno): rynek jako losowy rząd pięciu kart z tanimi na wierzchu (czekanie na swój kolor, figury pod koniec) -> stosy kolorów bez losu; złoto z całego koloru -> z każdej karty osobno; jedna palisada, która spadała po każdym ataku -> zaplecze do trzech murów z produkcją. Gdy atak musiał burzyć wszystkie mury, lustrzane partie kończyły się remisem w 45%, stąd tylko najwyższy mur.
