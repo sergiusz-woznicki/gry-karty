@@ -224,6 +224,10 @@ ZASADY PRACY (z pamięci projektu)
  * Commity małymi paczkami, bez Co-Authored-By; push na main publikuje (sprawdzić gh run i stronę na żywo).
  * Gdy zasady w pliku są niejasne lub sprzeczne z symulatorem (sim/<nazwa>.js): poprawić zasady (krótko) i powiedzieć userowi.
 
-STAN
- * 2026-12-15: krok 0 i paczka 2 gotowe, przejrzane i opublikowane: perly, teatr, zielnik, randki, zima. W robocie: paczka 3 (All In), 4 (Melodia). Potem 5. List w butelce i Rok w Dolinie pominięte (decyzja usera).
+STAN (2026-12-15)
+ * Gotowe i przejrzane przez prowadzącego: perly, teatr, zielnik, randki, zima, melodia.
+ * Gotowe, NIEPRZEJRZANE: allin gabinet, wyrocznia, przepowiednie (sprawdzić: liczniki bez wyjątków, wygrane bota wobec zasad, po jednym zrzucie, odstępstwa w G.wersja).
+ * W robocie u Sonnetów: allin maszyna, potem sen; mumin buka, potem park, wyspy, listopad, pary (paczka 5 A-E). Co zrobione: git log i spis.js obu kolekcji. Gra bez wpisu w spis.js = w toku.
+ * Potem: paczka 5 F-N. Na koniec pełne npm test, gh run, curl żywych stron.
+ * Pominięte (decyzja usera): List w butelce, Rok w Dolinie.
  * Zielnik we dwoje: mocny bot 6+ 90% (zasady 53%, stary słabszy symulator); próg do decyzji usera po grze.
