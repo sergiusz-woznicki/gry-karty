@@ -119,6 +119,73 @@ Wygrane bota porównaj z tabelą "Skąd te liczby" z pliku zasad (ten sam tryb, 
 
  Na koniec paczki: pełne npm test, pełna budowa, push, gh run do końca (success), curl żywych stron mumin/ i mumin/<id>/ dla każdej gry.
 
+WSPÓLNE DLA PACZEK 3-5 (kolekcja całości, bez Listu w butelce: user go pomija)
+ * Rozstrzyga: plik zasad, potem symulator. Nic nie upraszczać po cichu: odstępstwo do G.wersja i do raportu.
+ * test/spec-<id>.mjs: przykłady z zasad + licznik KAŻDEJ reguły i rodzaju ruchu (asercja > 0, bez wyjątków; tak przeszła zepsuta wspólna kępka w Koralach)
+   + wygrane bota wobec tabeli "Skąd te liczby" w tym samym trybie (różnica w dół ponad 15 punktów = szukać buga; mocniejszy bot może wygrywać częściej,
+   ale wtedy sprawdź, że losuj() naprawdę miesza wszystko, czego gracz nie widzi).
+ * Wspólne decyzje (pomoc, żetony, jokery) podejmuje gracz 0, boty się zgadzają. Zdarzenia, które nie są ruchem, do dziennika przez G.zdarzenia(s, r, przed).
+ * Kampania = jeden mecz, stan w m; opcja "Część": cała kampania albo jedna wybrana (user chce poznawać gry, nie przechodzić sześciu scenariuszy do siódmego).
+   Teksty fabularne z pliku zasad dosłownie: przed częścią i po niej, jednym ekranem, zwijane albo krótkie, nie zasłaniają gry.
+ * Najdłuższa decyzja bota do ok. 1,5 s. Gdy ISMCTS słaby (dużo ruchów, długi horyzont), przenieś bota z symulatora do G.rada.
+ * Wzorce: spec/mumin/{teatr,randki,zielnik,zima}.js i ich testy.
+ * Równoległa praca: commituj tylko własne pliki, podając ścieżki (git commit -- pliki), bez git add -A, bez stash i reset. PLAN.txt zmienia tylko prowadzący.
+   Zmiany w stolik/wspolne tylko, gdy konieczne, małe, zgodne wstecz, osobnym commitem. Push odrzucony: git pull --rebase.
+
+PACZKA 3: ALL IN (stolik/spec/allin/, talia 'allin', symbole z talie.js). Commit po każdej grze.
+ A. Gabinet snów, id 'gabinet' (sim/gabinet.js, gabinet2.js: funkcje doIcons, leave, endTurn, cand, mc są wzorem silnika i bota).
+     - Stan: talia, odrzucone (jawne), kolejka pacjentów, fotele [{k, wsp: [], spi}], ręce, olśnienia, cierpliwość, wgląd, wyjaśnieni.
+     - Fazy: 'zagraj' (dwa razy; ruch = karta + sposób: wspomnienie u pacjenta i, wspomnienie za dwa olśnienia, interpretacja, przełom asem na waleta albo damę),
+       'symbol' (kolejka symboli od góry; każdy wykonaj albo pomiń; z karty albo z pożegnania), 'odrzuc' (ponad 7 na ręce), dzwonek sam, z wpisem i postojem Dalej.
+     - Symbole: F dobierz; B wierzch odrzuconych (zagrana karta trafia na odrzucone dopiero po swoich symbolach); W wymiana w ciemno z wybranym partnerem (partner sam wybiera
+       swoją, solo: z wierzchem odrzuconych); cyfra n: odkryj n, weź jedną; M olśnienie; S uśpij pacjenta; O wgląd: ręce wszystkich widoczne do końca mojej następnej tury.
+       Pożegnanie może uruchomić kolejne symbole: kolejka, nie rekurencja w ekranie.
+     - Dzwonek dokładnie jak w zasadach: śpiący nie zajmuje fotela i budzi się po dzwonku; pełne fotele: -1, najdłużej czekający na spód kolejki, wspomnienia na odrzucone.
+     - Żeton oka ("ten pacjent jest mój") pomijamy, bo bot nie ma go jak czytać: wpisz to w G.wersja.
+     - Opcje: 1-4 os (domyślnie 2), cierpliwość 12 / 10 / 9 / 8 (domyślnie 10). Cel: 2 os 97 / 90 / 59% przy 10 / 9 / 8, solo 75 / 50 przy 9 / 8.
+ B. Miasto Wyroczni, id 'wyrocznia' (silnik siatki: skopiuj potrzebne z gry/optrita.js; reguły wykopu, monet i sezonów: sim/wyrocznia.js funkcje chal, est, capture, moves).
+     - Rozdanie = tydzień, mecz = kampania siedmiu sezonów (albo jeden sezon z opcji). W m: siatka, talia, znaleziska, piasek, monety, pamiątki, ekipa, wyniki sezonów.
+       Koniec sezonu sprawdza się PO niedzieli, przegrana ma pierwszeństwo. Kasa: do 3 monet po wygranym sezonie, po przegranym 0. W kasie najwyżej 6.
+     - Fazy: 'ekipa' (tylko na początku sezonu 3-7: dwoje z dostępnych), 'poczatek' (Halicka: podejrzyj dwie; pieczęć z planem; nasiona), 'dzielnica', 'przepowiednia' (sezon 7),
+       'wykop' (karta + linia z brzegu; obok: sondaż, podkop Hamida, kompas), 'zabierz', 'oko' (trzy zakryte), 'ratunek' (przekład Lang, klisza Brandta, skarabeusz: pytanie tylko,
+       gdy wykop przegrany i da się go uratować), niedziela.
+     - Podejrzana karta (sondaż, Halicka) jest znana graczom, ale nie odkryta: osobna flaga, na ekranie widoczna inaczej; losuj() jej nie miesza.
+     - Sezony: 2 bez odkrytej przekątnej, 3 limit 5 tygodni, 4 wydmy (spirala innego rodu), 5 Drzewo podwójnie, 6 dzielnica zawsze maska i jedna karta zakryta do talii, 7 przepowiednia.
+       Każda pamiątka z katalogu sezonów działa raz w kampanii; w trybie jednego sezonu pamiątek nie ma, monety na start 2 (sezon 1: 0), ekipa do wyboru jak w zasadach.
+     - 2 os: ręka jawna, wykopy na zmianę z botem, każde ma jednego specjalistę. Domyślnie solo.
+     - Cel (jeden sezon): 90, 78, 71, 73, 69, 63, 55% kolejno dla sezonów 1-7 (średnio po parach).
+ C. Przepowiednie, id 'przepowiednie' (wzór gry/ninety.js, sim/przepowiednie.js).
+     - 36 kart 6-A. Zapowiedź z klanów odłożonych trzech: ♦ 0, ♠ 1, ♥ 2, ♣ 3. Atu: 1. wieczór bez, potem według liczby spełnionych poprzednio: 0 ♦, 1 ♠, 2 ♥, 3 ♣.
+     - Mecz = 9 wieczorów. Odkryta jest liczba, odłożone karty zostają zakryte. Moneta tylko, gdy karta BIORĄCA lewę ma M. Dwa żetony ratują pudło o jedną lewę:
+       po wieczorze pytanie do gracza 0, kogo ratować (albo nikogo).
+     - 3 os (dwa boty) i 2 os (bot + automa: kolumny 3x3, zawsze przepowiada 3, gra według reguły z symulatora; liczy się do atu, nie do wyniku).
+     - Cel: 3 os 14+ / 16+ / 18+: 89 / 67 / 39%, 2 os 9+ / 11+ / 13+: 97 / 84 / 57%. Opcja poziomu to próg wygranej.
+ D. Maszyna czasu, id 'maszyna' (sim/maszyna.js; sprawdzanie układów: zobacz gry/poker.js).
+     - Siedem części: para, dwie pary, trójka, ful, kolor, strit, kareta. Skok = rozdanie, mecz = wszystkie skoki (2 os 4, 3 os 3, 4 os 2, solo 8; łatwiej o jeden więcej).
+     - Tura: karta (pierwszy symbol obowiązkowy, reszta do wyboru), nadmiar do 5 na odrzucone, zagrana na ekspozycję; albo pas (wierzch talii na ekspozycję).
+       Cofnięcie za 2 runy: dodatkowy ruch w swojej turze. Spirala: partner mówi najwyższy układ; oko: partner pokazuje cztery karty; wiedza zapisana i widoczna przy graczu.
+     - Zapowiedź po zapełnieniu pierwszego rzędu: po kolei, każdy inną, niezdobytą. Układ lepszy liczy się tylko, gdy ZAWIERA zapowiedziany (jak w symulatorze).
+     - Cel: 2 os 4 skoki 6+ 75%, 3 os 92, 4 os 91, solo 6+ 43. Wygrana od 6 części.
+ E. Wspólny sen, id 'sen' (sim/sen.js; układ rąk i prowadzenie skopiuj z spec/mumin/randki.js).
+     - 40 kart 2-A bez figur, cztery ręce po 10, bez atu; sceny = 12 figur. Scena spełniona: lewę bierze karta jej klanu i w lewie są co najmniej 1 / 2 / 3 karty klanu (walet / dama / król).
+     - Po lewie biorący (za odkrytą rękę: kto ją prowadzi) wybiera jeden symbol z jednej karty lewy albo nic: M żeton, S scena na spód, cyfra: ułóż n następnych scen, O ręce odkryte do następnej lewy.
+       Dwa żetony: scenie wystarczy jedna karta klanu mniej (pytanie tylko, gdy to coś zmienia). Opcja łatwiej: dwie widoczne sceny.
+     - Cel: 8+: 2 os 80, 3 os 77, 4 os 75, solo 86%.
+
+PACZKA 4: MELODIA WŁÓCZYKIJA, id 'melodia' (stolik/spec/mumin/, talia 'rosliny' dla rąk; zagrożenia z fioletowej). Największa gra, dopieścić.
+     - Silnik według sim/melodia.js (setup, reveal, moves, strike, hit, threatAct, bukaAct, round), ale decyzje gracza są prawdziwymi ruchami, nie automatem.
+       Uwaga na różnice: w symulatorze droga wybiera cel przed rundą, a cios i obrót są automatyczne; w grze wybiera się w chwili działania.
+     - Plansza: 3 kolumny, rząd startu + 3 albo 4 rzędy. Na polu: zakryte, zagrożenie (kolor i liczba, znak obrócenia), znalezisko, pionki postaci (skrót imienia), Buka.
+       Na 390 px wszystko czytelne i klikalne; start na dole, ostatni rząd u góry. Skutki liczb pokazuj w dzienniku po kolei (1-10), z postojem Dalej po zagrożeniach.
+     - Fazy: 'start' (pole startowe), 'plan' (dwie karty: krok, potem czyn; albo odpoczynek i karta do odrzucenia na zawsze), potem odliczanie 1-10: 'krok' (pole albo stój),
+       'czyn' (cel czynu, podniesienie znaleziska albo nic), 'cios' (odrzuć kartę nie niższą albo strać jedną na zawsze), 'zaslon' (Muminek: wziąć cios na siebie), 'remis' (tylko gdy ma znaczenie).
+     - Rozmowa: boty wybierają plan PIERWSZE i mówią to, co wolno: "szybko" (krok 1-3), "średnio" (4-7), "późno" (8-10) i zamiar słowami ("idę po znalezisko", "przegonię chłód"),
+       nigdy liczby. Gracz widzi te zdania, zanim wybierze swoje karty. Karty botów zakryte do odkrycia.
+     - Moce: Mała Mi wchodzi w gąszcz, Muminek zasłania, Migotka odkrywa o dwa w linii, Tatuś przy odpoczynku oddaje po jednej zużytej każdemu na swoim polu.
+     - Osoby: solo (dwie postacie, obie moje), 2, 3, 4 (zmierzch o jedną krótszy). Wybór postaci gracza w opcjach. Scenariusze 1-6 według tabeli w zasadach; mecz = kampania
+       albo jeden scenariusz (domyślnie scenariusz 1); w kampanii przegrany można powtórzyć, wynik = ile za pierwszym razem. Łatwiej: dwie karty zmierzchu więcej albo odkryte ręce.
+     - Bot: options, evalS i dwa przebiegi planów z symulatora jako G.rada (w każdej fazie). Cel: 2 os 73-89%, 3 os 90-98, 4 os 81-100 zależnie od scenariusza.
+
 ZASADY PRACY (z pamięci projektu)
  * Każda gra: test/gra-<id>.mjs z przykładami z zasad, node test/gry.mjs, diagnoza (każda reguła/akcja zachodzi; martwa reguła = bug), ekran w Chrome
    na 390/620/936 px, obejrzane zrzuty. User jest konsumentem, nie testerem.
