@@ -21,9 +21,11 @@ f = puste(); f[0] = [K(0, 9)]; f[8] = [K(0, 8)]; ustaw(s = nowa('normalnie'), f)
 // kieszeń: wsunięta karta gra się jak z kępki; tylko raz w grze
 f = puste(); f[0] = [K(0, 9), K(0, 2)]; ustaw(s = nowa(), f, { top: K(0, 5) }); G.graj(s, { a: 'kie', k: K(0, 2) }); assert.equal(s.kie[0], K(0, 2)); assert.equal(s.tura, 1); assert.equal(s.ku[0], 1);
 G.graj(s, 'pas'); G.graj(s, K(0, 2)); assert.equal(s.kie[0], null); assert.equal(s.top, K(0, 2));
+// wspólna kępka: dostępna dla obojga
+f = puste(); f[16] = [K(0, 4), K(0, 6)]; ustaw(s = nowa('normalnie'), f, { top: K(0, 5) }); assert.deepEqual(G.ruchy(s), [K(0, 6)]); s.tura = 1; assert.deepEqual(G.ruchy(s), [K(0, 6)]);
 // wygrana: 52 korale
 s = nowa(); f = puste(); f[0] = [K(0, 2)]; ustaw(s, f, { sz: Array(51).fill(0).map((_, i) => 1000 + i), top: K(3, 1) }); G.graj(s, K(0, 2)); assert.ok(s.koniec && s.wygrana);
 // liczniki w partiach (tak grają boty szybko): K, Q, J, pas, kieszeń zachodzą
-const lic = { K: 0, Q: 0, J: 0, pas: 0, kie: 0, wsp: 0 }; for (let z = 0; z < 60; z++) { const t = nowa('latwo', z), r = los(z + 5); while (!t.koniec) { const L = G.ruchy(t), x = G.szybki(t, L, r); if (x === 'pas') lic.pas++; else if (typeof x === 'object') lic.kie++; else { const q = x & 15; if (q === 13) lic.K++; if (q === 12) lic.Q++; if (q === 11) lic.J++; } G.graj(t, x); } }
-for (const [k, n] of Object.entries(lic)) if (k !== 'wsp') assert.ok(n > 0, 'reguła nie zachodzi: ' + k);
+const lic = { K: 0, Q: 0, J: 0, pas: 0, kie: 0, wsp: 0 }; for (let z = 0; z < 60; z++) { const t = nowa('latwo', z), r = los(z + 5); while (!t.koniec) { const L = G.ruchy(t), x = G.szybki(t, L, r); if (x === 'pas') lic.pas++; else if (typeof x === 'object') lic.kie++; else { if (/wspólnej/.test(G.opis(t, x))) lic.wsp++; const q = x & 15; if (q === 13) lic.K++; if (q === 12) lic.Q++; if (q === 11) lic.J++; } G.graj(t, x); } }
+for (const [k, n] of Object.entries(lic)) assert.ok(n > 0, 'reguła nie zachodzi: ' + k);
 console.log('   perly: liczniki', JSON.stringify(lic));

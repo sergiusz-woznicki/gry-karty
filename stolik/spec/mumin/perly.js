@@ -2,7 +2,7 @@
 // Silnik osobny (otwarte.js zostaje bez zmian): 17 kępek po 3 odkryte, as pik na sznurze, ruch = wierzch własnej albo wspólnej kępki o jeden wyżej lub niżej.
 import { S, R, K, talia, karta, kart } from '../../wspolne/karty.js'; import { tasuj } from '../../wspolne/los.js'; import { kopia } from '../../wspolne/bot.js';
 const AS = K(3, 1), SKRAJ = 8, WSP = 16, POZ = { latwo: 'łatwo (z kieszeniami)', normalnie: 'normalnie', trudno: 'trudno (bez mocy postaci)' };
-const wlasc = i => i < SKRAJ ? 0 : i < 2 * SKRAJ ? 1 : 2, gora = (s, i) => s.f[i][s.h[i] - 1];
+const wlasc = i => i < SKRAJ ? 0 : i < 2 * SKRAJ ? 1 : WSP, gora = (s, i) => s.f[i][s.h[i] - 1];
 const sasiad = (a, b, dwa) => { const d = Math.abs(R(a) - R(b)); return d === 1 || d === 12 || (dwa && (d === 2 || d === 11)); };
 const dostep = (s, p, i) => { const o = wlasc(i); return o === WSP || o === p || (s.mig && o === 1 - p); };
 const moce = s => s.o.poziom !== 'trudno', kieszen = s => s.o.poziom === 'latwo';
