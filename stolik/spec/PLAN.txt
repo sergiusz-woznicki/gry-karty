@@ -13,10 +13,7 @@ ARCHITEKTURA (decyzja usera: kod pod stolik/, ale osobno, żeby nie obciążać 
    sw.js: kolekcje też offline. Workflow .github/workflows/stolik.yml buduje i testuje także spec.
  * Strona spisu kolekcji: jak główna (filtry, oceny, gwiazdki, miary), osobny klucz localStorage na oceny/wyniki nie jest potrzebny (id gier unikalne).
  * Zasady w aplikacji: tekst z gry/spec-coop-klimat/coop-klimat-<kol>-<nazwa>.txt (jak w głównym Stoliku).
- * Talie na ekranie: kolory i znaki jak na prawdziwych kartach (coop-klimat-karty.txt): Muminki fioletowa (♣ zielony, ♦ żółty, ♠ bordowy, ♥ morski;
-   figury: K Muminek, Q Panna Migotka, J Mała Mi; jokery Hatifnatowie i Bobek), z roślinami (inne kolory, rośliny na 2-9, jokery Włóczykij i Ryjek),
-   All In (zegar, maska, skarabeusz, drzewo; symbole efektów na każdej karcie: F B W n M S O; dwie karty run). Bez grafik z talii (prawa autorskie):
-   tylko kolor, znak, nazwa postaci/rośliny tekstem i symbole literami albo prostymi znakami. Opcja Talia (czterokolorowa) jak w głównym Stoliku.
+ * Talie na ekranie: jak w głównym Stoliku, plus tylko specyficzne oznaczenia symbolicznie (szczegóły w kroku 0 d).
 
 KOLEJNOŚĆ (mniejszymi paczkami, commit i push po każdej; user gra między nimi)
  0. Infrastruktura: budowa, spis, adresy, link z głównej strony, sw.js, workflow, talie.js, jedna gra na próbę, test/ekran.mjs i diagnoza dla spec.
@@ -39,14 +36,16 @@ KROK 0 SZCZEGÓŁOWO (dla wykonawcy; sprawdzone w kodzie 2026-12-15)
  b) Id gier = końcówka nazwy pliku: muminki-perly -> 'perly', allin-gabinet -> 'gabinet' itd. Test w gry.mjs (tryb spec): id nie koliduje z
     żadnym z stolik/gry/*.js. G.plik = 'spec-coop-klimat/coop-klimat-muminki-perly.txt' (build czyta ../gry/${G.plik} jak dotąd).
  c) Spis kolekcji: stolik/spec/mumin/spis.js i stolik/spec/allin/spis.js, ten sam kształt co stolik/gry/spis.js (export SPIS = [{grupa, gry: [id...]}]).
- d) Wygląd kart ("skóra"): JEDYNA zmiana w stolik/wspolne/karty.js: let SKORA = null; export const ustawSkore = f => { SKORA = f; };
-    karta = k => SKORA ? SKORA(k) : (dotychczasowe). Nic więcej w głównym kodzie. stolik/spec/talie.js eksportuje SKORY = { fiolet, rosliny, allin }
-    i CSS kolekcji (kolory klas). Każda karta: <span class="kX" title="pełna nazwa">ranga+znak</span>, tekst krótki jak teraz (szerokości się nie
-    zmieniają), nazwa postaci/rośliny/symbole w title oraz, dla All In, symbole efektów małym indeksem (np. 7♠<sub>BM</sub>, gdy gra ich używa).
-    Muminki: zwykłe znaki ♣♦♥♠ w kolorach talii (fioletowa: ♣ zielony, ♦ żółty/ciemnozłoty dla kontrastu, ♠ bordowy, ♥ morski; roślinna: ♣ żółty,
-    ♦ oliwkowy, ♠ niebieski, ♥ różowy); jokery (kolor 4 w karty.js, ★) z nazwą w title. All In: znaki zastępcze tekstowe (zegar ◷, maska ☻,
-    skarabeusz ✦, drzewo ♣ — wybierz czytelne, jeden znak), tabela symboli z coop-klimat-karty.txt sekcja 4 w talie.js. Gra deklaruje G.talia
-    ('fiolet' | 'rosliny' | 'allin'); preferencja Talia (4/2 kolory) w spec nie zmienia kolorów talii. Kolory sprawdź na jasnym i ciemnym motywie.
+ d) Wygląd kart ("skóra"), DECYZJA USERA: karty wyglądają jak w głównym Stoliku (zwykłe znaki i kolory, preferencja Talia działa),
+    dochodzą TYLKO specyficzne oznaczenia talii, symbolicznie (bez grafik z oryginału):
+     - Muminki fioletowa: zupełnie normalna, bez skóry (G.talia = 'fiolet' -> nic się nie zmienia).
+     - Muminki z roślinami: normalna + mały znak rośliny (np. ❀) przy blotkach, które mają roślinę (lista w coop-klimat-karty.txt sekcja 3),
+       nazwa rośliny w title. Tylko jeśli gra z roślin korzysta albo zasady o nich mówią; inaczej bez znaku.
+     - All In: normalne znaki (zegar ♠, maska ♥, skarabeusz ♦, drzewo ♣) + symbole efektów karty małym indeksem, np. 7♠<sub>BM</sub>
+       (tabela z coop-klimat-karty.txt sekcja 4 w talie.js), objaśnienie liter w title i w zasadach na ekranie; dwie karty run osobno.
+    Technicznie: JEDYNA zmiana w stolik/wspolne/karty.js: let SKORA = null; export const ustawSkore = f => { SKORA = f; };
+    karta = k => SKORA ? SKORA(k) : (dotychczasowe); skóra wywołuje dotychczasowe renderowanie i tylko dokleja oznaczenie. stolik/spec/talie.js
+    eksportuje SKORY = { fiolet: null, rosliny, allin }. Gra deklaruje G.talia. Szerokość kart na ekranie ma się nie rozjechać (sprawdź zrzuty).
  e) Budowa: osobny plik stolik/spec/build.mjs (uruchamiany z katalogu stolik/: node spec/build.mjs [mumin|allin] [id...]), na wzór build.mjs
     (te same szablony wspolne/gra.html, index.html, styl.css + CSS z talie.js, ten sam strona.js). Wejście esbuild:
     import { stolik } from './wspolne/stol.js'; import { ustawSkore } from './wspolne/karty.js'; import { SKORY } from './spec/talie.js';
