@@ -186,6 +186,34 @@ PACZKA 4: MELODIA WŁÓCZYKIJA, id 'melodia' (stolik/spec/mumin/, talia 'rosliny
        albo jeden scenariusz (domyślnie scenariusz 1); w kampanii przegrany można powtórzyć, wynik = ile za pierwszym razem. Łatwiej: dwie karty zmierzchu więcej albo odkryte ręce.
      - Bot: options, evalS i dwa przebiegi planów z symulatora jako G.rada (w każdej fazie). Cel: 2 os 73-89%, 3 os 90-98, 4 os 81-100 zależnie od scenariusza.
 
+PACZKA 5: RESZTA MUMINKÓW (stolik/spec/mumin/). Obowiązuje "WSPÓLNE DLA PACZEK 3-5". Liczby, limity i różnice między częściami kampanii: zawsze z pliku zasad.
+Silnik główny tylko jako wzór: kopiuj potrzebne kawałki, stolik/gry/ bez zmian. Wszystkie gry 2 os: ja i bot-partner, ręka partnera zakryta, chyba że zasady mówią inaczej.
+Cele w procentach: kolejne części kampanii albo poziomy.
+ Część 1 (lewowe i układy)
+ A. Buka, id 'buka', fiolet (wzór gry/lonely.js, sim/buka.js). Buka: rzędy 7-6-7-6, karta odkrywa się od razu, także w środku lewy; dokłada dwie karty automatem z zasad (remis: rząd bliżej, potem z prawej).
+    Moce po zagraniu figury: J odkryj zakrytą, Q wymiana po lewie (zakryte wybory), K Buka dokłada jedną, A następne wyjście moje. Joker po wziętej lewie z płomykami. Kiery i lampa nie na wyjście, póki nie szły.
+ B. Noc świętojańska, id 'park', rośliny (wzór gry/front.js w wersji trzykartowej i jego koop, sim/park.js). Strażnik kładzie automatem (ten sam kolor albo ranga od lewej, potem po kolei), omija nasiona.
+    Figury A K Q J robią swoje przy położeniu. Rozstrzygnięcie wcześniej tylko z dowodem z kart niewidocznych w stole I w rękach; jako ruch "wyrwij", nie automat, gdy to mój tabliczkowy dowód.
+ C. Wyspy Tatusia, id 'wyspy', rośliny (wzór gry/zamki.js i gry/automa.js, sim/wyspy.js). Mecz = wieczór 8 wypraw (opcja krótko: 5 wysp, wygrana od 4). Solo, 2, 3 os. Morze = automa półbrydża: użyj istniejącego kodu automy,
+    nie pisz od nowa. Wybór wyspy PRZED odkryciem reszty kolumn. Muszla zmienia cel o 1 w dół albo w górę; ogródek z roślin; Włóczykij = odkryte ręce na wyprawę, Ryjek = nowe rozdanie.
+ Część 2 (pasjanse we dwoje)
+ D. Listopad, id 'listopad', fiolet (gry/stosy.js, sim/listopad.js). Dzień 2 bez sygnału, dzień 5 trzy karty, dzień 6 bez cofki. Sygnał "nie ruszaj" jako opcjonalny ruch, bot go respektuje i sam używa. Cel 77, 74, 78, 77, 69, 67.
+ E. Pary do tańca, id 'pary', fiolet (gry/mahjong.js, sim/pary.js). Jawna. Solver jak w perly.js (rada), limit czasu. Cel rozsądny gracz 91 / 77 / 23, rozwiązywalne 100 / 100 / 65.
+ F. Przyjęcie w ogrodzie, id 'przyjecie', rośliny (gry/gridcannon.js, sim/ratunek.js z opcjami mum, two, pl, rk). Rośliny podwójnie; gość patrzy na dwa pola PRZED sobą, gdy kładziesz na przeciwnym brzegu. Cel 67, 51, 44.
+ G. Powódź, id 'powodz', skóra rośliny tylko na kartach partnera (talia roślinna), moja talia fioletowa bez znaków; dwie talie: karty drugiej z DRUGA z karty.js (gry/russian.js, sim/powodz.js). Moc figury tylko z ręki albo z zapasu,
+    nie z kolumny. Woda rośnie po turach obojga. Bot jak w symulatorze (G.rada), pokazuj jego ruchy po jednym. Cel 65, 62, 58, 59, 55, 59.
+ H. Zimowi goście, id 'goscie', dwie talie jak w Powodzi (gry/area52.js, sim/goscie.js). Trzej (noc 5: czterej) goście naraz, kolejność wybiera gracz. Karta partnera w parze: zgoda automatyczna. Druga fala: barwa odpadających przy parze. Cel 96, 76, 66, 65, 39.
+ Część 3 (reszta)
+ I. Latarnie, id 'latarnie', dwie talie (STARY Zaciąg: git show 842867e^:stolik/gry/zaciag.js jako silnik i układ ekranu, sim/latarnie.js). Różnice wszystkie w pliku zasad: moce figur, jedna latarnia, mgła, wyspa pięciu kart z talii
+    posortowanej 3-6 na wierzchu, jedna karta Buki na turę. Solo i 2 os. Latarnia spada tylko, gdy Buka siada (stary Zaciąg miał błąd: spadała przy ataku 0). Cel solo 68, 2 os 67, 64, 62, 63, 66, 63, 60.
+ J. Wyprawa do obserwatorium, id 'wyprawa', rośliny (gry/scoundrel.js, sim/wyprawa.js). Wszystko odkryte, decyduje ten, czyja kolej. Plecak wspólny, przyjaciele jako osobne ruchy w każdej chwili swojej tury. Cel mocny 96, 88, 84, 75, 60, 47.
+ K. Bukiety Mamusi, id 'bukiety', rośliny (gry/machiavelli.js i wspolne/remik.js, sim/bukiety.js). Przebudowa stołu jak w Machiavelli; na bieżąco widać, których roślin brakuje i czy każda jest w innym układzie. Solo, 2, 3 os, pomoce jako opcja.
+    Cel 2 os 87 / 72 / 43, solo 98 / 83. Wariant "ogród doskonały" jako opcja.
+ L. Kometa, id 'kometa', rośliny (sim/kometa.js). Solo do 4 os. Drogi rosną i zmieniają kolor, kometa w dół; roślina na drodze zatrzymuje kometę w tej turze; as tylko na kometę. Cel 2 os 82 / 59 / 39, solo 84 / 47 / 39.
+ M. Kapelusz Czarodzieja, id 'kapelusz', fiolet (sim/kapelusz.js). 2-4 os. Zapowiedź rangi, wrzuć, wyjmij (najwyżej trzy zostają), Bobek raz. Bot gra według zapowiedzi i je pamięta. Cel 2 os 98 / 79 / 44 w 8 / 7 / 6 rundach.
+ N. Pamiętniki Tatusia, id 'pamietnik', rośliny (gra główna Peasant's Revolt nie ma wersji w Stoliku; silnik z sim/pamietnik.js). Opowieść ±1 albo ten sam kolor, notes daje dobieranie, strony dają wygraną. Cel 75, 63, 75, 59.
+ Rok w Dolinie: na końcu, rozpisze prowadzący (łączy gry, a List w butelce wypada).
+
 ZASADY PRACY (z pamięci projektu)
  * Każda gra: test/gra-<id>.mjs z przykładami z zasad, node test/gry.mjs, diagnoza (każda reguła/akcja zachodzi; martwa reguła = bug), ekran w Chrome
    na 390/620/936 px, obejrzane zrzuty. User jest konsumentem, nie testerem.
@@ -197,7 +225,5 @@ ZASADY PRACY (z pamięci projektu)
  * Gdy zasady w pliku są niejasne lub sprzeczne z symulatorem (sim/<nazwa>.js): poprawić zasady (krótko) i powiedzieć userowi.
 
 STAN
- * 2026-12-15: krok 0 gotowy (infrastruktura, gra próbna Korale Mamusi [perly]); Teatr [teatr] gotowy (szept raz na gracza przed pierwszą lewą ("Później") albo między dowolnymi lewami przez zapowiedź, rozdający = gracz 0, Włóczykij = ręce odkryte).
- * 2026-12-15: Zielnik Paszczaka [zielnik] gotowy (silnik Emissary, rośliny stałe, jokery Włóczykij i Ryjek po kolei; bot z wyszukiwaniem 40 prób: solo 6+ ok. 68-83%, 2 os 58-79% w zależności od liczby prób).
- * 2026-12-15: Randki w Dolinie [randki] gotowe (bez pomocy 2 os 4,45 serca na rozdanie, 4 os 3,94, prosty bot 1,83; mecz 16+ we dwoje z pomocą ok. 95-97%, we czworo 67%: symulator zna cudze pary K-Q, bot tylko to, co widzi). Zmiana we wspólnym kodzie: stol.js, G.zdarzenia(s, r, przed) dopisuje do dziennika zdarzenia po ruchu (serca z lewy; użyje też Słońce wraca).
- * 2026-12-15: Słońce wraca [zima] gotowe (silnik z sim/zima.js; bot gra jak gracz rozsądny z symulatora, wyszukiwanie z samym wynikiem było dużo słabsze; wygrane 2 os 69/56/44, 3 os 56, solo 51 wobec 67/56/44, 53, 48). Paczka 2 (A-D) gotowa.
+ * 2026-12-15: krok 0 i paczka 2 gotowe, przejrzane i opublikowane: perly, teatr, zielnik, randki, zima. W robocie: paczka 3 (All In), 4 (Melodia). Potem 5. List w butelce pominięty (decyzja usera).
+ * Zielnik we dwoje: mocny bot 6+ 90% (zasady 53%, stary słabszy symulator); próg do decyzji usera po grze.
