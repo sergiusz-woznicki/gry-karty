@@ -1,0 +1,70 @@
+POKER
+2-10 os (w aplikacji 2-5), talia 52, ok. 60 min. Gra klasyczna, tu o żetony (zapałki, monety), bez pieniędzy. Odmiany: Texas Hold'em, Omaha, pięciokartowy dobierany (five-card draw), siedmiokartowy stud.
+
+W skrócie: każdy ma karty, których inni nie widzą, i na kilku rundach licytujecie, ile warta jest wasza ręka. Pulę bierze albo ostatni, który nie spasował, albo ten, kto na końcu pokaże najlepszy układ. Wygrywa się nie tylko dobrymi kartami, ale też tym, ile przy nich zapłacisz i ile wyciągniesz od innych.
+
+
+Układy (od najsilniejszego)
+
+ * Poker (straight flush): pięć kolejnych w jednym kolorze. Najwyższy, A K Q J 10, to poker królewski (royal flush).
+ * Kareta (four of a kind): cztery takie same + dowolna karta.
+ * Full (full house): trójka + para. Wyższa trójka wygrywa, przy równej wyższa para.
+ * Kolor (flush): pięć w jednym kolorze. Wygrywa najwyższa karta, potem następne.
+ * Strit (straight): pięć kolejnych, kolory dowolne. A może być wysoko (10 J Q K A) albo nisko (A 2 3 4 5, "wheel", najniższy strit; po nim nie ma "okrążenia": Q K A 2 3 to nie strit).
+ * Trójka (three of a kind), dwie pary (two pair), para (pair), wysoka karta (high card): przy takich samych układach decydują kolejne karty, tzw. kickery (np. para króli z asem bije parę króli z damą).
+ * Kolory nie mają starszeństwa: dwie takie same ręce to remis i pula dzieli się po równo (nieparzysty żeton dla gracza najbliżej lewej od rozdającego).
+ * Liczy się najlepsze pięć kart, nawet gdy masz więcej (siedem w Hold'emie i studzie).
+
+
+Licytacja
+
+ * Żetony: każdy zaczyna z 100 dużymi blindami (200 żetonów). Żetony przechodzą z rozdania na rozdanie, wygrywa ten, kto na końcu ma ich najwięcej (albo został sam).
+ * Rozdający (dealer, D) co rozdanie przesuwa się o jedno miejsce w lewo. Dwaj gracze po jego lewej wpłacają przed kartami obowiązkowe zakłady, blindy: mały (small blind, SB) 1 i duży (big blind, BB) 2. Jeden na jednego (heads-up): rozdający jest małym blindem, pierwszy mówi przed kartami wspólnymi, a ostatni po nich.
+ * Licytacja idzie od lewej. Ruchy: pas (fold, oddajesz rozdanie i to, co wpłaciłeś), czekanie (check, gdy nikt nie postawił i nic nie dopłacasz), sprawdzenie (call, dopłacasz do poziomu najwyższego zakładu), podbicie (raise, podnosisz zakład; wszyscy muszą dopłacić). Po podbiciu mówią znów wszyscy, którzy jeszcze grają. Runda kończy się, gdy każdy albo spasował, albo ma w rundzie tyle samo.
+ * Minimalne podbicie to wielkość ostatniego podbicia (pierwszy zakład w rundzie: co najmniej duży blind). Duży blind przed kartami ma "opcję": gdy wszyscy tylko sprawdzą, może jeszcze podbić.
+ * Wszystkie żetony naraz to all-in. Kto ma za mało, by sprawdzić, sprawdza za tyle, ile ma, i walczy tylko o tyle, ile do puli dołożył od każdego (reszta idzie do pul pobocznych).
+ * Pule poboczne (side pots): gdy ktoś jest all-in, a inni dalej licytują, ci ostatni tworzą osobną pulę, o którą all-in nie walczy. Układanie: najkrótszy all-in daje pulę główną (każdy dokłada tyle, ile on), nadwyżka idzie do puli pobocznej, o którą walczą tylko ci, którzy dołożyli więcej. Każdą pulę bierze najlepsza ręka spośród tych, którzy w niej uczestniczą. Zakład, którego nikt nie sprawdził, wraca do podbijającego.
+ * Koniec (showdown): po ostatniej rundzie pozostali pokazują karty, najlepsza ręka bierze pulę. Kto wygrał, bo wszyscy spasowali, nie musi niczego pokazywać.
+ * Przy no-limit podbić można o dowolną kwotę (od minimum do all-in), przy pot-limit najwyżej o wielkość puli (po sprawdzeniu), przy limit o stałą kwotę.
+
+
+Texas Hold'em (no-limit, najpopularniejszy)
+
+ * Po 2 karty zakryte (hole cards) i 5 wspólnych kart odkrytych na stole (community cards). Układ to najlepsze 5 z 7 (w ręce można użyć obu, jednej albo żadnej: wtedy gra stół).
+ * Cztery rundy licytacji: przed kartami wspólnymi (preflop), po 3 kartach (flop), po czwartej (turn), po piątej (river). Przed flopem pierwszy mówi gracz po lewej od dużego blinda, na dalszych rundach pierwszy od lewej strony rozdającego (sam rozdający mówi ostatni).
+ * No-limit: podbijasz, ile chcesz (najmniej tyle, ile ostatnie podbicie), do wszystkich żetonów.
+
+
+Omaha (pot-limit)
+
+ * Jak Hold'em, ale po 4 karty w ręce i układ musi składać się z DOKŁADNIE 2 kart z ręki i 3 ze stołu. Cztery piki w ręce i jeden na stole to nie kolor (trzeba 2 z ręki i 3 ze stołu); para na stole to nie trójka, jeśli nie masz drugiej takiej karty w ręce.
+ * Pot-limit: podbicie najwyżej o wielkość puli po sprawdzeniu. Liczysz tak: pula teraz + to, co dopłacasz = największe możliwe podbicie. Np. w puli 10, do sprawdzenia 4: sprawdzasz i podbijasz o 14, razem wkładasz 18.
+ * Ręce są mocniejsze niż w Hold'emie (więcej kombinacji), więc wygrywają zwykle kolory i fulle, a para rzadko wystarcza.
+
+
+Pięciokartowy dobierany (five-card draw, limit)
+
+ * Po 5 kart zakrytych, nic wspólnego. Blindy jak wyżej, zakłady stałe: 2 przed wymianą, 4 po wymianie (limit 2/4), najwyżej 4 podbicia na rundę (zakład + 3 podbicia po kolei; cap).
+ * Pierwsza licytacja, potem wymiana (draw): od lewej strony rozdającego każdy odrzuca od 0 do 5 kart (zakrytych, kładąc na stos) i dostaje tyle samo nowych. Kolejność i liczba wymienionych kart jest jawna: widać, kto zostawił komplet (może mieć gotowy układ), a kto wymienił trzy (może mieć parę).
+ * Druga licytacja i pokazanie kart.
+
+
+Siedmiokartowy stud (seven-card stud, limit)
+
+ * Bez kart wspólnych i bez blindów: każdy wpłaca ante 1. Otrzymujesz 2 karty zakryte i 1 odkrytą (trzecia karta, third street), potem po jednej odkrytej na czwartą, piątą i szóstą kartę, a siódma jest zakryta. Układ to najlepsze 5 z 7.
+ * Zakłady stałe: 2 na trzeciej i czwartej karcie, 4 na piątej, szóstej i siódmej; najwyżej 4 podbicia na rundę.
+ * Kto zaczyna: na trzeciej karcie gracz z najniższą odkrytą kartą (przy równych rangach: kolor ♣ < ♦ < ♥ < ♠) musi wpłacić bring-in 1 (u nas uproszczony: wymuszony zakład 1, bez prawdziwego "podbicia pod bring-in"); kolejni sprawdzają 1, spasują albo podbijają do 2 (pełny zakład, "complete"). W następnych rundach pierwszy mówi gracz z najlepszymi odkrytymi kartami (para bije dwie różne karty itd.; remis: bliżej lewej od rozdającego).
+ * Widać cudze odkryte karty, więc liczysz, czego nie możesz już dostać: jeśli trzy twoje piki są odkryte u rywali, kolor ci nie wyjdzie.
+
+
+Podpowiedzi dla początkującego
+
+ * Pozycja: im później mówisz (bliżej rozdającego), tym więcej wiesz o innych, więc tym szerzej możesz grać. Z przodu graj tylko mocne ręce, z tyłu więcej.
+ * Ręce startowe (Hold'em): wchodź parami, dwoma wysokimi kartami (A K, A Q, K Q, A J) i kolorowymi bliskimi (np. J♠ 10♠, 9♥ 8♥). Reszta, np. 9 2 w różnych kolorach, to pas. Mocne ręce podbijaj, zamiast tylko sprawdzać: licytacją zmuszasz słabsze ręce do spasowania albo do płacenia.
+ * Szansa (equity): ile razy na sto wygrasz, gdyby karty rozeszły się do końca. Hold'em przed flopem: para (np. 7 7) przeciw dwóm wyższym kartom (A K) wygrywa ok. 55 razy na 100, A K przeciw jednej losowej ręce ok. 65.
+ * Pot odds: ile dopłacasz do tego, co jest w puli (wraz z twoją dopłatą). Dopłata 6 do puli 18: 6 z 24 to 25%. Sprawdzenie ma sens, gdy twoja szansa jest większa niż 25%. Im większy zakład względem puli, tym mocniejszą rękę trzeba mieć.
+ * Outy: karty, które poprawią twoją rękę. Cztery do koloru: 9 outów, otwarty strit (cztery kolejne): 8 outów, strit "po dziurze" (gutshot): 4. Szybka reguła: na flopie pomnóż outy przez 4 (szansa do końca, w %), na turnie przez 2. 9 outów na flopie to ok. 36%. Nie licz outów, które dają rywalowi jeszcze lepszą rękę.
+ * Rozmiar zakładu: zakład ok. połowy puli to dobry standard (rywal z drawem nie dostaje dobrej ceny), cała pula na mocnych, a małe zakłady "na sprawdzenie" nie robią nic. Nie stawiaj tyle samo zawsze: będziesz przejrzysty.
+ * Blef rzadko i z sensem: blefuj, gdy rywali jest mało (jeden, dwóch), historia licytacji pasuje do mocnej ręki, a ty masz jakieś szanse (semi-blef: kolor lub strit do dobrania, wtedy wygrywasz, gdy rywal spasuje, i czasem, gdy dobierzesz). Przeciw wielu rywalom albo przeciw tym, którzy nigdy nie pasują, nie blefuj.
+ * Nie zakochuj się w jednej parze: duży zakład na river przy stole z kolorem lub stritem często oznacza, że ktoś go ma. Płacenie za cudzego asa to częsty błąd.
+ * Pilnuj stosu: z płytkim stosem (poniżej 10 dużych blindów) graj "all-in albo pas" z dobrymi rękami. Wygrana to nie jedna ręka: dobra decyzja przy złym wyniku nadal jest dobra.
