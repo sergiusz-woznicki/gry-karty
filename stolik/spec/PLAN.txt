@@ -132,3 +132,4 @@ ZASADY PRACY (z pamięci projektu)
 STAN
  * 2026-12-15: krok 0 gotowy (infrastruktura, gra próbna Korale Mamusi [perly]); Teatr [teatr] gotowy (szept raz na gracza przed pierwszą lewą ("Później") albo między dowolnymi lewami przez zapowiedź, rozdający = gracz 0, Włóczykij = ręce odkryte).
  * 2026-12-15: Zielnik Paszczaka [zielnik] gotowy (silnik Emissary, rośliny stałe, jokery Włóczykij i Ryjek po kolei; bot z wyszukiwaniem 40 prób: solo 6+ ok. 68-83%, 2 os 58-79% w zależności od liczby prób).
+ * 2026-12-15: Randki w Dolinie [randki] gotowe (bez pomocy 2 os 4,45 serca na rozdanie, 4 os 3,94, prosty bot 1,83; mecz 16+ we dwoje z pomocą ok. 95-97%, we czworo 67%: symulator zna cudze pary K-Q, bot tylko to, co widzi). Zmiana we wspólnym kodzie: stol.js, G.zdarzenia(s, r, przed) dopisuje do dziennika zdarzenia po ruchu (serca z lewy; użyje też Słońce wraca).

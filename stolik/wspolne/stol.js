@@ -18,6 +18,7 @@
 //   sam(s): ruch gracza jest wymuszony i oczywisty (jedyny), gra go aplikacja
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
 //   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
+//   zdarzenia(s, r, przed) -> ['html', ...]                    dodatkowe wpisy do dziennika po ruchu r (s już po ruchu, przed = s.ost sprzed ruchu)
 //   etykieta(s, r), tokeny(s, r) -> ['k37', ...], kolumny(s), opis(s, r) -> tekst do dziennika, zapisHTML(m)
 //   jawny(s, r, p) -> czy cudzy ruch wolno opisać etykietą (domyślnie: tekst tak, karta i obiekt, gdy ich karty widać na ekranie; naraz: nigdy)
 // Dziennik: każdy ruch bota (opis, etykieta albo „ruch zakryty”) i „lewę bierze”, do twojego następnego ruchu. Gdy s.pauza wzrosła od twojego ruchu,
@@ -84,7 +85,7 @@ export function przebieg(G, m, ziarno, ruchy, ja = 0) {
 // gdy nie zdradza kart: tekst (przycisk) albo karty z ruchu widać teraz na ekranie gracza ja; inaczej „ruch zakryty”. '@' na początku = imię gracza.
 // pre: etykieta i znaczniki ruchu policzone przed ruchem (przedRuchem), bo po nim faza gry może być inna
 export const przedRuchem = (G, s, r) => { const naraz = !!(G.naraz && G.naraz(s)); try { return { e: typeof r === 'number' ? C.karta(r) : etykieta(G, s, r), t: tokeny(G, s, r) || [], naraz }; } catch { return { e: 'ruch', t: [], naraz }; } };
-export function wpis(G, s, m, r, p, przed, o, moj, pre, ja = 0) {
+function wpisR(G, s, m, r, p, przed, o, moj, pre, ja = 0) {
   const N = nazwy(G, m), ma = l => Array.isArray(l) && l.some(x => x && x.k === r), w = [];
   if (typeof r === 'number' && s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa)) { if (!moj) w.push('@' + C.karta(r)); w.push(`lewę bierze ${N[s.ost.bierze] || 'gracz ' + s.ost.bierze}`); return w; }
   if (typeof r === 'number' && ma(s.lewa)) return moj ? null : ['@' + C.karta(r)];
@@ -105,6 +106,8 @@ export function obraz(G, s, m, ja, st = {}) {
   return { w, d, L, gram, gora: (w.info || []).map(x => `<span>${x}</span>`).join(''), gracze, srodek: w.srodek || '', reka: `<div class="kto${!kon && s.tura === ja ? ' tura' : ''}">${ty.nazwa || 'Ty'}${ty.rola ? ' · ' + ty.rola : ''}${ty.info ? ` · ${ty.info}` : ''}</div>${w.reka || ''}` };
 }
 
+// G.zdarzenia(s, r, przed) -> ['html', ...]: zdarzenia po ruchu (np. serca z lewy, ruch zimy), dopisane do dziennika po wpisie o samym ruchu (s po ruchu)
+export function wpis(G, s, m, r, p, przed, o, moj, pre, ja = 0) { const w = wpisR(G, s, m, r, p, przed, o, moj, pre, ja), e = G.zdarzenia ? G.zdarzenia(s, r, przed) : null; return e && e.length ? [...(w || []), ...e] : w; }
 // --- wątek bota: ten sam skrypt, uruchomiony bez strony ---
 function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms } = e.data; try { self.postMessage({ id, w: mysl(G, odtworz(G, m, ziarno, ruchy), { ms }) }); } catch (x) { self.postMessage({ id, blad: x.message }); } }; }
 
