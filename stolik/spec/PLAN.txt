@@ -76,4 +76,4 @@ ZASADY PRACY (z pamięci projektu)
  * Gdy zasady w pliku są niejasne lub sprzeczne z symulatorem (sim/<nazwa>.js): poprawić zasady (krótko) i powiedzieć userowi.
 
 STAN
- * 2026-12-15: plan zapisany, nic nie zaczęte.
+ * 2026-12-15: krok 0 gotowy (infrastruktura, gra próbna Korale Mamusi [perly]).

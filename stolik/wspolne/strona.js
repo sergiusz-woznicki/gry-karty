@@ -18,16 +18,16 @@ for (const a of document.querySelectorAll('main a')) { // gier skończonych i wy
 }
 for (const s of document.querySelectorAll('main section')) { const g = s.querySelector('h2').firstChild.textContent.trim(); for (const a of s.querySelectorAll('a')) a.dataset.grupa = g; } // grupa = rozdział strony
 // filtry: w kategorii którykolwiek (mechaniki: wszystkie; grupa: cała nazwa rozdziału), między kategoriami wszystkie; zapamiętane w przeglądarce
-const KAT = [['grupa', 'Grupa', [...new Set([...document.querySelectorAll('main a')].map(a => a.dataset.grupa))]], ['czas', 'Czas', ['◔', '◑', '●']], ['tryby', 'Tryb', ['K', 'S', 'C']], ['os', 'Osób', ['1', '2', '3', '4', '5']], ['mech', 'Mechanika', [...new Set([...document.querySelectorAll('main a[data-mech]')].flatMap(a => a.dataset.mech.split(' ').filter(x => x)))].sort()], ['ocena', 'Ocena', ['bez', '★1', '★2', '★3', '★4', '★5']]];
-let F = {}; try { F = JSON.parse(localStorage.getItem('stolik-filtry')) || {}; } catch { /* brak */ }
+const KAT = [['grupa', 'Grupa', [...new Set([...document.querySelectorAll('main a')].map(a => a.dataset.grupa))]], ['czas', 'Czas', ['◔', '◑', '●']], ['tryby', 'Tryb', ['K', 'S', 'C']], ['os', 'Osób', ['1', '2', '3', '4', '5']], ['mech', 'Mechanika', [...new Set([...document.querySelectorAll('main a[data-mech]')].flatMap(a => a.dataset.mech.split(' ').filter(x => x)))].sort()], ['ocena', 'Ocena', ['bez', '★1', '★2', '★3', '★4', '★5']]].filter(k => k[2].length);
+let F = {}; try { F = JSON.parse(localStorage.getItem('stolik-filtry' + (document.body.dataset.kol ? '-' + document.body.dataset.kol : ''))) || {}; } catch { /* brak */ }
 function filtruj() {
   $('filtry').innerHTML = KAT.map(([k, n, v]) => `<span><b>${n}</b> ${v.map(x => `<button class="${k === 'mech' ? 'tag ' : ''}${(F[k] || []).includes(x) ? 'wl' : ''}" data-f="${k}" data-v="${x}"${k === 'mech' && MECH[x] ? ` title="${esc(MECH[x])}"` : ''}>${x}</button>`).join('')}</span>`).join('') + (Object.values(F).some(x => x.length) ? '<button data-f="zero">Wszystkie</button>' : '');
   const lm = $('legmech'), zm = (F.mech || []).filter(x => MECH[x]); lm.hidden = !zm.length; lm.textContent = zm.map(x => `${x} ${MECH[x]}`).join(' · ');
   for (const a of document.querySelectorAll('main a')) a.hidden = KAT.some(([k]) => { const f = F[k] || [], ma = x => k === 'grupa' ? a.dataset.grupa === x : (a.dataset[k] || '').split(' ').includes(x); return f.length && !(k === 'mech' ? f.every(ma) : f.some(ma)); }); // mechaniki: wszystkie zaznaczone naraz, reszta: którakolwiek
   for (const s of document.querySelectorAll('main section')) s.hidden = ![...s.querySelectorAll('a')].some(a => !a.hidden);
-  try { localStorage.setItem('stolik-filtry', JSON.stringify(F)); } catch { /* bez pamięci */ }
+  try { localStorage.setItem('stolik-filtry' + (document.body.dataset.kol ? '-' + document.body.dataset.kol : ''), JSON.stringify(F)); } catch { /* bez pamięci */ }
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === 'zero') F = {}; else { const t = F[b.dataset.f] ||= [], i = t.indexOf(b.dataset.v); if (i >= 0) t.splice(i, 1); else t.push(b.dataset.v); } filtruj(); });
 document.addEventListener('ocena', e => { const a = document.querySelector(`main a[href^="${e.detail}/"], main a[href^="${e.detail}/index.html"]`); if (a) oceny(a); filtruj(); });
 filtruj(); rysuj();
-if (navigator.serviceWorker && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => [location.href, ...[...document.links].map(a => a.href), ...['licytacja.js', 'gra.js'].map(p => new URL('brydz/' + p, location.href).href)].forEach(u => r.active.postMessage(u.split(/[?#]/)[0]))).catch(() => {});
+if (navigator.serviceWorker && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => [location.href, ...[...document.links].map(a => a.href), ...(document.body.dataset.kol ? [] : ['licytacja.js', 'gra.js'].map(p => new URL('brydz/' + p, location.href).href))].forEach(u => r.active.postMessage(u.split(/[?#]/)[0]))).catch(() => {});

@@ -1,16 +1,16 @@
 // Diagnoza wszystkich gier: node test/diagnoza.mjs [id...]   (N=rozdań na wariant, domyślnie 12)
 // 1. implementacja: każdy legalny ruch gracza da się wyklikać (każdy jego znacznik jest na ekranie, dwa ruchy nie mają tych samych znaczników)
 // 2. reguły: rodzaje ruchów w partiach szybkich botów: w ilu decyzjach dostępne i jak często wybierane; rodzaj nigdy niedostępny lub nigdy niewybierany to sygnał, że reguła nie działa
-import { readFileSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { los } from '../wspolne/los.js'; import { klucz, kto } from '../wspolne/bot.js'; import { nowyMecz, obraz, tokeny, etykieta } from '../wspolne/stol.js';
+import { readFileSync } from 'node:fs'; import { LISTA } from './lista.mjs'; import { los } from '../wspolne/los.js'; import { klucz, kto } from '../wspolne/bot.js'; import { nowyMecz, obraz, tokeny, etykieta } from '../wspolne/stol.js';
 const tylko = process.argv.slice(2), N = +process.env.N || 12;
 const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => (o.dom !== undefined ? [[o.dom]] : o.lista).map(([v]) => ({ ...x, [o.id]: v }))), [{}]); // opcje z dom (liczby, np. własna armia): tylko domyślna
 const bezTagow = h => String(h).replace(/<[^>]*>/g, '');
 // rodzaj ruchu: obiekt -> pole a/t/typ albo zestaw kluczy; tekst -> etykieta bez liczb i kart; liczba -> karta
 const rodzaj = (G, s, r) => typeof r === 'number' ? 'karta' : typeof r === 'object' && r ? (typeof r.a === 'string' ? r.a : typeof r.typ === 'string' ? r.typ : typeof r.t === 'string' ? r.t : '{' + Object.keys(r).sort().join(',') + '}') : bezTagow(etykieta(G, s, r)).replace(/[0-9]+|[♣♦♥♠★]|\b[AKQJDW]\b|BA/g, '#').replace(/\s+/g, ' ').trim().slice(0, 28) || String(r);
 const raport = [];
-for (const g of SPIS.flatMap(x => x.gry)) {
-  if (g.gotowa || (tylko.length && !tylko.includes(g))) continue;
-  const G = (await import(`../gry/${g}.js`)).default, rnd = los(11), bledy = new Map(), dost = new Map(), wyb = new Map(); let decyzji = 0, ruchow = 0, rozdan = 0, dlug = 0;
+for (const { id: g, sciezka, plik } of LISTA) {
+  if (tylko.length && !tylko.includes(g)) continue;
+  const G = (await import(sciezka)).default, rnd = los(11), bledy = new Map(), dost = new Map(), wyb = new Map(); let decyzji = 0, ruchow = 0, rozdan = 0, dlug = 0;
   const blad = (k, t) => { if (!bledy.has(k)) bledy.set(k, t); };
   for (const [io, o] of wszystkieOpcje(G).entries()) for (let i = 0; i < Math.max(2, Math.ceil(N / wszystkieOpcje(G).length)); i++) {
     const m = nowyMecz(G, o, i * 17 + io), s = G.rozdaj(m, los(i * 991 + io * 13 + 5)); let n = 0;
@@ -34,7 +34,7 @@ for (const g of SPIS.flatMap(x => x.gry)) {
     } catch (e) { blad('wyjatek', e.message); }
     ruchow += n; rozdan++;
   }
-  const wKodzie = [...new Set([...readFileSync(`gry/${g}.js`, 'utf8').matchAll(/\ba: '(\w+)'/g)].map(x => x[1]))].filter(x => !dost.has(x));
+  const wKodzie = [...new Set([...readFileSync(plik, 'utf8').matchAll(/\ba: '(\w+)'/g)].map(x => x[1]))].filter(x => !dost.has(x));
   const kinds = [...dost.keys()].sort((a, b) => dost.get(b) - dost.get(a)), proc = x => Math.round(100 * x / Math.max(1, decyzji));
   const tab = kinds.map(x => `${x} ${proc(dost.get(x))}%/${proc(wyb.get(x) || 0)}%`).join(' · '), cisza = kinds.filter(x => !wyb.get(x) && dost.get(x) >= 3);
   raport.push({ g, bledy: [...bledy.values()], tekst: `${g}: ${rozdan} rozdań, śr. ${Math.round(dlug / rozdan)} ruchów, decyzji gracza ${decyzji}\n   rodzaje (dostępne/wybrane): ${tab}${cisza.length ? `\n   NIGDY NIEWYBIERANE: ${cisza.join(', ')}` : ''}${wKodzie.length ? `\n   W KODZIE, NIGDY DOSTĘPNE: ${wKodzie.join(', ')}` : ''}` });

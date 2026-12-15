@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node test/gry.mjs"
+    "build": "node build.mjs && node spec/build.mjs",
+    "test": "node test/wszystko.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
