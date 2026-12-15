@@ -14,7 +14,7 @@ export const SYMBOLE = { // kolor 0 ♣ drzewo, 1 ♦ skarabeusz, 2 ♥ maska, 3
   2: { 2: 'FFM', 3: 'FFB', 4: '4M', 5: 'FBM', 6: '5S', 7: 'BM', 8: 'FM', 9: 'BFS', 10: 'FF', 11: 'BF', 12: 'FS', 13: 'BS', 14: 'F' },
   1: { 2: 'BMO', 3: '4M', 4: 'FFB', 5: 'FBO', 6: 'BM', 7: 'FFS', 8: 'BWS', 9: 'FF', 10: 'BFS', 11: '3', 12: 'BS', 13: 'FS', 14: 'B' },
   0: { 2: 'BWW', 3: '4M', 4: 'BWM', 5: '5S', 6: 'BM', 7: 'FFS', 8: 'BWS', 9: 'FF', 10: 'BW', 11: 'FS', 12: 'BF', 13: 'FS', 14: 'B' } };
-export const RUN = ['MM', 'B', 'O'];
-export const symbole = k => S(k) === 4 ? RUN[R(k) % 3] : SYMBOLE[S(k)][R(k) === 1 ? 14 : R(k)] || '';
+export const RUN = 'MMBO'; // obie karty run: MM, B, O (sim/gabinet.js: RRWE)
+export const symbole = k => S(k) === 4 ? RUN : SYMBOLE[S(k)][R(k) === 1 ? 14 : R(k)] || '';
 const allin = (k, k0) => { const h = k0(k); if (S(k) === 4) return dokoncz(h.replace('★', '↯'), `<sub>${symbole(k)}</sub>`, `karta run, symbole: ${symbole(k)}`); return dokoncz(h, `<sub>${symbole(k)}</sub>`, `${NAZWY_ALLIN[S(k)]} ${ranga(R(k))}, symbole: ${symbole(k)} (${OPIS_SYMBOLI})`); };
 export const SKORY = { fiolet: null, rosliny, allin };
