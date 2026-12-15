@@ -225,9 +225,10 @@ ZASADY PRACY (z pamięci projektu)
  * Gdy zasady w pliku są niejasne lub sprzeczne z symulatorem (sim/<nazwa>.js): poprawić zasady (krótko) i powiedzieć userowi.
 
 STAN (2026-12-15)
- * Gotowe i przejrzane przez prowadzącego: perly, teatr, zielnik, randki, zima, melodia.
- * Gotowe, NIEPRZEJRZANE: allin gabinet, wyrocznia, przepowiednie (sprawdzić: liczniki bez wyjątków, wygrane bota wobec zasad, po jednym zrzucie, odstępstwa w G.wersja).
- * W robocie u Sonnetów: allin maszyna, potem sen; mumin buka, potem park, wyspy, listopad, pary (paczka 5 A-E). Co zrobione: git log i spis.js obu kolekcji. Gra bez wpisu w spis.js = w toku.
+ * Gotowe i przejrzane przez prowadzącego: perly, teatr, zielnik, randki, zima, melodia; całe All In: gabinet, wyrocznia, przepowiednie, maszyna, sen.
+ * Gotowe, NIEPRZEJRZANE: buka.
+ * W robocie u Sonneta: park (silnik i ekran w repo, brak testów i wpisu w spis.js), potem wyspy, listopad, pary (paczka 5 A-E). Gra bez wpisu w spis.js = w toku.
  * Potem: paczka 5 F-N. Na koniec pełne npm test, gh run, curl żywych stron.
  * Pominięte (decyzja usera): List w butelce, Rok w Dolinie.
- * Zielnik we dwoje: mocny bot 6+ 90% (zasady 53%, stary słabszy symulator); próg do decyzji usera po grze.
+ * Za łatwe dla mocnego gracza, progi do decyzji usera po grze: Zielnik we dwoje 6+ 90% (zasady 53), Wspólny sen 8+ 93-97% (zasady 80). Sprawdzone: bez przecieku kart,
+   nadmiar we Śnie daje lepsze użycie spirali i układania scen niż w symulatorze.
