@@ -130,4 +130,4 @@ ZASADY PRACY (z pamięci projektu)
  * Gdy zasady w pliku są niejasne lub sprzeczne z symulatorem (sim/<nazwa>.js): poprawić zasady (krótko) i powiedzieć userowi.
 
 STAN
- * 2026-12-15: krok 0 gotowy (infrastruktura, gra próbna Korale Mamusi [perly]); Teatr [teatr] gotowy (uproszczenia: szept przed pierwszą lewą, rozdający = gracz 0, Włóczykij = ręce odkryte).
+ * 2026-12-15: krok 0 gotowy (infrastruktura, gra próbna Korale Mamusi [perly]); Teatr [teatr] gotowy (szept raz na gracza przed pierwszą lewą ("Później") albo między dowolnymi lewami przez zapowiedź, rozdający = gracz 0, Włóczykij = ręce odkryte).
