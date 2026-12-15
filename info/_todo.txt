@@ -1,5 +1,18 @@
 TODO
-Stan 2026-12-12. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
+Stan 2026-12-15. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
+
+MUMINKI I ALL IN W STOLIKU, dokończenie (przerwane 2026-12-15, limit tygodniowy)
+Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
+- Gotowe: całe All In (5 gier); Muminki: randki, zima, perly, buka, zielnik, teatr, park, melodia.
+- Zaczęte, nie ma ich w spis.js, więc nie widać ich na stronie:
+   wyspy: silnik i ekran są, liczniki reguł (LICZ) dodane; brak test/spec-wyspy.mjs i reszty testów (gry.mjs nie skończył się w 100 s, nie wiadomo czemu);
+   przyjecie: plik napisany, nieuruchamiany w testach, brak test/spec-przyjecie.mjs.
+- Nietknięte: listopad, pary, powodz, goscie, latarnie, wyprawa, bukiety, kometa, kapelusz, pamietnik.
+- Tryb: jedna gra naraz, bez równoległych agentów. Gra = kod, spec-test, gry, diagnoza, ekran, wpis w spis.js, commit, push.
+- park: testy i wygrane zgodne z zasadami, nieobejrzany zrzut ekranu.
+- Na koniec: pełne npm test, gh run, curl żywych stron.
+- Pominięte na stałe: List w butelce, Rok w Dolinie.
+- Do decyzji po zagraniu: próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.

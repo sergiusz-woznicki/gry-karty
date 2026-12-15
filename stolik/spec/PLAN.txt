@@ -227,8 +227,7 @@ ZASADY PRACY (z pamięci projektu)
 STAN (2026-12-15)
  * Gotowe i przejrzane przez prowadzącego: perly, teatr, zielnik, randki, zima, melodia; całe All In: gabinet, wyrocznia, przepowiednie, maszyna, sen.
  * buka też przejrzana. Wszystko powyżej jest w sieci (sprawdzone curlem 2026-12-15 wieczorem).
- * W robocie, dwóch Sonnetów naraz w spec/mumin: (1) park, wyspy, listopad, pary; (2) przyjecie, powodz, goscie, latarnie, wyprawa. Gra bez wpisu w spis.js = w toku.
- * Potem: bukiety, kometa, kapelusz, pamietnik (paczka 5 K-N), puścić, gdy któryś skończy.
+ * PRZERWANE 2026-12-15 (limit): co zaczęte, a co nietknięte, jest w info/_todo.txt. Dalej po jednej grze, bez agentów naraz.
  * Przegląd prowadzącego po każdej paczce: liczniki bez wyjątków (zero = błąd), wygrane wobec zasad, jeden zrzut, G.wersja, zmiany w wspolne/. Na koniec pełne npm test, gh run, curl.
  * Pominięte (decyzja usera): List w butelce, Rok w Dolinie.
  * Za łatwe dla mocnego gracza, progi do decyzji usera po grze: Zielnik we dwoje 6+ 90% (zasady 53), Wspólny sen 8+ 93-97% (zasady 80). Sprawdzone: bez przecieku kart,

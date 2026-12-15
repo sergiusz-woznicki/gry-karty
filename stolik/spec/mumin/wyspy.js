@@ -5,6 +5,7 @@ const gracze = n => n === 2 ? [0] : n === 4 ? [0, 2] : [0, 2, 4], morze = p => p
 const NAZ = { 2: ['Ty', 'Morze'], 4: ['Ty', 'Morze', 'Partner', 'Morze'], 5: ['Ty', 'Morze', 'Gracz 2', 'Morze', 'Gracz 3'] };
 const wys = k => `<span class="k${S(k)}">${R(k)}${ZNAK[S(k)]}</span>`, cel0 = (n, k) => R(k) + (n === 5 ? 2 : 0), wierzchy = s => s.kol.map((c, i) => c.length ? { k: c[c.length - 1], i } : null).filter(Boolean);
 const TYT = ['rozbitkowie', 'żeglarze', 'kapitanowie', 'latarnia świeci'], prog = (n, krotko) => krotko ? 4 : n === 5 ? 7 : 6, nazwaWyniku = (n, x) => { const b = n === 5 ? 6 : 5; return x >= b + 3 ? TYT[3] : x >= b + 2 ? TYT[2] : x >= b + 1 ? TYT[1] : x >= b ? TYT[0] : 'rozbici'; };
+export const LICZ = {}, lic = k => { LICZ[k] = (LICZ[k] || 0) + 1; };
 const wart = (s, k) => R(k) + (S(k) === s.atu ? 20 : 0), bije = (s, a, b) => S(a) === S(b) ? R(a) > R(b) : S(a) === s.atu;
 const lewaBierze = s => { let w = s.lewa[0]; for (const x of s.lewa) if (x !== w && bije(s, x.k, w.k)) w = x; return w; };
 const nasze = s => s.lewy.reduce((a, x, p) => a + (morze(p) ? 0 : x), 0);
@@ -12,7 +13,7 @@ const roslina = (s, k) => ROSLINY[k] !== undefined && (s.n === 5 || R(k) >= 7);
 // --- Morze: reguły z pliku zasad (jak automa w 8 Zamkach) ---
 function wybierz(s, cand, chce, led) {
   const vis = wierzchy(s).map(x => x.k), dl = c => vis.filter(k => S(k) === c).length, rem = (a, b) => dl(S(a.k)) - dl(S(b.k)) || a.i - b.i;
-  const min = t => t.slice().sort((a, b) => wart(s, a.k) - wart(s, b.k) || rem(a, b))[0], max = t => t.slice().sort((a, b) => wart(s, b.k) - wart(s, a.k) || rem(a, b))[0];
+  const ozn = t => { if (t.length > 1 && wart(s, t[0].k) === wart(s, t[1].k)) lic(dl(S(t[0].k)) === dl(S(t[1].k)) ? 'remisKolumna' : 'remisKrotszyKolor'); return t[0]; }, min = t => ozn(t.slice().sort((a, b) => wart(s, a.k) - wart(s, b.k) || rem(a, b))), max = t => ozn(t.slice().sort((a, b) => wart(s, b.k) - wart(s, a.k) || rem(a, b)));
   if (!s.lewa.length) { if (chce) { const a = cand.filter(x => S(x.k) === s.atu); return max(a.length ? a : cand); } const n = cand.filter(x => S(x.k) !== s.atu); return min(n.length ? n : cand); }
   const w = lewaBierze(s), bij = cand.filter(x => bije(s, x.k, w.k)), naszaLewa = morze(w.p);
   if (chce) { if (naszaLewa) return min(cand); if (led !== null && cand.some(x => S(x.k) === led)) return bij.length ? min(bij) : min(cand); const a = bij.filter(x => S(x.k) === s.atu); if (a.length) return min(a); const n = cand.filter(x => S(x.k) !== s.atu); return min(n.length ? n : cand); }
@@ -21,7 +22,7 @@ function wybierz(s, cand, chce, led) {
 export function ruchMorza(s) {
   const top = wierzchy(s), c = s.lewa.length ? S(s.lewa[0].k) : null, wKol = c === null ? [] : top.filter(x => S(x.k) === c), cand = wKol.length ? wKol : top, chce = nasze(s) < s.cel;
   const x = wybierz(s, cand, chce, c), kol = s.kol[x.i]; if (kol.length < 2) return x.k;
-  const pod = kol[kol.length - 2]; if (wKol.length && S(pod) !== c) return x.k; const y = wybierz(s, [x, { k: pod, i: x.i }], chce, c); return y.k; // fala: spodnia lepsza i dozwolona: gra spodnią
+  const pod = kol[kol.length - 2]; if (wKol.length && S(pod) !== c) return x.k; const y = wybierz(s, [x, { k: pod, i: x.i }], chce, c); if (y.k === pod) lic('fala'); return y.k; // fala: spodnia lepsza i dozwolona: gra spodnią
 }
 function zKolumny(s, k) { for (const c of s.kol) { const i = c.lastIndexOf(k); if (i >= 0) { c.splice(i, 1); return; } } throw new Error('Morze nie ma ' + k); }
 function rozdajWyprawe(s, sd) { // rece graczy, kolumny Morza (4 odkryte, pod nimi 12 zakrytych) i reszta
