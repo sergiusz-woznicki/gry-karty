@@ -16,13 +16,14 @@ for (const a of document.querySelectorAll('main a')) { // gier skończonych i wy
   for (const t of a.querySelectorAll('.tag')) if (MECH[t.textContent]) t.title = MECH[t.textContent];
   oceny(a);
 }
-// filtry: w kategorii którykolwiek (mechaniki: wszystkie), między kategoriami wszystkie; zapamiętane w przeglądarce
-const KAT = [['czas', 'Czas', ['◔', '◑', '●']], ['tryby', 'Tryb', ['K', 'S', 'C']], ['os', 'Osób', ['1', '2', '3', '4', '5']], ['mech', 'Mechanika', [...new Set([...document.querySelectorAll('main a[data-mech]')].flatMap(a => a.dataset.mech.split(' ').filter(x => x)))].sort()], ['ocena', 'Ocena', ['bez', '★1', '★2', '★3', '★4', '★5']]];
+for (const s of document.querySelectorAll('main section')) { const g = s.querySelector('h2').firstChild.textContent.trim(); for (const a of s.querySelectorAll('a')) a.dataset.grupa = g; } // grupa = rozdział strony
+// filtry: w kategorii którykolwiek (mechaniki: wszystkie; grupa: cała nazwa rozdziału), między kategoriami wszystkie; zapamiętane w przeglądarce
+const KAT = [['grupa', 'Grupa', [...new Set([...document.querySelectorAll('main a')].map(a => a.dataset.grupa))]], ['czas', 'Czas', ['◔', '◑', '●']], ['tryby', 'Tryb', ['K', 'S', 'C']], ['os', 'Osób', ['1', '2', '3', '4', '5']], ['mech', 'Mechanika', [...new Set([...document.querySelectorAll('main a[data-mech]')].flatMap(a => a.dataset.mech.split(' ').filter(x => x)))].sort()], ['ocena', 'Ocena', ['bez', '★1', '★2', '★3', '★4', '★5']]];
 let F = {}; try { F = JSON.parse(localStorage.getItem('stolik-filtry')) || {}; } catch { /* brak */ }
 function filtruj() {
   $('filtry').innerHTML = KAT.map(([k, n, v]) => `<span><b>${n}</b> ${v.map(x => `<button class="${k === 'mech' ? 'tag ' : ''}${(F[k] || []).includes(x) ? 'wl' : ''}" data-f="${k}" data-v="${x}"${k === 'mech' && MECH[x] ? ` title="${esc(MECH[x])}"` : ''}>${x}</button>`).join('')}</span>`).join('') + (Object.values(F).some(x => x.length) ? '<button data-f="zero">Wszystkie</button>' : '');
   const lm = $('legmech'), zm = (F.mech || []).filter(x => MECH[x]); lm.hidden = !zm.length; lm.textContent = zm.map(x => `${x} ${MECH[x]}`).join(' · ');
-  for (const a of document.querySelectorAll('main a')) a.hidden = KAT.some(([k]) => { const f = F[k] || [], ma = x => (a.dataset[k] || '').split(' ').includes(x); return f.length && !(k === 'mech' ? f.every(ma) : f.some(ma)); }); // mechaniki: wszystkie zaznaczone naraz, reszta: którakolwiek
+  for (const a of document.querySelectorAll('main a')) a.hidden = KAT.some(([k]) => { const f = F[k] || [], ma = x => k === 'grupa' ? a.dataset.grupa === x : (a.dataset[k] || '').split(' ').includes(x); return f.length && !(k === 'mech' ? f.every(ma) : f.some(ma)); }); // mechaniki: wszystkie zaznaczone naraz, reszta: którakolwiek
   for (const s of document.querySelectorAll('main section')) s.hidden = ![...s.querySelectorAll('a')].some(a => !a.hidden);
   try { localStorage.setItem('stolik-filtry', JSON.stringify(F)); } catch { /* bez pamięci */ }
 }

@@ -60,5 +60,5 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   try { localStorage.setItem('stolik-oceny', JSON.stringify(O)); } catch { /* bez pamięci */ }
   s.outerHTML = gwiazdki(id); document.dispatchEvent(new CustomEvent('ocena', { detail: id }));
 }, true);
-// znaczniki gry w Menu (z window.DANE, które wstawia build): czas, osoby, tryby, mechaniki, moja ocena
-export const znaczniki = (D = window.DANE) => !D || !D.id ? '' : `<p class="znaczniki">${D.czas ? `<span class="cz" title="czas: ◔ do 15 min, ◑ 15-40, ● dłużej">${D.czas}</span> ${esc(D.os)} os · <b title="K kompetytywnie, S solo, C kooperacyjnie">${esc(D.tryby)}</b> ${D.mech.map(([k, o]) => `<span class="tag" title="${esc(o)}">${k}</span>`).join(' ')} ` : ''}${gwiazdki(D.id)}</p>`;
+// znaczniki gry w Menu (z window.DANE, które wstawia build): czas, osoby, tryby, mechaniki, miary, moja ocena
+export const znaczniki = (D = window.DANE) => !D || !D.id ? '' : `<p class="znaczniki">${D.czas ? `<span class="cz" title="czas: ◔ do 15 min, ◑ 15-40, ● dłużej">${D.czas}</span> ${esc(D.os)} os · <b title="K kompetytywnie, S solo, C kooperacyjnie">${esc(D.tryby)}</b> ${D.mech.map(([k, o]) => `<span class="tag" title="${esc(o)}">${k}</span>`).join(' ')} ${D.miary ? `<span class="mi" title="los · zasady · strategia, miód">${esc(D.miary)}</span> ` : ''}` : ''}${gwiazdki(D.id)}</p>`;

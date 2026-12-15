@@ -7,4 +7,4 @@ export const MECH = {}; for (const w of readFileSync(SPIS_TXT, 'utf8').split(/\r
 const CZAS = { szybka: '◔', średnia: '◑', długa: '●' };
 export function dane(t) { const m = (t || '').match(/^(.+?) os(?: \(.+?\))?, (.+?), (szybka|średnia|długa), ([^.]+)\.(?: ([A-ZĄĆĘŁŃÓŚŹŻ ]+)\.)?(?: Okazje: (\S+)\.)?(?: Miary: ([\d·]+) ([+−-]?\d+))?/); if (!m) return null; return { os: m[1], talia: m[2], czas: CZAS[m[3]], tryby: m[4].trim(), mech: (m[5] || '').trim(), miary: m[7] ? `${m[7]} ${m[8]}` : '' }; }
 // to, co pokazuje Menu gry (window.DANE): czas, osoby, tryby, mechaniki z objaśnieniami
-export const daneMenu = (id, d) => JSON.stringify(d ? { id, czas: d.czas, os: d.os, tryby: d.tryby, mech: d.mech.split(' ').filter(x => x).map(x => [x, MECH[x] || '']) } : { id }).replaceAll('<', '\\u003c');
+export const daneMenu = (id, d) => JSON.stringify(d ? { id, czas: d.czas, os: d.os, tryby: d.tryby, miary: d.miary, mech: d.mech.split(' ').filter(x => x).map(x => [x, MECH[x] || '']) } : { id }).replaceAll('<', '\\u003c');
