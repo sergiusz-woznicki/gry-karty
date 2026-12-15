@@ -165,7 +165,7 @@ L. KLIMATYCZNE (klimat jest trzonem gry)
  * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2.
  * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP MOC. Okazje: ND. Miary: 1·3·5 +6.
  * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 3·4·3 -1.
- * Zaciąg [inne-zaciag]: 1-3 os, 2×52k, średnia, K S* C*. TAL RYN TAB SIL. Okazje: ŻND. Miary: 2·2·4 +4. Od 2026-12-15 z zapleczem i rynkiem bez losu.
+ * Zaciąg [inne-zaciag]: 1-3 os, 2×52k, średnia, K S* C*. TAL RYN TAB SIL. Okazje: ŻND. Miary: 2·2·4 +4. Od 2026-12-15 z zapleczem, rynek losowy (5-10 kart).
  * Pogranicze [inne-pogranicze]: 2 os, 2×52k, średnia, K. TAL RYN MAP MOC. Okazje: ND. Miary: 2·3·4 +3.
  * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4.
  * Front [inne-front]: 1-2 os, 52k, średnia, K S C. POK BIT. Okazje: 8NDS. Miary: 2·2·4 +4. Wariant: pięć kart na flagę (jak w pokerze), 5 flag.

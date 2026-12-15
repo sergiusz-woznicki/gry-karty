@@ -9,7 +9,7 @@ W skrócie: kupujesz karty z rynku do swojej talii. Liczba to siła, kolor to ro
 Przygotowanie
 
  * Każdy: A (=1) i 2 w czterech kolorach (8 kart), potasowane. Życie 25.
- * Rynek: reszta obu talii bez A i 2, rozłożona na cztery stosy kolorów, odkryte, od najtańszej na wierzchu: 3 3 4 4 5 5 6 6 W W D D K K 7 7 8 8 9 9 10 10. Losu na rynku nie ma: kupuje się wierzchnią kartę stosu.
+ * Rynek: reszta obu talii bez A i 2 (88 kart), potasowana. Pięć odkrytych kart w rzędzie. Wariant: 6, 7, 8, 9 albo 10.
 
 Tura
 
@@ -23,30 +23,33 @@ Tura
     ♥ leczenie, do 25.
     ♣ zaplecze: każda działająca ♣ staje przed tobą jako mur (siła koloru się nie liczy; mur to liczba karty, figura 10). Najwyżej trzy; czwarta wchodzi w miejsce najniższego (ten idzie na zużyte), jeśli jest od niego wyższa; inaczej daje 1 złoto.
  4. Atak trafia najpierw w najwyższy mur przeciwnika. Atak nie mniejszy od muru burzy go (mur na zużyte właściciela), a reszta ataku rani. Atak mniejszy: mur stoi, nic nie przechodzi. Pozostałe mury tylko dają złoto.
- 5. Kupujesz wierzchnie karty stosów rynku, na zużyte. Po turze wolno jedną zagraną kartę wyrzucić na zawsze z gry. Reszta na zużyte. Zużyte tasujesz, gdy talia pusta.
+ 5. Kupujesz karty z rynku, na zużyte; nowa z talii rynku od razu zastępuje kupioną. Nie kupiłeś nic: wyrzuć z gry jedną wybraną kartę rynku i uzupełnij. Po turze wolno jedną zagraną kartę wyrzucić na zawsze z gry. Reszta na zużyte. Zużyte tasujesz, gdy talia pusta.
 
- * Życie 0: koniec. Puste dwa stosy rynku: dokończcie kolejkę, wygrywa, kto ma więcej życia (równo: więcej murów).
+ * Życie 0: koniec. Pusta talia rynku: dokończcie kolejkę, wygrywa, kto ma więcej życia (równo: więcej murów).
 
 
 Koop 1-3 os (wspólne życie 30)
 
  * Każdy ma swoją talię i zaplecze, reszta jak wyżej. 3 os: trzeci gracz bierze A i 2 z trzeciej talii.
- * Po każdej turze wróg bierze dwie wierzchnie karty stosów, po kolei ♠ ♥ ♣ ♦ ♠ ... (pusty stos pomija; figura = 10). Karta wypada z gry:
+ * Nowe karty rynku dokładaj z prawej. Po każdej turze wróg bierze dwie karty z lewej (figura = 10), rynek uzupełnij. Nic nie kupiłeś: niczego nie wyrzucasz. Karta wroga wypada z gry:
    ♠ atak na grającego (jego mury jak wyżej). ♥ leczy wroga, do jego początkowego życia. ♣ mur wroga: zostaje wyższy. ♦ nic: tylko znika z rynku.
  * Wasz atak na wroga: mur jak wyżej (burzy go atak nie mniejszy, rani reszta).
- * Życie wroga: solo 80, 2 os 50, 3 os 40. Trudniej: 100, 60, 50.
+ * Życie wroga: solo 130, 2 os 100, 3 os 60. Trudniej: 220, 180, 100. Szerszy rynek ułatwia.
  * Przegrana: życie 0 albo pusty rynek.
 
 
 Podpowiedzi
 
  * Na początku ♦ i ♣ (mury z asów i dwójek to już złoto co turę), resztę w złoto. Wyrzucaj słabe asy i dwójki, gdy masz lepsze.
- * Wierzch stosu widzą obaj: tania karta kupiona teraz odsłania droższą dla przeciwnika.
+ * Nie stać cię na nic: wyrzuć blotkę, która zapycha rynek, albo figurę, na którą przeciwnika zaraz będzie stać.
+ * Koop: widać, co wróg weźmie. Groźnego ♠ kup, zanim po niego sięgnie.
  * Kolorów szukaj po dwa: drugi w ręce to dobranie. Atak słabszy od muru to zmarnowane karty: daj je w złoto.
 
 
 Skąd te liczby (sim/zaciag2.js, turniej strategii sim/turniej-zaciag2.js, koop sim/koop-zaciag2.js)
 
- * Turniej 30 losowych strategii: najlepsza wygrywa 86% partii, najsłabsza 9%; najlepsza z losowym 97%. W czołówce różne drogi: mury z atakiem, sam ♠ z ♦, ♥ z ♠. Ok. 21 tur na gracza, 43% partii kończy się śmiercią, reszta rynkiem; pata nie ma, remisy w lustrzanych partiach 3%.
- * Koop: solo 80 51-56%, 2 os 50 77-79, 3 os 40 35-85 (zależnie od planu).
- * Zmiany z 2026-12 (pierwsza wersja grała się nudno): rynek jako losowy rząd pięciu kart z tanimi na wierzchu (czekanie na swój kolor, figury pod koniec) -> stosy kolorów bez losu; złoto z całego koloru -> z każdej karty osobno; jedna palisada, która spadała po każdym ataku -> zaplecze do trzech murów z produkcją. Gdy atak musiał burzyć wszystkie mury, lustrzane partie kończyły się remisem w 45%, stąd tylko najwyższy mur.
+ * Turniej 30 losowych strategii, rynek 5: najlepsza wygrywa 74% partii, najsłabsza 6%; najlepsza z losowym 93-98%. W czołówce kilka różnych planów. Ok. 17 tur na gracza, 71% partii kończy się śmiercią, reszta rynkiem, pata nie ma. Rynek 6-10: tur 17-16, reszta podobnie; najlepsza strategia 78-83%.
+ * Rynek bez ♠ trafia się w 20% tur przy pięciu kartach, 10% przy ośmiu, 6% przy dziesięciu. Same blotki do 6: 1%.
+ * Bez wyrzucania karty, gdy nikt nie kupuje: 40 tur na gracza i 17% partii bez końca (rynek zatkany).
+ * Koop, rynek 5: normalny dla prostego gracza solo 55-64%, 2 os 52-64, 3 os 43-59; mocny (przeszukiwanie) wygrywa zawsze. Trudniej dla mocnego: ok. 90, 80, 70%. Rynek 8: o 10-15 punktów łatwiej.
+ * Historia (2026-12): najpierw losowy rząd z tanimi na wierzchu, złoto z całego koloru i jedna palisada, która spadała po każdym ataku (czekanie na swój kolor, nudny środek). Potem cztery stosy kolorów bez losu: 21 tur, śmiercią kończyło się 42% partii, każda partia podobna, długie rozkładanie. Gdy atak musiał burzyć wszystkie mury, lustrzane partie kończyły się remisem w 45%, stąd tylko najwyższy mur.

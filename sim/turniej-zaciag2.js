@@ -10,3 +10,5 @@ console.log(JSON.stringify(o), `tur/gracza ${(T / G / 2).toFixed(1)}`, Object.en
 for (const [p, s] of ord.slice(0, 6)) console.log((100 * p).toFixed(0) + '%', opis(s)); console.log('...'); for (const [p, s] of ord.slice(-3)) console.log((100 * p).toFixed(0) + '%', opis(s));
 // najlepszy vs losowy
 let wr = 0; for (let n = 0; n < 1000; n++) { const z = n & 1, r = gra(z ? ['r', ord[0][1]] : [ord[0][1], 'r'], o, st); if (r.w === (z ? 1 : 0)) wr++; } console.log('najlepszy vs losowy', (wr / 10).toFixed(0) + '%');
+if (st.tury) console.log('rynek: tur bez ♠', (100 * (st.bezPik || 0) / st.tury).toFixed(0) + '%, bez figury i liczby 7+', (100 * (st.blotki || 0) / st.tury).toFixed(0) + '%, bez zakupu', (100 * (st.bezKupna || 0) / st.tury).toFixed(0) + '%, kolorów', (st.kolory / st.tury).toFixed(1));
+{ const t1 = ord[0][1]; let r1 = 0; for (let n = 0; n < 1000; n++) if (gra([t1, t1], o, st).w < 0) r1++; console.log('lustro: remisy', (r1 / 10).toFixed(0) + '%'); }

@@ -5,7 +5,8 @@ const E = require('./engine.js');
 const DEF = { life: 30, hand: 5, mk: 'ladder', vis: 2, cap: 3, prod: 1, pmin: 1, hm: 1, fig: 6, end: 2, trash: 1, combo: 1, wall: 'out', figpow: 0, maxT: 300 };
 const cost = (k, o) => k.r > 10 ? o.fig : k.r;
 const sila = cards => { if (!cards.length) return 0; const n = cards.filter(k => k.r <= 10).map(k => k.r), f = cards.some(k => k.r > 10); return n.length ? (Math.max(...n) + n.length - 1) * (f ? 2 : 1) : 1; };
-function rynek(o) { const P = []; for (let s = 0; s < 4; s++) { let p = []; for (let d = 0; d < 2; d++) for (let r = 3; r <= 13; r++) p.push({ s, r });
+// mk 'row': jeden potasowany stos, widać ostatnie vis kart (rynek z rzędu); flow: 'wyb' wybrana wypada po turze bez zakupu, 0 nic, 'pas' najstarsza wypada po turze bez zakupu, 'zaw' po każdej turze
+function rynek(o) { if (o.mk === 'row') { const p = []; for (let s = 0; s < 4; s++) for (let d = 0; d < 2; d++) for (let r = 3; r <= 13; r++) p.push({ s, r }); return [E.shuffle(p)]; } const P = []; for (let s = 0; s < 4; s++) { let p = []; for (let d = 0; d < 2; d++) for (let r = 3; r <= 13; r++) p.push({ s, r });
     if (o.mk === 'ladder') p.sort((a, b) => cost(a, o) - cost(b, o) || a.r - b.r); else if (o.mk === 'bands') p = [...E.shuffle(p.filter(k => cost(k, o) <= 6)), ...E.shuffle(p.filter(k => cost(k, o) > 6))]; else p = E.shuffle(p);
     P.push(p.reverse()); } return P; } // pop = wierzch
 const widoczne = (P, o) => P.flatMap((p, i) => p.slice(-o.vis).map(k => ({ k, i })));
@@ -35,14 +36,16 @@ function gra(strat, o, st) {
     if (atak) { let a = as; if (o.wall === 'out') { const m = q.mury.slice().sort((x, y) => Math.min(x.r, 10) - Math.min(y.r, 10)); for (const k of m) { const v = Math.min(k.r, 10); if (a >= v) { a -= v; q.mury.splice(q.mury.indexOf(k), 1); q.x.push(k); st.burz++; } else { a = 0; break; } } }
       if (o.wall === 'one' && q.mury.length) { const k = q.mury.reduce((x, y) => Math.min(x.r, 10) >= Math.min(y.r, 10) ? x : y), v = Math.min(k.r, 10); if (a >= v) { a -= v; q.mury.splice(q.mury.indexOf(k), 1); q.x.push(k); st.burz++; } else a = 0; }
       q.life -= a; st.dmg += a; if (q.life <= 0) return { w: i, t, koniec: 'zycie' }; } else zl += A.length;
-    st.zl += zl;
+    st.zl += zl; let kup = 0; if (o.mk === 'row') { const v = P[0].slice(-o.vis); st.tury = (st.tury || 0) + 1; if (!v.some(k => k.s === 3)) st.bezPik = (st.bezPik || 0) + 1; if (!v.some(k => k.r > 6)) st.blotki = (st.blotki || 0) + 1; st.kolory = (st.kolory || 0) + new Set(v.map(k => k.s)).size; }
     // zakupy
     for (;;) { const V = widoczne(P, o).filter(x => cost(x.k, o) <= zl); if (!V.length) break; let b = null, bv = -1; for (const x of V) { const v = los ? E.rnd() + .1 : w[x.k.s] * (x.k.r > 10 ? 7.5 : x.k.r) + E.rnd() * .5; if (v > bv) { bv = v; b = x; } } if (!los && bv < 3) break;
-      const p = P[b.i]; p.splice(p.indexOf(b.k), 1); zl -= cost(b.k, o); g.x.push(b.k); st.buy[b.k.s]++; if (b.k.r > 10) st.fig++; }
+      const p = P[b.i]; p.splice(p.indexOf(b.k), 1); zl -= cost(b.k, o); g.x.push(b.k); kup++; st.buy[b.k.s]++; if (b.k.r > 10) st.fig++; }
     // wyrzuć na zawsze najsłabszą (A/2), dopóki talia > 8
     if (o.trash && !los) { const k = zostaje.filter(k => k.r <= 2 && !(k.s === 1 && t < 14)).sort((a, b) => a.r - b.r)[0]; if (k && g.d.length + g.x.length + zostaje.length + g.mury.length > 8) { zostaje.splice(zostaje.indexOf(k), 1); st.trash++; } }
     g.x.push(...zostaje);
-    if (P.filter(p => !p.length).length >= o.end && ostatni < 0) ostatni = t; if (ostatni >= 0 && i === 1) { const d = G[0].life - G[1].life; return { w: d > 0 ? 0 : d < 0 ? 1 : -1, t, koniec: 'rynek' }; }
+    if (o.mk === 'row') { if (!kup) st.bezKupna = (st.bezKupna || 0) + 1; if (o.flow === 'zaw' || o.flow === 'pas' && !kup) P[0].pop(); else if (o.flow === 'wyb' && !kup && P[0].length) { // gracz wybiera kartę do wyrzucenia: najcenniejszą dla przeciwnika (deny) albo najgorszą dla siebie
+      const v = P[0].slice(-o.vis), war = (k, ww) => ww[k.s] * (k.r > 10 ? 7.5 : k.r) + E.rnd() * .1, sq = strat[1 - i] === 'r' ? null : strat[1 - i].w || strat[1 - i], ja = w || [1, 1, 1, 1]; const b = los ? v[Math.floor(E.rnd() * v.length)] : v.reduce((a, k) => { const f = x => (o.deny && sq ? war(x, sq) : 0) - war(x, ja); return f(k) > f(a) ? k : a; }); P[0].splice(P[0].indexOf(b), 1); } if (P[0].length <= o.vis && ostatni < 0) ostatni = t; }
+    else if (P.filter(p => !p.length).length >= o.end && ostatni < 0) ostatni = t; if (ostatni >= 0 && i === 1) { const d = G[0].life - G[1].life; return { w: d > 0 ? 0 : d < 0 ? 1 : -1, t, koniec: 'rynek' }; }
   }
   return { w: -1, t: o.maxT, koniec: 'pat' };
 }
@@ -69,7 +72,7 @@ function koop(nP, sx, o, st) {
     if (A.length && (as > mur || !mur) && (as > A.length || en <= as + mur)) { let a = as; if (mur) { if (a >= mur) { a -= mur; mur = 0; } else a = 0; } en -= a; if (en <= 0) return [1, t]; } else zl += A.length;
     for (;;) { const V = widoczne(P, o).filter(x => cost(x.k, o) <= zl); if (!V.length) break; let b = null, bv = -1; for (const x of V) { const v = w[x.k.s] * (x.k.r > 10 ? 7.5 : x.k.r) + E.rnd() * .5; if (v > bv) { bv = v; b = x; } } if (bv < 3) break; const p = P[b.i]; p.splice(p.indexOf(b.k), 1); zl -= cost(b.k, o); g.x.push(b.k); }
     const k = zostaje.filter(k => k.r <= 2 && !(k.s === 1 && t < 7 * nP)).sort((a, b) => a.r - b.r)[0]; if (k && g.d.length + g.x.length + zostaje.length + g.mury.length > 8) zostaje.splice(zostaje.indexOf(k), 1); g.x.push(...zostaje);
-    for (let e = 0; e < (o.ev || 1); e++) { let s = -1; for (let j = 0; j < 4; j++) { const c = [3, 2, 0, 1][(kol + j) % 4]; if (P[c].length) { s = c; kol = (kol + j + 1) % 4; break; } } if (s < 0) return [0, t]; const c = P[s].pop(), v = Math.min(10, c.r);
+    for (let e = 0; e < (o.ev || 1); e++) { let s = -1; if (o.mk === 'row') { if (P[0].length) s = P[0][P[0].length - 1].s; } else for (let j = 0; j < 4; j++) { const c = [3, 2, 0, 1][(kol + j) % 4]; if (P[c].length) { s = c; kol = (kol + j + 1) % 4; break; } } if (s < 0) return [0, t]; const c = (o.mk === 'row' ? P[0] : P[s]).pop(), v = Math.min(10, c.r);
       if (s === 3) { let d = v; if (g.mury.length) { const q = g.mury.reduce((x, y) => Math.min(x.r, 10) >= Math.min(y.r, 10) ? x : y), mv = Math.min(q.r, 10); if (d >= mv) { d -= mv; g.mury.splice(g.mury.indexOf(q), 1); g.x.push(q); } else d = 0; } life -= d; } else if (s === 2) en = Math.min(o.elife, en + v); else if (s === 0) mur = Math.max(mur, v);
       if (life <= 0) return [0, t]; } }
   return [0, o.maxT];
