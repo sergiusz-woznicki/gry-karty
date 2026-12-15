@@ -14,5 +14,9 @@ Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla pac
 - Pominięte na stałe: List w butelce, Rok w Dolinie.
 - Do decyzji po zagraniu: próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
+BACK FROM odrzucone: dorobić na Stolik i przywrócić do kolekcji głównej:
+ - gry\odrzucone\mix-pikieta.txt
+ - gry\odrzucone\mix-bezik-pinochle.txt
+
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
