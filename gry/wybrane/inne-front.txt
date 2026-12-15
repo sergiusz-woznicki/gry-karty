@@ -21,6 +21,13 @@ Solo i koop: przeciw talii
  * Wygrana jak wyżej. Trudniej: gracie do końca, cel 5 flag; 6 to mistrzostwo.
 
 
+Wariant: pięć kart (jak w pokerze)
+
+ * Pięć flag. Z każdej strony do pięciu kart, liczy się układ pokerowy z pięciu: poker, kareta, ful, kolor, strit (też A-2-3-4-5 i 10-A), trójka, dwie pary, para, wysoka karta. Para to para i trzy dowolne karty. Remis: kickery, potem wygrywa ten, kto pierwszy dołożył piątą.
+ * Ręka 7. Wygrana: trzy flagi z pięciu (sąsiedztwo nie gra roli).
+ * Flaga z dowodem: masz pięć kart, a przeciwnik co najmniej trzy i nie pobije cię, dobierając brakujące z kart, których nie widać. Przy mniejszej liczbie kart nie liczysz, czekasz na trzecią.
+ * Solo i koop: ta sama talia. Trudniej: gracie do końca, cel 4 flagi; 5 to mistrzostwo.
+
 Podpowiedzi
 
  * Trzecia karta jest najdroższa: dwie dobre karty na flagę i czekanie bywa lepsze niż trzy przeciętne.
@@ -34,3 +41,5 @@ Skąd te liczby (sim/front.js; mocny sprawdza ruchy Monte Carlo, zachłanny ocen
  * Mocny wygrywa z zachłannym 76%, z losowym 100%; dwóch zachłannych 51:49. Remisów nie ma.
  * Warianty: flaga dopiero po trzech kartach z obu stron 72% (zgarnianie z dowodem nagradza liczenie kart), ręka 6: 68, ręka 5: 67, bez trzech sąsiednich 79, strit nad kolorem 73, bez pary 75. Osiem flag: 12% remisów.
  * Solo: talia kładąca karty po kolei przegrywa zawsze, stąd dokładanie tam, gdzie pasuje. Mocny 91%, zachłanny 75, losowy 0. Do końca 5+ flag: 61 / 46%, 6+: 26 / 16. Koop 2 os: 88 / 78%, do końca 5+: 66 / 52.
+ * Pięć kart, 5 flag, ręka 7: mocny wygrywa z zachłannym 75%, z losowym 100%; dwóch zachłannych 53:47 (zaczynający). Remisów nie ma, ok. 20 ruchów na gracza (u trzech kart 17), flagi z dowodem 47%. Układy zwycięskich flag: kolor 35%, strit 19%, trójka 14%, dwie pary 14%, para 9%, ful 8%, kareta i poker 2% (kolor trzyma się tak często, bo ręka daje wybór). Siedem flag po pięć kart nie mieści się w talii (70 kart): niedokończone flagi liczone z tego, co leży, dają 2-10% remisów. Ręka 6: 67%, ręka 8: 71%, bez dowodu 72%.
+ * Pięć kart solo: mocny 82%, zachłanny 61; do końca 4 flagi: 41 / 15, 5 flag: 11 / 1. Koop 2 os: 71 / 54%.
