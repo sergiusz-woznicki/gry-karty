@@ -111,6 +111,9 @@ G. LEWOWE Z MELDUNKAMI (układy z ręki dają punkty)
  * Tysiąc [tt-tysiac]: 2-4 os, 24k, długa, K. LEW LIC MEL DZI OCZ. Okazje: NKD. Miary: 2·5·4 +1.
  * Schnapsen [tt-schnapsen]: 2 os, 20k, szybka, K. LEW MEL DOB OCZ. Okazje: D. Miary: 2·3·4 +3.
  * 66 (Sześćdziesiąt sześć) [tt-schnapsen]: 2 os, 24k, szybka, K. LEW MEL DOB OCZ. Okazje: D. Miary: 2·3·4 +3.
+ * Pikieta [mix-pikieta]: 2 os, 32k, długa, K. LEW MEL DOB. Okazje: D. Miary: 3·5·4 +0.
+ * Bezik [mix-bezik-pinochle]: 2 os, 64k, średnia, K. LEW MEL DOB OCZ. Okazje: D. Miary: 3·4·3 -1.
+ * Pinochle [mix-bezik-pinochle]: 2 os, 48k, średnia, K. LEW MEL DOB OCZ. Okazje: D. Miary: 2·4·3 +0.
 
 
 ==============================================
@@ -256,8 +259,5 @@ Wyjęte ze zbioru: za dużo losu albo zasad, albo dublują inne. Pliki zostają,
  * Wizard [odrzucone/tt-wizard]: 1-6 os, 36-60k, średnia, K S. LEW ZAP. Okazje: 8NKS. Miary: 4·2·3 +0.
  * Oneonta Whist [odrzucone/tt-oneonta-euchre]: 1 os, 22k, szybka, S. LEW ZAP DZI. Okazje: S. Miary: 4·2·2 -2.
  * Euchre Solitaire [odrzucone/tt-oneonta-euchre]: 1 os, 24k, szybka, S. LEW CEL DZI. Okazje: S. Miary: 4·2·2 -2.
- * Bezik [odrzucone/mix-bezik-pinochle]: 2 os, 64k, średnia, K. LEW MEL DOB OCZ. Okazje: D. Miary: 3·4·3 -1.
- * Pinochle [odrzucone/mix-bezik-pinochle]: 2 os, 48k, średnia, K. LEW MEL DOB OCZ. Okazje: D. Miary: 3·4·3 -1.
- * Pikieta [odrzucone/mix-pikieta]: 2 os, 32k, długa, K. LEW MEL DOB. Okazje: D. Miary: 4·5·3 -3.
  * For Northwood! [odrzucone/tt-for-northwood]: 1-2 os, 52k, średnia, S C*. LEW CEL MOC KAM. Okazje: ŻS. Miary: 2·3·4 +3.
  * Baker's Game, Eight Off: nie osobno, tylko jako odmiany FreeCella [solo-pasjanse-otwarte].

@@ -48,6 +48,8 @@ g('tt-lonely-hearts', 'Lonely Hearts', '1-2', '52', 2, 'S C* K*', 'LEW CEL SIA',
 
 g('tt-tysiac', 'Tysiąc', '2-4', '24', 3, 'K', 'LEW LIC MEL DZI OCZ', 'F', 'NKD')
 g('tt-schnapsen', 'Schnapsen i 66', '2', '20', 1, 'K', 'LEW MEL DOB OCZ', 'F', 'D', names=[('Schnapsen', {}), ('66 (Sześćdziesiąt sześć)', dict(k='24'))])
+g('mix-pikieta', 'Pikieta', '2', '32', 3, 'K', 'LEW MEL DOB', 'F', 'D')
+g('mix-bezik-pinochle', 'Bezik i Pinochle', '2', '64', 2, 'K', 'LEW MEL DOB OCZ', 'F', 'D', names=[('Bezik', {}), ('Pinochle', dict(k='48'))])
 
 g('tt-german-whist', 'German Whist', '1-2', '52', 1, 'K S*', 'LEW DOB', 'G', '8DS')
 g('tt-open-whist', 'Open Whist', '1-4', '52', 2, 'K S* C*', 'LEW ODK DZI', 'G', 'Ż8DS', names=['Open Whist', ('Open Bridge', dict(tr=['K'], me='LEW LIC ODK'.split()))])
@@ -107,7 +109,7 @@ MIARY = {'Półbrydż: kompetytywny': (2, 3, 5), 'Półbrydż: solo i koop': (2,
          '500': (3, 4, 4), 'Skat': (3, 5, 5), 'Slim Tricks': (1, 3, 5),
          'Ninety-Nine': (2, 3, 5), 'Oh Hell': (3, 2, 3), 'Spades': (3, 3, 3), 'Gongor Whist': (3, 3, 3),
          'The Crew': (2, 2, 4), 'Kierki': (3, 2, 3), '358': (3, 3, 3), 'Lonely Hearts': (2, 3, 4),
-         'Tysiąc': (2, 5, 4), 'Schnapsen': (2, 3, 4), '66 (Sześćdziesiąt sześć)': (2, 3, 4), 
+         'Tysiąc': (2, 5, 4), 'Schnapsen': (2, 3, 4), '66 (Sześćdziesiąt sześć)': (2, 3, 4), 'Pikieta': (3, 5, 4), 'Bezik': (3, 4, 3), 'Pinochle': (2, 4, 3),
          'German Whist': (2, 1, 4), 'Open Whist': (1, 2, 4), 'Open Bridge': (1, 3, 4), 'Turnover Bridge': (2, 2, 3), 'Skat oficerski': (3, 3, 3), 'Cross Purposes': (1, 2, 4), 'Optrita: Lines': (1, 3, 4),
          'Machiavelli': (2, 1, 5), 'Remik z rynkiem': (2, 2, 3), 'Gin': (2, 2, 3), 'Conquian': (3, 2, 3), 'Kanasta': (3, 4, 3), 'Mahjong karciany': (3, 3, 3),
          'Machiavelli + lewy': (2, 2, 4), 'Big Two': (3, 2, 3), 'Haggis': (2, 3, 4), 'Tichu': (3, 4, 4), 'Skitgubbe': (3, 2, 3),

@@ -1,0 +1,48 @@
+Bezik i Pinochle na dwoje
+2 os, dwie talie (bezik 64 karty, pinochle 48), 30 min. Lewy z dobieraniem, po każdej wziętej lewie wolno meldować układ.
+Bezik wg https://en.wikipedia.org/wiki/Bezique, Pinochle wg https://www.pagat.com/marriage/pin2hand.html
+
+W skrócie: lewy z dobieraniem; po każdej wziętej lewie wolno pokazać jeden meldunek (para, czwórka, bezik). Na koniec ścisła faza bez dobierania.
+
+
+Bezik (64 karty: dwie talie 7-A)
+
+ * Po 8. Następna odkryta = atu, reszta talonu zakryta na niej. Odkryta 7: rozdający 10.
+ * Starszeństwo: A 10 K Q J 9 8 7. Dwie takie same karty: bierze pierwsza.
+ * Faza 1 (jest talon): wychodzi nierozdający, bez obowiązku koloru. Kto wziął lewę, może zameldować jedną rzecz, dobiera pierwszy i wychodzi.
+ * Karty meldunku leżą odkryte przed tobą i dalej grają jak z ręki.
+ * Meldunki: para K+Q 20 (atu 40), sekwens A 10 K Q J w atu 250, bezik (Q♠ J♦) 40, podwójny bezik 500, dowolne 4 asy 100, 4 króle 80, 4 damy 60, 4 walety 40.
+ * 7 atu: też meldunek, 10. Pierwsza wymienia się na odkryte atu.
+ * Karta może wejść do kilku meldunków, ale każdy innego rodzaju (dama: para, potem cztery damy, potem bezik). Wyjątek: z kart sekwensu nie robi się już pary.
+ * Ostatnia karta talonu dla biorącego lewę, odkryte atu dla drugiego. Meldunki wracają na rękę.
+ * Faza 2, ostatnie 8 lew: obowiązek koloru, bicia i przebijania, bez meldunków. Ostatnia lewa 10.
+ * Każdy as i dziesiątka w wziętych lewach: 10. Gra do 1000.
+
+Pinochle (48 kart: dwie talie 9-A), różnice
+
+ * Po 12, więc ostatnich lew jest 12. Starszeństwo to samo, bez 8 i 7.
+ * Sekwens atu 150; po parze atu z tych samych kart dopisujesz 110. Pinochle (Q♠ J♦) 40, podwójne 300; po pojedynczym 260.
+ * Czwórki tylko z czterech różnych kolorów. Rolę 7 atu gra 9 atu.
+ * Oczka w lewach: A 11, 10 10, K 4, Q 3, J 2; ostatnia lewa 10. Gra do 1200.
+
+Bez oczek (obie gry)
+
+ * Każdy rodzaj meldunku 1 punkt, raz na rozdanie: para, para atu, sekwens atu, bezik, cztery asy, króle, damy, walety.
+ * 7 atu (9 atu) tylko się wymienia.
+ * Do tego 1 za każdą lewę końcówki (po wyczerpaniu talonu). Wcześniejsze lewy dają tylko prawo do meldunku i pierwszą kartę.
+ * Cztery rozdania.
+
+Inne tryby: 4 os Pinochle w parach z licytacją; solo, koop nie ma.
+
+Podpowiedzi
+
+ * Nie wyrzucaj pierwszej damy pik i waleta karo ani figur atu: to połówki najdroższych meldunków.
+ * Lewę warto brać, gdy masz co zameldować albo leżą w niej as lub dziesiątka; inaczej oddaj ją tanio.
+ * Parę atu zamelduj przed sekwensem, jeśli masz czas: w beziku liczą się obie w całości.
+ * Pod koniec talonu zbieraj atuty i asy na ścisłe lewy.
+
+Skąd te liczby (bot ze Stolika kontra prosta heurystyka, 70 meczów)
+
+ * Mocny wygrywa: bezik 69%, pinochle 86%; bez oczek: bezik 74%, pinochle 84%.
+ * Gdy w wersji bez oczek liczyć wszystkie lewy, mocny wygrywa 90-94%, ale meldunki tracą sens (ok. 5 punktów na rozdanie przy 24-32 za lewy). Dlatego liczy się tylko końcówka.
+ * Na rozdanie (razem oboje): w beziku 3 pary, 1 bezik, 1-2 czwórki, sekwens co piąte rozdanie, podwójny bezik co siedemnaste.

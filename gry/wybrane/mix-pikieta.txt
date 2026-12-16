@@ -1,0 +1,52 @@
+Pikieta (Piquet)
+2 os, talia 32 (7-A), 6 rozdań (partia), 40 min. Klasyk: wymiana, deklaracje z ręki i lewy bez atu.
+Wg https://www.pagat.com/notrump/piquet.html
+
+W skrócie: wymiana kart z talonem, potem porównanie najlepszych układów w ręce (kolor, sekwens, grupa), na końcu 12 lew bez atu. Punkty ze wszystkich trzech.
+
+
+Rozdanie
+
+ * Po 12, talon 8. Nierozdający to starszy, rozdający to młodszy. Rozdajecie na zmianę.
+ * Starszy odrzuca 1-5 kart zakrytych i tyle samo bierze z wierzchu talonu. Wziął mniej niż 5: ogląda te z pięciu, których nie wziął.
+ * Młodszy odrzuca co najmniej 1, najwyżej tyle, ile zostało (zwykle 3), i tyle samo bierze.
+ * Swoje odrzucone każdy ma przy sobie i może do nich zaglądać.
+ * Ręka bez figur (K, Q, J) przed wymianą: 10, trzeba ją ogłosić.
+
+Deklaracje (po wymianie; starszy mówi swój najlepszy układ, młodszy odpowiada: "dobre", "niedobre" albo "równe")
+
+ * Kolor: najwięcej kart w jednym kolorze: tyle punktów.
+ * Sekwens w kolorze: 3 karty 3, 4 - 4, 5 - 15, 6 - 16, 7 - 17, 8 - 18.
+ * Grupa (10 i wyżej): trójka 3, czwórka 14.
+ * Punkty w kategorii bierze tylko ten, kto ma najlepszy układ, ale liczy wtedy wszystkie swoje sekwensy albo grupy.
+ * Remis: kolor wg wartości kart (A 11, figury i 10 po 10, reszta wg liczby), sekwens wg najwyższej karty, grupy: czwórka bije trójkę, potem ranga. Dokładny remis: nikomu.
+ * Starszy liczy swoje od razu. Młodszy mówi, co ma, i liczy swoje dopiero, gdy starszy zagra pierwszą kartę.
+ * Układ, za który ktoś dostał punkty, na prośbę pokazuje.
+
+Lewy
+
+ * Wychodzi starszy. Bez atu, obowiązek koloru.
+ * 1 za każde wyjście, 1 za wzięcie lewy z wyjścia przeciwnika, 1 za ostatnią.
+ * Więcej lew: 10; wszystkie 12: 40 zamiast 10. Po 6: nic.
+
+Premie
+
+ * Repik: 30 z samych deklaracji, zanim przeciwnik coś w nich dostał: +60. Kolejność liczenia: ręka bez figur, kolor, sekwensy, grupy. "Równe" nie przeszkadza.
+ * Pik: 30 z deklaracji i gry, zanim przeciwnik cokolwiek zdobył: +30. Tylko starszy (młodszemu przeszkadza punkt za pierwsze wyjście). Punkty za więcej lew się do tego nie liczą.
+
+Partia: 6 rozdań; remis: jeszcze 2. Wygrany dostaje różnicę + 100. Przegrany ma poniżej 100 ("rubikon"): wygrany dostaje sumę obu wyników + 100.
+
+Prosta punktacja: bez piku, repiku i rubikonu; wynik to suma punktów z 6 rozdań. Deklaracje zostają, bo to dla nich wymieniasz.
+
+Inne tryby: 3-4 os istnieją odmiany historyczne; solo, koop nie ma.
+
+Podpowiedzi
+
+ * Starszy wymienia prawie zawsze 5, zachowując najdłuższy kolor i szansę na grupę.
+ * Młodszy pilnuje zatrzymania (np. Q-x-x) w najdłuższym kolorze przeciwnika.
+ * Odpowiedzi w deklaracjach zdradzają ręce: "niedobre" na trójkę asów to co najmniej czwórka czegoś.
+
+Skąd te liczby (bot ze Stolika kontra prosta heurystyka, 100-150 partii)
+
+ * Mocny wygrywa partię: klasycznie 76%, prosta punktacja 81%.
+ * Na rozdanie: starszy średnio 28, młodszy 22. Repik co 30. rozdanie, pik co 15., wszystkie lewy co 33.
