@@ -1,10 +1,14 @@
 TODO
-Stan 2026-12-15. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
-
+Stan 2026-12-16. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
 
 BACK FROM odrzucone: dorobić na Stolik i przywrócić do kolekcji głównej:
  - gry/odrzucone/mix-pikieta.txt
  - gry/odrzucone/mix-bezik-pinochle.txt
+
+DO SPRAWDZENIA (zasady, miary -> ewentualne dodanie do kolekcji i Stolika):
+ - cribbage
+ - ecarte
+ - tarok (XX = Paszkiewicza, XXI, Ilustrowany = Palatinus)
 
 MUMINKI I ALL IN W STOLIKU, dokończenie (przerwane 2026-12-15, limit tygodniowy)
 Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
