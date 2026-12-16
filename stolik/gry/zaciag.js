@@ -80,7 +80,7 @@ const G = {
   },
   ruchy(s) {
     if (s.koniec) return [];
-    if (s.faza === 'zagraj') return kandydaci(s);
+    if (s.faza === 'zagraj') { const L = kandydaci(s); return L.includes('wszystko') ? L : ['wszystko', ...L]; } // „Wszystko działa” zawsze do wyboru; bot sam pomija zbędne ♣ (G.kandydaci)
     if (s.faza === 'kupno') return [...s.rynek.filter(x => koszt(x) <= s.zloto), 'koniec'];
     if (s.faza === 'odplyw') return s.rynek.slice();
     return [...s.zostaje, 'nie'];
@@ -116,6 +116,7 @@ const G = {
     if (s.koniec) return G.wynik(s).punkty;
     const [a, b] = s.g, v = Math.tanh((a.zycie - b.zycie) / 10 + (tal(a, 0) - tal(b, 1)) * .15 + (wm_(a) - wm_(b)) * .03) * .9; return [v, -v];
   },
+  kandydaci: (s, L) => s.faza === 'zagraj' ? kandydaci(s) : L,
   szybki(s, L, l) {
     const p = s.tura, g = s.g[p];
     if (s.faza === 'zagraj') { // ♣ buduj od asa wzwyż (najwyższe najpierw), ♥ gdy brakuje >= 0,3 siły, ♠ gdy atak >= najwyższy mur wroga i atak > liczba kart albo dobija

@@ -57,7 +57,7 @@ s = nowe('k1'); s.wrog = 5; reka(s, [K(P, 9)]); zagraj(s); assert.ok(s.koniec &&
 for (const [t, n, w] of [['k1', 1, 130], ['k2', 2, 100], ['k3', 3, 60], ['k1t', 1, 220], ['k2t', 2, 180], ['k3t', 3, 100]]) { s = nowe(t); assert.equal(s.g.length, n); assert.equal(s.wrog, w); assert.equal(s.zycieMax, 30); }
 // każdy ruch z ruchy() da się wyklikać: zagrać = zaznaczyć karty w złoto (albo „Wszystko działa”), kupno i wyrzucenie = kliknąć kartę (przycisk z data-r); ruch z zaznacz jest zaakceptowany przez graj
 for (const tryb of ['2', 'k2']) for (let z = 1; z <= 6; z++) { const m = nowyMecz(G, { tryb }, z), s = G.rozdaj(m, los(z)), l = los(z + 40); let n = 0;
-  while (!s.koniec && n++ < 4000) { const L = G.ruchy(s); assert.equal(new Set(L.map(klucz)).size, L.length); const o = obraz(G, s, m, 0, {}), html = o.srodek + o.reka;
+  while (!s.koniec && n++ < 4000) { const L = G.ruchy(s); assert.equal(new Set(L.map(klucz)).size, L.length); const o = obraz(G, s, m, 0, {}), html = o.srodek + o.reka; if (s.faza === 'zagraj') assert.ok(L.includes('wszystko'), 'można zagrać bez oddawania kart w złoto');
     if (s.tura === 0) for (const r of L) { if (typeof r === 'string') { assert.ok(o.d.przyciski.includes(r)); continue; }
       if (typeof r === 'object') { const t = r.z.map(k => 'k' + k); assert.ok(t.every(x => html.includes(`data-t="${x}"`)), 'karta w złoto jest na ekranie'); assert.equal(klucz(G.zaznacz(s, r.z)), klucz(r)); assert.ok(podziel(G, s, L, t.slice(0, 1)).mozna.has(t[0])); }
       else { assert.ok(html.includes(`data-r="${r}"`), `ruch ${G.etykieta(s, r)} jest klikalny na ekranie (${s.faza})`); assert.equal(G.zaznacz(s, [r]), r); } }
