@@ -1,6 +1,13 @@
 TODO
 Stan 2026-12-15. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
 
+BRAK na Stolik z kolekcji głównej:
+ - gry/wybrane/solo-peasants-revolt.txt - brakuje z powodu braków/nieścisłości w instrukcji - czego dokładnie? (potrzebne były dodatkowe materiały)
+
+BACK FROM odrzucone: dorobić na Stolik i przywrócić do kolekcji głównej:
+ - gry/odrzucone/mix-pikieta.txt
+ - gry/odrzucone/mix-bezik-pinochle.txt
+
 MUMINKI I ALL IN W STOLIKU, dokończenie (przerwane 2026-12-15, limit tygodniowy)
 Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
 - Gotowe: całe All In (5 gier); Muminki: randki, zima, perly, buka, zielnik, teatr, park, melodia.
@@ -13,13 +20,6 @@ Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla pac
 - Na koniec: pełne npm test, gh run, curl żywych stron.
 - Pominięte na stałe: List w butelce, Rok w Dolinie.
 - Do decyzji po zagraniu: próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
-
-BRAK na Stolik z kolekcji głównej:
- - gry/wybrane/solo-peasants-revolt.txt - brakuje z powodu braków/nieścisłości w instrukcji - czego dokładnie? (potrzebne były dodatkowe materiały)
-
-BACK FROM odrzucone: dorobić na Stolik i przywrócić do kolekcji głównej:
- - gry/odrzucone/mix-pikieta.txt
- - gry/odrzucone/mix-bezik-pinochle.txt
 
 DALEKA PRZYSZŁOŚĆ
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
