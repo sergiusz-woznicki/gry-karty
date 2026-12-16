@@ -15,7 +15,7 @@ Klasyczna, w skrócie (4 os)
 Odchudzona (pod założenia zbioru)
 
  * Dwie talie bez jokerów (104), bez dzikich kart, bez oczek, bez progu pierwszego wyłożenia; trójki zwykłe karty.
- * Zamiast stosu odrzuconych: rynek 5 odkrytych kart, uzupełnianych z talii (jak w uk-remik-rynek.txt). Bierzesz jedną, wykładasz, odrzucasz jedną (odrzucone przepadają).
+ * Zamiast stosu odrzuconych: rynek 5 odkrytych kart, uzupełnianych z talii (jak w uk-remik-rynek.txt). Bierzesz jedną, wykładasz, odrzucasz jedną (odrzucone przepadają). Mniej losu: rynek 8 albo 12.
  * Wynik: kanasta 1. Reszta kart nic. Kto zamknie (pusta ręka i co najmniej jedna kanasta), +1. Trzy rozdania.
 
 2 os: klasycznie po 15, ciągniesz 2, odrzucasz 1, zamknięcie z dwiema kanastami. 3 os: kto pierwszy weźmie stos, gra sam na dwóch; w odchudzonej po prostu każdy sobie.
@@ -26,4 +26,4 @@ Inne tryby
 
 Podpowiedzi: zbieraj najmniej popularne rangi; w klasycznej bierz stos, kiedy jest duży; w odchudzonej kontroluj, ile kart rangi jeszcze krąży (8 na rangę w dwóch taliach).
 
-Skąd te liczby (sim/pom-inne.js kanasta; 2 os, mocny / prosty): z rynkiem mocny wygrywa 67%, ze stosem odrzuconych (brany w całości) 46%, czyli o stosie decyduje los. Kanasta z 5 na jednej talii odpadła: w jednej talii są tylko 4 karty rangi.
+Skąd te liczby (sim/pom-inne.js kanasta; 2 os, mocny / prosty): z rynkiem mocny wygrywa 67%, ze stosem odrzuconych (brany w całości) 46%, czyli o stosie decyduje los. Rynek 10: 85%, 15: 95% (wtedy lepszy wygrywa prawie zawsze). Kanasta z 5 na jednej talii odpadła: w jednej talii są tylko 4 karty rangi.

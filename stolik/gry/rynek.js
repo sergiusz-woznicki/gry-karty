@@ -1,20 +1,20 @@
-// Remik z rynkiem: 2-5 os, bez ślepego dobierania; bierzesz z pięciu odkrytych kart rynku, wolno zabrać skrajną kartę cudzego układu. Zasady: gry/wybrane/uk-remik-rynek.txt.
+// Remik z rynkiem: 2-5 os, bez ślepego dobierania; bierzesz z odkrytych kart rynku (5, 8 albo 12), wolno zabrać skrajną kartę cudzego układu. Zasady: gry/wybrane/uk-remik-rynek.txt.
 import { S, R, talia, karta, DRUGA } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { uklady, podzial, pasuje, zabieralne } from '../wspolne/remik.js';
 
-const AW = { asWysoki: true }, TALIA = n => n > 2 ? [...talia(1, 13), ...talia(1, 13).map(k => k + DRUGA)] : talia(1, 13), RYNEK = 5, ROZDAN = 4;
+const AW = { asWysoki: true }, TALIA = n => n > 2 ? [...talia(1, 13), ...talia(1, 13).map(k => k + DRUGA)] : talia(1, 13), ROZDAN = 4;
 const luz = t => podzial(t, { asWysoki: true }), naz = n => ['Ty', 'Lewy', 'Górny', 'Górny 2', 'Prawy'].slice(0, n).map((x, i, a) => n === 2 && i ? 'Bot' : n === 3 && i === 2 ? 'Prawy' : n === 4 && i === 3 ? 'Prawy' : x);
-function uzupelnij(s) { while (s.rynek.length < RYNEK && s.stos.length) s.rynek.push(s.stos.shift()); }
+function uzupelnij(s) { while (s.rynek.length < s.ile && s.stos.length) s.rynek.push(s.stos.shift()); }
 function zamknijTure(s) { const p = s.tura; s.ost = s.log; s.log = [];
   if (!s.rece[p].length && s.zamyka === null) { s.zamyka = p; s.zostalo = s.n - 1; } else if (s.zamyka !== null) s.zostalo--;
   if ((s.zamyka !== null && s.zostalo <= 0) || (!s.rynek.length && !s.stos.length)) { s.koniec = true; return; }
   s.tura = (p + 1) % s.n; s.faza = 'bierz'; s.musi = null; s.pauza++; }
 const G = {
-  id: 'rynek', nazwa: 'Remik z rynkiem', krotko: 'Remik bez ślepego dobierania: bierzesz z pięciu odkrytych kart rynku, wolno zabrać kartę z cudzego układu', plik: 'wybrane/uk-remik-rynek.txt',
+  id: 'rynek', nazwa: 'Remik z rynkiem', krotko: 'Remik bez ślepego dobierania: bierzesz z odkrytych kart rynku, wolno zabrać kartę z cudzego układu', plik: 'wybrane/uk-remik-rynek.txt',
   wersja: 'pełne zasady, 2-5 os (3+ os dwie talie), cztery rozdania.',
-  opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']] }],
+  opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']] }, { id: 'rynek', nazwa: 'Rynek', lista: [['5', '5 kart'], ['8', '8 kart (mniej losu)'], ['12', '12 kart (najmniej losu)']] }],
   mecz: o => ({ n: +o.osob }), nazwy: m => naz(m.n),
-  rozdaj(m, l) { const n = m.n, t = tasuj(TALIA(n), l), rece = Array.from({ length: n }, (_, p) => t.slice(p * 10, p * 10 + 10)), r = t.slice(n * 10);
-    const s = { n, rece, rynek: r.slice(0, RYNEK), stos: r.slice(RYNEK), odrz: [], stol: [], tura: m.nr % n, faza: 'bierz', musi: null, zamyka: null, zostalo: 0, log: [], ost: [], pauza: 0, koniec: false }; return s; },
+  rozdaj(m, l) { const n = m.n, t = tasuj(TALIA(n), l), rece = Array.from({ length: n }, (_, p) => t.slice(p * 10, p * 10 + 10)), r = t.slice(n * 10), ile = +(m.o.rynek || 5);
+    const s = { n, ile, rece, rynek: r.slice(0, ile), stos: r.slice(ile), odrz: [], stol: [], tura: m.nr % n, faza: 'bierz', musi: null, zamyka: null, zostalo: 0, log: [], ost: [], pauza: 0, koniec: false }; return s; },
   ruchy(s) {
     if (s.koniec) return []; const p = s.tura, h = s.rece[p];
     if (s.faza === 'bierz') { const L = s.rynek.map((_, i) => ({ r: i })); const top = s.odrz.at(-1); if (top !== undefined && uklady([...h, top], AW).some(u => u.includes(top))) L.push('odrz'); if (!L.length) L.push('pas'); return L; }

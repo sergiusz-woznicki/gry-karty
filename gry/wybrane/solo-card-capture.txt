@@ -24,4 +24,6 @@ Inne tryby
 
  * Kompet / koop: brak.
 
+Wariant: rząd 6 albo 8 kart zamiast czterech (przygotowanie i uzupełnianie). Więcej wyboru i dużo łatwiej: bot w Stoliku wygrywa przy 4 / 6 / 8 ok. 8 / 32 / 40% (25 gier, z grubsza).
+
 Podpowiedzi: buduj talię z dwóch kolorów na raz; nie bierz 5-7 bez planu na 10; jokerów pilnuj do wysokich kart; usuwaj śmieci poświęceniem, dopóki rząd niski.

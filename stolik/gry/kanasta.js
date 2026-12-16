@@ -3,7 +3,7 @@ import { S, R, K, DRUGA, talia, karta, usun, kart as kartT } from '../wspolne/ka
 
 const DWIE = t => [...t, ...t.map(k => k + DRUGA)], JOKERY = [K(4, 1), K(4, 2)];
 const TALIA = w => w === 'klasyczna' ? DWIE([...talia(), ...JOKERY]) : DWIE(talia());
-const REKA = { 2: 15, 3: 13, 4: 11 }, RYNEK = 5, ROZDAN = 3;
+const REKA = { 2: 15, 3: 13, 4: 11 }, ROZDAN = 3;
 const kl = s => s.wersja === 'klasyczna';
 export const dzika = (s, k) => kl(s) && (S(k) === 4 || R(k) === 2);
 export const czerwona3 = (s, k) => kl(s) && R(k) === 3 && (S(k) === 1 || S(k) === 2);
@@ -79,12 +79,12 @@ function nastepny(s) { s.tura = (s.tura + 1) % s.n; s.faza = 'bierz'; s.pauza++;
 const G = {
   dwaKolory: () => true, id: 'kanasta', nazwa: 'Kanasta', krotko: 'Zbierasz siódemki tej samej rangi: odchudzona bez oczek albo klasyczna', plik: 'wybrane/uk-kanasta.txt',
   wersja: 'odchudzona i klasyczna, 2-4 os (4: pary; 3: każdy sobie). Klasyczna w skrócie: sterta, dzikie 2 i jokery, czerwone trójki, próg pierwszego wyłożenia, bez układów z czarnych trójek; przy braniu sterty jako pierwszym wyłożeniu aplikacja sama dokłada układy potrzebne do progu.',
-  opcje: [{ id: 'wersja', nazwa: 'Wersja', lista: [['odchudzona', 'odchudzona: rynek, kanasta = 1, trzy rozdania'], ['klasyczna', 'klasyczna: sterta, dzikie, punkty']] }, { id: 'osob', nazwa: 'Graczy', lista: [['4', '4, w parach'], ['2', '2'], ['3', '3, każdy sobie']] }, { id: 'cel', nazwa: 'Klasyczna do', lista: [['5000', '5000'], ['3000', '3000'], ['1500', '1500']] }],
+  opcje: [{ id: 'wersja', nazwa: 'Wersja', lista: [['odchudzona', 'odchudzona: rynek, kanasta = 1, trzy rozdania'], ['klasyczna', 'klasyczna: sterta, dzikie, punkty']] }, { id: 'osob', nazwa: 'Graczy', lista: [['4', '4, w parach'], ['2', '2'], ['3', '3, każdy sobie']] }, { id: 'rynek', nazwa: 'Odchudzona: rynek', lista: [['5', '5 kart'], ['8', '8 kart (mniej losu)'], ['12', '12 kart (najmniej losu)']] }, { id: 'cel', nazwa: 'Klasyczna do', lista: [['5000', '5000'], ['3000', '3000'], ['1500', '1500']] }],
   mecz: (o, l) => ({ n: +o.osob, start: Math.floor(l() * +o.osob) }), nazwy: m => m.n === 4 ? ['Ty', 'Lewy', 'Partner', 'Prawy'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Bot'],
   rozdaj(m, l) {
     const n = m.n, w = m.o.wersja, t = tasuj(TALIA(w), l), D = n === 4 ? 2 : n;
     const s = { n, wersja: w, rece: Array.from({ length: n }, () => t.splice(0, REKA[n])), stos: t, rynek: [], sterta: [], odrz: [], meld: Array.from({ length: D }, () => ({})), czerw: Array.from({ length: D }, () => []), zn: Array.from({ length: n }, () => []), wynik: Array.from({ length: D }, (_, d) => m.punkty?.[d] || 0), tura: (m.start + m.nr) % n, faza: 'bierz', zamknal: null, log: [], ost: [], pauza: 0, koniec: false };
-    if (w === 'klasyczna') { for (let p = 0; p < n; p++) trojki(s, p); do { s.sterta.push(s.stos.shift()); } while (dzika(s, s.sterta.at(-1)) || czerwona3(s, s.sterta.at(-1))); } else s.rynek = s.stos.splice(0, RYNEK);
+    if (w === 'klasyczna') { for (let p = 0; p < n; p++) trojki(s, p); do { s.sterta.push(s.stos.shift()); } while (dzika(s, s.sterta.at(-1)) || czerwona3(s, s.sterta.at(-1))); } else s.rynek = s.stos.splice(0, +(m.o.rynek || 5));
     return s;
   },
   ruchy(s) {
@@ -155,7 +155,7 @@ const G = {
       srodek: zrodlo + stoly + (log.length ? `<div class="opis">${log.join(', ')}</div>` : ''), reka,
       pytanie: !U.gram ? '' : s.faza === 'bierz' ? (kl(s) ? 'Ciągnij z talii albo bierz stertę.' : 'Weź jedną kartę z rynku.') : s.faza === 'odrzuc' ? 'Odrzuć kartę (zaznacz ją i potwierdź).' : otw ? `Zaznacz układy warte razem co najmniej ${prog(s.wynik[d])} i potwierdź, albo zaznacz jedną kartę i odrzuć.` : 'Zaznacz karty układu i potwierdź; jedna karta, której nie da się dołożyć, idzie do odrzuconych.' };
   },
-  wyjasnij: s => s && !kl(s) ? ['Układ to 3+ karty tej samej rangi; siedem to KANASTA (✓). W parach układy są wspólne.', 'Tura: weź jedną kartę z pięciu odkrytych, wykładaj i dokładaj, odrzuć jedną (przepada).', 'Zamknąć (zostać bez kart) wolno tylko z kanastą. Wynik rozdania: kanasta 1, zamknięcie +1, reszta nic. Trzy rozdania.']
+  wyjasnij: s => s && !kl(s) ? ['Układ to 3+ karty tej samej rangi; siedem to KANASTA (✓). W parach układy są wspólne.', 'Tura: weź jedną kartę z odkrytych, wykładaj i dokładaj, odrzuć jedną (przepada).', 'Zamknąć (zostać bez kart) wolno tylko z kanastą. Wynik rozdania: kanasta 1, zamknięcie +1, reszta nic. Trzy rozdania.']
     : ['Układ: 3+ karty tej samej rangi, co najmniej 2 naturalne, najwyżej 3 dzikie (2 i ★). Siedem: kanasta (czysta 500, mieszana 300).', 'Oczka: ★ 50, 2 i A 20, K-8 10, 7-4 i czarne 3 po 5. Czerwona trójka 100 (cztery: 800), bez układów liczy się na minus.', 'Pierwsze wyłożenie pary: 15 / 50 / 90 / 120 oczek zależnie od wyniku. Sterta: bierzesz całą, gdy jej wierzch od razu wyłożysz z parą z ręki (niezamrożona: też z jedną naturalną i dziką albo do swojego układu). Czarna trójka na wierzchu blokuje.', `Zamknięcie: z ${potrzeba(s || { n: 4, wersja: 'klasyczna' })} kanastą/kanastami, +100. Oczka kart zostawionych na ręce odejmują się.`],
   karty: s => [...s.rece.flat(), ...s.stos, ...s.rynek, ...s.sterta, ...s.odrz, ...s.meld.flatMap(m => Object.values(m).flat()), ...s.czerw.flat()], talia: s => TALIA(s.wersja),
 };

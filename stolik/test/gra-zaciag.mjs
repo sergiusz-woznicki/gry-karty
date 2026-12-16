@@ -5,8 +5,8 @@ const reka = (s, t, p = s.tura) => { s.tura = p; s.reka = t.slice(); s.faza = 'z
 const zagraj = (s, Z = []) => G.graj(s, Z.length ? { z: Z } : 'wszystko');
 // siła koloru z zasad
 assert.equal(sila([K(H, 1), K(H, 2), K(H, 12), K(H, 13)]), 6); assert.equal(sila([K(H, 12), K(H, 13)]), 1); assert.equal(sila([K(H, 5), K(H, 3), K(H, 1)]), 7); assert.equal(sila([]), 0);
-// rynek: losowy rząd n kart (nowe z prawej) i zakryta talia; razem 88 kart bez asów i dwójek; opcja szerokości 5-10; bot nie zna kolejności talii rynku
-let s = nowe('2'); for (const n of ['5', '6', '7', '8', '9', '10']) { const x = G.rozdaj(nowyMecz(G, { tryb: '2', rynek: n }, 1), los(3)), w = [...x.rynek, ...x.tal]; assert.equal(x.rynek.length, +n); assert.equal(new Set(w).size, 88); assert.ok(w.every(k => R(k) >= 3 && R(k) <= 13)); }
+// rynek: losowy rząd n kart (nowe z prawej) i zakryta talia; razem 88 kart bez asów i dwójek; opcja szerokości 5-30; bot nie zna kolejności talii rynku
+let s = nowe('2'); for (const n of ['5', '6', '7', '8', '9', '10', '15', '20', '25', '30']) { const x = G.rozdaj(nowyMecz(G, { tryb: '2', rynek: n }, 1), los(3)), w = [...x.rynek, ...x.tal]; assert.equal(x.rynek.length, +n); assert.equal(new Set(w).size, 88); assert.ok(w.every(k => R(k) >= 3 && R(k) <= 13)); }
 assert.notDeepEqual(nowe('2', 5).rynek, s.rynek); { const x = G.losuj(s, 0, los(9)); assert.deepEqual(x.rynek, s.rynek); assert.notDeepEqual(x.tal, s.tal); assert.deepEqual(x.tal.slice().sort(), s.tal.slice().sort()); }
 // złoto z pojedynczych kart: ♥ 5 i ♥ 3, jedna w złoto: leczy 5, złoto 1 (bez murów)
 s = nowe('2'); s.g[0].zycie = 10; reka(s, [K(H, 5), K(H, 3)]); zagraj(s, [K(H, 3)]); assert.equal(s.zloto, 1); assert.equal(s.g[0].zycie, 15); assert.match(s.dzial.tekst, /W złoto: 3♥/);

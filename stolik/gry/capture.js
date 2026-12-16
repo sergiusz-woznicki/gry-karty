@@ -14,15 +14,16 @@ function ruchyWalki(s) { const L = [];
 function dobierz(s) { while (s.reka.length < 4) { if (!s.talia.length) { if (!s.odrz.length) break; s.talia = tasuj(s.odrz, losS(s)); s.odrz = []; } s.reka.push(s.talia.shift()); } }
 function runda(s) { // krok 1 i 2: wróg uzupełnia rząd (karty przesunięte ku pozycji 1, nowe na końcu), potem odrzucanie
   if (!s.wrog.length && !s.rzad.length) { s.koniec = true; s.wygrana = true; return; }
-  while (s.rzad.length < 4 && s.wrog.length) { s.rzad.push(s.wrog.shift()); s.dol = Math.min(s.dol, s.wrog.length); }
+  while (s.rzad.length < s.ile && s.wrog.length) { s.rzad.push(s.wrog.shift()); s.dol = Math.min(s.dol, s.wrog.length); }
   s.runda++; s.pauza++; s.faza = 'odrzuc'; if (!s.reka.length) walka(s); }
 function walka(s) { dobierz(s); s.faza = 'walka'; if (!ruchyWalki(s).length) { s.koniec = true; s.wygrana = false; s.czemu = 'brak kart do walki'; } }
 const G = {
   id: 'capture', nazwa: 'Card Capture', krotko: 'Solo: budujesz talię, zdobywając karty wroga z rzędu czterech', plik: 'wybrane/solo-card-capture.txt',
   wersja: 'solo, pełne zasady. Joker liczy się jak najwyższa inna karta z ręki w kolorze celu. Nadpłata niepotrzebna: aplikacja daje tylko zapłaty bez zbędnych kart (resztę i tak można odrzucić).',
+  opcje: [{ id: 'rzad', nazwa: 'Rząd wroga', lista: [['4', '4 karty (oryginał, trudno)'], ['6', '6 kart (więcej wyboru, dużo łatwiej)'], ['8', '8 kart (najłatwiej)']] }],
   mecz: () => ({ n: 1 }), nazwy: () => ['Ty'],
-  rozdaj(m, l) { const w = tasuj(WROGA.slice(), l), rzad = [], dolem = []; for (let i = 0; i < 4; i++) { const k = w.shift(); (R(k) >= 11 ? dolem : rzad).push(k); }
-    const s = { n: 1, talia: tasuj(MOJA.slice(), l), reka: [], odrz: [], wrog: [...w, ...dolem], dol: dolem.length, rzad, stos: [], runda: 1, ost: null, ziarno: Math.floor(l() * 1e9), tura: 0, pauza: 0, koniec: false, wygrana: false, czemu: '', faza: 'walka' }; walka(s); return s; },
+  rozdaj(m, l) { const w = tasuj(WROGA.slice(), l), rzad = [], dolem = [], ile = +(m.o.rzad || 4); for (let i = 0; i < ile; i++) { const k = w.shift(); (R(k) >= 11 ? dolem : rzad).push(k); }
+    const s = { n: 1, ile, talia: tasuj(MOJA.slice(), l), reka: [], odrz: [], wrog: [...w, ...dolem], dol: dolem.length, rzad, stos: [], runda: 1, ost: null, ziarno: Math.floor(l() * 1e9), tura: 0, pauza: 0, koniec: false, wygrana: false, czemu: '', faza: 'walka' }; walka(s); return s; },
   ruchy(s) { if (s.koniec) return []; if (s.faza === 'odrzuc') return [...s.reka, 'dosc']; return ruchyWalki(s); },
   graj(s, x) {
     if (s.faza === 'odrzuc') { if (x === 'dosc') return walka(s); s.odrz.push(usun(s.reka, x)); if (!s.reka.length) walka(s); return; }
@@ -51,7 +52,7 @@ const G = {
       reka: `<div class="karty">${s.reka.map(k => U.kz(k)).join('')}${w ? U.cel('spod', 'Pod spód', 'kosz') + (s.rzad.length ? U.cel('zlap', 'Daj się złapać', 'kosz') : '') : ''}</div>`,
       pytanie: s.koniec ? '' : s.faza === 'odrzuc' ? 'Odrzuć karty z ręki (klik) albo Dość.' : 'Zdobądź: kartę z rzędu i karty jej koloru o sumie co najmniej jej wartości. Albo kartę z rzędu, dwie swoje (bez figur i asów) i Pod spód. Albo Daj się złapać i jedna swoja karta.' };
   },
-  wyjasnij: () => ['Runda: wróg uzupełnia rząd do czterech (karty przesuwają się ku pozycji 1, z prawej). Odrzucasz z ręki ile chcesz, dobierasz do czterech (pusta talia: tasujesz odrzucone). Potem jedna walka.', '<b>Zdobądź</b>: karta z rzędu za karty z ręki w jej kolorze o sumie co najmniej jej wartości (J 11, Q 12, K 13, A 14). Joker udaje inną kartę z ręki. Wszystkie idą do twoich odrzuconych: zdobyta jest teraz twoja.', '<b>Pod spód</b>: dwie twoje karty (nie figury, nie asy) wypadają z gry, wybrana karta z rzędu idzie na spód talii wroga.', '<b>Daj się złapać</b>: karta z pozycji 1 i jedna twoja wypadają z gry. Twoja figura albo as wśród złapanych = przegrana.', 'Wygrywasz, gdy wróg nie ma już kart.'],
+  wyjasnij: () => ['Runda: wróg uzupełnia rząd (karty przesuwają się ku pozycji 1, z prawej). Odrzucasz z ręki ile chcesz, dobierasz do czterech (pusta talia: tasujesz odrzucone). Potem jedna walka.', '<b>Zdobądź</b>: karta z rzędu za karty z ręki w jej kolorze o sumie co najmniej jej wartości (J 11, Q 12, K 13, A 14). Joker udaje inną kartę z ręki. Wszystkie idą do twoich odrzuconych: zdobyta jest teraz twoja.', '<b>Pod spód</b>: dwie twoje karty (nie figury, nie asy) wypadają z gry, wybrana karta z rzędu idzie na spód talii wroga.', '<b>Daj się złapać</b>: karta z pozycji 1 i jedna twoja wypadają z gry. Twoja figura albo as wśród złapanych = przegrana.', 'Wygrywasz, gdy wróg nie ma już kart.'],
   karty: s => [...s.talia, ...s.reka, ...s.odrz, ...s.wrog, ...s.rzad, ...s.stos], talia: [...MOJA, ...WROGA],
 };
 // siła talii: suma wartości kart (jokery jak 8)

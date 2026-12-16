@@ -71,7 +71,7 @@ function kandydaci(s) {
 const G = {
   id: 'zaciag', v: 3, nazwa: 'Zaciąg', krotko: 'Budowanie talii: ♦ złoto, ♠ atak, ♥ leczenie, ♣ zaplecze (mury)', plik: 'wybrane/inne-zaciag.txt',
   wersja: 'we dwoje z botem albo koop przeciw wrogowi (sam albo z botami). Siłę kolorów liczy aplikacja; ty zaznaczasz, które karty dają złoto zamiast działać, co kupujesz i co wyrzucasz.',
-  opcje: [{ id: 'tryb', nazwa: 'Tryb', lista: [['2', 'we dwoje, życie 25'], ['k1', 'koop solo, wróg 130'], ['k2', 'koop z botem, wróg 100'], ['k3', 'koop z dwoma botami, wróg 60'], ['k1t', 'koop solo trudniej, wróg 220'], ['k2t', 'koop z botem trudniej, wróg 180'], ['k3t', 'koop z dwoma botami trudniej, wróg 100']] }, { id: 'rynek', nazwa: 'Rynek', lista: [['5', '5 kart'], ...['6', '7', '8', '9', '10'].map(x => [x, `${x} kart`])] }],
+  opcje: [{ id: 'tryb', nazwa: 'Tryb', lista: [['2', 'we dwoje, życie 25'], ['k1', 'koop solo, wróg 130'], ['k2', 'koop z botem, wróg 100'], ['k3', 'koop z dwoma botami, wróg 60'], ['k1t', 'koop solo trudniej, wróg 220'], ['k2t', 'koop z botem trudniej, wróg 180'], ['k3t', 'koop z dwoma botami trudniej, wróg 100']] }, { id: 'rynek', nazwa: 'Rynek', lista: [['5', '5 kart'], ...['6', '7', '8', '9', '10', '15', '20', '25', '30'].map(x => [x, `${x} kart`])] }],
   mecz: (o, l) => ({ n: o.tryb[0] === 'k' ? +o.tryb[1] : 2, start: o.tryb[0] === 'k' ? 0 : Math.floor(l() * 2) }), nazwy: m => m.n === 1 ? ['Ty'] : m.n === 2 ? ['Ty', 'Bot'] : ['Ty', 'Bot 1', 'Bot 2'],
   rozdaj(m, l) {
     const n = m.n, koop = m.o.tryb[0] === 'k', tal = []; for (let c = 0; c < 4; c++) for (const d of [0, DRUGA]) for (let r = 3; r <= 13; r++) tal.push(K(c, r) + d); tasuj(tal, l); const wr = ZYCIE[m.o.tryb] || 0, start = [0, 1, 2, 3].flatMap(c => [K(c, 1), K(c, 2)]);
