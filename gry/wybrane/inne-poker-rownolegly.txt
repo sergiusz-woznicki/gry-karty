@@ -1,0 +1,55 @@
+POKER RÓWNOLEGŁY (Quintet)
+2 os, dwie talie po 32 karty (7-A), ok. 10 min. Te same karty u obu, zero losu: czyste przechytrzanie. Hubert Phillips, 1953; we Francji "pochette".
+Wg: L. Pijanowski, Przewodnik gier, s. 320.
+
+W skrócie: obaj macie te same 25 kart. Każdy układa z nich w ciemno pięć pakietów po pięć kart. Porównujecie pierwszy z pierwszym, drugi z drugim itd. Późniejsze pokazy są warte więcej.
+
+
+Przygotowanie
+
+ * Każdy ma własną talię 32 kart (7-A).
+ * Rozdający tasuje swoją i odkrywa 7 wierzchnich. Te karty odpadają; drugi wyjmuje takie same ze swojej.
+ * Zostaje wam po 25 identycznych kart.
+
+Układanie (naraz, w tajemnicy)
+
+ * Podziel swoje 25 kart na pięć pakietów po pięć i połóż je zakryte w rzędzie: pokaz 1, 2, 3, 4, 5.
+ * Gdy obaj skończyli, kolejności nie wolno już zmieniać.
+
+Pokazy
+
+ * Odkrywacie po jednym pakiecie, od pierwszego. Mocniejszy układ wygrywa pokaz.
+ * Za pokazy: 3, 4, 5, 6, 7 punktów (razem 25). Remis pokazu: nikomu [P].
+ * Kto ma więcej punktów, wygrywa. Wystarczy 13.
+
+Układy od najmocniejszego
+
+ * Poker (5 kolejnych w kolorze), czwórka, ful, kolor, strit (5 kolejnych), trójka, dwie pary, para, nic.
+ * As tylko najwyższy: najniższy strit to 7-J.
+ * Ten sam układ: decyduje jego ranga (w fulu trójka), potem pozostałe karty od najwyższej. Kolory są równe, więc dwa pokery od króla to remis.
+
+[P] = dopowiedziane przeze mnie, w książce tego nie ma. Tak samo karta dobierana przy równych czwórkach i trójkach: książka o niej milczy, wziąłem zwykłe zasady pokera.
+
+
+Partia
+
+ * Jedno rozdanie (jak w książce) albo do 3 wygranych rozdań.
+
+Z jedną talią: 25 kart trzeba by odtworzyć, więc się nie da. Dwie talie 52 bez 2-6 wystarczą.
+
+Inne tryby: solo, koop nie ma.
+
+
+Podpowiedzi
+
+ * Najpierw policz pokery: z 25 kart często da się złożyć dwa albo trzy.
+ * Nie zawsze układaj od najsłabszego do najmocniejszego. To pierwsze, co przyjdzie do głowy, i na to zawsze jest odpowiedź.
+ * Nie musisz wygrać wszystkiego: oddaj jeden pokaz śmieciami, a resztę wygraj o włos.
+ * Czwórka i ful, które przegrywają z pokerem o jeden pokaz dalej, często wygrywają na tańszym miejscu.
+
+
+Skąd te liczby (sim/rownolegly.mjs, 60 rozdań; bot losuje z kilkunastu układów, dobranych tak, żeby żadna odpowiedź nie dawała wiele)
+
+ * Bot z kimś, kto bierze najmocniejsze pakiety i daje je na koniec: 52% : 44%. Ten sam przeciwnik z mocnymi na początku: 80%. Z pakietami w losowej kolejności: 63%.
+ * Kto zna twój układ, w 12 sprawdzonych rozdaniach zawsze znalazł wygraną. Dlatego trzeba mieszać.
+ * Co czwarty pokaz między dobrymi graczami to remis, co siódme rozdanie też.

@@ -96,6 +96,7 @@ g('mix-kasyno-scopa', 'Kasyno i Scopa', '2-4', '40-52', 1, 'K', 'ZBI', 'M', '8KD
 g('inne-kamienice', 'Kamienice', '2-5', '52', 2, 'K', 'AUK CIE', 'M', '8NKD')
 g('inne-patroni', 'Patroni', '2', '52', 1, 'K', 'WIĘ CIE', 'M', 'D')
 g('inne-trzy-rzedy', 'Trzy rzędy', '2-4', '52', 1, 'K', 'POK ODK RYN', 'M', 'NKD')
+g('inne-poker-rownolegly', 'Poker równoległy', '2', '2×32', 1, 'K', 'POK CIE', 'M', 'ND')
 g('inne-gops', 'GOPS', '2-3', '52', 1, 'K', 'CIE BLF', 'M', '8D')
 g('inne-cuttle', 'Cuttle', '2, 4', '52', 1, 'K', 'MOC TAB', 'M', 'ND')
 g('inne-sasiedzi', 'Sąsiedzi', '2-4', '52', 2, 'K', 'DRA SIL TAB', 'M', 'NK')
@@ -115,7 +116,7 @@ MIARY = {'Półbrydż: kompetytywny': (2, 3, 5), 'Półbrydż: solo i koop': (2,
          'Machiavelli + lewy': (2, 2, 4), 'Big Two': (3, 2, 3), 'Haggis': (2, 3, 4), 'Tichu': (3, 4, 4), 'Skitgubbe': (3, 2, 3),
          '8 Zamków': (2, 3, 4), 'The Emissary': (2, 3, 4), 'Regicide': (3, 2, 4), 'Mgła': (2, 2, 3), 'Rozkaz': (1, 3, 5), 'Duel 52': (3, 4, 3),
          'Zaciąg': (2, 2, 3), 'Pogranicze': (2, 3, 4), 'Front': (2, 2, 4), 'Card Capture': (3, 2, 3), "Peasant's Revolt": (3, 3, 3), 'Gridcannon': (4, 3, 2), 'Area 52': (3, 2, 3), 'Scoundrel': (3, 1, 3),
-         'FreeCell': (1, 1, 4), 'Bisley': (2, 1, 3), 'Beleaguered Castle': (1, 1, 4), 'Black Hole': (1, 1, 3), 'Cztery stosy': (3, 1, 3), 'Russian Bank (Crapette)': (3, 2, 3), 'Kamienice': (2, 2, 4), 'Patroni': (2, 2, 4), 'Trzy rzędy': (3, 2, 3), 'Mahjong pasjans': (2, 1, 3),
+         'FreeCell': (1, 1, 4), 'Bisley': (2, 1, 3), 'Beleaguered Castle': (1, 1, 4), 'Black Hole': (1, 1, 3), 'Cztery stosy': (3, 1, 3), 'Russian Bank (Crapette)': (3, 2, 3), 'Kamienice': (2, 2, 4), 'Patroni': (2, 2, 4), 'Trzy rzędy': (3, 2, 3), 'Poker równoległy': (1, 2, 3), 'Mahjong pasjans': (2, 1, 3),
          'Kasyno': (3, 3, 3), 'Scopa': (3, 2, 3), 'Scopone': (2, 2, 4), 'GOPS': (1, 1, 3), 'Cuttle': (3, 3, 3), 'Sąsiedzi': (2, 3, 4), 'Łańcuch': (1, 3, 4)}
 def miod(n): l, z, st = MIARY[n]; return 2 * st - l - z
 def miara(n, krotko=False):
