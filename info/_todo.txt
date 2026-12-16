@@ -1,4 +1,9 @@
 FIXY
+ 0. kłopot z grupą Pozostałe: 
+  a) zamien kolejnosc grup: Pozostałe włóż przed Pasjanse
+  b) słaba nazwa. Podtytył "zbieranie, licytacja w ciemno, draft, pojedynki" mowi wiecej.
+  c) moze podzielic? jakis mocny podzial widzisz?
+  d) skoro Front jest w Klimat a klimatu tam niewiele to czemu nie Kamienice i Patroni? waham sie czy te 3 sa klimatyczne czy nie (tytul jest klimatyczny i tak o nich mysle, ale to za malo: wtedy i Sąsiedzi np.), ale raczej blisko im do siebie co do stopnia klimatycznosci. to by rozwiazalo czesc probl z Pozostałe: wypad do Klimat. ale zostaja inne. wiec nie namawiam do przeniesienia. raczej do dalszego podzialu - albo jesli zostaje jako jedna grupa to przemianowana i blizej Klimat, dlatego przed Pasjanse, ktore zreszta odstają istotnie od reszty, dlatego te na koncu.
  1. Kamienice: licytacja: doprecyzuj koszt wejscia (podbicia: dokładam >= 1 zapałkę czy >= aktualna wysokosc stawki) i wyjscia (pas: zwrot calosci - 1?). czemu w poradach piszesz, ze koszt wejscia i pas to zawsze 1?
  2. tamże: nie do konca dobrze opisane przejscia miedzy rundami licyt: kto zaczyna, kto wygral, kto znowu wychodzi...
  3. zaciąg: tam info o ruchach bota teraz juz opisane b. dobrze, ale az w 3 miejscach - i tylko w 1 piszesz, co kupil.
