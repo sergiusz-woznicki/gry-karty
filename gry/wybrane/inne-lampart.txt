@@ -1,0 +1,62 @@
+LAMPART (Leopard)
+2 os, dwie talie 52, ok. 10 min na rozdanie, partia 4 rozdania. Każdy buduje swój kwadrat 3×3 i psuje cudzy. Robert Abbott, 1963.
+Wg strony autora: logicmazes.com/games/leopard.html (kopia w web.archive.org) i L. Pijanowskiego, Przewodnik gier, s. 348.
+
+W skrócie: przed każdym kwadrat 3×3. Trzy karty w linii w jednym kolorze dają 3 punkty, w jednej barwie (czarne albo czerwone) 1 punkt. Dobierasz kartę i jedną kładziesz: u siebie, żeby zbudować linię, albo u przeciwnika, żeby mu ją popsuć.
+
+
+Przygotowanie
+
+ * Potasuj obie talie razem. Po 8 kart, reszta to zakryta talia. Zaczyna nierozdający.
+ * Kwadrat każdego ma dziewięć pól, od lewego górnego: 1 2 3 / 4 5 6 / 7 8 9. Nic nie rysujesz, pierwsza karta wyznacza resztę.
+
+Tura
+
+ * Dobierz kartę. Potem jedną kartę połóż albo odrzuć (odkrytą). Położonych i odrzuconych nikt nie bierze z powrotem.
+ * Talia się skończyła: grasz dalej bez dobierania, do ostatniej karty.
+
+Gdzie co kłaść
+
+ * As-9: tylko na pole o swoim numerze (as to 1), u siebie albo u przeciwnika. Pole musi być wolne.
+ * 10: na dowolne wolne pole, tylko u siebie.
+ * K: na dowolne pole, także na inną kartę, tylko u siebie.
+ * W: zakryty, na dowolną kartę u siebie albo u przeciwnika.
+ * D: zakryta, na dowolną kartę, tylko u siebie.
+ * Wolne pole: puste albo z zakrytą kartą na wierzchu. Zakryty walet albo dama to więc przenośne puste pole: kasuje to, co pod spodem, i zwalnia miejsce.
+
+Wartość kwadratu
+
+ * Osiem linii: trzy rzędy, trzy kolumny, dwie przekątne. Liczą się tylko odkryte wierzchy.
+ * Trzy karty w jednym kolorze: 3. Trzy w jednej barwie, ale różnych kolorów: 1.
+
+Koniec rozdania
+
+ * Jeśli na początku swojej tury, po dobraniu, twój kwadrat jest wart co najmniej 7, możesz skończyć zamiast kłaść kartę. Nie musisz.
+ * Każdy liczy wartość swojego kwadratu, a każdy punkt powyżej 7 podwójnie (8 to 9, 10 to 13). Kto skończył, odejmuje 1.
+ * Nikt nie skończył, a karty wyszły: liczycie tak samo, bez odejmowania.
+
+Partia: 4 rozdania, rozdajecie na zmianę. Wygrywa suma.
+
+
+Warianty
+
+ * Pierwotnie (1963, tak jest u Pijanowskiego): kolor 2 zamiast 3, koniec od 5, podwójnie powyżej 5. Autor zmienił to później, bo mało komu opłacało się zbierać kolor.
+ * 4 os w parach: jeden kwadrat na parę, po 8 kart, gracie na zmianę. Przed zakończeniem wolno spytać partnera; jego odpowiedź wiąże. Autor tę wersję porzucił.
+
+Inne tryby: solo, koop nie ma.
+
+
+Podpowiedzi
+
+ * Wybierz barwę po pierwszych kartach i trzymaj się jej. Kolor przychodzi przy okazji.
+ * Pole 5 należy do czterech linii, narożniki do trzech. Tam psuj i tam kładź króle.
+ * Waleta trzymaj na chwilę, gdy przeciwnik dochodzi do 7: musi dożyć do swojej następnej tury.
+ * Niską kartę w złej barwie połóż przeciwnikowi na wolne pole: zablokuje je, dopóki nie zużyje damy, waleta albo króla.
+
+
+Skąd te liczby (sim/lampart.mjs, pary rozdań na tych samych kartach z zamianą miejsc)
+
+ * Kto psuje przeciwnikowi, wygrywa z kimś, kto tylko buduje: 69% rozdań (wersja pierwotna 71%).
+ * Rozdanie: ok. 40 ruchów, razem. W 99% ktoś kończy przed wyczerpaniem kart, średnio z kwadratem wartym 8.
+ * Zaczynający wygrywa 54%. Każda karta ma co robić: na rozdanie 2-3 króle, 2-3 damy, 4 walety u przeciwnika, 4 zwykłe karty położone przeciwnikowi.
+ * Wersja pierwotna jest trochę krótsza (36 ruchów), poza tym podobna.

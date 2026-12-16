@@ -204,6 +204,7 @@ N. POZOSTAŁE (zbieranie, licytacja w ciemno, draft, pojedynki)
  * Trzy rzędy [inne-trzy-rzedy]: 2-4 os, 52k, szybka, K. POK ODK RYN. Okazje: NKD. Miary: 3·2·3 +1. Nowa (Open-Face Chinese Poker z rynkiem).
  * Poker [inne-poker]: 2-10 os, 52k, długa, K. POK BLF. Okazje: NKD. Miary: 3·3·5 +4. Klasyka: Texas Hold'em, Omaha, dobierany, stud.
  * Poker równoległy [inne-poker-rownolegly]: 2 os, 2×32k, szybka, K. POK CIE. Okazje: ND. Miary: 1·2·3 +3. Klasyka (Quintet, Phillips 1953).
+ * Lampart [inne-lampart]: 2 os, 2×52k, średnia, K. TAB DOB MOC. Okazje: 8ND. Miary: 2·2·3 +2. Klasyka (Robert Abbott, 1963).
  * GOPS [inne-gops]: 2-3 os, 52k, szybka, K. CIE BLF. Okazje: 8D. Miary: 1·1·3 +4.
  * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 3·3·3 +0.
  * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 2·3·4 +3.

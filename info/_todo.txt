@@ -1,10 +1,14 @@
+FIXY
+ 1. Kamienice: licytacja: doprecyzuj koszt wejscia (podbicia: dokładam >= 1 zapałkę czy >= aktualna wysokosc stawki) i wyjscia (pas: zwrot calosci - 1?). czemu w poradach piszesz, ze koszt wejscia i pas to zawsze 1?
+ 2. tamże: nie do konca dobrze opisane przejscia miedzy rundami licyt: kto zaczyna, kto wygral, kto znowu wychodzi...
+ 3. zaciąg: tam info o ruchach bota teraz juz opisane b. dobrze, ale az w 3 miejscach - i tylko w 1 piszesz, co kupil.
+ 4. wszedzie [potencjalnie kosztowny audyt calej kolekcji/korekta, dlatego to moze poczekac; ale przede wszystkim juz teraz dodaj to jako zasade naczelną przy impl kolejnych]: info o ruchach bota oraz stanie gry zawsze (we wszystkich grach) ma byc pojedyncze i wyczerpujace.
+
 DO SPRAWDZENIA (zasady, miary -> ewentualne dodanie do kolekcji i Stolika)
 Każda gra: plik zasad, symulacja i miary, na Stolik tylko to, co wypadnie dobrze. Rozpoznanie źródeł: 2026-12-16.
 Źródła: Pijanowski = skan w _ref/pijan+pasj (KARTY); Foster = Foster's Complete Hoyle, gutenberg.org/ebooks/53881; pagat = pagat.com.
 
-Kolejność (zasady są):
- 1. poker równoległy (= Quintet, Phillips 1953; Pijanowski s. 320): 2 os, zero losu
- 2. lampart (Abbott; Pijanowski s. 348): wersja poprawiona przez autora (kolor 3 pkt, koniec od 7; logicmazes.com/games/leopard.html w web.archive.org), pierwotna (2 pkt, od 5) jako opcja
+Kolejność (zasady są; poker równoległy i lampart zrobione 2026-12-16):
  3. delfy (Kruskal 1965) i eleusis (Abbott 1959; Pijanowski s. 371; nowsze eleusis: Wikipedia): regułę wymyśla komputer, delfy także solo
  4. konstrukcja (Abbott 1963; Pijanowski s. 365): najpierw symulacja, czy partie nie są za długie i czy nie decyduje talia
 Na końcu:
