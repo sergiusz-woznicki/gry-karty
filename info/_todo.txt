@@ -1,8 +1,6 @@
 TODO
 Stan 2026-12-15. Zrobione punkty (Stolik, Brydż, gry z kolekcji, systemy licytacyjne, PWA) są w historii gita. Brydż-nauka (poza Brydżem z automą) odłożona do gry/odrzucone.
 
-BRAK na Stolik z kolekcji głównej:
- - gry/wybrane/solo-peasants-revolt.txt - brakuje z powodu braków/nieścisłości w instrukcji - czego dokładnie? (potrzebne były dodatkowe materiały)
 
 BACK FROM odrzucone: dorobić na Stolik i przywrócić do kolekcji głównej:
  - gry/odrzucone/mix-pikieta.txt

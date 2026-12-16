@@ -1,6 +1,6 @@
 Peasant's Revolt (autor: wątek BGG 2516044, 2020)
 Solo, talia 52, ok. 60 min. Klimat: Wat Tyler zbiera armię chłopów i szturmuje Tower. Nie lewowa: budowanie talii i sekwencje.
-Wg zasad autora (Google Docs z wątku). As = 1.
+Wg zasad autora. As = 1.
 Wersja tematyczna (Muminki, koop 2 os, kampania): Pamiętniki Tatusia, coop-klimat-muminki-pamietnik.txt
 
 W skrócie: werbujesz chłopów i odpierasz wojsko króla sekwensem kart z ręki, różniących się najwyżej o 1. Udane sekwensy budują poparcie (dobieranie) i armię na szturm Tower.
@@ -8,23 +8,52 @@ W skrócie: werbujesz chłopów i odpierasz wojsko króla sekwensem kart z ręki
 
 Przygotowanie
 
- * 7 kart na "poparcie" (tableau): karty liczbowe w kolumnach wg kolorów, w kolejności wyciągania. Figury idą do Tower i dociągasz dalej. 10 kart liczbowych (znów figury do Tower) to twoja armia: zakryta, przetasowana. Dobierz 5 na rękę. Reszta to talia wyzwań.
+ * 7 kart na POPARCIE: karty liczbowe w kolumnach wg kolorów, w kolejności wyciągania. Figury idą, odkryte, do TOWER; za każdą dociągasz następną.
+ * 10 kart liczbowych (znów figury do Tower) to twoja talia: potasuj, zakryj, dobierz 5 na rękę.
+ * Reszta to TALIA WYZWAŃ.
 
 Wyzwanie
 
- * Odkryj wierzch. Karta liczbowa: chłopi do zwerbowania. Figura: wojsko królewskie, dokładaj karty aż na każdą figurę przypadnie karta liczbowa.
- * Raz na wyzwanie, przed zagraniem: odrzuć dowolnie wiele z ręki i dobierz tyle samo (talia pusta: przetasuj odrzucone).
- * W każdej chwili wolno brać karty ze swojego poparcia na rękę (od dołu kolumny).
- * Sekwens: zaczyna karta wyzwania; dokładasz karty z ręki, każda różna od poprzedniej najwyżej o 1 (w górę, w dół lub równa, może zygzakiem). Wszystkie karty wyzwania muszą się w nim zmieścić (kolejność dowolna).
- * Zagrywając kartę z ręki, dobierasz tyle kart, ile masz w poparciu tej samej rangi.
- * Cel: liczba TWOICH kart w sekwencie >= ranga najwyższej karty liczbowej + premie: Q +1, K +2 (J 0).
- * Chłopów wolno porzucić (karty z ręki i chłop na odrzucone). Wojska porzucić nie wolno: nie udało się - przegrana.
- * Po sukcesie: karty ze środka sekwensu na odrzucone; pierwszą i ostatnią wybierasz: do poparcia (na dół swojej kolumny) albo do szturmu na Tower (odkryta, na bok).
+ 1. Odkryj wierzch talii wyzwań.
+    Karta liczbowa: CHŁOPI do zwerbowania.
+    Figura: WOJSKO KRÓLA. Odkrywaj dalej, aż kart liczbowych będzie tyle, ile figur.
+ 2. Wymiana, raz, przed zagraniem: odrzuć dowolnie wiele kart z ręki i dobierz tyle samo. Talia pusta: przetasuj odrzucone (także te przed chwilą).
+ 3. Sekwens: zaczyna karta wyzwania. Dokładasz karty z ręki, każda różna od poprzedniej najwyżej o 1 (w górę, w dół, równa; może iść zygzakiem). Wszystkie karty liczbowe wyzwania muszą się w nim zmieścić, w dowolnej kolejności i chwili.
+ 4. Zagrywając kartę z ręki, dobierasz tyle kart, ile kart tej rangi leży w poparciu. Karty wyzwania nic nie dają.
+ 5. Cel: TWOICH kart w sekwensie co najmniej tyle, ile wynosi najwyższa karta liczbowa wyzwania, plus za każdą Q 1, za każdego K 2 (J 0). Np. K, J, 3 i 5: cel 7. Po osiągnięciu celu możesz dokładać dalej.
 
-Szturm na Tower: gdy talia wyzwań pusta, figury i odłożone karty liczbowe łączą się w jedno wojsko (musi być co najmniej tyle liczbowych, ile figur). Pobij: wygrana.
+ * W każdej chwili wolno wziąć kartę z poparcia na rękę, zawsze ostatnią (dolną) z kolumny.
+ * Poza dobieraniem z punktu 4 ręka się nie uzupełnia: z czym kończysz wyzwanie, z tym zaczynasz następne.
 
-Łatwiej: 10 kart poparcia. Trudniej: 5. Warianty autora: stałe przygotowanie (7+10 kart liczbowych, 6 figur w Tower), jokery życzliwe (5 bez koloru) i wrogie (figura +3).
+Po wyzwaniu
+
+ * Udane: pierwszą i ostatnią kartę sekwensu połóż, każdą osobno, do poparcia (na dół kolumny jej koloru) albo na szturm (odkrytą, do Tower). Reszta na twoje odrzucone. Pobite figury wypadają z gry.
+ * Chłopów wolno porzucić w każdej chwili: ich karta i zagrane karty idą na twoje odrzucone.
+ * Wojska króla porzucić nie wolno. Nie udało się: przegrana.
+
+Szturm na Tower
+
+ * Talia wyzwań pusta, a masz odkryć następną kartę: wszystko z Tower (figury i karty na szturm) to jedno wojsko króla. Dochodzą figury z dna talii wyzwań, dla których zabrakło kart liczbowych.
+ * Kart liczbowych mniej niż figur: od razu przegrana. Więcej: nadmiarowe też muszą wejść do sekwensu.
+ * Grasz jak z każdym wojskiem: wymiana, sekwens, cel z najwyższej karty liczbowej i premii wszystkich figur. Udało się: wygrana.
+
+Trudność
+
+ * Łatwiej: 10 kart poparcia. Trudniej: 5.
+ * Stałe przygotowanie (łatwiej, mniej losu): osobno potasuj karty liczbowe i figury. 7 liczbowych na poparcie, 10 do talii, 5 zakrytych na bok. 6 figur do Tower. Pozostałe 6 figur wtasuj w resztę liczbowych, a 5 odłożonych połóż na wierzch: pierwsze pięć wyzwań to chłopi.
+ * Jokery życzliwe: piątki bez koloru, nie wchodzą do poparcia (wylosowane tam idą do twojej talii). Jokery wrogie: figury z premią +3.
 
 Inne tryby: kompet / koop brak.
 
-Podpowiedzi: wcześnie buduj poparcie (par tej samej rangi), przed Towerem oszczędzaj karty do szturmu; chłopów niskich rang bierz łatwo, wysokie sekwensy zostaw na koniec; licz karty do końca talii wyzwań.
+Podpowiedzi
+
+ * Buduj w poparciu pary tej samej rangi: karta, za którą dobierasz dwie, powiększa rękę.
+ * Porzucenie chłopów nic nie kosztuje, a ich karta wzmacnia twoją talię. Przed porzuceniem zagraj karty, za które dobierasz co najmniej dwie.
+ * Wysokich chłopów (8-10) zwykle porzucaj: cel jest za długi.
+ * Na szturm odkładaj niskie karty o sąsiednich rangach: najwyższa wyznacza cel, a wszystkie muszą się połączyć.
+ * Licz karty w talii wyzwań, żeby zdążyć z kartami na szturm.
+
+
+Skąd te liczby (stolik/test/gra-revolt.mjs; gracz komputerowy planuje sekwens z tego, co widzi, 1500 gier na wariant)
+
+ * Wygrane: poparcie 5: 5%, 7: 17%, 10: 38%. Ze stałym przygotowaniem: 15, 31, 46%.

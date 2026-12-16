@@ -211,7 +211,7 @@ Cele w procentach: kolejne części kampanii albo poziomy.
     Cel 2 os 87 / 72 / 43, solo 98 / 83. Wariant "ogród doskonały" jako opcja.
  L. Kometa, id 'kometa', rośliny (sim/kometa.js). Solo do 4 os. Drogi rosną i zmieniają kolor, kometa w dół; roślina na drodze zatrzymuje kometę w tej turze; as tylko na kometę. Cel 2 os 82 / 59 / 39, solo 84 / 47 / 39.
  M. Kapelusz Czarodzieja, id 'kapelusz', fiolet (sim/kapelusz.js). 2-4 os. Zapowiedź rangi, wrzuć, wyjmij (najwyżej trzy zostają), Bobek raz. Bot gra według zapowiedzi i je pamięta. Cel 2 os 98 / 79 / 44 w 8 / 7 / 6 rundach.
- N. Pamiętniki Tatusia, id 'pamietnik', rośliny (gra główna Peasant's Revolt nie ma wersji w Stoliku; silnik z sim/pamietnik.js). Opowieść ±1 albo ten sam kolor, notes daje dobieranie, strony dają wygraną. Cel 75, 63, 75, 59.
+ N. Pamiętniki Tatusia, id 'pamietnik', rośliny (silnik z sim/pamietnik.js; gra główna: gry/revolt.js). Opowieść ±1 albo ten sam kolor, notes daje dobieranie, strony dają wygraną. Cel 75, 63, 75, 59.
  Rok w Dolinie: pominięty (decyzja usera: to tylko zbiór innych gier).
 
 ZASADY PRACY (z pamięci projektu)
