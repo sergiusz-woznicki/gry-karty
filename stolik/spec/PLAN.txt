@@ -208,7 +208,7 @@ Cele w procentach: kolejne części kampanii albo poziomy.
     posortowanej 3-6 na wierzchu, jedna karta Buki na turę. Solo i 2 os. Latarnia spada tylko, gdy Buka siada (stary Zaciąg miał błąd: spadała przy ataku 0). Cel solo 68, 2 os 67, 64, 62, 63, 66, 63, 60.
  J. Wyprawa do obserwatorium, id 'wyprawa', rośliny (gry/scoundrel.js, sim/wyprawa.js). Wszystko odkryte, decyduje ten, czyja kolej. Plecak wspólny, przyjaciele jako osobne ruchy w każdej chwili swojej tury. Cel mocny 96, 88, 84, 75, 60, 47.
  K. Bukiety Mamusi, id 'bukiety', rośliny (gry/machiavelli.js i wspolne/remik.js, sim/bukiety.js). Przebudowa stołu jak w Machiavelli; na bieżąco widać, których roślin brakuje i czy każda jest w innym układzie. Solo, 2, 3 os, pomoce jako opcja.
-    Cel 2 os 87 / 72 / 43, solo 98 / 83. Wariant "ogród doskonały" jako opcja.
+    Cel 2 os 85 / 71 / 55, solo 94 / 78. Wariant "ogród doskonały" jako opcja. ZROBIONE 2026-12-17.
  L. Kometa, id 'kometa', rośliny (sim/kometa.js). Solo do 4 os. Drogi rosną i zmieniają kolor, kometa w dół; roślina na drodze zatrzymuje kometę w tej turze; as tylko na kometę. Cel 2 os 82 / 59 / 39, solo 84 / 47 / 39.
  M. Kapelusz Czarodzieja, id 'kapelusz', fiolet (sim/kapelusz.js). 2-4 os. Zapowiedź rangi, wrzuć, wyjmij (najwyżej trzy zostają), Bobek raz. Bot gra według zapowiedzi i je pamięta. Cel 2 os 98 / 79 / 44 w 8 / 7 / 6 rundach.
  N. Pamiętniki Tatusia, id 'pamietnik', rośliny (silnik z sim/pamietnik.js; gra główna: gry/revolt.js). Opowieść ±1 albo ten sam kolor, notes daje dobieranie, strony dają wygraną. Cel 75, 63, 75, 59.
