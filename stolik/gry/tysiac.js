@@ -53,7 +53,7 @@ const G = {
   },
   kandydaci(s, L) { if (s.faza === 'musik') return [L[0]]; if (s.faza !== 'oddaje') return L; const P = pary(s.rece[s.tura]), f = L.filter(k => R(k) !== 14 && !(P.includes(S(k)) && (R(k) === 12 || R(k) === 13))); return f.length >= 2 ? f : L; },
   etykieta: (s, r) => r === 'gram' ? `Zostaje ${s.kontrakt}` : r === 'lewy' || r === 'prawy' ? `${r} musik` : r[0] === 'M' ? `Meldunek ${karta(K(MIANA.indexOf(r[1]), r[2] === 'K' ? 13 : 12))} (${meld(s, MIANA.indexOf(r[1]))})` : r,
-  opis: (s, r) => s.faza === 'licytacja' ? r : s.faza === 'musik' ? `bierze ${r} musik` : s.faza === 'podwyzka' ? (r === 'gram' ? null : `podwyższa na ${r}`) : typeof r === 'string' ? `meldunek ${kolor(MIANA.indexOf(r[1]))}, ${meld(s, MIANA.indexOf(r[1]))}` : null, etap: s => s.faza,
+  opis: (s, r) => s.faza === 'licytacja' ? r : s.faza === 'musik' ? `bierze ${r} musik` : s.faza === 'oddaje' ? (s.tura ? 'oddaje zakrytą kartę' : null) : s.faza === 'podwyzka' ? (r === 'gram' ? null : `podwyższa na ${r}`) : typeof r === 'string' ? `meldunek ${kolor(MIANA.indexOf(r[1]))}, ${meld(s, MIANA.indexOf(r[1]))}` : null, etap: s => s.faza,
   widok(s, ja, U) {
     const lic = s.faza === 'licytacja', gra = s.faza === 'gra', g = {}, n = s.n, j = jedn(s), sila = { sila: silaSkat };
     for (let p = 0; p < n; p++) { const zn = p === ja ? [] : s.wie[ja].filter(x => x.p === p).map(x => x.k); g[p] = { rola: s.gracz === p ? 'rozgrywa' : '', info: lic ? s.lic.odz.filter(x => x.p === p).map(x => x.o).join(', ') : `${gra ? `${lewT(s.lewy[p])}, <b>${j(s.oczka[p])}</b>${s.meld[p] ? ` + meldunki ${s.meld[p]}` : ''}` : ''}${zn.length && gra && !s.koniec ? `<br>wiadomo, że ma: ${karty(zn)}` : ''}`, karty: s.koniec && p !== ja ? U.tekst(s.zagrane[p], sila) : '' }; }

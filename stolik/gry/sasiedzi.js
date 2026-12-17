@@ -8,8 +8,8 @@ function rozdajEpoke(s, l) { const t = tasuj([0, 1, 2, 3].flatMap(c => EPOKI[s.e
 function rozlicz(s) {
   const n = s.n, dec = s.wyb.map((x, p) => ({ ...x, a: x.z ? -1 : moze(s, p, x.k) })); s.ost = dec.map((x, p) => ({ p, k: x.k, a: x.a }));
   dec.forEach((x, p) => { usun(s.rece[p], x.k); if (x.a < 0) s.mon[p] += 2; else { if (x.a > 0) { s.mon[p]--; s.mon[x.a - 1]++; } s.kol[p][S(x.k)].push(R(x.k)); } });
-  const o = s.e === 1 ? n - 1 : 1; s.rece = s.rece.map((_, p) => s.rece[(p + o) % n]); s.wyb = Array(n).fill(null); s.tura = 0; s.pauza++;
-  if (!s.rece[0].length) { s.epokaPkt = Array(n).fill(0); for (let p = 0; p < n; p++) for (let c = 0; c < 4; c++) for (const q of sasiedzi(s, p)) if (s.kol[p][c].length > s.kol[q][c].length) s.epokaPkt[p] += PKT[s.e]; s.epokaPkt.forEach((x, p) => { s.pkt[p] += x; }); s.e++; if (s.e < 3) rozdajEpoke(s, () => { s.ziarno = (s.ziarno * 1103515245 + 12345) % 2147483648; return s.ziarno / 2147483648; }); else s.koniec = true; }
+  const o = s.e === 1 ? n - 1 : 1; s.rece = s.rece.map((_, p) => s.rece[(p + o) % n]); s.wyb = Array(n).fill(null); s.tura = 0; s.pauza++; s.konEp = !s.rece[0].length;
+  if (s.konEp) { s.epokaPkt = Array(n).fill(0); for (let p = 0; p < n; p++) for (let c = 0; c < 4; c++) for (const q of sasiedzi(s, p)) if (s.kol[p][c].length > s.kol[q][c].length) s.epokaPkt[p] += PKT[s.e]; s.epokaPkt.forEach((x, p) => { s.pkt[p] += x; }); s.e++; if (s.e < 3) rozdajEpoke(s, () => { s.ziarno = (s.ziarno * 1103515245 + 12345) % 2147483648; return s.ziarno / 2147483648; }); else s.koniec = true; }
   if (!s.koniec && s.wloczega >= 0 && s.tura === s.wloczega) s.tura = 0;
 }
 const wynikKonc = s => s.pkt.map((x, p) => x + s.kol[p].reduce((a, y) => a + y.length, 0) + Math.floor(s.mon[p] / 2));
@@ -29,14 +29,14 @@ const G = {
   naraz: () => true, szybki: (s, L, l) => chciwy(s, s.tura, L, l),
   tokeny: (s, r) => r.z && moze(s, s.tura, r.k) >= 0 ? ['k' + r.k, 'kosz'] : ['k' + r.k], etap: s => 'epoka' + (s.e + 1), bezDziennika: true, jednostka: 'punkty', testM: 40, bezPunktow: true,
   etykieta(s, r) { const a = moze(s, s.tura, r.k); return r.z ? `Odrzuć ${nazwa(r.k)} (+2 monety)` : `Buduj ${nazwa(r.k)}${a > 0 ? ` (kupno od: ${G.nazwy({ n: s.n, o: { osob: s.wloczega >= 0 ? '2' : String(s.n) } })[a - 1]})` : ''}`; },
+  zdarzenia(s, r, przed) { const N = G.nazwy({ n: s.n, o: { osob: s.wloczega >= 0 ? '2' : String(s.n) } }); return !s.ost || s.ost === przed ? [] : [...s.ost.map(x => `${N[x.p]}: <span class="k${S(x.k)}">${nazwa(x.k)}</span>${x.a < 0 ? ' odrzucona (+2 monety)' : x.a > 0 ? ` (kupno, moneta dla: ${N[x.a - 1]})` : ''}`), ...(s.konEp ? [`<b>koniec epoki</b>: ${s.epokaPkt.map((x, p) => `${N[p]} +${x}`).join(', ')}`] : [])]; },
   potwierdz: (s, r) => G.etykieta(s, r),
   wyjasnij: s => ['Kartę n kładziesz na kolumnie jej koloru, jeśli wierzch to n-3, n-2 albo n-1. A, 2 i 3 zawsze na pustą.', 'Za wysoko? Jeśli w tej kolumnie u sąsiada leży gdziekolwiek n-3..n-1, płacisz mu monetę i budujesz. Albo odrzucasz kartę za 2 monety.', `Wybieracie naraz, reszta ręki idzie do sąsiada (epoka I w lewo, II w prawo, III w lewo).`, 'Koniec epoki: w każdym kolorze, z każdym sąsiadem, dłuższa kolumna bierze 1, 2, 3 punkty (epoki I, II, III). Na koniec 1 za kartę w kolumnach i 1 za dwie monety.', 'Klikanie: karta = buduj; karta i kosz = odrzuć.'],
   widok(s, ja, U, m) {
-    const N = G.nazwy(m || { n: s.n, o: {} }), kolumny = p => `<div class="kolumny">${[0, 1, 2, 3].map(c => `<span><b class="k${c}">${ZNAK[c]}</b> ${s.kol[p][c].map(ranga).join(' ') || '·'}</span>`).join('')}</div>`;
+    const kolumny = p => `<div class="kolumny">${[0, 1, 2, 3].map(c => `<span><b class="k${c}">${ZNAK[c]}</b> ${s.kol[p][c].map(ranga).join(' ') || '·'}</span>`).join('')}</div>`;
     const g = {}; for (let p = 0; p < s.n; p++) g[p] = { info: `monety ${s.mon[p]} · punkty epok ${s.pkt[p]}${s.wyb[p] && p !== ja ? ' · wybrał' : ''}${kolumny(p)}` };
-    const ost = s.ost ? `<div class="opis">${s.ost.map(x => `${p2(N, x.p, ja)}: ${x.a < 0 ? 'odrzuca' : x.a > 0 ? 'kupuje i buduje' : 'buduje'} <span class="k${S(x.k)}">${nazwa(x.k)}</span>`).join('<br>')}</div>` : '';
     const reka = s.koniec ? '' : `<div class="karty">${s.rece[ja].slice().sort((a, b) => S(a) - S(b) || R(a) - R(b)).map(k => { const a = moze(s, ja, k); return U.cel('k' + k, `${nazwa(k)}<small>${a < 0 ? 'odrzuć' : a > 0 ? 'kup' : 'buduj'}</small>`, `karta k${S(k)}`); }).join('')}${s.wyb[ja] || s.tura !== ja ? '' : U.cel('kosz', 'Odrzuć', 'kosz')}</div>`;
-    return { info: [`epoka ${['I', 'II', 'III'][Math.min(2, s.e)]}, ręka ${s.rece[ja].length}`], gracze: g, srodek: `${s.epokaPkt && !s.ost ? '' : ''}${ost}${s.epokaPkt ? `<div class="opis">ostatnia epoka: ${s.epokaPkt.map((x, p) => `${p2(N, p, ja)} +${x}`).join(', ')}</div>` : ''}`, reka, pytanie: s.koniec || s.tura !== ja ? '' : 'Wybierz kartę (z koszem: odrzuć).' };
+    return { info: [`epoka ${['I', 'II', 'III'][Math.min(2, s.e)]}, ręka ${s.rece[ja].length}`], gracze: g, srodek: '', reka, pytanie: s.koniec || s.tura !== ja ? '' : 'Wybierz kartę (z koszem: odrzuć).' };
   },
 };
 const p2 = (N, p, ja) => p === ja ? 'Ty' : N[p];

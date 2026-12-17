@@ -29,7 +29,7 @@ const G = {
     else if (r.b) { s.stol = s.stol.filter(x => !(typeof x === 'number' && r.b.includes(x))); s.stol.push({ bud: [r.k, ...r.b], v: r.v, p }); }
     else s.stol.push(r.k);
     s.tura = (p + 1) % s.n;
-    if (s.rece.every(h => !h.length)) { if (s.talia.length) { rozdajRece(s); s.pauza++; } else { if (s.ostatni >= 0) s.zebrane[s.ostatni].push(...s.stol.flatMap(karty)); s.stol = []; s.koniec = true; } }
+    if (s.rece.every(h => !h.length)) { if (s.talia.length) { rozdajRece(s); s.pauza++; } else { if (s.ostatni >= 0) s.zebrane[s.ostatni].push(...(s.reszta = s.stol.flatMap(karty))); s.stol = []; s.koniec = true; } }
   },
   wynik(s) { const { pk, op } = liczenie(s), N = G.nazwy(s); return { punkty: pk, opis: N.map((x, p) => `<b>${x} ${pk[p]}</b>${op[p].length ? ` (${op[p].join(', ')})` : ''}`).join('<br>') }; },
   koniecMeczu(m) { const cel = +m.o.do, p = m.punkty, naj = Math.max(...p); if (naj < cel || p.filter(x => x === naj).length > 1) return null; return { wygrana: p[0] === naj, tekst: `${p[0] === naj ? 'Wygrałeś' : 'Przegrałeś'} ${p.join(' : ')}` }; },
@@ -38,6 +38,8 @@ const G = {
     for (const r of L) { let v = r.z ? cena(r.k) + s.stol.filter(x => r.z.includes(id(x))).flatMap(karty).reduce((a, k) => a + cena(k), 0) : r.b ? 1.5 + r.b.length : -cena(r.k) * .5 - W(r.k) * .05; v += l() * .4; if (v > bv) { bv = v; b = r; } } return b; },
   kandydaci(s, L) { if (L.length <= 16) return L; const ile = r => r.z ? r.z.length + 1 : r.b ? .5 : 0; return L.slice().sort((a, b) => ile(b) - ile(a)).slice(0, 16); },
   tokeny: (s, r) => ['k' + r.k, ...(r.z ? r.z : r.b ? [...r.b.map(k => 'k' + k), 'bud'] : ['stol'])], etap: () => 'gra', bezDziennika: true, jednostka: 'punkty', testM: 40,
+  opis: (s, r) => r.z ? `${kol(r.k)} zabiera ${s.stol.filter(x => r.z.includes(id(x))).flatMap(karty).map(kol).join(' ')}` : r.b ? `${[r.k, ...r.b].map(kol).join(' ')}: budowla ${r.v}` : `${kol(r.k)} na stół`, jawny: () => true,
+  zdarzenia: s => s.koniec && s.reszta && s.reszta.length ? [`resztę ze stołu (${s.reszta.map(kol).join(' ')}) bierze ${G.nazwy(s)[s.ostatni]}`] : [],
   etykieta: (s, r) => opisR(s, r), potwierdz: (s, r) => opisR(s, r),
   wyjasnij: () => ['Zagrywasz kartę: zabierasz nią ze stołu karty równe albo grupy kart o jej sumie (kilka grup naraz wolno). Figura zabiera tylko figurę tej samej rangi. A = 1.', 'Budowla: dokładasz kartę do kart ze stołu i zapowiadasz sumę (do 10), jeśli masz na ręce kartę o tej wartości. Budowlę bierze tylko karta o jej wartości, w całości. Kto ma budowlę, nie może tylko położyć karty.', 'Bez zbicia: kartę kładziesz na stół. Na koniec resztę stołu bierze ostatni zbierający.', 'Punkty: najwięcej kart 3, najwięcej pik 1, 10♦ 2, 2♠ 1, każdy as 1.', 'Klikanie: karta z ręki, potem karty ze stołu (albo „Na stół”, albo „Buduj”).'],
   widok(s, ja, U, m) {
@@ -45,10 +47,10 @@ const G = {
     const stol = s.stol.map(x => typeof x === 'number' ? U.cel('k' + x, nazwa(x), `karta k${S(x)}`) : U.cel(id(x), `${x.v}<small>${x.bud.map(nazwa).join(' ')} · ${x.p === ja ? 'twoja' : N[x.p]}</small>`, 'karta')).join('');
     const g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: `ręka ${s.rece[p].length} · zebrane ${s.zebrane[p].length}` };
     g[ja] = { info: `zebrane ${s.zebrane[ja].length}` };
-    const ost = s.ost && s.ost.p !== ja ? `<div class="opis">${N[s.ost.p]}: ${opisR(s, s.ost)}${s.ost.wzial ? ` (${s.ost.wzial.map(ka).join(' ')})` : ''}</div>` : '';
     const przy = moja ? `<div class="rzad">${U.cel('stol', 'Na stół')}${U.cel('bud', 'Buduj')}</div>` : '';
-    return { info: [`talia ${s.talia.length}`], gracze: g, srodek: `<div class="karty">${stol || '<span class="opis">stół pusty</span>'}</div>${ost}`, reka: s.koniec ? '' : `${przy}<div class="karty">${s.rece[ja].slice().sort((a, b) => W(a) - W(b) || R(a) - R(b)).map(k => U.cel('k' + k, nazwa(k), `karta k${S(k)}`)).join('')}</div>`, pytanie: moja ? 'Karta z ręki, potem karty ze stołu.' : '' };
+    return { info: [`talia ${s.talia.length}`], gracze: g, srodek: `<div class="karty">${stol || '<span class="opis">stół pusty</span>'}</div>`, reka: s.koniec ? '' : `${przy}<div class="karty">${s.rece[ja].slice().sort((a, b) => W(a) - W(b) || R(a) - R(b)).map(k => U.cel('k' + k, nazwa(k), `karta k${S(k)}`)).join('')}</div>`, pytanie: moja ? 'Karta z ręki, potem karty ze stołu.' : '' };
   },
 };
+const kol = k => `<span class="k${S(k)}">${nazwa(k)}</span>`;
 function opisR(s, r) { return r.z ? `${nazwa(r.k)} zabiera ${r.z.length === 1 ? 'kartę' : r.z.length + ' pozycje'}` : r.b ? `${nazwa(r.k)} buduje ${r.v}` : `${nazwa(r.k)} na stół`; }
 export default G;

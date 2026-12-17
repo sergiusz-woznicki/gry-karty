@@ -20,6 +20,8 @@
 //   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
 //   zdarzenia(s, r, przed) -> ['html', ...]                    dodatkowe wpisy do dziennika po ruchu r (s już po ruchu, przed = s.ost sprzed ruchu)
 //   etykieta(s, r), tokeny(s, r) -> ['k37', ...], kolumny(s), opis(s, r) -> tekst do dziennika, zapisHTML(m)
+//   opis '' = ruch bez wpisu (całość podają zdarzenia), null = wpis domyślny; w grach „naraz” wybory po odkryciu muszą być w zdarzenia
+//   cichy(s, r) -> ruch gracza, który nie czyści dziennika (samo zaznaczenie karty); tak samo działa ruch wymuszony (sam)
 //   jawny(s, r, p) -> czy cudzy ruch wolno opisać etykietą (domyślnie: tekst tak, karta i obiekt, gdy ich karty widać na ekranie; naraz: nigdy)
 // Dziennik: każdy ruch bota (opis, etykieta albo „ruch zakryty”) i „lewę bierze”, do twojego następnego ruchu. Gdy s.pauza wzrosła od twojego ruchu,
 // stół staje (Dalej / Cofnij), także gdy teraz twoja kolej: nic, co zrobił bot, nie znika bez obejrzenia.
@@ -89,10 +91,10 @@ export function przebieg(G, m, ziarno, ruchy, ja = 0) {
 export const przedRuchem = (G, s, r) => { const naraz = !!(G.naraz && G.naraz(s)); try { return { e: typeof r === 'number' ? C.karta(r) : etykieta(G, s, r), t: tokeny(G, s, r) || [], naraz }; } catch { return { e: 'ruch', t: [], naraz }; } };
 function wpisR(G, s, m, r, p, przed, o, moj, pre, ja = 0) {
   const N = nazwy(G, m), ma = l => Array.isArray(l) && l.some(x => x && x.k === r), w = [];
-  if (typeof r === 'number' && s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa)) { if (!moj) w.push('@' + C.karta(r)); w.push(`lewę bierze ${N[s.ost.bierze] || 'gracz ' + s.ost.bierze}`); return w; }
-  if (typeof r === 'number' && ma(s.lewa)) return moj ? null : ['@' + C.karta(r)];
+  if (typeof r === 'number' && s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa)) { if (!moj || o) w.push('@' + C.karta(r) + (o ? ', ' + o : '')); w.push(`lewę bierze ${N[s.ost.bierze] || 'gracz ' + s.ost.bierze}`); return w; }
+  if (typeof r === 'number' && ma(s.lewa)) return moj && !o ? null : ['@' + C.karta(r) + (o ? ', ' + o : '')];
   if (moj) return o ? ['@' + o] : null;
-  if (pre.naraz) return ['@wybiera w ciemno']; // ruchy jednoczesne (GOPS, Łańcuch): wybór widać dopiero po odkryciu
+  if (pre.naraz || o === '') return null; // naraz (GOPS, Łańcuch): wybory wszystkich podaje G.zdarzenia po odkryciu; '' = ruch bez własnego wpisu
   if (o) return ['@' + o];
   if (G.jawny) return ['@' + (G.jawny(s, r, p) ? pre.e : 'ruch zakryty')]; if (typeof r === 'string') return ['@' + pre.e];
   const karty = pre.t.filter(x => /^k\d+$/.test(x)).map(x => +x.slice(1)); if (!karty.length) return ['@' + pre.e];
@@ -136,7 +138,7 @@ export function stolik(G) {
       for (;;) {
         if (s.koniec) { if (!T.gotowe) { T.m2 = kopia(T.m); wynik = zamknij(G, T.m2, s); T.gotowe = true; const k = koniecMeczu(); if (k) zapiszWynik(k); } zapamietaj(); rysuj(); return; }
         zapamietaj(); rysuj(); if (stoje()) return; // np. lewa albo tura bota czeka na obejrzenie
-        if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0]); continue; } return; }
+        if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0], true); continue; } return; }
         let r = G.automat ? G.automat(s, los((T.ziarno + T.ruchy.length * 7919) >>> 0)) : null;
         if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(T.ms); if (g !== gen) return; mysli = false; r = w.r; }
         zagraj(r);
@@ -144,8 +146,8 @@ export function stolik(G) {
     } catch (x) { if (g === gen) { mysli = false; blad = x.message; console.warn(x.stack || x.message); rysuj(); } }
   }
   // dziennik: co zrobiły boty od twojego ostatniego ruchu (i kto wziął lewę); zostaje na ekranie do twojego ruchu
-  function zagraj(r) { const p = s.tura, moj = kto(G, s) === 0; if (moj) log = []; const N = nazwy(G, T.m), o = G.opis && G.opis(s, r), przed = s.ost, pre = moj ? null : przedRuchem(G, s, r); T.ruchy.push(r); G.graj(s, r); if (moj) pauza = s.pauza || 0;
-    const t = wpis(G, s, T.m, r, p, przed, o, moj, pre); if (t) log.push(...t.map(x => x.replace(/^@/, (N[p] || 'gracz ' + p) + ': '))); if (log.length > 24) log.splice(0, log.length - 24); }
+  function zagraj(r, sam = false) { const p = s.tura, moj = kto(G, s) === 0; if (moj && !sam && !(G.cichy && G.cichy(s, r))) log = []; const N = nazwy(G, T.m), o = G.opis && G.opis(s, r), przed = s.ost, pre = moj ? null : przedRuchem(G, s, r); T.ruchy.push(r); G.graj(s, r); if (moj && !sam) pauza = s.pauza || 0;
+    const t = wpis(G, s, T.m, r, p, przed, o, moj, pre); if (t) log.push(...t.map(x => x.replace(/^@/, (N[p] || (s.dz ? 'dziadek' : 'gracz ' + p)) + ': '))); if (log.length > 24) log.splice(0, log.length - 24); }
   function mojRuch(r) { const przed = s.pauza || 0; zagraj(r); pauza = przed; if (G.bezPauzy) pauza = s.pauza || 0; zazn = []; podp = null; dalej(); }
   function cofnij() {
     if (T.gotowe) { const k = koniecMeczu(); if (k) { const a = czytaj(WYN, []), i = T.zapis ? a.findLastIndex(x => x.d === T.zapis) : a.length - 1; if (i >= 0) a.splice(i, 1); pisz(WYN, a); } delete T.zapis; T.gotowe = false; delete T.m2; wynik = null; }

@@ -145,9 +145,9 @@ const G = {
     const g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) { const zn = s.wie[ja].filter(x => x.p === p).map(x => x.k), inf = s.info.filter(x => x.p === p).at(-1); g[p] = { info: `${ile_(s.rece[p].length, 'karta', 'karty', 'kart')}${s.cel[p] ? ` · zapowiedź: <b>${CZ[s.cel[p] - 1]}</b>` : ''}${inf ? `<br>mówił: najwyższy układ ${inf.t ? CZ[inf.t - 1] : 'nic'} (tura ${inf.nr})` : ''}${zn.length ? `<br>znasz: ${karty(zn)}` : ''}`, karty: ko ? `<div class="karty">${s.rece[p].map(k => karta(k)).join(' ')}</div>` : '' }; }
     const wi = s.wtoku !== null || s.sym.length ? `<div class="opis"><b>${s.zrodlo}</b>${s.sym.length ? `<br>symbole: ${s.sym.map((y, i) => i ? y : `<b>[${y}]</b>${s.obow ? ' (obowiązkowy)' : ''}`).join(' ')}` : ''}</div>` : '';
     const pok = s.pokaz.length ? `<div class="opis">odkryte: ${gram && f === 'wybor' ? `<div class="karty">${s.pokaz.map(x => U.cel('k' + x, karta(x), 'karta')).join('')}</div>` : karty(s.pokaz)}</div>` : '';
-    const ost = (s.ostatnia || []).length && !ko ? `<div class="opis log">${s.ostatnia.join(' · ')}</div>` : '', pod = s.n === 1 && s.podgl.length ? `<div class="opis">podglądasz z wierzchu talii: ${karty(s.podgl.slice().reverse())}</div>` : '';
+    const pod = s.n === 1 && s.podgl.length ? `<div class="opis">podglądasz z wierzchu talii: ${karty(s.podgl.slice().reverse())}</div>` : '';
         return { info: [`skok <b>${Math.min(s.skok, s.skoki)}</b> z ${s.skoki}`, `części <b>${7 - s.wolne.length}</b> z 7`, `runy <b>${s.runy}</b>`, `talia ${s.deck.length}`], gracze: { ...g, ...(s.cel[ja] ? { [ja]: { info: `zapowiedź: <b>${CZ[s.cel[ja] - 1]}</b>${s.wie[ja].length ? ` · znasz cudze karty` : ''}` } } : {}) },
-      srodek: `<div class="opis">${czesci}</div>${ekspo}${wi}${pok}${pod}${s.zapow || ko ? '' : '<div class="opis"><small>Pierwszy rząd pełny: zapowiedzi.</small></div>'}${ost}<div class="opis"><small>${LEGENDA}.</small></div>`,
+      srodek: `<div class="opis">${czesci}</div>${ekspo}${wi}${pok}${pod}${s.zapow || ko ? '' : '<div class="opis"><small>Pierwszy rząd pełny: zapowiedzi.</small></div>'}<div class="opis"><small>${LEGENDA}.</small></div>`,
       reka: ko ? `<div class="karty">${s.rece[ja].map(k => karta(k)).join(' ')}</div>` : rekaSym(U, s.rece[ja], gram && ['tura', 'odrzuc', 'symbol', 'pokaz'].includes(f), y => y),
       pytanie: pytanie(s, ja) };
   },

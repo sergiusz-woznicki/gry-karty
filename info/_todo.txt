@@ -1,6 +1,3 @@
-FIXY
- 1. wszedzie [potencjalnie kosztowny audyt calej kolekcji/korekta, dlatego to moze poczekac; ale przede wszystkim juz teraz dodaj to jako zasade naczelną przy impl kolejnych]: info o ruchach bota oraz stanie gry zawsze (we wszystkich grach) ma byc pojedyncze i wyczerpujace.
-
 DO SPRAWDZENIA (zasady, miary -> ewentualne dodanie do kolekcji i Stolika)
 Każda gra: plik zasad, symulacja i miary, na Stolik tylko to, co wypadnie dobrze. Rozpoznanie źródeł: 2026-12-16.
 Źródła: Pijanowski = skan w _ref/pijan+pasj (KARTY); Foster = Foster's Complete Hoyle, gutenberg.org/ebooks/53881; pagat = pagat.com.

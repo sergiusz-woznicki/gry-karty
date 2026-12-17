@@ -73,6 +73,8 @@ const G = {
   kandydaci(s, L) { if (s.faza !== 'gra' || L.length <= 16) return L; const v = L.map(r => { const d = kopia(s); G.graj(d, r); if (d.faza === 'odparcie') G.graj(d, 'nie'); return [r, ocenaPola(d, s.tura)]; }).sort((a, b) => b[1] - a[1]); return v.slice(0, 16).map(x => x[0]); },
   tokeny: (s, r) => typeof r !== 'object' ? null : r.a === 'o' ? ['k' + r.c, 'kosz'] : r.a !== 'm' ? ['k' + r.c, 'f' + r.k] : ['k' + r.c, 'f' + r.k, ...(r.t !== r.k ? ['f' + r.t] : []), ...(r.x >= 0 ? ['f' + r.x] : [])],
   etap: s => s.faza, bezDziennika: true, jednostka: 'punkty', testM: 24, bezPunktow: true, bezKonca: false,
+  opis: (s, r) => s.faza === 'odparcie' ? '' : r === 'pas' ? 'pas' : opisRuchu(r), jawny: () => true,
+  zdarzenia(s, r, przed) { const o = s.ost; return !o || o === przed || (o.odparl === undefined && o.trafiony === undefined) ? [] : [`${o.odparl !== undefined ? `atak odparty (${nazwaK(o.odparl)})` : `atak trafia, ginie ${nazwaK(o.trafiony)}`}${o.pik !== undefined ? `; piechota: atakujący traci ${nazwaK(o.pik)}` : ''}`]; },
   etykieta(s, r) { if (typeof r === 'number') return `Odpieram: ${nazwaK(r)}`; if (r === 'nie') return 'Nie odpieram'; if (r === 'pas') return 'Pas (pusta ręka: wszystkie karty w oddziałach)'; return opisRuchu(r); },
   potwierdz: (s, r) => opisRuchu(r),
   wyjasnij(s, ja) {
@@ -83,14 +85,13 @@ const G = {
     return o;
   },
   widok(s, ja, U) {
-    const q = 1 - ja, rzedy = ja ? [0, 1, 2] : [2, 1, 0], zaz = U.zazn || [], a = s.atak || (s.ost && s.ost.a === 'm' ? s.ost : null);
+    const q = 1 - ja, rzedy = ja ? [0, 1, 2] : [2, 1, 0], a = s.atak || (s.ost && s.ost.a === 'm' ? s.ost : null);
     const pole = k => { const u = s.b[k], cel = (k >> 2) === 1; const tresc = u ? `<span class="k${u.s}">${ZNAK[u.s]}</span><small>${u.c.map(c => R(c) === 13 ? 'K' : R(c)).join(' ')}</small>` : cel ? '◇' : '·'; return U.cel('f' + k, `<span class="${u ? (u.p === ja ? 'moj' : 'jego') : ''}">${tresc}</span>`, `pole${cel ? ' celp' : ''}${u ? (u.p === ja ? ' moj' : ' jego') : ''}${a && (a.x === k) ? ' traf' : ''}`); };
     const siatka = `<div class="rozkaz">${rzedy.map(w => [0, 1, 2, 3].map(c => pole(w * 4 + c)).join('')).join('')}</div>`;
     const reka = s.reka[ja].slice().sort((x, y) => S(x) - S(y) || R(x) - R(y)).map(c => U.cel('k' + c, nazwaK(c), `karta k${S(c)}`)).join('') + (s.faza === 'gra' && s.tura === ja ? U.cel('kosz', 'Odrzuć', 'kosz') : '');
-    const ostatni = s.ost ? (s.ost.a === 'm' && s.ost.x >= 0 && (s.ost.odparl !== undefined || s.ost.trafiony !== undefined) ? `${s.ost.p === ja ? 'Ty' : 'Bot'}: ${opisRuchu(s.ost)}; ${s.ost.odparl !== undefined ? `odparte (${nazwaK(s.ost.odparl)})` : `trafiony (${nazwaK(s.ost.trafiony)})`}${s.ost.pik !== undefined ? '; piechota: atakujący traci kartę' : ''}` : `${s.ost.p === ja ? 'Ty' : 'Bot'}: ${opisRuchu(s.ost)}`) : '';
     const g = { [q]: { info: `${nazwaArmii(s, q)} · cele ${cele(s, q)}/4 · ręka ${s.reka[q].length}, talia ${s.talia[q].length}, zużyte ${s.zuz[q].length}` }, [ja]: { info: `${nazwaArmii(s, ja)} · cele ${cele(s, ja)}/4 · talia ${s.talia[ja].length}, zużyte ${s.zuz[ja].length}` } };
     const pyt = s.koniec ? '' : s.tura !== ja ? '' : s.faza === 'odparcie' ? `Bot atakuje kartą ${nazwaK(s.atak.c)} twój oddział ${KOLOR(s, s.b[s.atak.x].s)}: odpierasz?` : 'Zaznacz kartę, potem pola (oddział, dokąd, w kogo) albo kosz.';
-    return { info: [`tura ${Math.floor(s.ruchow / 2) + 1}`], gracze: g, srodek: `${siatka}<div class="opis"><small>${(s.skos ? [3, 1, 0, 2] : [3, 1, 0]).map(c => KOLOR(s, c)).join(' · ')}</small></div><div class="opis">${ostatni}${zaz.length ? '' : ''}</div>`, reka: s.koniec ? '' : `<div class="karty">${reka}</div>`, pytanie: pyt };
+    return { info: [`tura ${Math.floor(s.ruchow / 2) + 1}`], gracze: g, srodek: `${siatka}<div class="opis"><small>${(s.skos ? [3, 1, 0, 2] : [3, 1, 0]).map(c => KOLOR(s, c)).join(' · ')}</small></div>`, reka: s.koniec ? '' : `<div class="karty">${reka}</div>`, pytanie: pyt };
   },
 };
 function opisRuchu(r) { const pole = k => `${'ABCD'[k & 3]}${(k >> 2) + 1}`; if (r.a === 'o') return `odrzuca ${nazwaK(r.c)}`; if (r.a === 'r') return `${nazwaK(r.c)}: nowy oddział na ${pole(r.k)}`; if (r.a === 'w') return `${nazwaK(r.c)}: wzmacnia ${pole(r.k)}`; return `${nazwaK(r.c)}: rozkaz ${pole(r.k)}${r.t !== r.k ? ` → ${pole(r.t)}` : ''}${r.x >= 0 ? `, atak na ${pole(r.x)}` : ''}`; }

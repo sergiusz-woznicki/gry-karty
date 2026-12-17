@@ -63,7 +63,7 @@ const G = {
     const N = G.nazwy({ n: s.n }), gr = {}; for (let p = 0; p < s.n; p++) if (p !== ja) gr[p] = { info: `${s.rece[p].length} kart${p === s.ostatni && s.top ? ' · leży' : ''}`, karty: s.koniec ? U.tekst(s.rece[p]) : '' };
     const h = s.rece[ja].slice().sort((a, b) => sila(a) - sila(b));
     return { info: [s.top ? `leży: ${opis(s.top)}` : 'wyjście'], gracze: gr,
-      srodek: `<div class="karty">${s.top ? s.top.k.map(k => `<span class="duza">${karta(k)}</span>`).join('') : '<span class="opis">nic nie leży</span>'}</div><div class="opis">${s.log.join(' · ')}</div>`,
+      srodek: `<div class="karty">${s.top ? s.top.k.map(k => `<span class="duza">${karta(k)}</span>`).join('') : '<span class="opis">nic nie leży</span>'}</div>`,
       reka: s.koniec ? U.tekst(h) : `<div class="karty">${h.map(k => U.kz(k)).join('')}</div>`,
       pytanie: !U.gram ? '' : s.musi !== null ? `Zaczynasz: zagraj ${karta(s.musi)} (sama albo w kombinacji).` : s.top ? `Przebij: ${opis(s.top)} wyższa, albo pas.` : 'Wychodzisz: dowolna kombinacja.' };
   },

@@ -122,6 +122,7 @@ const G = {
     const k = L.filter(x => typeof x === 'object'); if (s.faza !== 'gra' || k.length <= 14) return L; return [...k.sort((a, b) => wartosc(s, a) - wartosc(s, b)).slice(0, 14), ...L.filter(x => typeof x !== 'object')];
   },
   tokeny: (s, r) => typeof r === 'object' ? r.k.map(k => 'k' + k) : null, etap: s => s.faza, bezDziennika: true, jednostka: 'punkty', testM: 40,
+  zdarzenia: (s, r) => s.ostLewa && r === 'pas' ? [`lewę bierze ${NAZ[s.ostLewa.w]}`] : s.ostLewa && r.t === 'pies' ? [`wychodzi ${NAZ[s.tura]}`] : [], jawny: (s, r) => typeof r !== 'number',
   etykieta(s, r) {
     const p = s.tura; if (typeof r === 'number') return `${kim[s.wym[p].length]}: ${nazwa(r)}`;
     if (typeof r === 'object') return `${opis(r)}: ${r.k.map(nazwa).join(' ')}`;
@@ -142,10 +143,10 @@ const G = {
   },
   widok(s, ja, U) {
     const rel = q => NAZ[(q - ja + 4) & 3], ka = k => `<span class="k${kl(k)}">${nazwa(k)}</span>`, kar = t => t.slice().sort((a, b) => wart(a) - wart(b)).map(ka).join(' ');
-    const akcja = a => !a ? '' : a === 'pas' ? 'pas' : `${opis(a)} ${kar(a.k)}`, zak = q => s.wielkie[q] ? ' · <b>Wielkie Tichu</b>' : s.tichu[q] ? ' · <b>Tichu</b>' : '', wy = q => s.wyszli.includes(q) ? ` · wyszedł ${s.wyszli.indexOf(q) + 1}.` : '';
-    const g = {}; for (let q = 0; q < 4; q++) if (q !== ja) g[q] = { nazwa: rel(q), info: `${s.faza === 'wielkie' || !s.rece[q].length ? '' : ile_(s.rece[q].length, 'karta', 'karty', 'kart')}${zak(q)}${wy(q)}${s.faza === 'wymiana' ? ` · wybrał ${s.wym[q].length}/3` : ''}${s.akcje[q] ? ` · ${akcja(s.akcje[q])}` : ''}${s.koniec && s.rece[q].length ? `<br>${kar(s.rece[q])}` : ''}` };
-    g[ja] = { info: `${zak(ja).slice(3)}${wy(ja).slice(3)}${s.akcje[ja] ? ` · ${akcja(s.akcje[ja])}` : ''}` };
-    const W = s.ostLewa, sr = s.top ? `<div class="wynik">${rel(s.kto)}: ${opis(s.top)} <span class="duza">${kar(s.top.k)}</span></div>` : W ? `<div class="wynik">${W.pies ? `${rel(W.w)} oddał wyjście Psem` : `lewę wziął ${rel(W.w)}${W.dla !== undefined ? ` (Smok dla: ${rel(W.dla)})` : ''}`}</div>` : `<div class="wynik">${s.faza === 'gra' ? 'nowa lewa' : ''}</div>`;
+    const zak = q => s.wielkie[q] ? ' · <b>Wielkie Tichu</b>' : s.tichu[q] ? ' · <b>Tichu</b>' : '', wy = q => s.wyszli.includes(q) ? ` · wyszedł ${s.wyszli.indexOf(q) + 1}.` : '';
+    const g = {}; for (let q = 0; q < 4; q++) if (q !== ja) g[q] = { nazwa: rel(q), info: `${s.faza === 'wielkie' || !s.rece[q].length ? '' : ile_(s.rece[q].length, 'karta', 'karty', 'kart')}${zak(q)}${wy(q)}${s.faza === 'wymiana' ? ` · wybrał ${s.wym[q].length}/3` : ''}${s.koniec && s.rece[q].length ? `<br>${kar(s.rece[q])}` : ''}` };
+    g[ja] = { info: `${zak(ja).slice(3)}${wy(ja).slice(3)}` };
+    const sr = s.top ? `<div class="wynik">${rel(s.kto)}: ${opis(s.top)} <span class="duza">${kar(s.top.k)}</span></div>` : `<div class="wynik">${s.faza === 'gra' ? 'nowa lewa' : ''}</div>`;
     const info = [s.zyczenie ? `życzenie: ${ranga(s.zyczenie)}` : '', s.dost && s.dost[ja] && !s.gral[ja] ? `dostałeś: ${s.dost[ja].map(x => `${rel(x.od)} ${ka(x.k)}`).join(', ')}` : ''].filter(x => x);
     const reka = s.rece[ja].filter(k => s.faza !== 'wymiana' || !s.wym[ja].includes(k)).sort((a, b) => wart(a) - wart(b)).map(k => U.cel('k' + k, krotka(k), `karta k${kl(k)}`)).join('');
     const pyt = s.koniec ? '' : s.tura !== ja ? '' : { wielkie: 'Widzisz 8 kart. Wielkie Tichu?', wymiana: `Zaznacz kartę dla: ${['Lewego', 'Partnera', 'Prawego'][s.wym[ja].length]}.${s.wym[ja].length ? ` Już dajesz: ${s.wym[ja].map((k, i) => `${kim[i]} ${ka(k)}`).join(', ')}` : ''}`, zyczenie: 'Zażycz rangę (albo bez życzenia).', smok: 'Lewę ze Smokiem oddajesz przeciwnikowi: któremu?', gra: s.top ? 'Zaznacz karty, które biją, albo pas.' : 'Wychodzisz: zaznacz kombinację.' }[s.faza];

@@ -42,10 +42,9 @@ const G = {
     const kk = k => src.has(k) ? U.kz(k) : `<span class="karta pole">${karta(k)}</span>`, st = (t, top, opis) => dst.has(t) ? U.cel(t, top === undefined ? `<small>${opis}</small>` : karta(top), 'stos') : `<span class="karta pole">${top === undefined ? `<small>${opis}</small>` : karta(top)}</span>`;
     const bazy = s.b.map((v, i) => { const x = i >> 1, t = 'b' + x, h = v ? karta(x * 16 + v) : '<small>·</small>'; return dst.has(t) ? U.cel(t, h, 'stos mala') : `<span class="karta pole mala">${h}</span>`; }).join('');
     const kol = s.k.map((c, i) => `<div class="otk">${c.map((k, j) => j === c.length - 1 ? kk(k) : `<span class="karta odk">${karta(k)}</span>`).join('')}${dst.has('c' + i) ? U.cel('c' + i, '<small>▼</small>', 'dol') : ''}</div>`).join('');
-    const hb = s.hist.filter(x => x.p !== ja);
     return { info: [`twój zapas <b>${g.zapas.length}</b>`, `talia ${g.talia.length}`, `odrzucone ${g.odrz.length}`],
       gracze: { [o]: { info: `talia ${go.talia.length}`, karty: `<div class="karty"><small>zapas ${go.zapas.length}</small> ${st('zo', gora(go.zapas), 'pusty')} <small>odrz. ${go.odrz.length}</small> ${st('ro', gora(go.odrz), 'brak')}</div>` } },
-      srodek: `<div class="karty">${bazy}</div><div class="ot">${kol}</div><div class="opis">${hb.length ? 'bot: ' + hb.map(x => G.etykieta(s, x)).slice(-3).join('; ') : ''}</div>`,
+      srodek: `<div class="karty">${bazy}</div><div class="ot">${kol}</div>`,
       reka: `<div class="karty"><small>zapas</small> ${g.zapas.length ? kk(gora(g.zapas)) : '<small>pusty</small>'} <small>z talii</small> ${g.odk !== null ? kk(g.odk) : '—'} <small>odrzucone</small> ${g.odrz.length ? `<span class="karta pole">${karta(gora(g.odrz))}</span>` : '—'}</div>`,
       pytanie: s.koniec || s.tura !== ja ? '' : g.odk === null ? 'Ruszaj wierzchnie karty (kliknij kartę, potem miejsce) albo odkryj kartę z talii.' : 'Zagraj kartę z talii (albo inne), albo połóż ją na odrzucone: koniec tury.' };
   },

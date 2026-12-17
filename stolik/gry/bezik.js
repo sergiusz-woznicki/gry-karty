@@ -68,7 +68,7 @@ const G = {
   widok(s, ja, U) {
     const b = 1 - ja, wie = p => s.wie[1 - p].map(x => x.k), P = p => s.klas ? `<b>${s.meld[p] + s.oczka[p]}</b> (meldunki ${s.meld[p]}, oczka ${s.oczka[p]})` : `<b>${s.meld[p] + (s.koncowka[p])}</b> (meldunki ${s.meld[p]}, końcówka ${s.koncowka[p]})`, zn = (p, t) => wie(p).length ? `<br>${t}: ${karty(wie(p).sort((x, y) => S(y) - S(x) || silaSkat(y) - silaSkat(x)))}` : '', o = s.log.at(-1);
     return { info: [`atu <b>${kolor(s.atu)}</b>`, otwarty(s) ? `talon ${s.talon.length}` : 'talon pusty: ścisłe lewy'], gracze: { [b]: { info: P(b) + zn(b, 'wiadomo, że ma') }, [ja]: { info: P(ja) + zn(ja, 'bot wie, że masz') } },
-      srodek: srodekLewy(s, U, 2, ja) + (otwarty(s) ? `<div class="wynik">pod talonem ${karta(s.odkryta)}</div>` : '') + (o ? `<div class="opis">ostatni meldunek: ${o.p === ja ? 'ty' : 'bot'}, ${o.t}${o.pkt ? ` ${o.pkt}` : ''}</div>` : ''), reka: U.reka(s.rece[ja], { sila: silaSkat }),
+      srodek: srodekLewy(s, U, 2, ja) + (otwarty(s) ? `<div class="wynik">pod talonem ${karta(s.odkryta)}</div>` : ''), reka: U.reka(s.rece[ja], { sila: silaSkat }),
       pytanie: s.faza === 'meld' ? 'Wziąłeś lewę: możesz zameldować jedną rzecz.' : otwarty(s) ? 'Talon otwarty: wolno zagrać cokolwiek.' : 'Do koloru, bij i przebijaj, jeśli możesz.' };
   },
   wyjasnij(s) {

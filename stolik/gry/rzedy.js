@@ -34,11 +34,10 @@ const G = {
   etykieta: (s, x) => `${nazwa(x.k)} → ${RZ[x.r]}`, potwierdz: (s, x) => `${nazwa(x.k)} → ${RZ[x.r]}`,
   wyjasnij: () => ['Bierzesz kartę z rynku i kładziesz w jednym ze swoich rzędów: przód 3, środek 5, tył 5. Raz położona zostaje.', 'Tył musi być co najmniej tak mocny jak środek, a środek jak przód; inaczej ręka spalona (przegrywa wszystkie rzędy z niespalonymi).', 'Układy od najmocniejszego: poker, kareta, full, kolor, strit (as też jako 1), trójka, dwie pary, para, wysoka karta. W przodzie liczą się tylko trójka, para, wysoka.', 'Z każdym przeciwnikiem osobno: rząd z rzędem, wygrany rząd = punkt. Partia: 4 rozdania.', 'Klikanie: karta z rynku, potem rząd.'],
   widok(s, ja, U, m) {
-    const N = G.nazwy(m || s), ka = k => `<span class="k${S(k)}">${nazwa(k)}</span>`, opisR = (t, i) => t.length === MIEJSC[i] ? ` <small>${NAZ[kategoria(t)]}</small>` : '';
+    const ka = k => `<span class="k${S(k)}">${nazwa(k)}</span>`, opisR = (t, i) => t.length === MIEJSC[i] ? ` <small>${NAZ[kategoria(t)]}</small>` : '';
     const g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: [2, 1, 0].map(i => `${s.rzedy[p][i].map(ka).join(' ') || '·'}${opisR(s.rzedy[p][i], i)}`).join('<br>') };
     const moja = s.tura === ja && !s.koniec, moje = [2, 1, 0].map(i => { const t = s.rzedy[ja][i]; return `<div class="kolor">${moja && t.length < MIEJSC[i] ? U.cel('r' + i, `${RZ[i]} ${t.length}/${MIEJSC[i]}`) : `<b>${RZ[i]}</b>`} ${t.slice().sort((a, b) => R(b) - R(a)).map(ka).join(' ')}${opisR(t, i)}</div>`; }).join('');
-    const ost = s.ost && s.ost.p !== ja ? `<div class="opis">${N[s.ost.p]}: ${ka(s.ost.k)} → ${RZ[s.ost.r]}</div>` : '';
-    return { info: [`z 4 rozdań, talia ${s.talia.length}`], gracze: g, srodek: `<div class="opis">rynek</div><div class="karty">${s.rynek.map(k => U.cel('k' + k, nazwa(k), `karta k${S(k)}`)).join('')}</div>${ost}`, reka: `<div class="plan">${moje}</div>${s.koniec && spalona(s.rzedy[ja]) ? '<div class="opis"><b>spalona</b></div>' : ''}`, pytanie: moja ? 'Weź kartę z rynku i wskaż rząd.' : '' };
+    return { info: [`z 4 rozdań, talia ${s.talia.length}`], gracze: g, srodek: `<div class="opis">rynek</div><div class="karty">${s.rynek.map(k => U.cel('k' + k, nazwa(k), `karta k${S(k)}`)).join('')}</div>`, reka: `<div class="plan">${moje}</div>${s.koniec && spalona(s.rzedy[ja]) ? '<div class="opis"><b>spalona</b></div>' : ''}`, pytanie: moja ? 'Weź kartę z rynku i wskaż rząd.' : '' };
   },
 };
 export default G;

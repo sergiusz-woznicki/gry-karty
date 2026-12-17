@@ -15,7 +15,7 @@ for (const [pas, wraca] of [['1', 3], ['0', 4], ['x', 0]]) {
 { const [s, m] = nowe('4'); ruch(s, m, 'pas'); ruch(s, m, 'pas'); const w = ruch(s, m, 'pas'); assert.deepEqual(s.zap, [12, 12, 12, 12]); assert.match(w[1], /wygrywa Prawy: najwyższa .+ za darmo/); assert.equal(s.tura, 3); }
 // całe partie: każda runda i każda sprzedaż ma w dzienniku dokładnie jeden wpis, a środek stołu go nie powtarza; wybór w ciemno nie wycieka
 for (const osob of ['2', '3', '4', '5']) { const [s, m] = nowe(osob), l = los(+osob), log = []; let n = 0;
-  while (!s.koniec && n++ < 3000) { const ciemno = s.faza === 'sprzedaz' && s.tura > 0, w = ruch(s, m, G.szybki(s, G.ruchy(s), l)); log.push(...w); if (ciemno) assert.equal(w[0], '@wybiera w ciemno'); assert.doesNotMatch(obraz(G, s, m, 0, {}).srodek, /poprzednio|\+\d/); }
+  while (!s.koniec && n++ < 3000) { const ciemno = s.faza === 'sprzedaz' && s.tura > 0, w = ruch(s, m, G.szybki(s, G.ruchy(s), l)); log.push(...w); if (ciemno) assert.ok(!w.some(x => x[0] === '@')); assert.doesNotMatch(obraz(G, s, m, 0, {}).srodek, /poprzednio|\+\d/); }
   assert.ok(s.koniec); for (const x of [/^Rundę \d+ wygrywa(sz ty)?/, /^Sprzedaż \d+:/]) assert.equal(log.filter(y => x.test(y)).length, s.rund); assert.equal(log.filter(x => /Koniec kupna/.test(x)).length, 1);
   assert.deepEqual(s.ostSprz.map(x => wart(x.k)), s.ostSprz.map(x => wart(x.k)).sort((a, b) => b - a)); }
 console.log('kamienice: zasady OK');

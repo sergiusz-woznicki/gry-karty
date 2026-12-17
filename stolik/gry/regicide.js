@@ -42,7 +42,8 @@ const G = {
     if (s.faza === 'kto') { s.pauza++; return dalej(s, +x.slice(1)); }
     if (x === 'pas') { s.pasy[s.tura] = true; s.ost = { p: s.tura, pas: 1 }; s.faza = 'oddaj'; s.oddane = 0; s.pauza++; if (!atak(s)) return dalej(s); if (sumaReki(s.rece[s.tura]) < atak(s)) { s.koniec = true; s.czemu = 'gracz nie mógł zapłacić za cios'; } return; }
     if (s.faza === 'oddaj') { s.odrz.push(usun(s.rece[s.tura], x)); s.oddane += JOK(x) ? 0 : war(x); if (s.oddane >= atak(s)) dalej(s); return; }
-    zagraj(s, x.g); },
+    const ile = s.zabite.length; zagraj(s, x.g); if (s.zabite.length > ile) s.ost.pada = s.zabite.at(-1); },
+  zdarzenia: (s, r, przed) => s.ost && s.ost !== przed && s.ost.pada !== undefined ? [`<b>${karta(s.ost.pada)} pokonany</b>`] : [], jawny: () => true,
   medal: s => s.n === 1 ? s.jokery + 1 : 1,
   wynik(s) { const md = s.wygrana ? (s.n === 1 ? ['brąz', 'srebro', 'złoto'][s.jokery] : '') : ''; return { punkty: Array(s.n).fill(s.wygrana ? G.medal(s) : 0), opis: s.wygrana ? `<strong>Wygrana${md ? ': ' + md : ''}</strong>` : `<strong>Przegrana</strong>: ${s.czemu}; pokonanych figur ${s.zabite.length} z 12` }; },
   koniecMeczu: m => m.nr ? { wygrana: m.punkty[0] > 0, tekst: m.punkty[0] > 0 ? 'Wygrana' : 'Przegrana' } : null,
@@ -53,15 +54,15 @@ const G = {
   tokeny: (s, x) => typeof x === 'object' ? x.g.map(k => 'k' + k) : null,
   etykieta: (s, x) => x === 'pas' ? 'Pas' : x === 'joker' ? `Joker: nowa ręka (zostało ${s.jokery})` : typeof x === 'number' ? `odrzuć ${karta(x)}` : /^n\d$/.test(x) ? `Następny: ${G.nazwy({ n: s.n })[+x[1]]}` : `${x.g.map(karta).join(' ')}`,
   potwierdz: (s, x) => `Zagraj (${suma(x.g)})`,
-  opis: (s, x) => typeof x === 'object' ? `${x.g.map(karta).join(' ')} (${suma(x.g)})` : x === 'pas' ? 'pas' : null,
+  opis: (s, x) => typeof x === 'object' ? `${x.g.map(karta).join(' ')} (${suma(x.g)})` : x === 'pas' ? 'pas' : x === 'joker' ? 'joker, nowa ręka' : typeof x === 'number' ? `odrzucona ${karta(x)}` : `następny: ${G.nazwy({ n: s.n })[+x[1]]}`,
   kolumny: s => s.faza === 'kto' ? 4 : 0,
   etap: s => s.faza, bezPunktow: true, bezDziennika: true, jednostka: 'wygrana (solo: medal 1-3)', tytul: () => 'Regicide', testM: 6,
   widok(s, ja, U, m) {
     const N = G.nazwy(m || { n: s.n }), gr = {}; for (let p = 1; p < s.n; p++) gr[p] = { info: `${kart(s.rece[p].length)}${s.pasy[p] ? ', spasował' : ''}` };
-    const w = s.wr, o = s.ost, oo = o ? (o.joker ? 'joker: nowa ręka' : o.pas ? `${N[o.p]}: pas` : `${N[o.p]}: ${o.g.map(karta).join(' ')} (${suma(o.g)})`) : '';
+    const w = s.wr;
     const wr = w === null ? '' : `<div class="wynik"><span class="karta pole">${karta(w)}</span> życie <b>${zycie(s) - s.obr}</b>/${zycie(s)}, atak <b>${atak(s)}</b>${s.tarcza ? ` (tarcza ${s.tarcza})` : ''}<br><small>odporny na ${NAZ[S(w)]}${s.jokerAkt ? ' — zniesione jokerem' : ''}</small></div>`;
     return { info: [`zamek <b>${s.zamek.length}</b>`, `karczma ${s.karczma.length}`, `odrzucone ${s.odrz.length}`, ...(s.n === 1 ? [`jokery ${s.jokery}`] : [])], gracze: gr,
-      srodek: `${wr}<div class="opis">${oo}</div>`, reka: U.reka(s.rece[ja]),
+      srodek: `${wr}`, reka: U.reka(s.rece[ja]),
       pytanie: s.koniec || s.tura !== ja ? '' : s.faza === 'oddaj' ? `Wróg oddaje: odrzuć karty warte razem co najmniej ${atak(s)} (już ${s.oddane}).` : s.faza === 'kto' ? 'Joker: kto gra następny?' : 'Zagraj kartę albo zestaw (zaznacz karty).' };
   },
   wyjasnij: s => ['Bijecie figury z zamku: walet (atak 10, życie 20), dama (15, 30), król (20, 40). Obrażenia sumują się między graczami. Dobity dokładnie trafia na wierzch karczmy jako wasza karta.', 'Zagrywasz kartę albo zestaw: ta sama wartość o sumie do 10 (np. 3 3 3), albo as (1) z jedną dowolną kartą. Moce kolorów w wysokości sumy: ♥ leczenie (z odrzuconych pod spód karczmy), ♦ dobieranie (po kolei, po jednej), ♣ podwójne obrażenia, ♠ tarcza (atak wroga mniejszy). Wróg jest odporny na swój kolor.', 'Wróg przeżył: oddaje cios. Odrzucasz karty warte razem co najmniej jego atak. Nie masz tyle: przegrana.', ...(s && s.n === 1 ? ['Solo: dwa jokery obok. Każdy raz: odrzuć rękę i dobierz 8 (na początku tury albo przed płaceniem). Medal: złoto bez jokerów, srebro z jednym, brąz z dwoma.'] : ['Joker (3-4 os): sam, znosi odporność, wskazujesz następnego. Pas wolno, chyba że wszyscy pozostali spasowali ostatnio.'])],

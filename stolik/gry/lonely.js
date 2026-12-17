@@ -53,9 +53,10 @@ const G = {
   horyzont: 100, testM: 24,
   tokeny: (s, x) => x.x.map(k => 'k' + k), etykieta: (s, x) => x === 'bez' ? 'Bez wymiany' : `Wymieniam ${x.x.map(karta).join(' ')}`,
   potwierdz: (s, x) => G.etykieta(s, x), bezDziennika: true, etap: s => s.faza, jednostka: 'punkty', bezPunktow: true,
+  zdarzenia: (s, r, przed) => s.ost && s.ost !== przed ? [`lewę bierze ${s.ost.moja ? 'Ty' : 'Bot'}`] : [], jawny: () => true,
   widok(s, ja, U) {
     const pir = s.pir ? `<div class="pir">${s.pir.map((rz, r) => rz.map((k, j) => `<span class="${k === null ? 'brak' : odkryta(s.pir, r, j) ? 'jawna' : 'tyl'}" style="grid-column:${2 * j + (RZEDY[r] === 7 ? 1 : 2)} / span 2;grid-row:${r + 1}">${k !== null && odkryta(s.pir, r, j) ? karta(k) : ''}</span>`).join('')).join('')}</div>` : '';
-    const o = !s.lewa.length && s.ost, t = o ? s.ost.lewa : s.lewa, lewa = t.length ? `<div class="wynik">${t.map((k, i) => i ? karta(k) : `ty <strong>${karta(k)}</strong> ·`).join(' ')}${o ? ` → <strong>${s.ost.moja ? 'bierzesz' : 'bierze bot'}</strong>` : ''}</div>` : '';
+    const o = !s.lewa.length && s.ost, t = o ? s.ost.lewa : s.lewa, lewa = t.length ? `<div class="wynik">${t.map((k, i) => i ? karta(k) : `ty <strong>${karta(k)}</strong> ·`).join(' ')}</div>` : '';
     return { info: [`lewy <b>${s.wziete.length}</b>`, `punkty <b>${punkty(s.wziete)}</b>`, s.zlamane ? 'kiery otwarte' : ''].filter(Boolean), gracze: {},
       srodek: pir + lewa, reka: U.reka(s.rece), pytanie: !U.gram ? '' : s.faza === 'wymiana' ? 'Możesz wymienić do dwóch kart (zaznacz je i potwierdź).' : 'Wyjdź kartą: bot dołoży trzy.' };
   },

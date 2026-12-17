@@ -118,9 +118,8 @@ const G = {
       return cele.has('o' + c) ? U.cel('o' + c, t, 'stos') : `<div class="opis${g ? ' ok' : ''}">${t}</div>`; }).join('');
     const odrz = nieJokery(s.odrz), jok = s.odrz.filter(joker).map(nazwaJ), kwiat = s.faza === 'kwiat' && U.gram, g = {};
     for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: ile_(s.rece[p].length, 'karta', 'karty', 'kart') };
-    const ost = (s.ostatnia || []).length && !s.koniec ? `<div class="opis log">${s.ostatnia.join(' · ')}</div>` : '';
     return { info: [`słońca <b>${s.lvl.filter(x => x >= 3).length}</b> z 4`, `zaspy <b>${s.snieg}</b> z ${s.lim}`, `talia ${s.talia.length}, przetasowań ${Math.min(s.shuf, MIESIECY)} z ${MIESIECY}`, `warknięcia Małej Mi: ${s.mi}, kwiaty: ${s.kw}`], gracze: g,
-      srodek: `<div class="stosy-zima">${ogniska}</div>` + (s.zc ? `<div class="wynik">Zima odkryła ${karta(s.zc)}</div>` : '') + ost + `<div class="opis">odrzucone (${odrz.length}): ${kwiat ? U.reka(odrz, { klik: true }) : odrz.length ? karty(odrz.slice().sort((a, b) => S(a) - S(b) || R(a) - R(b))) : 'nic'}${jok.length ? ` · jokery: ${jok.join(', ')}` : ''}</div>`,
+      srodek: `<div class="stosy-zima">${ogniska}</div>` + (s.zc ? `<div class="wynik">Zima odkryła ${karta(s.zc)}</div>` : '') + `<div class="opis">odrzucone (${odrz.length}): ${kwiat ? U.reka(odrz, { klik: true }) : odrz.length ? karty(odrz.slice().sort((a, b) => S(a) - S(b) || R(a) - R(b))) : 'nic'}${jok.length ? ` · jokery: ${jok.join(', ')}` : ''}</div>`,
       reka: U.reka(s.rece[ja]),
       pytanie: s.faza === 'kwiat' ? (s.tura === ja ? 'Panna Migotka przynosi kwiat: dotknij karty z odrzuconych albo „Bez kwiatu”.' : `${N[s.tura]} decyduje o kwiecie.`) : s.faza === 'zagraj' ? (ma ? `Zagraj do dwóch kart (zagrane: ${s.zag}): drewno na swoje ognisko, as dotknij i wskaż ognisko. Gdy dość: „Dość”.` : '') : s.faza === 'odrzuc' ? 'Wolno odrzucić jedną kartę, której nie da się już dołożyć: dotknij jej albo „Bez odrzucania”.' : s.faza === 'warcz' ? `Zima odkryła ${karta(s.zc)} i by zaszkodziła. Mała Mi ma warknąć (pominie tę kartę)?` : '' };
   },

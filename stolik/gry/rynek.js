@@ -42,6 +42,7 @@ const G = {
   ocena(s) { const p = G.wynik(s).punkty, sr = p.reduce((a, b) => a + b, 0) / p.length; return p.map(x => x - sr); },
   szybki: (s, L) => rada(s) ?? L[0],
   tokeny: (s, x) => typeof x === 'string' ? null : x.r !== undefined ? ['r' + x.r] : x.d !== undefined ? ['k' + x.d, 'kosz'] : x.z !== undefined ? ['t' + x.c, ...x.m.filter(k => k !== x.c).map(k => 'k' + k)] : x.m ? x.m.map(k => 'k' + k) : ['k' + x.k, 'u' + x.u],
+  opis(s, x) { const t = a => a.map(karta).join(' '); return x === 'odrz' ? `wzięta ${karta(s.odrz.at(-1))} z odrzuconych` : x === 'pas' ? 'nic z rynku' : x === 'koniec' ? 'zamyka' : x.r !== undefined ? `z rynku ${karta(s.rynek[x.r])}` : x.d !== undefined ? `odrzucona ${karta(x.d)}` : x.z !== undefined ? `zabrana ${karta(x.c)}, wyłożone ${t(x.m)}` : x.m ? `wyłożone ${t(x.m)}` : `${karta(x.k)} dołożona do ${t(s.stol[x.u].u)}`; }, jawny: () => true,
   etykieta: (s, x) => x === 'odrz' ? `Weź ${karta(s.odrz.at(-1))} z odrzuconych (musisz go wyłożyć)` : x === 'pas' ? 'Nic do wzięcia' : x === 'koniec' ? 'Zamykam' : x.r !== undefined ? `Weź ${karta(s.rynek[x.r])}` : x.d !== undefined ? `Odrzuć ${karta(x.d)}` : x.z !== undefined ? `Zabierz ${karta(x.c)} i wyłóż ${x.m.map(karta).join(' ')}` : x.m ? `Wyłóż ${x.m.map(karta).join(' ')}` : `Dołóż ${karta(x.k)}`,
   potwierdz: (s, x) => G.etykieta(s, x), bezDziennika: true, etap: s => s.faza, jednostka: 'karty na ręce',
   widok(s, ja, U) {
@@ -50,9 +51,8 @@ const G = {
     const ryn = `<div class="karty">${s.rynek.map((k, i) => moj && s.faza === 'bierz' && s.tura === ja ? U.cel('r' + i, karta(k), 'karta') : `<span class="duza">${karta(k)}</span>`).join('')}<span class="opis">stos ${s.stos.length} · odrzucone: ${s.odrz.length ? karta(s.odrz.at(-1)) : '—'}</span></div>`;
     const h = s.rece[ja], z = luz(h);
     const reka = `<div class="karty">${z.uklady.map(u => `<div class="kolor uklad">${u.map(k => U.kz(k)).join('')}</div>`).join('')}<div class="kolor" style="flex-wrap:wrap;justify-content:center">${z.luzne.map(k => U.kz(k)).join('')}</div>${moj && s.faza === 'wyklad' && !s.musi ? U.cel('kosz', 'Odrzuć', 'kosz') : ''}</div>`;
-    const log = s.tura === ja ? s.log : s.ost;
     return { info: [`na ręce <b>${h.length}</b>`, s.zamyka !== null ? `zamknął ${N[s.zamyka]}, zostało tur ${s.zostalo}` : ''].filter(Boolean), gracze: gr,
-      srodek: `<div class="opis">rynek</div>${ryn}<div class="opis">na stole</div><div class="karty">${stol}</div>${log.length ? `<div class="opis">${log.join(', ')}</div>` : ''}`, reka: s.koniec ? U.tekst(h) : reka,
+      srodek: `<div class="opis">rynek</div>${ryn}<div class="opis">na stole</div><div class="karty">${stol}</div>`, reka: s.koniec ? U.tekst(h) : reka,
       pytanie: !moj ? '' : s.faza === 'bierz' ? 'Weź kartę z rynku (albo wierzch odrzuconych, jeśli od razu go wyłożysz).' : s.musi ? `Wyłóż układ z ${karta(s.musi)}.` : 'Wykładaj (zaznacz karty układu), dokładaj (karta i +), zabieraj z cudzych układów; na koniec odrzuć kartę.' };
   },
   wyjasnij: () => ['Układy: 3-4 karty tej samej rangi w różnych kolorach albo 3+ kolejne w kolorze (as niski albo wysoki). Wyłożone są twoje, ale każdy może do nich dokładać.', 'Tura: weź kartę z rynku (uzupełnia się sam) albo wierzch odrzuconych, jeśli od razu go wyłożysz. Potem wykładaj i dokładaj, na koniec odrzuć jedną.', 'Rozbójnik: zabierz skrajną kartę cudzego układu (zostaje poprawny) i od razu wyłóż ją w swoim.', 'Ktoś zostaje bez kart: pozostali mają jeszcze po jednej turze. Minus 1 za każdą kartę na ręce. Cztery rozdania.'],

@@ -35,7 +35,7 @@ function wybory(s) {
   if (w.r === 4) return [0, 1, 2].flatMap(t => s.tory[t][1 - p].filter(c => !widzi(c, p) && zywa(s, c)).map(c => ({ x4: c.u })));
   return [...[0, 1, 2].filter(t => t !== w.t && s.tor[t] < 0).flatMap(t => karty_(s, p, t).map(c => ({ xq: c.u }))), 'nic'];
 }
-function odkryj(s, c, t) { c.odk = true; if (!c.widzi.includes(0)) c.widzi.push(0); if (!c.widzi.includes(1)) c.widzi.push(1); c.tura = s.nr; s.kolejka.push({ r: R(c.k), t }); }
+function odkryj(s, c, t) { c.odk = true; s.zd.push(`odkryta ${karta(c.k)} na torze ${t + 1}`); if (!c.widzi.includes(0)) c.widzi.push(0); if (!c.widzi.includes(1)) c.widzi.push(1); c.tura = s.nr; s.kolejka.push({ r: R(c.k), t }); }
 // wykonuje czekające moce aż do wyboru gracza
 function moce(s) {
   const p = s.tura;
@@ -44,21 +44,21 @@ function moce(s) {
     if (r === 2) { if (s.talia.length) s.rece[p].push(s.talia.shift()); if (s.rece[p].length) { s.wybor = { r: 2, t }; return; } }
     else if (r === 4) { s.wybor = { r: 4, t }; if (wybory(s).length) return; s.wybor = null; }
     else if (r === 5) { for (const c of karty_(s, p, t).filter(x => !x.odk)) odkryj(s, c, t); }
-    else if (r === 6) s.zamr[1 - p][t] = 1;
-    else if (r === 7) { for (let x = 0; x < 3; x++) for (const c of s.tory[x][p]) c.dmg = 0; }
+    else if (r === 6) { s.zamr[1 - p][t] = 1; s.zd.push(`przeciwnik zamrożony na torze ${t + 1}`); }
+    else if (r === 7) { s.zd.push('rany wyleczone'); for (let x = 0; x < 3; x++) for (const c of s.tory[x][p]) c.dmg = 0; }
     else if (r === 12) { s.wybor = { r: 12, t }; if (wybory(s).length > 1) return; s.wybor = null; }
     else if (r === 13) { for (const c of karty_(s, p, t)) if (c.odk && !STALE.includes(R(c.k)) && R(c.k) !== 13) s.kolejka.push({ r: R(c.k), t }); }
-    else if (r === 14) s.akcji++;
+    else if (r === 14) { s.akcji++; s.zd.push('dodatkowa akcja'); }
   }
   s.wybor = null;
 }
 function rani(s, uid, n) {
-  const g = gdzie(s, uid); if (!g) return; const { c, t, p } = g; c.dmg += n; if (c.dmg < zycie(c)) return;
-  if (R(c.k) === 3 && !c.odk) { c.odk = true; c.widzi = [0, 1]; c.dmg = 0; return; } // zabita zakryta trójka wraca odkryta
-  s.tory[t][p].splice(s.tory[t][p].indexOf(c), 1); s.zgon.push(c.k);
+  const g = gdzie(s, uid); if (!g) return; const { c, t, p } = g; c.dmg += n; const nz = c.odk ? karta(c.k) : 'zakryta'; if (c.dmg < zycie(c)) { s.zd.push(`${nz}: zostaje życia ${zycie(c) - c.dmg}`); return; }
+  if (R(c.k) === 3 && !c.odk) { c.odk = true; c.widzi = [0, 1]; c.dmg = 0; s.zd.push(`trójka ${karta(c.k)} wraca odkryta`); return; } // zabita zakryta trójka wraca odkryta
+  s.tory[t][p].splice(s.tory[t][p].indexOf(c), 1); s.zgon.push(c.k); s.zd.push(`ginie ${nz}`);
 }
 function rozstrzygnij(s) {
-  for (let t = 0; t < 3; t++) if (s.tor[t] < 0) for (let p = 0; p < 2; p++) { const q = 1 - p; if (!s.tory[t][q].length && s.tory[t][p].length && !s.rece[q].length && !s.talia.length) { s.tor[t] = p; break; } }
+  for (let t = 0; t < 3; t++) if (s.tor[t] < 0) for (let p = 0; p < 2; p++) { const q = 1 - p; if (!s.tory[t][q].length && s.tory[t][p].length && !s.rece[q].length && !s.talia.length) { s.tor[t] = p; s.zd.push(`<b>tor ${t + 1} zdobywa ${p ? 'Bot' : 'Ty'}</b>`); break; } }
   for (let p = 0; p < 2; p++) if (s.tor.filter(x => x === p).length >= 2) { s.koniec = true; s.zwyc = p; }
 }
 function koniecTury(s) {
@@ -73,27 +73,26 @@ const G = {
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2) }), nazwy: () => ['Ty', 'Bot'],
   rozdaj(m, l) {
     const t = tasuj(talia(), l), tory = [0, 1, 2].map(x => [0, 1].map(p => [{ u: x * 2 + p, k: t.shift(), odk: false, widzi: [], dmg: 0, atak: 0, baza: true, tura: -1 }])), rece = [t.splice(0, 5), t.splice(0, 5)], start = (m.start + m.nr) % 2, zabrane = t.splice(0, ZABRANE[m.o.gra]);
-    const s = { tory, rece, talia: t, zabrane, zgon: [], tor: [-1, -1, -1], zamr: [[0, 0, 0], [0, 0, 0]], tura: start, nr: 1, akcji: 2, uid: 6, kolejka: [], wybor: null, ost: [], pauza: 0, koniec: false, zwyc: -1 };
+    const s = { tory, rece, talia: t, zabrane, zgon: [], tor: [-1, -1, -1], zamr: [[0, 0, 0], [0, 0, 0]], tura: start, nr: 1, akcji: 2, uid: 6, kolejka: [], wybor: null, zd: [], pauza: 0, koniec: false, zwyc: -1 };
     s.rece[start].push(s.talia.shift()); return s;
   },
   ruchy(s) { if (s.koniec) return []; if (s.wybor) return wybory(s); const L = akcje(s, s.tura); return L.length ? L : ['koniec']; },
   graj(s, x) {
-    const p = s.tura; s.ost = s.ost.filter(o => o.nr >= s.nr - 1);
-    const log = (t) => s.ost.push({ nr: s.nr, p, t });
+    const p = s.tura; s.zd = []; const log = t => s.zd.push(t), nz = c => c.odk ? karta(c.k) : 'zakrytą';
     if (x === 'koniec') return koniecTury(s);
     if (x === 'nic') s.wybor = null;
-    else if (x.x2 !== undefined) { usun(s.rece[p], x.x2); s.zgon.push(x.x2); s.wybor = null; }
-    else if (x.x4 !== undefined) { gdzie(s, x.x4).c.widzi.push(p); log('podgląda zakrytą kartę'); s.wybor = null; }
-    else if (x.xq !== undefined) { const g = gdzie(s, x.xq), t = s.wybor.t; s.tory[g.t][p].splice(s.tory[g.t][p].indexOf(g.c), 1); s.tory[t][p].push(g.c); log(`przenosi kartę na tor ${t + 1}`); s.wybor = null; }
+    else if (x.x2 !== undefined) { usun(s.rece[p], x.x2); s.zgon.push(x.x2); log('odrzucona karta z ręki'); s.wybor = null; }
+    else if (x.x4 !== undefined) { gdzie(s, x.x4).c.widzi.push(p); log(`podejrzana zakryta na torze ${gdzie(s, x.x4) .t + 1}`); s.wybor = null; }
+    else if (x.xq !== undefined) { const g = gdzie(s, x.xq), t = s.wybor.t; s.tory[g.t][p].splice(s.tory[g.t][p].indexOf(g.c), 1); s.tory[t][p].push(g.c); log(`${g.c.odk ? karta(g.c.k) : 'zakryta'} z toru ${g.t + 1} na tor ${t + 1}`); s.wybor = null; }
     else {
       s.akcji--;
-      if (x.z !== undefined) { usun(s.rece[p], x.z); s.tory[x.t][p].push({ u: s.uid++, k: x.z, odk: false, widzi: [p], dmg: 0, atak: 0, baza: false, tura: -1 }); log(`kładzie zakrytą na tor ${x.t + 1}`); }
-      else if (x.o !== undefined) { const g = gdzie(s, x.o); odkryj(s, g.c, g.t); log(`odkrywa ${karta(g.c.k)} na torze ${g.t + 1}`); }
+      if (x.z !== undefined) { usun(s.rece[p], x.z); s.tory[x.t][p].push({ u: s.uid++, k: x.z, odk: false, widzi: [p], dmg: 0, atak: 0, baza: false, tura: -1 }); log(`zakryta karta na tor ${x.t + 1}`); }
+      else if (x.o !== undefined) { const g = gdzie(s, x.o); odkryj(s, g.c, g.t); }
       else {
         const napastnicy = (x.p || [x.a]).map(u => gdzie(s, u)), cel = gdzie(s, x.c), a = napastnicy[0].c, t = napastnicy[0].t;
         const osemka = moc(cel.c, 8), ile = x.p ? 2 : moc(a, 9) && moc(cel.c, 11) ? 2 : 1;
         for (const n of napastnicy) n.c.atak++;
-        log(`atakuje na torze ${t + 1}`); rani(s, x.c, ile); if (x.d !== undefined) rani(s, x.d, 1);
+        log(`atak na torze ${t + 1}: ${napastnicy.map(n => karta(n.c.k)).join(' i ')} na ${nz(cel.c)}${x.d !== undefined ? ` i ${nz(gdzie(s, x.d).c)}` : ''}`); rani(s, x.c, ile); if (x.d !== undefined) rani(s, x.d, 1);
         if (osemka) for (const n of napastnicy) if (!moc(n.c, 9)) rani(s, n.c.u, 1);
       }
     }
@@ -125,6 +124,7 @@ const G = {
   },
   horyzont: 40, testM: 16,
   tokeny: (s, x) => x.z !== undefined ? ['k' + x.z, 'l' + x.t] : x.o !== undefined ? ['u' + x.o, 'odk'] : x.p ? [...x.p.map(u => 'u' + u), 'u' + x.c] : x.a !== undefined ? ['u' + x.a, 'u' + x.c, ...(x.d !== undefined ? ['u' + x.d] : [])] : x.x2 !== undefined ? ['k' + x.x2] : ['u' + (x.x4 ?? x.xq)],
+  opis: () => '', zdarzenia: s => s.zd.length ? ['@' + s.zd.join(', ')] : [], // ruch ze skutkami
   etykieta: (s, x) => x === 'koniec' ? 'Koniec tury' : x === 'nic' ? 'Nie przenoszę' : x.z !== undefined ? `${karta(x.z)} zakryta na tor ${x.t + 1}` : x.o !== undefined ? 'Odkrywam' : x.x2 !== undefined ? `Odrzucam ${karta(x.x2)}` : x.x4 !== undefined ? 'Podglądam' : x.xq !== undefined ? 'Przenoszę' : x.d !== undefined ? 'Atakuję dwie' : x.p ? 'Atakuję parą' : 'Atakuję',
   potwierdz: (s, x) => G.etykieta(s, x), bezDziennika: true, etap: s => s.wybor ? 'wybor' : 'gra', jednostka: 'przewaga', bezPunktow: true,
   widok(s, ja, U) {
@@ -137,10 +137,9 @@ const G = {
     const tor = t => `<div class="tor"><div class="strona">${s.tory[t][b].map(c => pole(c, t, b)).join('')}</div>${kto && !s.wybor && s.tor[t] < 0 ? U.cel('l' + t, `Tor ${t + 1}`, 'fl') : `<span class="nrtor">${s.tor[t] >= 0 ? (s.tor[t] === ja ? '✓ twój' : '✗ bota') : `Tor ${t + 1}`}</span>`}<div class="strona">${s.tory[t][ja].map(c => pole(c, t, ja)).join('')}</div>${s.zamr[ja][t] ? '<small>zamrożony (6)</small>' : ''}</div>`;
     const reka = `<div class="karty">${s.rece[ja].slice().sort((x, y) => R(x) - R(y) || S(x) - S(y)).map(k => kto ? U.kz(k) : `<span class="karta">${karta(k)}</span>`).join('')}</div>`;
     const odk = kto && !s.wybor && mozliwoscOdkrycia(s, ja).length ? `<div class="rzad">${U.cel('odk', 'Odkryj', 'kosz')}</div>` : '';
-    const ost = s.ost.filter(o => o.p !== ja).map(o => o.t);
     const pyt = !kto ? '' : s.wybor ? (s.wybor.r === 2 ? 'Dwójka: odrzuć kartę z ręki.' : s.wybor.r === 4 ? 'Czwórka: wskaż zakrytą kartę przeciwnika.' : 'Dama: wskaż swoją kartę z innego toru albo zrezygnuj.') : `Akcje: ${s.akcji}. Zagraj (karta i tor), odkryj (swoja zakryta i Odkryj), atakuj (swoja odkryta i cel).`;
     return { info: [`akcje <b>${s.tura === ja ? s.akcji : 0}</b>`, `talia ${s.talia.length}`], gracze: { [b]: { info: `${ile_(s.rece[b].length, 'karta', 'karty', 'kart')} na ręce` } },
-      srodek: `<div class="tory">${[0, 1, 2].map(tor).join('')}</div>${ost.length ? `<div class="opis">Bot: ${ost.join(', ')}</div>` : ''}`, reka: reka + odk, pytanie: pyt };
+      srodek: `<div class="tory">${[0, 1, 2].map(tor).join('')}</div>`, reka: reka + odk, pytanie: pyt };
   },
   wyjasnij: () => ['W turze: dobierasz kartę i robisz 3 akcje (pierwszy w pierwszej turze 2): zagraj zakrytą, odkryj swoją, zaatakuj odkrytą kartą wroga na tym samym torze.', 'Każda karta ma 2 życia (walet odkryty 3, ♥ pokazuje, ile zostało). Dwie odkryte tej samej rangi mogą atakować razem za 2.', 'Moce: 2 dobierz i odrzuć · 3 zabita zakryta wraca odkryta · 4 podejrzyj · 5 odkryj swoje na torze · 6 wróg na torze nie atakuje i nie odkrywa do końca swojej tury · 7 ulecz swoje · 8 atakujący dostaje 1 · 9 ignoruje 6, 8 i drugi cios 10, waletowi zadaje 2 · 10 rani dwie · J najpierw trzeba zabić jego · Q przenieś swoją na tor · K jeszcze raz moce swoich · A +1 akcja.', 'Karty bazowe (baza) ożywają, gdy skończy się talia. Tor wygrywasz, gdy wróg nie ma na nim kart i nie ma już czego dołożyć. Dwa tory: wygrana.'],
   karty: s => [...s.rece.flat(), ...s.talia, ...s.zabrane, ...s.zgon, ...s.tory.flat(2).map(c => c.k)], talia: talia(),

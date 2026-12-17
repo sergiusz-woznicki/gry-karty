@@ -140,19 +140,20 @@ const G = {
   szybki: s => rada(s),
   tokeny: (s, x) => (x.d !== undefined ? [x.d] : x.o ? x.o.flat() : x.m).map(k => 'k' + k),
   bezDziennika: true, etap: s => s.faza, jednostka: 'punkty', testM: 16,
+  opis(s, x) { const t = u => u.map(karta).join(' '); return x === 'stos' ? (s.n === 2 ? 'dobrane 2 karty' : 'dobrana karta') : x === 'sterta' ? `wzięta sterta (${kartT(s.sterta.length)}, wierzch ${karta(s.sterta.at(-1))})` : x === 'koniec' ? 'koniec rozdania' : x === 'odrzuc' ? '' : typeof x === 'string' ? `z rynku ${karta(s.rynek[+x.slice(1)])}` : x.d !== undefined ? `odrzucona ${karta(x.d)}` : x.o ? `wyłożone ${x.o.map(t).join(' i ')}` : `${s.meld[druz(s, s.tura)][x.u ?? ranga(s, x.m)] ? 'dołożone' : 'wyłożone'} ${t(x.m)}`; }, jawny: () => true,
   etykieta: (s, x) => x === 'stos' ? (s.n === 2 ? 'Ciągnę 2' : 'Ciągnę') : x === 'sterta' ? `Biorę stertę (${s.sterta.length})` : x === 'koniec' ? 'Koniec rozdania' : x === 'odrzuc' ? 'Dość wykładania' : typeof x === 'string' ? `Weź ${karta(s.rynek[+x.slice(1)])}` : x.d !== undefined ? `Odrzucam ${karta(x.d)}` : x.o ? `Wyłóż ${x.o.map(u => u.map(karta).join(' ')).join(' · ')}` : `${s.meld[druz(s, s.tura)][x.u ?? ranga(s, x.m)] ? 'Dołóż' : 'Wyłóż'} ${x.m.map(karta).join(' ')}`,
   potwierdz: (s, x) => G.etykieta(s, x),
   widok(s, ja, U) {
     const N = G.nazwy(s), d = druz(s, ja), gr = {};
-    for (let p = 0; p < s.n; p++) if (p !== ja) { const zn = s.zn[p].filter(k => s.rece[p].includes(k)); gr[p] = { rola: s.n === 4 && p % 2 === ja % 2 ? 'twoja para' : '', info: `${kartT(s.rece[p].length)}${zn.length && zn.length <= 6 ? ' · wziął ' + zn.map(karta).join(' ') : ''}`, karty: s.koniec ? U.tekst(s.rece[p], { kolejnosc: [4, 3, 2, 0, 1] }) : '' }; }
+    for (let p = 0; p < s.n; p++) if (p !== ja) { const zn = s.zn[p].filter(k => s.rece[p].includes(k)); gr[p] = { rola: s.n === 4 && p % 2 === ja % 2 ? 'twoja para' : '', info: `${kartT(s.rece[p].length)}${zn.length && zn.length <= 6 ? ' · ma ' + zn.map(karta).join(' ') : ''}`, karty: s.koniec ? U.tekst(s.rece[p], { kolejnosc: [4, 3, 2, 0, 1] }) : '' }; }
     const meld = x => Object.entries(s.meld[x]).sort((a, b) => b[0] - a[0]).map(([r, u]) => { const dz = u.filter(k => dzika(s, k)).length; return `<span class="uklad">${nazwaRangi(+r)}×${u.length}${dz ? ` (${dz}★)` : ''}${u.length >= 7 ? ' ✓' : ''}</span>`; }).join(' ') || '<span class="opis">nic</span>';
     const stoly = s.meld.map((_, x) => `<div class="stolik"><span class="opis">${s.n === 4 ? (x === d ? 'wy' : 'oni') : (x === ja ? 'ty' : N[x])}:</span>${meld(x)}${s.czerw[x].length ? `<span class="opis">czerwone 3: ${s.czerw[x].length}</span>` : ''}</div>`).join('');
     const zrodlo = kl(s) ? `<div class="opis">talia ${s.stos.length} · sterta ${s.sterta.length}${s.sterta.length ? `: <span class="duza">${karta(s.sterta.at(-1))}</span>` : ''}${s.sterta.some(k => dzika(s, k)) ? ' zamrożona' : ''}</div>` : `<div class="karty">${s.rynek.map(k => `<span class="duza">${karta(k)}</span>`).join('')}<span class="opis">talia ${s.stos.length}</span></div>`;
     const h = s.rece[ja].slice().sort((a, b) => dzika(s, b) - dzika(s, a) || R(b) - R(a) || S(b) - S(a)), rk = new Map(); for (const k of h) { const r = dzika(s, k) ? 'd' : R(k); if (!rk.has(r)) rk.set(r, []); rk.get(r).push(k); }
     const reka = `<div class="karty male">${[...rk.values()].map(g => `<div class="kolor uklad">${g.map(k => U.gram ? U.kz(k) : `<span class="karta">${karta(k)}</span>`).join('')}</div>`).join('')}</div>`;
-    const log = s.tura === ja ? s.log : s.ost, otw = kl(s) && !otwarta(s, d);
+    const otw = kl(s) && !otwarta(s, d);
     return { info: [kl(s) ? (otw ? `pierwsze wyłożenie: <b>${prog(s.wynik[d])}</b>` : `kanasty <b>${kanasty(s, d)}</b>`) : `kanasty <b>${kanasty(s, d)}</b>`, `talia ${s.stos.length}`], gracze: gr,
-      srodek: zrodlo + stoly + (log.length ? `<div class="opis">${log.join(', ')}</div>` : ''), reka,
+      srodek: zrodlo + stoly, reka,
       pytanie: !U.gram ? '' : s.faza === 'bierz' ? (kl(s) ? 'Ciągnij z talii albo bierz stertę.' : 'Weź jedną kartę z rynku.') : s.faza === 'odrzuc' ? 'Odrzuć kartę (zaznacz ją i potwierdź).' : otw ? `Zaznacz układy warte razem co najmniej ${prog(s.wynik[d])} i potwierdź, albo zaznacz jedną kartę i odrzuć.` : 'Zaznacz karty układu i potwierdź; jedna karta, której nie da się dołożyć, idzie do odrzuconych.' };
   },
   wyjasnij: s => s && !kl(s) ? ['Układ to 3+ karty tej samej rangi; siedem to KANASTA (✓). W parach układy są wspólne.', 'Tura: weź jedną kartę z odkrytych, wykładaj i dokładaj, odrzuć jedną (przepada).', 'Zamknąć (zostać bez kart) wolno tylko z kanastą. Wynik rozdania: kanasta 1, zamknięcie +1, reszta nic. Trzy rozdania.']

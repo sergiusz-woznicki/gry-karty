@@ -26,8 +26,9 @@ const G = {
     return L;
   },
   graj(s, x) {
+    s.zam = null;
     const p = s.tura, h = s.rece[p], wez = k => h.splice(h.indexOf(k), 1), N = p ? 'Bot' : 'Ty';
-    if (s.faza === 'oddaj') { wez(x.d); s.oddane[p] = x.d; if (p === 0) { s.tura = 1; return; } s.rece[0].push(s.oddane[1]); s.rece[1].push(s.oddane[0]); s.zn[0].push(s.oddane[0]); s.zn[1].push(s.oddane[1]); s.tura = s.odkrywa; odkryj(s); return; }
+    if (s.faza === 'oddaj') { wez(x.d); s.oddane[p] = x.d; if (p === 0) { s.tura = 1; return; } s.rece[0].push(s.oddane[1]); s.rece[1].push(s.oddane[0]); s.zn[0].push(s.oddane[0]); s.zn[1].push(s.oddane[1]); s.zam = s.oddane.slice(); s.tura = s.odkrywa; odkryj(s); return; }
     if (s.faza === 'odrzuc') { wez(x.d); s.srodek = x.d; s.zStosu = false; s.ost = `${N}: odrzuca ${karta(x.d)}`; s.zn[1 - p] = s.zn[1 - p].filter(k => k !== x.d); s.oferta = [1 - p]; s.odkrywa = 1 - p; s.tura = 1 - p; s.faza = 'oferta'; s.pauza++; return; }
     if (x === 'pas') { s.oferta.shift(); if (!s.oferta.length) return martwa(s); s.tura = s.oferta[0]; return; }
     if (x === 'wcisnij') { s.ost = `${N}: wciska ${karta(s.srodek)}`; s.tura = 1 - p; s.faza = 'wcisniety'; return; }
@@ -50,11 +51,13 @@ const G = {
     return L.includes('wcisnij') && l() < .3 ? 'wcisnij' : 'pas';
   },
   tokeny: (s, x) => typeof x === 'string' ? null : x.d !== undefined ? ['k' + x.d] : x.m ? ['srodek', ...x.m.map(k => 'k' + k)] : ['srodek', 'u' + x.u],
+  opis: (s, x) => s.faza === 'oddaj' ? '' : x === 'pas' ? `pas na ${karta(s.srodek)}` : x === 'wcisnij' ? `wciśnięta ${karta(s.srodek)}` : x.d !== undefined ? `odrzucona ${karta(x.d)}` : x.m ? `wyłożone ${[...x.m, s.srodek].map(karta).join(' ')}` : `dołożona ${karta(s.srodek)}`, jawny: s => s.faza !== 'oddaj',
+  zdarzenia: s => s.zam ? [`wymiana: od ciebie ${karta(s.zam[0])}, od bota ${karta(s.zam[1])}`] : [],
   etykieta: (s, x) => x === 'pas' ? 'Nie biorę' : x === 'wcisnij' ? `Wciśnij ${karta(s.srodek)} botowi` : x.d !== undefined ? (s.faza === 'oddaj' ? `Oddaj ${karta(x.d)}` : `Odrzuć ${karta(x.d)}`) : x.m ? `Wyłóż ${[...x.m, s.srodek].map(karta).join(' ')}` : `Dołóż ${karta(s.srodek)}`,
   potwierdz: (s, x) => G.etykieta(s, x), bezDziennika: true, etap: s => s.faza,
   widok(s, ja, U) {
     const moj = U.gram, op = 1 - ja, uk = (p) => s.stol[p].length ? s.stol[p].map((u, j) => `<div class="kolor uklad">${u.map(k => `<span class="karta mala">${karta(k)}</span>`).join('')}${moj && p === ja && s.srodek !== null ? U.cel('u' + j, '+', 'mala') : ''}</div>`).join('') : '<span class="opis">nic</span>';
-    const sr = `<div class="karty">${s.srodek !== null ? (moj && s.faza === 'oferta' ? U.cel('srodek', karta(s.srodek), 'karta') : `<span class="duza">${karta(s.srodek)}</span>`) : ''}<span class="opis">stos ${s.stos.length}${s.ost ? ' · ' + s.ost : ''}</span></div>`;
+    const sr = `<div class="karty">${s.srodek !== null ? (moj && s.faza === 'oferta' ? U.cel('srodek', karta(s.srodek), 'karta') : `<span class="duza">${karta(s.srodek)}</span>`) : ''}<span class="opis">stos ${s.stos.length}</span></div>`;
     const znane = s.zn[ja].filter(k => s.rece[op].includes(k));
     return { info: [`wyłożone <b>${wylozone(s, ja)}</b> z ${CEL}`, `bot ${wylozone(s, op)}`], gracze: { [op]: { info: `${s.rece[op].length} kart${znane.length ? ' · ma ' + znane.map(karta).join(' ') : ''}`, karty: `<div class="karty">${uk(op)}</div>${s.koniec ? U.tekst(s.rece[op]) : ''}` } },
       srodek: sr, reka: `<div class="opis">twoje układy</div><div class="karty">${uk(ja)}</div>${s.koniec ? U.tekst(s.rece[ja]) : U.reka(s.rece[ja])}`,

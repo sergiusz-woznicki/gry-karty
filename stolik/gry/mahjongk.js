@@ -71,6 +71,7 @@ const G = {
   ocena(s) { return Array.from({ length: s.n }, (_, p) => p === s.wygral ? 1 : 0); },
   szybki: (s, L) => rada(s) ?? L[0],
   tokeny: (s, x) => typeof x === 'string' ? null : x.d !== undefined ? ['k' + x.d] : ['srodek', ...x.sek.map(k => 'k' + k)],
+  opis(s, x) { const q = s.porwanie, od = q ? `${karta(q.k)} (od: ${G.nazwy({ n: s.n, o: s.o })[q.od]})` : ''; return x === 'nie' ? '' : x === 'wygrana' ? `<b>wygrana</b>${q ? ` na ${od}` : ''}` : x === 'trojka' ? `porwana ${od} do trójki` : x === 'odkryj' ? `odkryta ${karta(s.stos[0])}` : x.d !== undefined ? `odrzucona ${karta(x.d)}` : `porwana ${od} do ${x.sek.map(karta).join(' ')}`; }, jawny: (s, x) => x !== 'nie',
   etykieta: (s, x) => x === 'nie' ? 'Nie porywam' : x === 'wygrana' ? 'Wygrana!' : x === 'trojka' ? `Porwij do trójki` : x === 'odkryj' ? 'Odkryj' : x.d !== undefined ? `Odrzuć ${karta(x.d)}` : `Porwij do sekwensu ${[...x.sek, s.porwanie.k].map(karta).join(' ')}`,
   potwierdz: (s, x) => G.etykieta(s, x), bezDziennika: true, etap: s => s.faza, jednostka: 'wygrane',
   widok(s, ja, U) {
@@ -78,7 +79,7 @@ const G = {
     const gr = {}; for (let p = 0; p < s.n; p++) if (p !== ja) gr[p] = { info: `${wiatr(s, p) ? 'wiatr' : s.rece[p].length + ' kart'}`, karty: `<div class="opis">${wyl(p)}</div><div class="opis">odrzucone: ${odr(p) || '—'}</div>${s.koniec && !wiatr(s, p) ? U.tekst(s.rece[p]) : ''}` };
     const h = s.rece[ja].slice().sort((a, b) => typ(a) - typ(b) || a - b), k = s.porwanie && s.porwanie.k;
     return { info: [`do wygranej <b>${Math.max(0, dl(s, ja) + (s.rece[ja].length % 3 === 2 ? 0 : 0))}</b>`, `talia ${s.stos.length}`], gracze: gr,
-      srodek: `${k !== null && k !== undefined ? `<div class="karty">${U.gram ? U.cel('srodek', karta(k), 'karta') : `<span class="duza">${karta(k)}</span>`}</div>` : ''}<div class="opis">${s.log.join(' · ')}</div>`,
+      srodek: `${k !== null && k !== undefined ? `<div class="karty">${U.gram ? U.cel('srodek', karta(k), 'karta') : `<span class="duza">${karta(k)}</span>`}</div>` : ''}`,
       reka: `<div class="opis">${wyl(ja)}${s.odrz[ja].length ? ' · odrzucone: ' + odr(ja) : ''}</div>${s.koniec ? U.tekst(h) : `<div class="karty">${h.map(x => U.kz(x)).join('')}</div>`}`,
       pytanie: !U.gram ? '' : s.faza === 'porwanie' ? `${N[s.porwanie.od]} odrzuca ${karta(k)}. Porwać?` : s.faza === 'odrzuc' ? 'Odrzuć kartę.' : 'Odrzuć kartę (kliknij).' };
   },

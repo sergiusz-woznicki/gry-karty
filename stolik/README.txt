@@ -23,5 +23,7 @@ Pomoc: przycisk „?” w nagłówku: G.wyjasnij(s) (co znaczy to, co na ekranie
 Ruchy botów: dziennik pod stołem (każdy ruch bota, „lewę bierze”), postój z Dalej / Cofnij, gdy s.pauza wzrosła (koniec lewy, koniec tury bota), także przed twoim ruchem. Menu: Wznów, Nowa gra (z potwierdzeniem), Przebieg rozdania, Zapis gry, Wyniki, Zasady; po wejściu w trwającą grę otwiera się Menu.
 Diagnoza: node test/diagnoza.mjs [id...]   czy każdy legalny ruch da się wyklikać, i jak często rodzaje ruchów są dostępne i wybierane w partiach szybkich botów (rodzaj z kodu nigdy niedostępny = reguła martwa, jak kupno w dawnym Pograniczu)
 ZASADA NACZELNA EKRANU (wszystkie gry): informacja o ruchu bota i o stanie gry ma być pojedyncza i wyczerpująca: w jednym miejscu, raz, ze wszystkim, co się stało (co zagrał, kupił, zabrał, ile to dało). Ruch bota opisuje dziennik pod stołem; nie powtarzać go w środku ani przy graczu.
+Twardo: o każdym ruchu nie-gracza gracz ma wiedzieć tyle, co przy prawdziwym stole (kto, czym, w co, z jakim skutkiem; o zakrytej karcie tylko to, że padła). Pilnuje tego test/audyt.mjs w npm test: gra, która coś ukrywa albo powtarza, nie przechodzi.
+Sprawdzanie ręczne: node test/audyt.mjs [id...] (podejrzane miejsca: ruch bez wpisu, zakryty, powtórzony na ekranie), node test/dziennik.mjs id (partia jako tekst).
 Nowa gra: plik w gry/, wpis w spis.js, test/gra-<id>.mjs z przykładami z zasad.
 Publikacja: push do main buduje i testuje wszystko (.github/workflows/stolik.yml).

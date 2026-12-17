@@ -57,6 +57,8 @@ const G = {
   },
   horyzont: 60, testM: 12, miesza: () => true,
   tokeny: (s, x) => x.k !== undefined ? ['k' + x.k, 'g' + x.i] : ['g' + x.z, 'g' + (x.na ?? x.atak)],
+  opis(s, x) { const f = i => 'ABCD'[i & 3] + ((i >> 2) + 1); if (x === 'pas') return 'pas'; if (x.k !== undefined) return `zakryte posiłki na ${f(x.i)}`; if (x.na !== undefined) return `ruch ${f(x.z)} → ${f(x.na)}`;
+     const a = s.pole[x.z].k, b = s.pole[x.atak].k, w = starcie(a, b); return `atak ${f(x.z)} → ${f(x.atak)}: ${karta(a)} na ${karta(b)}, ${w ? `ginie ${karta(w > 0 ? b : a)}` : 'giną oba'}`; }, jawny: (s, x) => x.atak !== undefined,
   etykieta: (s, x) => x === 'pas' ? 'Pas' : x.k !== undefined ? `Posiłki: ${karta(x.k)}` : x.na !== undefined ? 'Ruch' : 'Atak',
   potwierdz: (s, x) => G.etykieta(s, x), bezDziennika: true, etap: faza, jednostka: 'przewaga', bezPunktow: true,
   widok(s, ja, U) {
@@ -67,7 +69,7 @@ const G = {
     const reka = `<div class="karty male">${s.rece[ja].map(k => gram ? U.kz(k) : `<span class="karta">${karta(k)}</span>`).join('')}</div>`;
     const zb = p => s.zbite.filter(k => (k >> 4) === KOL[p]).map(karta).join(' ') || '—';
     return { info: [`cele <b>${cele(s, ja)}</b> : ${cele(s, b)}`, `tura ${s.tur + 1}`], gracze: { [b]: { info: `${ile_(s.rece[b].length, 'karta', 'karty', 'kart')} na ręce` } },
-      srodek: `${siatka}<div class="opis">straty: ty ${zb(ja)} · bot ${zb(b)}</div>${s.ost && s.ost.p !== ja ? `<div class="opis">Bot: ${s.ost.t}</div>` : ''}`, reka,
+      srodek: `${siatka}<div class="opis">straty: ty ${zb(ja)} · bot ${zb(b)}</div>`, reka,
       pytanie: !gram ? '' : faza(s) === 'start' ? `Wystaw oddział ${s.wystawione[ja] + 1} z ${START}: karta i pole w swoim rzędzie.` : 'Posiłki (karta i puste pole u siebie) albo ruch i atak (swój oddział i pole obok).' };
   },
   wyjasnij: () => ['◎ to cele: wygrywa, kto na początku swojej tury stoi na trzech z czterech. ? to zakryty oddział przeciwnika.', 'Tura to jedna rzecz: posiłki, ruch o jedno pole (nie po skosie) albo atak na sąsiada.', 'Starcie: oba odkryte, wyższy zostaje, niższy wypada, równe wypadają oba. As jest najniższy, ale bije J, Q i K.', 'Przeciwnik ma te same 13 rang: ty nie wiesz tylko, gdzie która stoi.'],

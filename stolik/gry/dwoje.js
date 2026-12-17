@@ -103,7 +103,7 @@ const G = {
     let sr = '';
     if (s.faza === 'wybor') sr = `<div class="wynik">Talia: ${s.talon.length}. ${s.tura === ja ? `Wierzch: <b>${karta(s.talon[0])}</b>. Weź go (następną odrzucisz) albo odrzuć (następną weźmiesz w ciemno).` : 'Bot wybiera.'}</div>`;
     else if (s.faza === 'dobieranie') sr = `<div class="wynik">Do wzięcia: <b>${karta(s.talon[0])}</b> (talon ${s.talon.length}). Lewy się nie liczą, wolno nie dokładać do koloru.</div>` + srodekLewy(s, U, 2, ja);
-    else if (s.faza === 'licytacja' || s.faza === 'partner' || s.pasy) sr = `<div class="wynik">${s.lic.odz.length ? s.lic.odz.map(x => `${N[x.p]}: ${odz(x.o)}`).join(' · ') : 'Licytacja: liczba lew 7-13 i miano.'}${s.faza === 'partner' ? `<br>Kontrakt <b>${odz(s.lic.ost.o)}</b>: rozgrywający wybiera partnera.` : ''}</div>`;
+    else if (s.faza === 'licytacja' || s.faza === 'partner' || s.pasy) sr = `<div class="wynik">Licytacja: liczba lew 7-13 i miano.${s.faza === 'partner' ? `<br>Kontrakt <b>${odz(s.lic.ost.o)}</b>: rozgrywający wybiera partnera.` : ''}</div>`;
     else sr = srodekLewy(s, U, s.n, ja);
     const kontrakt = s.K && s.faza !== 'licytacja' ? `<b>${odz(s.K + 'CDHSN'[s.atu])}</b> ${s.rozgrywa === ja ? 'ty' : 'bot'}` : '';
     const pyt = s.koniec ? '' : !U.gram ? '' : s.faza === 'wybor' ? 'Bierzesz czy odrzucasz?' : s.faza === 'dobieranie' ? 'Zagraj dowolną kartę: wygrany bierze odkryty wierzch, przegrany następną.' : s.faza === 'licytacja' ? 'Licytuj: ile lew weźmiesz (7-13) i w jakim mianie.' : s.faza === 'partner' ? 'Wybierz dziadka za partnera: jawnego czy zakrytego.' : s.tura === ja ? 'Twoja karta.' : `Grasz z ręki ${N[s.tura]}.`;

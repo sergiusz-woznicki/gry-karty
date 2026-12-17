@@ -1,5 +1,5 @@
 // Skitgubbe: faza 1 lewami dwukartowymi zbierasz rękę, faza 2 się jej pozbywasz (bijesz ostatnią kartę albo ją bierzesz). Zasady: gry/wybrane/mix-skitgubbe.txt (wg pagat.com).
-import { S, R, talia, usun, bez, ZNAK, ranga, kolor, ile_ } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
+import { S, R, karta, talia, usun, bez, ZNAK, ranga, kolor, ile_ } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 const nazwa = k => ranga(R(k)) + ZNAK[S(k)], kart = n => ile_(n, 'karta', 'karty', 'kart');
 const maKarty = (s, p) => s.faza === 1 ? s.rece[p].length > 0 : s.rece[p].length > 0;
 const nast = (s, p, f = q => maKarty(s, q)) => { for (let i = 1; i <= s.n; i++) { const q = (p + i) % s.n; if (f(q)) return q; } return -1; };
@@ -21,7 +21,7 @@ function graj1(s, p, k, zTalonu) {
   koniecLewy1(s, R(a) > R(b) ? s.wych : s.odp);
 }
 function koniecLewy1(s, w) {
-  s.kupki[w].push(...s.lewa.map(x => x.k)); s.ostLewa = { w, lewa: s.lewa }; s.lewa = []; s.remis = false; s.pauza++;
+  s.kupki[w].push(...s.lewa.map(x => x.k)); s.ostLewa = { w, lewa: s.lewa }; s.ost.w = w; s.lewa = []; s.remis = false; s.pauza++;
   const zKartami = [...Array(s.n).keys()].filter(q => maKarty(s, q)); if (!s.talon.length && zKartami.length < 2) return doFazy2(s);
   s.wych = maKarty(s, w) ? w : nast(s, w); s.odp = nast(s, s.wych); s.tura = s.wych;
 }
@@ -60,14 +60,16 @@ const G = {
   },
   jawna: true, // faza 2 prawie cała jawna (karty z lew wszyscy widzieli), więc losowanie mało zmienia
   tokeny: () => null, etap: s => 'faza' + s.faza, bezDziennika: true, jednostka: 'punkty', testM: 40, bezPunktow: true,
+  opis: (s, r) => r === 'talon' ? `wierzch talonu ${karta(s.talon.at(-1))}` : r === 'bierz' ? `na rękę ${karta(s.stos.at(-1).k)}` : karta(r), jawny: () => true,
+  zdarzenia: (s, r, przed) => s.ost && s.ost !== przed && s.ost.w !== undefined ? [`lewę bierze ${G.nazwy(s)[s.ost.w]}`, ...(s.faza === 2 ? [`<b>faza 2</b>, wychodzi ${G.nazwy(s)[s.tura]}`] : [])] : [],
   etykieta: (s, r) => r === 'talon' ? 'Zagraj wierzch talonu' : r === 'bierz' ? 'Biorę kartę' : nazwa(r),
   wyjasnij: s => ['Faza 1: lewa we dwoje (wychodzący i następny po lewej); wyższa ranga bierze obie karty na swoją kupkę (to jego ręka na fazę 2). Kolory bez znaczenia. Remis: karty zostają, ten sam znowu wychodzi; zwycięzca bierze wszystko. Zamiast karty z ręki wolno zagrać wierzch talonu.', 'Ostatnia karta talonu wyznacza atu.', 'Faza 2: wychodzi ten, kto ma kartę atu. Kolejny bije ostatnią kartę (wyższa w kolorze albo atu) albo ją bierze; wtedy następny bije kartę pod spodem. Gdy lewa ma tyle kart, ilu graczy ją zaczęło, odpada; wychodzi ostatni zagrywający.', 'Bez kart: wypadasz (dobrze). Ostatni z kartami przegrywa.'],
   widok(s, ja, U, m) {
     const N = G.nazwy(m || s), ka = k => `<span class="k${S(k)}">${nazwa(k)}</span>`, kto = p => p === ja ? 'Ty' : N[p];
     const g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: s.faza === 1 ? `ręka ${s.rece[p].length} · kupka ${s.kupki[p].length}${p === s.atuP ? ` · ma ${ka(s.atuK)}` : ''}` : s.rece[p].length ? kart(s.rece[p].length) : 'wyszedł' };
     g[ja] = { info: s.faza === 1 ? `kupka ${s.kupki[ja].length}: ${s.kupki[ja].slice().sort((a, b) => R(a) - R(b)).map(ka).join(' ')}` : '' };
-    const sr = s.faza === 1 ? `${s.lewa.length ? `<div class="wynik">${s.lewa.map(x => `${kto(x.p)} ${ka(x.k)}`).join(', ')}${s.remis ? ' · remis, gra dalej' : ''}</div>` : s.ostLewa ? `<div class="opis">lewę wziął ${kto(s.ostLewa.w)}: ${s.ostLewa.lewa.map(x => ka(x.k)).join(' ')}</div>` : ''}<div class="opis">talon ${s.talon.length}${s.talon.length ? '' : ''}</div>`
-      : `<div class="wynik">${s.stos.length ? `<span class="duza">${ka(s.stos.at(-1).k)}</span> <small>(${kto(s.stos.at(-1).p)}; pod spodem ${s.stos.slice(0, -1).map(x => ka(x.k)).join(' ') || '—'})</small>` : 'nowa lewa'}</div>${s.ost && s.ost.bierze !== undefined ? `<div class="opis">${kto(s.ost.p)} bierze ${ka(s.ost.bierze)}</div>` : ''}`;
+    const sr = s.faza === 1 ? `${s.lewa.length ? `<div class="wynik">${s.lewa.map(x => `${kto(x.p)} ${ka(x.k)}`).join(', ')}${s.remis ? ' · remis, gra dalej' : ''}</div>` : s.ostLewa ? `<div class="wynik">${s.ostLewa.lewa.map(x => `${kto(x.p)} ${ka(x.k)}`).join(', ')}</div>` : ''}<div class="opis">talon ${s.talon.length}${s.talon.length ? '' : ''}</div>`
+      : `<div class="wynik">${s.stos.length ? `<span class="duza">${ka(s.stos.at(-1).k)}</span> <small>(${kto(s.stos.at(-1).p)}; pod spodem ${s.stos.slice(0, -1).map(x => ka(x.k)).join(' ') || '—'})</small>` : 'nowa lewa'}</div>`;
     const L = s.tura === ja && !s.koniec ? G.ruchy(s) : [], reka = `<div class="karty">${s.rece[ja].slice().sort((a, b) => (S(a) === s.atu) - (S(b) === s.atu) || S(a) - S(b) || R(a) - R(b)).map(k => U.cel('k' + k, nazwa(k), `karta k${S(k)}`)).join('')}</div>`;
     const pyt = s.koniec || s.tura !== ja ? '' : s.faza === 1 ? (p0 => p0 ? 'Wychodzisz: zagraj kartę (albo wierzch talonu).' : 'Odpowiadasz: wyższa ranga bierze lewę.')(s.wych === ja && !(s.lewa.length % 2)) : s.stos.length ? 'Pobij ostatnią kartę albo ją weź.' : 'Wychodzisz: dowolna karta.';
     return { info: [s.atu >= 0 ? `atu ${kolor(s.atu)}` : 'atu: ostatnia karta talonu', `faza ${s.faza}`], gracze: g, srodek: sr, reka, pytanie: pyt };

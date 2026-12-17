@@ -1,5 +1,5 @@
 // Patroni: siedmiu patronów (rangi 2-8), cztery akcje na rundę: schowaj, odrzuć, dar, spór. Zasady: gry/wybrane/inne-patroni.txt (na podst. Hanamikoji), symulator sim/patroni.js.
-import { S, R, K, usun, ZNAK } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
+import { S, R, K, karta, usun, ZNAK } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 const ILE = { 2: 2, 3: 2, 4: 3, 5: 3, 6: 3, 7: 4, 8: 4 }, PAT = [2, 3, 4, 5, 6, 7, 8], AKCJE = { S: 'Schowaj', O: 'Odrzuć', D: 'Dar', P: 'Spór' }, ILEK = { S: 1, O: 2, D: 3, P: 4 };
 const TALIA = PAT.flatMap(r => Array.from({ length: ILE[r] }, (_, s) => K(s, r))), nazwa = k => R(k) + ZNAK[S(k)];
 const PARY = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
@@ -39,20 +39,21 @@ const G = {
   },
   kandydaci(s, L) { if (s.faza !== 'gra') return L; const w = new Set(); return L.filter(r => { const k = r.a + r.k.map(R).sort().join(''); if (w.has(k)) return false; w.add(k); return true; }); },
   tokeny: (s, r) => typeof r === 'object' ? ['a' + r.a, ...r.k.map(k => 'k' + k)] : null, etap: s => s.faza, bezDziennika: true, jednostka: 'patroni', testM: 60, bezPunktow: true,
+  opis(s, r) { const P = s.pokaz, t = x => x.map(karta).join(' '); if (r[0] === 'p') return `podział ${PARY[+r[1]].map(x => t(x.map(i => P.k[i]))).join(' | ')}`; if (r[0] === 'w') { const w = P.a === 'D' ? [P.k[+r[1]]] : P.pary[+r[1]]; return `bierze ${t(w)}, reszta (${t(P.k.filter(k => !w.includes(k)))}) dla: ${P.p ? 'Bot' : 'Ty'}`; }
+    return `${AKCJE[r.a].toLowerCase()}: ${(r.a === 'S' || r.a === 'O') && s.tura ? `zakryte karty, ${r.k.length}` : t(r.k)}`; },
   etykieta(s, r) { const P = s.pokaz; if (r[0] === 'p') return PARY[+r[1]].map(x => x.map(i => nazwa(P.k[i])).join(' ')).join('  |  '); if (r[0] === 'w') return `Biorę ${(P.a === 'D' ? [P.k[+r[1]]] : P.pary[+r[1]]).map(nazwa).join(' ')}`; return `${AKCJE[r.a]}: ${r.k.map(nazwa).join(' ')}`; },
   potwierdz: (s, r) => `${AKCJE[r.a]}: ${r.k.map(nazwa).join(' ')}`,
   wyjasnij: () => ['Patron (ranga 2-8) przechodzi na stronę tego, kto ma przy nim więcej jego kart z tej rundy. Remis: zostaje, gdzie był. Wygrywa, kto ma czterech.', 'Na turę: dobierasz kartę i robisz jedną z czterech akcji, każdą raz na rundę.', 'Schowaj: 1 karta zakryta, liczy się na koniec rundy. Odrzuć: 2 karty poza grę. Dar: pokazujesz 3, przeciwnik bierze 1, dwie twoje. Spór: pokazujesz 4 w dwóch parach (ty dzielisz), przeciwnik bierze parę.', 'Klikanie: akcja (przycisk przy ręce), potem karty. Przy sporze po kartach wybierasz podział.', 'Kolumna patrona: kreski u góry to liczba jego kart w grze; liczba nad rangą to karty bota, pod rangą twoje (+ schowane), ◆ patron po tej stronie.'],
   widok(s, ja, U) {
     const q = 1 - ja, ka = k => `<span class="k${S(k)}">${nazwa(k)}</span>`, a = strony(s, ja, false), b = strony(s, q, false), moje = strony(s, ja, true);
     const kol = PAT.map((r, i) => `<div class="pat"><small>${'▮'.repeat(ILE[r])}</small><b>${s.pat[i] === q ? '◆' : ''}</b><span>${b[r] || ''}</span><b class="ranga">${r}</b><span>${a[r] || ''}${moje[r] > a[r] ? `<small>+${moje[r] - a[r]}</small>` : ''}</span><b>${s.pat[i] === ja ? '◆' : ''}</b></div>`).join('');
-    const P = s.pokaz, ost = s.ost, kto = p => p === ja ? 'Ty' : 'Bot';
-    const opisO = !ost ? '' : ost.wzial ? `${kto(ost.p)}: ${AKCJE[ost.a].toLowerCase()} ${ost.k.map(ka).join(' ')}; ${kto(1 - ost.p)} bierze ${ost.wzial.map(ka).join(' ')}` : `${kto(ost.p)}: ${AKCJE[ost.a].toLowerCase()}`;
-    const pok = P ? `<div class="wynik">${kto(P.p)}: ${AKCJE[P.a].toLowerCase()} <b>${P.pary ? P.pary.map(x => x.map(ka).join(' ')).join(' | ') : P.k.map(ka).join(' ')}</b></div>` : '';
+    const P = s.pokaz;
+    const pok = P ? `<div class="wynik"><b>${P.pary ? P.pary.map(x => x.map(ka).join(' ')).join(' | ') : P.k.map(ka).join(' ')}</b></div>` : '';
     const g = { [q]: { info: `ręka ${s.reka[q].length} · akcje: ${'SODP'.split('').filter(x => !s.uzyte[q].includes(x)).map(x => AKCJE[x].toLowerCase()).join(', ') || 'brak'}${s.koniec ? `<br>schował ${s.schowane[q].map(ka).join(' ')}` : ''}` }, [ja]: { info: `patroni ${ilu(s.pat, ja)}, bot ${ilu(s.pat, q)}${s.schowane[ja].length ? ` · schowane ${s.schowane[ja].map(ka).join(' ')}` : ''}${s.odrzucone[ja].length ? ` · odrzucone ${s.odrzucone[ja].map(ka).join(' ')}` : ''}` } };
     const gram = U.gram && s.faza === 'gra', akcje = gram ? '<div class="rzad">' + 'SODP'.split('').filter(x => !s.uzyte[ja].includes(x)).map(x => U.cel('a' + x, AKCJE[x])).join('') + '</div>' : '';
     const reka = s.koniec ? '' : `${akcje}<div class="karty">${s.reka[ja].slice().sort((x, y) => R(x) - R(y) || S(x) - S(y)).map(k => U.cel('k' + k, nazwa(k), `karta k${S(k)}`)).join('')}</div>`;
     const pyt = s.koniec || s.tura !== ja ? '' : s.faza === 'gra' ? 'Wybierz akcję i karty.' : s.faza === 'podzial' ? 'Podziel cztery karty na dwie pary.' : `Bot ${P.a === 'D' ? 'daje do wyboru trzy karty' : 'dzieli na pary'}: co bierzesz?`;
-    return { info: [`runda: tura ${Math.min(8, s.ruch + 1)}/8`], gracze: g, srodek: `<div class="patroni">${kol}</div>${pok}<div class="opis">${opisO}</div>`, reka, pytanie: pyt };
+    return { info: [`runda: tura ${Math.min(8, s.ruch + 1)}/8`], gracze: g, srodek: `<div class="patroni">${kol}</div>${pok}`, reka, pytanie: pyt };
   },
 };
 export default G;
