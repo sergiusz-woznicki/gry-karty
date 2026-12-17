@@ -24,10 +24,10 @@ Zasady są, kolejność do ustalenia:
  - na lewy, 4 os: wist (Pijanowski s. 240, pagat), boston (Foster), euchre (pagat, Foster), wint (pagat, Foster)
 
 DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
- - Pijanowski, Przewodnik gier, s. 353-356: reszta kwadratu i kwadrat dla 2 os (w skanie po s. 352 jest od razu 361)
- - "Księga karciarzy": tarok XXI
- - "Gry karciane, encyklopedia": grand, od 7 wzwyż (może to Seven Up?)
- - Jackowska, "Gry w karty dla każdego": na początek spis treści
+ [v] Pijanowski, Przewodnik gier, s. 353-356: reszta kwadratu i kwadrat dla 2 os (w skanie po s. 352 jest od razu 361)
+ [v] "Księga karciarzy": tarok XXI
+ [ ] "Gry karciane, encyklopedia": grand, od 7 wzwyż (może to Seven Up?)
+ [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści
 
 MUMINKI I ALL IN W STOLIKU, dokończenie (przerwane 2026-12-15, limit tygodniowy)
 Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
