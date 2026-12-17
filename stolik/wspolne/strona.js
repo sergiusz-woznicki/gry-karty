@@ -24,7 +24,7 @@ const KLUCZE = { grupa: ['grupa', 1, x => x.h], ocena: ['ocena', -1, x => x.ocen
 const DOMYSLNE = [['grupa', 1], ['ocena', -1], ['miod', -1]]; let P = DOMYSLNE; try { const x = JSON.parse(localStorage.getItem('stolik-sort' + KOL)); if (Array.isArray(x) && x.length === 3 && x.every(y => Array.isArray(y) && (!y[0] || Object.hasOwn(KLUCZE, y[0])) && Math.abs(y[1]) === 1)) P = x; } catch { /* brak */ }
 function uloz() {
   const O = wczytajOceny(), S = P.filter(x => x[0]); if (!S.length) S.push(DOMYSLNE[0]); for (const x of KAFLE) x.ocena = O[idGry(x.a)] || 2.5;
-  const brak = S[0][0] === 'grupa' ? -1 : 1, por = (x, y) => { for (const [k, d] of S) { const a = x[k], b = y[k]; if (a === b) continue; if (a === null || b === null) return a === null ? brak : -brak; return (a - b) * d; } return 0; }; // bez miar (Brydż): w swojej grupie pierwszy, poza tym na końcu
+  const brak = S[0][0] === 'grupa' ? -1 : 1, por = (x, y) => { for (const [k, d] of S) { const a = x[k], b = y[k]; if (a === b) continue; if (k === 'miod' && (a === null || b === null)) return a === null ? d : -d; if (a === null || b === null) return a === null ? brak : -brak; return (a - b) * d; } return 0; }; // bez miar (Brydż): w swojej grupie pierwszy, po miodzie liczony jako najwyższy, poza tym na końcu
   const [k] = S[0], main = document.querySelector('main'), stare = [...main.querySelectorAll('section')]; let s = null, ost; if (!KAFLE.length) return;
   for (const x of KAFLE.slice().sort(por)) { if (!s || x[k] !== ost) { s = document.createElement('section'); s.innerHTML = `<h2>${x[k] === null ? 'Bez miar' : KLUCZE[k][2](x)}</h2>`; main.append(s); ost = x[k]; } s.append(x.a); }
   for (const x of stare) x.remove();

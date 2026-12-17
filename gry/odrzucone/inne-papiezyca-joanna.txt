@@ -1,0 +1,44 @@
+PAPIEŻYCA JOANNA (Pope Joan)
+3-8 os, 51 kart (bez ósemki karo), żetony, ok. 5 min na rozdanie. Wykładacie ciągi w kolorze i zgarniacie pule za honory. Angielska klasyka, najstarszy druk zasad: Hoyle 1814.
+Wg D. Parletta (parlettgames.uk/histocs/popejoan.html), Wikipedii i Foster's Complete Hoyle.
+
+W skrócie: kto zaczyna, kładzie najniższą kartę koloru, a każdy po kolei dokłada następną, gdy ją ma. Gdy następnej brak, zaczyna ten, kto położył ostatnią. Wygrywa, kto pierwszy pozbędzie się kart.
+
+
+Przygotowanie
+
+ * Wyjmij ósemkę karo. As jest najniższy, król najwyższy. Papież to dziewiątka karo.
+ * Osiem pul na kartce. Rozdający wkłada: papież 6, małżeństwo 2, intryga 2, as, król, dama, walet i gra po 1 (razem 15).
+ * Rozdaj wszystkie karty o jedną rękę więcej, niż jest graczy. Ta ręka jest martwa: nikt jej nie ogląda. U mnie: wszystkim po równo, reszta do martwej.
+ * Ostatnią kartę martwej ręki odkryj: jej kolor to atu. Jeśli to as, król, dama, walet albo papież, rozdający bierze tę pulę.
+
+Gra
+
+ * Zaczyna gracz po lewej rozdającego: najniższa karta, jaką ma w wybranym kolorze.
+ * Następną wyższą w tym kolorze kładzie ten, kto ją ma, i tak dalej.
+ * Stop: król, siódemka karo albo karta, po której następna leży w martwej ręce lub już wyszła. Kto położył stop, zaczyna od nowa, znów najniższą kartą dowolnego koloru.
+
+Pule
+
+ * As, król, dama, walet atu i papież: bierze ten, kto tę kartę zagrał.
+ * Małżeństwo (król i dama atu) oraz intryga (dama i walet atu): bierze ten, kto sam zagrał obie.
+ * Nieodebrane pule zostają na następne rozdanie.
+
+Koniec rozdania: gdy ktoś pozbędzie się kart. Bierze pulę gry i po żetonie za każdą kartę od każdego. Kto trzyma papieża, nie płaci.
+
+Partia: każdy rozdaje dwa razy. Wygrywa najwięcej żetonów.
+
+Inne tryby: solo, koop nie ma.
+
+
+Podpowiedzi
+
+ * Pamiętaj, po czym ciąg stanął: następna karta leży w martwej ręce, więc tam stop będzie zawsze.
+ * Zaczynaj kolorem, który zatrzyma się na tobie: zagrasz znowu.
+
+
+Dlaczego odrzucona (sim/joanna.mjs, 400 partii na wersję)
+
+ * Decyzja jest jedna: od którego koloru zacząć. Dokładanie idzie samo. Na gracza wypadają 2 wybory na rozdanie we czworo, 3-4 we troje, 1 w sześć osób, zwykle z trzech kolorów.
+ * Umiejętność jednak coś daje: bot pamiętający stopy wygrywa 44% partii na 4 osoby zamiast 25%.
+ * Pule to czysty traf w kartach: papieża ktoś zagrywa w co trzecim rozdaniu, małżeństwo w co trzynastym.

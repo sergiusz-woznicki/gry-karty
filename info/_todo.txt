@@ -2,12 +2,8 @@ DO SPRAWDZENIA (zasady, miary -> ewentualne dodanie do kolekcji i Stolika)
 Każda gra: plik zasad, symulacja i miary, na Stolik tylko to, co wypadnie dobrze. Rozpoznanie źródeł: 2026-12-16.
 Źródła: Pijanowski = skan w _ref/pijan+pasj (KARTY); Foster = Foster's Complete Hoyle, gutenberg.org/ebooks/53881; pagat = pagat.com.
 
-Kolejność (zasady są; poker równoległy i lampart zrobione 2026-12-16; delfy, eleusis i kwadrat dla 2 os 2026-12-17; konstrukcja 2026-12-17 tylko zasady i symulacja: miód +1, na Stolik nie weszła):
- 4a. kwadrat na 4 os (Pijanowski s. 329, 24 karty): niezbadany; wersja dla 2 os zrobiona
-Na końcu:
- 5. papieżyca joanna (= Pope Joan; Wikipedia, Foster, parlettgames.uk): 3-8 os, lekka, dużo losu
+Kolejność (zasady są; poker równoległy i lampart zrobione 2026-12-16; delfy, eleusis i kwadrat dla 2 os 2026-12-17; konstrukcja 2026-12-17 tylko zasady i symulacja: miód +1, na Stolik nie weszła; kwadrat na 4 os 2026-12-17 tylko jako wariant w zasadach; papieżyca joanna 2026-12-17 odrzucona, miód -2):
  6. cribbage: 5 i 6 kart, 3-4 os (pagat), 7 kart (Foster), licytowany (Pijanowski s. 236); dużo liczenia do 15 i 31
- 7. tarok XX (Paszkiewicza), potem Ilustrowany (Palatinus): 4 os, talia 42 k, osobny duży projekt; skan jest, streszczenie, ocena i plan: info/_tarok.txt
 
 Do szybkiego odsiania:
  - callabra (Pijanowski s. 361): to kasyno, już jest (mix-kasyno-scopa)
@@ -40,4 +36,5 @@ Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla pac
 
 DALEKA PRZYSZŁOŚĆ
 - Konstrukcja na Stoliku (zaparkowana 2026-12-17, miód +1): wersja krótka, 6 kart w górę, użyty król odpada. Zasady: gry/wybrane/inne-konstrukcja.txt, bot do wzięcia z sim/konstrukcja.mjs. Do rozwiązania: duża plansza na ekranie, partie zakleszczone blokadami (rzadkie).
+- Tarok XX (Paszkiewicza), potem Ilustrowany (Palatinus): 4 os, talia 42 k, osobny duży projekt; skan jest, streszczenie, ocena i plan: info/_tarok.txt
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.

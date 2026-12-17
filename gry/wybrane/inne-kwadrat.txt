@@ -30,7 +30,15 @@ Wariant
 
  * Jak u autora: za każdym razem nowe karty, do 16 punktów na plusie albo minusie.
 
-Inne tryby: solo, koop nie ma. Autor ma też wersję na 4 os (A-6, po 6 kart, kwadrat 6×6), tu niesprawdzoną.
+Wariant na 4 osoby (pierwotny, bardziej losowy)
+
+ * 24 karty (A-6), po 6 na rękę, kwadrat 6×6. Każdy gra sam, zaczyna gracz po lewej rozdającego. Dokładanie jak wyżej.
+ * Koniec: ktoś wyłożył wszystkie karty albo gracz na ruchu nie może nic dołożyć.
+ * Kto dołożył ostatnią kartę: +6, a z pustą ręką +12. Nie odejmuje swoich kart. Pozostali: minus oczka z ręki.
+ * Grajcie, aż ktoś przekroczy 36 na minusie.
+ * Nie wiesz, kto co ma, a zablokować możesz tylko następnego. Najważniejsze: pozbywać się wysokich kart. Próba na symulatorze: rozdanie trwa zwykle 17-18 kart, a szczęście znaczy dużo więcej niż we dwoje.
+
+Inne tryby: solo, koop nie ma.
 
 
 Podpowiedzi
