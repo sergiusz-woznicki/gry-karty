@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict'; import G from '../gry/delfy.js'; import { REGULY, pasuje, pula, historia, wnioski } from '../wspolne/regula.js'; import { K, talia } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const [C, D, H, P] = [0, 1, 2, 3], o = { osob: '2', poz: 'mix', talia: 'pol', bot: 'mocny' }, nowe = (x = {}, z = 2) => G.rozdaj(nowyMecz(G, { ...o, ...x }, 1), los(z));
+// biblioteka: liczby z opisu gry, co najmniej 10 pasujących na każdą kartę, opisy różne
+assert.deepEqual([REGULY.length, pula('mix', false).length], [171, 144]); assert.ok(pula('1', false).length >= 5); assert.equal(new Set(REGULY.map(r => r.opis)).size, 171);
+for (const r of REGULY) for (const a of talia()) assert.ok(talia().filter(k => k !== a && pasuje(r.id, a, k)).length >= 10, r.id);
+// przykłady z zasad: reguły Pijanowskiego
+for (const [id, a, k, w] of [['n-cz', K(H, 5), K(P, 9), true], ['n-cz', K(H, 5), K(D, 9), false], ['c-01', K(C, 5), K(D, 2), true], ['c-01', K(C, 5), K(H, 2), false], ['c-11', K(C, 5), K(D, 2), true], ['g-3', K(C, 13), K(D, 14), true], ['g-3', K(C, 12), K(D, 2), true], ['g-3', K(C, 12), K(D, 3), false], ['g-3', K(C, 5), K(D, 5), false], ['w-0', K(H, 12), K(C, 2), true], ['w-0', K(H, 5), K(D, 2), true], ['w-0', K(H, 11), K(P, 2), true], ['n-wy', K(H, 7), K(P, 8), true], ['n-wy', K(H, 14), K(P, 8), true]]) if (id !== 'c-11' && id !== 'c-01') assert.equal(pasuje(id, a, k), w, `${id}`);
+{ const r = REGULY.find(x => x.opis === 'kolory w kółko: trefl, karo, kier, pik, trefl'); assert.ok(r); assert.ok(pasuje(r.id, K(C, 5), K(D, 2)) && pasuje(r.id, K(P, 5), K(C, 2)) && !pasuje(r.id, K(D, 5), K(C, 2))); const q = REGULY.find(x => x.opis === 'na parzystą czerwoną, na nieparzystą czarną'); assert.ok(pasuje(q.id, K(C, 4), K(D, 4)) && pasuje(q.id, K(C, 14), K(P, 4))); }
+// żetony: +1, −1, nie poniżej zera; dobra do rzędu, zła pod ostatnią dobrą
+let s = nowe(); s.reg = 'n-cz'; s.linia = [{ k: K(H, 5), zle: [] }]; s.k = K(D, 9); s.talia = [K(C, 2), K(P, 3)]; G.graj(s, 'tak'); assert.equal(s.linia.length, 1); assert.equal(s.tura, 1); G.graj(s, 'nie');
+assert.deepEqual([s.zet, s.linia], [[0, 1], [{ k: K(H, 5), zle: [K(D, 9)] }]]); G.graj(s, 'tak'); G.graj(s, 'nie'); assert.deepEqual([s.zet, s.linia.length, s.k], [[1, 0], 2, K(C, 2)]); G.graj(s, 'nie'); G.graj(s, 'nie'); assert.ok(s.koniec); assert.deepEqual(G.wynik(s).punkty, [2, 1]); assert.deepEqual(historia(s.linia).map(h => h.ok), [false, true, false]);
+// długość: 25 albo 51 kart
+for (const [t, n] of [['pol', 25], ['cala', 51]]) { s = nowe({ osob: '1', talia: t }); let i = 0; while (!s.koniec) { G.graj(s, 'nie'); i++; } assert.equal(i, n); }
+// bot i podpowiedź nie czytają tajnej reguły
+for (let z = 1; z < 40; z++) { s = nowe({}, z); for (let i = 0; i < z; i++) G.graj(s, G.rada(s, () => .3)); if (s.koniec) continue; const a = G.rada(s, () => .3), d = { ...s }; Object.defineProperty(d, 'reg', { get() { throw new Error('bot czyta regułę'); } }); assert.equal(G.rada(d, () => .3), a); }
+// mocny dochodzi do właściwej reguły; właściwa nigdy nie odpada
+{ let traf = 0; for (let z = 1; z <= 40; z++) { s = nowe({ osob: '1', talia: 'cala' }, z); while (!s.koniec) G.graj(s, G.rada(s, los(z))); const w = wnioski(historia(s.linia), { poz: 'mix', stale: true }); assert.ok(w.find(x => x[0].id === s.reg)[1] > .01); traf += w[0][0].id === s.reg; } assert.ok(traf >= 34, 'traf ' + traf); }

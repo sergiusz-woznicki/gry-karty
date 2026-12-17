@@ -4,7 +4,7 @@ Ułożony wg rodzin (istota gry: dominująca mechanika, pochodzenie albo klimat)
 Skróty
  * os: ilu graczy. 32k: talia. Czas: szybka (do 15 min), średnia (15-40), długa.
  * K kompetytywnie, S solo, C koop. Gwiazdka (S*): tryb dopisany przeze mnie i sprawdzony symulatorem. Bez znaku: z oryginału albo z gry własnej. Tryby niesprawdzone usunięte.
- * Mechaniki: LEW lewy, LIC licytacja o kontrakt (przebijanie), ZAP zapowiedź, ile lew wezmę, CEL cel z góry dany, CIE w ciemno, naraz, MEL meldunki (układy z ręki, pokazane), UKŁ układy wykładane na stół (remik), PRZ przebudowa stołu, TAB tableau: własny obszar kart przed sobą, DOB dobieranie w trakcie, RYN rynek: odkryte karty do wyboru, WSP wspinaczka (pozbywanie się kombinacji), POK układy pokerowe (strit, kolor, full...), ZBI zbieranie ze stołu, DRA draft (wybierasz i podajesz dalej), SIL silnik (karty napędzają następne), TAL budowa talii, BIT bitwa na polach albo torach, MAP mapa: oddziały albo pionki chodzą po polach, SIA siatka, piramida, MOC moce kart, DZI dziadek, talon albo automa, ODK wszystko (prawie) odkryte, KAM kampania (wynik przechodzi na następne rozdania), OCZ oczka (liczenie), PAS pasjans, BLF blef (opłaca się udawać, wróg zgaduje), AUK licytacja jawna (aukcja o karty), WIĘ większość (kto ma więcej przy celu).
+ * Mechaniki: LEW lewy, LIC licytacja o kontrakt (przebijanie), ZAP zapowiedź, ile lew wezmę, CEL cel z góry dany, CIE w ciemno, naraz, MEL meldunki (układy z ręki, pokazane), UKŁ układy wykładane na stół (remik), PRZ przebudowa stołu, TAB tableau: własny obszar kart przed sobą, DOB dobieranie w trakcie, RYN rynek: odkryte karty do wyboru, WSP wspinaczka (pozbywanie się kombinacji), POK układy pokerowe (strit, kolor, full...), ZBI zbieranie ze stołu, DRA draft (wybierasz i podajesz dalej), SIL silnik (karty napędzają następne), TAL budowa talii, BIT bitwa na polach albo torach, MAP mapa: oddziały albo pionki chodzą po polach, SIA siatka, piramida, MOC moce kart, DZI dziadek, talon albo automa, ODK wszystko (prawie) odkryte, KAM kampania (wynik przechodzi na następne rozdania), OCZ oczka (liczenie), PAS pasjans, BLF blef (opłaca się udawać, wróg zgaduje), AUK licytacja jawna (aukcja o karty), WIĘ większość (kto ma więcej przy celu), DED dedukcja (odgadywanie tajnej reguły).
  * Miary 1-5: los · zasady · strategia, potem miód = 2 × strategia - los - zasady (od -8 do +8). Szacunek wg symulacji i długości zasad. Np. 2·3·5 +5.
  * Okazje: Ż z żoną (koop, klimat), 8 z ośmiolatkiem, N ze starszymi dziećmi (14, 18), K z kolegami (3 i więcej), D pojedynek we dwoje, S sam.
 
@@ -191,7 +191,15 @@ N. POJEDYNKI (głównie we dwoje: blef, większość, moce kart)
 
 
 ==============================================
-O. KLIMATYCZNE (klimat jest trzonem gry)
+O. DEDUKCJA (odgadnij tajną regułę)
+==============================================
+
+ * Delfy [inne-delfy]: 1-7 os, 52k, szybka, K S. DED CIE. Okazje: 8NKS. Miary: 2·1·3 +3. Klasyka (Martin Kruskal, 1962). Regułę może wymyślać aplikacja.
+ * Eleusis [inne-eleusis]: 2-8 os, 52k, średnia, K. DED. Okazje: NK. Miary: 2·2·4 +4. Klasyka (Robert Abbott, 1959); Express i Nowe Eleusis opisane.
+
+
+==============================================
+P. KLIMATYCZNE (klimat jest trzonem gry)
 ==============================================
 
  * 8 Zamków [tt-zamki]: 1-3 os, 52k, długa, S* C*. LEW CEL DZI MOC KAM. Okazje: Ż8S. Miary: 2·3·4 +3.
@@ -210,7 +218,7 @@ O. KLIMATYCZNE (klimat jest trzonem gry)
 
 
 ==============================================
-P. PASJANSE (solo, we dwoje, koop)
+Q. PASJANSE (solo, we dwoje, koop)
 ==============================================
 
  * FreeCell [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6.
@@ -223,7 +231,7 @@ P. PASJANSE (solo, we dwoje, koop)
 
 
 ==============================================
-Q. MUMINKI I ALL IN (osobne książeczki)
+R. MUMINKI I ALL IN (osobne książeczki)
 ==============================================
 
 Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
@@ -257,7 +265,7 @@ Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
 
 
 ==============================================
-R. CZEGO NIE MA
+S. CZEGO NIE MA
 ==============================================
  * Odradzane przeze mnie: Follow-the-Suit, Durak, Cribbage, Klaberjass, Jo-Jotte, Belote, Schafkopf.
  * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo.
@@ -265,7 +273,7 @@ R. CZEGO NIE MA
  * Brydż pełny (4 os): podręczniki w _ref/brydz.
 
 ==============================================
-S. ODRZUCONE (gry/odrzucone/, poza PDF i README)
+T. ODRZUCONE (gry/odrzucone/, poza PDF i README)
 ==============================================
 Wyjęte ze zbioru: za dużo losu albo zasad, albo dublują inne. Pliki zostają, utrzymywane z niskim priorytetem. Powody: CZARNA LISTA w historii gita info/_todo.txt.
  * Brydż solo (talia znaczona) [odrzucone/tt-solo-bridge-CUSTOM]: 1 os, 52k, średnia, S. LEW LIC DZI. Okazje: S. Miary: 3·5·3 -2.

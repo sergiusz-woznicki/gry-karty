@@ -1,0 +1,54 @@
+DELFY (Delphi)
+1-7 os, 52k, ok. 5-10 min na rozdanie. Wyrocznia ma tajną regułę, reszta odgaduje ją z kolejnych kart. Martin D. Kruskal, 1962, na podstawie Eleusis.
+Wg L. Pijanowskiego, Przewodnik gier, s. 374, i denexa.com.
+
+W skrócie: z talii wychodzi karta po karcie. Przed każdą odpowiedzią mówisz, czy pasuje do tajnej reguły. Trafienie to żeton, pomyłka go zabiera.
+
+
+Przygotowanie
+
+ * Jeden gracz jest wyrocznią. Zapisuje regułę i chowa kartkę. Solo: regułę wymyśla aplikacja albo ktoś z domu.
+ * Wyrocznia tasuje talię i odkrywa pierwszą kartę. To początek rzędu.
+
+Reguła
+
+ * Mówi, czy karta pasuje: ze względu na nią samą albo na nią i ostatnią dobrą kartę.
+ * Na każdą kartę musi pasować co najmniej 10 kart z talii.
+ * As to 1, W 11, D 12, K 13.
+
+Każda karta
+
+ * Wyrocznia odkrywa kartę z talii. Każdy w ciemno, naraz, wybiera: pasuje albo nie pasuje.
+ * Wyrocznia kładzie kartę: dobrą na końcu rzędu, złą pod ostatnią dobrą. Wszystko zostaje widoczne.
+ * Trafienie: +1 żeton. Pomyłka: -1 (kto nie ma żetonów, nie traci).
+
+Koniec: gdy skończy się talia, albo po 25 kartach (krótsza gra). Żetony to punkty.
+
+Punkty wyroczni: najwięcej żetonów minus najmniej. Opłaca się reguła, którą odgadnie ktoś, ale nie wszyscy. Każdy raz jest wyrocznią.
+
+Solo: wygrana od 17 żetonów po 25 kartach albo od 36 po całej talii.
+
+
+Przykłady reguł
+
+ * Łatwe: na zmianę czarna i czerwona; wszystko oprócz figur; inny kolor niż poprzednia.
+ * Średnie: czarne parzyste i czerwone nieparzyste; na parzystą czerwona, na nieparzystą czarna; starsza o 1 do 3 (po królu as); kolory w kółko: trefl, karo, kier, pik.
+ * Trudne: na czarną parzysta, na czerwoną wysoka; ten sam kolor albo sąsiednia wartość; wartość poprzedniej dzielona przez 4: bez reszty trefl, reszta 1 karo, 2 kier, 3 pik.
+
+
+Wariant
+
+ * Pomyłka zabiera wszystkie żetony (tak u Pijanowskiego). Liczy się wtedy tylko seria od ostatniej pomyłki.
+
+Podpowiedzi
+
+ * Najpierw sprawdź, czy sama karta wystarcza do odpowiedzi (barwa, parzystość, wysokość). Potem patrz na pary: dobra karta i to, co na niej leży albo pod nią.
+ * Złe karty mówią tyle samo co dobre. Porównaj dwie złe pod tą samą kartą: co mają wspólnego?
+ * Jedna sprzeczność wyrzuca pomysł. Nie ratuj go wyjątkami, wyrocznia też ich nie lubi.
+
+
+Skąd te liczby (sim/regula.mjs, 171 reguł, po 150 rozdań na poziom)
+
+ * Kto zna wszystkie rodzaje reguł i nic nie przeoczy, trafia 60-80% z pierwszych 5 kart, 91-97% z następnych 5, potem prawie wszystko. Stąd krótsza gra: po 25 kartach lepszy wygrywa tak samo często jak po 51 (mocny ze słabym 75-84%).
+ * Średni bot zbiera po 25 kartach 17-19 żetonów, po 51 35-39. Stąd cele solo.
+ * Strata jednego żetonu i wszystkich rozstrzyga tak samo dobrze; jeden żeton jest łagodniejszy.

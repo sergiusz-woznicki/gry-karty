@@ -1,0 +1,22 @@
+// Delfy i Eleusis: czy regułę da się odgadnąć, jak szybko, i czy wygrywa lepszy. node sim/regula.mjs [rozdań]
+import { REGULY, pula, losujRegule, pasuje, wnioski, szansa, wybierzKarte, WK } from '../stolik/wspolne/regula.js'; import { los, tasuj } from '../stolik/wspolne/los.js'; import { talia, usun } from '../stolik/wspolne/karty.js';
+const N = +process.argv[2] || 200, pr = x => (100 * x).toFixed(0) + '%';
+console.log('reguł', REGULY.length, 'wg poziomu', [1, 2, 3].map(p => `${p}: ${pula(p, true).length} (bez stałych ${pula(p, false).length})`).join(', '));
+for (const poz of ['1', '2', '3', 'mix']) {
+  const sily = ['mocny', 'sredni', 'slaby'], traf = sily.map(() => Array(51).fill(0)), kon = [26, 51].map(() => ({ jeden: [0, 0, 0], wszystko: [0, 0, 0] })), sumy = [26, 51].map(() => sily.map(() => [])); let pas = 0;
+  for (let i = 0; i < N; i++) { const l = los(i + 1), t = tasuj(talia(), l), reg = losujRegule(poz, true, l), h = []; let na = t[0]; const z = sily.map(() => [0, 0]);
+    for (let j = 1; j < 52; j++) { const k = t[j], ok = pasuje(reg, na, k); pas += ok; sily.forEach((s, q) => { const p = szansa(wnioski(h, { poz, stale: true, sila: s, ziarno: i * 3 + q }), na, k), d = (p === .5 ? l() < .5 : p > .5) === ok; traf[q][j - 1] += d; z[q][0] = d ? z[q][0] + 1 : Math.max(0, z[q][0] - 1); z[q][1] = d ? z[q][1] + 1 : 0; });
+      h.push({ na, k, ok }); if (ok) na = k; const e = [26, 51].indexOf(j); if (e >= 0) { sily.forEach((_, q) => sumy[e][q].push(z[q][0])); ['jeden', 'wszystko'].forEach((n, v) => [[0, 1], [1, 2], [0, 2]].forEach(([a, b], x) => { kon[e][n][x] += z[a][v] > z[b][v] ? 1 : z[a][v] === z[b][v] ? .5 : 0; })); } } }
+  const okno = (a, x, y) => pr(a.slice(x, y).reduce((p, q) => p + q, 0) / N / (y - x)); console.log(`\nDELFY poziom ${poz}: pasuje ${pr(pas / N / 51)} kart`); sily.forEach((s, q) => console.log(`  ${s}: trafia 1-5 ${okno(traf[q], 0, 5)}, 6-10 ${okno(traf[q], 5, 10)}, 11-15 ${okno(traf[q], 10, 15)}, 16-25 ${okno(traf[q], 15, 25)}, 26-51 ${okno(traf[q], 25, 51)}; żetony po 26: ${(sumy[0][q].reduce((a, b) => a + b, 0) / N).toFixed(1)}, po 51: ${(sumy[1][q].reduce((a, b) => a + b, 0) / N).toFixed(1)}`));
+  [26, 51].forEach((e, x) => console.log(`  po ${e} kartach lepszy wygrywa (mocny-średni, średni-słaby, mocny-słaby): traci 1: ${kon[x].jeden.map(v => pr(v / N)).join(' ')}; traci wszystko: ${kon[x].wszystko.map(v => pr(v / N)).join(' ')}`));
+}
+export function eleusis(i, poz, sily, reka, wk = null) {
+  const n = sily.length, l = los(i + 1), t = tasuj(talia(), l), reg = losujRegule(poz, false, l), h = []; let na = t.pop(), p = i % n, ruch = 0; const r = sily.map(() => t.splice(0, reka)), om = sily.map(() => []);
+  const zagraj = z0 => { const z = z0.filter(k => !h.some(x => x.na === na && x.k === k)); if (!z.length) { p = (p + 1) % n; return; } const w = wnioski(h, { poz, stale: false, sila: sily[p], ziarno: i * 5 + p }); if (wk) Object.assign(WK, wk[p]); const k = wybierzKarte(w, z, na), ok = pasuje(reg, na, k); h.push({ na, k, ok }); usun(z0, k); if (ok) na = k; else om[p].push(k); ruch++; p = (p + 1) % n; };
+  while (r.some(x => x.length)) zagraj(r[p]); const po1 = om.map(x => x.length), ruch1 = ruch;
+  while (om.every(x => x.length) && om.flat().some(k => pasuje(reg, na, k)) && ruch < 1000) zagraj(om[p]);
+  const min = Math.min(...om.map(x => x.length)), suma = om.flat().length, pkt = om.map(x => x.length === min ? suma - 2 * min + (min === 0 ? 6 : 0) : 0); return { pkt, po1, ruch, ruch1, pusto: min === 0, reg };
+}
+for (const poz of ['1', '2', '3', 'mix']) for (const [sily, reka] of [[['mocny', 'mocny'], 17], [['mocny', 'sredni'], 17], [['mocny', 'slaby'], 17], [['sredni', 'slaby'], 17], [['sredni', 'sredni'], 12], [['sredni', 'sredni'], 25], [['mocny', 'sredni', 'slaby'], 17]]) {
+  const w = sily.map(() => 0), o = sily.map(() => 0); let ru = 0, pu = 0, maks = 0, remis = 0, r1 = 0; for (let i = 0; i < N; i++) { const x = eleusis(i, poz, sily, reka), m = Math.max(...x.pkt), q = x.pkt.filter(y => y === m).length; if (q > 1) remis++; x.pkt.forEach((y, j) => { if (y === m) w[j] += 1 / q; o[j] += x.po1[j]; }); ru += x.ruch; r1 += x.ruch1; pu += x.pusto; maks = Math.max(maks, x.ruch); }
+  console.log(`ELEUSIS ${poz} ${sily.join('-')} po ${reka}: wygrane ${w.map(x => pr(x / N)).join(' ')} (remisy ${pr(remis / N)}), omyłek ${o.map(x => (x / N).toFixed(1)).join(' ')}, ruchów ${(r1 / N).toFixed(0)}+${((ru - r1) / N).toFixed(0)} maks ${maks}, ktoś pozbył się kart ${pr(pu / N)}`); }

@@ -1,0 +1,74 @@
+ELEUSIS
+2-8 os i rozdający, 52k, ok. 10 min na rozdanie. Tajna reguła dokładania: kto ją pierwszy zrozumie, pozbędzie się kart. Robert Abbott, 1956 (opis 1959).
+Wg L. Pijanowskiego, Przewodnik gier, s. 371. Nowsze wersje na dole.
+
+W skrócie: rozdający wymyśla regułę, jaka karta pasuje na poprzednią. Próbujesz kartami z ręki. Dobre zostają w rzędzie, złe wracają do ciebie jako omyłki.
+
+
+Przygotowanie
+
+ * Rozdający zapisuje regułę i chowa kartkę.
+ * Po 17 kart (2-3 grających), 10 (4), 8 (5). Krócej: 12 zamiast 17. Rozdający odkrywa jedną kartę, początek rzędu. Reszta nie gra.
+
+Reguła
+
+ * Mówi, jakie karty pasują na ostatnią dobrą kartę. Musi zależeć tylko od tego, co leży na stole.
+ * Na każdą kartę musi pasować co najmniej 10 kart z talii.
+ * As to 1, W 11, D 12, K 13.
+
+Najpierw ręce
+
+ * Po kolei, zawsze jedna karta. Rozdający mówi, czy pasuje.
+ * Pasuje: zostaje na końcu rzędu. Nie pasuje: leży odkryta przed tobą jako omyłka.
+ * Omyłek nie wolno dokładać, dopóki ktoś ma karty w ręce.
+
+Potem omyłki
+
+ * Po kolei dokładacie omyłki, tak samo jak karty z ręki. Zła wraca do ciebie.
+ * Nie kładź drugi raz tej samej karty na tę samą. Jeśli każda już tu nie pasowała, pasujesz. (Dodane przeze mnie, bo inaczej gra potrafi stanąć.)
+
+Koniec rozdania
+
+ * Ktoś pozbył się wszystkich omyłek: dostaje 6 punktów i po 1 za każdą omyłkę pozostałych.
+ * Rozdający stwierdza, że żadna omyłka nie pasuje: punkty dostaje ten, kto ma ich najmniej, omyłki innych minus własne.
+ * Remis: punkty dostaje każdy z remisujących.
+
+Punkty rozdającego (liczone, gdy skończą się ręce): omyłki wszystkich oprócz najlepszego, minus jego omyłki razy liczba pozostałych grających. Np. 7, 4, 3, 8, 2, 10: 32 - 2×5 = 22. Opłaca się reguła, którą zrozumie jeden.
+
+Partia: każdy raz rozdaje. Gdy regułę wymyśla aplikacja: tyle rozdań, ilu graczy.
+
+
+Przykłady reguł
+
+ * Łatwe: na czerwoną czarna i odwrotnie; na parzystą nieparzysta i odwrotnie; na niską (A-7) wysoka (8-K) i odwrotnie.
+ * Średnie: na trefla karo, na karo kier, na kiera pik, na pika trefl; na parzystą czerwona, na nieparzystą czarna; starsza o 1 do 3 (po królu as).
+ * Trudne: wartość poprzedniej dzielona przez 4: bez reszty trefl, reszta 1 karo, 2 kier, 3 pik.
+
+
+Nowsze wersje (do zagrania przy stole)
+
+Eleusis Express (John Golden, 2006), 3-8 os, dwie talie, po 12 kart:
+ * Zła karta leży pod ostatnią dobrą, a ty dobierasz jedną. Po dobrej karcie wolno raz zgadywać regułę na głos.
+ * „Nic nie pasuje”: pokazujesz rękę. Prawda: wymieniasz ją na nową, o kartę mniejszą (przy jednej karcie koniec rozdania). Nieprawda: rozdający dokłada za ciebie dobrą kartę, a ty dobierasz jedną.
+ * Koniec: pusta ręka albo odgadnięta reguła. Każdy: 12 minus karty na ręku, +6 za odgadnięcie, +3 za pustą rękę. Rozdający: tyle, co najlepszy.
+
+Nowe Eleusis (Abbott, 1977), dwie talie, po 14 kart:
+ * Wolno zagrać kilka kart naraz; zła próba: dobierasz dwa razy tyle.
+ * Kto myśli, że zna regułę, ogłasza się prorokiem i ocenia karty za rozdającego. Pomyłka: 5 kart i koniec proroctwa. Punktuje za każdą kartę dołożoną, odkąd prorokuje.
+
+Inne tryby: solo są Delfy [inne-delfy].
+
+
+Podpowiedzi
+
+ * Na początku próbuj kart, które rozstrzygają: ta sama wartość w innym kolorze, ten sam kolor, inna parzystość.
+ * Gdy znasz regułę, kładź najpierw karty, które rzadko pasują, i takie, na które pasuje reszta twojej ręki.
+ * Nic nie pasuje: oddaj kartę, która i tak prawie nigdzie nie wejdzie.
+ * Patrz na cudze próby. Omyłka przeciwnika uczy cię za darmo.
+
+
+Skąd te liczby (sim/regula.mjs, 144 reguły, po 150 rozdań)
+
+ * We dwoje po 17 kart lepiej wnioskujący wygrywa: mocny ze średnim 58-64%, mocny ze słabym 67-78%. Remisów 11-31%, dlatego partia to kilka rozdań.
+ * Omyłek zostaje na gracza 3-4 (mocny) do 6-7 (słaby). Faza omyłek trwa kilka ruchów; połowa rozdań kończy się pozbyciem kart, połowa blokadą.
+ * Bez zakazu kładzenia drugi raz tej samej karty co któreś rozdanie słabszych graczy ciągnęło się setki ruchów.
