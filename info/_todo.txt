@@ -8,10 +8,11 @@ Każda gra: plik zasad, symulacja i miary, na Stolik tylko to, co wypadnie dobrz
 Kolejność (zasady są; poker równoległy i lampart zrobione 2026-12-16):
  3. delfy (Kruskal 1965) i eleusis (Abbott 1959; Pijanowski s. 371; nowsze eleusis: Wikipedia): regułę wymyśla komputer, delfy także solo
  4. konstrukcja (Abbott 1963; Pijanowski s. 365): najpierw symulacja, czy partie nie są za długie i czy nie decyduje talia
+ 4a. kwadrat dla 2 os (Pijanowski s. 332, skan _ref/kwadrat.pdf): obiecujący. Policzone do końca (sim/kwadrat.mjs, po 30-40 rozdań): przeciwnika znasz w całości, ok. 20 ruchów do wyboru, partia ok. 10 kart; przy bezbłędnej grze zaczynający wygrywa 40% rozdań, więc uczciwie: to samo rozdanie dwa razy, zamiana rąk. Bot może grać bezbłędnie, trzeba mu dać poziomy. Wersja na 4 os (24 karty) niezbadana.
 Na końcu:
  5. papieżyca joanna (= Pope Joan; Wikipedia, Foster, parlettgames.uk): 3-8 os, lekka, dużo losu
  6. cribbage: 5 i 6 kart, 3-4 os (pagat), 7 kart (Foster), licytowany (Pijanowski s. 236); dużo liczenia do 15 i 31
- 7. tarok XX (Paszkiewicza) i Ilustrowany (Palatinus) (pagat): 4 os, talia 42 k, osobny duży projekt
+ 7. tarok XX (Paszkiewicza), potem Ilustrowany (Palatinus): 4 os, talia 42 k, osobny duży projekt; skan jest, streszczenie, ocena i plan: info/_tarok.txt
 
 Do szybkiego odsiania:
  - callabra (Pijanowski s. 361): to kasyno, już jest (mix-kasyno-scopa)

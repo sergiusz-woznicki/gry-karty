@@ -1,0 +1,20 @@
+TAROK WĘGIERSKI: notatki do wdrożenia
+Źródło: "Księga karciarzy", s. 133-194 (skan _ref/tarok.pdf, poza repo). Porównać z pagat.com przed pisaniem zasad. Własne streszczenie; nazwy jak w książce.
+
+Wspólne (tarok XX Paszkiewicza)
+ * 4 os (rozgrywający z tajnym partnerem przeciw dwóm), 42 karty: 22 taroki (I pagat ... XXI, skiz najwyższy), w czterech kolorach K D R W i as (♦♥) albo 10 (♠♣). W przeciwną stronę niż zegar. Po 9 kart, talon 6.
+ * Punkty kart: skiz, XXI, pagat, król 5; dama 4, rycerz 3, walet 2, reszta 1. Razem 94; rozgrywający musi mieć 48.
+ * Licytacja: trzy, dwa, jeden, solo (tyle kart z talonu bierze rozgrywający; reszta talonu po kolei innym). Wartość gry 1, 2, 3, 4. Licytować wolno tylko z honorem (skiz, XXI, pagat); czwarty po trzech pasach może bez. Wcześniejszy gracz "podtrzymuje" bez podnoszenia. Przeskok to inwit: o jeden = mam XIX, o dwa = mam XVIII.
+ * Skart: tyle kart, ile wziąłeś; nie wolno honorów, XX, króli. Wyrzucony tarok trzeba ogłosić. Skart rozgrywającego liczy się jemu, pozostałych trzech: obrońcom.
+ * Deklaracje: rozgrywający przywołuje najwyższego taroka, którego nie ma (od XX w dół): jego posiadacz jest partnerem i ujawnia się dopiero grą. Wolno ogłosić 8 albo 9 taroków (przy pagatultimo i jego kontrze trzeba). Potem figury i kontry, aż do trzech pasów.
+ * Rozgrywka: do koloru, bez koloru tarok, bez przymusu przebijania.
+ * Figury (zapowiedziane / ciche): tous les trois 2 / 1; cztery króle 2 / 1; podwojona (71 punktów) 4 x gra / 2 x gra; pagatultimo (pagat bierze ostatnią lewę) 10 / 5; volat 6 x gra / 3 x gra; wzięcie XXI skizem 24 (książka; w tekście raz 42 za kontrę = 84, sprawdzić na pagat) / 21.
+ * Kontra x2, rekontra x4, dalej do x32, każda figura osobno.
+
+Ilustrowany (Palatinus): to samo i figury tylko zapowiadane: centrum (5. lewa wzięta XX, wszystkie pięć pierwszych nasze) 10, mały ptak (6., XXI) 10, wielki ptak (7., skiz) 10, uhu pagatem albo wskazanym królem (8. lewa) 20, ultimo królewskie (9.) 15.
+
+Ocena
+ * Dla mnie pasuje: licytacja, tajny partner, zapowiedzi jak w brydżu, mało liczenia w trakcie (sumę liczy aplikacja). Najbliżej: Skat, Tysiąc, 500.
+ * Trudne: bot. Licytacja i deklaracje przekazują partnerowi konkretne karty, więc sam ISMCTS nie wystarczy: odzywki z reguł książki (kto może licytować, inwit, cztery króle = mam XIX / XVIII), a losowanie układów zgodne z odzywkami.
+ * Kolejność: najpierw sam XX bez inwitów i z kontrą do x4, potem inwity, na końcu Ilustrowany. Na zwykłych kartach nie da się wygodnie (22 atuty), więc tylko Stolik.
+ * Testy: 6 partii XX (s. 162-173) i 4 Ilustrowane (s. 187-193) z pełnymi rękami, przebiegiem i punktacją.
