@@ -39,4 +39,5 @@ Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla pac
 - Do decyzji po zagraniu: próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
 DALEKA PRZYSZŁOŚĆ
+- Konstrukcja na Stoliku (zaparkowana 2026-12-17, miód +1): wersja krótka, 6 kart w górę, użyty król odpada. Zasady: gry/wybrane/inne-konstrukcja.txt, bot do wzięcia z sim/konstrukcja.mjs. Do rozwiązania: duża plansza na ekranie, partie zakleszczone blokadami (rzadkie).
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
