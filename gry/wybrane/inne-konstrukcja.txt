@@ -1,0 +1,70 @@
+KONSTRUKCJA (Construction)
+2 os, trzy talie 52 i dwa dżokery, po 1 dużym i 12 małych pionków. Wersja krótka ok. 100 kart (ok. pół godziny), pełna ok. 160. Budujecie drogę z kart i ścigacie się po niej tam i z powrotem. Robert Abbott, 1963.
+Wg L. Pijanowskiego, Przewodnik gier, s. 365-370.
+
+W skrócie: odkrywasz kartę i albo kładziesz ją jako kawałek drogi, albo zużywasz na ruch pionem. Niska karta to dobra droga, wysoka to dobry ruch. Królami stawiasz blokady.
+
+
+Przygotowanie
+
+ * Dwa dżokery pionowo, między nimi miejsce na jedną kartę poziomą. To pola startowe, na każdym duży pion.
+ * Jeden gra czarnymi, drugi czerwonymi. Trzy talie potasuj razem, zakryte.
+
+Tura
+
+Odkryj wierzchnią kartę. Gra ten, czyj to kolor (może wypaść kilka razy z rzędu). Kartę trzeba użyć na jeden sposób:
+
+ * Budowa: połóż ją na planszy, gdziekolwiek pasuje, także przy drodze przeciwnika.
+ * Ruch dużym pionem: na sąsiednią kartę, w dowolną stronę, jeśli karta z talii jest co najmniej tak wysoka jak karta, na którą wchodzisz. Kolor pola nieważny.
+ * Ruch małym pionkiem: 1-3 karty, każda po drodze nie wyższa niż karta z talii.
+ * Zrzut na odkryty stos. Tam idą też karty zużyte na ruch.
+
+As 1, walet i dama po 10. Dżoker 0.
+
+Plansza
+
+ * Karty pionowe tworzą kolumny, jedna nad drugą. Poziome łączą sąsiednie kolumny, jak szczeble drabiny, po jednej na każdej wysokości.
+ * Pozioma musi dotykać krótszym bokiem karty pionowej. Pionowa: krótszym bokiem pionowej albo dłuższym poziomej. Nową kolumnę zaczynasz więc od karty poziomej.
+ * Budujecie w górę od rzędu dżokerów. Wolno wyżej niż cel.
+
+Król
+
+ * Stawia nowy mały pionek na twoim dżokerze. Od razu może iść do 3 kart, bez względu na ich wysokość.
+ * Gdy masz już 12 pionków, król działa jak dama, ale tylko do ruchu.
+
+Blokowanie
+
+ * Na karcie z wrogim pionem, dużym albo małym, nie wolno stanąć ani przez nią przejść. Swoje piony mogą stać razem i się mijać.
+ * W rzędzie dżokerów nikt nikogo nie blokuje.
+ * Nie wolno zamknąć dużego piona ze wszystkich stron: musi mieć choć jeden ruch.
+
+Koniec talii: potasuj odkryty stos. Zostały same króle: każdy zdejmuje z planszy 10 swoich kart i dokłada do talii.
+
+Koniec gry: wygrywa, kto pierwszy dojdzie dużym pionem do dziesiątej karty w górę (dżokera nie licz, poziomych też nie) i wróci na swój dżoker.
+
+
+Wersja krótka (polecana)
+
+ * Do szóstej karty w górę zamiast dziesiątej.
+ * Król, który postawił pionek, odpada z gry. Inaczej króle wracają przy tasowaniu i pod koniec zapychają talię.
+
+Inne tryby: solo, koop nie ma.
+
+W książce nie jest jasne, czy mały pionek może przeskoczyć wrogi. Przyjęte: nie może. Stół: pełna wersja ma ok. metra wysokości, krótka ok. 60 cm.
+
+
+Podpowiedzi
+
+ * Asy, dwójki i trójki na drogę, dziesiątki i figury na ruch.
+ * Wysoka karta na drodze przeciwnika też hamuje: połóż mu dziesiątkę tam, gdzie zaraz będzie budował.
+ * Blokuj tam, gdzie nie ma objazdu. Własny objazd przygotuj, zanim będzie potrzebny.
+ * Każdą drogą wracasz. Blokada za plecami też boli.
+
+
+Skąd te liczby (sim/konstrukcja.mjs, po 80 partii na wersję, każda talia dwa razy z zamianą kolorów)
+
+ * Długość między dwoma mocniejszymi botami: pełna trasa średnio ok. 160 kart (najczęściej 90-240), krótka z odpadającymi królami ok. 100 (45-155).
+ * Talia nie rozstrzyga: na tej samej talii ten sam kolor wygrywa obie partie w 43-70% przypadków, zależnie od wersji i botów. Czysty przypadek dałby 50%.
+ * Bot patrzący ruch dalej wygrywa z prostszym 70% partii krótkich, a pełnych tylko 55%. Długość nie dodaje więc grze głębi.
+ * Każda reguła zachodzi. W wersji krótkiej: budowa 49% kart, duży pion 30%, mały pionek 13%, król 7%, zrzut 1%.
+ * Tury na zmianę, każdy ze swojej talii: nie wyszło lepiej, partie dłuższe (ok. 150 zamiast 100).

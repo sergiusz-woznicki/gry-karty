@@ -189,6 +189,7 @@ N. POJEDYNKI (głównie we dwoje: blef, większość, moce kart)
  * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 3·3·3 +0.
  * Lampart [inne-lampart]: 2 os, 2×52k, średnia, K. TAB DOB MOC. Okazje: 8ND. Miary: 2·2·3 +2. Klasyka (Robert Abbott, 1963).
  * Kwadrat [inne-kwadrat]: 2 os, 16k, szybka, K. SIA ODK. Okazje: 8ND. Miary: 1·1·4 +6. Autor: Lech Pijanowski. Dwa rozdania na tych samych kartach, zamiana rąk.
+ * Konstrukcja [inne-konstrukcja]: 2 os, 3×52k, średnia, K. MAP SIA ODK. Okazje: ND. Miary: 2·3·3 +1. Klasyka (Robert Abbott, 1963). Polecana wersja krótka; pełna jest długa. Poza Stolikiem.
 
 
 ==============================================
