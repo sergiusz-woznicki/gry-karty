@@ -63,7 +63,7 @@ const G = {
     if (s.faza === 'zamek') { s.zamek = +r.slice(1); const k = s.zamki[s.zamek].k; s.atu = S(k); s.cel = cel0(s.n, k); s.pauza++; return dalej(s, 'zamek'); }
     if (s.faza === 'muszla') { if (r !== 'bez') { s.muszle--; s.uzyte++; s.cel += r === 'cel-1' ? -1 : 1; s.zd.push(`Muszla: cel zmieniony na ${s.cel}`); } return dalej(s, 'muszla'); }
     if (s.faza === 'wlocz') { if (r !== 'bez') { s.wl = 0; s.otw = true; s.uzyte++; s.zd.push('Włóczykij gra na dachu: tę wyprawę gracie, rozmawiając otwarcie (ręce odkryte)'); } return dalej(s, 'wlocz'); }
-    if (morze(p)) zKolumny(s, r); else s.rece[p].splice(s.rece[p].indexOf(r), 1);
+    if (morze(p)) { const c = s.kol.find(x => x.includes(r)); if (c.at(-1) !== r) s.zd.push(`fala: Morze gra spod ${karta(c.at(-1))}`); zKolumny(s, r); } else s.rece[p].splice(s.rece[p].indexOf(r), 1);
     s.zeszlo.push(r); if (s.lewa.length) { const c = S(s.lewa[0].k); if (S(r) !== c && !morze(p)) s.braki[p][c] = 1; } else s.ost = null; s.lewa.push({ p, k: r });
     if (s.lewa.length < s.n) { s.tura = (p + 1) % s.n; return; }
     const w = lewaBierze(s).p; s.lewy[w]++; if (!morze(w)) s.ros += s.lewa.filter(x => roslina(s, x.k)).length; s.ost = { lewa: s.lewa, bierze: w }; s.lewa = []; s.tura = w; s.pauza++; s.nrL++; if (s.nrL === 8) s.koniec = true;

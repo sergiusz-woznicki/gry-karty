@@ -69,5 +69,6 @@ Podpowiedzi
 Skąd te liczby (sim/ratunek.js gridcannon z opcjami mum, two, pl, rk; mocny sprawdza ruchy rolloutami)
 
  * Przyjęcia po kolei: 67, 51, 44%. Gracz zachłanny (najlepsze pole na oko): 0-1%.
+ * Tu jokery tylko wyrywały rabaty. Mocny bot na Stoliku, który nimi przesadza i liczy dalej: 90, 80, 63%.
  * Bez podwójnych roślin: 20%. Bez pomocy zachwyconych: 44%. Ręka 1 na osobę: 46%, ręka 3: 33%.
  * Wszystkie kwiaty liczą się każdemu: 99% (za łatwo).

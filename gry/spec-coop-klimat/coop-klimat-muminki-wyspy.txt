@@ -53,4 +53,4 @@ Skąd te liczby (sim/wyspy.js; z roślinami i jokerami, mocny / słaby)
 
  * Solo 5+ wysp 79 / 51%, 6+ 56 / 21, 7+ 19 / 5. 2 os 87 / 67, 6+ 68 / 41, 7+ 39 / 14, 8 11 / 3. 3 os 6+ 82 / 59, 7+ 53 / 29, 8 19 / 9.
  * Bez roślin i jokerów mocny: solo 6+ 48, 2 os 6+ 59, 3 os 7+ 46.
- * Na styk ok. trzech wypraw na wieczór, ogródków jeden (3 os trzy).
+ * Na styk ok. trzech wypraw na wieczór. Ogródków dwa-trzy (3 os pięć), gdy się na nie poluje.

@@ -22,16 +22,13 @@ DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
 
 MUMINKI I ALL IN W STOLIKU, dokończenie (przerwane 2026-12-15, limit tygodniowy)
 Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
-- Gotowe: całe All In (5 gier); Muminki: randki, zima, perly, buka, zielnik, teatr, park, melodia.
-- Zaczęte, nie ma ich w spis.js, więc nie widać ich na stronie:
-   wyspy: silnik i ekran są, liczniki reguł (LICZ) dodane; brak test/spec-wyspy.mjs i reszty testów (gry.mjs nie skończył się w 100 s, nie wiadomo czemu);
-   przyjecie: plik napisany, nieuruchamiany w testach, brak test/spec-przyjecie.mjs.
-- Nietknięte: listopad, pary, powodz, goscie, latarnie, wyprawa, bukiety, kometa, kapelusz, pamietnik.
+- Gotowe: całe All In (5 gier); Muminki: randki, zima, perly, buka, zielnik, teatr, park, melodia, wyspy i przyjecie (2026-12-17).
+- Nietknięte, w kolejności wg miodu: bukiety (+4), pary (+3), wyprawa (+2), kapelusz (+2), kometa (+1), latarnie (+1), listopad (+1), powodz (0), goscie (0), pamietnik (0). Pracować małymi paczkami: jedna gra = jeden commit.
 - Tryb: jedna gra naraz, bez równoległych agentów. Gra = kod, spec-test, gry, diagnoza, ekran, wpis w spis.js, commit, push.
 - park: testy i wygrane zgodne z zasadami, nieobejrzany zrzut ekranu.
 - Na koniec: pełne npm test, gh run, curl żywych stron.
 - Pominięte na stałe: List w butelce, Rok w Dolinie.
-- Do decyzji po zagraniu: próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
+- Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
 DALEKA PRZYSZŁOŚĆ
 - Konstrukcja na Stoliku (zaparkowana 2026-12-17, miód +1): wersja krótka, 6 kart w górę, użyty król odpada. Zasady: gry/wybrane/inne-konstrukcja.txt, bot do wzięcia z sim/konstrukcja.mjs. Do rozwiązania: duża plansza na ekranie, partie zakleszczone blokadami (rzadkie).
