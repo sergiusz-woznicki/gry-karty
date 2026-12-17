@@ -2,8 +2,6 @@ DO SPRAWDZENIA (zasady, miary -> ewentualne dodanie do kolekcji i Stolika)
 Każda gra: plik zasad, symulacja i miary, na Stolik tylko to, co wypadnie dobrze. Rozpoznanie źródeł: 2026-12-16.
 Źródła: Pijanowski = skan w _ref/pijan+pasj (KARTY); Foster = Foster's Complete Hoyle, gutenberg.org/ebooks/53881; pagat = pagat.com.
 
-Kolejność (zasady są; poker równoległy i lampart zrobione 2026-12-16; delfy, eleusis i kwadrat dla 2 os 2026-12-17; konstrukcja 2026-12-17 tylko zasady i symulacja: miód +1, na Stolik nie weszła; kwadrat na 4 os 2026-12-17 tylko jako wariant w zasadach; papieżyca joanna 2026-12-17 odrzucona, miód -2; cribbage skreślony). Lista z kolejnością wyczerpana.
-
 Do szybkiego odsiania:
  - callabra (Pijanowski s. 361): to kasyno, już jest (mix-kasyno-scopa)
  - huragan (Pijanowski s. 363): bliski scopie; sprawdzić, czy coś wnosi jako wariant
@@ -15,19 +13,15 @@ Zasady są, kolejność do ustalenia:
  - na lewy, 4 os: wist (Pijanowski s. 240, pagat), boston (Foster), euchre (pagat, Foster), wint (pagat, Foster)
 
 DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
- [v] Pijanowski, Przewodnik gier, s. 353-356: reszta kwadratu i kwadrat dla 2 os (w skanie po s. 352 jest od razu 361)
- [v] "Księga karciarzy": tarok XXI
  [ ] "Gry karciane, encyklopedia": grand, od 7 wzwyż (może to Seven Up?)
  [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści
 
-MUMINKI I ALL IN W STOLIKU, dokończenie (przerwane 2026-12-15, limit tygodniowy)
+MUMINKI W STOLIKU, dokończenie (All In całe gotowe)
 Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
-- Gotowe: całe All In (5 gier); Muminki: randki, zima, perly, buka, zielnik, teatr, park, melodia, wyspy, przyjecie, bukiety i pary (2026-12-17).
-- Nietknięte, w kolejności wg miodu: wyprawa (+2), kapelusz (+2), kometa (+1), latarnie (+1), listopad (+1), powodz (0), goscie (0), pamietnik (0). Pracować małymi paczkami: jedna gra = jeden commit.
+- Zostały, w kolejności wg miodu: wyprawa (+2), kapelusz (+2), kometa (+1), latarnie (+1), listopad (+1), powodz (0), goscie (0), pamietnik (0). Pracować małymi paczkami: jedna gra = jeden commit.
 - Tryb: jedna gra naraz, bez równoległych agentów. Gra = kod, spec-test, gry, diagnoza, ekran, wpis w spis.js, commit, push.
 - park: testy i wygrane zgodne z zasadami, nieobejrzany zrzut ekranu.
 - Na koniec: pełne npm test, gh run, curl żywych stron.
-- Pominięte na stałe: List w butelce, Rok w Dolinie.
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
 DALEKA PRZYSZŁOŚĆ
