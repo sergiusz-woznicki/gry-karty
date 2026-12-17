@@ -22,14 +22,14 @@ function grajO(s, r) {
   if (p === 1) s.pauza++; }
 const lekka = s => ({ ...s, h: s.h.slice(), kie: s.kie.slice(), ku: s.ku.slice(), sz: s.sz.slice() });
 // solver: DFS na zmianę dla obojga (zakłada, że oboje grają najlepiej); gotowa droga trafia do pamięci, żeby kolejne ruchy nie liczyły od nowa
-const klucz = s => `${s.top}:${s.h.join('')}:${s.kie}:${s.ku}:${s.tura}${s.mig}${s.mi}${s.pasy}`, DROGA = new Map();
+const klucz = s => `${s.top}:${s.h.join('')}:${s.kie}:${s.ku}:${s.tura}${s.mig}${s.mi}${s.pasy}`, pelny = s => `${s.o.poziom}:${s.f}:${klucz(s)}`, DROGA = new Map(); // pelny: z całym rozdaniem, żeby pamięć nie mieszała gier
 function rozwiaz(s, LIM = 120000) {
-  const k0 = klucz(s); if (DROGA.has(k0)) return DROGA.get(k0); const widziane = new Set(); let n = 0;
+  const k0 = pelny(s); if (DROGA.has(k0)) return DROGA.get(k0); const widziane = new Set(); let n = 0;
   const rec = st => { if (st.wygrana) return []; if (st.koniec) return false; if (++n > LIM) return null; const k = klucz(st); if (widziane.has(k)) return false; widziane.add(k);
     const L = ruchyO(st).sort((a, b) => (typeof b === 'number' ? 1 : 0) - (typeof a === 'number' ? 1 : 0) || wys(st, b) - wys(st, a));
     for (const r of L) { const d = lekka(st); grajO(d, r); const w = rec(d); if (w) return [r, ...w]; if (w === null) return null; } return false; };
   const wys = (st, r) => { const k = typeof r === 'number' ? r : r.k, i = st.f.findIndex((f, j) => st.h[j] && gora(st, j) === k); return i < 0 ? 0 : st.h[i]; };
-  const d = rec(lekka(s)); if (!d) return null; let st = lekka(s); for (const r of d) { DROGA.set(klucz(st), r); grajO(st, r); } if (DROGA.size > 4000) DROGA.clear(); return d[0]; }
+  const d = rec(lekka(s)); if (!d) return null; let st = lekka(s); for (const r of d) { DROGA.set(pelny(st), r); grajO(st, r); } if (DROGA.size > 4000) DROGA.clear(); return d[0]; }
 const G = {
   id: 'perly', nazwa: 'Korale Mamusi', krotko: 'Pasjans otwarty we dwoje, na zmianę i w ciszy: nawlecz sznur korali', plik: 'spec-coop-klimat/coop-klimat-muminki-perly.txt', talia: 'fiolet',
   wersja: 'Ty i bot na zmianę (ty zaczynasz); jokery to kieszenie (poziom łatwy). Bot gra w ciszy, jego ruchy są w dzienniku. Oboje spasowaliście po kolei: koniec.',

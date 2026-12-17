@@ -22,8 +22,8 @@ DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
 
 MUMINKI I ALL IN W STOLIKU, dokończenie (przerwane 2026-12-15, limit tygodniowy)
 Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
-- Gotowe: całe All In (5 gier); Muminki: randki, zima, perly, buka, zielnik, teatr, park, melodia, wyspy, przyjecie i bukiety (2026-12-17).
-- Nietknięte, w kolejności wg miodu: pary (+3), wyprawa (+2), kapelusz (+2), kometa (+1), latarnie (+1), listopad (+1), powodz (0), goscie (0), pamietnik (0). Pracować małymi paczkami: jedna gra = jeden commit.
+- Gotowe: całe All In (5 gier); Muminki: randki, zima, perly, buka, zielnik, teatr, park, melodia, wyspy, przyjecie, bukiety i pary (2026-12-17).
+- Nietknięte, w kolejności wg miodu: wyprawa (+2), kapelusz (+2), kometa (+1), latarnie (+1), listopad (+1), powodz (0), goscie (0), pamietnik (0). Pracować małymi paczkami: jedna gra = jeden commit.
 - Tryb: jedna gra naraz, bez równoległych agentów. Gra = kod, spec-test, gry, diagnoza, ekran, wpis w spis.js, commit, push.
 - park: testy i wygrane zgodne z zasadami, nieobejrzany zrzut ekranu.
 - Na koniec: pełne npm test, gh run, curl żywych stron.

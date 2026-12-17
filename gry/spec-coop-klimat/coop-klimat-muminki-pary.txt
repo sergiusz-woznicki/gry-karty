@@ -10,7 +10,7 @@ Karty
  * Postacie na figurach. Gdy zdejmiesz parę figur, robią swoje:
    MUMINEK (K) i MUMINEK Z MIGOTKĄ (A) tańczą do rana: zagraj jeszcze raz.
    PANNA MIGOTKA (Q) zaprasza każdego: następny ruch drugiej osoby może być z całej sali.
-   MAŁA MI (J) wciska się w kolejkę: w następnej parze (kogokolwiek) jedna karta może być wierzchem dowolnej kolejki, nawet niewolnym.
+   MAŁA MI (J) wciska się w kolejkę: w następnej parze (kogokolwiek) jedna karta może być wierzchem dowolnej kolejki, nawet niewolnym. Czeka na parę także po schowku i pasie.
 
 Przygotowanie
 
@@ -24,7 +24,7 @@ Wolna karta (jak w Mahjong pasjansie)
 Ruch (na zmianę, obowiązkowy)
 
  * PARA: zdejmij dwie wolne karty tej samej rangi (kolor obojętny). Co najmniej jedna z twojej strony, ze środkowej kolejki albo z twojego schowka. Druga może być skądkolwiek.
- * Albo SCHOWEK: wolną kartę ze swojej strony połóż na swoim jokerze. Stamtąd zejdzie tylko w parze.
+ * Albo SCHOWEK: wolną kartę ze swojej strony połóż na swoim jokerze. Stamtąd zejdzie tylko w parze z kartą z kolejki. Ze schowka drugiej osoby nie korzystasz.
  * Nie masz ruchu: pas. Oboje spasowaliście po kolei: koniec. Sala pusta i schowki puste: wygrana.
 
 Cisza
@@ -53,5 +53,5 @@ Podpowiedzi
 
 Skąd te liczby (sim/pary.js; solver: czy rozdanie da się rozwiązać przy najlepszej grze; rozsądni gracze patrzą ruch naprzód)
 
- * Rozwiązywalne: łatwo i normalnie 100%, trudno 65%. Rozsądni gracze: łatwo 91%, normalnie 77%, trudno 23%.
- * Moce postaci nie pomagają rozsądnym graczom (normalnie bez mocy: 80%). Bez nich gra jest uboższa, a nie łatwiejsza: pomagają tylko z planem.
+ * Rozwiązywalne: łatwo i normalnie 100%, trudno 67%. Rozsądni gracze: łatwo 88%, normalnie 81%, trudno 21%.
+ * Moce postaci nie pomagają rozsądnym graczom (normalnie bez mocy: 84%). Bez nich gra jest uboższa, a nie łatwiejsza: pomagają tylko z planem.

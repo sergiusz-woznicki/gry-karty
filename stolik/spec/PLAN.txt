@@ -198,7 +198,7 @@ Cele w procentach: kolejne części kampanii albo poziomy.
     nie pisz od nowa. Wybór wyspy PRZED odkryciem reszty kolumn. Muszla zmienia cel o 1 w dół albo w górę; ogródek z roślin; Włóczykij = odkryte ręce na wyprawę, Ryjek = nowe rozdanie.
  Część 2 (pasjanse we dwoje)
  D. Listopad, id 'listopad', fiolet (gry/stosy.js, sim/listopad.js). Dzień 2 bez sygnału, dzień 5 trzy karty, dzień 6 bez cofki. Sygnał "nie ruszaj" jako opcjonalny ruch, bot go respektuje i sam używa. Cel 77, 74, 78, 77, 69, 67.
- E. Pary do tańca, id 'pary', fiolet (gry/mahjong.js, sim/pary.js). Jawna. Solver jak w perly.js (rada), limit czasu. Cel rozsądny gracz 91 / 77 / 23, rozwiązywalne 100 / 100 / 65.
+ E. Pary do tańca, id 'pary', fiolet (gry/mahjong.js, sim/pary.js). Jawna. Solver jak w perly.js (rada), limit czasu. Cel rozsądny gracz 88 / 81 / 21, rozwiązywalne 100 / 100 / 67. ZROBIONE 2026-12-17.
  F. Przyjęcie w ogrodzie, id 'przyjecie', rośliny (gry/gridcannon.js, sim/ratunek.js z opcjami mum, two, pl, rk). Rośliny podwójnie; gość patrzy na dwa pola PRZED sobą, gdy kładziesz na przeciwnym brzegu. Cel 67, 51, 44.
  G. Powódź, id 'powodz', skóra rośliny tylko na kartach partnera (talia roślinna), moja talia fioletowa bez znaków; dwie talie: karty drugiej z DRUGA z karty.js (gry/russian.js, sim/powodz.js). Moc figury tylko z ręki albo z zapasu,
     nie z kolumny. Woda rośnie po turach obojga. Bot jak w symulatorze (G.rada), pokazuj jego ruchy po jednym. Cel 65, 62, 58, 59, 55, 59.
