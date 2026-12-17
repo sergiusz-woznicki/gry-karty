@@ -1,0 +1,49 @@
+KWADRAT
+2 os, 16 kart (A 2 3 4 w czterech kolorach), ok. 5 min na rozdanie. Dokładacie karty w kwadrat 4×4, aż ktoś nie może. Lech Pijanowski.
+Wg L. Pijanowskiego, Przewodnik gier, s. 329-332 (kwadrat dla dwu osób).
+
+W skrócie: na zmianę dokładacie po karcie do leżących. W rzędzie i kolumnie nie może się powtórzyć liczba ani kolor. Kto nie może dołożyć, przegrywa.
+
+
+Przygotowanie
+
+ * Potasuj 16 kart, po 8 na rękę. Wiesz więc dokładnie, co ma przeciwnik. Można grać w odkryte karty.
+
+Tura
+
+ * Zaczynający kładzie dowolną kartę. Potem na zmianę po jednej.
+ * Karta musi dotykać bokiem (nie rogiem) którejś z leżących.
+ * W rzędzie ani w kolumnie nie może być dwóch kart tej samej liczby ani dwóch tego samego koloru. Luka między kartami nic nie zmienia.
+ * Najwyżej cztery rzędy i cztery kolumny. Gdzie leży kwadrat, wychodzi w trakcie gry.
+
+Koniec rozdania: gdy ktoś wyłoży wszystkie karty albo gracz na ruchu nie może nic dołożyć.
+
+Punkty
+
+ * Ostatni dołożył i przeciwnik nie ma ruchu: +4. Wyłożył wszystkie karty: +8.
+ * Przegrany: minus suma oczek z ręki (as 1).
+
+Partia: dwa rozdania na tych samych kartach. W drugim zamieniacie się rękami i zaczyna drugi gracz. Wygrywa suma. Zapiszcie sobie ręce przed pierwszym rozdaniem. Dłużej: cztery rozdania.
+
+
+Wariant
+
+ * Jak u autora: za każdym razem nowe karty, do 16 punktów na plusie albo minusie.
+
+Inne tryby: solo, koop nie ma. Autor ma też wersję na 4 os (A-6, po 6 kart, kwadrat 6×6), tu niesprawdzoną.
+
+
+Podpowiedzi
+
+ * Licz, ile ruchów zostawiasz przeciwnikowi, a ile sobie.
+ * Pole, na które pasuje tylko twoja karta, to ruch w zapasie. Takie pola zostaw na koniec, a przeciwnikowi jego zapas zabieraj.
+ * Pole wypada z gry, gdy w jego rzędzie i kolumnie razem są już wszystkie liczby albo wszystkie kolory.
+ * Czwarty rząd albo kolumna zamyka kwadrat z tej strony: często zabiera kilka ruchów naraz.
+ * Gdy przegrywasz, pozbywaj się czwórek i trójek.
+
+
+Skąd te liczby (sim/kwadrat.mjs, rozdania policzone do końca)
+
+ * Rozdanie: zwykle 9-12 kart, do wyboru ok. 20 ruchów na początku i kilka pod koniec. Wszystkie karty udaje się wyłożyć rzadko (1% przy grze losowej).
+ * Przy bezbłędnej grze zaczynający wygrywa 53% z 200 rozdań, ale to, kto wygra, wynika już z rozdania. Stąd te same karty dwa razy: dwaj bezbłędni gracze remisują wtedy każdą parę (60 na 60).
+ * Wygrywa lepszy: bot liczący wszystko do końca wygrał 60 z 60 par z botem liczącym tylko końcówkę, a ten 52 z 60 (3 remisy) ze słabym.

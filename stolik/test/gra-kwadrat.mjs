@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict'; import G from '../gry/kwadrat.js'; import * as Q from '../wspolne/kwadrat.js'; import { K, talia } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz, zamknij } from '../wspolne/stol.js';
+const [C, D, H, P] = [0, 1, 2, 3], nowy = (x = {}, z = 1) => nowyMecz(G, { bot: 'mocny', partia: '2', ...x }, z), A = [K(P, 2), K(P, 4), K(H, 3), K(D, 1), K(C, 1), K(C, 2), K(C, 3), K(C, 4)], B = talia(1, 4).filter(k => !A.includes(k));
+const ust = () => { const s = G.rozdaj(nowy()); s.rece = [A.slice(), B.slice()]; s.tura = 0; return s; }, kladz = (s, k, r, c) => { const x = G.ruchy(s).find(y => y.k === k && y.i === (r + 3) * 7 + c + 3); assert.ok(x, `nie wolno ${k} na ${r},${c}`); G.graj(s, x); };
+// dwie partie przykładowe Pijanowskiego (ryc. 150 i 151); pierwsza karta w 0,0
+let s = ust(); for (const [k, r, c] of [[K(C, 4), 0, 0], [K(H, 2), 0, 1], [K(C, 3), 1, 1], [K(D, 4), -1, 1], [K(C, 2), -1, 2], [K(P, 3), -1, 0], [K(D, 1), 0, -1], [K(D, 2), 1, 0], [K(P, 4), 1, -1], [K(P, 1), 2, 1], [K(H, 3), 2, 2]]) { assert.ok(!s.koniec); kladz(s, k, r, c); }
+assert.ok(s.koniec); assert.deepEqual(G.wynik(s).punkty, [4, -8]);
+s = ust(); for (const [k, r, c] of [[K(C, 3), 0, 0], [K(H, 4), 0, -1], [K(P, 2), 0, 1], [K(D, 2), -1, 0], [K(H, 3), 1, 1], [K(P, 1), 1, 0], [K(C, 4), -1, 1], [K(P, 3), -1, -1], [K(C, 2), 1, -1], [K(H, 1), -1, 2], [K(D, 1), 2, -1], [K(D, 4), 1, 2]]) { assert.ok(!s.koniec); kladz(s, k, r, c); }
+assert.ok(s.koniec); assert.deepEqual(G.wynik(s).punkty, [-5, 4]);
+// nie rogiem, nie ta sama liczba ani kolor w linii (także przez lukę), nie poza 4 x 4
+s = ust(); kladz(s, K(C, 4), 0, 0); const wolno = (k, r, c) => G.ruchy(s).some(x => x.k === k && x.i === (r + 3) * 7 + c + 3); assert.ok(wolno(K(H, 2), 0, 1) && !wolno(K(H, 2), 1, 1) && !wolno(K(H, 4), 0, 1)); kladz(s, K(H, 2), 0, 1); assert.ok(!wolno(K(C, 3), 0, 2) && wolno(K(C, 3), 1, 1)); kladz(s, K(C, 3), 1, 1); kladz(s, K(D, 4), 1, 2); kladz(s, K(P, 2), 1, 3); assert.ok(G.ruchy(s).every(x => x.i % 7 >= 3)); // kolumny 0-3 zajęte: w lewo już nie
+// pusta ręka: koniec od razu, 8 punktów
+s = ust(); s.rece = [[K(C, 1)], [K(D, 2), K(H, 3)]]; G.graj(s, { k: K(C, 1), i: 24 }); assert.ok(s.koniec); assert.deepEqual(G.wynik(s).punkty, [8, -5]);
+// rewanż: te same karty, zamiana rąk i zaczynającego; następna para ma inne; do 16 kończy się tylko po parze
+for (let z = 1; z < 20; z++) { const m = nowy({ partia: '4' }, z), a = G.rozdaj(m), b = G.rozdaj({ ...m, nr: 1 }), c = G.rozdaj({ ...m, nr: 2 }); assert.deepEqual([b.rece, b.tura, b.rew], [[a.rece[1], a.rece[0]], 1 - a.tura, true]); assert.notDeepEqual(c.rece, a.rece); }
+for (const [nr, partia, punkty, kon] of [[1, '2', [4, -8], false], [2, '2', [4, -4], true], [2, '4', [4, -4], false], [4, '4', [4, -4], true], [1, '16', [4, -17], false], [2, '16', [0, -15], false], [2, '16', [4, -16], true]]) assert.equal(!!G.koniecMeczu({ nr, punkty, o: { partia } }), kon);
+// mocny jest bezbłędny: z samym sobą każda para remisowa, ze średnim nigdy nie przegrywa pary
+for (const [b, i] of [['mocny', 0], ['sredni', 0], ['sredni', 1], ['sredni', 2]]) { const m = nowy({ bot: 'mocny' }, 40 + i), l = los(i + 1); while (!G.koniecMeczu(m)) { const t = G.rozdaj(m); while (!t.koniec) { t.bot = b; G.graj(t, G.rada(t, l)); } zamknij(G, m, t); } const d = m.punkty[0] - m.punkty[1]; assert.ok(b === 'mocny' ? d === 0 : d >= 0, `${b}: ${m.punkty}`); }
+// wartość i wygrana zgodne; obrót planszy nie zmienia wyniku
+{ const l = los(9); for (let i = 0; i < 40; i++) { const t = G.rozdaj(nowy({}, i + 1)); let d = Q.nowa(0, 0); const maska = x => x.reduce((a, k) => a | 1 << ((k >> 4) * 4 + (k & 15) - 1), 0); d = Q.nowa(maska(t.rece[0]), maska(t.rece[1])); while (d.n < 5) { const L = Q.ruchy(d); if (!L.length) break; d = Q.graj(d, L[Math.floor(l() * L.length)]); } assert.equal(Q.wartosc(d, Q.licznik()) > 0, Q.wygrywa(d, Q.licznik())); } }
