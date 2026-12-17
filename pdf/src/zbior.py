@@ -12,8 +12,8 @@ CZAS = {1: '◔', 2: '◑', 3: '●'}
 KAT = [('P', 'PÓŁBRYDŻ', 'i jego rozszerzenia'), ('B', 'WOKÓŁ BRYDŻA', 'brydż uproszczony, we dwoje, solo'), ('C', 'LEWOWE Z LICYTACJĄ', 'przebijanie o kontrakt'),
        ('D', 'LEWOWE Z ZAPOWIEDZIĄ', 'każdy mówi, ile weźmie'), ('E', 'LEWOWE Z NARZUCONYM CELEM', 'cel daje rozdanie albo zadanie'), ('F', 'LEWOWE Z MELDUNKAMI', 'układy z ręki dają punkty'),
        ('G', 'INNE LEWOWE', 'bez licytacji i zapowiedzi'), ('H', 'UKŁADOWE', 'remiki: układy na stół'), ('I', 'UKŁADOWE Z LEWAMI', 'lewa decyduje o układach'),
-       ('J', 'WSPINACZKOWE', 'pozbądź się kart kombinacjami'), ('K', 'KLIMATYCZNE', 'klimat jest trzonem gry'), ('L', 'PASJANSE', 'solo, we dwoje, koop'),
-       ('M', 'POZOSTAŁE', 'zbieranie, licytacja w ciemno, draft, pojedynki')]
+       ('J', 'WSPINACZKOWE', 'pozbądź się kart kombinacjami'), ('K', 'KLIMATYCZNE', 'klimat jest trzonem gry'), ('M', 'POKEROWE', 'układy pokerowe'),
+       ('N', 'ZDOBYWANIE KART', 'ze stołu, z licytacji, z draftu'), ('O', 'POJEDYNKI', 'głównie we dwoje: blef, większość, moce kart'), ('L', 'PASJANSE', 'solo, we dwoje, koop')]
 # plik, tytul, gracze, talia, czas, tryby, mechaniki, rodzina, okazje, parts (sekcje pliku), names (pozycje do indeksow: nazwa albo (nazwa, {nadpisania}))
 G = []
 def g(f, t, os, k, cz, tr, me, kat, ok, parts=None, names=None, parts5=None, cd=None):
@@ -80,7 +80,7 @@ g('inne-rozkaz', 'Rozkaz', '2, 4', '2×13', 2, 'K', 'BIT MAP MOC', 'K', 'ND')
 g('inne-duel-52', 'Duel 52', '1-4', '52', 2, 'K S', 'BIT MOC BLF', 'K', 'ND')
 g('inne-zaciag', 'Zaciąg', '1-3', '2×52', 2, 'K S* C*', 'TAL RYN MOC', 'K', 'ŻND')
 g('inne-pogranicze', 'Pogranicze', '2', '2×52', 2, 'K', 'TAL RYN MAP MOC', 'K', 'ND')
-g('inne-front', 'Front', '1-2', '52', 2, 'K S C', 'POK BIT', 'K', '8NDS')
+g('inne-front', 'Front', '1-2', '52', 2, 'K S C', 'POK BIT', 'M', '8NDS')
 g('solo-card-capture', 'Card Capture', '1', '54', 2, 'S', 'TAL RYN', 'K', 'NS')
 g('solo-peasants-revolt', "Peasant's Revolt", '1', '52', 3, 'S', 'TAL SIL TAB', 'K', 'S')
 g('solo-gridcannon', 'Gridcannon', '1', '54', 1, 'S', 'SIA', 'K', 'S')
@@ -92,16 +92,16 @@ g('solo-cztery-stosy', 'Cztery stosy', '1-4', '52', 1, 'C S', 'PAS', 'L', 'Ż8NK
 g('solo-russian-bank', 'Russian Bank', '2', '2×52', 2, 'K', 'PAS ODK', 'L', 'D', names=['Russian Bank (Crapette)'])
 g('solo-mahjong-pasjans', 'Mahjong pasjans', '1', '52', 1, 'S', 'PAS ODK', 'L', '8S')
 
-g('mix-kasyno-scopa', 'Kasyno i Scopa', '2-4', '40-52', 1, 'K', 'ZBI', 'M', '8KD', names=[('Kasyno', dict(k='52')), ('Scopa', dict(os='2-3', k='40')), ('Scopone', dict(os='4', k='40', tr=['K']))])
-g('inne-kamienice', 'Kamienice', '2-5', '52', 2, 'K', 'AUK CIE', 'M', '8NKD')
-g('inne-patroni', 'Patroni', '2', '52', 1, 'K', 'WIĘ CIE', 'M', 'D')
+g('mix-kasyno-scopa', 'Kasyno i Scopa', '2-4', '40-52', 1, 'K', 'ZBI', 'N', '8KD', names=[('Kasyno', dict(k='52')), ('Scopa', dict(os='2-3', k='40')), ('Scopone', dict(os='4', k='40', tr=['K']))])
+g('inne-kamienice', 'Kamienice', '2-5', '52', 2, 'K', 'AUK CIE', 'N', '8NKD')
+g('inne-patroni', 'Patroni', '2', '52', 1, 'K', 'WIĘ CIE', 'O', 'D')
 g('inne-trzy-rzedy', 'Trzy rzędy', '2-4', '52', 1, 'K', 'POK ODK RYN', 'M', 'NKD')
 g('inne-poker-rownolegly', 'Poker równoległy', '2', '2×32', 1, 'K', 'POK CIE', 'M', 'ND')
-g('inne-lampart', 'Lampart', '2', '2×52', 2, 'K', 'TAB DOB MOC', 'M', '8ND')
-g('inne-gops', 'GOPS', '2-3', '52', 1, 'K', 'CIE BLF', 'M', '8D')
-g('inne-cuttle', 'Cuttle', '2, 4', '52', 1, 'K', 'MOC TAB', 'M', 'ND')
-g('inne-sasiedzi', 'Sąsiedzi', '2-4', '52', 2, 'K', 'DRA SIL TAB', 'M', 'NK')
-g('inne-lancuch', 'Łańcuch', '2-4', '80', 2, 'K', 'DRA SIL TAB', 'M', 'NK')
+g('inne-lampart', 'Lampart', '2', '2×52', 2, 'K', 'TAB DOB MOC', 'O', '8ND')
+g('inne-gops', 'GOPS', '2-3', '52', 1, 'K', 'CIE BLF', 'O', '8D')
+g('inne-cuttle', 'Cuttle', '2, 4', '52', 1, 'K', 'MOC TAB', 'O', 'ND')
+g('inne-sasiedzi', 'Sąsiedzi', '2-4', '52', 2, 'K', 'DRA SIL TAB', 'N', 'NK')
+g('inne-lancuch', 'Łańcuch', '2-4', '80', 2, 'K', 'DRA SIL TAB', 'N', 'NK')
 
 # miary 1-5: los (ile wynik zalezy od rozdania), zasady (ile do zapamietania), strategia (ile decyzji i jak glebokich).
 # miod = 2 x strategia - los - zasady (od -8 do 8). Szacunek wg symulacji (przewaga mocnego) i dlugosci zasad.

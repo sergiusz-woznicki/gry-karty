@@ -170,8 +170,6 @@ L. KLIMATYCZNE (klimat jest trzonem gry)
  * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 3·4·3 -1.
  * Zaciąg [inne-zaciag]: 1-3 os, 2×52k, średnia, K S* C*. TAL RYN TAB SIL. Okazje: ŻND. Miary: 2·2·4 +4. Od 2026-12-15 z zapleczem, rynek losowy (5-10 kart).
  * Pogranicze [inne-pogranicze]: 2 os, 2×52k, średnia, K. TAL RYN MAP MOC. Okazje: ND. Miary: 2·3·4 +3.
- * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4.
- * Front [inne-front]: 1-2 os, 52k, średnia, K S C. POK BIT. Okazje: 8NDS. Miary: 2·2·4 +4. Wariant: pięć kart na flagę (jak w pokerze), 5 flag.
  * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 3·2·3 +1.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0.
  * Gridcannon [solo-gridcannon]: 1 os, 54k, szybka, S. SIA. Okazje: S. Miary: 4·3·2 -3.
@@ -180,7 +178,39 @@ L. KLIMATYCZNE (klimat jest trzonem gry)
 
 
 ==============================================
-M. PASJANSE (solo, we dwoje, koop)
+M. POKEROWE (układy pokerowe)
+==============================================
+
+ * Poker [inne-poker]: 2-10 os, 52k, długa, K. POK BLF. Okazje: NKD. Miary: 3·3·5 +4. Klasyka: Texas Hold'em, Omaha, dobierany, stud.
+ * Poker równoległy [inne-poker-rownolegly]: 2 os, 2×32k, szybka, K. POK CIE. Okazje: ND. Miary: 1·2·3 +3. Klasyka (Quintet, Phillips 1953).
+ * Trzy rzędy [inne-trzy-rzedy]: 2-4 os, 52k, szybka, K. POK ODK RYN. Okazje: NKD. Miary: 3·2·3 +1. Nowa (Open-Face Chinese Poker z rynkiem).
+ * Front [inne-front]: 1-2 os, 52k, średnia, K S C. POK BIT. Okazje: 8NDS. Miary: 2·2·4 +4. Wariant: pięć kart na flagę (jak w pokerze), 5 flag.
+
+
+==============================================
+N. ZDOBYWANIE KART (ze stołu, z licytacji, z draftu)
+==============================================
+
+ * Kasyno [mix-kasyno-scopa]: 2-4 os, 52k, szybka, K. ZBI. Okazje: 8KD. Miary: 3·3·3 +0.
+ * Scopa [mix-kasyno-scopa]: 2-3 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 3·2·3 +1.
+ * Scopone [mix-kasyno-scopa]: 4 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·2·4 +4.
+ * Kamienice [inne-kamienice]: 2-5 os, 52k, średnia, K. AUK CIE. Okazje: 8NKD. Miary: 2·2·4 +4. Nowa (w stronę For Sale).
+ * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4.
+ * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 2·3·4 +3.
+
+
+==============================================
+O. POJEDYNKI (głównie we dwoje: blef, większość, moce kart)
+==============================================
+
+ * Patroni [inne-patroni]: 2 os, 21 z 52k, szybka, K. WIĘ CIE. Okazje: D. Miary: 2·2·4 +4. Nowa (w stronę Hanamikoji).
+ * GOPS [inne-gops]: 2-3 os, 52k, szybka, K. CIE BLF. Okazje: 8D. Miary: 1·1·3 +4.
+ * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 3·3·3 +0.
+ * Lampart [inne-lampart]: 2 os, 2×52k, średnia, K. TAB DOB MOC. Okazje: 8ND. Miary: 2·2·3 +2. Klasyka (Robert Abbott, 1963).
+
+
+==============================================
+P. PASJANSE (solo, we dwoje, koop)
 ==============================================
 
  * FreeCell [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6.
@@ -193,25 +223,7 @@ M. PASJANSE (solo, we dwoje, koop)
 
 
 ==============================================
-N. POZOSTAŁE (zbieranie, licytacja w ciemno, draft, pojedynki)
-==============================================
-
- * Kasyno [mix-kasyno-scopa]: 2-4 os, 52k, szybka, K. ZBI. Okazje: 8KD. Miary: 3·3·3 +0.
- * Scopa [mix-kasyno-scopa]: 2-3 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 3·2·3 +1.
- * Scopone [mix-kasyno-scopa]: 4 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·2·4 +4.
- * Kamienice [inne-kamienice]: 2-5 os, 52k, średnia, K. AUK CIE. Okazje: 8NKD. Miary: 2·2·4 +4. Nowa (w stronę For Sale).
- * Patroni [inne-patroni]: 2 os, 21 z 52k, szybka, K. WIĘ CIE. Okazje: D. Miary: 2·2·4 +4. Nowa (w stronę Hanamikoji).
- * Trzy rzędy [inne-trzy-rzedy]: 2-4 os, 52k, szybka, K. POK ODK RYN. Okazje: NKD. Miary: 3·2·3 +1. Nowa (Open-Face Chinese Poker z rynkiem).
- * Poker [inne-poker]: 2-10 os, 52k, długa, K. POK BLF. Okazje: NKD. Miary: 3·3·5 +4. Klasyka: Texas Hold'em, Omaha, dobierany, stud.
- * Poker równoległy [inne-poker-rownolegly]: 2 os, 2×32k, szybka, K. POK CIE. Okazje: ND. Miary: 1·2·3 +3. Klasyka (Quintet, Phillips 1953).
- * Lampart [inne-lampart]: 2 os, 2×52k, średnia, K. TAB DOB MOC. Okazje: 8ND. Miary: 2·2·3 +2. Klasyka (Robert Abbott, 1963).
- * GOPS [inne-gops]: 2-3 os, 52k, szybka, K. CIE BLF. Okazje: 8D. Miary: 1·1·3 +4.
- * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 3·3·3 +0.
- * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 2·3·4 +3.
-
-
-==============================================
-O. MUMINKI I ALL IN (osobne książeczki)
+Q. MUMINKI I ALL IN (osobne książeczki)
 ==============================================
 
 Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
@@ -245,7 +257,7 @@ Wszystkie C*, S* o ile podane 1 os; opis i obrazki kart: coop-klimat-karty.
 
 
 ==============================================
-P. CZEGO NIE MA
+R. CZEGO NIE MA
 ==============================================
  * Odradzane przeze mnie: Follow-the-Suit, Durak, Cribbage, Klaberjass, Jo-Jotte, Belote, Schafkopf.
  * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo.
@@ -253,7 +265,7 @@ P. CZEGO NIE MA
  * Brydż pełny (4 os): podręczniki w _ref/brydz.
 
 ==============================================
-R. ODRZUCONE (gry/odrzucone/, poza PDF i README)
+S. ODRZUCONE (gry/odrzucone/, poza PDF i README)
 ==============================================
 Wyjęte ze zbioru: za dużo losu albo zasad, albo dublują inne. Pliki zostają, utrzymywane z niskim priorytetem. Powody: CZARNA LISTA w historii gita info/_todo.txt.
  * Brydż solo (talia znaczona) [odrzucone/tt-solo-bridge-CUSTOM]: 1 os, 52k, średnia, S. LEW LIC DZI. Okazje: S. Miary: 3·5·3 -2.
