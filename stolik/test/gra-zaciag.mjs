@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict'; import G, { sila, plan } from '../gry/zaciag.js'; import { K, R, S, DRUGA } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz, obraz, podziel } from '../wspolne/stol.js'; import { klucz } from '../wspolne/bot.js';
+import assert from 'node:assert/strict'; import G, { sila, plan } from '../gry/zaciag.js'; import { K, R, S, DRUGA } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { kolejnyMecz, nowyMecz, obraz, podziel } from '../wspolne/stol.js'; import { klucz } from '../wspolne/bot.js';
 const [C, D, H, P] = [0, 1, 2, 3], nowe = (tryb, z = 1) => { const s = G.rozdaj(nowyMecz(G, { tryb }, z), los(z + 2)); s.tura = 0; s.start = 0; return s; };
 // tura gracza p z daną ręką (faza zagraj); Z: karty w złoto
 const reka = (s, t, p = s.tura) => { s.tura = p; s.reka = t.slice(); s.faza = 'zagraj'; s.rece = s.g.map(() => []); s.rece[p] = t.filter(k => S(k) !== D); s.zostaje = []; s.kupione = []; return s; };
@@ -64,4 +64,6 @@ for (const tryb of ['2', 'k2']) for (let z = 1; z <= 6; z++) { const m = nowyMec
     G.graj(s, G.szybki(s, L, l)); } assert.ok(s.koniec); }
 // ruch bota tylko w dzienniku (G.opis), z tym, co kupił; środek stołu go nie powtarza
 for (const tryb of ['2', 'k2']) { const m = nowyMecz(G, { tryb }, 1), s = G.rozdaj(m, los(1)), l = los(5); let n = 0, kupna = 0; while (!s.koniec && n++ < 4000) { const r = G.szybki(s, G.ruchy(s), l), o = G.opis(s, r); if (s.faza === 'kupno' && r !== 'koniec') { assert.match(o, /^kupno .+ za \d+$/); kupna++; } const p = s.tura; G.graj(s, r); if (p) assert.doesNotMatch(obraz(G, s, m, 0, { mysli: true }).srodek, /zagrał|kupione|wróg wziął/); } assert.ok(kupna > 5); }
+// kolejne gry zaczyna się na zmianę; porzucona bez ruchu nie zmienia kolejki; w koopie zawsze ty
+{ let m = nowyMecz(G, { tryb: '2' }, 1), k = 1; const z = () => k++ * 7919; for (let i = 0; i < 20; i++) { const x = kolejnyMecz(G, { tryb: '2' }, m, true, z); assert.equal(x.start, 1 - m.start); assert.equal(kolejnyMecz(G, { tryb: '2' }, x, false, z).start, x.start); m = x; } assert.equal(kolejnyMecz(G, { tryb: 'k2' }, { n: 2, start: 0 }, true, z).start, 0); }
 console.log('zaciag: zasady OK');
