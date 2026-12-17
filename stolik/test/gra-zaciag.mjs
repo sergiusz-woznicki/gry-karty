@@ -62,4 +62,6 @@ for (const tryb of ['2', 'k2']) for (let z = 1; z <= 6; z++) { const m = nowyMec
       if (typeof r === 'object') { const t = r.z.map(k => 'k' + k); assert.ok(t.every(x => html.includes(`data-t="${x}"`)), 'karta w złoto jest na ekranie'); assert.equal(klucz(G.zaznacz(s, r.z)), klucz(r)); assert.ok(podziel(G, s, L, t.slice(0, 1)).mozna.has(t[0])); }
       else { assert.ok(html.includes(`data-r="${r}"`), `ruch ${G.etykieta(s, r)} jest klikalny na ekranie (${s.faza})`); assert.equal(G.zaznacz(s, [r]), r); } }
     G.graj(s, G.szybki(s, L, l)); } assert.ok(s.koniec); }
+// ruch bota tylko w dzienniku (G.opis), z tym, co kupił; środek stołu go nie powtarza
+for (const tryb of ['2', 'k2']) { const m = nowyMecz(G, { tryb }, 1), s = G.rozdaj(m, los(1)), l = los(5); let n = 0, kupna = 0; while (!s.koniec && n++ < 4000) { const r = G.szybki(s, G.ruchy(s), l), o = G.opis(s, r); if (s.faza === 'kupno' && r !== 'koniec') { assert.match(o, /^kupno .+ za \d+$/); kupna++; } const p = s.tura; G.graj(s, r); if (p) assert.doesNotMatch(obraz(G, s, m, 0, { mysli: true }).srodek, /zagrał|kupione|wróg wziął/); } assert.ok(kupna > 5); }
 console.log('zaciag: zasady OK');

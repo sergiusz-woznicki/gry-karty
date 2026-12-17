@@ -106,7 +106,8 @@ const G = {
   jawny: () => true, // ręka gracza w turze jest odkryta: każdy ruch widać
   opis(s, r) { // co ruch zrobił: dla zagrania cały skutek tury, dla końca tury także ruch wroga
     if (s.faza === 'zagraj') { const d = kopia(s); G.graj(d, r); return d.dzial.tekst; }
-    if (s.faza === 'wyrzuc' && s.koop) { const d = kopia(s); G.graj(d, r); return `${G.etykieta(s, r)}; wróg: ${(d.wrogOpis || []).join(', ')}`; }
+    if (s.faza === 'wyrzuc') { const o = r === 'nie' ? 'nic nie wyrzucone' : `${nazwa(r)} wyrzucone na zawsze`; if (!s.koop) return o; const d = kopia(s); G.graj(d, r); return `${o}; wróg: ${(d.wrogOpis || []).join(', ')}`; }
+    if (s.faza === 'kupno') return r === 'koniec' ? (s.kupione.length ? 'koniec zakupów' : 'bez zakupów') : `kupno ${nazwa(r)} za ${koszt(r)}`;
     return G.etykieta(s, r);
   },
   horyzont: 24,
@@ -141,13 +142,12 @@ const G = {
     const gr = {}; for (let p = 0; p < s.n; p++) { const x = s.g[p]; gr[p] = { info: `${s.koop ? '' : `życie <b>${Math.max(0, x.zycie)}</b> · `}${murTxt(x)} · talia ${x.talia.length}, zużyte ${x.zuz.length}` }; }
     const jedna = (k, i) => { const akt = moja && (s.faza === 'kupno' || s.faza === 'odplyw') && s.rece[ja].includes(k), h = U.cel('k' + k, `${nazwa(k)}<small>${koszt(k)}</small>`, `karta k${S(k)}`); return `<div>${akt ? h.replace('data-t=', `data-r="${k}" data-t=`) : h}${s.koop && i < 2 ? '<div class="opis"><small><b>▸ wróg</b></small></div>' : ''}</div>`; };
     const ryn = `<div class="stosy" style="grid-template-columns:repeat(5,auto)">${s.rynek.map(jedna).join('')}</div>`;
-    const wr = s.koop ? `<div class="wynik">wasze życie <b>${Math.max(0, s.zycie)}</b> · wróg <b>${Math.max(0, s.wrog)}</b>${s.mur ? ` · mur wroga <b>${s.mur}</b>` : ''}</div>${s.wrogOpis ? `<div class="opis">wróg wziął: ${s.wrogOst.map(ka).join(' ')}${s.wrogOpis.length ? ` (${s.wrogOpis.join('; ')})` : ''}</div>` : ''}` : '';
-    const ost = s.dzial ? `<div class="opis">${s.dzial.p === ja ? 'ty' : N[s.dzial.p]} zagrał${s.dzial.p === ja ? 'eś' : ''}: ${s.dzial.tekst}</div>` : '';
+    const wr = s.koop ? `<div class="wynik">wasze życie <b>${Math.max(0, s.zycie)}</b> · wróg <b>${Math.max(0, s.wrog)}</b>${s.mur ? ` · mur wroga <b>${s.mur}</b>` : ''}</div>` : '';
     const Z = (U.zazn || []).map(t => +t.slice(1)), sk = moja && s.faza === 'zagraj' ? `<div class="opis">Wyjdzie: ${tekstTury(s, plan(s, Z))}</div>` : '';
     const grupy = k => [1, 0, 2, 3].map(c => { const t = k.filter(x => S(x) === c).sort((a, b) => R(b) - R(a)); return t.length ? `<div class="kolor"><b class="k${c}">${ZNAK[c]}</b>${t.map(x => !moja || (s.faza === 'zagraj' && c === 1) ? `<span class="karta k${c}">${nazwa(x)}</span>` : U.cel('k' + x, nazwa(x), `karta k${c}`)).join('')}</div>` : ''; }).join('');
     let reka = ''; if (!s.koniec) { if (s.tura === ja) reka = s.faza === 'zagraj' ? `<div class="karty">${grupy(s.reka)}</div>` : s.faza === 'wyrzuc' ? `<div class="karty">${s.zostaje.slice().sort((a, b) => S(a) - S(b) || R(a) - R(b)).map(k => { const h = U.cel('k' + k, nazwa(k), `karta k${S(k)}`); return s.rece[ja].includes(k) ? h.replace('data-t=', `data-r="${k}" data-t=`) : h; }).join('')}</div>` : ''; else if (s.reka.length) reka = `<div class="opis">ręka: ${s.reka.map(ka).join(' ')}</div>`; }
     const pyt = !moja ? '' : s.faza === 'zagraj' ? 'Kliknij karty, które mają dać złoto zamiast działać (♦ działa zawsze). Potem zatwierdź albo: Wszystko działa.' : s.faza === 'kupno' ? `Masz ${s.zloto} złota: kliknij kartę z rynku albo koniec zakupów.` : s.faza === 'odplyw' ? 'Nic nie kupiłeś: wybierz kartę, która wypada z rynku.' : 'Wyrzucić na zawsze jedną zagraną kartę?';
-    return { info: [`talia rynku: ${s.tal.length}`], gracze: gr, srodek: `${wr}${ryn}${ost}${sk}${s.kupione.length ? `<div class="opis">kupione: ${s.kupione.map(ka).join(' ')}</div>` : ''}`, reka, pytanie: pyt };
+    return { info: [`talia rynku: ${s.tal.length}`], gracze: gr, srodek: `${wr}${ryn}${sk}${moja && s.kupione.length ? `<div class="opis">kupione: ${s.kupione.map(ka).join(' ')}</div>` : ''}`, reka, pytanie: pyt };
   },
 };
 export default G;
