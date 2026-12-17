@@ -28,4 +28,9 @@ for (const ciemny of [false, true]) for (const [w, h] of [[1000, 1400], [390, 16
   if (w === 1000 && !ciemny) { await pg.click('#filtry button[data-v="S"]'); await pg.click('#filtry button[data-v="◔"]'); await pg.screenshot({ path: `${K}/glowna-filtr.png` }); console.log('widoczne po filtrze', (await widoczne(pg)).join(', ')); await pg.click('#filtry button[data-f="zero"]'); }
   await pg.close();
 }
+{ // kolejność w grupie: ocena, potem miód; klik w gwiazdkę nic nie przesuwa, dopiero następne otwarcie strony
+  const pg = await br.newPage({ viewport: { width: 1000, height: 1400 } }); await pg.goto(adres); const grupy = () => pg.evaluate(() => [...document.querySelectorAll('main section')].map(s => [...s.querySelectorAll('a')].map(a => [a.getAttribute('href').replace('/', ''), a.querySelector('.mi')?.textContent ?? null])));
+  const g0 = await grupy(), miod = x => x === null ? 99 : +x.trim().split(' ').at(-1).replace('−', '-'); for (const g of g0) for (let i = 1; i < g.length; i++) assert.ok(miod(g[i - 1][1]) >= miod(g[i][1]), `miód nie po kolei: ${g[i - 1]} / ${g[i]}`);
+  const g = g0.find(x => x.length >= 5).map(x => x[0]), ost = g.at(-1), pier = g[0], kl = (id, n) => pg.click(`main a[href="${id}/"] .oc button[data-gw="${n}"]`); await kl(ost, 5); await kl(pier, 2); assert.deepEqual(await grupy(), g0, 'klik przestawił kafelki');
+  await pg.reload(); const g1 = (await grupy()).find(x => x.some(y => y[0] === ost)).map(x => x[0]); assert.deepEqual(g1, [ost, ...g.slice(1, -1), pier], 'kolejność po ocenach'); await pg.close(); }
 await br.close(); srv.close(); console.log('glowna: ok');
