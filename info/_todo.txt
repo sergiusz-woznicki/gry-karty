@@ -2,8 +2,7 @@ DO SPRAWDZENIA (zasady, miary -> ewentualne dodanie do kolekcji i Stolika)
 Każda gra: plik zasad, symulacja i miary, na Stolik tylko to, co wypadnie dobrze. Rozpoznanie źródeł: 2026-12-16.
 Źródła: Pijanowski = skan w _ref/pijan+pasj (KARTY); Foster = Foster's Complete Hoyle, gutenberg.org/ebooks/53881; pagat = pagat.com.
 
-Kolejność (zasady są; poker równoległy i lampart zrobione 2026-12-16; delfy, eleusis i kwadrat dla 2 os 2026-12-17; konstrukcja 2026-12-17 tylko zasady i symulacja: miód +1, na Stolik nie weszła; kwadrat na 4 os 2026-12-17 tylko jako wariant w zasadach; papieżyca joanna 2026-12-17 odrzucona, miód -2):
- 6. cribbage: 5 i 6 kart, 3-4 os (pagat), 7 kart (Foster), licytowany (Pijanowski s. 236); dużo liczenia do 15 i 31
+Kolejność (zasady są; poker równoległy i lampart zrobione 2026-12-16; delfy, eleusis i kwadrat dla 2 os 2026-12-17; konstrukcja 2026-12-17 tylko zasady i symulacja: miód +1, na Stolik nie weszła; kwadrat na 4 os 2026-12-17 tylko jako wariant w zasadach; papieżyca joanna 2026-12-17 odrzucona, miód -2; cribbage skreślony). Lista z kolejnością wyczerpana.
 
 Do szybkiego odsiania:
  - callabra (Pijanowski s. 361): to kasyno, już jest (mix-kasyno-scopa)
