@@ -12,11 +12,12 @@ Przygotowanie
 
 Faza 1: kupno (tyle rund, ile wyżej)
 
- * Odkryj tyle kamienic, ilu jest graczy, i ułóż od najniższej do najwyższej.
- * Licytacja po kolei, zaczyna zwycięzca poprzedniej rundy (w pierwszej: najmłodszy). W swojej kolejce albo podbijasz, albo pasujesz.
-   PODBIJASZ: kładziesz przed sobą więcej zapałek, niż wynosi najwyższa stawka na stole (o jedną albo więcej). Twoja dotychczasowa stawka wlicza się: dokładasz tylko różnicę.
-   PASUJESZ: bierzesz najniższą odkrytą kamienicę i wycofujesz się z tej rundy. Swoją stawkę bierzesz z powrotem bez jednej zapałki, która idzie do banku (jeśli nic nie postawiłeś, nic nie płacisz).
- * Kto zostanie ostatni, bierze najwyższą kamienicę i płaci do banku całą swoją stawkę.
+ * Odkryj tyle kamienic, ilu jest graczy, i ułóż od najniższej do najwyższej. W rundzie grają wszyscy i każdy kupi dokładnie jedną.
+ * Zaczyna zwycięzca poprzedniej rundy, czyli ten, kto wziął najwyższą kamienicę (w pierwszej rundzie: najmłodszy). Dalej w lewo, z pominięciem tych, którzy spasowali, tyle okrążeń, ile trzeba. W swojej kolejce podbijasz albo pasujesz.
+   PODBIJASZ: twoja stawka musi być wyższa od najwyższej na stole, o jedną zapałkę albo więcej. To, co już przed tobą leży, wlicza się: dokładasz tylko różnicę.
+   PASUJESZ: bierzesz najniższą odkrytą kamienicę i w tej rundzie już nie grasz. Jedna zapałka z twojej stawki idzie do banku, reszta wraca do ciebie. Nic nie postawiłeś: nic nie płacisz.
+ * Kto zostanie ostatni, wygrywa rundę: bierze najwyższą kamienicę i płaci do banku całą swoją stawkę (gdy wszyscy przed nim spasowali bez stawki, bierze ją za darmo). On zaczyna następną rundę.
+ * Przykład: najwyższa stawka to 3, przed tobą leży 1. Żeby podbić, dokładasz co najmniej 3 (razem 4). Jeśli potem spasujesz przy stawce 4, trzy zapałki wracają, jedna przepada. Jeśli wygrasz, płacisz 4.
  * Swoje kamienice trzymasz odkryte przed sobą: wszyscy widzą, kto co ma.
 
 Faza 2: sprzedaż (tyle samo rund)
@@ -42,7 +43,7 @@ Inne tryby: solo, koop nie ma; gra stoi na czytaniu, ile kto da.
 Podpowiedzi
 
  * Różnica między najwyższą a najniższą kamienicą w rundzie mówi, ile warto dać. Bliskie karty: pasuj od razu, za darmo.
- * Podbijasz tylko wtedy, gdy zamierzasz dojść do końca: każde podbicie i pas kosztuje zapałkę.
+ * Podbić i potem spasować kosztuje jedną zapałkę, obojętnie jak wysoko doszedłeś; spasować od razu nie kosztuje nic. Pełną stawkę płaci tylko zwycięzca, więc nie podbijaj wyżej, niż naprawdę chcesz zapłacić.
  * Zapałka z licytacji to zapałka z wyniku. Wydanie wszystkiego na asy rzadko się zwraca.
  * W sprzedaży widzisz, co komu zostało. Najwyższą kamienicę kładź, gdy ktoś inny ma jeszcze coś niewiele niższego; najniższe pozbywaj się w rundzie, w której i tak przegrasz.
 

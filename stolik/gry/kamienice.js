@@ -1,9 +1,9 @@
 // Kamienice: jawna licytacja (kto pierwszy pasuje, bierze ruderę), potem sprzedaż naraz. Zasady: gry/wybrane/inne-kamienice.txt, symulator sim/kamienice.js.
 import { S, R, talia, usun, ZNAK, ranga, ile_ } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 const RUND = { 2: 10, 3: 9, 4: 8, 5: 7 }, wart = k => R(k) * 4 + S(k), nazwa = k => ranga(R(k)) + ZNAK[S(k)];
-const aktywni = s => s.w.reduce((a, x, i) => x ? a.concat(i) : a, []), nast = (s, p) => { let q = (p + 1) % s.n; while (!s.w[q]) q = (q + 1) % s.n; return q; };
+const aktywni = s => s.w.reduce((a, x, i) => x ? a.concat(i) : a, []), zwrot = (s, p) => s.pas === '0' ? s.stawka[p] : s.pas === 'x' ? 0 : Math.max(0, s.stawka[p] - 1), ka = k => `<span class="k${S(k)}">${nazwa(k)}</span>`, nast = (s, p) => { let q = (p + 1) % s.n; while (!s.w[q]) q = (q + 1) % s.n; return q; };
 function nowaRunda(s, p0) { s.odkryte = s.talia.splice(0, s.n).sort((a, b) => wart(a) - wart(b)); s.stawka = Array(s.n).fill(0); s.w = Array(s.n).fill(true); s.tura = p0; s.runda++; }
-function sprzedaj(s) { const t = s.wybor.map((k, p) => [k, p]).sort((a, b) => wart(b[0]) - wart(a[0])); s.ostSprz = t.map(([k, p], i) => ({ p, k, z: s.n - 1 - i })); for (const x of s.ostSprz) { s.zap[x.p] += x.z; usun(s.domy[x.p], x.k); } s.wybor = Array(s.n).fill(null); s.runda++; s.pauza++; if (!s.domy[0].length) s.koniec = true; s.tura = 0; }
+function sprzedaj(s) { const t = s.wybor.map((k, p) => [k, p]).sort((a, b) => wart(b[0]) - wart(a[0])); s.ostSprz = t.map(([k, p], i) => ({ p, k, z: s.n - 1 - i })); for (const x of s.ostSprz) { s.zap[x.p] += x.z; usun(s.domy[x.p], x.k); } s.wybor = Array(s.n).fill(null); s.runda++; s.pauza++; s.ost = { sprz: s.ostSprz, nr: s.runda }; if (!s.domy[0].length) s.koniec = true; s.tura = 0; }
 const G = {
   id: 'kamienice', nazwa: 'Kamienice', krotko: 'Licytacja jawna, potem sprzedaż naraz: najładniejsza kamienica bierze najwięcej', plik: 'wybrane/inne-kamienice.txt',
   wersja: 'z botami, 2-5 osób. Zapałki liczy aplikacja. Remis rozstrzyga wyższa kamienica w ostatniej sprzedaży.',
@@ -14,8 +14,8 @@ const G = {
   graj(s, r) {
     const p = s.tura;
     if (s.faza === 'sprzedaz') { s.wybor[p] = r; if (p < s.n - 1) { s.tura = p + 1; return; } return sprzedaj(s); }
-    if (r === 'pas') { const zwrot = s.pas === '0' ? s.stawka[p] : s.pas === 'x' ? 0 : Math.max(0, s.stawka[p] - 1); s.zap[p] += zwrot; s.stawka[p] = 0; s.w[p] = false; const k = s.odkryte.shift(); s.domy[p].push(k); s.ost = { p, pas: true, k };
-      const a = aktywni(s); if (a.length === 1) { const w = a[0], k2 = s.odkryte.shift(); s.domy[w].push(k2); s.ostWygr = { p: w, k: k2, za: s.stawka[w] }; s.stawka[w] = 0; s.pauza++; if (s.runda >= s.rund) { s.faza = 'sprzedaz'; s.runda = 0; s.tura = 0; s.odkryte = []; return; } return nowaRunda(s, w); } s.tura = nast(s, p); return; }
+    if (r === 'pas') { s.zap[p] += zwrot(s, p); s.stawka[p] = 0; s.w[p] = false; const k = s.odkryte.shift(); s.domy[p].push(k); s.ost = { p, pas: true, k };
+      const a = aktywni(s); if (a.length === 1) { const w = a[0], k2 = s.odkryte.shift(); s.domy[w].push(k2); s.ost.wygr = { p: w, k: k2, za: s.stawka[w], nr: s.runda }; s.stawka[w] = 0; s.pauza++; if (s.runda >= s.rund) { s.faza = 'sprzedaz'; s.runda = 0; s.tura = 0; s.odkryte = []; return; } return nowaRunda(s, w); } s.tura = nast(s, p); return; }
     const x = +r.slice(1); s.zap[p] -= x - s.stawka[p]; s.stawka[p] = x; s.ost = { p, x }; s.tura = nast(s, p);
   },
   zamknij(m, s) { m.ostatnia = s.ostSprz ? s.ostSprz.map(x => [x.p, wart(x.k)]) : []; },
@@ -34,17 +34,22 @@ const G = {
   rada: s => s.faza === 'kupno' ? G.szybki(s, G.ruchy(s), () => .5) : null, // licytacja: drzewo przegrywa z prostą regułą (horyzont 8 rund), więc reguła z symulatora
   kandydaci: (s, L) => s.faza === 'kupno' ? L.slice(0, 6) : L,
   tokeny: () => null, etap: s => s.faza, bezDziennika: true, jednostka: 'zapałki', testM: 60, bezPunktow: true,
-  etykieta: (s, r) => typeof r === 'number' ? nazwa(r) : r === 'pas' ? `Pas (biorę ${nazwa(s.odkryte[0])})` : `Podbijam do ${r.slice(1)}`,
+  etykieta: (s, r) => typeof r === 'number' ? nazwa(r) : r === 'pas' ? `Pas (biorę ${nazwa(s.odkryte[0])}${s.stawka[s.tura] ? `, wraca ${zwrot(s, s.tura)} z ${s.stawka[s.tura]}` : ''})` : `Podbijam do ${r.slice(1)}${s.stawka[s.tura] ? ` (dokładam ${r.slice(1) - s.stawka[s.tura]})` : ''}`,
+  opis(s, r) { const p = s.tura, st = s.stawka[p]; return typeof r === 'number' ? '' : r === 'pas' ? `pas, kamienica ${ka(s.odkryte[0])}${st ? ` (ze stawki ${st} wraca ${zwrot(s, p)})` : ''}` : `podbicie do ${r.slice(1)}`; },
+  // koniec rundy kupna (kto wziął najwyższą, za ile, kto zaczyna następną) i wynik sprzedaży: tylko tu, nie w środku stołu
+  zdarzenia(s, r, przed) {
+    const o = s.ost, N = G.nazwy(s); if (!o || o === przed) return [];
+    if (o.wygr) { const { p, k, za, nr } = o.wygr; return [`<b>Rundę ${nr} ${p ? `wygrywa ${N[p]}` : 'wygrywasz ty'}</b>: najwyższa ${ka(k)} ${za ? `za ${za}` : 'za darmo'}${s.faza === 'kupno' ? ` i ${p ? 'zaczyna' : 'zaczynasz'} rundę ${s.runda}` : '. Koniec kupna, teraz sprzedaż'}`]; }
+    return o.sprz ? [`<b>Sprzedaż ${o.nr}</b>: ${o.sprz.map(x => `${N[x.p]} ${ka(x.k)} +${x.z}`).join(', ')}`] : [];
+  },
   potwierdz: (s, r) => `Wystaw ${nazwa(r)}`,
-  wyjasnij: s => ['Starszeństwo: ranga (2 najniższa, A najwyższa), przy tej samej randze ♣ < ♦ < ♥ < ♠.', 'Kupno: podbijasz (stawka wyższa od najwyższej na stole, dokładasz różnicę) albo pasujesz: bierzesz najniższą odkrytą kamienicę i wycofujesz się. ' + (s.pas === '0' ? 'Stawka wraca cała.' : s.pas === 'x' ? 'Stawka przepada.' : 'Stawka wraca bez jednej zapałki.') + ' Ostatni bierze najwyższą i płaci całą stawkę.', `Sprzedaż: każdy kładzie zakrytą kamienicę, odkrywacie naraz. Najwyższa dostaje ${s.n - 1} zapałek, następna o jedną mniej, najniższa nic.`, 'Wygrywa, kto ma najwięcej zapałek.'],
+  wyjasnij: s => ['Starszeństwo: ranga (2 najniższa, A najwyższa), przy tej samej randze ♣ < ♦ < ♥ < ♠.', 'Kupno: podbijasz (stawka wyższa od najwyższej na stole, dokładasz różnicę) albo pasujesz: bierzesz najniższą odkrytą kamienicę i wycofujesz się. ' + (s.pas === '0' ? 'Stawka wraca cała.' : s.pas === 'x' ? 'Stawka przepada.' : 'Stawka wraca bez jednej zapałki.') + ' Kto zostanie ostatni, wygrywa rundę: bierze najwyższą, płaci całą stawkę i zaczyna następną rundę.', `Sprzedaż: każdy kładzie zakrytą kamienicę, odkrywacie naraz. Najwyższa dostaje ${s.n - 1} zapałek, następna o jedną mniej, najniższa nic.`, 'Wygrywa, kto ma najwięcej zapałek.'],
   widok(s, ja, U, m) {
-    const N = G.nazwy(m || s), ka = k => `<span class="k${S(k)}">${nazwa(k)}</span>`, rel = p => p === ja ? 'Ty' : N[p];
     const g = {}; for (let p = 0; p < s.n; p++) g[p] = { info: `zapałki ${s.zap[p]}${s.faza === 'kupno' ? (s.w[p] ? (s.stawka[p] ? ` · stawka <b>${s.stawka[p]}</b>` : '') : ' · pas') : (s.wybor[p] !== null ? ' · wystawił' : '')}<br>${s.domy[p].slice().sort((a, b) => wart(a) - wart(b)).map(ka).join(' ') || '—'}` };
-    const os = s.ostSprz ? `<div class="opis">sprzedaż: ${s.ostSprz.map(x => `${rel(x.p)} ${ka(x.k)} +${x.z}`).join(', ')}</div>` : '', ow = s.ostWygr && s.faza === 'kupno' && s.runda > 1 ? `<div class="opis">poprzednio: ${rel(s.ostWygr.p)} kupił ${ka(s.ostWygr.k)} za ${s.ostWygr.za}</div>` : '';
-    const sr = s.faza === 'kupno' ? `<div class="wynik">runda ${s.runda}/${s.rund}: <b>${s.odkryte.map(ka).join(' ')}</b></div>${ow}` : `<div class="wynik">sprzedaż ${s.runda + 1}/${s.rund}</div>${os}`;
+    const sr = s.faza === 'kupno' ? `<div class="wynik">runda ${s.runda}/${s.rund}: <b>${s.odkryte.map(ka).join(' ')}</b></div>` : `<div class="wynik">sprzedaż ${Math.min(s.runda + 1, s.rund)}/${s.rund}</div>`;
     const reka = s.faza === 'sprzedaz' && !s.koniec ? `<div class="karty">${s.domy[ja].slice().sort((a, b) => wart(a) - wart(b)).map(k => U.cel('k' + k, nazwa(k), `karta k${S(k)}`)).join('')}</div>` : '';
-    const pyt = s.koniec || s.tura !== ja ? '' : s.faza === 'kupno' ? `Najwyższa stawka ${Math.max(...s.stawka)}. Podbijasz czy pasujesz?` : 'Wybierz kamienicę na sprzedaż.';
-    return { info: [`twoje zapałki ${s.zap[ja]}`], gracze: g, srodek: sr + (s.koniec ? os : ''), reka, pytanie: pyt };
+    const pyt = s.koniec || s.tura !== ja ? '' : s.faza === 'kupno' ? `Najwyższa stawka ${Math.max(...s.stawka)}${s.stawka[ja] ? `, twoja ${s.stawka[ja]}` : ''}. Podbijasz czy pasujesz?` : 'Wybierz kamienicę na sprzedaż.';
+    return { info: [`twoje zapałki ${s.zap[ja]}`], gracze: g, srodek: sr, reka, pytanie: pyt };
   },
 };
 export default G;
