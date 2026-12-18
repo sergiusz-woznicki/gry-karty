@@ -2,6 +2,6 @@
 export const NAZWA = 'Muminki';
 export const SPIS = [
   { grupa: 'Muminki, fioletowa', gry: ['randki', 'zima', 'perly', 'buka', 'pary', 'kapelusz'] },
-  { grupa: 'Muminki, z roślinami', gry: ['zielnik', 'teatr', 'park', 'przyjecie', 'bukiety', 'wyprawa'] },
+  { grupa: 'Muminki, z roślinami', gry: ['zielnik', 'teatr', 'park', 'przyjecie', 'bukiety', 'wyprawa', 'kometa'] },
   { grupa: 'Muminki, obie talie', gry: ['melodia', 'wyspy'] },
 ];
