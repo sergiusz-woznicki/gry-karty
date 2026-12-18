@@ -6,11 +6,11 @@ W skrócie: każdy ma karty, których inni nie widzą, i na kilku rundach licytu
 
 Układy (od najsilniejszego)
 
- * Poker (straight flush): pięć kolejnych w jednym kolorze. Najwyższy, A K Q J 10, to poker królewski (royal flush).
+ * Poker (straight flush): pięć kolejnych w jednym kolorze. Najwyższy, A K D W 10, to poker królewski (royal flush).
  * Kareta (four of a kind): cztery takie same + dowolna karta.
  * Full (full house): trójka + para. Wyższa trójka wygrywa, przy równej wyższa para.
  * Kolor (flush): pięć w jednym kolorze. Wygrywa najwyższa karta, potem następne.
- * Strit (straight): pięć kolejnych, kolory dowolne. A może być wysoko (10 J Q K A) albo nisko (A 2 3 4 5, "wheel", najniższy strit; po nim nie ma "okrążenia": Q K A 2 3 to nie strit).
+ * Strit (straight): pięć kolejnych, kolory dowolne. A może być wysoko (10 W D K A) albo nisko (A 2 3 4 5, "wheel", najniższy strit; po nim nie ma "okrążenia": D K A 2 3 to nie strit).
  * Trójka (three of a kind), dwie pary (two pair), para (pair), wysoka karta (high card): przy takich samych układach decydują kolejne karty, tzw. kickery (np. para króli z asem bije parę króli z damą).
  * Kolory nie mają starszeństwa: dwie takie same ręce to remis i pula dzieli się po równo (nieparzysty żeton dla gracza najbliżej lewej od rozdającego).
  * Liczy się najlepsze pięć kart, nawet gdy masz więcej (siedem w Hold'emie i studzie).
@@ -60,7 +60,7 @@ Siedmiokartowy stud (seven-card stud, limit)
 Podpowiedzi dla początkującego
 
  * Pozycja: im później mówisz (bliżej rozdającego), tym więcej wiesz o innych, więc tym szerzej możesz grać. Z przodu graj tylko mocne ręce, z tyłu więcej.
- * Ręce startowe (Hold'em): wchodź parami, dwoma wysokimi kartami (A K, A Q, K Q, A J) i kolorowymi bliskimi (np. J♠ 10♠, 9♥ 8♥). Reszta, np. 9 2 w różnych kolorach, to pas. Mocne ręce podbijaj, zamiast tylko sprawdzać: licytacją zmuszasz słabsze ręce do spasowania albo do płacenia.
+ * Ręce startowe (Hold'em): wchodź parami, dwoma wysokimi kartami (A K, A D, K D, A W) i kolorowymi bliskimi (np. W♠ 10♠, 9♥ 8♥). Reszta, np. 9 2 w różnych kolorach, to pas. Mocne ręce podbijaj, zamiast tylko sprawdzać: licytacją zmuszasz słabsze ręce do spasowania albo do płacenia.
  * Szansa (equity): ile razy na sto wygrasz, gdyby karty rozeszły się do końca. Hold'em przed flopem: para (np. 7 7) przeciw dwóm wyższym kartom (A K) wygrywa ok. 55 razy na 100, A K przeciw jednej losowej ręce ok. 65.
  * Pot odds: ile dopłacasz do tego, co jest w puli (wraz z twoją dopłatą). Dopłata 6 do puli 18: 6 z 24 to 25%. Sprawdzenie ma sens, gdy twoja szansa jest większa niż 25%. Im większy zakład względem puli, tym mocniejszą rękę trzeba mieć.
  * Outy: karty, które poprawią twoją rękę. Cztery do koloru: 9 outów, otwarty strit (cztery kolejne): 8 outów, strit "po dziurze" (gutshot): 4. Szybka reguła: na flopie pomnóż outy przez 4 (szansa do końca, w %), na turnie przez 2. 9 outów na flopie to ok. 36%. Nie licz outów, które dają rywalowi jeszcze lepszą rękę.

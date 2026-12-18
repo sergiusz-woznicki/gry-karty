@@ -67,7 +67,7 @@ const G = {
       reka: s.koniec ? U.tekst(h) : `<div class="karty">${h.map(k => U.kz(k)).join('')}</div>`,
       pytanie: !U.gram ? '' : s.musi !== null ? `Zaczynasz: zagraj ${karta(s.musi)} (sama albo w kombinacji).` : s.top ? `Przebij: ${opis(s.top)} wyższa, albo pas.` : 'Wychodzisz: dowolna kombinacja.' };
   },
-  wyjasnij: () => ['Starszeństwo: 3 4 ... K A 2; przy remisie kolor: ♠ > ♥ > ♣ > ♦.', 'Kombinacje: pojedyncza, para, trójka, piątka (rosnąco: strit, kolor, full, kareta + karta, poker). Strit: 2 nisko, najwyższy A K Q J 10.', 'Bijesz tym samym rodzajem i liczbą kart, wyżej; piątkę bije tylko wyższa piątka. Pas nie zamyka drogi. Wszyscy inni spasowali: wychodzi ten, kto zagrał ostatni.', 'Kto pierwszy bez kart, wygrywa. Karne: 1 za kartę na ręce; 2 za kartę przy 10-12; 3 za kartę przy 13+. Zaznacz karty i Zagraj.'],
+  wyjasnij: () => ['Starszeństwo: 3 4 ... K A 2; przy remisie kolor: ♠ > ♥ > ♣ > ♦.', 'Kombinacje: pojedyncza, para, trójka, piątka (rosnąco: strit, kolor, full, kareta + karta, poker). Strit: 2 nisko, najwyższy A K D W 10.', 'Bijesz tym samym rodzajem i liczbą kart, wyżej; piątkę bije tylko wyższa piątka. Pas nie zamyka drogi. Wszyscy inni spasowali: wychodzi ten, kto zagrał ostatni.', 'Kto pierwszy bez kart, wygrywa. Karne: 1 za kartę na ręce; 2 za kartę przy 10-12; 3 za kartę przy 13+. Zaznacz karty i Zagraj.'],
   karty: s => [...s.rece.flat(), ...s.odpad, ...s.zeszlo], talia: talia(),
 };
 export default G;

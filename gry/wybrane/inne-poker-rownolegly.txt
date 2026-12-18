@@ -25,7 +25,7 @@ Pokazy
 Układy od najmocniejszego
 
  * Poker (5 kolejnych w kolorze), czwórka, ful, kolor, strit (5 kolejnych), trójka, dwie pary, para, nic.
- * As tylko najwyższy: najniższy strit to 7-J.
+ * As tylko najwyższy: najniższy strit to 7-W.
  * Ten sam układ: decyduje jego ranga (w fulu trójka), potem pozostałe karty od najwyższej. Kolory są równe, więc dwa pokery od króla to remis.
 
 [P] = dopowiedziane przeze mnie, w książce tego nie ma. Tak samo karta dobierana przy równych czwórkach i trójkach: książka o niej milczy, wziąłem zwykłe zasady pokera.

@@ -14,15 +14,15 @@ Baza
 
 Starszeństwo jak w skacie
 
- * Walety to najwyższe atuty: ♣ ♠ ♥ ♦. Potem atu: A 10 K Q 9 8 7. Poza atu: A 10 K Q 9 8 7.
- * Oczka: A 11, 10 10, K 4, Q 3, J 2. Wygrywa 61+; przy 60:60 ten, kto nie nazywał atu.
+ * Walety to najwyższe atuty: ♣ ♠ ♥ ♦. Potem atu: A 10 K D 9 8 7. Poza atu: A 10 K D 9 8 7.
+ * Oczka: A 11, 10 10, K 4, D 3, W 2. Wygrywa 61+; przy 60:60 ten, kto nie nazywał atu.
  * Wynik: wygrana 2, poniżej 30 oczek u przegranego 3, bez lewy 4.
  * Grand: atu tylko walety. Pas obu: Ramsch, wygrywa mniej oczek.
 
 
 Na lewy, bez oczek
 
- * Zwykłe starszeństwo (A K Q J 10...), atu bez waletów, liczą się lewy: rozdajecie wszystko, licytacja jak w półbrydżu (próg 8 z 16 lew), gdy widać po 8 odkrytych kart obu stron. Punktacja półbrydża, gra do 100.
+ * Zwykłe starszeństwo (A K D W 10...), atu bez waletów, liczą się lewy: rozdajecie wszystko, licytacja jak w półbrydżu (próg 8 z 16 lew), gdy widać po 8 odkrytych kart obu stron. Punktacja półbrydża, gra do 100.
  * Arlekin: każda druga karta stoi na ręce tyłem do ciebie (widzi ją tylko przeciwnik). Grać wolno widzianymi; zagrana odwraca swoją parę.
  * Admirał: po 5 zakrytych, 5 odkrytych na nich i 5 na ręce; 2 w skacie; licytacja.
 

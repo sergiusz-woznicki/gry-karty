@@ -13,7 +13,7 @@ Oneonta Whist (R. Hutnik, 1993)
 
 Euchre Solitaire (N. Bumppo)
 
- * 24 karty (9-A). Atu: J atu najstarszy, drugi J tej samej barwy po nim. Bierzesz 5, następną odkrywasz na talii.
+ * 24 karty (9-A). Atu: W atu najstarszy, drugi W tej samej barwy po nim. Bierzesz 5, następną odkrywasz na talii.
  * Przyjmujesz jej kolor jako atu (karta zakryta na wierzch) albo nazywasz inny (karta na spód). Wychodzisz.
  * Gdy ty wychodzisz, talia odkrywa karty, aż trafi do koloru albo na atu; gdy ona, gra wierzchnią.
  * 3+ lewy: 1 pkt dla ciebie, mniej: 2 pkt dla talii. "Sam" (wszystkie 5): 4 pkt w jedną lub drugą stronę. Do 10.

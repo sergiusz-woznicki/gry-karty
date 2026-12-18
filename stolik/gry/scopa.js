@@ -39,9 +39,9 @@ const G = {
     const g = {}; for (let p = 0; p < s.n; p++) g[p] = { info: `${s.koniec ? '' : `${kart(s.rece[p].length)} na ręce · `}zebrane ${s.zebrane[p].length}${ile(s.zebrane[p], k => S(k) === 1) ? `, karo ${ile(s.zebrane[p], k => S(k) === 1)}` : ''}${s.zebrane[p].includes(SD) ? ', 7♦' : ''}${s.scopy[p] ? `, scopy ${s.scopy[p]}` : ''}` };
     const stol = s.stol.length ? `<div class="karty">${s.stol.map(k => U.cel('s' + k, karta(k).replace(/<[^>]+>/g, ''), `karta k${S(k)}`)).join('')}</div>` : '<div class="opis">stół pusty</div>';
     return { info: [`talia ${s.talia.length}`, `stół: suma ${s.stol.reduce((a, k) => a + W(k), 0)}`], gracze: g, srodek: stol,
-      reka: s.koniec ? '' : `<div class="karty">${s.rece[ja].slice().sort((a, b) => W(a) - W(b) || S(a) - S(b)).map(k => U.kz(k)).join('')}</div>`, pytanie: s.koniec ? '' : 'Zagraj kartę; jeśli bierzesz, zaznacz też karty ze stołu. Figury: J 8, Q 9, K 10.' };
+      reka: s.koniec ? '' : `<div class="karty">${s.rece[ja].slice().sort((a, b) => W(a) - W(b) || S(a) - S(b)).map(k => U.kz(k)).join('')}</div>`, pytanie: s.koniec ? '' : 'Zagraj kartę; jeśli bierzesz, zaznacz też karty ze stołu. Figury: W 8, D 9, K 10.' };
   },
-  wyjasnij: () => ['Zagraną kartą bierzesz ze stołu kartę równą albo kilka o tej sumie (pojedyncza równa ma pierwszeństwo). Figury: J 8, Q 9, K 10.', 'Scopa: wyczyszczony stół, 1 punkt. Na koniec po punkcie za najwięcej kart, najwięcej karo, 7♦ (i primierę, jeśli włączona).'],
+  wyjasnij: () => ['Zagraną kartą bierzesz ze stołu kartę równą albo kilka o tej sumie (pojedyncza równa ma pierwszeństwo). Figury: W 8, D 9, K 10.', 'Scopa: wyczyszczony stół, 1 punkt. Na koniec po punkcie za najwięcej kart, najwięcej karo, 7♦ (i primierę, jeśli włączona).'],
   karty: s => [...s.rece.flat(), ...s.stol, ...s.talia, ...s.zebrane.flat()], talia: T40,
 };
 export default G;

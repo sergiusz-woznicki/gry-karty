@@ -8,10 +8,10 @@ W skrócie: lewy z dobieraniem; po każdej wziętej lewie wolno pokazać jeden m
 Bezik (64 karty: dwie talie 7-A)
 
  * Po 8. Następna odkryta = atu, reszta talonu zakryta na niej. Odkryta 7: rozdający 10.
- * Starszeństwo: A 10 K Q J 9 8 7. Dwie takie same karty: bierze pierwsza.
+ * Starszeństwo: A 10 K D W 9 8 7. Dwie takie same karty: bierze pierwsza.
  * Faza 1 (jest talon): wychodzi nierozdający, bez obowiązku koloru. Kto wziął lewę, może zameldować jedną rzecz, dobiera pierwszy i wychodzi.
  * Karty meldunku leżą odkryte przed tobą i dalej grają jak z ręki.
- * Meldunki: para K+Q 20 (atu 40), sekwens A 10 K Q J w atu 250, bezik (Q♠ J♦) 40, podwójny bezik 500, dowolne 4 asy 100, 4 króle 80, 4 damy 60, 4 walety 40.
+ * Meldunki: para K+D 20 (atu 40), sekwens A 10 K D W w atu 250, bezik (D♠ W♦) 40, podwójny bezik 500, dowolne 4 asy 100, 4 króle 80, 4 damy 60, 4 walety 40.
  * 7 atu: też meldunek, 10. Pierwsza wymienia się na odkryte atu.
  * Karta może wejść do kilku meldunków, ale każdy innego rodzaju (dama: para, potem cztery damy, potem bezik). Wyjątek: z kart sekwensu nie robi się już pary.
  * Ostatnia karta talonu dla biorącego lewę, odkryte atu dla drugiego. Meldunki wracają na rękę.
@@ -21,9 +21,9 @@ Bezik (64 karty: dwie talie 7-A)
 Pinochle (48 kart: dwie talie 9-A), różnice
 
  * Po 12, więc ostatnich lew jest 12. Starszeństwo to samo, bez 8 i 7.
- * Sekwens atu 150; po parze atu z tych samych kart dopisujesz 110. Pinochle (Q♠ J♦) 40, podwójne 300; po pojedynczym 260.
+ * Sekwens atu 150; po parze atu z tych samych kart dopisujesz 110. Pinochle (D♠ W♦) 40, podwójne 300; po pojedynczym 260.
  * Czwórki tylko z czterech różnych kolorów. Rolę 7 atu gra 9 atu.
- * Oczka w lewach: A 11, 10 10, K 4, Q 3, J 2; ostatnia lewa 10. Gra do 1200.
+ * Oczka w lewach: A 11, 10 10, K 4, D 3, W 2; ostatnia lewa 10. Gra do 1200.
 
 Bez oczek (obie gry)
 

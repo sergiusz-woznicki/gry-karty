@@ -9,7 +9,7 @@ Przygotowanie
 
  * Królestwa: dowolna dwójka, trójka i tak dalej do dziewiątki (osiem kart). Wyłóż odkryte w rzędzie. Liczba = ile debat wygrać, kolor = atu w tym królestwie. Kolory dowolne; po dwa z każdego daje grę równiejszą.
  * Pozostałe karty 2-10 (28): talia debat.
- * A, K, Q, J (16): doradcy, potasuj zakryte. Jokery odkryte obok.
+ * A, K, D, W (16): doradcy, potasuj zakryte. Jokery odkryte obok.
 
 Wizyta (aż skończą się królestwa w rzędzie)
 

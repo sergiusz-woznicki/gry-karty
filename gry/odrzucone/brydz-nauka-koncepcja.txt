@@ -18,7 +18,7 @@ Pod b/y (wyjęte elementy, prawdziwe zasady)
  2. Paragrafówka licytacyjna (twój pomysł): jak 1, ale złe odzywki kończą rozdanie od razu, a dobre i dopuszczalne prowadzą różnymi drogami. Ciekawsza, ale 3-4 razy więcej pisania na rozdanie. Pomysł mieszany: liniowo, a rozgałęzienie tylko tam, gdzie dwie odzywki są naprawdę dobre i prowadzą do różnych kontraktów (wtedy oba kończą się rozgrywką z wynikiem).
  3. Wist pod zasłoną: licytacja dana, twoja ręka, wybierasz wist; potem odsłaniasz cały rozkład i co dał każdy wist (liczone w otwarte karty, więc pewne).
  4. Rozgrywka pod zasłoną (gra z mistrzem): wykładasz z talii S i dziadka, wist dany. Przy kluczowych lewach pytanie: co teraz? Odsłaniasz odpowiedź; dalej grasz wg książki. Zakryte ręce obrońców odsłaniasz na końcu.
- 5. Zakłady o kolor (kombinacje). Jeden kolor: ułożone karty N i S, np. A Q 10 5 naprzeciw 7 4 3. Wybierasz sposób rozegrania (impas, z góry, podwójny impas), zanim zobaczysz brakujące. Rozdajesz resztę talii po 13 dla E i W i grasz kolor w otwarte karty. 10 rozdań: ile razy twój sposób dał tyle lew, ile trzeba? Uczy procentów na kartach, nie na liczbach. Dla dwojga (z 8-latkiem): każdy obstawia inny sposób.
+ 5. Zakłady o kolor (kombinacje). Jeden kolor: ułożone karty N i S, np. A D 10 5 naprzeciw 7 4 3. Wybierasz sposób rozegrania (impas, z góry, podwójny impas), zanim zobaczysz brakujące. Rozdajesz resztę talii po 13 dla E i W i grasz kolor w otwarte karty. 10 rozdań: ile razy twój sposób dał tyle lew, ile trzeba? Uczy procentów na kartach, nie na liczbach. Dla dwojga (z 8-latkiem): każdy obstawia inny sposób.
  6. Końcówki w otwarte karty (5-7 kart w ręce): zadania z symulatora, sprawdzone w otwarte karty: wpustka, przymus, przebitka, wyrabianie, "liczba wejść". Rozkładasz karty, grasz za wszystkich czterech, obrońcy też najlepiej. Rozwiązanie na odwrocie.
  7. Liczenie: rozdanie z książeczki, rozgrywka zapisana lewa po lewie; zakryj resztę, po 4-5 lewach pytanie: ile kierów ma E? gdzie jest dama pik?.
  8. Bilans błyskawiczny: rozdaj 2 ręce (S i N odkryte), w 15 s wybierz kontrakt; sprawdź tabelą bilansu i potem rozegraj przeciw automie (pkt 10). Łączy licytację w uproszczeniu z grą.
@@ -94,7 +94,7 @@ Do tego dwie małe gry na technikę
 Szkic gry
 
  * Talia znaczona (kolor na koszulce, kropka = wysoka karta). Cztery ręce po 13; ty S. Ręce E i W zakryte, w rzędach wg koszulek, w rzędzie przetasowane. N zakryty do wistu (widać jego koszulki).
- * Kto gra: twoje punkty liczysz dokładnie, N szacujesz z kropek (kropki od 9: kropka = ok. 1,7 pkt; od J: 2,5). Razem 23+: gracie wy, rozgrywa S. Do 17: grają oni, rozgrywa E, dziadkiem W, wistujesz ty. 18-22: porównanie punktów z krótkościami, każda strona w swoim mianie.
+ * Kto gra: twoje punkty liczysz dokładnie, N szacujesz z kropek (kropki od 9: kropka = ok. 1,7 pkt; od W: 2,5). Razem 23+: gracie wy, rozgrywa S. Do 17: grają oni, rozgrywa E, dziadkiem W, wistujesz ty. 18-22: porównanie punktów z krótkościami, każda strona w swoim mianie.
  * Kontrakt bez licytacji, z prawdziwego bilansu: miano z rozkładu (osemka w starszym; BA z zatrzymaniami; inaczej młodszy), wysokość z punktów (do 24 częściówka, 25+ dograna, 33+ szlemik, 37+ szlem). Ich kontrakt tak samo, z ich koszulek.
  * Rozgrywka prawdziwa, dziadek odkryty po wiście. Obrońcy (albo partner i rozgrywający w obronie) to automa.
  * Zapis prawdziwy, chicago po 4 rozdania.
@@ -113,16 +113,16 @@ Automa rozgrywająca (do gry w obronie; ręka zakryta jak wyżej, dziadek odkryt
 
 Co pokazał symulator [S]
 
- * Kontrakt z koszulek a z odkrytym partnerem (20 000 rozdań): kropki od 9 - ta sama strona gra w 80%, ten sam poziom (częściówka / dograna / szlem) w 72%, błąd punktów N średnio 2,7. Kropki od J (same figury) - 89%, 82%, błąd 1,7. Po prawdziwej licytacji siłę partnera znasz zwykle z dokładnością 2-3 pkt, więc kropki na figurach dają mniej więcej tyle, co licytacja. Rozkład partnera znasz dokładnie (więcej niż z licytacji).
+ * Kontrakt z koszulek a z odkrytym partnerem (20 000 rozdań): kropki od 9 - ta sama strona gra w 80%, ten sam poziom (częściówka / dograna / szlem) w 72%, błąd punktów N średnio 2,7. Kropki od W (same figury) - 89%, 82%, błąd 1,7. Po prawdziwej licytacji siłę partnera znasz zwykle z dokładnością 2-3 pkt, więc kropki na figurach dają mniej więcej tyle, co licytacja. Rozkład partnera znasz dokładnie (więcej niż z licytacji).
  * Obrona: rozgrywający mocny (pierwsze 4 lewy prostymi zasadami, potem w otwarte karty), te same 268 rozdań, kropki od 9. Ile lew oddaje automa ponad obrońcę "klubowego" (zna swoje karty, gra podręcznikowo: druga ręka nisko, trzecia wysoko, honor na honor, wist z sekwencji, powrót w kolor partnera):
    losowa 1,18; Brydż solo CUSTOM podstawowy 1,16 (czyli jak losowa); CUSTOM z kropkami 0,60; nowa automa 0,39.
-   Kropki od J: CUSTOM z kropkami 0,59, nowa 0,34. Kropki od D: nowa 0,36. Próg kropki dla obrony prawie bez znaczenia.
- * Automa rozgrywająca (183 rozdania, obrońcy klubowi): bierze 8,2 lewy (kropki od J: 8,0); prosty rozgrywający, który widzi wszystko: 8,9; mocny: 9,6. Gra więc jak początkujący: obrona przeciw niej jest łatwiejsza niż przy stole.
+   Kropki od W: CUSTOM z kropkami 0,59, nowa 0,34. Kropki od D: nowa 0,36. Próg kropki dla obrony prawie bez znaczenia.
+ * Automa rozgrywająca (183 rozdania, obrońcy klubowi): bierze 8,2 lewy (kropki od W: 8,0); prosty rozgrywający, który widzi wszystko: 8,9; mocny: 9,6. Gra więc jak początkujący: obrona przeciw niej jest łatwiejsza niż przy stole.
  * Zastrzeżenia: "klubowy" to moja heurystyka, nie człowiek; mocny rozgrywający widzi wszystkie karty. To pomiar, ile oddaje obrona, a nie przewidywanie twoich wyników.
 
 Wady, których nie da się usunąć
 
- * Co widzi automa, widzisz i ty. Kropki pomagają automie bronić, ale pokazują, gdzie są wysokie karty, więc impas bywa mniej zgadywaniem niż przy stole. Kropki od 9 rozmywają to bardziej niż od J (24 karty z kropką, nie 16). Do rozgrywki lepsze od 9, do ustalenia kontraktu od J.
+ * Co widzi automa, widzisz i ty. Kropki pomagają automie bronić, ale pokazują, gdzie są wysokie karty, więc impas bywa mniej zgadywaniem niż przy stole. Kropki od 9 rozmywają to bardziej niż od W (24 karty z kropką, nie 16). Do rozgrywki lepsze od 9, do ustalenia kontraktu od W.
  * Brak licytacji przeciwników: nie wiesz, kto otwierał, kto wchodził. Rozkład z koszulek zastępuje to z nawiązką.
  * Brak sygnałów partnera w obronie.
 
@@ -173,7 +173,7 @@ Proponowana kolejność
 
 Do decyzji
 
- * Talia: jakie masz kropki (od 9 jak Advanced Bridge for One?). Od J dałoby lepszy kontrakt, ale trzeba by talię przerobić (naklejki).
+ * Talia: jakie masz kropki (od 9 jak Advanced Bridge for One?). Od W dałoby lepszy kontrakt, ale trzeba by talię przerobić (naklejki).
  * Licytacja: ścieżka z punktami czy pełna paragrafówka z rozgałęzieniami.
  * Od czego zacząć.
 

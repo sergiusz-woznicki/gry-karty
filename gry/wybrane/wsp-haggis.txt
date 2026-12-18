@@ -7,7 +7,7 @@ W skrócie: wspinaczka we dwoje: grupy, ciągi, schody i bomby. Figury są jawne
 
 2 os
 
- * Talia: 2-10 w czterech kolorach (36). Każdy dodatkowo J, Q, K odkryte przed sobą (należą do ręki, razem 17). 8 kart zakrytych na bok: haggis. Po 14 na rękę.
+ * Talia: 2-10 w czterech kolorach (36). Każdy dodatkowo W, D, K odkryte przed sobą (należą do ręki, razem 17). 8 kart zakrytych na bok: haggis. Po 14 na rękę.
  * Zakład: przed swoją pierwszą zagraną kartą wolno założyć, że wyjdziesz pierwszy: 5, 15 albo 30.
  * Wychodzisz kombinacją; przeciwnik bije taką samą (typ i liczba kart), tylko wyższą, albo bombą, albo pasuje. Pas kończy lewę; zwycięzca bierze karty i wychodzi.
 
@@ -17,14 +17,14 @@ Kombinacje
  * Grupa: 2+ kart tej samej rangi.
  * Ciąg: 3+ kolejne w jednym kolorze.
  * Schody: 2+ kolejne grupy w tych samych kolorach (4♥4♣5♥5♣).
- * J, Q, K: pojedynczo albo jako dzika zamiast niższej od siebie, byle obok choć jednej zwykłej karty.
+ * W, D, K: pojedynczo albo jako dzika zamiast niższej od siebie, byle obok choć jednej zwykłej karty.
 
-Bomby (od najsłabszej): 3-5-7-9 w czterech kolorach; J-Q; J-K; Q-K; J-Q-K; 3-5-7-9 w jednym kolorze. Lewę wygraną bombą bierze do punktów PRZECIWNIK (wychodzi ten, kto zbombił).
+Bomby (od najsłabszej): 3-5-7-9 w czterech kolorach; W-D; W-K; D-K; W-D-K; 3-5-7-9 w jednym kolorze. Lewę wygraną bombą bierze do punktów PRZECIWNIK (wychodzi ten, kto zbombił).
 
 Koniec rozdania: ktoś pozbył się kart
 
  * On: 5 za każdą kartę na ręce przeciwnika, a te karty i haggis zabiera do swoich lew.
- * Potem obaj liczą karty ze swoich lew: 3, 5, 7, 9 po 1; J 2, Q 3, K 5. (Prościej: 1 za każdą wziętą kartę.)
+ * Potem obaj liczą karty ze swoich lew: 3, 5, 7, 9 po 1; W 2, D 3, K 5. (Prościej: 1 za każdą wziętą kartę.)
  * Zakład: udany - sobie, nieudany - przeciwnikowi.
  * Do 250. Następne rozdanie zaczyna ten, kto ma mniej.
 

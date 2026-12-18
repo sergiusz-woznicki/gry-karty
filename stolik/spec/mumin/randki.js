@@ -1,4 +1,4 @@
-// Randki w Dolinie (Muminki, talia fioletowa): koop lewowa bez atu; K i Q jednego koloru mają się spotkać w jednej lewie. Zasady: gry/spec-coop-klimat/coop-klimat-muminki-randki.txt, sim/randki.js.
+// Randki w Dolinie (Muminki, talia fioletowa): koop lewowa bez atu; K i D jednego koloru mają się spotkać w jednej lewie. Zasady: gry/spec-coop-klimat/coop-klimat-muminki-randki.txt, sim/randki.js.
 // Zawsze cztery ręce po 8 kart (7-A); brakujące ręce leżą odkryte i prowadzi je ktoś z graczy. Mecz = 4 rozdania (wiosna, lato, jesień, zima).
 import { S, R, K, talia, karta, kolor, usun, ile_, maxPo, minPo } from '../../wspolne/karty.js'; import { tasuj } from '../../wspolne/los.js';
 import { nowaGraLewowa, poloz, doKoloru, losujRece, srodekLewy, dowiedz as dowiedz0 } from '../../wspolne/lewy.js';
@@ -7,18 +7,18 @@ const STE = { 1: [0, 0, 0, 0], 2: [0, 1, 0, 1], 3: [0, 1, 0, 3], 4: [0, 1, 2, 3]
 const NAZWY = { 1: ['Ręka dolna', 'Ręka lewa', 'Ręka górna', 'Ręka prawa'], 2: ['Ty', 'Bot', 'Jawna (twoja)', 'Jawna (bota)'], 3: ['Ty', 'Lewy', 'Jawna (twoja)', 'Prawy'], 4: ['Ty', 'Lewy', 'Górny', 'Prawy'] };
 const dowiedz = (s, c, p, k) => { if (!(s.wie[c] || []).some(x => x.p === p && x.k === k)) dowiedz0(s, c, p, k); }; // bez powtórzeń (losowanie rąk zdublowałoby kartę)
 const vis = (s, c, p) => s.wsz || s.otw[p] || s.ste[p] === c, znak = c => kolor(c), imie = (s, p) => NAZWY[s.osob][p];
-const para = h => { for (let c = 0; c < 4; c++) if (h.includes(K(c, 13)) && h.includes(K(c, 12))) return c; return -1; }; // kolor, w którym ręka ma K i Q (-1: brak)
+const para = h => { for (let c = 0; c < 4; c++) if (h.includes(K(c, 13)) && h.includes(K(c, 12))) return c; return -1; }; // kolor, w którym ręka ma K i D (-1: brak)
 const figury = h => h.filter(k => R(k) === 13 || R(k) === 12), niska = h => { const lo = h.filter(k => R(k) < 11); return minPo(lo.length ? lo : h, R); };
 const znane = (s, c, p) => vis(s, c, p) ? s.rece[p] : (s.wie[c] || []).filter(x => x.p === p).map(x => x.k); // karty ręki p, które widzi gracz c
-const doPodania = h => { const c = para(h); return c >= 0 ? K(c, 12) : niska(h); }; // z parą K-Q oddaje damę, inaczej najniższą blotkę
+const doPodania = h => { const c = para(h); return c >= 0 ? K(c, 12) : niska(h); }; // z parą K-D oddaje damę, inaczej najniższą blotkę
 const bobekMozliwy = s => !s.bobUz && PARY[s.osob].length > 0, pomocMozliwa = s => !s.hatUz || bobekMozliwy(s);
-// serca w lewie: dla każdego koloru osobno K i Q = 1, z A = 2, z J = 0 (także z asem); wrzutki się liczą
+// serca w lewie: dla każdego koloru osobno K i D = 1, z A = 2, z W = 0 (także z asem); wrzutki się liczą
 export function lewaSerca(l) {
   let v = 0; const ev = []; for (let c = 0; c < 4; c++) { const r = new Set(l.filter(x => S(x.k) === c).map(x => R(x.k))); if (!r.has(13) || !r.has(12)) continue;
     if (r.has(11)) ev.push(`Mała Mi ich nakryła ${znak(c)}`); else if (r.has(14)) { v += 2; ev.push(`pocałunek ${znak(c)}: dwa serca`); } else { v++; ev.push(`randka ${znak(c)}: serce`); } }
   return { v, ev };
 }
-// pomoc warta użycia, według tego, co widzi gracz c: pary K-Q w dwóch rękach (w ostatnim rozdaniu w jednej)
+// pomoc warta użycia, według tego, co widzi gracz c: pary K-D w dwóch rękach (w ostatnim rozdaniu w jednej)
 const pary = (s, c) => [0, 1, 2, 3].filter(p => para(znane(s, c, p)) >= 0).length, chceNiby = s => pary(s, 0) >= (s.nr === 3 ? 1 : 2);
 function idz(s, e) {
   if (e === 'bilecik') { if (s.latwo) { Object.assign(s, { faza: 'bilecik', q: 0, wyb: [], tura: 0 }); return; } e = 'pomoc'; }
@@ -36,7 +36,7 @@ function koniecPomocy(s) { if (s.nast === 'liscik') idz(s, 'liscik'); else { s.f
 // Bobek: ręka a (jej prowadzący) zamienia kartę x z kartą y z ręki b (jawnej)
 function bobek(s, a, b, x, y) { usun(s.rece[a], x); usun(s.rece[b], y); s.rece[a].push(y); s.rece[b].push(x); porzadek(s); for (const c of new Set(s.ste)) if (c !== s.ste[a] && !vis(s, c, a)) dowiedz(s, c, a, y); s.pomInfo = `Bobek: ręka „${imie(s, a)}” dostaje ${karta(y)}, ręka „${imie(s, b)}” dostaje ${karta(x)}`; s.zd.push(s.pomInfo); }
 const G = {
-  id: 'randki', nazwa: 'Randki w Dolinie', krotko: 'Muminek i Panna Migotka mają się spotkać: K i Q jednego koloru w jednej lewie, cztery rozdania', plik: 'spec-coop-klimat/coop-klimat-muminki-randki.txt', talia: 'fiolet',
+  id: 'randki', nazwa: 'Randki w Dolinie', krotko: 'Muminek i Panna Migotka mają się spotkać: K i D jednego koloru w jednej lewie, cztery rozdania', plik: 'spec-coop-klimat/coop-klimat-muminki-randki.txt', talia: 'fiolet',
   wersja: 'Rozdający zmienia się co rozdanie, wychodzi gracz po jego lewej. Pomoc (Hatifnatowie, Bobek, raz na mecz) wybieram ja, boty się zgadzają: przed pierwszą lewą albo przed dowolną późniejszą (w swoim ruchu „Pomoc po tej lewie”, a gdy wychodzę: „Pomoc teraz”). Wybory kart do podania są zakryte do końca. We dwoje: ręka naprzeciw mnie jest odkryta i jest moja, ręka naprzeciw bota prowadzi bot. Wynik: serca z czterech rozdań.',
   opcje: [{ id: 'osob', nazwa: 'Gracze', lista: [['2', '2 osoby'], ['3', '3 osoby'], ['4', '4 osoby'], ['1', 'solo']] }, { id: 'latwo', nazwa: 'Poziom', lista: [['nie', 'normalnie'], ['tak', 'łatwiej: bilecik, progi o 6 wyżej']] }, { id: 'rece', nazwa: 'Ręce', lista: [['zakryte', 'jak w zasadach'], ['odkryte', 'wszystkie odkryte (wolno radzić)']] }],
   mecz: o => ({ n: 4, osob: +o.osob, latwo: o.latwo === 'tak', rece: o.rece === 'odkryte', hat: 0, bob: 0, serca: 0, lista: [] }), nazwy: m => NAZWY[m.osob], steruje: (s, p) => s.ste[p],
@@ -74,7 +74,7 @@ const G = {
   ocena: s => Array(4).fill(s.serca),
   losuj: (s, kto, los) => { const c = s.ste[kto]; return losujRece(G, s, c, los, { widoczne: [0, 1, 2, 3].filter(p => vis(s, c, p)) }); },
   sam: s => !s.koniec && G.ruchy(s).length === 1,
-  // bot: pomoc według sim/randki.js (tylko gdy w dwóch rękach siedzą pary K-Q), wybory kart do podania i pokazania bez wyszukiwania
+  // bot: pomoc według sim/randki.js (tylko gdy w dwóch rękach siedzą pary K-D), wybory kart do podania i pokazania bez wyszukiwania
   rada(s, los) {
     if (s.koniec) return null; const p = s.tura, c = s.ste[p], L = G.ruchy(s), ma = x => (L.includes(x) ? x : null);
     if (s.faza === 'bilecik' || s.faza === 'hat') return doPodania(s.rece[p]);
@@ -113,7 +113,7 @@ const G = {
       reka: s.koniec ? U.tekst(s.rece[ja]) : U.reka(s.rece[ja]),
       pytanie: s.faza === 'gra' && s.tura !== ja && s.ste[s.tura] === c && !s.koniec ? `Twój ruch: zagraj z ręki „${imie(s, s.tura)}”.` : s.faza === 'bilecik' ? `Bilecik: którą kartę ręki „${imie(s, s.tura)}” podajesz w lewo? Wybór zakryty.` : s.faza === 'hat' ? `Hatifnatowie: którą kartę ręki „${imie(s, s.tura)}” podajesz w lewo? Wybór zakryty.` : s.faza === 'pomoc' ? (s.nast === 'gra' ? 'Pomoc przed następną lewą: Hatifnatowie, Bobek albo „Jednak nie”.' : 'Użyć pomocy przed pierwszą lewą? (każda raz na mecz; można też później)') : s.faza === 'bobek1' ? `Bobek: którą kartę ręki „${imie(s, s.bp[0])}” oddajesz?` : s.faza === 'bobek2' ? `Bobek: którą kartę ręki „${imie(s, s.bp[1])}” zabierasz?` : s.faza === 'liscik' ? `Liścik: którego króla albo damę z ręki „${imie(s, s.tura)}” pokazujesz wszystkim?` : '' };
   },
-  wyjasnij: () => ['Lewa daje serca: K i Q tego samego koloru razem = 1 serce, z asem tego koloru 2 serca; z waletem tego koloru 0 (Mała Mi ich nakryła, nawet z asem). Wrzutki się liczą.', 'Bez atu, obowiązek koloru, najwyższa karta w kolorze bierze (as najwyższy). K i Q w jednej ręce nigdy się nie spotkają.', 'Liścik: ręka zakryta pokazuje jednego K albo jedną Q, jeśli ma; ta karta leży odkryta, aż zostanie zagrana.', 'Hatifnatowie (raz na mecz): wszystkie ręce naraz podają jedną zakrytą kartę w lewo. Bobek (raz na mecz, nie w grze we czworo): prowadzący jawną rękę zamienia jej kartę z jedną swoją.', 'Bilecik (poziom łatwiejszy): przed lewami każda ręka podaje w lewo jedną kartę. Cztery rozdania; próg zwycięstwa 16 serc (łatwiej 22).'],
+  wyjasnij: () => ['Lewa daje serca: K i D tego samego koloru razem = 1 serce, z asem tego koloru 2 serca; z waletem tego koloru 0 (Mała Mi ich nakryła, nawet z asem). Wrzutki się liczą.', 'Bez atu, obowiązek koloru, najwyższa karta w kolorze bierze (as najwyższy). K i D w jednej ręce nigdy się nie spotkają.', 'Liścik: ręka zakryta pokazuje jednego K albo jedną D, jeśli ma; ta karta leży odkryta, aż zostanie zagrana.', 'Hatifnatowie (raz na mecz): wszystkie ręce naraz podają jedną zakrytą kartę w lewo. Bobek (raz na mecz, nie w grze we czworo): prowadzący jawną rękę zamienia jej kartę z jedną swoją.', 'Bilecik (poziom łatwiejszy): przed lewami każda ręka podaje w lewo jedną kartę. Cztery rozdania; próg zwycięstwa 16 serc (łatwiej 22).'],
   karty: s => [...s.rece.flat(), ...s.zeszlo], zbior: TALIA,
 };
 export default G;

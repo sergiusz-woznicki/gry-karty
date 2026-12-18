@@ -9,7 +9,7 @@ const gora = (s, c) => s.siatka[c].at(-1);
 const prog = k => R(k) === 13 ? 19 : 20;
 export const zycie = f => R(f.k) + f.pancerz.reduce((a, k) => a + R(k), 0);
 const zywe = s => s.figury.filter(f => f && !f.martwa).length, martwe = s => s.figury.filter(f => f && f.martwa).length;
-/** Siła strzału: J liczy obie karty, Q tylko w swojej barwie, K tylko w swoim kolorze. */
+/** Siła strzału: W liczy obie karty, D tylko w swojej barwie, K tylko w swoim kolorze. */
 export function sila(f, karty) { return karty.filter(k => k !== undefined).reduce((a, k) => a + (R(f) === 11 || (R(f) === 12 && barwa(k) === barwa(f)) || (R(f) === 13 && S(k) === S(f)) ? R(k) : 0), 0); }
 /** Wolne miejsca przy karcie najbardziej podobnej do figury (najwyższa w kolorze, potem w barwie, potem w ogóle). */
 export function miejscaFigury(s, k) {
@@ -104,7 +104,7 @@ const G = {
       srodek: `<div class="gc">${w.join('')}</div>${s.ost ? `<div class="opis">${s.ost}</div>` : ''}`, reka: `<div class="karty">${k !== null && !s.koniec ? `<span class="duza">${karta(k)}</span>` : ''}</div>${wymien}`,
       pytanie: !gram ? '' : s.tryb === 'as' ? 'As: wskaż stosik do zabrania na spód talii.' : s.tryb === 'joker' ? (s.joker === null ? 'Joker: wskaż stosik, z którego przenosisz wierzch.' : 'Wskaż, dokąd przenieść.') : fig ? 'Ustaw figurę (+).' : 'Połóż kartę na równej lub niższej. Na brzegu strzela w figurę naprzeciw.' };
   },
-  wyjasnij: () => ['Karty 2-10 kładziesz na siatce, na równej albo niższej. Karta położona na brzegu strzela dwiema kartami z tego rzędu lub kolumny w figurę po drugiej stronie.', 'Życie: J 11, Q 12, K 13. Przy J liczą się obie karty, przy Q tylko tej samej barwy co dama, przy K tylko koloru króla.', 'Gdy nie ma gdzie położyć, karta staje się pancerzem najbardziej podobnej figury. As zdejmuje stosik na spód talii, joker przenosi wierzch stosiku.', 'Wygrana: 12 figur. Raz na początku można wymienić kartę siatki.'],
+  wyjasnij: () => ['Karty 2-10 kładziesz na siatce, na równej albo niższej. Karta położona na brzegu strzela dwiema kartami z tego rzędu lub kolumny w figurę po drugiej stronie.', 'Życie: W 11, D 12, K 13. Przy W liczą się obie karty, przy D tylko tej samej barwy co dama, przy K tylko koloru króla.', 'Gdy nie ma gdzie położyć, karta staje się pancerzem najbardziej podobnej figury. As zdejmuje stosik na spód talii, joker przenosi wierzch stosiku.', 'Wygrana: 12 figur. Raz na początku można wymienić kartę siatki.'],
   karty: s => [...s.siatka.flat(), ...s.figury.filter(f => f).flatMap(f => [f.k, ...f.pancerz]), ...s.kolejka, ...s.zapas, ...s.zuzyte, ...s.talia, ...s.pod, ...(s.karta !== null ? [s.karta] : [])], talia: PELNA,
 };
 export default G;

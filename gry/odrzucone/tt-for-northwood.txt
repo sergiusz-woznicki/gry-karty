@@ -8,10 +8,10 @@ W skrócie: objeżdżasz osiem włości. W każdej chcesz dokładnie tylu udanyc
 
 Przygotowanie
 
- * A-8 (as = 1): 32 karty rozmów.   J, Q, K: 12 postaci.   9 i 10: osiem włości.
+ * A-8 (as = 1): 32 karty rozmów.   W, D, K: 12 postaci.   9 i 10: osiem włości.
  * Włości przetasuj, połóż zakryte w rzędzie; cele od lewej 0, 1, 2 ... 7.
  * Gwiazdki: trzy dziesiątki (bez trefl). Gdzie leżą, okaże się dopiero na końcu.
- * Cztery J: twoi sojusznicy. Q i K przetasuj: na każdej włości jedna odkryta = władca, jego kolor = atu wizyty.
+ * Cztery W: twoi sojusznicy. D i K przetasuj: na każdej włości jedna odkryta = władca, jego kolor = atu wizyty.
 
 
 Wizyta
@@ -36,17 +36,17 @@ Trudniej (zaawansowana, dopasowana do 52 kart)
 
 Moce (♠ pazury, ♥ kwiaty, ♦ oczy, ♣ liście; "dobierz" = z talii na rękę)
 
- * J♠ Dobierz do 8 kart.
- * Q♠ Dobierz po jednej z talii, odrzuconych i wygranych (wygranych ubywa).
+ * W♠ Dobierz do 8 kart.
+ * D♠ Dobierz po jednej z talii, odrzuconych i wygranych (wygranych ubywa).
  * K♠ Najwyższą kartę (wszystkie najwyższe) z ręki odłóż do wygranych.
- * J♥ Odrzuć wszystkie w kolorze atu.
- * Q♥ Wierzch wygranych wraca zakryty na talię (to będzie następna karta władcy).
+ * W♥ Odrzuć wszystkie w kolorze atu.
+ * D♥ Wierzch wygranych wraca zakryty na talię (to będzie następna karta władcy).
  * K♥ Odrzuć dwie karty o sumie 9.
- * J♦ Dobierz 2, odrzuć 2.
- * Q♦ Obejrzyj 3 z wierzchu talii; możesz ją przetasować.
+ * W♦ Dobierz 2, odrzuć 2.
+ * D♦ Obejrzyj 3 z wierzchu talii; możesz ją przetasować.
  * K♦ Nazwij kolor, dobierz 2, odrzuć wszystkie w tym kolorze.
- * J♣ Zamień władcę z innym nieodwiedzonym po tej samej stronie rzędu (włości 0-3 albo 4-7).
- * Q♣ Użyj mocy obecnego władcy.
+ * W♣ Zamień władcę z innym nieodwiedzonym po tej samej stronie rzędu (włości 0-3 albo 4-7).
+ * D♣ Użyj mocy obecnego władcy.
  * K♣ Wymień jedną kartę z ręki z wierzchem talii (trafi pod następną rozmowę).
 
  * Jeśli moc da się wykonać, trzeba ją wykonać. Stosy odrzuconych i wygranych wolno przeglądać.
@@ -55,7 +55,7 @@ Moce (♠ pazury, ♥ kwiaty, ♦ oczy, ♣ liście; "dobierz" = z talii na ręk
 Koop 2 os (pomysł, częściowo sprawdzony)
 
  * Jak koop w tt-the-emissary.txt: po 8 kart, na każdą rozmowę odpowiadają obaj, udana, gdy bije choć jeden. Cele 1-8 zamiast 0-7 (we dwoje zero jest prawie niewykonalne).
- * Sojusznicy: każdy ma dwóch J i tylko on ich używa; nowy przyjazny władca idzie do tego, kto wybierał włość. Trefle J i Q działają na wspólnego władcę.
+ * Sojusznicy: każdy ma dwóch W i tylko on ich używa; nowy przyjazny władca idzie do tego, kto wybierał włość. Trefle W i D działają na wspólnego władcę.
  * Liczby trafień bez mocy: zob. tt-the-emissary.txt.
 
 Kompetytywnie: brak sensu, drużyny postaci są budowane pod jedną osobę.
@@ -63,5 +63,5 @@ Kompetytywnie: brak sensu, drużyny postaci są budowane pod jedną osobę.
 
 Podpowiedzi
 
- * Zaczynaj od środka (2-5). Do zera i siódemki przyjdź z dobranymi sojusznikami: zero lubi J♥, K♥, K♦; siódemka J♠, K♠, Q♠.
+ * Zaczynaj od środka (2-5). Do zera i siódemki przyjdź z dobranymi sojusznikami: zero lubi W♥, K♥, K♦; siódemka W♠, K♠, D♠.
  * Sojusznik to narzędzie na koniec wizyty: najpierw rozegraj karty niepewne, potem popraw wynik o 1.

@@ -12,7 +12,7 @@ export const pkt = k => S(k) === 4 ? 50 : R(k) === 2 || R(k) === 14 ? 20 : R(k) 
 const suma = t => t.reduce((a, k) => a + pkt(k), 0);
 export const prog = w => w < 0 ? 15 : w < 1500 ? 50 : w < 3000 ? 90 : 120;
 const druz = (s, p) => s.n === 4 ? p % 2 : p;
-const nazwaRangi = r => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }[r] || String(r));
+const nazwaRangi = r => ({ 11: 'W', 12: 'D', 13: 'K', 14: 'A' }[r] || String(r));
 const ranga = (s, t) => { const k = t.find(x => !dzika(s, x)); return k === undefined ? null : R(k); };
 const kanasty = (s, d) => Object.values(s.meld[d]).filter(u => u.length >= 7).length;
 const potrzeba = s => kl(s) && s.n === 2 ? 2 : 1;

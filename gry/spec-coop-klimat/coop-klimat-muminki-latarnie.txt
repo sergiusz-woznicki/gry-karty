@@ -13,9 +13,9 @@ Karty
    ♣ LATARNIA: stawiasz ją przed sobą. Gdy Buka usiądzie, latarnia zatrzymuje tyle chłodu, ile ma, i gaśnie.
  * Postacie na figurach. Figura podwaja siłę swojego koloru jak w Zaciągu, a do tego, gdy ją zagrywasz, robi swoje:
    MUMINEK (K, obie talie) nosi latarkę i zawsze kogoś przyprowadza: dobierz jedną kartę.
-   PANNA MIGOTKA (Q, obie talie) patrzy w lusterko: obejrzyj wierzchnią kartę talii Buki; jeśli chcesz, połóż ją pod spód.
-   MAŁA MI (J, fioletowa) nie boi się mgły: twoje światło w tej turze przechodzi przez mgłę, nic nie traci, a mgła zostaje.
-   TATUŚ (J, roślinna) szuka w notesie: weź na rękę jedną kartę ze swoich zużytych.
+   PANNA MIGOTKA (D, obie talie) patrzy w lusterko: obejrzyj wierzchnią kartę talii Buki; jeśli chcesz, połóż ją pod spód.
+   MAŁA MI (W, fioletowa) nie boi się mgły: twoje światło w tej turze przechodzi przez mgłę, nic nie traci, a mgła zostaje.
+   TATUŚ (W, roślinna) szuka w notesie: weź na rękę jedną kartę ze swoich zużytych.
  * Asy to 1. Fioletowe przedstawiają Muminka z Panną Migotką, roślinne Małą Mi. To karty, od których zaczynacie: skromne, ale wasze.
  * Jokery to przyjaciele, którzy dopłyną w kolejnych nocach (niżej). Rośliny na blotkach to ogród, który Mamusia maluje na ścianie latarni; w zasadach nic nie znaczą.
 
@@ -29,7 +29,7 @@ Przygotowanie (każda noc)
 Tura (po kolei)
 
  1. Dobierz pięć. Za każdy kolor, z którego masz co najmniej dwie karty: dobierz jeszcze jedną, raz na kolor.
- 2. Zagrywasz całą rękę. Siła koloru = najwyższa liczba wśród jego kart + 1 za każdą inną jego kartę z liczbą; figury tego koloru podwajają ją raz; same figury bez liczb: 1. (♥ 1, 2, Q, K: 2 + 1 = 3, podwojone 6.)
+ 2. Zagrywasz całą rękę. Siła koloru = najwyższa liczba wśród jego kart + 1 za każdą inną jego kartę z liczbą; figury tego koloru podwajają ją raz; same figury bez liczb: 1. (♥ 1, 2, D, K: 2 + 1 = 3, podwojone 6.)
  3. Kolor poza ♦ możesz zamiast jego działania zamienić w spiżarnię: każda jego karta to 1. Cały kolor naraz.
  4. Latarnia: twoja najwyższa ♣ z liczbą 3 lub więcej staje przed tobą, jeśli jest wyższa od tej, która już stoi (stara na zużyte). Jedna naraz.
  5. Światło: ogrzewa Bukę o swoją siłę. Jeśli nad morzem wisi mgła, światło od niej silniejsze rozwiewa ją, a Bukę grzeje tylko nadwyżka. Słabsze od mgły: nic.

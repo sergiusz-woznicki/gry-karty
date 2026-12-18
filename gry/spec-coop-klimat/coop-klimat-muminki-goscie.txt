@@ -6,13 +6,13 @@ W skrócie: Muminek obudził się w środku zimy, a cała rodzina śpi. Z lasu p
 
 Karty
 
- * Każde gra swoją talią: SPIŻARNIA to czarne karty twojej talii (26). A 1, J 11, Q 12, K 13.
+ * Każde gra swoją talią: SPIŻARNIA to czarne karty twojej talii (26). A 1, W 11, D 12, K 13.
  * GOŚCIE: czerwone 2-10 z obu talii (36), potasowane razem. Czerwone figury do pudełka.
  * Postacie na czarnych figurach. Gdy używasz swojej figury (w parze, pojedynczo, przy odesłaniu), robi swoje:
    MUMINEK (K, obie talie) dzieli się wszystkim: pojedynczo nakarmi gościa bez względu na barwę.
-   PANNA MIGOTKA (Q, obie talie) przynosi więcej: dołóż jedną kartę ze swojej talii do rzędu.
-   MAŁA MI (J, fioletowa) jeździ po lodzie na tacy i przegania: raz w turze odeślij nią gościa bez straty (Mi zostaje w rzędzie).
-   TATUŚ (J, roślinna) budzi się na chwilę i coś pamięta: weź jedną kartę ze swoich odrzuconych do rzędu.
+   PANNA MIGOTKA (D, obie talie) przynosi więcej: dołóż jedną kartę ze swojej talii do rzędu.
+   MAŁA MI (W, fioletowa) jeździ po lodzie na tacy i przegania: raz w turze odeślij nią gościa bez straty (Mi zostaje w rzędzie).
+   TATUŚ (W, roślinna) budzi się na chwilę i coś pamięta: weź jedną kartę ze swoich odrzuconych do rzędu.
  * Asy to Muminek z Migotką (fioletowa) i Mała Mi (roślinna): małe, więc najlepsze do par.
  * Jokery to przyjaciele (niżej). Rośliny na blotkach to zamarznięty ogród; w zasadach nic nie znaczą.
 

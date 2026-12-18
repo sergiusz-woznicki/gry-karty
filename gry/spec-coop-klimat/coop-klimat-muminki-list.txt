@@ -10,15 +10,15 @@ Zasady
  * Światła: cztery monety. To lampa, która na was czeka.
  * Próba to lewa przeciw karcie z tekstu. Np. "Próba: ♥8": historia zagrała ósemkę kier. Każdy po kolei dokłada jedną kartę z ręki, do koloru, jeśli ma. Pobija ją każda wyższa kierowa, inny kolor nie bije nigdy. As najwyższy. Zaczyna za każdym razem kto inny, po kolei.
  * Wynik: ile kart pobiło kartę próby: nikt, jeden albo dwoje (3-4 os: dwoje lub więcej). Czytajcie numer podany przy wyniku.
- * 3 i 4 os: próba jest o 1 wyższa (♥8 to ♥9, 10 to J).
+ * 3 i 4 os: próba jest o 1 wyższa (♥8 to ♥9, 10 to W).
  * Zagrane karty odpadają. Kto nie ma już kart, pomaga dobrym słowem.
  * O kartach cisza, o wyborach rozmawiajcie do woli. Karta w nawiasie przy wyborze to zapowiedź: taka próba czeka w paragrafie, do którego prowadzi. Gracie ją dopiero tam. Wybór bez nawiasu: bez próby.
    ♥ serce i rozmowa, ♦ spryt, ♣ las i praca rąk, ♠ odwaga i ciemność.
- * "Zapisz": słowo wielkimi literami na kartkę. Słowo w nawiasie próby ją zmienia: "♣J (LINA ♣7)" znaczy: macie zapisaną LINĘ, gracie przeciw ♣7, inaczej przeciw ♣J. Pasuje kilka słów: najniższa z prób. Słowo, które próbę podnosi (BALAST, GŁÓD), działa tylko wtedy, gdy żadne inne jej nie obniża.
+ * "Zapisz": słowo wielkimi literami na kartkę. Słowo w nawiasie próby ją zmienia: "♣W (LINA ♣7)" znaczy: macie zapisaną LINĘ, gracie przeciw ♣7, inaczej przeciw ♣W. Pasuje kilka słów: najniższa z prób. Słowo, które próbę podnosi (BALAST, GŁÓD), działa tylko wtedy, gdy żadne inne jej nie obniża.
  * Zgaś światło: odłóż monetę. Nie ma już żadnej: idźcie dalej, historia też to zna.
  * Włóczykij (raz na podróż): po próbie czytajcie wynik "jeden", jakkolwiek wyszło.
  * Ryjek (raz na podróż): wynik "nikt" nieważny, weźcie karty z powrotem na ręce i zagrajcie próbę jeszcze raz, innymi kartami.
- * Kto chce, gra kimś: K to Muminek, Q Panna Migotka, J Tatuś, A Mała Mi. Próbę pobiła figura: niech jej właściciel powie jednym zdaniem, jak to zrobił.
+ * Kto chce, gra kimś: K to Muminek, D Panna Migotka, W Tatuś, A Mała Mi. Próbę pobiła figura: niech jej właściciel powie jednym zdaniem, jak to zrobił.
 
 
 Historia
@@ -101,11 +101,11 @@ Zapisz: MEWA. Dalej: 21.
 21. MGŁA
 Mgła stała na morzu jak ściana, do której ktoś zapomniał wstawić drzwi. Z lewej dochodziło szemranie: Hatifnatowie wędrowali do swojej wyspy, jak co roku.
 - Za mgłą jest pierwsza wyspa - powiedziała Panna Migotka. - Albo druga, jeżeli to będzie duża mgła.
-Wybór: prosto przez mgłę (♠J, MAPA ♠7): 22. Za Hatifnatami, naokoło (♦9): 23.
+Wybór: prosto przez mgłę (♠W, MAPA ♠7): 22. Za Hatifnatami, naokoło (♦9): 23.
 
 22. W ŚRODKU MGŁY
 W środku mgły nie ma góry ani dołu, jest tylko środek. Słychać było własne myśli, a chwilami cudze.
-Próba: ♠J (MAPA ♠7). Nikt: 24. Jeden: 25. Dwoje: 26.
+Próba: ♠W (MAPA ♠7). Nikt: 24. Jeden: 25. Dwoje: 26.
 
 23. HATIFNATOWIE
 Setka białych łódek, w każdej troje małych milczących. Nad masztami trzeszczało powietrze. Żeby płynąć z nimi, trzeba było nie różnić się za bardzo.
@@ -168,7 +168,7 @@ Zapisz: KRZAK. Dalej: 40.
 40. BUKA
 Noc była bez wiatru. Najpierw zmarzły wiosła, potem rozmowa. Na wodzie, na małym kawałku lodu, który sama sobie zrobiła, siedziała Buka i patrzyła tam, gdzie wy: na jedno światełko, bardzo daleko.
 - Ona też tam płynie - szepnęła Panna Migotka. - Tylko że jej nikt nie napisał listu.
-Wybór: prześlizgnąć się bez słowa (♠10): 41. Powiedzieć dobry wieczór (♥J, KONFITURY ♥8): 42. Nie patrzeć w tę stronę i ominąć ją wielkim kołem: 43.
+Wybór: prześlizgnąć się bez słowa (♠10): 41. Powiedzieć dobry wieczór (♥W, KONFITURY ♥8): 42. Nie patrzeć w tę stronę i ominąć ją wielkim kołem: 43.
 
 41. CICHO
 Każde zanurzenie wiosła zostawiało na wodzie mały lodowy talerzyk.
@@ -176,7 +176,7 @@ Próba: ♠10. Nikt: 44. Jeden: 45. Dwoje: 46.
 
 42. DOBRY WIECZÓR
 Nikt jeszcze nie powiedział Buce dobry wieczór i nie wiadomo było, jak to się robi.
-Próba: ♥J (KONFITURY ♥8). Nikt: 44. Jeden: 47. Dwoje: 48.
+Próba: ♥W (KONFITURY ♥8). Nikt: 44. Jeden: 47. Dwoje: 48.
 
 43. Koło było tak wielkie, że zajęło resztę nocy. Nic się nie stało. Wszystkim było trochę wstyd.
 Zgaś światło. Dalej: 49.
@@ -198,15 +198,15 @@ Zapisz: BUKA. Zapisz: BALAST. Dalej: 49.
 
 49. TRZECIA WYSPA
 Trzecia wyspa była jedną skałą, a na skale stała wieża, a na wieży paliło się coś, co z daleka wyglądało na gwiazdę, a z bliska na nocną lampkę. Przystani nie było. Widać nikt tu nigdy nie przypływał.
-Wybór: wspiąć się po skale (♣J, LINA ♣7, MI ♣9): 50. Wprowadzić łódkę w szczelinę z falą (♠J, CYLINDER ♠9, BALAST ♠Q): 51. Zawołać, żeby ktoś spuścił drabinkę (♥10, ECHO ♥7, MEWA ♥8): 52.
+Wybór: wspiąć się po skale (♣W, LINA ♣7, MI ♣9): 50. Wprowadzić łódkę w szczelinę z falą (♠W, CYLINDER ♠9, BALAST ♠D): 51. Zawołać, żeby ktoś spuścił drabinkę (♥10, ECHO ♥7, MEWA ♥8): 52.
 
 50. SKAŁA
 Skała była mokra i nie miała wyrobionego zdania.
-Próba: ♣J (LINA ♣7, MI ♣9). Nikt: 53. Jeden: 54. Dwoje: 55.
+Próba: ♣W (LINA ♣7, MI ♣9). Nikt: 53. Jeden: 54. Dwoje: 55.
 
 51. SZCZELINA
 Fala brała wdech przed każdym skokiem. Trzeba było trafić w wydech.
-Próba: ♠J (CYLINDER ♠9, BALAST ♠Q). Nikt: 53. Jeden: 54. Dwoje: 55.
+Próba: ♠W (CYLINDER ♠9, BALAST ♠D). Nikt: 53. Jeden: 54. Dwoje: 55.
 
 52. HALO
 Wiatr zabierał słowa i układał je gdzieś na kupkę.
@@ -248,7 +248,7 @@ Dalej: 63.
 Na górze, obok lampy, siedziało stworzonko nie większe od czajnika. Nazywało się Kaganek. Miało na sobie trzy szaliki, bo nie wiedziało, który będzie wam się podobał.
 - Przyszliście - powiedziało. - Przepraszam, nie mam nic przygotowanego. To znaczy, miałem, ale już dwa razy wystygło.
 Na podłodze stała pusta bańka po oliwie. Obok leżało siedem butelek i siedem zaczętych listów.
-Próba ostatnia: ♥J (KONFITURY ♥9, GŁÓD ♥Q). Jeden albo dwoje: zapalcie jedno światło z powrotem, jeżeli któreś zgasło. Potem policzcie światła. Cztery lub więcej: 64. Od jednego do trzech: 65. Żadnego: 66.
+Próba ostatnia: ♥W (KONFITURY ♥9, GŁÓD ♥D). Jeden albo dwoje: zapalcie jedno światło z powrotem, jeżeli któreś zgasło. Potem policzcie światła. Cztery lub więcej: 64. Od jednego do trzech: 65. Żadnego: 66.
 
 64. Lampa paliła się jasno. Wlaliście do niej wszystko, co się dało, nawet olejek od Mamusi na kaszel, i zaczęła pachnieć domem.
 - Wie pan - powiedziała Panna Migotka - przywieźlibyśmy więcej oliwy, gdyby pan napisał, że jej brak.

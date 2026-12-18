@@ -9,8 +9,8 @@ Karty
  * Talia fioletowa, bez jokerów: 52. As pik (Muminek z Migotką) zaczyna sznur, odkryty na środku.
  * Postacie na figurach. Gdy nawleczesz figurę, robi swoje:
    MUMINEK (K) nie zostawi roboty w połowie: zagraj jeszcze raz.
-   PANNA MIGOTKA (Q) podaje z bliska: następny ruch drugiej osoby może być także z twoich kępek.
-   MAŁA MI (J) robi po swojemu: następny koral (kogokolwiek) może różnić się o dwa.
+   PANNA MIGOTKA (D) podaje z bliska: następny ruch drugiej osoby może być także z twoich kępek.
+   MAŁA MI (W) robi po swojemu: następny koral (kogokolwiek) może różnić się o dwa.
  * Jokery: Hatifnatowie i Bobek, po jednym dla każdego (na poziomie łatwym).
 
 Przygotowanie

@@ -9,12 +9,12 @@ W skrócie: koop lewowy prawie bez rozmów. Każdy ma zadania (wziąć tę kart�
 
 Talia
 
- * Gra: A-9 w czterech kolorach (as = 1) i cztery J jako rakiety: J♣ < J♦ < J♥ < J♠. Rakiety to atu.
+ * Gra: A-9 w czterech kolorach (as = 1) i cztery W jako rakiety: W♣ < W♦ < W♥ < W♠. Rakiety to atu.
  * Zadania: z drugiej talii, zakryte. Wersja prosta: tylko A-9. Wersja za punkty: cała.
 
 Zasady
 
- * Rozdaj wszystko (40 kart). Kto ma J♠, jest dowódcą i wychodzi. Przy 3 os jedna karta zostaje i nie gra.
+ * Rozdaj wszystko (40 kart). Kto ma W♠, jest dowódcą i wychodzi. Przy 3 os jedna karta zostaje i nie gra.
  * Odkryj zadania misji; biorą po jednym, po kolei od dowódcy.
  * Zwykłe lewy, obowiązek koloru, atu tylko rakiety. Wychodzi, kto wziął.
  * Jedno zadanie już nie do wykonania: misja przegrana dla wszystkich, od nowa (nowe rozdanie).
@@ -48,8 +48,8 @@ Zadania (K = kolor karty zadania; w nawiasie punkty przy 2-3 / 4 / 5 os, jedna l
  * 10 (zero): nie wezmę żadnej karty K. (1)
  * 8 (podwójne zero): nie wezmę żadnej karty tej barwy: ani czarnej, ani czerwonej. Rakiety się nie liczą. (3/1/1)
  * 3 (kolejność): ♣ pierwsza lewa (1), ♦ ostatnia (1/2/2), ♥ dwie pierwsze (1/3/4), ♠ dwie ostatnie (1/2/4). Inne lewy też wolno brać.
- * J (rakiety, licząc od najsłabszej): wezmę ich dokładnie ♣ 0 (1), ♦ 1 (2/1/1), ♥ 2 (2/3/3), ♠ 3 (2/3/3).
- * Q (para): wezmę tyle samo kart K, ile następnego koloru (♣ ♦ ♥ ♠ ♣), co najmniej po jednej. (2/3/4)
+ * W (rakiety, licząc od najsłabszej): wezmę ich dokładnie ♣ 0 (1), ♦ 1 (2/1/1), ♥ 2 (2/3/3), ♠ 3 (2/3/3).
+ * D (para): wezmę tyle samo kart K, ile następnego koloru (♣ ♦ ♥ ♠ ♣), co najmniej po jednej. (2/3/4)
  * K (liczba lew): ♣ dokładnie jedna (4/1/1), ♦ dokładnie dwie (2/1/2), ♥ mniej niż każdy inny (2/1/2), ♠ więcej niż każdy inny (1/2/4).
  * Joker: wezmę tyle lew, co gracz po mojej lewej. (3)
 
@@ -57,7 +57,7 @@ Uwagi
 
  * Nie trzeba się tego uczyć: czytasz tylko kilka odkrytych zadań przed misją. Na ściągę: A 5 9 ta karta, 2 dokładnie dwie, 6 sześć, 10 zero, K liczba lew.
  * "Wezmę kartę" = padła w lewie, którą wziąłem, obojętnie kto ją zagrał.
- * Sprzeczne zawsze, kto by nie wziął (np. J♥ i J♠, razem pięć rakiet): drugie odłóż, dobierz inne za tyle samo. Sprzeczne tylko u różnych osób (3♣ i 3♥): wymień tylko wtedy, gdy nie może ich wziąć jedna.
+ * Sprzeczne zawsze, kto by nie wziął (np. W♥ i W♠, razem pięć rakiet): drugie odłóż, dobierz inne za tyle samo. Sprzeczne tylko u różnych osób (3♣ i 3♥): wymień tylko wtedy, gdy nie może ich wziąć jedna.
  * Po przegranej: te same zadania albo nowe, jak chcecie.
 
 Drabina
@@ -71,7 +71,7 @@ Drabina
 Tryby
 
  * 3-5 os: najlepiej 4. 5 os w wersji prostej: zadania dzieli dowódca.
- * 2 os: J♠ na bok, trzecia ręka to 7 zakrytych i na nich 7 odkrytych; J♠ wtasuj do reszty, po 13 kart. Trzecią ręką gra dowódca, bierze też dla niej zadania. Zakryte odsłaniają się po lewie. Punkty jak dla trzech.
+ * 2 os: W♠ na bok, trzecia ręka to 7 zakrytych i na nich 7 odkrytych; W♠ wtasuj do reszty, po 13 kart. Trzecią ręką gra dowódca, bierze też dla niej zadania. Zakryte odsłaniają się po lewie. Punkty jak dla trzech.
  * Kompetytywnie: nie ma.
  * 8-latek: tak, wersja prosta od misji 1 z odkrytymi rękami; potem cel 2.
 
@@ -84,7 +84,7 @@ Solo 1: trzy drony (Tom, https://boardgamegeek.com/thread/2305592). Łamigłówk
    Remis: wybierasz ty. Tak samo, gdy dron wychodzi.
  * Zadania rozdzielasz ty, ale zgodnie z zasadami (po kolei od dowódcy, pas, gdy mniej niż graczy).
  * 5 żetonów na misję:
-   Przed grą: zamień J♠ ze swoją kartą i zostań dowódcą. Albo przestaw drony.
+   Przed grą: zamień W♠ ze swoją kartą i zostań dowódcą. Albo przestaw drony.
    Zielony: dron gra inną dozwoloną kartę, jaką chcesz.
    Czerwony: kładziesz na karcie, którą dron chciał zagrać; gra następną według reguły. Karta jest zablokowana, póki nie zdejmiesz żetonu albo nie zostanie jedyną dozwoloną.
  * Na punkty (jak dla czterech): łatwo cel 4, normalnie 6, trudno 8. Prosty gracz wygrał 65 / 29 / 9%, dużo liczący 85 / 58 / 22%; bez zielonych żetonów cel 6: 24% (prosty).
@@ -92,7 +92,7 @@ Solo 1: trzy drony (Tom, https://boardgamegeek.com/thread/2305592). Łamigłówk
 Solo 2: dwie ręce z kolumn (Nick, https://boardgamegeek.com/thread/2433466). Trochę dedukcji.
 
  * Odłóż 4 karty odkryte (nie grają, ale wiesz, czego nie ma). Dla siebie 12; dwie ręce po 6 zakrytych i 6 odkrytych na nich. Zakryte odsłaniają się po lewie.
- * Grasz za wszystkich i pierwszą lewę zaczynasz sam, obojętnie, kto ma J♠. Zadanie na kartę, która nie gra: wymień.
+ * Grasz za wszystkich i pierwszą lewę zaczynasz sam, obojętnie, kto ma W♠. Zadanie na kartę, która nie gra: wymień.
  * Każda z trzech rąk ma jeden żeton na misję, używasz go przed lewą: zamień jedno jej zadanie z zadaniem innej ręki; albo odkryj jedną jej zakrytą; albo (gdy ona wychodzi) oddaj wyjście innej ręce.
  * Misja autora: dziewięć zadań z wersji prostej w trzech stosach po trzy, każda ręka bierze cały stos. Trudniej (z wątku): stosy odkrywasz i przydzielasz po jednym.
  * Na punkty (moje): zadania rozdzielasz po kolei od siebie, punkty jak dla trzech. Łatwo cel 4, normalnie 6, trudno 8: 79 / 53 / 35%, cel 10: 14%.
@@ -113,4 +113,4 @@ Skąd te liczby (sim/crew.js; gracz prosty, zadania rozdawane z pasem, bez meldu
  * Punkty: z 9000 losowych misji po cztery zadania dla każdej liczby graczy; 1 pkt to mniej więcej 18% ryzyka, najmniej 1.
  * Szansa przy celu 3: 77-84%, 5: 56-62, 7: 33-43, 9: 17-26, 12: 7-11. Przy 2, 3, 4 i 5 os prawie to samo.
  * Zadań w misji: cel 5 około trzech, cel 9 cztery do sześciu.
- * Solo 1 i 2: wyżej. Czerwonych żetonów, zamiany J♠, przestawiania dronów i żetonów solo 2 symulator nie używał.
+ * Solo 1 i 2: wyżej. Czerwonych żetonów, zamiany W♠, przestawiania dronów i żetonów solo 2 symulator nie używał.

@@ -3,7 +3,7 @@ import { S, R, talia, karta, usun, ile_ } from '../wspolne/karty.js'; import { t
 
 const ZABRANE = { zwykla: 10, szybka: 16, dluga: 0 }, STALE = [8, 9, 10, 11], LIMIT = 60;
 const zycie = c => c.odk && R(c.k) === 11 ? 3 : 2;
-const nazwaRangi = r => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }[r] || String(r));
+const nazwaRangi = r => ({ 11: 'W', 12: 'D', 13: 'K', 14: 'A' }[r] || String(r));
 const widzi = (c, p) => c.odk || c.widzi.includes(p);
 const zywa = (s, c) => !c.baza || !s.talia.length; // karty bazowe: póki jest talia, nie istnieją dla gry
 const karty_ = (s, p, t) => s.tory[t][p].filter(c => zywa(s, c));
@@ -141,7 +141,7 @@ const G = {
     return { info: [`akcje <b>${s.tura === ja ? s.akcji : 0}</b>`, `talia ${s.talia.length}`], gracze: { [b]: { info: `${ile_(s.rece[b].length, 'karta', 'karty', 'kart')} na ręce` } },
       srodek: `<div class="tory">${[0, 1, 2].map(tor).join('')}</div>`, reka: reka + odk, pytanie: pyt };
   },
-  wyjasnij: () => ['W turze: dobierasz kartę i robisz 3 akcje (pierwszy w pierwszej turze 2): zagraj zakrytą, odkryj swoją, zaatakuj odkrytą kartą wroga na tym samym torze.', 'Każda karta ma 2 życia (walet odkryty 3, ♥ pokazuje, ile zostało). Dwie odkryte tej samej rangi mogą atakować razem za 2.', 'Moce: 2 dobierz i odrzuć · 3 zabita zakryta wraca odkryta · 4 podejrzyj · 5 odkryj swoje na torze · 6 wróg na torze nie atakuje i nie odkrywa do końca swojej tury · 7 ulecz swoje · 8 atakujący dostaje 1 · 9 ignoruje 6, 8 i drugi cios 10, waletowi zadaje 2 · 10 rani dwie · J najpierw trzeba zabić jego · Q przenieś swoją na tor · K jeszcze raz moce swoich · A +1 akcja.', 'Karty bazowe (baza) ożywają, gdy skończy się talia. Tor wygrywasz, gdy wróg nie ma na nim kart i nie ma już czego dołożyć. Dwa tory: wygrana.'],
+  wyjasnij: () => ['W turze: dobierasz kartę i robisz 3 akcje (pierwszy w pierwszej turze 2): zagraj zakrytą, odkryj swoją, zaatakuj odkrytą kartą wroga na tym samym torze.', 'Każda karta ma 2 życia (walet odkryty 3, ♥ pokazuje, ile zostało). Dwie odkryte tej samej rangi mogą atakować razem za 2.', 'Moce: 2 dobierz i odrzuć · 3 zabita zakryta wraca odkryta · 4 podejrzyj · 5 odkryj swoje na torze · 6 wróg na torze nie atakuje i nie odkrywa do końca swojej tury · 7 ulecz swoje · 8 atakujący dostaje 1 · 9 ignoruje 6, 8 i drugi cios 10, waletowi zadaje 2 · 10 rani dwie · W najpierw trzeba zabić jego · D przenieś swoją na tor · K jeszcze raz moce swoich · A +1 akcja.', 'Karty bazowe (baza) ożywają, gdy skończy się talia. Tor wygrywasz, gdy wróg nie ma na nim kart i nie ma już czego dołożyć. Dwa tory: wygrana.'],
   karty: s => [...s.rece.flat(), ...s.talia, ...s.zabrane, ...s.zgon, ...s.tory.flat(2).map(c => c.k)], talia: talia(),
 };
 export default G;

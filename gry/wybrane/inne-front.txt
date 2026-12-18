@@ -9,7 +9,7 @@ Zasady
 
  * Siedem flag w rzędzie (zapałki, monety). Każdy 7 kart, reszta talia.
  * Tura: połóż jedną kartę po swojej stronie dowolnej flagi (najwyżej trzy), dobierz jedną. Talia pusta: gracie z ręki.
- * Układy, od najsilniejszego: poker (3 kolejne w kolorze), trójka, kolor, strit (3 kolejne; też A-2-3 i Q-K-A), para, nic. Przy tym samym układzie wygrywa wyższa najwyższa karta, potem następna; zupełnie równe: ten, kto pierwszy dołożył trzecią.
+ * Układy, od najsilniejszego: poker (3 kolejne w kolorze), trójka, kolor, strit (3 kolejne; też A-2-3 i D-K-A), para, nic. Przy tym samym układzie wygrywa wyższa najwyższa karta, potem następna; zupełnie równe: ten, kto pierwszy dołożył trzecią.
  * Flaga jest rozstrzygnięta, gdy po obu stronach leżą trzy karty. Wcześniej: masz trzy i wróg nie pobije cię nawet najlepszymi kartami, których nie widać (ani na stole, ani w twojej ręce). Pokaż to i weź flagę.
  * Wygrana: cztery flagi z siedmiu albo trzy sąsiednie.
 

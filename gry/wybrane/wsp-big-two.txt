@@ -9,7 +9,7 @@ Zasady
 
  * Starszeństwo: 2 najwyższa, potem A K ... 3. Kolory przy remisie: pik > kier > trefl > karo.
  * Po 13. Zaczyna ten, kto ma 3♦, i musi ją zagrać (sama albo w kombinacji).
- * Kombinacje: pojedyncza, para, trójka, piątka. Piątki rosnąco: strit, kolor, full, czwórka + karta, poker. Strit liczy 2 nisko, więc najwyższy to A K Q J 10.
+ * Kombinacje: pojedyncza, para, trójka, piątka. Piątki rosnąco: strit, kolor, full, czwórka + karta, poker. Strit liczy 2 nisko, więc najwyższy to A K D W 10.
  * Bijesz kombinacją tego samego rodzaju, z tą samą liczbą kart, wyższą (piątkę bije tylko wyższa piątka). Albo pas; pas nie zamyka drogi, w tej samej lewie wolno potem znów bić. Gdy wszyscy pozostali spasują: wychodzi ten, kto zagrał ostatni, dowolną kombinacją.
  * Pierwszy bez kart wygrywa. Reszta: karne punkty za karty na ręce, po 1 za kartę; po 2, gdy zostało 10-12 kart; po 3, gdy wszystkie 13.
 

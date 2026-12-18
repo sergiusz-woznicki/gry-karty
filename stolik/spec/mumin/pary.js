@@ -59,7 +59,7 @@ const G = {
   wyjasnij: s => ['Trzynaście kolejek: sześć bota, wspólna, sześć twoich. Na wąskim ekranie każda kolejka to wiersz, a jej wierzch jest z prawej; na szerokim kolumna z wierzchem na dole.',
     '<b>Wolna</b> karta: wierzch kolejki skrajnej albo takiej, której choć jedna sąsiednia ma tyle samo kart lub mniej. Pusta kolejka ma 0.', 'Ruch: zdejmij dwie wolne karty tej samej rangi (kolor obojętny). Jedna z nich musi być z twojej strony, ze wspólnej kolejki albo z twojego schowka.',
     ...(s && s.C ? ['Schowek: zamiast pary odkładasz wolną kartę ze swojej strony (dotknij karty, potem „do schowka”). Zejdzie stamtąd tylko w parze z kartą z kolejki. Ze schowka bota nie korzystasz.'] : []),
-    'Muminek (K) i Muminek z Migotką (A): po takiej parze grasz jeszcze raz. Panna Migotka (Q): następny ruch drugiej osoby może być z całej sali. Mała Mi (J): w następnej parze, kogokolwiek, jedna karta może być wierzchem niewolnym.', 'Pas tylko bez ruchu. Dwa pasy po kolei kończą grę. Wygrana: sala i schowki puste.'],
+    'Muminek (K) i Muminek z Migotką (A): po takiej parze grasz jeszcze raz. Panna Migotka (D): następny ruch drugiej osoby może być z całej sali. Mała Mi (W): w następnej parze, kogokolwiek, jedna karta może być wierzchem niewolnym.', 'Pas tylko bez ruchu. Dwa pasy po kolei kończą grę. Wygrana: sala i schowki puste.'],
   karty: s => [...s.k.flatMap((x, c) => x.slice(0, s.h[c])), ...s.sch.flat(), ...s.zdj], zbior: talia(1, 13),
 };
 export default G;

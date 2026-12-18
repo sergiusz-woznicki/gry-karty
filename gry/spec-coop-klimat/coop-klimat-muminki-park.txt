@@ -10,8 +10,8 @@ Karty
  * Postacie na figurach. Gdy kładziesz postać przy tabliczce, robi swoje:
    MAŁA MI (A) gryzie Strażnika w łydkę: ostatnią kartę Strażnika przy tej tabliczce (jeśli ma mniej niż trzy i tabliczka nie jest rozstrzygnięta) połóż pod spód talii.
    MUMINEK (K) przyprowadza kogoś: dobierz jedną kartę więcej (masz rękę o jedną większą do końca nocy).
-   PANNA MIGOTKA (Q) patrzy w lusterko: obejrzyj dwie wierzchnie karty talii i połóż je z powrotem w dowolnej kolejności.
-   TATUŚ (J) gubi kapelusz i znajduje lepszy: dobierz jedną kartę, potem jedną kartę z ręki połóż pod spód talii.
+   PANNA MIGOTKA (D) patrzy w lusterko: obejrzyj dwie wierzchnie karty talii i połóż je z powrotem w dowolnej kolejności.
+   TATUŚ (W) gubi kapelusz i znajduje lepszy: dobierz jedną kartę, potem jedną kartę z ręki połóż pod spód talii.
  * NASIONA: rośliny na blotkach (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣). Dopóki przy tabliczce po waszej stronie leży roślina, a wasza strona nie jest pełna, Strażnik tam nie kładzie (chyba że nie ma już innego miejsca).
  * As w układzie: wysoki, ale też A-2-3. Kolory jak zwykle.
 
@@ -28,7 +28,7 @@ Tura (na zmianę, a po każdej turze Strażnik)
 
 Układy (od najsilniejszego, jak we Froncie)
 
- * Poker (3 kolejne w kolorze), trójka, kolor, strit (3 kolejne, też A-2-3 i Q-K-A), para, nic. Przy tym samym układzie wyższa najwyższa karta, potem następna; zupełnie równe: kto pierwszy dołożył trzecią.
+ * Poker (3 kolejne w kolorze), trójka, kolor, strit (3 kolejne, też A-2-3 i D-K-A), para, nic. Przy tym samym układzie wyższa najwyższa karta, potem następna; zupełnie równe: kto pierwszy dołożył trzecią.
  * Tabliczka rozstrzygnięta, gdy z obu stron leżą trzy karty. Wcześniej: macie trzy, a Strażnik nie pobije was nawet najlepszymi kartami, których nie widać (ani na stole, ani w waszych rękach). Pokażcie to i wyrwijcie tabliczkę.
 
 Rozmowa

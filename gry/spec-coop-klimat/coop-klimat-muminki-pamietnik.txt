@@ -7,7 +7,7 @@ W skrócie: Tatuś przeziębił się i czyta Muminkowi, Ryjkowi i Włóczykijowi
 Karty
 
  * Talia z roślinami. Karty 2-10 to wydarzenia i słowa opowieści.
- * Słuchacze: tylko trefle, J♣ Q♣ K♣ A♣. Pozostałe figury odłóż do pudełka.
+ * Słuchacze: tylko trefle, W♣ D♣ K♣ A♣. Pozostałe figury odłóż do pudełka.
  * Jokery to Ryjek i Włóczykij, którzy słuchają o swoich ojcach (niżej, od rozdziału 2).
  * Rośliny na blotkach to ogród Samowładcy; w zasadach nic nie znaczą.
 
@@ -41,8 +41,8 @@ Słuchacze, którzy zostali (każdy raz na wydarzenie)
 
  * MAŁA MI (A♣) nie lubi nudy: osoba, która zaczyna wydarzenie, może odrzucić z ręki dowolnie wiele kart i dobrać tyle samo.
  * MUMINEK (K♣) zawsze wierzy tacie: jedną kartę możecie dołożyć bez warunku.
- * PANNA MIGOTKA (Q♣) woli piękne historie: wydarzenie ze słuchaczem możecie odłożyć pod spód talii wydarzeń i odkryć następne (nie dwa razy z rzędu).
- * TATUŚ (J♣) przypomina sobie, jak było naprawdę: jedna karta może różnić się o 2.
+ * PANNA MIGOTKA (D♣) woli piękne historie: wydarzenie ze słuchaczem możecie odłożyć pod spód talii wydarzeń i odkryć następne (nie dwa razy z rzędu).
+ * TATUŚ (W♣) przypomina sobie, jak było naprawdę: jedna karta może różnić się o 2.
 
 Przyjaciele (jokery, każdy raz w rozdziale)
 

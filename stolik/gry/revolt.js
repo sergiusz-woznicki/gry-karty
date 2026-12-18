@@ -2,7 +2,7 @@
 // (oryginał ze zdjęciami: _ref/tt+solo/PeasantsRevolt.pdf).
 import { S, R, talia, karta, kart, usun } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 
-const FIG = k => R(k) >= 11, PREMIA = k => Math.max(0, R(k) - 11); // J 0, Q +1, K +2; as = 1
+const FIG = k => R(k) >= 11, PREMIA = k => Math.max(0, R(k) - 11); // W 0, D +1, K +2; as = 1
 const PELNA = talia(1, 13);
 const losS = s => () => { s.ziarno = (s.ziarno * 1103515245 + 12345) % 2147483648; return s.ziarno / 2147483648; };
 const pasuje = (s, k) => !s.seq.length || Math.abs(R(k) - R(s.seq.at(-1).k)) <= 1;
@@ -107,7 +107,7 @@ const G = {
         : faza === 'wymiana' ? 'Wymiana (raz): kliknij karty do odrzucenia, potem dobierz tyle samo.'
           : !s.seq.length ? 'Zacznij sekwens kartą wyzwania.' : gotowe(s) ? 'Cel osiągnięty. Możesz dokładać dalej albo skończyć.' : `Dokładaj karty różniące się o najwyżej 1${s.chl.length ? '; karty wyzwania też muszą wejść' : ''}.` };
   },
-  wyjasnij: () => ['<b>Cel</b>: przejść całą talię wyzwań i zdobyć Tower. As = 1.', '<b>Chłopi</b> (karta liczbowa): możesz ich pobić sekwensem albo porzucić. <b>Wojsko króla</b> (figury i tyle samo kart liczbowych): musisz pobić, inaczej przegrana.', '<b>Sekwens</b>: zaczyna karta wyzwania, każda następna różni się od poprzedniej najwyżej o 1 (także równa). Twoich kart ma być co najmniej tyle, ile wynosi najwyższa karta wyzwania, plus Q +1, K +2.', '<b>Poparcie</b>: zagrywając kartę z ręki, dobierasz tyle kart, ile w poparciu leży kart tej rangi. Dolną kartę kolumny możesz w każdej chwili wziąć na rękę. Poza tym ręka się nie uzupełnia.', 'Po zwycięstwie pierwsza i ostatnia karta sekwensu idą do poparcia albo na szturm; reszta na odrzucone (stamtąd wrócą do twojej talii).', '<b>Szturm</b>: figury i karty z Tower jako jedno wojsko. Kart liczbowych musi być co najmniej tyle, ile figur. Cel liczy najwyższa z nich, więc odkładaj niskie.'],
+  wyjasnij: () => ['<b>Cel</b>: przejść całą talię wyzwań i zdobyć Tower. As = 1.', '<b>Chłopi</b> (karta liczbowa): możesz ich pobić sekwensem albo porzucić. <b>Wojsko króla</b> (figury i tyle samo kart liczbowych): musisz pobić, inaczej przegrana.', '<b>Sekwens</b>: zaczyna karta wyzwania, każda następna różni się od poprzedniej najwyżej o 1 (także równa). Twoich kart ma być co najmniej tyle, ile wynosi najwyższa karta wyzwania, plus D +1, K +2.', '<b>Poparcie</b>: zagrywając kartę z ręki, dobierasz tyle kart, ile w poparciu leży kart tej rangi. Dolną kartę kolumny możesz w każdej chwili wziąć na rękę. Poza tym ręka się nie uzupełnia.', 'Po zwycięstwie pierwsza i ostatnia karta sekwensu idą do poparcia albo na szturm; reszta na odrzucone (stamtąd wrócą do twojej talii).', '<b>Szturm</b>: figury i karty z Tower jako jedno wojsko. Kart liczbowych musi być co najmniej tyle, ile figur. Cel liczy najwyższa z nich, więc odkładaj niskie.'],
   karty: s => [...s.talia, ...s.reka, ...s.odrz, ...s.wyz, ...s.tower, ...s.zbite, ...s.fig, ...s.chl, ...s.seq.map(e => e.k), ...s.tab.flat()], talia: PELNA,
 };
 

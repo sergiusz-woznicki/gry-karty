@@ -6,17 +6,17 @@ W skrócie: woda zalała Dolinę, a Muminki gdzieś na wodzie znalazły teatr. T
 
 Karty
 
- * Gra: z talii z roślinami A-9 w czterech kolorach (A = 1, Mała Mi, najmniejsza) i cztery J. Razem 40.
- * Tatuś (J) to atu: J♣ < J♦ < J♥ < J♠.
+ * Gra: z talii z roślinami A-9 w czterech kolorach (A = 1, Mała Mi, najmniejsza) i cztery W. Razem 40.
+ * Tatuś (W) to atu: W♣ < W♦ < W♥ < W♠.
  * Program: z talii fioletowej 2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣, te same, które w grze są roślinami. Potasuj zakryte.
  * Jokery obok: Włóczykij, Ryjek.
 
 Przygotowanie
 
- * Rozdaj wszystko. 3 os: jedna karta nie gra (odkryj ją: jeśli to roślina, odłóż jej kartę programu; jeśli J♠, dyrektorem jest gracz po lewej rozdającego).
+ * Rozdaj wszystko. 3 os: jedna karta nie gra (odkryj ją: jeśli to roślina, odłóż jej kartę programu; jeśli W♠, dyrektorem jest gracz po lewej rozdającego).
  * 2 os: trzecia ręka leży odkryta, prowadzi ją rozdający; też bierze rekwizyty. Jedna karta nie gra, jak przy trzech.
  * Odkryj z programu tyle rekwizytów, ile gracie (niżej: Drabina, Na jeden wieczór), i rozłóż po kolei pod akty I, II, III, I, II... (dwa rekwizyty: II i III).
- * Dyrektor (ma J♠) wybiera jeden i bierze do siebie, dalej po kolei, aż się skończą; nikt nie bierze drugiego, póki ktoś nie ma żadnego.
+ * Dyrektor (ma W♠) wybiera jeden i bierze do siebie, dalej po kolei, aż się skończą; nikt nie bierze drugiego, póki ktoś nie ma żadnego.
 
 Przedstawienie
 

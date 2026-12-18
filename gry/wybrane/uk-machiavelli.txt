@@ -10,7 +10,7 @@ Zasady (2-5 os)
 
  * Po 13 kart (z dziećmi 7-9). Reszta: zakryty stos.
  * W swojej turze albo wykładasz co najmniej jedną kartę z ręki, albo dobierasz jedną i kończysz.
- * Układy: 3-4 karty tej samej rangi w różnych kolorach; ciąg 3 lub więcej w jednym kolorze. As niski (A-2-3) albo wysoki (Q-K-A), nie w środku.
+ * Układy: 3-4 karty tej samej rangi w różnych kolorach; ciąg 3 lub więcej w jednym kolorze. As niski (A-2-3) albo wysoki (D-K-A), nie w środku.
  * Wykładając, wolno dowolnie rozbierać i przekładać wszystko na stole. Na końcu tury każda karta na stole musi być w poprawnym układzie i żadna nie może wrócić na rękę.
  * Nie udało się złożyć: cofasz przebudowę i dobierasz (przy surowej umowie 3 karty).
  * Kto wyłoży ostatnią kartę, wygrywa.

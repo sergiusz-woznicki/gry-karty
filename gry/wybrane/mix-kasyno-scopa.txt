@@ -5,7 +5,7 @@ Wg https://www.pagat.com/fishing/scopa.html i casino.html
 W skrócie: zagraną kartą zabierasz ze stołu kartę równą albo kilka o tej sumie. Punkty za liczbę kart, kara, siódemkę karo i wyczyszczenie stołu.
 
 
-Scopa (2 os, 40 kart: bez 8, 9, 10; J 8, Q 9, K 10)
+Scopa (2 os, 40 kart: bez 8, 9, 10; W 8, D 9, K 10)
 
  * Po 3 na rękę, 4 odkryte na stół. Grasz kartę: równą jednej na stole albo sumie kilku - zabierasz (pojedyncza ma pierwszeństwo); inaczej zostaje na stole. Po trzech kartach następne 3.
  * Zbicie wszystkiego ze stołu: scopa, 1 punkt (nie ostatnią kartą rozdania).

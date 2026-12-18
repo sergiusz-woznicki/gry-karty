@@ -9,8 +9,8 @@ Karty
  * Talia z roślinami, z jokerami: 54 karty.
  * Kwiaty: 2-10. Rośliny na blotkach (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣) są najpiękniejsze: liczą się podwójnie.
  * Goście: figury.
-   TATUŚ (J) zachwyca się każdym kwiatem: liczą się wszystkie. Potrzebuje 11.
-   PANNA MIGOTKA (Q) lubi kwiaty w swojej barwie (czerwone albo czarne). Potrzebuje 12.
+   TATUŚ (W) zachwyca się każdym kwiatem: liczą się wszystkie. Potrzebuje 11.
+   PANNA MIGOTKA (D) lubi kwiaty w swojej barwie (czerwone albo czarne). Potrzebuje 12.
    MUMINEK (K) lubi kwiaty swojego koloru. Potrzebuje 13.
  * Pomocnicy: asy (Mała Mi) i jokery (Włóczykij, Ryjek). Odkładasz je przed siebie i używasz w dowolnej chwili, każdego raz:
    MAŁA MI (A) wyrywa całą rabatę: wszystkie karty z jednego pola pod spód talii.

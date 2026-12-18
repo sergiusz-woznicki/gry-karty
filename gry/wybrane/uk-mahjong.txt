@@ -8,7 +8,7 @@ W skrócie: każdy trzyma 13 kart i zbiera cztery układy i parę. Cudzą odrzuc
 Karty
 
  * Dwie talie bez jokerów. Barwa: czerwone (♥ ♦) to jedna, czarne (♠ ♣) druga. Kolor w obrębie barwy nie gra roli: 7♥ i 7♦ to takie same karty.
- * Liczby A-9 (as = 1): każda w każdej barwie cztery razy. 10, J, Q, K: smoki, osobno czerwone i czarne, też po cztery.
+ * Liczby A-9 (as = 1): każda w każdej barwie cztery razy. 10, W, D, K: smoki, osobno czerwone i czarne, też po cztery.
  * Trójka: trzy takie same (np. 7♥ 7♦ 7♥). Sekwens: trzy kolejne liczby jednej barwy (od A-2-3 do 7-8-9). Smoki tylko w trójkach.
 
 Rozdanie

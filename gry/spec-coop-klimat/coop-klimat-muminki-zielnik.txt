@@ -22,8 +22,8 @@ Towarzysze (przed dowolną lewą, każdy raz, potem wypada; niewykorzystani zost
 
  * Mała Mi (A) psoci: ta lewa liczy się na odwrót, wzięta jako oddana i odwrotnie.
  * Muminek (K) przynosi coś ze ścieżki: wymień jedną kartę z ręki z następną zakrytą kartą ścieżki.
- * Panna Migotka (Q) ma lusterko, widać nawet za zakrętem: odkryj całą ścieżkę.
- * Tatuś (J) zdejmuje cylinder: wymień jedną swoją kartę z tą w kapeluszu, w ciemno.
+ * Panna Migotka (D) ma lusterko, widać nawet za zakrętem: odkryj całą ścieżkę.
+ * Tatuś (W) zdejmuje cylinder: wymień jedną swoją kartę z tą w kapeluszu, w ciemno.
 
  * Włóczykij i Ryjek: każdy raz na grę po nieudanej wycieczce. Jeden zna inną drogę, drugi ucieka, ale wraca: roślina nie przepada, zostaje w rzędzie (będzie o wycieczkę więcej).
 
@@ -31,7 +31,7 @@ Wynik (tyle roślin)
 
  * 4 bukiecik, 5 zielnik (łatwy), 6 wystawa (normalny), 7 Paszczak wzruszony, 8 nowy gatunek.
 
-Łatwiej: cała ścieżka odkryta (wtedy Q pozwala podejrzeć kapelusz). Najłatwiej: ręce też odkryte.
+Łatwiej: cała ścieżka odkryta (wtedy D pozwala podejrzeć kapelusz). Najłatwiej: ręce też odkryte.
 
 Solo: 9 kart, ścieżka 9, reszta nie gra; w kapeluszu wierzchnia z reszty.
 

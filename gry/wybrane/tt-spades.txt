@@ -44,7 +44,7 @@ Koop 2 os / solo (pomysł, sprawdzony)
 
 Podpowiedzi
 
- * Wycena: A i K (w kolorze 2-5 kart) po lewie, Q w trójce pół, każdy pik od czwartego po lewie, krótki kolor przy 3+ pikach: lewa za przebitkę.
+ * Wycena: A i K (w kolorze 2-5 kart) po lewie, D w trójce pół, każdy pik od czwartego po lewie, krótki kolor przy 3+ pikach: lewa za przebitkę.
  * Zapowiadaj razem o 1 mniej niż suma nadziei: wpadka kosztuje dziesięć razy więcej niż nadróbka... ale worki (10 nadróbek) się zbierają.
  * Null: bez A i K, bez dłuższych figur, najwyżej trzy niskie piki.
 

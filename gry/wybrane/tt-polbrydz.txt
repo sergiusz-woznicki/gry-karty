@@ -6,7 +6,7 @@ Gra na poły poważna. (Wciskany, Na styk)
  3. Solo / koop 1-3 os (talia znaczona)
  4. Skąd te liczby (symulacje)
 
-W całym pliku: figura = J Q K A; K = liczba lew w kontrakcie; "strona" = gracz, para, drużyna lub automa.
+W całym pliku: figura = W D K A; K = liczba lew w kontrakcie; "strona" = gracz, para, drużyna lub automa.
 
 
 ==============================================
@@ -44,7 +44,7 @@ Punktacja (jedna dla wszystkich trybów)
 Porównawczy (bliżej brydża: nadróbki nie szkodzą)
 
  * Zamiast punktacji powyżej. Licytacja i rozgrywka bez zmian. W każdym składzie i z dziadkiem; tylko w 1 na 3 lepsza zwykła punktacja.
- * Przed licytacją policz PH swojej ręki: A 4, K 3, Q 2, J 1. Zapisz, nie pokazuj.
+ * Przed licytacją policz PH swojej ręki: A 4, K 3, D 2, W 1. Zapisz, nie pokazuj.
  * Kontrakt wykonany: rozgrywający 2 x K, + 1 za każdą nadróbkę, + 5 za "dograną" (K 6 i więcej).
  * Wpadka: rozgrywający 0; przeciwnik 4 za każdą brakującą lewę.
  * Wyrównanie po rozdaniu: porównajcie zapisane PH. Kto miał mniej PH od przeciwnika, dopisuje sobie tyle punktów, o ile PH miał mniej (6 PH przeciw 13 PH: + 7 pkt). Niezależnie od tego, kto rozgrywał i jak poszło.
@@ -122,7 +122,7 @@ Licytacja automy
  * Gdy nie może przebić: raz na rozdanie odkrywa ze stosu 5. kolumnę i sprawdza ponownie. Jeśli dalej nie może: pas.
  * Swojej odzywki nie przebija.
 
-   Przykład: K♠ 10♠ Q♥ 8♦. Siła: ♠ 2+2 = 4, ♥ 1+2 = 3, ♦ 3, ♣ 2. Otwiera 4♠.
+   Przykład: K♠ 10♠ D♥ 8♦. Siła: ♠ 2+2 = 4, ♥ 1+2 = 3, ♦ 3, ♣ 2. Otwiera 4♠.
    Gracz 5♥. Automa musiałaby dać 5♠, a siła ♠ = 4: nie może, odkrywa 5. kolumnę: A♠. Siła ♠ 3+3 = 6. Daje 5♠.
 
 Automa w lewach
@@ -169,13 +169,13 @@ W skrócie: jak solo i koop, tylko automa trzyma zwykłą rękę, a koszulki tal
 Koszulka pokazuje kolor, kropka na koszulce - wysoką kartę (talia jak w Advanced Bridge for One: kropki od 9). Nie ma kolumn ani podmianki: automa trzyma normalną zakrytą rękę, a wy widzicie jej rozkład.
 Reguły jak w sekcji 2, poza tym, co niżej.
 
- * Solo: talia 32 (5 6 7 8 J Q K A). Ręka 8, automa 12 (12 martwych). X = 4 (łatwiej: 5). Kolejność: G1 - A.
- * Koop 2 os: talia 40 (3-8 i J Q K A). Ręce po 8, automa 24. X = 11. Kolejność: G1 - A1 - G2 - A2.
+ * Solo: talia 32 (5 6 7 8 W D K A). Ręka 8, automa 12 (12 martwych). X = 4 (łatwiej: 5). Kolejność: G1 - A.
+ * Koop 2 os: talia 40 (3-8 i W D K A). Ręce po 8, automa 24. X = 11. Kolejność: G1 - A1 - G2 - A2.
  * Koop 3 os: talia 52. Ręce po 8, automa 28. X = 17. Kolejność: G1 - A1 - G2 - A2 - G3.
 
  * X: ile odjąć przy licytacji automy (zob. niżej: Licytacja automy).
  * Koop: wszystko o miejscach A1 i A2 jak w sekcji 2, tylko zamiast z kolumn automa gra z jednej wspólnej ręki.
- * Bez 9 i 10 kropka = figura, czyli połowa talii w solo. Starszeństwo bez zmian (8 tuż pod J).
+ * Bez 9 i 10 kropka = figura, czyli połowa talii w solo. Starszeństwo bez zmian (8 tuż pod W).
  * W koop 3 os kropki mają też 9 i 10, stąd inne X.
 
 Układ
@@ -233,7 +233,7 @@ Koop 2 os: łatwy 74 / 44, normalny 57 / 29, trudny 47 / 22. Koop 3 os: łatwy 8
  * Automa z jedną kartą na lewę jest za słaba (mocny wygrywa: 2 os 94%, 3 os na 32 kartach 100%), stąd 2 karty.
 
 Talia znaczona: solo łatwy 89 / 88, normalny 69 / 68, trudny 52 / 60 (na znaczonej mocny i średni grają solo prawie tak samo; dawniej 45 / 37); koop 2 os łatwy 89 / 70, normalny 74 / 38; koop 3 os łatwy 89 / 57, normalny 77 / 31. Niższe X przy karze za nadróbki nic nie daje (automa wtedy częściej wpada).
- * 5 6 7 8 J Q K A zamiast 7-A: gra identyczna (8 kart w kolorze, liczy się tylko kolejność), kropka dalej na 4 z 8.
+ * 5 6 7 8 W D K A zamiast 7-A: gra identyczna (8 kart w kolorze, liczy się tylko kolejność), kropka dalej na 4 z 8.
  * Koop 3 os na 44 kartach (bez 9 i 10): automa za słaba (91-100%), więc pełna talia. Próbowane X = 14-22; 17 daje automie ok. 20% kontraktów.
 
 Porównawczy (sim/polbrydz-por.js, 2500 rozdań na parę graczy, każde dwa razy z zamienionymi graczami)

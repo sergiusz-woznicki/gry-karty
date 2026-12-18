@@ -6,8 +6,8 @@ W skrócie: kto zalicytuje najwięcej, bierze musik i musi tyle zebrać. Meldune
 
 Karty
 
- * Starszeństwo i oczka: A 11, 10 10, K 4, Q 3, J 2, 9 0. Razem 120.
- * Meldunek: K i Q jednego koloru. ♠ 40, ♣ 60, ♦ 80, ♥ 100.
+ * Starszeństwo i oczka: A 11, 10 10, K 4, D 3, W 2, 9 0. Razem 120.
+ * Meldunek: K i D jednego koloru. ♠ 40, ♣ 60, ♦ 80, ♥ 100.
 
 Rozdanie i licytacja
 
@@ -19,7 +19,7 @@ Rozgrywka
 
  * Wychodzi rozgrywający. Na początku nie ma atu.
  * Do koloru i wyżej niż najwyższa karta tego koloru w lewie, jeśli możesz (chyba że lewa jest już przebita atutem). Nie masz koloru: atu (wyżej niż leżące atu, jeśli możesz). Nie masz i atu: dowolna.
- * Meldunek: tylko wychodząc, nie w pierwszej lewie rozdania i mając już wziętą lewę. Wychodzisz K albo Q, mówisz "meldunek" i pokazujesz drugą. Punkty są twoje, a ten kolor jest atu od tej lewy, aż do następnego meldunku.
+ * Meldunek: tylko wychodząc, nie w pierwszej lewie rozdania i mając już wziętą lewę. Wychodzisz K albo D, mówisz "meldunek" i pokazujesz drugą. Punkty są twoje, a ten kolor jest atu od tej lewy, aż do następnego meldunku.
  * Kto wziął lewę, wychodzi.
 
 Punkty

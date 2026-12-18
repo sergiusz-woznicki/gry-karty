@@ -50,7 +50,7 @@ Koop (pomysł, sprawdzony)
 Podpowiedzi (częściowo za Parlettem)
 
  * W razie wątpliwości zapowiedz 3: trzech graczy, dziewięć lew.
- * Odkładaj karty środkowe (9, 10, J), zostawiaj pewne w górę (A, K) i w dół (6, 7).
+ * Odkładaj karty środkowe (9, 10, W), zostawiaj pewne w górę (A, K) i w dół (6, 7).
  * Trefle i kiery rzadziej idą na zapowiedź, więc krążą pełne: ich A i K biorą. Asy karo często są przebijane.
  * Środkową kartę, z którą nie wiadomo co, zagraj jak najwcześniej.
 

@@ -72,7 +72,7 @@ const G = {
       srodek: `${siatka}<div class="opis">straty: ty ${zb(ja)} · bot ${zb(b)}</div>`, reka,
       pytanie: !gram ? '' : faza(s) === 'start' ? `Wystaw oddział ${s.wystawione[ja] + 1} z ${START}: karta i pole w swoim rzędzie.` : 'Posiłki (karta i puste pole u siebie) albo ruch i atak (swój oddział i pole obok).' };
   },
-  wyjasnij: () => ['◎ to cele: wygrywa, kto na początku swojej tury stoi na trzech z czterech. ? to zakryty oddział przeciwnika.', 'Tura to jedna rzecz: posiłki, ruch o jedno pole (nie po skosie) albo atak na sąsiada.', 'Starcie: oba odkryte, wyższy zostaje, niższy wypada, równe wypadają oba. As jest najniższy, ale bije J, Q i K.', 'Przeciwnik ma te same 13 rang: ty nie wiesz tylko, gdzie która stoi.'],
+  wyjasnij: () => ['◎ to cele: wygrywa, kto na początku swojej tury stoi na trzech z czterech. ? to zakryty oddział przeciwnika.', 'Tura to jedna rzecz: posiłki, ruch o jedno pole (nie po skosie) albo atak na sąsiada.', 'Starcie: oba odkryte, wyższy zostaje, niższy wypada, równe wypadają oba. As jest najniższy, ale bije W, D i K.', 'Przeciwnik ma te same 13 rang: ty nie wiesz tylko, gdzie która stoi.'],
   karty: s => [...s.rece.flat(), ...s.zbite, ...s.pole.filter(c => c).map(c => c.k)], talia: [...talia_(0), ...talia_(1)],
 };
 export default G;

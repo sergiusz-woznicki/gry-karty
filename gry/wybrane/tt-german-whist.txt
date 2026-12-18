@@ -32,7 +32,7 @@ Warianty
 Solo (pomysł, sprawdzony)
 
  * Automa: 13 kart w 4 kolumnach (4-3-3-3), w każdej odkryta tylko wierzchnia.
- * Faza 1. Automa CHCE, gdy odkryta karta talonu to atu albo figura (J-A). Inaczej NIE CHCE.
+ * Faza 1. Automa CHCE, gdy odkryta karta talonu to atu albo figura (W-A). Inaczej NIE CHCE.
    Wychodzi, chce: najwyższa nie-atu. Ale gdy na stole leży atu lub as: najwyższa, choćby atutowa.
    Wychodzi, nie chce: najniższa (atu na końcu).
    Dokłada, chce: najniższa, która bije. Atutem przebija tylko wtedy, gdy na stole leży atu lub as. Nie ma czym: najniższa.

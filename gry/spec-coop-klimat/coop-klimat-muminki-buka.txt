@@ -9,8 +9,8 @@ Karty
  * Talia fioletowa, 52 karty. Jokery osobno: Hatifnatowie i Bobek, po jednym dla każdego.
  * KIERY: płomyki. DAMA PIK: lampa naftowa. As najwyższy, atu nie ma.
  * Postacie na figurach. Zagrywasz figurę, robi swoje:
-   MAŁA MI (J) zagląda wszędzie: odkryj jedną zakrytą kartę Buki (zostaje odkryta).
-   PANNA MIGOTKA (Q) się dzieli: po tej lewie wymieńcie się z drugą osobą po jednej karcie, zakryte, każde wybiera samo.
+   MAŁA MI (W) zagląda wszędzie: odkryj jedną zakrytą kartę Buki (zostaje odkryta).
+   PANNA MIGOTKA (D) się dzieli: po tej lewie wymieńcie się z drugą osobą po jednej karcie, zakryte, każde wybiera samo.
    MUMINEK (K) siada przy Buce: w tej lewie Buka dokłada tylko jedną kartę.
    MUMINEK Z MIGOTKĄ (A): następną lewę wychodzisz ty.
 

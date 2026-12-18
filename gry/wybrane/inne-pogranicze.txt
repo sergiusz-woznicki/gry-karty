@@ -14,7 +14,7 @@ Tura
 
  0. Oblężenie: każdy twój pionek w rzędzie najbliżej bazy wroga zabiera jej 1 życie.
  1. Dobierz do 5 (pusta talia: potasuj zużyte).
- 2. Zagraj karty po kolei, w dowolnej kolejności; każda robi jedno, wg koloru (A = 1, J Q K = 11 12 13). Zakup i atak mogą zagrać kilka kart naraz:
+ 2. Zagraj karty po kolei, w dowolnej kolejności; każda robi jedno, wg koloru (A = 1, W D K = 11 12 13). Zakup i atak mogą zagrać kilka kart naraz:
     ♣ marsz: jeden pionek o pole (od 7: do dwóch). Z bazy wchodzi się na pole swojego pierwszego rzędu. Na zajęte pole nie wolno.
     ♦ zakup: zagraj jedną lub więcej ♦ i dowolne inne karty. Złoto = suma twoich ♦ + 1 za każdą inną kartę (np. ♦2, ♦A, ♣2 = 4). Kup jedną kartę o wartości nie wyższej niż złoto, z pola, na którym stoi twój pionek, albo sąsiedniego. Kupiona na zużyte; pole uzupełnij z talii rynku. Reszta złota przepada.
     ♠ atak: zagraj jedną lub więcej ♠. Wrogi pionek na sąsiednim polu wraca do bazy, jeśli suma twoich ♠ jest równa lub wyższa od pola, na którym stoi.

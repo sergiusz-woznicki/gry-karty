@@ -6,7 +6,7 @@ export const BAZA = [12, 9, 10, 11, 24], LICZBY = [...new Set([23, 35, 46, 59, .
 const MIANA = 'CDHSN', ODZ = [6, 7, 8, 9, 10].flatMap(w => [...(w === 9 ? ['Null'] : []), ...[...MIANA].map(m => w + m)]), NULL = -1; // atu: 0-3, 4 Grand, -1 Null
 const nazwaGry = s => s.atu === NULL ? 'Null' + (s.odkryty ? ' odkryty' : '') : s.atu === 4 ? 'Grand' : kolor(s.atu);
 const moje12 = s => [...s.rece[s.gracz], ...s.zagrane[s.gracz], ...s.skat];
-/** Szczyty: ile kolejnych najwyższych atutów od ♣J jest w kartach (albo ilu brak). */
+/** Szczyty: ile kolejnych najwyższych atutów od ♣W jest w kartach (albo ilu brak). */
 export function szczyty(t, atu) { const A = [0, 3, 2, 1].map(c => c * 16 + 11).concat(atu < 4 ? [14, 10, 13, 12, 9, 8, 7].map(r => atu * 16 + r) : []), ma = t.includes(A[0]); let n = 0; while (n < A.length && t.includes(A[n]) === ma) n++; return n; }
 const punktySam = s => sumaOczek(s.lewyKart[s.gracz]) + sumaOczek(s.skat);
 export function wartosc(s, koniec = true) { if (s.atu === NULL) return s.odkryty ? (s.reka ? 59 : 46) : s.reka ? 35 : 23; const p = koniec ? punktySam(s) : 0; return BAZA[s.atu] * (1 + szczyty(moje12(s), s.atu) + (s.reka ? 1 : 0) + (p >= 90 ? 1 : 0) + (koniec && s.lewy[s.gracz] === 10 ? 1 : 0)); }
@@ -79,7 +79,7 @@ const G = {
     return { info, gracze: g, srodek: gra ? srodekLewy(s, U, 3, ja) + (znam && !s.koniec ? `<div class="opis">odłożone: ${karty(s.skat)}</div>` : '') : lic || s.pasy ? `<div class="wynik">na środku leżą 2 zakryte karty (skat)</div>` : s.skat.length && ja === s.gracz && !s.reka && s.faza !== 'skat' ? `<div class="wynik">odłożone: ${karty(s.skat)}</div>` : '', reka: s.koniec ? U.tekst(s.rece[ja].concat(s.zagrane[ja]), pokaz) : U.reka(s.rece[ja], pokaz), pytanie: pyt };
   },
   wyjasnij: s => [s.lekki ? 'Odchudzony: licytujesz lewy (6-10 z 10) i atu jak w półbrydżu; Grand = atu tylko walety; Null = samotny nie może wziąć żadnej lewy.' : 'Licytacja w rozmowach: jeden podaje kolejne liczby (18, 20, 22…), drugi mówi „trzymam” albo pas. Liczba to obietnica: wartość gry nie może być niższa.',
-    'Samotny gra przeciw dwóm. Walety to najwyższe atuty: J♣ > J♠ > J♥ > J♦, potem atu A 10 K Q 9 8 7.', ...(s.lekki ? [] : ['Wartość gry = baza koloru (♦ 9, ♥ 10, ♠ 11, ♣ 12, Grand 24) × (1 + szczyty + ręka + 90 oczek + wszystkie lewy). Szczyty: ile kolejnych najwyższych atutów od J♣ masz (albo ilu ci brakuje).', 'Z ręki: nie bierzesz skatu; gra warta o 1 więcej. Wygrywa 61 oczek ze 120 (A 11, 10 10, K 4, Q 3, J 2).'])],
+    'Samotny gra przeciw dwóm. Walety to najwyższe atuty: W♣ > W♠ > W♥ > W♦, potem atu A 10 K D 9 8 7.', ...(s.lekki ? [] : ['Wartość gry = baza koloru (♦ 9, ♥ 10, ♠ 11, ♣ 12, Grand 24) × (1 + szczyty + ręka + 90 oczek + wszystkie lewy). Szczyty: ile kolejnych najwyższych atutów od W♣ masz (albo ilu ci brakuje).', 'Z ręki: nie bierzesz skatu; gra warta o 1 więcej. Wygrywa 61 oczek ze 120 (A 11, 10 10, K 4, D 3, W 2).'])],
   karty: s => [...s.rece.flat(), ...s.zeszlo, ...s.skat], talia: T32,  testM: 120,
 };
 export default G;

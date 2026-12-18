@@ -10,8 +10,8 @@ Karty
  * Starszeństwo jak w Czterech stosach: ranga (2 najniższa, A najwyższa), przy tej samej randze ♣ < ♦ < ♥ < ♠. 52 stopnie, od 2♣ do A♠.
  * Figury to wspomnienia o Muminkach. Gdy kładziesz figurę na stos, wspomnienie robi swoje:
    MUMINEK (K) był zawsze pierwszy do pomocy: następna osoba kładzie w swojej turze tylko jedną kartę, jeśli chce.
-   PANNA MIGOTKA (Q) nigdy nie przychodziła z pustymi rękami: dobierz od razu jedną kartę.
-   MAŁA MI (J) robiła wszystko na odwrót: w tej turze jedną kartę możesz położyć pod prąd, najwyżej o cztery stopnie (na 9♥ w górę: od 8♥ do 9♦).
+   PANNA MIGOTKA (D) nigdy nie przychodziła z pustymi rękami: dobierz od razu jedną kartę.
+   MAŁA MI (W) robiła wszystko na odwrót: w tej turze jedną kartę możesz położyć pod prąd, najwyżej o cztery stopnie (na 9♥ w górę: od 8♥ do 9♦).
    MUMINEK I MIGOTKA (A) razem: jedną kartę z ręki włóż pod spód talii.
  * Rośliny na blotkach nic nie znaczą; to ogród, który zostawiła Mamusia.
 

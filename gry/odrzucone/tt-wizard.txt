@@ -11,7 +11,7 @@ Wizard
 
 Wizard 2 os (i solo)
 
- * 36 kart: 4 kolory 1-8, 2 czarodziejów, 2 błaznów (np. A-8, K jako czarodzieje, Q jako błazny, po 2). Po 11, trzecia ręka martwa; z 3 reszty odkryj atu.
+ * 36 kart: 4 kolory 1-8, 2 czarodziejów, 2 błaznów (np. A-8, K jako czarodzieje, D jako błazny, po 2). Po 11, trzecia ręka martwa; z 3 reszty odkryj atu.
  * Zapowiadasz 0-11, trafić dokładnie: 20 + 10 za lewę; pudło: -10 za każdą różnicę.
  * Martwa ręka: zawsze 3 karty odkryte, gra druga w lewie. Kartę wybiera zwycięzca poprzedniej lewy; on też wychodzi.
  * 8 pik wolno zagrać zawsze; lewa z nią nie liczy się nikomu.

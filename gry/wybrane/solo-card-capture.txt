@@ -14,11 +14,11 @@ Runda
  2. Odrzuć dowolnie wiele kart z ręki.
  3. Dobierz do 4 (talia pusta: przetasuj odrzucone).
  4. Walka, jedno z trzech:
-    Zdobądź kartę z rzędu: wyrzuć z ręki karty tego samego koloru o sumie co najmniej jej wartości (J 11, Q 12, K 13, A 14; joker udaje kopię innej karty z ręki). Obie trafiają do odrzuconych (wroga też, teraz jest twoja).
-    Daj się złapać: karta z pozycji 1 i jedna twoja z ręki wypadają z gry do stosu wroga. Jeśli była tam twoja figura lub as - koniec, przegrana (karta J, Q, K, A w tym stosie zawsze przegrywa).
+    Zdobądź kartę z rzędu: wyrzuć z ręki karty tego samego koloru o sumie co najmniej jej wartości (W 11, D 12, K 13, A 14; joker udaje kopię innej karty z ręki). Obie trafiają do odrzuconych (wroga też, teraz jest twoja).
+    Daj się złapać: karta z pozycji 1 i jedna twoja z ręki wypadają z gry do stosu wroga. Jeśli była tam twoja figura lub as - koniec, przegrana (karta W, D, K, A w tym stosie zawsze przegrywa).
     Poświęć dwie karty z ręki do stosu wroga (nie figury, nie asa): wybrana karta z rzędu idzie na spód talii wroga.
 
- * Wygrana: wróg nie ma kart, żadna J-A nie została złapana. (Talia wroga pusta: pomijasz krok 1.)
+ * Wygrana: wróg nie ma kart, żadna W-A nie została złapana. (Talia wroga pusta: pomijasz krok 1.)
 
 Inne tryby
 

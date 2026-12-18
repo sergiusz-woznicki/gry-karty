@@ -1,4 +1,4 @@
-// Schnapsen i 66: talon, pary K+Q, zamykanie. Zasady: gry/wybrane/tt-schnapsen.txt.
+// Schnapsen i 66: talon, pary K+D, zamykanie. Zasady: gry/wybrane/tt-schnapsen.txt.
 import { S, R, K, talia, karta, kolor, karty, lew as lewT, oczka, silaSkat, koniecPartii } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { nowaGraLewowa, poloz, doKoloru, losujRece, szybkaKarta, srodekLewy, dowiedz, bije, bierze } from '../wspolne/lewy.js';
 const T = s => s.g66 ? talia(9) : talia(10), para = (s, k) => (R(k) === 12 || R(k) === 13) && s.rece[s.tura].includes(K(S(k), 25 - R(k))), WAL = s => K(s.atu, s.g66 ? 9 : 11);
 const otwarty = s => s.talon.length > 0 && s.zamknal === null, suma = (s, p) => s.lewy[p] ? s.oczka[p] + s.par[p] : s.oczka[p];
@@ -8,8 +8,8 @@ function zakoncz(s, kto, ile, powod) { s.koniec = true; s.res = { kto, ile, powo
 function stopien(s, q) { const z = s.przyZam && s.zamknal !== q ? s.przyZam : { lewy: s.lewy[q], pkt: suma(s, q) }; return !z.lewy ? 3 : z.pkt < polowa(s) ? 2 : 1; } // q: przegrany
 function sprawdz(s, p) { if (suma(s, p) < cel(s)) return false; const q = 1 - p; if (s.zamknal === q) zakoncz(s, p, s.przyZam.lewy ? 2 : 3, 'zamykający nie zdążył'); else zakoncz(s, p, stopien(s, q), `${s.bez ? suma(s, p) + ' z 8' : suma(s, p) + ' oczek'}`); return true; }
 const G = {
-  id: 'schnapsen', nazwa: 'Schnapsen i 66', krotko: 'We dwoje: talon, pary K+Q i decyzja, kiedy go zamknąć', plik: 'wybrane/tt-schnapsen.txt',
-  wersja: 'do 7 punktów. Oczka liczy aplikacja: kto po lewie albo parze ma 66, kończy od razu (fałszywego „66” nie ma). Wychodząc K albo Q z pary, ogłaszasz ją automatycznie. Bez oczek: 5 z 8 asów i dziesiątek.',
+  id: 'schnapsen', nazwa: 'Schnapsen i 66', krotko: 'We dwoje: talon, pary K+D i decyzja, kiedy go zamknąć', plik: 'wybrane/tt-schnapsen.txt',
+  wersja: 'do 7 punktów. Oczka liczy aplikacja: kto po lewie albo parze ma 66, kończy od razu (fałszywego „66” nie ma). Wychodząc K albo D z pary, ogłaszasz ją automatycznie. Bez oczek: 5 z 8 asów i dziesiątek.',
   opcje: [{ id: 'wersja', nazwa: 'Gra', lista: [['s', 'Schnapsen, 20 kart'], ['66', '66, 24 karty'], ['bez', 'Schnapsen bez oczek (asy i dziesiątki)']] }],
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2) }), kolorKarty: (s, k) => S(k), silaKarty: (s, k) => silaSkat(k), bezObowiazku: otwarty,
   rozdaj(m, los) {

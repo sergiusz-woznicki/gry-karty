@@ -10,7 +10,7 @@ Karty
    ZAGROŻENIA: ♣ ♠ 2-10 (18).
    SPOSOBY: ♦ 2-10 (9): kij, lina, latarka, pomysł Ryjka...
    KONFITURY: ♥ 2-10 (9).
-   PRZYJACIELE: J♠ Q♠ K♠ A♠ (4), jeśli etap ich nie wyklucza.
+   PRZYJACIELE: W♠ D♠ K♠ A♠ (4), jeśli etap ich nie wyklucza.
  * Jokery to wy: jeden bierze Ryjka, drugi Włóczykija. Połóż przed sobą.
  * Rośliny na blotkach to droga, którą idziecie; w zasadach nic nie znaczą.
 
@@ -35,8 +35,8 @@ Miejsce (na zmianę, zaczyna Ryjek)
 Przyjaciele
 
  * MUMINEK (K) staje przed tobą: jedno zagrożenie bez strat.
- * PANNA MIGOTKA (Q) ma koszyk: jedna konfitura działa na was oboje.
- * TATUŚ (J) zna lepszy sposób: twój sposób zapomina ostatnie zagrożenie (znów weźmie każde).
+ * PANNA MIGOTKA (D) ma koszyk: jedna konfitura działa na was oboje.
+ * TATUŚ (W) zna lepszy sposób: twój sposób zapomina ostatnie zagrożenie (znów weźmie każde).
  * MAŁA MI (A) gryzie: jedno zagrożenie gołymi rękami, tracisz połowę (w dół).
 
 Wy

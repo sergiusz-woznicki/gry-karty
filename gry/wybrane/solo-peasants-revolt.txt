@@ -20,7 +20,7 @@ Wyzwanie
  2. Wymiana, raz, przed zagraniem: odrzuć dowolnie wiele kart z ręki i dobierz tyle samo. Talia pusta: przetasuj odrzucone (także te przed chwilą).
  3. Sekwens: zaczyna karta wyzwania. Dokładasz karty z ręki, każda różna od poprzedniej najwyżej o 1 (w górę, w dół, równa; może iść zygzakiem). Wszystkie karty liczbowe wyzwania muszą się w nim zmieścić, w dowolnej kolejności i chwili.
  4. Zagrywając kartę z ręki, dobierasz tyle kart, ile kart tej rangi leży w poparciu. Karty wyzwania nic nie dają.
- 5. Cel: TWOICH kart w sekwensie co najmniej tyle, ile wynosi najwyższa karta liczbowa wyzwania, plus za każdą Q 1, za każdego K 2 (J 0). Np. K, J, 3 i 5: cel 7. Po osiągnięciu celu możesz dokładać dalej.
+ 5. Cel: TWOICH kart w sekwensie co najmniej tyle, ile wynosi najwyższa karta liczbowa wyzwania, plus za każdą D 1, za każdego K 2 (W 0). Np. K, W, 3 i 5: cel 7. Po osiągnięciu celu możesz dokładać dalej.
 
  * W każdej chwili wolno wziąć kartę z poparcia na rękę, zawsze ostatnią (dolną) z kolumny.
  * Poza dobieraniem z punktu 4 ręka się nie uzupełnia: z czym kończysz wyzwanie, z tym zaczynasz następne.

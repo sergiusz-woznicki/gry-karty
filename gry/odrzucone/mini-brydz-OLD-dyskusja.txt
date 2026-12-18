@@ -8,7 +8,7 @@ Cel gry i długość partii
 
 Przygotowanie do rozdania (wersja bazowa: 2 graczy, talia 32 kart)
 
- * Weź talię skatową (32 karty: 7–A w 4 kolorach, starszeństwo kart zwykłe: A > K > Q > J > 10 > 9 > 8 > 7).
+ * Weź talię skatową (32 karty: 7–A w 4 kolorach, starszeństwo kart zwykłe: A > K > D > W > 10 > 9 > 8 > 7).
  * Rozdaj każdemu graczowi po 8 kart.
  * Pozostałe 16 kart tworzy pulę nieaktywną (nie bierze udziału w lewach, ogranicza pełną wyliczalność talii).
 
@@ -116,7 +116,7 @@ Prosta matryca licytacyjna automy (bez losowości, zwykła talia)
 
 Automa podejmuje decyzję na podstawie najwyższej aktualnej odzywki oraz (jeśli jest po odkryciu) widocznych 4 odkrytych kart automy:
  * Gdy automa ma otworzyć (brak odzywki):
-   * Wchodzi od 4 Trefl (lub 4 Karo), jeśli ma w odkrytych kartach co najmniej 1 figurę (J–A) lub w rundzie 1 „na ślepo” zawsze otwiera 4 Trefl, gdy jest pierwsza.
+   * Wchodzi od 4 Trefl (lub 4 Karo), jeśli ma w odkrytych kartach co najmniej 1 figurę (W–A) lub w rundzie 1 „na ślepo” zawsze otwiera 4 Trefl, gdy jest pierwsza.
  * Gdy gracz przebija automę:
    * Jeśli najwyższa odzywka to 4 Trefl–4 Pik: automa przebija o 1 stopień wyżej (np. z 4 Kier na 4 Pik, z 4 Pik na 4 BA, z 4 BA na 5 Trefl), pod warunkiem, że w odkrytych kartach ma co najmniej 1 kartę w licytowanym kolorze (albo w rundzie 1, gdy jeszcze nie odkryto — robi to tylko raz na rozdanie).
    * Jeśli gracz wejdzie na poziom 5 lub wyżej, a automa nie ma w odkrytych kartach asa/króla w proponowanym kolorze atutowym — automa pasuje.
@@ -217,7 +217,7 @@ Przyjmijmy notację $G \times S$: $G$ = głębokość kolumny (np. $2$ = 1 zakry
 
 1. **Podbicie na Bez Atu (BA):**
 * Nie wymaga karty w „licytowanym kolorze” (bo BA nie ma koloru atutowego).
-* **Reguła dla BA:** automa wchodzi na `4 BA` (lub wyższe BA), gdy w jej **odkrytych kartach** są **co najmniej 2 różne kolory z figurą (`J–A`)** (czyli zrównoważona siła w kolorach, bez wyraźnego dominującego atutu) **albo** gdy automa ma co najmniej **2 asy/króle** widoczne w odkrytym rzędzie. W przeciwnym razie wybiera kolor najdłuższy/najmocniejszy albo pasuje.
+* **Reguła dla BA:** automa wchodzi na `4 BA` (lub wyższe BA), gdy w jej **odkrytych kartach** są **co najmniej 2 różne kolory z figurą (`W–A`)** (czyli zrównoważona siła w kolorach, bez wyraźnego dominującego atutu) **albo** gdy automa ma co najmniej **2 asy/króle** widoczne w odkrytym rzędzie. W przeciwnym razie wybiera kolor najdłuższy/najmocniejszy albo pasuje.
 
 
 2. **Kiedy automa pasuje (koniec jej udziału w licytacji):**
@@ -227,8 +227,8 @@ Przyjmijmy notację $G \times S$: $G$ = głębokość kolumny (np. $2$ = 1 zakry
 
 
 3. **Wyjście automy: kolor atutowy vs najdłuższy kolor / figury:**
-* **W kontrakcie kolorowym (np. Piki):** wyjście w **atut** ma sens tylko wtedy, gdy automa ma **atuty** i chce ściągnąć atuty przeciwnika lub chronić swoje figury w bocznych kolorach — ale gdy automa *broni* (przeciwko kontraktowi gracza), wyjście w atut często **pomaga** rozgrywającemu (ściąga mu atuty z ręki lub ułatwia impas). Dlatego w obronie automa powinna **unikać wyjścia w atut**, chyba że ma w nim sekwencję honorów (`A-K` / `K-Q`).
-* **Gdy automa rozgrywa (wygrała licytację):** powinna wychodzić w **swój najdłuższy kolor** (żeby wyrobić długie lewy) lub w **figurę wspieraną** (np. `K` z `Q` lub `A`), a nie w losowy singiel/krótki kolor, który łatwo przebić.
+* **W kontrakcie kolorowym (np. Piki):** wyjście w **atut** ma sens tylko wtedy, gdy automa ma **atuty** i chce ściągnąć atuty przeciwnika lub chronić swoje figury w bocznych kolorach — ale gdy automa *broni* (przeciwko kontraktowi gracza), wyjście w atut często **pomaga** rozgrywającemu (ściąga mu atuty z ręki lub ułatwia impas). Dlatego w obronie automa powinna **unikać wyjścia w atut**, chyba że ma w nim sekwencję honorów (`A-K` / `K-D`).
+* **Gdy automa rozgrywa (wygrała licytację):** powinna wychodzić w **swój najdłuższy kolor** (żeby wyrobić długie lewy) lub w **figurę wspieraną** (np. `K` z `D` lub `A`), a nie w losowy singiel/krótki kolor, który łatwo przebić.
 * **Praktyczna reguła wyjścia automy:**
 1. Jeśli automa **rozgrywa** i ma w odkrytych/dostępnych kartach **3+ karty w kolorze** — wychodzi najwyższą z tego koloru (z wyłączeniem „samobójczego” rzucania `A` bez wsparcia, jeśli woli wyrobić lewy).
 2. Jeśli automa **broni** — **nie wychodzi w atut** (chyba że to jedyna opcja); wychodzi najwyższą kartą z najdłuższego koloru bocznego (nie-atutowego), żeby zmusić rozgrywającego do oddawania lew lub marnowania atutów.
@@ -252,7 +252,7 @@ kiedy wraca kolejka licytacji do automy, jeśli aktualnie widoczne karty nie det
 
 Doprecyzowanie reguł przebijania licytacji:
 Automa przebija:
-- na 4 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to figura (J/Q/K/A);
+- na 4 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to figura (W/D/K/A);
 - na 5 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to K/A;
 - na 6 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to A;
 - na 7 kolor: jesli widać >= 2 X w tym kolorze; na 4BA: widać >= 3 różne kolory z X; gdzie X to A;
@@ -260,8 +260,8 @@ Automa przebija:
 
 Alternatywa bardziej agresywna:
 Automa przebija:
-- na 4 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to figura (J/Q/K/A);
-- na 5 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to Q/K/A;
+- na 4 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to figura (W/D/K/A);
+- na 5 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to D/K/A;
 - na 6 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to K/A;
 - na 7 kolor: jesli widać >= 1 X w tym kolorze; na 4BA: widać >= 2 różne kolory z X; gdzie X to A;
 - na 8 kolor: jesli widać >= 2 X w tym kolorze; na 4BA: widać >= 3 różne kolory z X; gdzie X to A;

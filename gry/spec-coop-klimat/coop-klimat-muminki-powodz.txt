@@ -10,9 +10,9 @@ Karty
  * Kolory i barwy jak zwykle: ♥ ♦ czerwone, ♠ ♣ czarne, według znaku (nie koloru farby na karcie).
  * Postacie na figurach. Gdy figura wychodzi z twojej ręki albo z twojego zapasu (na bazę albo kolumnę), robi swoje:
    MUMINEK (K, obie talie) zawsze kogoś przyprowadza: dobierz jedną kartę.
-   PANNA MIGOTKA (Q, obie talie) wypatruje w lusterku: obejrzyj trzy wierzchnie karty swojej talii, jedną weź na rękę, resztę pod spód.
-   MAŁA MI (J, fioletowa) wciśnie się wszędzie: w tej turze raz weź dowolną kartę z dowolnej kolumny, choćby spod innych, i połóż ją prosto na bazę.
-   TATUŚ (J, roślinna) zagląda do notesu: weź na rękę wierzchnią kartę swoich odrzuconych.
+   PANNA MIGOTKA (D, obie talie) wypatruje w lusterku: obejrzyj trzy wierzchnie karty swojej talii, jedną weź na rękę, resztę pod spód.
+   MAŁA MI (W, fioletowa) wciśnie się wszędzie: w tej turze raz weź dowolną kartę z dowolnej kolumny, choćby spod innych, i połóż ją prosto na bazę.
+   TATUŚ (W, roślinna) zagląda do notesu: weź na rękę wierzchnią kartę swoich odrzuconych.
  * Asy zaczynają bazy. Jokery to przyjaciele (niżej). Rośliny na blotkach to las, przez który idziecie; w zasadach nic nie znaczą.
 
 Przygotowanie (każdy rozdział)

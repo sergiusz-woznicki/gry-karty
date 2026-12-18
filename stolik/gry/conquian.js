@@ -1,9 +1,9 @@
 // Conquian: remik we dwoje na 40 kartach bez brania na rękę; środkowa karta od razu w układ albo odpada. Zasady: gry/wybrane/uk-conquian.txt.
-// Kolejność w kolorze A 2 3 4 5 6 7 J Q K (7 sąsiaduje z J): wewnętrznie J Q K to 8 9 10. Stos skończony: wygrywa, kto wyłożył więcej (wariant z zasad).
+// Kolejność w kolorze A 2 3 4 5 6 7 W D K (7 sąsiaduje z W): wewnętrznie W D K to 8 9 10. Stos skończony: wygrywa, kto wyłożył więcej (wariant z zasad).
 import { S, R, K, karta } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { uklady, pasuje, podzial } from '../wspolne/remik.js';
 
 const TALIA = [0, 1, 2, 3].flatMap(s => [1, 2, 3, 4, 5, 6, 7, 11, 12, 13].map(r => K(s, r)));
-// do układów: J Q K jako 8 9 10, żeby 7-J było sąsiedztwem
+// do układów: W D K jako 8 9 10, żeby 7-W było sąsiedztwem
 const wew = k => K(S(k), R(k) > 10 ? R(k) - 3 : R(k)), zew = k => K(S(k), R(k) > 7 ? R(k) + 3 : R(k));
 const ukl = t => uklady(t.map(wew)).map(u => u.map(zew)), pas = (u, k) => pasuje(u.map(wew), wew(k)), luzne = t => podzial(t.map(wew)).luzne.length;
 const wylozone = (s, p) => s.stol[p].reduce((a, u) => a + u.length, 0), CEL = 10;
@@ -63,7 +63,7 @@ const G = {
       srodek: sr, reka: `<div class="opis">twoje układy</div><div class="karty">${uk(ja)}</div>${s.koniec ? U.tekst(s.rece[ja]) : U.reka(s.rece[ja])}`,
       pytanie: !moj ? '' : s.faza === 'oddaj' ? 'Oddaj botowi jedną zbędną kartę.' : s.faza === 'odrzuc' ? 'Odrzuć kartę (bot może ją wziąć).' : s.faza === 'wcisniety' ? `Bot wcisnął ci ${karta(s.srodek)}: dołóż do układu (+).` : `Środkowa ${karta(s.srodek)}: kliknij ją i karty z ręki do układu albo + przy swoim układzie; albo nie bierz.` };
   },
-  wyjasnij: () => ['Talia 40: A 2 3 4 5 6 7 J Q K w kolorze, 7 sąsiaduje z J. Układy: 3-4 tej samej rangi albo 3+ kolejne w kolorze.', 'Środkowej karty nie bierze się na rękę: od razu wykładasz z nią układ (albo dokładasz do swojego) i odrzucasz kartę z ręki. Odrzuconą może wziąć przeciwnik. Nikt nie chce: odpada, następny odkrywa nową.', 'Wciśnięcie: jeśli środkowa pasuje do wyłożonego układu przeciwnika, możesz mu ją narzucić: dokłada i odrzuca.', 'Wygrywa, kto wyłoży 10 kart. Stos się skończył: wygrywa, kto wyłożył więcej.'],
+  wyjasnij: () => ['Talia 40: A 2 3 4 5 6 7 W D K w kolorze, 7 sąsiaduje z W. Układy: 3-4 tej samej rangi albo 3+ kolejne w kolorze.', 'Środkowej karty nie bierze się na rękę: od razu wykładasz z nią układ (albo dokładasz do swojego) i odrzucasz kartę z ręki. Odrzuconą może wziąć przeciwnik. Nikt nie chce: odpada, następny odkrywa nową.', 'Wciśnięcie: jeśli środkowa pasuje do wyłożonego układu przeciwnika, możesz mu ją narzucić: dokłada i odrzuca.', 'Wygrywa, kto wyłoży 10 kart. Stos się skończył: wygrywa, kto wyłożył więcej.'],
   karty: s => [...s.rece.flat(), ...s.stos, ...s.stol.flat(2), ...s.odrz, ...(s.srodek !== null ? [s.srodek] : []), ...s.oddane.filter((x, p) => x !== null && s.faza === 'oddaj')], talia: TALIA,
 };
 function martwa1(s, p) { s.ost += ' (bez kart na ręce)'; s.odkrywa = 1 - p; s.tura = 1 - p; if (!s.stos.length) { s.koniec = true; return; } odkryj(s); }

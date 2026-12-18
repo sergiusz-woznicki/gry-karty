@@ -6,7 +6,7 @@ W skrócie: jeden wybiera atu, drugi rangę, która staje się najstarsza (pod n
 
 Starszeństwo
 
- * Wybrana ranga jest najwyższa, dalej w dół i w koło. Najstarsze ósemki: 8 7 6 5 4 3 2 A K Q J 10 9.
+ * Wybrana ranga jest najwyższa, dalej w dół i w koło. Najstarsze ósemki: 8 7 6 5 4 3 2 A K D W 10 9.
 
 2 os
 

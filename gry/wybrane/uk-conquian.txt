@@ -7,7 +7,7 @@ W skrócie: remik bez trzymania kart: odkryta karta od razu idzie w twój układ
 
 Zasady
 
- * Starszeństwo w kolorze: A 2 3 4 5 6 7 J Q K (7 sąsiaduje z J). Po 9 kart (2 os; 3 os: po 8). Cel: wyłożyć jedną kartę więcej niż się ma na ręce na starcie, czyli 10 (3 os: 9).
+ * Starszeństwo w kolorze: A 2 3 4 5 6 7 W D K (7 sąsiaduje z W). Po 9 kart (2 os; 3 os: po 8). Cel: wyłożyć jedną kartę więcej niż się ma na ręce na starcie, czyli 10 (3 os: 9).
  * Na początku każdy podaje jedną zbędną kartę w prawo (2 os: drugiemu), jednocześnie.
  * Nierozdający (3 os: prawy sąsiad rozdającego) odkrywa wierzch stosu. Zabiera go tylko, jeśli zaraz wykłada z nim układ; wtedy odrzuca kartę. Inaczej pasuje i oferta przechodzi dalej; gdy nikt nie chce, następny odkrywa kolejną kartę, tak samo. Karty ze środka nigdy nie biorą się na rękę.
  * Układy: 3-4 takie same, ciągi 3+ w kolorze. Karty wolno przekładać między własnymi układami, byle wszystkie zostały poprawne. Do cudzych nie dokłada się.

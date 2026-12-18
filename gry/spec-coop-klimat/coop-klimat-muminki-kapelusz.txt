@@ -6,7 +6,7 @@ W skrócie: co wpadnie do Kapelusza, wypada odmienione. Wrzucacie i wyjmujecie, 
 
 Karty
 
- * 32 karty: 7 8 9 10 J Q K A. Joker z Hatifnatami w kapeluszu leży na środku: to Kapelusz.
+ * 32 karty: 7 8 9 10 W D K A. Joker z Hatifnatami w kapeluszu leży na środku: to Kapelusz.
  * Zegar: z kart 2-6 odlicz zakryte tyle, ile rund. Łatwo 9, normalnie 8, trudno 7, dla Mamusi 6 (ona jedna zawsze pozna swoje dziecko).
 
 Przygotowanie

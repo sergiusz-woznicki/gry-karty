@@ -6,7 +6,7 @@ Wersja tematyczna (Muminki, koop 2 os, kampania): Zimowi goście, coop-klimat-mu
 W skrócie: obcy (czerwone) przychodzą po trzech, czarni obrońcy ich odpierają: parą o dokładnej sumie, wyższą kartą albo ofiarą. Rachunek małych sum, dwie fale.
 
 
- * Czarne karty (26) to twoi obrońcy: zakryta talia, 6 odkrytych na stole. Czerwone to obcy: zakryta talia. A 1, J 11, Q 12, K 13.
+ * Czarne karty (26) to twoi obrońcy: zakryta talia, 6 odkrytych na stole. Czerwone to obcy: zakryta talia. A 1, W 11, D 12, K 13.
  * Tura: odkryj trzech obcych naraz. [P] Kolejność wybierasz sam: każdego załatw jednym z trzech sposobów (w oryginale po kolei, jak przyszli):
    Podwójny atak: dwaj obrońcy o sumie dokładnie równej wartości obcego; obcy odpada, obrońcy zostają.
    Pojedynczy: obrońca wyższy i przeciwnej barwy; obcy zastępuje go na stole (obrońca na odrzucone).

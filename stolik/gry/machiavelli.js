@@ -59,7 +59,7 @@ const G = {
   tokeny: (s, r) => r.t !== undefined ? ['k' + r.t] : r.lay ? r.lay.map(k => 'k' + k) : null, bezTestuSily: true, bezPunktow: true, bezOcen: true, bezDziennika: true, etap: s => s.zazn.length ? 'zazn' : 'gra',
   opis: (s, r) => r === 'wyłóż' || r.lay ? `wyłożone ${karty(r.lay || s.zazn)}` : r === 'dobierz' ? 'dobrana karta' : r === 'pas' ? 'pas' : '', cichy: (s, r) => r === 'odznacz' || r.t !== undefined,
   etykieta: (s, r) => r === 'wyłóż' ? `Wyłóż zaznaczone (${s.zazn.length})` : r === 'dobierz' ? 'Dobierz i koniec' : r === 'pas' ? 'Pas' : r === 'koniec' ? 'Koniec tury' : r === 'odznacz' ? 'Odznacz wszystkie' : r.lay ? `wyłóż ${karty(r.lay)}` : karta(r.t),
-  wyjasnij: () => ['Zaznacz karty z ręki, które chcesz wyłożyć. Aplikacja sprawdza, czy razem z całym stołem da się wszystko ułożyć w poprawne układy, i sama przebudowuje stół.', 'Układy: 3-4 karty tej samej rangi w różnych kolorach albo co najmniej 3 kolejne w jednym kolorze (as nisko A-2-3 albo wysoko Q-K-A).', 'Podpowiedź pokazuje, ile kart da się teraz wyłożyć.'],
+  wyjasnij: () => ['Zaznacz karty z ręki, które chcesz wyłożyć. Aplikacja sprawdza, czy razem z całym stołem da się wszystko ułożyć w poprawne układy, i sama przebudowuje stół.', 'Układy: 3-4 karty tej samej rangi w różnych kolorach albo co najmniej 3 kolejne w jednym kolorze (as nisko A-2-3 albo wysoko D-K-A).', 'Podpowiedź pokazuje, ile kart da się teraz wyłożyć.'],
   widok(s, ja, U) {
     const N = G.nazwy(s), g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: kart(s.rece[p].length) + (s.koniec && s.rece[p].length ? `: ${karty(s.rece[p])}` : '') };
     const uk = s.uklady.map(u => `<span class="uklad">${u.map(k => karta(k)).join('')}</span>`).join('');

@@ -28,8 +28,8 @@ Działania (karta idzie na odrzucone)
 Trwałe
 
  * 8: (bokiem, "okulary") przeciwnik gra z odkrytą ręką.
- * J: przejmujesz kartę punktową przeciwnika (położony na niej; można nałożyć kolejnego).
- * Q: chroni twoje pozostałe karty (nie królowe) przed działaniami na pojedynczą kartę: 2, 9, J. Nie przed A, 6 ani zatopieniem.
+ * W: przejmujesz kartę punktową przeciwnika (położony na niej; można nałożyć kolejnego).
+ * D: chroni twoje pozostałe karty (nie królowe) przed działaniami na pojedynczą kartę: 2, 9, W. Nie przed A, 6 ani zatopieniem.
  * K: obniża cel: 1 król 14, 2 - 10, 3 - 7, 4 - 5.
 
 Koniec: kto pierwszy osiągnie cel. Talia pusta: zamiast dobrać, pas; trzy pasy z rzędu - remis.
@@ -37,7 +37,7 @@ Koniec: kto pierwszy osiągnie cel. Talia pusta: zamiast dobrać, pas; trzy pasy
 Warianty
 
  * 4: dwie odrzucane losowe (mocniejsza).
- * Łagodny start: bez J i 8.
+ * Łagodny start: bez W i 8.
  * 4 os w parach: każdy osobna ręka, punkty pary wspólnie, cel 30 (królowie obniżają go jak przy 21).
 
 Inne tryby
