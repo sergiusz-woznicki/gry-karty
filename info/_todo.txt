@@ -1,27 +1,7 @@
-DO SPRAWDZENIA (zasady, miary -> ewentualne dodanie do kolekcji i Stolika)
-Każda gra: plik zasad, symulacja i miary, na Stolik tylko to, co wypadnie dobrze. Rozpoznanie źródeł: 2026-12-16.
-Źródła: Pijanowski = skan w _ref/pijan+pasj (KARTY); Foster = Foster's Complete Hoyle, gutenberg.org/ebooks/53881; pagat = pagat.com.
-
-Do szybkiego odsiania:
- - callabra (Pijanowski s. 361): to kasyno, już jest (mix-kasyno-scopa)
- - huragan (Pijanowski s. 363): bliski scopie; sprawdzić, czy coś wnosi jako wariant
- - 31 (Pijanowski s. 361): 24 odkryte karty, zero losu; policzyć do końca, kto wygrywa
-
-Zasady są, kolejność do ustalenia:
- - na lewy, 2 os: ecarte (Pijanowski s. 237, Foster), imperiał (Foster), kalabriasz (zapewne klabberjass: pagat), briscola (pagat, też 4 os)
- - na lewy, 3 os: carabrasella (= calabresella: pagat, Foster), preferans (Pijanowski s. 246, Foster)
- - na lewy, 4 os: wist (Pijanowski s. 240, pagat), boston (Foster), euchre (pagat, Foster), wint (pagat, Foster)
-
 DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
- [ ] "Gry karciane, encyklopedia": grand, od 7 wzwyż (może to Seven Up?)
  [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści
 
-MUMINKI W STOLIKU, dokończenie (All In całe gotowe)
-Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
-- Wszystkie gry Muminków zrobione (2026-12-18: listopad, powodz, goscie, pamietnik).
-- Tryb: jedna gra naraz, bez równoległych agentów. Gra = kod, spec-test, gry, diagnoza, ekran, wpis w spis.js, commit, push.
-- park: testy i wygrane zgodne z zasadami, nieobejrzany zrzut ekranu.
-- Na koniec: pełne npm test, gh run, curl żywych stron.
+MUMINKI W STOLIKU
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
 DALEKA PRZYSZŁOŚĆ
