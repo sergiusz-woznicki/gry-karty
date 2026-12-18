@@ -11,8 +11,8 @@ Karty
  * Postacie na czarnych figurach. Gdy używasz swojej figury (w parze, pojedynczo, przy odesłaniu), robi swoje:
    MUMINEK (K, obie talie) dzieli się wszystkim: pojedynczo nakarmi gościa bez względu na barwę.
    PANNA MIGOTKA (D, obie talie) przynosi więcej: dołóż jedną kartę ze swojej talii do rzędu.
-   MAŁA MI (W, fioletowa) jeździ po lodzie na tacy i przegania: raz w turze odeślij nią gościa bez straty (Mi zostaje w rzędzie).
-   TATUŚ (W, roślinna) budzi się na chwilę i coś pamięta: weź jedną kartę ze swoich odrzuconych do rzędu.
+   MAŁA MI (W, fioletowa) jeździ po lodzie na tacy i przegania: raz w turze odeślij nią gościa bez straty (Mi zostaje w rzędzie). Nie, gdy talia gości jest pusta.
+   TATUŚ (W, roślinna) budzi się na chwilę i coś pamięta: weź jedną kartę ze swoich odrzuconych do rzędu (może to być on sam, chyba że talia gości jest pusta).
  * Asy to Muminek z Migotką (fioletowa) i Mała Mi (roślinna): małe, więc najlepsze do par.
  * Jokery to przyjaciele (niżej). Rośliny na blotkach to zamarznięty ogród; w zasadach nic nie znaczą.
 
