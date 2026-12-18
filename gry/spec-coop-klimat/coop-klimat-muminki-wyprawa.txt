@@ -99,6 +99,6 @@ Podpowiedzi
 
 Skąd te liczby (sim/wyprawa.js; mocny sprawdza warianty rolloutami, prosty bierze najlepszy wynik miejsca na oko)
 
- * Etapy po kolei (mocny): 96, 88, 84, 75, 60, 47%.
+ * Etapy po kolei (mocny, 200 gier na etap): 100, 96, 90, 87, 72, 59%.
  * Prosty: etap 1 47%, etap 4 21%. Bez przyjaciół i bez skrótu Włóczykija przy sile 4: 47% (z nimi: 88%).
  * Odrzucone: wszystkie czarne figury jako przyjaciele (8: za łatwo), siły jak w Scoundrelu (zagrożeń jest o połowę mniej, bo figury to przyjaciele).

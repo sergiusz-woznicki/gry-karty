@@ -206,7 +206,7 @@ Cele w procentach: kolejne części kampanii albo poziomy.
  Część 3 (reszta)
  I. Latarnie, id 'latarnie', dwie talie (STARY Zaciąg: git show 842867e^:stolik/gry/zaciag.js jako silnik i układ ekranu, sim/latarnie.js). Różnice wszystkie w pliku zasad: moce figur, jedna latarnia, mgła, wyspa pięciu kart z talii
     posortowanej 3-6 na wierzchu, jedna karta Buki na turę. Solo i 2 os. Latarnia spada tylko, gdy Buka siada (stary Zaciąg miał błąd: spadała przy ataku 0). Cel solo 68, 2 os 67, 64, 62, 63, 66, 63, 60.
- J. Wyprawa do obserwatorium, id 'wyprawa', rośliny (gry/scoundrel.js, sim/wyprawa.js). Wszystko odkryte, decyduje ten, czyja kolej. Plecak wspólny, przyjaciele jako osobne ruchy w każdej chwili swojej tury. Cel mocny 96, 88, 84, 75, 60, 47.
+ J. Wyprawa do obserwatorium, id 'wyprawa', rośliny (gry/scoundrel.js, sim/wyprawa.js). Wszystko odkryte, decyduje ten, czyja kolej. Plecak wspólny, przyjaciele jako osobne ruchy w każdej chwili swojej tury. Cel mocny 96, 88, 84, 75, 60, 47 (stare; symulator dziś 100, 96, 90, 87, 72, 59, zasady poprawione). ZROBIONE 2026-12-18.
  K. Bukiety Mamusi, id 'bukiety', rośliny (gry/machiavelli.js i wspolne/remik.js, sim/bukiety.js). Przebudowa stołu jak w Machiavelli; na bieżąco widać, których roślin brakuje i czy każda jest w innym układzie. Solo, 2, 3 os, pomoce jako opcja.
     Cel 2 os 85 / 71 / 55, solo 94 / 78. Wariant "ogród doskonały" jako opcja. ZROBIONE 2026-12-17.
  L. Kometa, id 'kometa', rośliny (sim/kometa.js). Solo do 4 os. Drogi rosną i zmieniają kolor, kometa w dół; roślina na drodze zatrzymuje kometę w tej turze; as tylko na kometę. Cel 2 os 82 / 59 / 39, solo 84 / 47 / 39.
