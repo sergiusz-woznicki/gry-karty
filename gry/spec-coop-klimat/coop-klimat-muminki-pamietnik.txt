@@ -25,7 +25,7 @@ Wydarzenie
  2. Opowieść: zaczyna karta wydarzenia. Na zmianę, od osoby, która zaczyna to wydarzenie, każde dokłada jedną kartę z ręki albo pasuje. Karta musi różnić się od poprzedniej najwyżej o 1 (w górę, w dół, równa) albo mieć ten sam kolor. Oboje spasowali po kolei: koniec.
  3. NOTES: gdy zagrasz kartę rangi r, dobierz z talii opowieści tyle kart, ile kart rangi r leży w notesie (najwyżej dwie).
  4. Udana (dołożyliście co najmniej tyle, ile trzeba): pierwszą i ostatnią z waszych kart połóż do notesu albo na strony. Resztę i kartę wydarzenia na odrzucone. Słuchacz zostaje i odtąd pomaga (niżej).
-    Nieudana: wasze karty na odrzucone. Słuchacz zasypia (odłóż go do pudełka).
+    Nieudana: wasze karty na odrzucone, karta wydarzenia do pudełka. Słuchacz zasypia (też do pudełka).
  5. Każde dobiera jedną kartę (najwyżej do dziewięciu). Talia opowieści pusta: przetasuj odrzucone. Zaczyna następna osoba.
 
 Rozmowa
