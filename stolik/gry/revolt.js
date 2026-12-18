@@ -1,5 +1,4 @@
 // Peasant's Revolt (solo): sekwens z ręki, poparcie daje dobieranie, na koniec szturm na Tower. Zasady: gry/wybrane/solo-peasants-revolt.txt
-// (oryginał ze zdjęciami: _ref/tt+solo/PeasantsRevolt.pdf).
 import { S, R, talia, karta, kart, usun } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 
 const FIG = k => R(k) >= 11, PREMIA = k => Math.max(0, R(k) - 11); // W 0, D +1, K +2; as = 1
