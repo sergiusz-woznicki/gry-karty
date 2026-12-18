@@ -66,6 +66,13 @@ Podpowiedzi
  * Pomocników trzymajcie na chwilę, gdy humor gościa rośnie. Zachwycony gość to nowy pomocnik.
 
 
+Zmiany względem pierwowzoru (Gridcannon, solo-gridcannon.txt)
+
+ * Koop 2 os: każde ma rękę 2 kart i wybiera, co zagrać; w Gridcannon dociągasz i musisz położyć tę kartę.
+ * Rośliny liczą się podwójnie. Zachwycony gość pomaga raz (jak as albo joker).
+ * Nie da się położyć: humor (pancerz) to wybrana karta z ręki, a granica to ponad 20 u każdego gościa. Bez wymiany karty ogrodu na starcie.
+ * Trzy przyjęcia o różnej trudności (Migotka lubi każdy kwiat; zachwyceni nie pomagają).
+
 Skąd te liczby (sim/ratunek.js gridcannon z opcjami mum, two, pl, rk; mocny sprawdza ruchy rolloutami)
 
  * Przyjęcia po kolei: 67, 51, 44%. Gracz zachłanny (najlepsze pole na oko): 0-1%.

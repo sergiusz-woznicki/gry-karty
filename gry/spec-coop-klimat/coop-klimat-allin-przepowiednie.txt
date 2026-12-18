@@ -42,6 +42,11 @@ Podpowiedzi
  * Odkładaj karty środkowe (9, 10, walet), zostawiaj pewne w górę (A, K) i w dół (6, 7).
 
 
+Zmiany względem pierwowzoru (Ninety-Nine, tt-ninety-nine.txt (koop))
+
+ * Koop jak w Ninety-Nine (3 os albo 2 os z automą); klany liczą się jak kolory tam (skarabeusz ♦ 0, zegar ♠ 1, maska ♥ 2, drzewo ♣ 3).
+ * Nowe monety: lewa wzięta kartą z monetą daje żeton, dwa żetony ratują przepowiednię chybioną o jedną lewę. Stąd wyższe progi: 3 os 14 / 16 / 18 zamiast 10 / 12 / 14, 2 os 9 / 11 / 13 zamiast 7 / 9 / 11.
+
 Skąd te liczby (sim/przepowiednie.js, serie 9 wieczorów; mocni z rolloutami / prości)
 
  * 3 os: 14+ 89 / 56%, 16+ 67 / 31%, 18+ 39 / 9%. Bez monet: 14+ 50%, 16+ 27%, 18+ 5%.

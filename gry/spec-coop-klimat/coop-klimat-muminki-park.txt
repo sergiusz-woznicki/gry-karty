@@ -85,6 +85,12 @@ Podpowiedzi
  * Strażnik kładzie do koloru: jeśli ma przy tabliczce dwa piki, następny pik pójdzie tam. Policz piki w talii.
 
 
+Zmiany względem pierwowzoru (Front, inne-front.txt (koop przeciw talii))
+
+ * Tylko koop 2 os. Strażnik kładzie jak talia we Froncie, ale szuka miejsca od tabliczki obok tej, przy której położył ostatnio, i omija tabliczki z nasionami.
+ * Nowe: nasiona (rośliny) chronią tabliczkę przed Strażnikiem, moce postaci na figurach, przyjaciele (jokery).
+ * Kampania pięciu nocy z różnymi celami (4 albo 3 sąsiednie, potem 5 i 6 do końca) i ręką 4 albo 5. O stole wolno mówić.
+
 Skąd te liczby (sim/park.js; kopia sim/front.js z mocami, nasionami i przyjaciółmi; gracze sprawdzają ruchy Monte Carlo)
 
  * Noce po kolei: 97, 87, 79, 61, 52%. Cel 7 tabliczek w nocy 5: 19%.

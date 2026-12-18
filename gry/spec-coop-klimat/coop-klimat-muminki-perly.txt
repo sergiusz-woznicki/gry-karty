@@ -48,6 +48,11 @@ Podpowiedzi
  * Wspólną kępkę bierzcie wtedy, gdy własne nic nie dają, a nie na początku.
 
 
+Zmiany względem pierwowzoru (Black Hole, solo-pasjanse-otwarte.txt)
+
+ * Koop 2 os: każde bierze tylko ze swoich ośmiu kępek albo ze wspólnej, na zmianę, w ciszy. Ruch obowiązkowy; oboje pasujecie po kolei: koniec.
+ * Nowe: moce figur (Muminek drugi ruch, Migotka cudze kępki dla drugiej osoby, Mała Mi różnica o dwa) i kieszeń na poziomie łatwym.
+
 Skąd te liczby (sim/perly.js: solver sprawdza, czy rozdanie da się ułożyć przy najlepszej grze obojga; przy ciszy w praktyce trudniej)
 
  * Rozwiązywalne: łatwo co najmniej 69%, normalnie co najmniej 50%, trudno 32%. Black Hole solo: co najmniej 56%.

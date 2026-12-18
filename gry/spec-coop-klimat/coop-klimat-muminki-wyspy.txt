@@ -49,6 +49,13 @@ Podpowiedzi
  * Muszlę najlepiej zużyć na szóstkę.
 
 
+Zmiany względem pierwowzoru (8 Zamków, tt-zamki.txt)
+
+ * Zamiast czterech mocy jedna: muszla (cel o 1 w dół albo w górę, jak Taran). Mocy na start z dwójek nie ma.
+ * Nowe rośliny: dość roślin wziętych w udanej wyprawie daje dodatkową muszlę (ogródek).
+ * Nowi przyjaciele, raz na wieczór: Włóczykij (wyprawa z otwartą rozmową) i Ryjek (nowe rozdanie wyprawy).
+ * Karty gry z talii z roślinami, wyspy z fioletowej. Morze gra jak automa 8 Zamków (fala to podmianka).
+
 Skąd te liczby (sim/wyspy.js; z roślinami i jokerami, mocny / słaby)
 
  * Solo 5+ wysp 79 / 51%, 6+ 56 / 21, 7+ 19 / 5. 2 os 87 / 67, 6+ 68 / 41, 7+ 39 / 14, 8 11 / 3. 3 os 6+ 82 / 59, 7+ 53 / 29, 8 19 / 9.

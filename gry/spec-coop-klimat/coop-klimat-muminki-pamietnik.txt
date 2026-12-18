@@ -88,6 +88,14 @@ Podpowiedzi
  * Przy słuchaczu powiedz, ile wam brakuje. Drugie zdecyduje, czy dołożyć, czy zostawić coś na następnego.
 
 
+Zmiany względem pierwowzoru (Peasant's Revolt, solo-peasants-revolt.txt)
+
+ * Koop 2 os: karty dokładacie na zmianę, po jednej, aż oboje spasujecie. Pierwowzór to solo.
+ * Ciąg łagodniejszy: różnica najwyżej 1 albo ten sam kolor. Ile kart trzeba, mówi tabela (2-3 jedna ... 10 cztery), nie najwyższa karta.
+ * Zamiast wojska króla słuchacze (trefle W D K A): podnoszą cel; nieudane wydarzenie nie kończy gry, tylko słuchacz zasypia. Wygrywa się liczbą stron na końcu talii wydarzeń, bez szturmu na Tower.
+ * Notes jak poparcie, ale dobiera się najwyżej dwie; po wydarzeniu każde dobiera jedną (do dziewięciu). Bez wymiany kart przed sekwensem.
+ * Nowe: pomoc słuchaczy, którzy zostali, przyjaciele (jokery), kampania czterech rozdziałów.
+
 Skąd te liczby (sim/pamietnik.js; gracze dokładają kartę, która daje dobieranie i zostawia najwięcej dalszych ruchów, i pasują, gdy cel jest osiągnięty)
 
  * Rozdziały po kolei: 75, 63, 75, 59%.

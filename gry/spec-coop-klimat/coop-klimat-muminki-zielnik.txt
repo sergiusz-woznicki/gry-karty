@@ -44,6 +44,11 @@ Podpowiedzi
  * Kto odpowiada pierwszy, niech oszczędza; drugi widzi już, czy lewa wzięta.
 
 
+Zmiany względem pierwowzoru (The Emissary, tt-the-emissary.txt)
+
+ * Zasady bez zmian; inne są tylko nazwy (królestwa to rośliny, doradcy to towarzysze, sakwa to kapelusz Tatusia, debata to lewa).
+ * Kolory roślin stałe (2♣ 3♠ 4♦ 5♥ 6♠ 7♥ 8♦ 9♣), czyli wariant "po dwa z każdego koloru"; w The Emissary kolory dowolne.
+
 Skąd te liczby (sim/zielnik.js)
 
  * Bez pomocy trafienia według celu 2-9, 2 os: 17, 27, 40, 38, 45, 30, 33, 12%. Z całą ścieżką: 12, 25, 43, 52, 63, 53, 27, 15. Widać tylko jedną kartę: średnio 24 zamiast 30%.

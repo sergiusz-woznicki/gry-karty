@@ -40,6 +40,15 @@ Podpowiedzi
  * Niskie rośliny (2, 3, 4) bierze się cudzą lewą albo Tatusiem; 8 i 9 same biorą.
 
 
+Zmiany względem pierwowzoru (The Crew na zwykłej talii, tt-crew.txt)
+
+ * Zadania jednego rodzaju: weź tę roślinę. Za to każde ma swój akt (zakres lew): roślina w złym akcie albo u złej osoby to klapa.
+ * Rekwizyty tylko z ośmiu roślin, z osobnego programu (karty fioletowej talii). Przydział: nikt nie bierze drugiego, póki ktoś nie ma żadnego; bez pasu.
+ * Zamiast meldunku z żetonem szept: odkryta karta, bez mówienia, czy najwyższa, jedyna czy najniższa. Bez pomocy (podawania karty).
+ * Nowe: Włóczykij (minuta rozmowy w przerwie) i Ryjek (zamiana dwóch rekwizytów), raz na wieczór.
+ * 2 os: trzecia ręka cała odkryta (w The Crew 7 zakrytych i 7 odkrytych). 3 os: karta, która nie gra, leży odkryta.
+ * Drabina liczy rekwizyty, nie misje ani punkty zadań. Bez solo.
+
 Skąd te liczby (sim/teatr.js; gracz średni, bez szeptów i jokerów, przydział po prostu; ludziom pójdzie lepiej). Szansa jednej próby przy 2 / 3 / 4 / 5 / 6 / 8 rekwizytach:
 
  * 2 os: 95, 79, 65, 65, 47, 31%. 3 os: 77, 59, 49, 33, 22, 15. 4 os: 59, 36, 14, 17, 11, 3. 5 os: 44, 20, 12, 4, 0, 0.

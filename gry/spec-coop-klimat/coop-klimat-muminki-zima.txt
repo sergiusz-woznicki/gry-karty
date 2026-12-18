@@ -50,6 +50,13 @@ Podpowiedzi
  * Kto liczy, co już zeszło, wie, czego zima jeszcze może użyć.
 
 
+Zmiany względem pierwowzoru (Regicide, tt-regicide.txt (luźno))
+
+ * Z Regicide zostały tylko figury po kolei (W, D, K), wspólna talia i koop bez mówienia o liczbach. Reszta to inna gra.
+ * Nie ma bicia ani sum: figurę budzi ognisko jej koloru (2, 3 albo 4 karty w górę), nie obrażenia.
+ * Zamiast oddawania wroga zima: co turę jedna karta z talii gasi ogniska. Przegrywa się zaspami, nie pustą ręką.
+ * Moce mają obudzone postacie, nie kolory kart. Jokery są w talii i szkodzą. Ręka 5 (solo 6) przy każdej liczbie osób; 4 os nie ma.
+
 Skąd te liczby (sim/zima.js; gracz rozsądny, bez rozmów)
 
  * 2 os: łatwy 67%, normalny 56, trudny 44. 3 os: 66, 53, 41. Solo: 61, 48. 4 os: 16 przy normalnym, dlatego nie ma.

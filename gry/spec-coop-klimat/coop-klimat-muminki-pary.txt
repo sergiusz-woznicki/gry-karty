@@ -51,6 +51,11 @@ Podpowiedzi
  * Schowek to ostatnia deska. Pełny schowek z parą na dnie nic nie da.
 
 
+Zmiany względem pierwowzoru (Mahjong pasjans, solo-mahjong-pasjans.txt)
+
+ * Koop 2 os na zmianę, ruch obowiązkowy: co najmniej jedna karta pary z twojej strony, ze środkowej kolejki albo z twojego schowka. Schowek każde ma swój.
+ * Nowe: moce par figur i asów.
+
 Skąd te liczby (sim/pary.js; solver: czy rozdanie da się rozwiązać przy najlepszej grze; rozsądni gracze patrzą ruch naprzód)
 
  * Rozwiązywalne: łatwo i normalnie 100%, trudno 67%. Rozsądni gracze: łatwo 88%, normalnie 81%, trudno 21%.

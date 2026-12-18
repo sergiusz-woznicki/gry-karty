@@ -110,6 +110,14 @@ Podpowiedzi
  * Harmonijkę Włóczykija trzymaj na chwilę, gdy ciepła jest mało, a Bobka na wysoką mgłę.
 
 
+Zmiany względem pierwowzoru (Zaciąg, inne-zaciag.txt, w pierwszej wersji (sprzed zaplecza))
+
+ * Z pierwszego Zaciągu: kolor zamieniony w spiżarnię daje 1 za kartę, jedna latarnia zamiast trzech murów, talia wyspy z 3-6 na wierzchu. Dzisiejszy Zaciąg ma osobne decyzje dla każdej karty, zaplecze z murami i wroga biorącego karty z rynku.
+ * Wróg to Buka: co turę odkrywa jedną kartę z talii wyspy, a nie stałe życie. Mgła (♣ Buki) jak mur wroga: słabsze światło nic nie robi, silniejsze ją rozwiewa.
+ * Latarnia gaśnie tylko, gdy Buka siada (♠).
+ * Nowe: moce postaci na figurach, przyjaciele (jokery) od drugiej nocy, kampania siedmiu nocy z rosnącym chłodem.
+ * Tylko koop 1-2 os (3 os z trzecią talią). Pierwsza tura też pięć kart. Ciepło najwyżej 30.
+
 Skąd te liczby (sim/latarnie.js; gracz kupuje wg koloru, zamienia w spiżarnię kolory, które nic by nie dały)
 
  * Jedna noc bez przyjaciół: solo 68%, we dwoje 67%, we troje 60%. Bez mocy postaci we dwoje 55%: postacie robią różnicę.

@@ -105,6 +105,13 @@ Podpowiedzi
  * Migotka i Muminek z zapasu to podwójny zysk: kłopot mniej i karta więcej.
 
 
+Zmiany względem pierwowzoru (Russian Bank, solo-russian-bank.txt)
+
+ * Koop zamiast wyścigu: oba zapasy mają się opróżnić; talie i odrzucone się nie liczą. Nie ma zawalania.
+ * Zamiast odkrywania talii po jednej karcie: ręka 5 kart, zakryta przed partnerem; po ruchach do dwóch kart z ręki na odrzucone i dobranie do pięciu.
+ * Woda: kreska po turach obojga, limit kończy rozdział przegraną. Bez obowiązkowej kolejności ruchów i bez "stop".
+ * Nowe: moce figur (z ręki i z zapasu), przyjaciele (jokery), kampania sześciu rozdziałów z własnymi zasadami.
+
 Skąd te liczby (sim/powodz.js; gracz: najpierw bazy, potem zapas na kolumny, kolumny przekłada, gdy to coś odsłania; odkłada najmniej potrzebne)
 
  * Rozdziały po kolei: 65, 62, 58, 59, 55, 59%. Średnio wygrane 3-4 z 6.

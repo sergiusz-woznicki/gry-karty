@@ -86,6 +86,11 @@ Podpowiedzi
  * Hatifnatów zostawcie na koniec, gdy wszystkie stosy są daleko.
 
 
+Zmiany względem pierwowzoru (Cztery stosy, solo-cztery-stosy.txt)
+
+ * Stosy, cofka i cisza bez zmian; tylko 2 os.
+ * Nowe: moce figur (wspomnienia), przyjaciele (jokery) na chwilę, gdy utkniecie, kampania sześciu dni z własnymi zasadami (ręka 4, bez sygnału, trzy karty, bez cofki).
+
 Skąd te liczby (sim/listopad.js; kopia sim/stosy.js z mocami wspomnień i przyjaciółmi)
 
  * Dni po kolei: 77, 74, 78, 77, 69, 67%.

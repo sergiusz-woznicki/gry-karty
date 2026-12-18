@@ -203,6 +203,12 @@ Podpowiedzi
  * Pamiątki najbardziej przydają się w sezonach 6 i 7.
 
 
+Zmiany względem pierwowzoru (Optrita: Lines, tt-optrita.txt)
+
+ * Wykop działa jak strzał w Optricie (dzielnica to atu). Dziesiątki nie liczą punktów, są monetami.
+ * Koniec sezonu: cel znalezisk i próg piasku podaje sezon, zamiast 21 do 21 albo 31 do 11.
+ * Nowe: monety i sondaż, oko (odkrycie trzech kart), specjaliści (dwoje na sezon, każde z umiejętnością raz na tydzień), sezony z własnymi zasadami i pamiątkami, kampania siedmiu lat. We dwoje każde prowadzi jednego specjalistę.
+
 Skąd te liczby (sim/wyrocznia.js; gracz liczy szanse dokładnie, więc człowiek zagra słabiej; pamiątki pominięte)
 
  * Wygrane sezony, średnio po parach specjalistów: 1: 90%, 2: 78%, 3: 71%, 4: 73%, 5: 69%, 6: 63%, 7: 55%. Tygodni w sezonie 5-6.

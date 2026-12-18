@@ -90,6 +90,12 @@ Podpowiedzi
  * Migotkę i Tatusia zużywaj wcześnie, bo dokładają karty. Małą Mi trzymaj na gościa, na którego nie ma rady.
 
 
+Zmiany względem pierwowzoru (Area 52, solo-area-52.txt (z kolejnością do wyboru))
+
+ * Koop 2 os, każde ze swoją spiżarnią (czarne karty swojej talii); goście to czerwone 2-10 obu talii, czerwone figury poza grą.
+ * Rząd 3 albo 4 karty zamiast 6. W parze wolno użyć karty z rzędu drugiej osoby, za jej zgodą. Przegrana: pusty rząd, gdy gość czeka.
+ * Nowe: moce figur, przyjaciele (jokery), kampania pięciu nocy z różnymi rzędami i przyjaciółmi.
+
 Skąd te liczby (sim/goscie.js; gracz ocenia każdy sposób na oko i wybiera najlepszego gościa i sposób, próbując wszystkich kolejności)
 
  * Noce po kolei: 96, 76, 66, 65, 39%.

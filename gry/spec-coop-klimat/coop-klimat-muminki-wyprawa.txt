@@ -97,6 +97,13 @@ Podpowiedzi
  * Migotka z dużą konfiturą to dwie konfitury. Muminka trzymaj na dziesiątkę.
 
 
+Zmiany względem pierwowzoru (Scoundrel z plecakiem, solo-scoundrel.txt)
+
+ * Dwie osoby na zmianę, każda ze swoimi siłami i swoim sposobem (bronią); czwarta karta zostaje dla drugiej osoby. Plecak wspólny.
+ * Talia 40: zagrożenia tylko 2-10, figury i as pik to przyjaciele z mocami, nie potwory 11-14.
+ * Konfitura może iść do drugiej osoby. Siły według etapu (5, 4, 2...), nie 20.
+ * Nowe: skrót Włóczykija (ominięcie drugi raz z rzędu, raz w etapie), kampania sześciu etapów, przegrany powtarza się raz.
+
 Skąd te liczby (sim/wyprawa.js; mocny sprawdza warianty rolloutami, prosty bierze najlepszy wynik miejsca na oko)
 
  * Etapy po kolei (mocny, 200 gier na etap): 100, 96, 90, 87, 72, 59%.

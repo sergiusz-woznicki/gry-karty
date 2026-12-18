@@ -223,6 +223,8 @@ ZASADY PRACY (z pamięci projektu)
    tylko na rozłącznych plikach, budowa tylko własnej gry.
  * Commity małymi paczkami, bez Co-Authored-By; push na main publikuje (sprawdzić gh run i stronę na żywo).
  * Gdy zasady w pliku są niejasne lub sprzeczne z symulatorem (sim/<nazwa>.js): poprawić zasady (krótko) i powiedzieć userowi.
+ * Adaptacja (wersja tematyczna gry z kolekcji głównej): w pliku zasad sekcja "Zmiany względem pierwowzoru (nazwa, plik)", przed "Skąd te liczby":
+   krótko, co inne niż w pierwowzorze (zasady, tryby, progi) i co nowe. Zmiana zasad adaptacji albo pierwowzoru = poprawić tę sekcję. Zrobione dla 18 adaptacji 2026-12-18.
 
 STAN (2026-12-15)
  * Gotowe i przejrzane przez prowadzącego: perly, teatr, zielnik, randki, zima, melodia; całe All In: gabinet, wyrocznia, przepowiednie, maszyna, sen.
