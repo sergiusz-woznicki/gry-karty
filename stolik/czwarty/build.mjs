@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 // node build.mjs        -> dist/index.html + dist/licytacja.js (wątek licytacji z Z3) + dist/gra.js (wątek rozgrywki); stronę i oba pliki kopiuje się razem
 // node build.mjs test   -> test/licytacja.mjs (systemy licytacyjne dla Node)
-import { build } from 'esbuild'; import { gzipSync } from 'node:zlib'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { dane, daneMenu } from '../wspolne/dane.mjs';
+import { build } from 'esbuild'; import { gzipSync } from 'node:zlib'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { dane, daneMenu } from '../wspolne/dane.mjs'; import { pokrewne } from '../wspolne/pokrewne.mjs';
 const wspolne = { bundle: true, write: false, format: 'esm', target: 'es2022', minify: !process.env.JAWNY, external: ['node:*', 'module'], logLevel: 'error', legalComments: 'none' };
 // Wątki jako zwykłe skrypty (nie moduły): moduł w wątku nie działa, gdy plik otwarto z dysku (file://). Stąd bez await na najwyższym poziomie:
 // silnik dostaje Z3 gotowe z globalThis, a watek-licytacja.js ładuje go dopiero potem.
@@ -22,7 +22,7 @@ if (process.argv[2] === 'test') {
   const bez = s => s.replaceAll('</script', '<\\/script');
   const html = readFileSync('src/index.html', 'utf8')
     .replace('/*STYL*/', () => readFileSync('../wspolne/styl.css', 'utf8')).replace('/*LICENCJE*/', () => licencje.replaceAll('--', '- -').replaceAll('<', '&lt;'))
-    .replace('/*WERSJA*/', wersja).replace('/*DANE*/', () => { const g = SPIS[0].gry.find(x => x.gotowa); return daneMenu(g.id, dane(g.dane)); }).replace('/*APP*/', () => bez(app));
+    .replace('/*WERSJA*/', wersja).replace('/*DANE*/', () => { const g = SPIS[0].gry.find(x => x.gotowa); return daneMenu(g.id, dane(g.dane), pokrewne(g.id)); }).replace('/*APP*/', () => bez(app));
   mkdirSync('dist', { recursive: true }); writeFileSync('dist/index.html', html); writeFileSync('dist/licytacja.js', lic); writeFileSync('dist/gra.js', gra);
   for (const [n, s] of [['index.html', html], ['licytacja.js', lic], ['gra.js', gra]]) console.log('dist/' + n, (s.length / 1e6).toFixed(2), 'MB, gzip', (gzipSync(s).length / 1e6).toFixed(2), 'MB');
 }

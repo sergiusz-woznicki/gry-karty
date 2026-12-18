@@ -28,7 +28,7 @@ if (typeof document !== 'undefined') document.addEventListener('keydown', e => {
 export function zamknijOkno() { const o = $('okno'); stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; if (wHistorii) { wHistorii = false; cofam = true; history.back(); } }
 if (typeof window !== 'undefined' && typeof document !== 'undefined') addEventListener('popstate', () => {
   if (cofam) { cofam = false; if ($('okno') && !$('okno').hidden && !wHistorii) { history.pushState({ okno: 1 }, ''); wHistorii = true; } return; } // okno otwarte zaraz po zamknięciu
-  wHistorii = false; if ($('okno') && !$('okno').hidden) { zamknijOkno(); poZamknieciu(); } });
+  wHistorii = false; if ($('okno') && !$('okno').hidden) { const co = $('okno').dataset.co; zamknijOkno(); poZamknieciu(co); } });
 
 // preferencje wspólne dla całego Stolika (każda strona czyta to samo)
 export const PREF = { talia: ['Talia', [['4', 'czterokolorowa'], ['2', 'dwukolorowa: czarne i czerwone']]], licytacja: ['Licytacja', [['pelna', 'pełna tabela'], ['kompakt', 'kompaktowa: wysokość i miano']]], figury: ['Figury', [['pl', 'polskie: A K D W'], ['ang', 'angielskie: A K Q J']]] };
@@ -62,3 +62,5 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
 }, true);
 // znaczniki gry w Menu (z window.DANE, które wstawia build): czas, osoby, tryby, mechaniki, miary, moja ocena
 export const znaczniki = (D = window.DANE) => !D || !D.id ? '' : `<p class="znaczniki">${D.czas ? `<span class="cz" title="czas: ◔ do 15 min, ◑ 15-40, ● dłużej">${D.czas}</span> ${esc(D.os)} os · <b title="K kompetytywnie, S solo, C kooperacyjnie">${esc(D.tryby)}</b> ${D.mech.map(([k, o]) => `<span class="tag" title="${esc(o)}">${k}</span>`).join(' ')} ${D.miary ? `<span class="mi" title="los · zasady · strategia, miód">${esc(D.miary)}</span> ` : ''}` : ''}${gwiazdki(D.id)}</p>`;
+// w Menu pod przyciskami: gry podobne i wersje tematyczne (z window.DANE.pokrewne, liczy build: wspolne/pokrewne.mjs), linki do gier Stolika
+export const pokrewne = (D = window.DANE) => { const P = D && D.pokrewne; if (!P || !P.length) return ''; const pl = location.protocol === 'file:'; return `<p class="pokrewne">${P.map(([n, gry]) => `${n}: ${gry.map(([t, h]) => h ? `<a href="${esc(pl ? h + 'index.html' : h)}">${esc(t)}</a>` : esc(t)).join(', ')}.`).join('<br>')}</p>`; };

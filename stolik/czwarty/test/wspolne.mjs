@@ -5,11 +5,12 @@ export async function otworz({ skad = 'http', rodzaj = 'rober', kat, stan } = {}
   const br = await chromium.launch({ channel: 'chrome' }), ctx = await br.newContext({ viewport: { width: 800, height: 1180 }, hasTouch: true, acceptDownloads: true }), pg = await ctx.newPage(), bledy = [];
   pg.on('pageerror', e => bledy.push((e.stack || e.message).slice(0, 600))); pg.on('console', m => (m.type() === 'error' || m.type() === 'warning') && bledy.push(m.text()));
   if (stan) await ctx.addInitScript(s => { if (!localStorage.getItem('zasiane')) { localStorage.setItem('zasiane', '1'); for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); } }, stan);
-  await pg.goto(url); await pg.waitForSelector('#okno[data-co=nowa]'); const foto = n => kat && pg.screenshot({ path: `${kat}/${n}.png`, fullPage: true }); await foto('nowa');
+  await pg.goto(url); await pg.waitForSelector('#okno[data-co=menu]'); const foto = n => kat && pg.screenshot({ path: `${kat}/${n}.png`, fullPage: true }); await foto('menu-start');
   if (rodzaj) await pg.click(`[data-r=${rodzaj}]`);
   return { br, ctx, pg, bledy, foto, url, T: () => pg.evaluate(() => JSON.parse(JSON.stringify(czwarty.stan()))), koniec: async () => { assert.deepEqual(bledy, []); await br.close(); srv.close(); } };
 }
-export const gotowe = pg => pg.waitForFunction(() => { const i = document.querySelector('#panel').textContent; if (/Coś poszło nie tak/.test(i)) return true; return !/myśli…|Liczę…/.test(i) && !!document.querySelector('#panel [data-b]:not(:disabled), .karta:not([aria-disabled]), #panel [data-a=analiza], #panel [data-a=dalej], #panel [data-a=p-1]'); }, null, { timeout: 120000 });
+// po wejściu (także po odświeżeniu) otwiera się Menu: przy trwającej grze zamknij je (Wznów)
+export const gotowe = async pg => { await pg.evaluate(() => { const o = document.querySelector('#okno'); if (o && !o.hidden && o.dataset.co === 'menu' && /Wznów/.test(o.textContent)) o.querySelector('[data-a=zamknij]').click(); }); return pg.waitForFunction(() => { const i = document.querySelector('#panel').textContent; if (/Coś poszło nie tak/.test(i)) return true; return !/myśli…|Liczę…/.test(i) && !!document.querySelector('#panel [data-b]:not(:disabled), .karta:not([aria-disabled]), #panel [data-a=analiza], #panel [data-a=dalej], #panel [data-a=p-1]'); }, null, { timeout: 120000 }); };
 // dogrywa bieżące rozdanie; opcje: losowo (ile odzywek i kart na oślep), dograj (od której karty oddać botowi), poTurze(t, l, s)
 export async function rozegraj(g, rnd, { losowo = .15, dograj = 99, poTurze = async () => {} } = {}) {
   const { pg, T } = g;

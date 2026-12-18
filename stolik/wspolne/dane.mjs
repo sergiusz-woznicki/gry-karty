@@ -7,4 +7,7 @@ export const MECH = {}; for (const w of readFileSync(SPIS_TXT, 'utf8').split(/\r
 const CZAS = { szybka: '◔', średnia: '◑', długa: '●' };
 export function dane(t) { const m = (t || '').match(/^(.+?) os(?: \(.+?\))?, (.+?), (szybka|średnia|długa), ([^.]+)\.(?: ([A-ZĄĆĘŁŃÓŚŹŻ ]+)\.)?(?: Okazje: (\S+)\.)?(?: Miary: ([\d·]+) ([+−-]?\d+))?/); if (!m) return null; return { os: m[1], talia: m[2], czas: CZAS[m[3]], tryby: m[4].trim(), mech: (m[5] || '').trim(), miary: m[7] ? `${m[7]} ${m[8]}` : '' }; }
 // to, co pokazuje Menu gry (window.DANE): czas, osoby, tryby, mechaniki z objaśnieniami
-export const daneMenu = (id, d) => JSON.stringify(d ? { id, czas: d.czas, os: d.os, tryby: d.tryby, miary: d.miary, mech: d.mech.split(' ').filter(x => x).map(x => [x, MECH[x] || '']) } : { id }).replaceAll('<', '\\u003c');
+export const daneMenu = (id, d, pokrewne = []) => JSON.stringify(d ? { id, czas: d.czas, os: d.os, tryby: d.tryby, miary: d.miary, mech: d.mech.split(' ').filter(x => x).map(x => [x, MECH[x] || '']), pokrewne } : { id, pokrewne }).replaceAll('<', '\\u003c');
+// wpis gry w info/_spis.txt: po pliku zasad, potem po nazwie
+const norm = x => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+export const wpisGry = G => { const plik = G.plik.split('/').pop().replace('.txt', ''), kand = WPISY.filter(w => w.plik === plik); return kand.find(x => norm(x.nazwa) === norm(G.nazwa)) || kand.find(x => norm(x.nazwa).startsWith(norm(G.nazwa)) || norm(G.nazwa).startsWith(norm(x.nazwa))) || kand[0]; };

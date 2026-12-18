@@ -1,19 +1,18 @@
 import { execSync } from 'node:child_process';
 // node build.mjs [id...]  -> dist/<id>/index.html (każda gra jeden plik), dist/index.html (spis), dist/sw.js
-import { build } from 'esbuild'; import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'; import { SPIS } from './gry/spis.js'; import { SEK, WPISY, MECH, dane, daneMenu } from './wspolne/dane.mjs';
+import { build } from 'esbuild'; import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs'; import { SPIS } from './gry/spis.js'; import { SEK, WPISY, MECH, dane, daneMenu, wpisGry } from './wspolne/dane.mjs'; import { pokrewne } from './wspolne/pokrewne.mjs';
 const tylko = process.argv.slice(2), wersja = new Date().toLocaleString('sv').slice(0, 16) + (() => { try { return ` (${execSync('git rev-parse --short HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()})`; } catch { return ''; } })(), bez = s => s.replaceAll('</script', '<\\/script'), styl = readFileSync('wspolne/styl.css', 'utf8'), wzor = readFileSync('wspolne/gra.html', 'utf8'); let lista = '';
 // spis z info/_spis.txt: rodziny (B..P) i dane gier (osoby, czas, tryby, mechaniki, miary); Brydż (pierwsza grupa w gry/spis.js) zostaje na górze; Półbrydż (B, tu jedna gra) idzie do lewowych z licytacją (D)
-const norm = x => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const osoby = t => { const z = new Set(); for (const c of t.split(/,\s*/)) { const [a, b] = c.split('-').map(Number); for (let i = a; i <= (b || a); i++) z.add(i); } return [...z].join(' '); };
 const karta = (id, nazwa, krotko, d) => `<a href="${id}/"${d ? ` data-czas="${d.czas}" data-tryby="${d.tryby.replace(/\*/g, '')}" data-mech="${d.mech}" data-os="${osoby(d.os)}"` : ''}><span class="nz"><b>${nazwa}</b><br>${krotko}</span>${d ? `<span class="dane"><span class="cz" title="czas">${d.czas}</span> ${d.os} os · <b>${d.tryby}</b><br>${d.mech.split(' ').filter(x => x).map(x => `<span class="tag">${x}</span>`).join(' ')}${d.miary ? ` <span class="mi" title="los · zasady · strategia, miód">${d.miary}</span>` : ''}</span>` : ''}</a>\n`;
 const grupy = new Map([['brydz', { nazwa: SPIS[0].grupa, opis: '', gry: [] }], ...SEK.map(x => [x.lit, { nazwa: x.nazwa, opis: x.opis, gry: [] }]), ['inne', { nazwa: 'Inne', opis: '', gry: [] }]]);
 for (const [i, { gry }] of SPIS.entries()) for (const g of gry) {
   if (g.gotowa) { grupy.get('brydz').gry.push([0, karta(g.id, g.nazwa, g.krotko, dane(g.dane))]); continue; }
-  const G = (await import(`./gry/${g}.js`)).default, plik = G.plik.split('/').pop().replace('.txt', ''), kand = WPISY.filter(w => w.plik === plik), w = kand.find(x => norm(x.nazwa) === norm(G.nazwa)) || kand.find(x => norm(x.nazwa).startsWith(norm(G.nazwa)) || norm(G.nazwa).startsWith(norm(x.nazwa))) || kand[0];
+  const G = (await import(`./gry/${g}.js`)).default, w = wpisGry(G);
   grupy.get(i === 0 ? 'brydz' : w ? (w.sek === 'B' ? 'D' : w.sek) : 'inne').gry.push([i === 0 ? SPIS[0].gry.indexOf(g) : w ? WPISY.indexOf(w) : 1e3, karta(G.id, G.nazwa, G.krotko, dane(w ? w.dane : G.dane))]);
   if (tylko.length && !tylko.includes(g)) continue;
   const kod = (await build({ stdin: { contents: `import { stolik } from './wspolne/stol.js'; import G from './gry/${g}.js'; stolik(G);`, resolveDir: '.' }, bundle: true, write: false, format: 'iife', target: 'es2022', minify: !process.env.JAWNY, logLevel: 'error', legalComments: 'none' })).outputFiles[0].text;
-  const html = wzor.replace('/*NAZWA*/', G.nazwa).replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*DANE*/', () => daneMenu(G.id, dane(w ? w.dane : G.dane))).replace('/*ZASADY*/', () => bez(readFileSync(`../gry/${G.plik}`, 'utf8'))).replace('/*APP*/', () => bez(kod));
+  const html = wzor.replace('/*NAZWA*/', G.nazwa).replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*DANE*/', () => daneMenu(G.id, dane(w ? w.dane : G.dane), pokrewne(G.id))).replace('/*ZASADY*/', () => bez(readFileSync(`../gry/${G.plik}`, 'utf8'))).replace('/*APP*/', () => bez(kod));
   mkdirSync(`dist/${G.id}`, { recursive: true }); writeFileSync(`dist/${G.id}/index.html`, html);
 }
 for (const g of grupy.values()) if (g.gry.length) lista += `<section><h2>${g.nazwa}${g.opis ? ` <small>${g.opis}</small>` : ''}</h2>\n${g.gry.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('')}</section>\n`;

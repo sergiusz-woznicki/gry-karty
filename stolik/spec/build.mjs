@@ -1,7 +1,7 @@
 // Kolekcje Muminki i All In jako osobne strony: node spec/build.mjs [mumin|allin] [id...]  (z katalogu stolik/)
 // -> dist/<kol>/index.html (spis), dist/<kol>/<id>/index.html (gra), dist/<kol>/sw.js. Te same szablony i ten sam silnik co główny build.mjs.
 import { execSync } from 'node:child_process'; import { build } from 'esbuild'; import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
-import { daneMenu, MECH } from '../wspolne/dane.mjs'; import { KOLEKCJE } from './kolekcje.js'; import { GRY, dane } from './dane.mjs'; 
+import { daneMenu, MECH } from '../wspolne/dane.mjs'; import { pokrewne } from '../wspolne/pokrewne.mjs'; import { KOLEKCJE } from './kolekcje.js'; import { GRY, dane } from './dane.mjs'; 
 const arg = process.argv.slice(2), kolWybrane = arg.filter(x => KOLEKCJE.some(k => k.id === x)), ids = arg.filter(x => !kolWybrane.includes(x));
 const wersja = new Date().toLocaleString('sv').slice(0, 16) + (() => { try { return ` (${execSync('git rev-parse --short HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()})`; } catch { return ''; } })();
 const bez = s => s.replaceAll('</script', '<\\/script'), styl = readFileSync('wspolne/styl.css', 'utf8'), wzor = readFileSync('wspolne/gra.html', 'utf8'), indeks = readFileSync('index.html', 'utf8');
@@ -17,7 +17,7 @@ for (const K of KOLEKCJE) {
       lista += kafel(id, G.nazwa, G.krotko, d);
       if (ids.length && !ids.includes(id)) continue;
       const kod = (await build({ stdin: { contents: `import { stolik } from './wspolne/stol.js'; import { ustawSkore } from './wspolne/karty.js'; import { SKORY } from './spec/talie.js'; import G from './spec/${K.id}/${id}.js'; ustawSkore(SKORY[G.talia] || null); stolik(G);`, resolveDir: '.' }, bundle: true, write: false, format: 'iife', target: 'es2022', minify: !process.env.JAWNY, logLevel: 'error', legalComments: 'none' })).outputFiles[0].text;
-      const html = wzor.replace('/*NAZWA*/', G.nazwa).replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*DANE*/', () => daneMenu(G.id, { os: d.os, czas: d.czas, tryby: d.tryby, mech: d.mech, miary: d.miary })).replace('/*ZASADY*/', () => bez(readFileSync(`../gry/${G.plik}`, 'utf8'))).replace('/*APP*/', () => bez(kod));
+      const html = wzor.replace('/*NAZWA*/', G.nazwa).replace('/*STYL*/', () => styl).replace('/*WERSJA*/', wersja).replace('/*DANE*/', () => daneMenu(G.id, { os: d.os, czas: d.czas, tryby: d.tryby, mech: d.mech, miary: d.miary }, pokrewne(id, K.id))).replace('/*ZASADY*/', () => bez(readFileSync(`../gry/${G.plik}`, 'utf8'))).replace('/*APP*/', () => bez(kod));
       mkdirSync(`dist/${K.id}/${id}`, { recursive: true }); writeFileSync(`dist/${K.id}/${id}/index.html`, html);
     }
     lista += '</section>\n';
