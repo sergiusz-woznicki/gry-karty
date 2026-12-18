@@ -17,18 +17,26 @@ const spis = () => location.protocol === 'file:' ? '../index.html' : '../';
 export const naglowek = (tytul, info = '', dodatkowy = '') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${dodatkowy}<button class="menu" data-a="menu">Menu</button>${przelacznik()}</span>`;
 
 // okna na cały ekran; stanOkien.nr: okno liczone z opóźnieniem nie może przykryć nowszego
-// otwarte okno to wpis w historii: wstecz przeglądarki je zamyka; × u góry i Zamknij na dole
+// historia: otwarte okno to wpis w historii, wstecz przeglądarki je zamyka; × u góry i Zamknij na dole. Okno otwarte z Menu (podstrona) to drugi wpis:
+// wstecz z niego wraca do Menu. Menu na wejściu do gry (strona główna gry) bez wpisu: wstecz z niego wraca do spisu, nie przez stół.
 export const stanOkien = { nr: 0 };
-let wHistorii = false, cofam = false, poZamknieciu = () => {};
-export const poWstecz = f => { poZamknieciu = f; };
-export function okno(co, h, d = {}) { const o = $('okno'), gora = o.dataset.co === co && o.dataset.id === d.id ? o.scrollTop : 0; stanOkien.nr++; delete o.dataset.id; Object.assign(o.dataset, { co, ...d }); o.innerHTML = `<div><button class="x" data-a="zamknij" aria-label="Zamknij">×</button>${h}<div class="rzad">${prz('zamknij', 'Zamknij', 1)}</div></div>`; o.hidden = false; o.scrollTop = gora;
-  if (!wHistorii) { try { history.pushState({ okno: 1 }, ''); wHistorii = true; } catch { /* bez historii */ } } }
+let wpisy = 0, cofam = 0, nadMenu = false, poZamknieciu = () => {};
+export const poWstecz = f => { poZamknieciu = f; }; // f(co, doMenu): doMenu = wstecz z podstrony Menu (pokaż Menu bez nowego wpisu)
+const pchnij = () => { try { history.pushState({ okno: wpisy + 1 }, ''); wpisy++; } catch { /* bez historii */ } };
+/** d.wpis: 0 = bez nowego wpisu w historii (Menu na wejściu, powrót do Menu), domyślnie okno ma swój wpis; reszta d idzie do dataset */
+export function okno(co, h, d = {}) { const { wpis = 1, ...ds } = d, o = $('okno'), gora = o.dataset.co === co && o.dataset.id === ds.id ? o.scrollTop : 0, zMenu = !o.hidden && o.dataset.co === 'menu' && co !== 'menu';
+  stanOkien.nr++; delete o.dataset.id; Object.assign(o.dataset, { co, ...ds }); o.innerHTML = `<div><button class="x" data-a="zamknij" aria-label="Zamknij">×</button>${h}<div class="rzad">${prz('zamknij', 'Zamknij', 1)}</div></div>`; o.hidden = false; o.scrollTop = gora;
+  if (typeof history === 'undefined') return; if (co === 'menu' && nadMenu) zdejmijPodstrone(); if (zMenu && !nadMenu) { nadMenu = true; pchnij(); } else if (wpis && !wpisy) pchnij(); }
 // Esc działa jak wstecz: zamyka otwarte okno (tym samym przyciskiem Zamknij, więc strona odświeża się jak po kliknięciu)
 if (typeof document !== 'undefined') document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('okno') || $('okno').hidden) return; const z = $('okno').querySelector('[data-a=zamknij]'); if (z) { e.preventDefault(); z.click(); } });
-export function zamknijOkno() { const o = $('okno'); stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; if (wHistorii) { wHistorii = false; cofam = true; history.back(); } }
+export function zamknijOkno() { const o = $('okno'); stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; nadMenu = false; if (wpisy) { cofam++; const n = wpisy; wpisy = 0; history.go(-n); } }
+/** zamknięcie podstrony Menu przyciskiem: zdejmuje jej wpis z historii; potem pokaż Menu z { wpis: 0 } */
+export function zdejmijPodstrone() { if (!nadMenu) return; nadMenu = false; if (wpisy) { wpisy--; cofam++; history.back(); } }
 if (typeof window !== 'undefined' && typeof document !== 'undefined') addEventListener('popstate', () => {
-  if (cofam) { cofam = false; if ($('okno') && !$('okno').hidden && !wHistorii) { history.pushState({ okno: 1 }, ''); wHistorii = true; } return; } // okno otwarte zaraz po zamknięciu
-  wHistorii = false; if ($('okno') && !$('okno').hidden) { const co = $('okno').dataset.co; zamknijOkno(); poZamknieciu(co); } });
+  if (cofam) { cofam--; return; } // nasze własne cofnięcie
+  const o = $('okno'); if (!o || o.hidden) { wpisy = 0; return; } const co = o.dataset.co;
+  if (nadMenu) { nadMenu = false; wpisy = Math.max(0, wpisy - 1); poZamknieciu(co, true); return; }
+  wpisy = 0; zamknijOkno(); poZamknieciu(co, false); });
 
 // preferencje wspólne dla całego Stolika (każda strona czyta to samo)
 export const PREF = { talia: ['Talia', [['4', 'czterokolorowa'], ['2', 'dwukolorowa: czarne i czerwone']]], licytacja: ['Licytacja', [['pelna', 'pełna tabela'], ['kompakt', 'kompaktowa: wysokość i miano']]], figury: ['Figury', [['pl', 'polskie: A K D W'], ['ang', 'angielskie: A K Q J']]] };

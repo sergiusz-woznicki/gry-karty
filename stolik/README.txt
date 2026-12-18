@@ -12,6 +12,7 @@ Strona główna: filtry (czas, tryb, osoby, mechanika, ocena), „?” = legenda
 Aplikacja (PWA): jedna na cały Stolik, manifest.webmanifest + ikony/ (ikona.svg; PNG 192 i 512 z niej przez Chrome), start ze spisu; bez internetu: sw.js.
 Testy:   npm test                             każda gra: zasady, karty się zgadzają, bot i ekran nie znają cudzych kart, mecz się kończy, bot lepszy od losowego
          node test/ekran.mjs [id...]          Chrome: klikanie całych rozdań, rozmiary ekranów, kontrast; KAT=katalog zrzutów, N=rozdań, ADRES=https://...
+         node test/historia.mjs               wstecz przeglądarki: podstrona Menu -> Menu, Menu na wejściu -> spis (nie przez stół), Menu przy stole -> stół
          test/gra-<id>.mjs                    przykłady z zasad danej gry (uruchamia je npm test)
 
 Bot: losuje ukryte karty zgodnie z tym, co widać z jego miejsca, i rozgrywa z nich drzewo (ISMCTS).

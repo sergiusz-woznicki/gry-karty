@@ -16,3 +16,7 @@ assert.deepEqual([kol('ab', [a, b], [[a, 0, 1]]), kol('ab', [a, b], [[b, 0, 1]])
 // pas: gdy zadań mniej niż graczy, ale po jednej kolejce wszystkie rozdane
 s = nowe('4', 'm', 2); assert.deepEqual(G.ruchy(s), ['Z0', 'Z1', 'pas']); G.graj(s, 'pas'); G.graj(s, 'pas'); assert.deepEqual(G.ruchy(s), ['Z0', 'Z1']); G.graj(s, 'Z1'); assert.deepEqual(G.ruchy(s), ['Z0']); G.graj(s, 'Z0'); assert.equal(s.faza, 'meldunki'); assert.equal(s.tura, s.dow);
 assert.equal(stanKolejnosci(nowe('4', 'm', 13)), 1); assert.equal(stanKolejnosci(nowe('4', 'm', 9)), 1);
+// liczniki przy zadaniach liczących: stan lew gracza bez liczenia w pamięci
+{ const { licznik } = await import('../gry/crew.js'); const s = nowe('4', 'p', 0); s.faza = 'gra'; s.lz = [[1, 0, 2, 3, 1], [0, 1, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]; s.lewy = [3, 1, 0, 2];
+  assert.equal(licznik(s, { t: '2', c: H, p: 0 }), 'masz 2'); assert.equal(licznik(s, { t: '6', c: C, p: 0 }), 'masz 1, w grze jeszcze 8'); assert.equal(licznik(s, { t: '8', c: C, p: 0 }), 'masz 4'); assert.equal(licznik(s, { t: 'J', c: 1, p: 0 }), 'masz 1');
+  assert.match(licznik(s, { t: 'Q', c: H, p: 0 }), /2 : .* 3$/); assert.equal(licznik(s, { t: 'X', c: 0, p: 0 }), 'ty 3 : Lewy 1'); assert.equal(licznik(s, { t: 'X', c: 0, p: 3 }), 'Prawy 2 : Ty 3'); assert.equal(licznik(s, { t: 'K', c: 3, p: 1 }), 'lewy: Ty 3, Lewy 1, Górny 0, Prawy 2'); assert.equal(licznik(s, { t: 'A', c: H, p: 0 }), ''); }
