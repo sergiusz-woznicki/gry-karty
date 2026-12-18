@@ -16,6 +16,9 @@ DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
  [ ] "Gry karciane, encyklopedia": grand, od 7 wzwyż (może to Seven Up?)
  [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści
 
+SPÓJNOŚĆ OPISÓW
+- Figury w opisach: jedna konwencja we wszystkich tekstach (zasady gry/*.txt, krotko/wersja/wyjasnij i opisy ruchów w grach Stolika). Teraz bywa po polsku (D, W), bywa po angielsku (Q, J). Ustalić też, jak oznaczać jokera: w tekstach i na kartach Stolika. Przełącznik figur w Ustawieniach Stolika dotyczy tylko kart i zostaje, jak jest.
+
 MUMINKI W STOLIKU, dokończenie (All In całe gotowe)
 Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
 - Zostały, w kolejności wg miodu: wyprawa (+2), kapelusz (+2), kometa (+1), latarnie (+1), listopad (+1), powodz (0), goscie (0), pamietnik (0). Pracować małymi paczkami: jedna gra = jeden commit.
