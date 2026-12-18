@@ -272,7 +272,6 @@ S. CZEGO NIE MA
  * Odradzane przeze mnie: Follow-the-Suit, Durak, Cribbage, Klaberjass, Jo-Jotte, Belote, Schafkopf.
  * Niespisane, odpuszczone: pełne Slam!, reszta Isaludo.
  * Odrzucone w symulacji: Remik lewowy (prawie wszystkie karty wykładki układają się same, przy równych graczach 75% remisów), kompet w Area 52 (i z tego samego powodu w Gridcannon), Cross Purposes do półbrydża, Gorus Maximus na zwykłej talii (za mało do zrobienia), kanasta z 5 na jednej talii (niemożliwa: rangi mają po 4 karty).
- * Brydż pełny (4 os): podręczniki Jassema w _ref/brydz.
 
 ==============================================
 T. ODRZUCONE (gry/odrzucone/, poza PDF i README)
