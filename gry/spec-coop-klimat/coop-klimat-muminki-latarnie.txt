@@ -13,7 +13,7 @@ Karty
    ♣ LATARNIA: stawiasz ją przed sobą. Gdy Buka usiądzie, latarnia zatrzymuje tyle chłodu, ile ma, i gaśnie.
  * Postacie na figurach. Figura podwaja siłę swojego koloru jak w Zaciągu, a do tego, gdy ją zagrywasz, robi swoje:
    MUMINEK (K, obie talie) nosi latarkę i zawsze kogoś przyprowadza: dobierz jedną kartę.
-   PANNA MIGOTKA (D, obie talie) patrzy w lusterko: obejrzyj wierzchnią kartę talii Buki; jeśli chcesz, połóż ją pod spód.
+   PANNA MIGOTKA (D, obie talie) patrzy w lusterko: na koniec tury, zanim Buka odkryje kartę, obejrzyj wierzchnią kartę jej talii; jeśli chcesz, połóż ją pod spód.
    MAŁA MI (W, fioletowa) nie boi się mgły: twoje światło w tej turze przechodzi przez mgłę, nic nie traci, a mgła zostaje.
    TATUŚ (W, roślinna) szuka w notesie: weź na rękę jedną kartę ze swoich zużytych.
  * Asy to 1. Fioletowe przedstawiają Muminka z Panną Migotką, roślinne Małą Mi. To karty, od których zaczynacie: skromne, ale wasze.
