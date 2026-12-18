@@ -7,5 +7,4 @@ MUMINKI W STOLIKU
 DALEKA PRZYSZŁOŚĆ
 - Bukiety Mamusi (i Machiavelli) na Stoliku: ręczne przesadzanie stołu zamiast układania przez aplikację, jeśli po zagraniu wyjdzie za łatwo albo nudno (teraz aplikacja sama rozcina ścieżki, a to główna łamigłówka gry).
 - Konstrukcja na Stoliku (zaparkowana 2026-12-17, miód +1): wersja krótka, 6 kart w górę, użyty król odpada. Zasady: gry/wybrane/inne-konstrukcja.txt, bot do wzięcia z sim/konstrukcja.mjs. Do rozwiązania: duża plansza na ekranie, partie zakleszczone blokadami (rzadkie).
-- Tarok XX (Paszkiewicza), potem Ilustrowany (Palatinus): 4 os, talia 42 k, osobny duży projekt; skan jest, streszczenie, ocena i plan: info/_tarok.txt
 - Angielski: UI Stolika (wybór języka), angielskie wersje treści repo (zasady, info), na końcu kod po angielsku.
