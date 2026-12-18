@@ -1,7 +1,7 @@
 // Talie kolekcji Muminki i All In: karty wyglądają jak w głównym Stoliku (zwykłe znaki i kolory, preferencja Talia działa); skóra tylko dokleja oznaczenie.
 // Gra podaje talię w G.talia ('fiolet' | 'rosliny' | 'allin'), a wejście strony robi ustawSkore(SKORY[G.talia]). Opis kart: gry/spec-coop-klimat/coop-klimat-karty.txt.
 // Bez grafik z talii (prawa autorskie): tylko znaki i litery.
-import { S, R, ranga } from '../wspolne/karty.js';
+import { S, R, ranga, DRUGA } from '../wspolne/karty.js';
 // rośliny z talii roślinnej: po jednej na liczbę 2-9, na wskazanym kolorze (0 ♣, 1 ♦, 2 ♥, 3 ♠)
 export const ROSLINY = { [0 * 16 + 2]: 'kwiaty wodne', [3 * 16 + 3]: 'krzew z jagodami', [1 * 16 + 4]: 'słonecznik', [2 * 16 + 5]: 'piwonia', [3 * 16 + 6]: 'gwiazdki', [2 * 16 + 7]: 'tulipany', [1 * 16 + 8]: 'pierzaste liście', [0 * 16 + 9]: 'długie liście' };
 const dokoncz = (h, dod, tytul) => h.replace(/<\/span>$/, `${dod}</span>`).replace('<span ', `<span title="${tytul}" `);
@@ -17,4 +17,6 @@ export const SYMBOLE = { // kolor 0 ♣ drzewo, 1 ♦ skarabeusz, 2 ♥ maska, 3
 export const RUN = 'MMBO'; // obie karty run: MM, B, O (sim/gabinet.js: RRWE)
 export const symbole = k => S(k) === 4 ? RUN : SYMBOLE[S(k)][R(k) === 1 ? 14 : R(k)] || '';
 const allin = (k, k0) => { const h = k0(k); if (S(k) === 4) return dokoncz(h.replace('★', '↯'), `<sub>${symbole(k)}</sub>`, `karta run, symbole: ${symbole(k)}`); return dokoncz(h, `<sub>${symbole(k)}</sub>`, `${NAZWY_ALLIN[S(k)]} ${ranga(R(k))}, symbole: ${symbole(k)} (${OPIS_SYMBOLI})`); };
-export const SKORY = { fiolet: null, rosliny, allin };
+// dwie talie (Powódź, Goście): fioletowa bez oznaczeń, roślinna (+ DRUGA) z roślinami i dopiskiem w title
+const dwie = (k, k0) => { if (k < DRUGA) return k0(k); const h = k0(k), p = ROSLINY[k - DRUGA]; return p ? dokoncz(h, '❀', `talia roślinna, roślina: ${p}`) : h.replace('<span ', '<span title="talia roślinna" '); };
+export const SKORY = { fiolet: null, rosliny, allin, dwie };

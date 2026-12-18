@@ -35,7 +35,7 @@ function przegrana(s) { s.koniec = true; s.wygrana = false; s.zd.push(`<b>Listop
 function sprawdz(s) { if (utknal(s) && !s.J.b && !(s.J.h && najdalsze(s).length)) przegrana(s); }
 function kolejny(s) { // koniec tury: dobierz, sygnał bota, następna osoba z kartami
   const p = s.tura, n = dobierz(s, p, Math.max(0, s.H - s.rece[p].length));
-  if (n.length) s.zd.push(p ? `Bot dobiera ${kart(n.length)}` : `dobierasz ${karty(n)}`);
+  if (n.length) s.zd.push(p ? `Bot dobiera ${n.length === 1 ? "kartę" : kart(n.length)}` : `dobierasz ${karty(n)}`);
   if (p && s.syg) { const bp = sygnal(s, s.rece[p]); s.sig[p] = bp;
     if (bp >= 0) s.zd.push(`Bot: ${UP(bp) ? `„tej nocy nie ruszajcie” (${NAZ[bp]})` : `„na ten dzień uważajcie” (${NAZ[bp]})`}`); }
   if (!s.talia.length && s.rece.every(r => !r.length)) { s.koniec = true; s.wygrana = true; s.zd.push(`<b>Dzień ${s.dzien} przeżyty</b>: cała talia na stosach`); return; }

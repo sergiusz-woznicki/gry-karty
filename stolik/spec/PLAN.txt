@@ -201,7 +201,7 @@ Cele w procentach: kolejne części kampanii albo poziomy.
  E. Pary do tańca, id 'pary', fiolet (gry/mahjong.js, sim/pary.js). Jawna. Solver jak w perly.js (rada), limit czasu. Cel rozsądny gracz 88 / 81 / 21, rozwiązywalne 100 / 100 / 67. ZROBIONE 2026-12-17.
  F. Przyjęcie w ogrodzie, id 'przyjecie', rośliny (gry/gridcannon.js, sim/ratunek.js z opcjami mum, two, pl, rk). Rośliny podwójnie; gość patrzy na dwa pola PRZED sobą, gdy kładziesz na przeciwnym brzegu. Cel 67, 51, 44.
  G. Powódź, id 'powodz', skóra rośliny tylko na kartach partnera (talia roślinna), moja talia fioletowa bez znaków; dwie talie: karty drugiej z DRUGA z karty.js (gry/russian.js, sim/powodz.js). Moc figury tylko z ręki albo z zapasu,
-    nie z kolumny. Woda rośnie po turach obojga. Bot jak w symulatorze (G.rada), pokazuj jego ruchy po jednym. Cel 65, 62, 58, 59, 55, 59.
+    nie z kolumny. Woda rośnie po turach obojga. Bot jak w symulatorze (G.rada), pokazuj jego ruchy po jednym. Cel 65, 62, 58, 59, 55, 59. ZROBIONE 2026-12-18 (bot "smart" z symulatora, 120 gier: 68 62 59 63 53 58; skóra 'dwie' w talie.js).
  H. Zimowi goście, id 'goscie', dwie talie jak w Powodzi (gry/area52.js, sim/goscie.js). Trzej (noc 5: czterej) goście naraz, kolejność wybiera gracz. Karta partnera w parze: zgoda automatyczna. Druga fala: barwa odpadających przy parze. Cel 96, 76, 66, 65, 39.
  Część 3 (reszta)
  I. Latarnie, id 'latarnie', dwie talie (STARY Zaciąg: git show 842867e^:stolik/gry/zaciag.js jako silnik i układ ekranu, sim/latarnie.js). Różnice wszystkie w pliku zasad: moce figur, jedna latarnia, mgła, wyspa pięciu kart z talii

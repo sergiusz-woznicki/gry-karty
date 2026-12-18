@@ -13,7 +13,7 @@ const OCENA = t => t >= 12 ? 'Nikt nie wierzy, że coś leciało.' : t >= 4 ? 'Z
 // --- przebieg ---
 function koniecTury(s) {
   const p = s.tura, h = s.rece[p], nowe = []; while (h.length < s.reka && s.talia.length) { const k = s.talia.pop(); h.push(k); nowe.push(k); }
-  if (nowe.length) s.zd.push(p === 0 ? `dobierasz ${karty(nowe)}` : `${imie(s, p)} dobiera ${kart(nowe.length)}`); else if (!s.pusta) { s.pusta = true; s.zd.push('talia pusta: gracie dalej z ręki'); }
+  if (nowe.length) s.zd.push(p === 0 ? `dobierasz ${karty(nowe)}` : `${imie(s, p)} dobiera ${nowe.length === 1 ? "kartę" : kart(nowe.length)}`); else if (!s.pusta) { s.pusta = true; s.zd.push('talia pusta: gracie dalej z ręki'); }
   Object.assign(s, { tura: (p + 1) % s.n, odp: -1, poloz: 0 }); s.T++;
   if (!ruchy(s).length) uderza(s);
 }
