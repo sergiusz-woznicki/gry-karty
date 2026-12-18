@@ -18,7 +18,7 @@ DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
 
 MUMINKI W STOLIKU, dokończenie (All In całe gotowe)
 Plan każdej gry, zasady pracy i testów: stolik/spec/PLAN.txt (wspólne dla paczek 3-5, paczka 5, STAN na dole).
-- Zostały, w kolejności wg miodu: kapelusz (+2), kometa (+1), latarnie (+1), listopad (+1), powodz (0), goscie (0), pamietnik (0). Pracować małymi paczkami: jedna gra = jeden commit.
+- Zostały, w kolejności wg miodu: kometa (+1), latarnie (+1), listopad (+1), powodz (0), goscie (0), pamietnik (0). Pracować małymi paczkami: jedna gra = jeden commit.
 - Tryb: jedna gra naraz, bez równoległych agentów. Gra = kod, spec-test, gry, diagnoza, ekran, wpis w spis.js, commit, push.
 - park: testy i wygrane zgodne z zasadami, nieobejrzany zrzut ekranu.
 - Na koniec: pełne npm test, gh run, curl żywych stron.

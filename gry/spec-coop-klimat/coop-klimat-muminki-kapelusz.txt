@@ -42,4 +42,5 @@ Podpowiedzi
 Skąd te liczby (sim/kapelusz.js, bez Bobka)
 
  * Gracz pilnujący zapowiedzi, w 6 / 7 / 8 rundach: 2 os 44, 79, 98%. 3 os 11, 63, 95. 4 os 30, 77, 97. Prawie bez losu, ale człowiek będzie się mylił.
+ * Z Bobkiem w ostatniej rundzie (bot w Stoliku), w 6 / 7 / 8 rundach: 2 os 46, 90, 100%. 3 os 27, 74, 97. 4 os 37, 81, 98.
  * Bez zapowiedzi przy odkrytych rękach, w 7 / 8 / 9 rundach: 2 os 31, 56, 64, 3 os 47, 66, 84. Zakryte i bez zapowiedzi w 3-4 os zwykle się zacina, stąd zapowiedzi.
