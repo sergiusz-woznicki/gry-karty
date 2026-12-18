@@ -1,8 +1,8 @@
 # Buduje gry z katalogu stolik/ i wystawia je na GitHub Pages.
 name: Stolik
 on:
-  # zasady z gry/ są wklejane do stron gier; same README i odrzucone nie zmieniają strony
-  push: { branches: [main], paths: ['stolik/**', 'gry/**', 'info/_spis.txt', '.claude/skills/brydz-tutor/**', '.github/workflows/stolik.yml', '!gry/odrzucone/**', '!stolik/**/README.txt'] }
+  # zasady z gry/ są wklejane do stron gier; same README, odrzucone i testy (puszczane lokalnie przed pushem) nie zmieniają strony
+  push: { branches: [main], paths: ['stolik/**', 'gry/**', 'info/_spis.txt', '.claude/skills/brydz-tutor/**', '.github/workflows/stolik.yml', '!gry/odrzucone/**', '!stolik/**/README.txt', '!stolik/**/test/**'] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: false } # rozpoczęte budowanie kończy się publikacją; z czekających zostaje najnowsze

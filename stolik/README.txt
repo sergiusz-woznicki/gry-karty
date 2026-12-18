@@ -6,7 +6,7 @@ gry/         pozostałe gry: sam zestaw zasad i opis ekranu, jeden plik na grę;
 wspolne/     stol.js (przebieg, ekran, cofanie, zapis, podpowiedź; opis pól gry na górze pliku), bot.js (jeden bot do wszystkich gier),
              lewy.js (gry lewowe), licytacja.js (odzywki, punktacja półbrydża, wycena ręki i wnioski z cudzych odzywek dla bota), karty.js, los.js, ekran.js i styl.css (także dla Czwartego), gra.html (wzór strony)
 
-Kolekcje Muminki i All In: spec/ (osobne strony dist/mumin/, dist/allin/; plan i stan: spec/PLAN.txt). Budowa: node spec/build.mjs [mumin|allin] [id...]; testy: SPEC=mumin node test/gry.mjs [id], tak samo diagnoza.mjs i ekran.mjs (npm test uruchamia wszystko); testy szczegółowe test/spec-<id>.mjs.
+Kolekcje Muminki i All In: spec/ (osobne strony dist/mumin/, dist/allin/). Adaptacja (wersja tematyczna gry z kolekcji głównej): w pliku zasad sekcja "Zmiany względem pierwowzoru (nazwa, plik)" przed "Skąd te liczby"; zmiana zasad adaptacji albo pierwowzoru = poprawić tę sekcję. Budowa: node spec/build.mjs [mumin|allin] [id...]; testy: SPEC=mumin node test/gry.mjs [id], tak samo diagnoza.mjs i ekran.mjs (npm test uruchamia wszystko); testy szczegółowe test/spec-<id>.mjs.
 Budowa:  npm ci ; node build.mjs [id...]      -> dist/<id>/index.html, dist/index.html (spis), dist/sw.js
 Strona główna: filtry (czas, tryb, osoby, mechanika, ocena), „?” = legenda skrótów mechanik (z linii „Mechaniki” w info/_spis.txt, wstrzykiwana przez build.mjs); moja ocena gry 0-5 gwiazdek tylko lokalnie (localStorage stolik-oceny, bez eksportu).
 Aplikacja (PWA): jedna na cały Stolik, manifest.webmanifest + ikony/ (ikona.svg; PNG 192 i 512 z niej przez Chrome), start ze spisu; bez internetu: sw.js.
