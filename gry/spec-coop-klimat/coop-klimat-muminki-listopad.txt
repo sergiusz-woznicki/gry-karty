@@ -12,7 +12,7 @@ Karty
    MUMINEK (K) był zawsze pierwszy do pomocy: następna osoba kładzie w swojej turze tylko jedną kartę, jeśli chce.
    PANNA MIGOTKA (D) nigdy nie przychodziła z pustymi rękami: dobierz od razu jedną kartę.
    MAŁA MI (W) robiła wszystko na odwrót: w tej turze jedną kartę możesz położyć pod prąd, najwyżej o cztery stopnie (na 9♥ w górę: od 8♥ do 9♦).
-   MUMINEK I MIGOTKA (A) razem: jedną kartę z ręki włóż pod spód talii.
+   MUMINEK I MIGOTKA (A) razem: jedną kartę z ręki włóż pod spód talii (gdy zostały ci co najmniej dwie, a talia nie jest pusta).
  * Rośliny na blotkach nic nie znaczą; to ogród, który zostawiła Mamusia.
 
 Przygotowanie
