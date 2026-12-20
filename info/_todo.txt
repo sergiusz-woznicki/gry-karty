@@ -4,7 +4,7 @@ DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
 LOS I MIARY (2026-12-21)
 - Los dalej: Skat (los 3; np. wyrównanie wg waletów/siły ręki przy licytacji, porównawczy), Schnapsen/66 (los 2; talon), Skat oficerski (3), Spades (wymiana z partnerem, wątpliwa po Tichu). Najpierw zmierzyć (sim/mocni.mjs, losrozdania.mjs, miarareki.mjs), potem zasady.
 - Strategia: przejrzeć gry ze strategią 3 i niżej w _spis, gdzie da się ją podbić (zasady, warianty, decyzje z większym wyborem); każdy pomysł zmierzyć (mocny przeciw słabemu: sim/mocni.mjs), dopiero potem zasady. Po losie, przed przeglądem miar.
-- Przegląd miar w _spis na koniec, po poprawkach: brydż ma strategię 5 = sufit, równo z płytszymi grami (skala przycięta, rozważyć rozciągnięcie albo opis); los brydża brany z robra, nie z porównawczego (wziąć lepszy wariant). Ogólnie: każda gra wg najlepszego wariantu, ta sama metoda dla wszystkich.
+- Przegląd miar w _spis na koniec, po poprawkach: brydż ma strategię 5 = sufit, równo z płytszymi grami (skala przycięta, rozważyć rozciągnięcie albo opis); los brydża brany z robra, nie z porównawczego (wziąć lepszy wariant). MiniBridge: wyrównanie PH domyślnie? (wygrane mocnego 78 -> 90%, los 3 -> 2, ale mnożenie 40 × PH: zasady 3 -> 4; teraz opcja wyłączona, miary bez zmian). Ogólnie: każda gra wg najlepszego wariantu, ta sama metoda dla wszystkich.
 
 MUMINKI W STOLIKU
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
