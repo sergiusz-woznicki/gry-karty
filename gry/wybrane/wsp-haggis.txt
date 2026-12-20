@@ -7,31 +7,32 @@ W skrócie: wspinaczka we dwoje: grupy, ciągi, schody i bomby. Figury są jawne
 
 2 os
 
- * Talia: 2-10 w czterech kolorach (36). Każdy dodatkowo W, D, K odkryte przed sobą (należą do ręki, razem 17). 8 kart zakrytych na bok: haggis. Po 14 na rękę.
+ * Talia: 2-10 w czterech kolorach (36), starszeństwo 2 do 10. Każdy dodatkowo W, D, K odkryte przed sobą: należą do ręki, razem 17. 8 kart zakrytych na bok: haggis (nikt ich nie widzi do końca rozdania). Po 14 na rękę.
+ * Pierwsze rozdanie zaczyna dowolny gracz, następne ten, kto ma mniej punktów.
  * Zakład: przed swoją pierwszą zagraną kartą wolno założyć, że w tym rozdaniu pierwszy pozbędziesz się wszystkich kart z ręki: 5, 15 albo 30. Rozstrzyga się na końcu rozdania. (To nie jest wyjście do lewy: zakład i od razu wyjście kartą to zwykła sprawa.)
- * Wychodzisz kombinacją; przeciwnik bije taką samą (typ i liczba kart), tylko wyższą, albo bombą, albo pasuje. Pas kończy lewę; zwycięzca bierze karty i wychodzi.
+ * Wychodzisz dowolną kombinacją; przeciwnik bije taką samą (rodzaj i liczba kart), tylko wyższą, albo bombą, albo pasuje. Pas kończy lewę: bierze ją ten, kto zagrał ostatni, i wychodzi do następnej.
 
-Kombinacje
+Kombinacje (przykłady)
 
- * Pojedyncza.
- * Grupa: 2+ kart tej samej rangi.
- * Ciąg: 3+ kolejne w jednym kolorze.
- * Schody: 2+ kolejne grupy w tych samych kolorach (4♥4♣5♥5♣).
- * W, D, K: pojedynczo albo jako dzika zamiast niższej od siebie, byle obok choć jednej zwykłej karty.
+ * Pojedyncza: 7. Figura pojedynczo: W 11, D 12, K 13.
+ * Grupa: 2 albo więcej kart tej samej rangi: 7 7, 7 7 7, 7 7 7 7. Bije grupa tej samej wielkości, wyższa.
+ * Ciąg: 3 albo więcej kolejnych w jednym kolorze: 4♥ 5♥ 6♥. Bije ciąg tej samej długości z wyższą najwyższą kartą.
+ * Schody: 2 albo więcej kolejnych grup tej samej wielkości w tych samych kolorach: 4♥ 4♣ 5♥ 5♣. Biją schody tak samo szerokie i długie, wyższe.
+ * Dzika figura: W, D, K w kombinacji zastępuje dowolną kartę 2-10, byle obok była choć jedna zwykła karta (7 7 D = grupa trzech siódemek; 4♥ W 6♥ = ciąg). Same figury razem to bomba.
 
-Bomby (od najsłabszej): 3-5-7-9 w czterech kolorach; W-D; W-K; D-K; W-D-K; 3-5-7-9 w jednym kolorze. Lewę wygraną bombą bierze do punktów PRZECIWNIK (wychodzi ten, kto zbombił).
+Bomby: bije je tylko silniejsza bomba; bomba bije każdą kombinację. Od najsłabszej: 3 5 7 9 każda w innym kolorze; W D; W K; D K; W D K; 3 5 7 9 w jednym kolorze. Lewę wygraną bombą bierze do punktów PRZECIWNIK (wychodzi ten, kto zbombił).
 
 Koniec rozdania: ktoś pozbył się kart
 
  * On: 5 za każdą kartę na ręce przeciwnika, a te karty i haggis zabiera do swoich lew.
  * Potem obaj liczą karty ze swoich lew: 3, 5, 7, 9 po 1; W 2, D 3, K 5. (Prościej: 1 za każdą wziętą kartę.)
  * Zakład: udany - sobie, nieudany - przeciwnikowi.
- * Do 250. Następne rozdanie zaczyna ten, kto ma mniej.
+ * Do 250.
 
 3 os: 45 kart (5 kolorów po 2-10) i 9 figur; po 14, haggis 3. Lewa kończy się po dwóch pasach z rzędu; gra się do wyjścia drugiego. Na jednej talii: 36 kart, po 11, haggis 3, figury jak zwykle.
 
-Inne tryby: 4 os - Tichu. Solo / koop: nie ma, sens gry to tempo przeciwnika.
+Inne tryby: 4 os - Tichu (inne kombinacje: tam strit 5+ w dowolnych kolorach, para, trójka, full, pary po kolei). Solo / koop: nie ma, sens gry to tempo przeciwnika.
 
 Podpowiedzi: figury rozdzielaj oszczędnie, często każda to jedno odzyskanie wyjścia; zanim wyjdziesz długą kombinacją, policz, czy dojdziesz z reszty; bomba oddaje karty, więc używaj jej po wyjście, nie po punkty.
 
-Skąd te liczby (sim/pom-wsp.js haggis3, model bez dzikich figur i zakładów): 3 os mocny wygrywa do 250: 45 kart 87%, jedna talia 89%, ok. 11-12 rozdań.
+Skąd te liczby (sim/pom-wsp.js haggis3, model bez dzikich figur i zakładów): 3 os mocny wygrywa do 250: 45 kart 87%, jedna talia 89%, ok. 11-12 rozdań. Fotorewanż (4 rozdania, potem te same z zamienionymi rękami) sprawdzony 2026-12-20 na Stoliku i wycofany: mocny wygrywa mecz z 8 rozdań tak samo często (76% z nim i bez), bo mecz i tak uśrednia karty. Same karty rozstrzygają ok. połowy wyniku rozdania (sim/losrozdania.mjs: to samo rozdanie grane dwa razy, zgodność wyników 0,47).

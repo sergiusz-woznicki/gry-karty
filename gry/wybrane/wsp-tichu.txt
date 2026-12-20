@@ -5,31 +5,53 @@ Wg https://en.wikipedia.org/wiki/Tichu
 W skrócie: wspinaczka w parach z czterema kartami specjalnymi (Smok, Feniks, Pies, Mahjong). Zakład, że wyjdziesz pierwszy (pierwszy pozbędziesz się wszystkich kart z ręki); para, która wyjdzie pierwsza i druga, bierze premię.
 
 
-Karty specjalne (na jokerach napisz)
+Talia
 
- * Mahjong (1): kto ma, wychodzi do pierwszej lewy. Zagrywając go, możesz zażyczyć rangę: kto może ją legalnie zagrać, musi, aż padnie.
- * Pies: tylko na wyjście; oddaje wyjście partnerowi.
- * Feniks: pojedynczo o pół wyższy od poprzedniej karty (nie bije Smoka; na wyjściu 1,5); w kombinacji dzika karta. -25 pkt.
- * Smok: najwyższa pojedyncza. 25 pkt, ale wziętą nim lewę oddajesz wybranemu przeciwnikowi.
+ * 52 karty, starszeństwo 2 3 4 5 6 7 8 9 10 W D K A. Kolor ma znaczenie tylko w pokerze (bomba).
+ * 4 karty specjalne (na jokerach napisz): Mahjong, Pies, Feniks, Smok.
+ * Partnerzy siedzą naprzeciw. Gra idzie w lewo.
 
-Przebieg
+Karty specjalne
 
- * Po 8 kart: wolno zgłosić Wielkie Tichu (+200/-200: pierwszy pozbędę się wszystkich kart w tym rozdaniu). Potem do 14.
- * Wymiana: każdy daje po 1 karcie każdemu z pozostałych trojga, jednocześnie.
- * Do swojej pierwszej zagranej karty wolno zgłosić Tichu (+100/-100), ten sam zakład. Wyjść = pozbyć się kart; „wychodzi” przy lewie = zagrywa pierwszy.
- * Bije się tym samym typem i liczbą kart, wyżej: pojedyncza, para, trójka, full, pary kolejne (2+), strit (5+). Bomby: czwórka, poker (5+ w kolorze) - w każdej chwili, także poza kolejką. Trzy pasy z rzędu kończą lewę; bierze ją ten, kto zagrał ostatni, i wychodzi.
+ * Mahjong (1): kto ma, wychodzi do pierwszej lewy. Liczy się jako 1: pojedynczo najniższa, może zacząć strit (1-2-3-4-5), w parze ani trójce nie. Zagrywając go (pojedynczo albo w stricie), możesz zażyczyć rangę (2-A): odtąd kto ma kartę tej rangi i może nią legalnie zagrać, musi, aż ktoś ją zagra.
+ * Pies: tylko na wyjście, sam. Nic nie bije i nikt go nie bije: wyjście przechodzi na partnera (gdy partner już wyszedł, na następnego za nim).
+ * Feniks: pojedynczo o pół wyżej od karty, którą bije (na wyjściu 1,5; nie bije Smoka). W kombinacji dzika karta: zastępuje dowolną zwykłą kartę, ale nie w bombie. -25 pkt.
+ * Smok: tylko pojedynczo, najwyższa karta; bije go tylko bomba. 25 pkt, ale lewę wziętą Smokiem oddajesz wybranemu przeciwnikowi.
+
+Kombinacje (przykłady)
+
+ * Pojedyncza: 7.
+ * Para: 7 7. Trójka: 7 7 7.
+ * Full: 7 7 7 4 4. Liczy się wysokość trójki.
+ * Pary po kolei: 7 7 8 8 (2 albo więcej par kolejnych rang).
+ * Strit: 5 albo więcej kolejnych rang w dowolnych kolorach: 3 4 5 6 7.
+ * Bomba: czwórka (7 7 7 7) albo poker (5 albo więcej kolejnych w jednym kolorze).
+
+Lewa
+
+ * Wychodzący zagrywa dowolną kombinację. Potem po kolei każdy bije albo pasuje. Bije się tym samym rodzajem i tą samą liczbą kart, tylko wyżej (strit i pary po kolei porównuje się najwyższą kartą).
+ * Pas nie wyklucza z lewy: przy następnym obiegu wolno zagrać. Lewa kończy się, gdy po ostatnim zagraniu wszyscy pozostali spasują; bierze ją ten, kto zagrał ostatni, i wychodzi do następnej. Kto wziął lewę ostatnią kartą (już wyszedł), wyjście przechodzi na następnego.
+ * Bomba bije każdą kombinację, a silniejsza bomba słabszą: poker bije czwórkę, dłuższy poker krótszy, równe porównuje się wysokością. Bombę wolno rzucić w każdej chwili, gdy coś leży na stole, także poza kolejką (na Stoliku tylko we własnej kolejce).
+
+Przebieg rozdania
+
+ * Rozdaj po 8: kto chce, zgłasza Wielkie Tichu (zakład, że wyjdzie pierwszy: +200/-200). Potem po 6 więcej, razem 14.
+ * Wymiana: każdy daje po 1 karcie każdemu z pozostałych trojga, zakryte, jednocześnie.
+ * Do swojej pierwszej zagranej karty wolno zgłosić Tichu: ten sam zakład za +100/-100. Uwaga na słowa: wyjść (z gry) = pozbyć się wszystkich kart; wychodzić do lewy = zagrywać w niej pierwszy.
+ * Gra trwa, aż zostanie jeden gracz z kartami (ostatni) albo para wyjdzie pierwsza i druga.
 
 Punkty
 
  * K i 10 po 10, 5 po 5, Smok 25, Feniks -25 (razem 100).
- * Ostatni oddaje: rękę przeciwnikom, wzięte lewy temu, kto wyszedł pierwszy.
+ * Ostatni oddaje: karty z ręki przeciwnikom, wzięte lewy temu, kto wyszedł pierwszy.
  * Para wyszła 1. i 2.: 200 i bez liczenia kart.
+ * Zakłady liczy się parze zgłaszającego, udany albo nie, niezależnie od reszty.
  * Do 1000. Bez dużych liczb: para wyszła 1. i 2.: 3; pierwszy i trzeci: 2; pierwszy i ostatni: 1; Tichu +/-1; do 15.
 
-3 os: dziadek leży odkryty, gra nim rozdający; liczy się każdemu osobno, liczba rozdań podzielna przez 3. 2 os: nie polecam, weź Haggis.
+3 os: dziadek leży odkryty, gra nim rozdający; liczy się każdemu osobno, liczba rozdań podzielna przez 3. 2 os: nie polecam, weź Haggis (inne kombinacje: zob. tam).
 
 Solo / koop: nie ma.
 
 Podpowiedzi: dawaj partnerowi dobrą kartę, przeciwnikom niskie śmieci (jednemu parzystą, drugiemu nieparzystą); Tichu zgłaszaj przy asach, Smoku i krótkiej liczbie wyjść; partnerowi, który zgłosił Tichu, nie przebijaj.
 
-Skąd te liczby (sim/pom-wsp.js tichu, model bez kart specjalnych i zakładów): mocna para wygrywa do 1000: 79% (12 rozdań), bez dużych liczb do 15: 81% (11 rozdań).
+Skąd te liczby (sim/pom-wsp.js tichu, model bez kart specjalnych i zakładów): mocna para wygrywa do 1000: 79% (12 rozdań), bez dużych liczb do 15: 81% (11 rozdań). Fotorewanż (4 rozdania, potem te same z kartami przeciwników) sprawdzony 2026-12-20 na Stoliku i wycofany: mocna para wygrywa mecz z 8 rozdań tak samo często (69% bez, 68% z nim), bo mecz i tak uśrednia karty. Same karty rozstrzygają ok. 1/3 wyniku rozdania (sim/losrozdania.mjs: to samo rozdanie grane dwa razy, zgodność wyników 0,30).
