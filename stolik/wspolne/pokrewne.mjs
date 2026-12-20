@@ -1,8 +1,8 @@
-// Pokrewne gry do Menu (pod przyciskami), dla build.mjs, spec/build.mjs i czwarty/build.mjs. Tylko gry, które są na Stoliku; linki względne od strony gry.
+// Pokrewne gry do Menu (pod znacznikami gry, nad przyciskami), dla build.mjs, spec/build.mjs i czwarty/build.mjs. Tylko gry, które są na Stoliku; linki względne od strony gry.
 //  * Podobne: z innych grup strony głównej, jak dawniej w spisie papierowym (zbior.py, podobne_auto): wspólne mechaniki bez tej, która wyznacza grupę (Jaccard),
 //    plus 0,3 za wspólny tryb i 0,2 za wspólną liczbę graczy; tylko przy choć jednej wspólnej mechanice, do 3, nie więcej niż 0,3 poniżej najlepszej.
 //  * Wersja tematyczna: linia „Wersja tematyczna [gra] (...): Nazwa, coop-klimat-....txt” w nagłówku zasad; w drugą stronę (w kolekcji) „Na podstawie”.
-import { readFileSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { KOLEKCJE } from '../spec/kolekcje.js'; import { dane, wpisGry } from './dane.mjs';
+import { readFileSync, readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { KOLEKCJE } from '../spec/kolekcje.js'; import { dane, wpisGry } from './dane.mjs';
 const norm = x => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const zakres = t => { const z = new Set(); for (const c of t.split(/,\s*/)) { const [a, b] = c.split('-').map(Number); for (let i = a; i <= (b || a); i++) z.add(i); } return z; };
 const GLOWNE = [], KOL = [];
@@ -35,4 +35,17 @@ export function pokrewne(id, kol = null) {
   const x = KOL.find(k => k.id === id && k.kol === kol); if (!x) return out; const f = x.plik.split('/').pop(), baza = GLOWNE.filter(g => tematyczne(g).some(t => t[0] === f));
   if (baza.length) out.push(['Na podstawie', baza.map(y => [y.nazwa, adres(x, y)])]); return out;
 }
-export const _dlaTestow = { GLOWNE, KOL, RDZEN };
+// Linki w zasadach: nazwa pliku zasad w tekście (xxx.txt) -> strona tej gry z otwartymi zasadami (#zasady). Dodatek = plik <plik gry>-coś.txt, który sam nie jest grą
+// (tt-polbrydz-ext.txt): wklejony pod zasadami swojej gry, link do niego #zasady:plik. Tekst .txt zostaje źródłem; powiązania czyta się z nazw plików.
+const GRY_DIR = new URL('../../gry/', import.meta.url), WSZYSTKIE = [...GLOWNE, ...KOL].filter(x => x.plik), nazwa = p => p.split('/').pop(), baza = p => nazwa(p).replace(/\.txt$/, '');
+const DODATKI = new Map(); for (const d of ['wybrane', 'spec-coop-klimat']) for (const f of readdirSync(new URL(d + '/', GRY_DIR))) { if (!f.endsWith('.txt') || WSZYSTKIE.some(x => nazwa(x.plik) === f)) continue; const w = WSZYSTKIE.filter(x => f.startsWith(baza(x.plik) + '-')).sort((a, b) => b.plik.length - a.plik.length)[0]; if (w) DODATKI.set(f, { plik: `${d}/${f}`, gra: w }); }
+/** { linki: { 'plik.txt': href }, dodatki: [[plik, tekst]] } dla zasad gry id (kol: id kolekcji albo brak) */
+export function zasadyGry(id, kol = null) {
+  const x = kol ? KOL.find(k => k.id === id && k.kol === kol) : GLOWNE.find(g => g.id === id), out = { linki: {}, dodatki: [] }; if (!x || !x.plik) return out;
+  for (const [f, d] of DODATKI) if (d.gra === x) out.dodatki.push([f, readFileSync(new URL(d.plik, GRY_DIR), 'utf8')]);
+  const teksty = [readFileSync(new URL(x.plik, GRY_DIR), 'utf8'), ...out.dodatki.map(d => d[1])];
+  for (const f of new Set(teksty.flatMap(t => t.match(/[\w-]+\.txt/g) || []))) { if (f === nazwa(x.plik)) continue; const y = WSZYSTKIE.find(g => nazwa(g.plik) === f), d = DODATKI.get(f);
+    if (y) out.linki[f] = adres(x, y) + '#zasady'; else if (d) out.linki[f] = d.gra === x ? '#zasady:' + f : adres(x, d.gra) + '#zasady:' + f; }
+  return out;
+}
+export const _dlaTestow = { GLOWNE, KOL, RDZEN, DODATKI };

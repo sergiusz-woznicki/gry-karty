@@ -1,6 +1,6 @@
 import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
 import { PLIKI_WATKOW, watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak, ustawFigury } from './napisy.js';
-import { $, bezInternetu, dopasuj, dwaKolory, esc, figury, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stanOkien, stempel, ustawPref, znaczniki, pokrewne, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
+import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stanOkien, stempel, ustawPref, znaczniki, pokrewne, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
 ustawFigury(figury()); // preferencja Figury (W D K A albo J Q K A)
 
 const licyt = watek('licytacja'), gra = watek('gra'), tlo = watek('gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
@@ -315,9 +315,9 @@ const okna = {
   // Menu = strona główna gry: tu się wchodzi ze spisu, tu wracają podstrony (zapis, historia, kopia); wybór nowej gry tutaj
   menu(x) { // x === true: bez wpisu w historii (wejście, powrót z podstrony)
     zMenu = true; const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)], n = T.rozdania.length, trwa = (n || T.odzywki.length) && !zapis().koniec;
-    okno('menu', `<h2>Brydż</h2>${znaczniki()}${trwa ? `<div class="rzad lewo">${prz('zamknij', 'Wznów aktualną grę', 1)}</div>` : ''}<h3>Nowa gra</h3>${trwa && n ? `<p>Trwa ${RODZAJE[T.gra.rodzaj].toLowerCase()} (${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')}). Nowa gra kończy ją w tym miejscu; rozegrane rozdania zostają w historii.</p>` : ''}
+    okno('menu', `<h2>Brydż</h2>${znaczniki()}${pokrewne()}${trwa ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}<h3>Nowa gra</h3>${trwa && n ? `<p>Trwa ${RODZAJE[T.gra.rodzaj].toLowerCase()} (${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')}). Nowa gra kończy ją w tym miejscu; rozegrane rozdania zostają w historii.</p>` : ''}
 <div class="wybor"><button data-a="graj" data-r="rober"><b>Rober</b><br>do dwóch partii, zwykle 4-8 rozdań</button><button data-a="graj" data-r="chicago"><b>Chicago</b><br>zawsze 4 rozdania, założenia z góry</button><button data-a="graj" data-r="porownawczy"><b>Porównawczy</b><br>${ROZDAN} rozdań; te same karty grają ${STOLOW} stoły samych botów, liczy się różnica (IMP)</button><button data-a="graj" data-r="pojedyncze"><b>Rozdania pojedyncze</b><br>bez końca, każde liczone osobno (zapis turniejowy)</button></div>
-<div class="rzad lewo">${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>${pokrewne()}
+<div class="rzad lewo">${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>
 ${prefHTML()}<label>System licytacji (wszyscy przy stole): <select id="system">${SYSTEMY_LISTA.map(([v, t]) => `<option value="${v}" ${v === T.ust.system ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <p>Ty grasz na S, partner na N. Gdy rozgrywacie wy, prowadzisz obie ręce. A as, K król, D dama, W walet, BA bez atu, PH punkty honorowe.</p>
 <p><small>Na tym urządzeniu: ${m[0] === null ? 'jeszcze bez pomiaru' : `odzywka ${m[0]} ms${m[1] === null ? '' : `, zagranie ${m[1]} ms, losowań ${m[2]}`}`}. Wersja ${window.WERSJA}.</small></p>`, { wpis: x === true ? 0 : 1 });
@@ -375,7 +375,7 @@ async function kopiuj(t) { try { await navigator.clipboard.writeText(t); return 
 let pomocTekst = null; const pytanie = () => ($('pytanie') ? $('pytanie').value.trim() : '') || '(dopisze w rozmowie)';
 const zBazy = f => d => B.wez(d.id).then(r => r && f(r, d));
 const A = {
-  ...okna, analiza: () => okna.analiza(), 'analiza-z': d => okna.analiza(d.id), wiecej() { T.ileGrup = (T.ileGrup || 12) + 20; okna.historia(); }, zamknij() { if (zMenu && $('okno').dataset.co !== 'menu') return okna.menu(true); zMenu = false; zamknijOkno(); rysuj(); },
+  ...okna, analiza: () => okna.analiza(), 'analiza-z': d => okna.analiza(d.id), wiecej() { T.ileGrup = (T.ileGrup || 12) + 20; okna.historia(); }, zamknij() { if (zMenu && $('okno').dataset.co !== 'menu') return okna.menu(true); if (doSpisu()) return; zMenu = false; zamknijOkno(); rysuj(); }, wznow() { zMenu = false; zamknijOkno(); rysuj(); },
   motyw() { zmienMotyw(); rysuj(); },
   'pomoc-claude'() { if (!pomocTekst) return; const u = U.link(pomocTekst.claude + pytanie(), repa()); window.open(u, '_blank', 'noopener'); },
   'pomoc-gemini'() { if (!pomocTekst) return; const t = pomocTekst.gemini + pytanie(), k = navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject(); window.open('https://gemini.google.com/app', '_blank', 'noopener'); k.then(() => { $('kopia').textContent = 'Skopiowane: wklej w Gemini (Ctrl+V).'; }, () => kopiuj(t).then(ok => { $('kopia').textContent = ok ? 'Skopiowane: wklej w Gemini (Ctrl+V).' : 'Nie udało się skopiować.'; })); },
@@ -418,6 +418,6 @@ document.addEventListener('change', async e => {
 let zMenu = false; poWstecz((co, doMenu) => { if (doMenu) okna.menu(true); else { zMenu = false; rysuj(); } }); let poziom = null; // wstecz z podstrony Menu: z powrotem do Menu
 wczytaj(); sam = T.samOd !== null && !T.rec;
 window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !synchroTrwa }; // do testów
-dalej(); okna.menu(true); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000);
+dalej(); wejscie(); okna.menu(true); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000);
 
 bezInternetu(location.pathname.includes('/czwarty/') ? 'czwarty' : 'brydz', PLIKI_WATKOW);

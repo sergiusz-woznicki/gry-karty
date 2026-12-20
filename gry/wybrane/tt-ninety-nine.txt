@@ -20,12 +20,19 @@ Punkty
 
 Premie (opcjonalnie)
 
- * Po odłożeniu jeden gracz może zagrać z odkrytą zapowiedzią (+30) albo z odkrytą zapowiedzią i ręką (+60); w razie pudła premię dostaje każdy przeciwnik. Odkryta ręka bije odkrytą zapowiedź, każdy odzywa się raz.
+ * Po odłożeniu każdy po kolei (od lewego rozdającego) raz: pas, odkryta zapowiedź albo odkryta ręka. Premię gra najwyżej jeden: odkryta ręka przebija odkrytą zapowiedź.
+ * Odkryta zapowiedź: trzy odłożone karty odkryte przed pierwszym wyjściem. Trafiona +30; pudło: +30 dostaje każdy przeciwnik.
+ * Odkryta ręka: jak wyżej, a do tego cała ręka odkryta na stole przed pierwszym wyjściem. +60 albo każdy przeciwnik +60.
+
+
+Punktacja łagodna (opcjonalnie)
+
+ * O jedną lewę obok zapowiedzi (w górę albo w dół): połowa premii, jaką dostałbyś za trafienie (sam 15, z jednym trafionym 10, z dwoma 5). Atu następnego rozdania liczy tylko trafienia dokładne. Premie za odkrycie bez zmian: tylko dokładne trafienie.
 
 
 2 os
 
- * Z dziadkiem: 36 kart, trzy ręce po 12. Wierzch dziadka = atu (9: BA), następne 3 to jego zapowiedź, zakryte. Po waszych zapowiedziach dziadek odkryty. Prowadzi go ten, kto wychodzi; gra się jako trzecia karta. Dziadek wziął: ten, kto z niego grał, wychodzi z dziadka. Punkty jak wyżej (dziadek udany, gdy wziął mniej niż zapowiedział).
+ * Z dziadkiem (w Stoliku nie ma: u Parletta niedopowiedziane, co daje wynik dziadka, a gra na 3 osoby z botami jest pełniejsza): 36 kart, trzy ręce po 12. Wierzch dziadka = atu (9: BA), następne 3 to jego zapowiedź, zakryte. Po waszych zapowiedziach dziadek odkryty. Prowadzi go ten, kto wychodzi; gra się jako trzecia karta. Dziadek wziął: ten, kto z niego grał, wychodzi z dziadka. Punkty jak wyżej (dziadek udany, gdy wziął mniej niż zapowiedział).
  * Bez dziadka: joker + 32 karty (7-A), po 16, odkryta wyznacza atu (9 lub joker: BA). Zapowiedź 0, 1, 2, 3 może znaczyć też 10, 11, 12, 13. 1 pkt za lewę, premia 10 za trafienie, 20 za drugie z rzędu, 30 za trzecie... Do 99.
 
 4 os
@@ -54,4 +61,6 @@ Podpowiedzi (częściowo za Parlettem)
  * Trefle i kiery rzadziej idą na zapowiedź, więc krążą pełne: ich A i K biorą. Asy karo często są przebijane.
  * Środkową kartę, z którą nie wiadomo co, zagraj jak najwcześniej.
 
+Punktacja łagodna (sim/lagodna.mjs, boty Stolika, 3 os, 600 partii na wariant): mocny przeciw dwóm słabym wygrywa 72% (dokładna), 73% (±1), 77% (tylko +1). Łagodna nie odbiera przewagi umiejętności (ok. 30% zapowiedzi kończy się o jedną obok). Wariant „tylko +1” zaniża zapowiedzi (średnio 3,17 zamiast 3,36: opłaca się mierzyć nisko), więc w Stoliku jest ±1.
+Premie (sim/premie99.mjs): boty Stolika przeceniają się (odkryta ręka w 61% rozdań, udana 17%), więc o premie gra tylko gracz.
 Skąd te liczby (sim/reszta.js; mocny / słaby): solo, seria 9 rozdań 89 / 48% (trafienia gracza 69 / 42%, automy ok. 30%). Koop 3 os: mediana trafień 13 / 12. Koop 2 os: 11 / 7.

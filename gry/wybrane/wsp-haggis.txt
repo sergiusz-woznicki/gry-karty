@@ -2,13 +2,13 @@ Haggis (Sean Ross)
 2 os na jednej talii (3 os z dodatkowymi kartami), 30-40 min. Wspinaczkowa: pozbywasz się kart kombinacjami.
 Wg https://rulespal.com/haggis/rulebook
 
-W skrócie: wspinaczka we dwoje: grupy, ciągi, schody i bomby. Figury są jawne i działają jak dzikie karty. Zakład o pierwsze wyjście.
+W skrócie: wspinaczka we dwoje: grupy, ciągi, schody i bomby. Figury są jawne i działają jak dzikie karty. Zakład, że pierwszy pozbędziesz się kart.
 
 
 2 os
 
  * Talia: 2-10 w czterech kolorach (36). Każdy dodatkowo W, D, K odkryte przed sobą (należą do ręki, razem 17). 8 kart zakrytych na bok: haggis. Po 14 na rękę.
- * Zakład: przed swoją pierwszą zagraną kartą wolno założyć, że wyjdziesz pierwszy: 5, 15 albo 30.
+ * Zakład: przed swoją pierwszą zagraną kartą wolno założyć, że w tym rozdaniu pierwszy pozbędziesz się wszystkich kart z ręki: 5, 15 albo 30. Rozstrzyga się na końcu rozdania. (To nie jest wyjście do lewy: zakład i od razu wyjście kartą to zwykła sprawa.)
  * Wychodzisz kombinacją; przeciwnik bije taką samą (typ i liczba kart), tylko wyższą, albo bombą, albo pasuje. Pas kończy lewę; zwycięzca bierze karty i wychodzi.
 
 Kombinacje

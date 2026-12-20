@@ -51,7 +51,7 @@ function wymien(s) { s.dal = s.wym.map(t => t.slice()); s.dost = [[], [], [], []
 const silaReki = t => t.filter(k => k === SMOK || nat(k) && R(k) === 14).length + (t.includes(FEN) ? .8 : 0) + Object.values(t.filter(nat).reduce((a, k) => { a[R(k)] = (a[R(k)] || 0) + 1; return a; }, {})).filter(x => x === 4).length * 1.5;
 const wartosc = (s, m) => (m.t === 'b' ? 40 + m.n : m.t === 'pies' ? 6 : m.hi >= 20 ? 30 : m.k.includes(FEN) ? m.hi + 7 : m.hi) - (s.top ? 0 : m.n * 1.3);
 const G = {
-  id: 'tichu', nazwa: 'Tichu', krotko: 'Wspinaczka w parach: Smok, Feniks, Pies, Mahjong; zakład, że wyjdziesz pierwszy', plik: 'wybrane/wsp-tichu.txt',
+  id: 'tichu', nazwa: 'Tichu', krotko: 'Wspinaczka w parach: Smok, Feniks, Pies, Mahjong; zakład, że pierwszy pozbędziesz się kart', plik: 'wybrane/wsp-tichu.txt',
   wersja: 'we czworo, partner naprzeciw (boty). Wymiana: wybierasz kartę dla Lewego, Partnera i Prawego. Tichu zgłaszasz w swojej kolejce, zanim zagrasz pierwszą kartę. Bomby tylko we własnej kolejce. Liczenie bez dużych liczb (do 15) albo klasyczne (do 1000). Bez wersji na 3 osoby.',
   opcje: [{ id: 'liczenie', nazwa: 'Liczenie', lista: [['proste', 'bez dużych liczb, do 15'], ['pelne', 'klasycznie, do 1000']] }],
   mecz: (o, l) => ({ n: 4, start: Math.floor(l() * 4) }), nazwy: () => NAZ,
@@ -132,11 +132,12 @@ const G = {
   potwierdz(s, r) { return typeof r === 'number' ? `Daj ${kim[s.wym[s.tura].length]}: ${nazwa(r)}` : `Zagraj: ${opis(r)}`; },
   wyjasnij(s, ja) {
     const o = ['Zagrywasz kombinację; następni biją taką samą (rodzaj i liczba kart), tylko wyższą, albo bombą, albo pasują. Gdy wszyscy po kolei spasują, lewę bierze ostatni zagrywający i wychodzi.',
+      'Tichu (przed twoją pierwszą zagraną kartą) i Wielkie Tichu (po 8 kartach): zakład, że w tym rozdaniu pierwszy pozbędziesz się wszystkich kart. Rozstrzyga się dopiero na końcu rozdania; „wychodzi” przy lewie znaczy co innego: zagrywa pierwszy.',
       'Kombinacje: pojedyncza, para, trójka, full (trójka + para), pary po kolei (np. 7 7 8 8), strit (5+ kolejnych, kolory dowolne). Bomby: czwórka, poker (5+ kolejnych w jednym kolorze); bomba bije wszystko oprócz silniejszej bomby.',
       'Mahjong (1): kto go ma, wychodzi do pierwszej lewy. Kto go zagra (pojedynczo albo w stricie), może zażyczyć rangę: każdy, kto może ją legalnie zagrać, musi to zrobić, aż padnie.',
       'Pies: tylko na wyjście; wyjście przechodzi na partnera. Feniks: pojedynczo o pół wyżej niż poprzednia karta (nie bije Smoka), w kombinacji zastępuje dowolną kartę; −25 pkt. Smok: najwyższa pojedyncza, 25 pkt, ale wziętą nim lewę oddajesz przeciwnikowi.',
-      s.liczenie === 'proste' ? 'Liczenie: wasza para wychodzi 1. i 2.: 3 pkt; 1. i 3.: 2; 1. i ostatni: 1. Tichu ±1, Wielkie Tichu ±2 (udane, gdy zgłaszający wyjdzie pierwszy). Do 15.' : 'Liczenie: K i 10 po 10, 5 po 5, Smok 25, Feniks −25. Ostatni oddaje rękę przeciwnikom, a wzięte lewy pierwszemu. Para wychodzi 1. i 2.: 200 bez liczenia kart. Tichu ±100, Wielkie Tichu ±200. Do 1000.'];
-    if (s.faza === 'wielkie') o.unshift('Wielkie Tichu: zakład po obejrzeniu 8 kart, że wyjdziesz pierwszy.');
+      s.liczenie === 'proste' ? 'Liczenie: wasza para wychodzi 1. i 2.: 3 pkt; 1. i 3.: 2; 1. i ostatni: 1. Tichu ±1, Wielkie Tichu ±2 (udane, gdy zgłaszający pierwszy pozbędzie się wszystkich kart). Do 15.' : 'Liczenie: K i 10 po 10, 5 po 5, Smok 25, Feniks −25. Ostatni oddaje rękę przeciwnikom, a wzięte lewy pierwszemu. Para wychodzi 1. i 2.: 200 bez liczenia kart. Tichu ±100, Wielkie Tichu ±200. Do 1000.'];
+    if (s.faza === 'wielkie') o.unshift('Wielkie Tichu: zakład po obejrzeniu 8 kart, że w tym rozdaniu pierwszy pozbędziesz się wszystkich kart.');
     if (s.faza === 'wymiana') o.unshift('Wymiana: dajesz po karcie każdemu: Lewemu, Partnerowi, Prawemu (zwykle partnerowi dobrą, przeciwnikom słabe).');
     if (s.zyczenie) o.unshift(`Teraz życzenie: ${ranga(s.zyczenie)}. Kto ma tę rangę i może nią zagrać zgodnie z zasadami, musi (Feniks się nie liczy).`);
     return o;

@@ -2,7 +2,7 @@ Tichu
 4 os w parach, talia 52 + 4 jokery, 60 min. Wspinaczkowa, pary, zakłady.
 Wg https://en.wikipedia.org/wiki/Tichu
 
-W skrócie: wspinaczka w parach z czterema kartami specjalnymi (Smok, Feniks, Pies, Mahjong). Zakład, że wyjdziesz pierwszy; para, która wyjdzie pierwsza i druga, bierze premię.
+W skrócie: wspinaczka w parach z czterema kartami specjalnymi (Smok, Feniks, Pies, Mahjong). Zakład, że wyjdziesz pierwszy (pierwszy pozbędziesz się wszystkich kart z ręki); para, która wyjdzie pierwsza i druga, bierze premię.
 
 
 Karty specjalne (na jokerach napisz)
@@ -14,9 +14,9 @@ Karty specjalne (na jokerach napisz)
 
 Przebieg
 
- * Po 8 kart: wolno zgłosić Wielkie Tichu (+200/-200: wyjdę pierwszy). Potem do 14.
+ * Po 8 kart: wolno zgłosić Wielkie Tichu (+200/-200: pierwszy pozbędę się wszystkich kart w tym rozdaniu). Potem do 14.
  * Wymiana: każdy daje po 1 karcie każdemu z pozostałych trojga, jednocześnie.
- * Do swojej pierwszej zagranej karty wolno zgłosić Tichu (+100/-100).
+ * Do swojej pierwszej zagranej karty wolno zgłosić Tichu (+100/-100), ten sam zakład. Wyjść = pozbyć się kart; „wychodzi” przy lewie = zagrywa pierwszy.
  * Bije się tym samym typem i liczbą kart, wyżej: pojedyncza, para, trójka, full, pary kolejne (2+), strit (5+). Bomby: czwórka, poker (5+ w kolorze) - w każdej chwili, także poza kolejką. Trzy pasy z rzędu kończą lewę; bierze ją ten, kto zagrał ostatni, i wychodzi.
 
 Punkty

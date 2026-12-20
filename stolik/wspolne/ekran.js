@@ -29,7 +29,12 @@ export function okno(co, h, d = {}) { const { wpis = 1, ...ds } = d, o = $('okno
   if (typeof history === 'undefined') return; if (co === 'menu' && nadMenu) zdejmijPodstrone(); if (zMenu && !nadMenu) { nadMenu = true; pchnij(); } else if (wpis && !wpisy) pchnij(); }
 // Esc działa jak wstecz: zamyka otwarte okno (tym samym przyciskiem Zamknij, więc strona odświeża się jak po kliknięciu)
 if (typeof document !== 'undefined') document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('okno') || $('okno').hidden) return; const z = $('okno').querySelector('[data-a=zamknij]'); if (z) { e.preventDefault(); z.click(); } });
-export function zamknijOkno() { const o = $('okno'); stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; nadMenu = false; if (wpisy) { cofam++; const n = wpisy; wpisy = 0; history.go(-n); } }
+export function zamknijOkno() { const o = $('okno'); naWejsciu = false; stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; nadMenu = false; if (wpisy) { cofam++; const n = wpisy; wpisy = 0; history.go(-n); } }
+// stos stron: spis -> Menu na wejściu -> podstrona. × zdejmuje szczyt: z podstrony do Menu, z Menu na wejściu do spisu (nie do stołu); Menu otwarte przy stole zamyka się do stołu
+let naWejsciu = false; export const wejscie = () => { naWejsciu = true; };
+/** × / Zamknij / Esc na Menu: true = Menu z wejścia, strona wraca do spisu (wstecz, gdy przyszło się ze spisu; inaczej przejście bez nowego wpisu) */
+export function doSpisu() { const o = $('okno'); if (!naWejsciu || o.hidden || o.dataset.co !== 'menu') return false; const u = new URL(spis(), location.href).href.split(/[?#]/)[0], r = (document.referrer || '').split(/[?#]/)[0];
+  if (r && (r === u || r === u + 'index.html') && history.length > 1) history.back(); else location.replace(u); return true; }
 /** zamknięcie podstrony Menu przyciskiem: zdejmuje jej wpis z historii; potem pokaż Menu z { wpis: 0 } */
 export function zdejmijPodstrone() { if (!nadMenu) return; nadMenu = false; if (wpisy) { wpisy--; cofam++; history.back(); } }
 if (typeof window !== 'undefined' && typeof document !== 'undefined') addEventListener('popstate', () => {
