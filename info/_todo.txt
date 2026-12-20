@@ -1,6 +1,10 @@
 DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
  [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści
 
+LOS I MIARY (2026-12-21)
+- Los dalej: Skat (los 3; np. wyrównanie wg waletów/siły ręki przy licytacji, porównawczy), Schnapsen/66 (los 2; talon), Skat oficerski (3), Spades (wymiana z partnerem, wątpliwa po Tichu). Najpierw zmierzyć (sim/mocni.mjs, losrozdania.mjs, miarareki.mjs), potem zasady.
+- Przegląd miar w _spis na koniec, po poprawkach: brydż ma strategię 5 = sufit, równo z płytszymi grami (skala przycięta, rozważyć rozciągnięcie albo opis); los brydża brany z robra, nie z porównawczego (wziąć lepszy wariant). Ogólnie: każda gra wg najlepszego wariantu, ta sama metoda dla wszystkich.
+
 MUMINKI W STOLIKU
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
