@@ -8,7 +8,9 @@ W skrócie: pozbądź się kart pierwszy. Bijesz tą samą kombinacją (pojedync
 Zasady
 
  * Starszeństwo: 2 najwyższa, potem A K ... 3. Kolory przy remisie: pik > kier > trefl > karo.
- * Po 13. Zaczyna ten, kto ma 3♦, i musi ją zagrać (sama albo w kombinacji).
+ * Po 13.
+ * Podawanie (zalecane, mniej losu): każdy wybiera 3 karty i podaje je zakryte lewemu (we dwoje: przeciwnikowi). Otrzymane bierzesz dopiero, gdy sam podałeś.
+ * Zaczyna ten, kto ma 3♦, i musi ją zagrać (sama albo w kombinacji).
  * Kombinacje: pojedyncza, para, trójka, piątka. Piątki rosnąco: strit, kolor, full, czwórka + karta, poker. Strit liczy 2 nisko, więc najwyższy to A K D W 10.
  * Bijesz kombinacją tego samego rodzaju, z tą samą liczbą kart, wyższą (piątkę bije tylko wyższa piątka). Albo pas; pas nie zamyka drogi, w tej samej lewie wolno potem znów bić. Gdy wszyscy pozostali spasują: wychodzi ten, kto zagrał ostatni, dowolną kombinacją.
  * Pierwszy bez kart wygrywa. Reszta: karne punkty za karty na ręce, po 1 za kartę; po 2, gdy zostało 10-12 kart; po 3, gdy wszystkie 13.
@@ -22,3 +24,9 @@ Warianty
 Inne tryby: solo, koop - nie ma.
 
 Podpowiedzi: każde "odzyskanie wyjścia" planuj (dwójki i asy); piątki wygrywa się wyjściem, nie biciem; liczba kart przeciwnika w końcówce decyduje, czym wychodzić (zostaje mu jedna - wychodź parami).
+
+
+Skąd te liczby (boty Stolika, mocny przeciw słabym, mecz 4 rozdań)
+
+ * Podawanie (sim/mocni.mjs, SOLO=1, 400-800 meczów): mocny wygrywa mecz 4 os 52% -> 67% (1 karta: 60%), 3 os 82% -> 85%, 2 os 92% -> 95%; przewaga na rozdanie 4 os 0,31 -> 0,54 odchylenia. Same karty rozstrzygają mniej (sim/losrozdania.mjs, zgodność powtórek tego samego rozdania): 0,45 bez, 0,30 z 1 kartą, 0,20 z 3.
+ * Wyrównanie wg dwójek (karny za każdą dwójkę na starcie, sim/bigtwo-dwojki.mjs) odrzucone: dwójka warta ok. 1,4 karnego, ale wyrównanie prawie nie zmniejsza rozrzutu (5,8 -> 5,6), a mocny nie wygrywa częściej (53% -> 51-53%). Dwójki tłumaczą 10% wyniku rozdania, wszystkie proste cechy ręki razem 21% (sim/miarareki.mjs).

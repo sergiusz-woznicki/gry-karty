@@ -20,6 +20,7 @@ Rozdania 1-7: bez atu, za karę (minus)
  6. Bez siódmej i ostatniej: 75 za siódmą lewę i 75 za ostatnią.
  7. Rozbójnik: wszystkie kary z 1-6 naraz.
  * W 2, 5 i 7 nie wolno wychodzić w kiera, chyba że masz same kiery.
+ * Podawanie (zalecane, mniej losu): przed każdym z tych rozdań każdy wybiera 3 karty i podaje je zakryte: w 1. lewemu, w 2. prawemu, w 3. naprzeciw, w 4. bez podawania, i od nowa. 3 os: lewemu, prawemu, bez. 2 os: przeciwnikowi, co drugie rozdanie bez. Bierzesz otrzymane karty dopiero, gdy sam podałeś.
 
 Rozdania 8-11: z atu (plus)
 
@@ -57,4 +58,5 @@ Skąd te liczby (sim/lewowe.js; mocny liczy Monte Carlo, średni gra regułami z
 
  * Mocny ze średnimi wygrywa partię: 4 os 53-55% (los 25%), 3 os 81% (33%), 2 os 84% (50%). Bez oczek: 46-48%, 75%, 83%.
  * Przewaga mocnego na tym samym miejscu to 0,6-1,1 typowego rozrzutu wyniku partii: karty mieszają, ale decyduje gracz.
+ * Podawanie (sim/kierki-pas.mjs, boty Stolika, mocny przeciw słabym, 400-800 partii): wygrane mocnego 4 os 52% -> 66%, 3 os 67% -> 78%, 2 os 80% -> 88%; przewaga na rozdanie 0,22 -> 0,36 odchylenia (4 os). Złą rękę da się poprawić, a dobrze dobrane karty do podania to umiejętność.
  * Krótsze wersje (sam rozbójnik i atu, albo cztery rozbójniki) wypadają gorzej: 41-46% przy 4 os. Lepiej grać całość.

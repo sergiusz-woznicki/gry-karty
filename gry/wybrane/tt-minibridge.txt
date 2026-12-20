@@ -27,6 +27,11 @@ Bez liczenia
 
  * Punktacja półbrydża: rozgrywający deklaruje K = 7-13; dokładnie 2 x K, nadróbki K i po 2 dla obrońców, wpadka 4 za lewę. Znika tabela, zostaje wycena.
 
+Wyrównanie PH (mniej losu, w parach)
+
+ * Po rozdaniu słabsza para (obrońcy) dopisuje sobie za każdy PH brakujący do 20: 40 punktów (punktacja półbrydża: 3). Niezależnie od tego, jak poszło. 17 PH: + 120 (półbrydż + 9).
+ * Skutek: liczy się, co zrobiliście ze swoją kartą. Słabe karty to nie stracone rozdanie: obrona ma o co walczyć.
+
 
 Warianty
 
@@ -51,3 +56,5 @@ Skąd te liczby (sim/reszta.js)
 
  * Mocny średnio 283 pkt na rozdanie, mediana ośmiu 2280 (co czwarta seria ponad 2600); zachłanny 187 i 1490. Szlemów w symulacji nie było. Koop 2 os (dziadka prowadzi drugi gracz, nie widzi ręki rozgrywającego): mocni 257 pkt na rozdanie, mediana 2050; zachłanni 164 i 1310. 2-3 os kompetytywnie niesprawdzone.
  * Warianty solo (sim/reszta.js, MB_SC=pb, MB_LOW=7): różnica mocny - zachłanny w odchyleniach na rozdanie: zwykła punktacja 0,69, punktacja półbrydża 0,99, krótko na 32 kartach 0,57.
+ * Wyrównanie PH (sim/minibridge-wyr.mjs, 4 os, 2400-7200 rozdań, boty Stolika): przy równych graczach rozgrywający średnio + 123 (21:19 PH) do + 439 (30:10), mniej więcej 70 + 15 na każdy PH różnicy; 40 za PH brakujący do 20 to 20 za PH różnicy, przy równych słabsza ręka (o 4+ PH) wygrywa rozdanie w 45% (bez wyrównania 10%). Mocny przeciw słabemu: wygrane w 8 rozdaniach 78% -> 90%; mocny ze słabszą ręką (o 4+ PH) lepszy w rozdaniu 29% -> 67%.
+ * Półbrydż: rozgrywający netto ok. + 12 niezależnie od różnicy PH (wybiera tylko częściówkę, dograną albo szlem). 3 za brakujący PH: przy równych 49%; wygrane mocnego 74% -> 79%, w rozdaniu 32% -> 65%. Stałe 12 dla obrońców dawało 88%, ale w rozdaniu tylko 36%; 2 za brakujący PH 84% i 45%.

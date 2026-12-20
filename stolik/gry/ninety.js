@@ -17,8 +17,8 @@ const G = {
   },
   wynik(s) { const z = s.odl.map(zapowiedz), tr = z.map((x, p) => x === s.lewy[p]), n = tr.filter(Boolean).length, bl = z.map((x, p) => !tr[p] && (s.lag === 1 ? Math.abs(x - s.lewy[p]) === 1 : s.lag === 2 && s.lewy[p] === x + 1)); // blisko: połowa premii, jaką dostałby, gdyby trafił
     const punkty = s.lewy.map((l, p) => l + (tr[p] ? 10 * (4 - n) : bl[p] ? 5 * (3 - n) : 0)), P = s.prem, v = P ? (P.typ === 'reka' ? 60 : 30) : 0, N = ['Ty', 'Lewy', 'Prawy']; // premia: udana dla grającego, nieudana dla każdego przeciwnika
-    if (P) for (let p = 0; p < 3; p++) if (tr[P.p] ? p === P.p : p !== P.p) punkty[p] += v;
-    return { punkty, trafilo: n, opis: `<strong>${tr[0] ? 'Trafione' : bl[0] ? 'Blisko: połowa premii' : 'Pudło'}</strong>: zapowiedź ${z[0]}, ${lewT(s.lewy[0])}<br>${N.map((x, p) => `${x} ${s.lewy[p]}/${z[p]}${tr[p] ? ' ✓' : bl[p] ? ' ½' : ''}`).join(', ')}${P ? `<br>${P.typ === 'reka' ? 'Odkryta ręka' : 'Odkryta zapowiedź'} (${N[P.p]}): ${tr[P.p] ? `udana, +${v}` : `nieudana, każdy przeciwnik +${v}`}` : ''}` }; },
+    if (P) for (let p = 0; p < 3; p++) if (tr[P.p] || bl[P.p] ? p === P.p : p !== P.p) punkty[p] += tr[P.p] ? v : bl[P.p] ? v / 2 : v; // łagodna: o jedną obok połowa premii dla grającego, przeciwnicy nic
+    return { punkty, trafilo: n, opis: `<strong>${tr[0] ? 'Trafione' : bl[0] ? 'Blisko: połowa premii' : 'Pudło'}</strong>: zapowiedź ${z[0]}, ${lewT(s.lewy[0])}<br>${N.map((x, p) => `${x} ${s.lewy[p]}/${z[p]}${tr[p] ? ' ✓' : bl[p] ? ' ½' : ''}`).join(', ')}${P ? `<br>${P.typ === 'reka' ? 'Odkryta ręka' : 'Odkryta zapowiedź'} (${N[P.p]}): ${tr[P.p] ? `udana, +${v}` : bl[P.p] ? `o jedną obok, +${v / 2}` : `nieudana, każdy przeciwnik +${v}`}` : ''}` }; },
   zamknij(m, s, w) { m.trafilo = w.trafilo; },
   koniecMeczu(m) { if (m.nr < 9) return null; const naj = Math.max(...m.punkty), ja = m.punkty[0] === naj, remis = ja && m.punkty.filter(x => x === naj).length > 1; return { wygrana: remis ? null : ja, tekst: `${remis ? 'Remis' : ja ? 'Wygrałeś' : 'Przegrałeś'} ${m.punkty.join(' : ')}` }; },
   losuj: (s, kto, los) => losujRece(G, s, kto, los, { widoczne: s.prem && s.prem.typ === 'reka' ? [s.prem.p] : [], dodatkowe: [0, 1, 2].filter(p => p !== kto && s.odl[p].length && !(s.prem && s.prem.p === p)).map(p => ({ karty: s.odl[p], daj: (d, t) => { d.odl[p] = t; } })) }),
@@ -33,6 +33,6 @@ const G = {
     return { info: [`atu <b>${kolor(s.atu)}</b>`, ...(z ? [] : [`lewa ${Math.min(9, s.lewy.reduce((a, b) => a + b, 0) + 1)} z 9`])], gracze: { 0: g(0), 1: g(1), 2: g(2), [ja]: { info: z ? '' : `${lewT(s.lewy[ja])}, zapowiedź <b>${zapowiedz(s.odl[ja])}</b>${odk(ja) ? ` · ${P.typ === 'reka' ? 'odkryta ręka' : 'odkryta zapowiedź'}` : ''}` } },
       srodek: z ? `<div class="wynik">Odłóż trzy karty: ich kolory to liczba lew z 9.<br>${kolor(1)} 0 &nbsp; ${kolor(3)} 1 &nbsp; ${kolor(2)} 2 &nbsp; ${kolor(0)} 3<br>Teraz: <b>${zapowiedz(s.odl[ja])}</b> ${s.odl[ja].length ? `(${karty(s.odl[ja])})` : ''}</div>` : s.faza === 'premia' ? `<div class="wynik">Twoja zapowiedź: <b>${zapowiedz(s.odl[ja])}</b>. Premia (każdy raz, jeden gracz): odkryta zapowiedź +30, odkryta zapowiedź i ręka +60; pudło: tyle dostaje każdy przeciwnik.${P ? `<br>Już: ${['Ty', 'Lewy', 'Prawy'][(P.p - ja + 3) % 3]}, ${P.typ === 'reka' ? 'odkryta ręka' : 'odkryta zapowiedź'}.` : ''}</div>` : srodekLewy(s, U, 3, ja), reka: s.koniec ? U.tekst(s.rozdane[ja]) : U.reka(s.rece[ja]), pytanie: z ? `Odłóż jeszcze ${3 - s.odl[ja].length}.` : s.faza === 'premia' && s.tura === ja ? 'Grasz o premię?' : '' };
   },
-  karty: s => [...s.rece.flat(), ...s.zeszlo, ...s.odl.flat()], talia: T36,
+  testM: 80, karty: s => [...s.rece.flat(), ...s.zeszlo, ...s.odl.flat()], talia: T36,
 };
 export default G;

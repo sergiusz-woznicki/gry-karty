@@ -99,7 +99,7 @@ F. LEWOWE Z NARZUCONYM CELEM (cel daje rozdanie albo zadanie)
 ==============================================
 
  * The Crew [tt-crew]: 1-5 os, 2×52k, szybka, C S*. LEW CEL. Okazje: Ż8NK. Miary: 2·2·4 +4.
- * Kierki [tt-kierki]: 2-4 os, 52k, długa, K. LEW CEL OCZ. Okazje: NKD. Miary: 3·2·3 +1.
+ * Kierki [tt-kierki]: 2-4 os, 52k, długa, K. LEW CEL OCZ. Okazje: NKD. Miary: 2·2·3 +2. Z podawaniem 3 kart (od 2026-12-20).
  * 358 [tt-358]: 3 os, 52k, średnia, K. LEW CEL DZI. Okazje: K. Miary: 3·3·3 +0.
  * Lonely Hearts [tt-lonely-hearts]: 1-2 os, 52k, średnia, S C* K*. LEW CEL SIA. Okazje: Ż8DS. Miary: 2·3·4 +3.
 
@@ -152,7 +152,7 @@ J. UKŁADOWE Z LEWAMI (lewa decyduje o układach)
 K. WSPINACZKOWE (pozbądź się kart kombinacjami)
 ==============================================
 
- * Big Two [wsp-big-two]: 2-4 os, 52k, szybka, K. WSP POK. Okazje: NK. Miary: 3·2·3 +1.
+ * Big Two [wsp-big-two]: 2-4 os, 52k, szybka, K. WSP POK. Okazje: NK. Miary: 2·2·3 +2. Z podawaniem 3 kart (od 2026-12-20).
  * Haggis [wsp-haggis]: 2-3 os, 52k, średnia, K. WSP. Okazje: KD. Miary: 2·3·4 +3.
  * Tichu [wsp-tichu]: 3-4 os, 56k, długa, K. WSP POK MOC. Okazje: NK. Miary: 3·4·4 +1.
  * Skitgubbe [mix-skitgubbe]: 2-4 os, 52k, szybka, K. LEW WSP. Okazje: 8NK. Miary: 3·2·3 +1.

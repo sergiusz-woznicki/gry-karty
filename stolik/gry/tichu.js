@@ -98,7 +98,7 @@ const G = {
   losuj(s, kto, los) {
     const d = kopia(s), stale = [[], [], [], []], pula = [];
     if (s.dal) s.dal[kto].forEach((k, i) => { const q = (kto + 1 + i) & 3; if (s.rece[q].includes(k)) stale[q].push(k); });
-    if (s.mj >= 0 && s.mj !== kto && s.rece[s.mj].includes(MJ)) stale[s.mj].push(MJ);
+    if (s.mj >= 0 && s.mj !== kto && s.rece[s.mj].includes(MJ) && !stale[s.mj].includes(MJ)) stale[s.mj].push(MJ); // Mahjong mógł też przyjść ode mnie
     for (let q = 0; q < 4; q++) { if (q !== kto) for (const k of s.rece[q]) if (!stale[q].includes(k)) pula.push(k); if (s.faza === 'wielkie') pula.push(...s.reszta[q]); }
     tasuj(pula, los); for (let q = 0; q < 4; q++) { if (q !== kto) d.rece[q] = [...stale[q], ...pula.splice(0, s.rece[q].length - stale[q].length)]; if (s.faza === 'wielkie') d.reszta[q] = pula.splice(0, 6); }
     if (s.faza === 'wymiana') for (let q = 0; q < 4; q++) if (q !== kto) d.wym[q] = d.rece[q].slice(0, s.wym[q].length);

@@ -27,7 +27,7 @@ Premie (opcjonalnie)
 
 Punktacja łagodna (opcjonalnie)
 
- * O jedną lewę obok zapowiedzi (w górę albo w dół): połowa premii, jaką dostałbyś za trafienie (sam 15, z jednym trafionym 10, z dwoma 5). Atu następnego rozdania liczy tylko trafienia dokładne. Premie za odkrycie bez zmian: tylko dokładne trafienie.
+ * O jedną lewę obok zapowiedzi (w górę albo w dół): połowa premii, jaką dostałbyś za trafienie (sam 15, z jednym trafionym 10, z dwoma 5). Atu następnego rozdania liczy tylko trafienia dokładne. Tak samo premie za odkrycie: o jedną obok grający dostaje połowę (odkryta zapowiedź +15, odkryta ręka +30), przeciwnicy nic.
 
 
 2 os

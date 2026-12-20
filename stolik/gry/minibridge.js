@@ -23,7 +23,7 @@ export function pomoc(a, b) {
 const G = {
   id: 'minibridge', nazwa: 'MiniBridge', krotko: 'Brydż bez licytacji: punkty wskazują rozgrywającego, kontrakt wybiera po obejrzeniu dziadka', plik: 'wybrane/tt-minibridge.txt',
   wersja: 'baza na 4 osoby w parach (ty i partner N przeciw botom; gdy rozgrywa wasza para, prowadzisz obie ręce) i solo z automą: zawsze grasz mocniejszą parą, 8 rozdań, medale. Punktacja minibrydża albo półbrydża (bez tabeli).',
-  opcje: [{ id: 'tryb', nazwa: 'Tryb', lista: [['solo', 'solo: mocniejsza para, obrona automa (8 rozdań, medale)'], ['4', '4 osoby w parach, 8 rozdań']] }, { id: 'pkt', nazwa: 'Punktacja', lista: [['mini', 'minibrydż (za lewy i premie)'], ['pb', 'półbrydż: 2 × kontrakt, bez tabeli']] }],
+  opcje: [{ id: 'tryb', nazwa: 'Tryb', lista: [['solo', 'solo: mocniejsza para, obrona automa (8 rozdań, medale)'], ['4', '4 osoby w parach, 8 rozdań']] }, { id: 'pkt', nazwa: 'Punktacja', lista: [['mini', 'minibrydż (za lewy i premie)'], ['pb', 'półbrydż: 2 × kontrakt, bez tabeli']] }, { id: 'wyr', nazwa: 'Wyrównanie PH (4 os)', lista: [['nie', 'bez wyrównania'], ['tak', 'słabsza para dopisuje za każdy PH brakujący do 20: 40 (minibrydż) albo 3 (półbrydż)']] }],
   nazwy: () => ['Ty (S)', 'W', 'N (partner)', 'E'],
   mecz: () => ({ n: 4 }),
   rozdaj(m, los) {
@@ -49,7 +49,8 @@ const G = {
   wynik(s) {
     const lw = s.lewy[s.strona] + s.lewy[s.strona + 2], cel = s.w + 6, pb = s.o.pkt === 'pb', x = punkty(s.w, s.atu, lw, pb), obr = pb && lw > cel ? 2 * (lw - cel) : 0;
     const my = s.strona === 0 ? x : -x, pk = [0, 0, 0, 0]; if (x >= 0) { pk[s.strona] = x; pk[1 - s.strona] = obr; } else pk[1 - s.strona] = -x;
-    return { punkty: pk, opis: `<strong>${s.w}${kolor(s.atu)} ${nazwaPoz(s.w, s.atu)} ${s.strona ? 'W-E' : 'wy'}: ${lw >= cel ? (lw > cel ? 'swoje +' + (lw - cel) : 'swoje') : 'bez ' + (cel - lw)}</strong><br>${lewT(lw)}, ${my >= 0 ? 'wy' : 'oni'} ${Math.abs(x)}${obr ? `, obrońcy ${obr}` : ''}` };
+    const wyr = s.o.wyr === 'tak' && s.o.tryb !== 'solo' ? (pb ? 3 : 40) * (20 - Math.min(s.ph[0] + s.ph[2], s.ph[1] + s.ph[3])) : 0; pk[1 - s.strona] += wyr; // wyrównanie: słabsza para to zawsze obrońcy
+    return { punkty: pk, opis: `<strong>${s.w}${kolor(s.atu)} ${nazwaPoz(s.w, s.atu)} ${s.strona ? 'W-E' : 'wy'}: ${lw >= cel ? (lw > cel ? 'swoje +' + (lw - cel) : 'swoje') : 'bez ' + (cel - lw)}</strong><br>${lewT(lw)}, ${my >= 0 ? 'wy' : 'oni'} ${Math.abs(x)}${obr ? `, obrońcy ${obr}` : ''}${wyr ? `; wyrównanie PH: ${s.strona ? 'wy' : 'oni'} +${wyr}` : ''}` };
   },
   koniecMeczu(m) {
     if (m.nr < 8) return null; const a = m.punkty[0], b = m.punkty[1];
@@ -75,7 +76,7 @@ const G = {
       srodek: sr, reka: s.koniec ? U.tekst(s.rozdane[ja]) : U.reka(s.rece[ja], { klik: gra }),
       pytanie: s.koniec ? '' : !gra ? 'Wybierz kontrakt: 1 częściówka (7 lew), 3BA / 4♥♠ / 5♣♦ dograna, 6 szlem, 7 wielki.' : s.tura === 2 ? 'Grasz z ręki N.' : s.tura === 0 ? 'Twoja karta.' : '', stop: gra ? `Lewy rozgrywających: ${lw}.` : '' };
   },
-  wyjasnij: s => ['Brydż bez licytacji. Punkty honorowe: A 4, K 3, D 2, W 1. Rozgrywa para, która ma więcej; z niej ten, kto ma więcej. Dziadek leży odkryty od początku.', 'Kontrakt: atu albo BA i wysokość. 1 = częściówka (7 lew), dograna: 3BA (9), 4♥ 4♠ (10), 5♣ 5♦ (11); 6 szlem (12), 7 wielki (13).', s && s.o.pkt === 'pb' ? 'Punktacja półbrydża: ugrany kontrakt K lew = 2 × K, każda nadróbka +1 dla rozgrywających i +2 dla obrońców; wpadka 4 za lewę dla obrońców.' : 'Za lewę ponad 6: ♣♦ 20, ♥♠ 30, BA 40 za pierwszą i 30 za kolejne. Premia: częściówka 50, dograna 300, szlem +500, wielki +1000. Wpadka: obrońcy 50 za lewę.', 'Pomoc: 25+ PH razem - dograna (w młodszym 29+), 33+ szlem. 8+ kart w ♥ albo ♠ razem - ten kolor atu, inaczej zwykle BA.', ...(s && s.o.tryb === 'solo' ? ['Solo: zawsze grasz mocniejszą parą. Obrona to automa: wychodzi najwyższym atu (bez atu: najwyższą), bije najniższą, która bije; na lewę partnera najniższą. Medale za 8 rozdań: brąz 1200, srebro 1800, złoto 2300.'] : [])],
+  wyjasnij: s => ['Brydż bez licytacji. Punkty honorowe: A 4, K 3, D 2, W 1. Rozgrywa para, która ma więcej; z niej ten, kto ma więcej. Dziadek leży odkryty od początku.', 'Kontrakt: atu albo BA i wysokość. 1 = częściówka (7 lew), dograna: 3BA (9), 4♥ 4♠ (10), 5♣ 5♦ (11); 6 szlem (12), 7 wielki (13).', s && s.o.pkt === 'pb' ? 'Punktacja półbrydża: ugrany kontrakt K lew = 2 × K, każda nadróbka +1 dla rozgrywających i +2 dla obrońców; wpadka 4 za lewę dla obrońców.' : 'Za lewę ponad 6: ♣♦ 20, ♥♠ 30, BA 40 za pierwszą i 30 za kolejne. Premia: częściówka 50, dograna 300, szlem +500, wielki +1000. Wpadka: obrońcy 50 za lewę.', ...(s && s.o.wyr === 'tak' && s.o.tryb !== 'solo' ? [`Wyrównanie PH: słabsza para (obrońcy) dopisuje za każdy PH brakujący do 20 ${s.o.pkt === 'pb' ? '3 punkty' : '40 punktów'}, niezależnie od wyniku rozdania. Liczy się, co zrobiliście ze swoją kartą.`] : []), 'Pomoc: 25+ PH razem - dograna (w młodszym 29+), 33+ szlem. 8+ kart w ♥ albo ♠ razem - ten kolor atu, inaczej zwykle BA.', ...(s && s.o.tryb === 'solo' ? ['Solo: zawsze grasz mocniejszą parą. Obrona to automa: wychodzi najwyższym atu (bez atu: najwyższą), bije najniższą, która bije; na lewę partnera najniższą. Medale za 8 rozdań: brąz 1200, srebro 1800, złoto 2300.'] : [])],
   karty: s => [...s.rece.flat(), ...s.zeszlo], talia: talia(),
 };
 export default G;
