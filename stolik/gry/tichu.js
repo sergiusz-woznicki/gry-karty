@@ -1,5 +1,5 @@
 // Tichu: wspinaczka w parach; Pies, Mahjong, Feniks, Smok; Wielkie Tichu, wymiana, Tichu, życzenie. Zasady: gry/wybrane/wsp-tichu.txt.
-import { S, R, K, talia, usun, ile_, ZNAK, ranga } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
+import { S, R, K, talia, usun, ile_, ZNAK, ranga } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { POKER5 } from '../wspolne/uklady.js';
 export const PIES = K(4, 0), MJ = K(4, 1), FEN = K(4, 3), SMOK = K(4, 4);
 const nat = k => S(k) < 4, ZESP = p => p & 1, part = p => (p + 2) & 3, NAZ = ['Ty', 'Lewy', 'Partner', 'Prawy'], kim = ['Lewemu', 'Partnerowi', 'Prawemu'];
 export const pkt = k => k === SMOK ? 25 : k === FEN ? -25 : !nat(k) ? 0 : R(k) === 5 ? 5 : R(k) === 10 || R(k) === 13 ? 10 : 0;
@@ -130,10 +130,11 @@ const G = {
     return { nie: 'Bez Wielkiego Tichu', wielkie: 'Wielkie Tichu!', tichu: 'Tichu!', pas: 'Pas' }[r];
   },
   potwierdz(s, r) { return typeof r === 'number' ? `Daj ${kim[s.wym[s.tura].length]}: ${nazwa(r)}` : `Zagraj: ${opis(r)}`; },
+  uklady: () => [['Pojedyncza', '7♣', 'Smok najwyższy, Mahjong to 1'], ['Para', '7♣ 7♥', ''], ['Trójka', '7♣ 7♦ 7♥', ''], ['Full', '7♣ 7♦ 7♥ 4♠ 4♥', 'trójka + para; liczy się trójka'], ['Pary po kolei', '7♣ 7♥ 8♦ 8♠', '2 i więcej par kolejnych rang'], ['Strit', '3♣ 4♦ 5♥ 6♠ 7♣', '5 i więcej kolejnych, kolory dowolne; może zacząć Mahjong (1)'],
+    ['Bomba: czwórka', '9♣ 9♦ 9♥ 9♠', 'bije każdą kombinację i słabszą bombę'], ['Bomba: poker', POKER5[0][1], '5 i więcej kolejnych w jednym kolorze; bije czwórkę, dłuższy krótszego'], ['Feniks', '7♣ Feniks', 'w kombinacji zastępuje dowolną kartę (nie w bombie); pojedynczo o pół wyżej od bitej']],
   wyjasnij(s, ja) {
     const o = ['Zagrywasz kombinację; następni biją taką samą (rodzaj i liczba kart), tylko wyższą, albo bombą, albo pasują. Gdy wszyscy po kolei spasują, lewę bierze ostatni zagrywający i wychodzi.',
       'Tichu (przed twoją pierwszą zagraną kartą) i Wielkie Tichu (po 8 kartach): zakład, że w tym rozdaniu pierwszy pozbędziesz się wszystkich kart. Rozstrzyga się dopiero na końcu rozdania; „wychodzi” przy lewie znaczy co innego: zagrywa pierwszy.',
-      'Kombinacje: pojedyncza, para, trójka, full (trójka + para), pary po kolei (np. 7 7 8 8), strit (5+ kolejnych, kolory dowolne). Bomby: czwórka, poker (5+ kolejnych w jednym kolorze); bomba bije wszystko oprócz silniejszej bomby.',
       'Mahjong (1): kto go ma, wychodzi do pierwszej lewy. Kto go zagra (pojedynczo albo w stricie), może zażyczyć rangę: każdy, kto może ją legalnie zagrać, musi to zrobić, aż padnie.',
       'Pies: tylko na wyjście; wyjście przechodzi na partnera. Feniks: pojedynczo o pół wyżej niż poprzednia karta (nie bije Smoka), w kombinacji zastępuje dowolną kartę; −25 pkt. Smok: najwyższa pojedyncza, 25 pkt, ale wziętą nim lewę oddajesz przeciwnikowi.',
       s.liczenie === 'proste' ? 'Liczenie: wasza para wychodzi 1. i 2.: 3 pkt; 1. i 3.: 2; 1. i ostatni: 1. Tichu ±1, Wielkie Tichu ±2 (udane, gdy zgłaszający pierwszy pozbędzie się wszystkich kart). Do 15.' : 'Liczenie: K i 10 po 10, 5 po 5, Smok 25, Feniks −25. Ostatni oddaje rękę przeciwnikom, a wzięte lewy pierwszemu. Para wychodzi 1. i 2.: 200 bez liczenia kart. Tichu ±100, Wielkie Tichu ±200. Do 1000.'];

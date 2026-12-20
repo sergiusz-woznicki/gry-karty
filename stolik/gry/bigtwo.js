@@ -1,5 +1,6 @@
 // Big Two: wspinaczka 2-4 os; pojedyncza, para, trójka, piątka pokerowa; dwójka najstarsza. Zasady: gry/wybrane/wsp-big-two.txt.
 import { S, R, K, talia, karta } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
+import { POKER5 } from '../wspolne/uklady.js';
 
 const KOL = [1, 0, 2, 3], v = k => R(k) === 2 ? 15 : R(k), sila = k => v(k) * 4 + KOL[S(k)], D3 = K(1, 3); // karo < trefl < kier < pik
 const PIATKI = ['strit', 'kolor', 'full', 'kareta', 'poker'], NAZ = { 1: 'pojedyncza', 2: 'para', 3: 'trójka' };
@@ -67,7 +68,8 @@ const G = {
       reka: s.koniec ? U.tekst(h) : `<div class="karty">${h.map(k => U.kz(k)).join('')}</div>`,
       pytanie: !U.gram ? '' : s.musi !== null ? `Zaczynasz: zagraj ${karta(s.musi)} (sama albo w kombinacji).` : s.top ? `Przebij: ${opis(s.top)} wyższa, albo pas.` : 'Wychodzisz: dowolna kombinacja.' };
   },
-  wyjasnij: () => ['Starszeństwo: 3 4 ... K A 2; przy remisie kolor: ♠ > ♥ > ♣ > ♦.', 'Kombinacje: pojedyncza, para, trójka, piątka (rosnąco: strit, kolor, full, kareta + karta, poker). Strit: 2 nisko, najwyższy A K D W 10.', 'Bijesz tym samym rodzajem i liczbą kart, wyżej; piątkę bije tylko wyższa piątka. Pas nie zamyka drogi. Wszyscy inni spasowali: wychodzi ten, kto zagrał ostatni.', 'Kto pierwszy bez kart, wygrywa. Karne: 1 za kartę na ręce; 2 za kartę przy 10-12; 3 za kartę przy 13+. Zaznacz karty i Zagraj.'],
+  uklady: () => [['Pojedyncza', '2♠', 'najwyższa 2, potem A, K...; remis rangi: ♠ > ♥ > ♣ > ♦'], ['Para', '9♣ 9♥', ''], ['Trójka', '9♣ 9♦ 9♥', ''], ['Piątki, od najsłabszej:', '', 'piątkę bije tylko wyższa piątka'], ['Strit', '2♦ 3♣ 4♥ 5♠ 6♣', 'pięć kolejnych; 2 nisko, najwyższy A K Q J 10'], ['Kolor', '3♥ 7♥ 9♥ J♥ K♥', ''], ['Full', '8♣ 8♦ 8♥ 4♠ 4♥', ''], ['Kareta + karta', '9♣ 9♦ 9♥ 9♠ 3♦', ''], ['Poker', '5♠ 6♠ 7♠ 8♠ 9♠', 'strit w kolorze']],
+  wyjasnij: () => ['Starszeństwo: 3 4 ... K A 2; przy remisie kolor: ♠ > ♥ > ♣ > ♦.', 'Bijesz tym samym rodzajem i liczbą kart, wyżej; piątkę bije tylko wyższa piątka. Pas nie zamyka drogi. Wszyscy inni spasowali: wychodzi ten, kto zagrał ostatni.', 'Kto pierwszy bez kart, wygrywa. Karne: 1 za kartę na ręce; 2 za kartę przy 10-12; 3 za kartę przy 13+. Zaznacz karty i Zagraj.'],
   karty: s => [...s.rece.flat(), ...s.odpad, ...s.zeszlo], talia: talia(),
 };
 export default G;

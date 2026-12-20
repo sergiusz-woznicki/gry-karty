@@ -1,6 +1,7 @@
 // Poker o żetony: Texas Hold'em (no-limit), Omaha (pot-limit), pięciokartowy dobierany i siedmiokartowy stud (limit 2/4). Zasady: gry/wybrane/inne-poker.txt.
 // Bot nie używa drzewa (bot.js): G.rada(s) daje ruch od razu. Decyzja liczona z widoku gracza (pub), nigdy z cudzych kart: równość Monte Carlo + kursy puli.
 import { S, R, talia, karta, karty } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
+import { POKER5 } from '../wspolne/uklady.js';
 
 // ---------- układy ----------
 const CNT = new Int8Array(16), SM = new Int32Array(4), SC = new Int8Array(4);
@@ -142,7 +143,7 @@ const G = {
   },
   etap: s => `${s.w}${s.ulica}${s.faza}`, bezPunktow: true, jednostka: 'żetony', bezTestuSily: true, // wariancja jednej ręki jest ogromna (all-in o 200 żetonów): siłę bota sprawdza test/gra-poker.mjs na tysiącach rozdań
   karty: s => [...s.rece.flat(), ...s.stol, ...s.talia, ...s.odrz], talia: talia(),
-  widok, wyjasnij,
+  widok, wyjasnij, uklady: () => POKER5,
 };
 
 // ---------- licytacja ----------
@@ -324,7 +325,7 @@ function nauka(s, ja, U) {
   return `<div class="opis" style="text-align:left;border:1.5px solid var(--linia);border-radius:6px;padding:calc(4px * var(--u)) calc(8px * var(--u));margin-top:calc(5px * var(--u))">${l.join('<br>')}</div>`;
 }
 function wyjasnij(s, ja) {
-  const l = ['Poker o żetony, bez pieniędzy. Celem jest wziąć pulę: ostatnim niespasowanym albo najlepszym układem na końcu.', 'Układy od najsilniejszego: poker (strit w kolorze), kareta, full, kolor, strit, trójka, dwie pary, para, wysoka karta.',
+  const l = ['Poker o żetony, bez pieniędzy. Celem jest wziąć pulę: ostatnim niespasowanym albo najlepszym układem na końcu.',
     'Blindy (SB, BB) to wymuszone zakłady przed rozdaniem; D to rozdający. Pas (fold) oddaje rozdanie, czekanie (check) nic nie kosztuje, sprawdzenie (call) wyrównuje zakład, podbicie (raise) podnosi go. All-in to wszystkie żetony.'];
   if (s.w === 'omaha') l.push('Omaha: cztery karty w ręce, układ musi mieć dokładnie 2 z ręki i 3 ze stołu. Podbicie najwyżej do wielkości puli (pot-limit).');
   if (s.w === 'draw') l.push('Dobierany: pięć kart w ręce, po pierwszej licytacji wymieniasz do pięciu kart (zaznacz i potwierdź). Zakłady: 2 przed wymianą, 4 po, najwyżej 4 podbicia na rundę.');

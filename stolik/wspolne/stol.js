@@ -14,6 +14,7 @@
 //   steruje(s, p) -> gracz decydujący za miejsce p              (dziadek); domyślnie p
 //   szybki(s, L, los), kandydaci(s, L), ocena(s), horyzont, miesza(s), automat(s, los)   dla bota (bot.js); automat: ruch miejsca, które gra według reguł
 //   wyjasnij(s, ja) -> ['html', ...]                          okno „?”: co znaczy to, co teraz na ekranie (zadania, przyciski, pojęcia)
+//   uklady(s) -> [[nazwa, przykład, uwaga], ...]             okno „?”: ściąga układów na górze (wspolne/uklady.js; przykład np. '7♥ 7♣', figury J Q K A)
 //   zaznacz(s, karty) -> ruch | null                            zamiast tokenów: gracz zaznacza dowolne karty z ręki, gra składa z nich ruch (null: nie da się)
 //   sam(s): ruch gracza jest wymuszony i oczywisty (jedyny), gra go aplikacja
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
@@ -26,6 +27,7 @@
 //   poLewie(s, ja, kon) -> html: dopisek do „lewę bierze” w dzienniku i do lewy w przebiegu (np. dobranie z talonu); s po lewie, kon = koniec rozdania (wolno pokazać wszystko)
 // Dziennik: każdy ruch bota (opis, etykieta albo „ruch zakryty”) i „lewę bierze”, do twojego następnego ruchu. Gdy s.pauza wzrosła od twojego ruchu,
 // stół staje (Dalej / Cofnij), także gdy teraz twoja kolej: nic, co zrobił bot, nie znika bez obejrzenia.
+import { tabelaUkladow } from './uklady.js';
 import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, zamknijOkno, zmienMotyw, znaczniki, pokrewne } from './ekran.js';
 import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
 
@@ -205,7 +207,7 @@ export function stolik(G) {
     zasady(cel) { okno('zasady', `<h2>Zasady</h2><p><b>W aplikacji:</b> ${G.wersja}</p><div class="zasady">${linkuj($('zasady').textContent)}</div>${dodatki().map(([f, t]) => `<h3 id="dod-${esc(f)}">Dodatek: ${esc(f)}</h3><div class="zasady">${linkuj(t)}</div>`).join('')}`); if (typeof cel === 'string') skocz(cel); },
     // „?”: objaśnienie bieżącej sytuacji, a gdy to nie wystarczy, pytanie do Claude'a (Claude Code z tym repozytorium: czyta zasady i kod gry)
     wyjasnij() { zMenu = false; const o = obraz(G, s, T.m, 0, { mysli }), lista = G.wyjasnij ? G.wyjasnij(s, 0, T.m) : [], przyc = o.gram ? o.d.przyciski.map(r => etykieta(G, s, r)) : [];
-      okno('wyjasnij', `<h2>Co tu się dzieje</h2>${o.w.pytanie ? `<p>${o.w.pytanie}</p>` : ''}${lista.length ? `<ul>${lista.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${przyc.length ? `<p>Możesz teraz: ${przyc.join(', ')}.</p>` : ''}<p><b>W aplikacji:</b> ${G.wersja}</p><div class="rzad lewo">${prz('zasady', 'Pełne zasady')}</div>
+      okno('wyjasnij', `${G.uklady ? `<h2>Układy</h2>${tabelaUkladow(G.uklady(s))}` : ''}<h2>Co tu się dzieje</h2>${o.w.pytanie ? `<p>${o.w.pytanie}</p>` : ''}${lista.length ? `<ul>${lista.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${przyc.length ? `<p>Możesz teraz: ${przyc.join(', ')}.</p>` : ''}<p><b>W aplikacji:</b> ${G.wersja}</p><div class="rzad lewo">${prz('zasady', 'Pełne zasady')}</div>
         <h2>Zapytaj Claude'a lub Gemini</h2><p>Claude Code otworzy się z tym repozytorium: przeczyta zasady gry i zobaczy ekran oraz przebieg tego rozdania (cudze ruchy tylko te, które widać; po końcu rozdania wszystko). Bardzo długi przebieg nie zmieści się w linku: wtedy Kopiuj i wklej.</p><textarea id="pytanie" rows="3" placeholder="np. co znaczy to zadanie?"></textarea><div class="rzad lewo"><a id="doClaude" class="przycisk" target="_blank" rel="noopener" href="${esc(linkClaude(''))}">Zapytaj Claude'a</a>${prz('doGemini', 'Zapytaj Gemini')}${prz('kopiujPytanie', 'Kopiuj')}</div><p id="kopia"></p><p class="drobne">Gemini nie przyjmuje pytania z linku: przycisk kopiuje je ze stanem gry i pełnymi zasadami, a potem otwiera Gemini. Wklej tam (Ctrl+V).</p>`); },
     wyniki() { const a = czytaj(WYN, []), w = a.filter(x => x.w === true).length, r = a.filter(x => x.w === null).length; okno('wyniki', `<h2>Wyniki</h2>${a.length ? `<p>Skończonych gier ${a.length}, wygranych <b>${w}</b>${r ? `, remisów ${r}` : ''}.</p><table>${a.slice().reverse().slice(0, 60).map((x, i) => `<tr><td>${+x.d.slice(6, 8)}.${x.d.slice(4, 6)} ${x.d.slice(9, 11)}:${x.d.slice(11, 13)}</td><td>${x.t}</td><td style="width:1%"><button data-a="usunWynik" data-i="${a.length - 1 - i}" aria-label="Usuń ten wynik">Usuń</button></td></tr>`).join('')}</table><div class="rzad lewo">${prz('usunWyniki', 'Usuń wszystkie')}</div>` : '<p>Jeszcze nic: skończone gry zapisują się same.</p>'}`); },
   };

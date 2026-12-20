@@ -1,5 +1,6 @@
 // Trzy rzędy: układy pokerowe w trzech rzędach (przód 3, środek 5, tył 5), karty z odkrytego rynku. Zasady: gry/wybrane/inne-trzy-rzedy.txt, symulator sim/rzedy.js.
 import { S, R, talia, usun, ZNAK, ranga } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
+import { POKER5 } from '../wspolne/uklady.js';
 const MIEJSC = [3, 5, 5], RZ = ['przód', 'środek', 'tył'], NAZ = ['wysoka karta', 'para', 'dwie pary', 'trójka', 'strit', 'kolor', 'full', 'kareta', 'poker'], nazwa = k => ranga(R(k)) + ZNAK[S(k)];
 /** Siła układu jako liczba (większa = mocniejszy); przód (3 karty) na tej samej skali. */
 export function sila(t) {
@@ -32,7 +33,8 @@ const G = {
       if (x.r === 0 && para) { const mid = rz[1].map(R), maxPara = Math.max(0, ...mid.filter((y, i) => mid.indexOf(y) !== i)); if (r > maxPara) v -= 4; } if (x.r < 2 && rz[x.r].length + 1 === MIEJSC[x.r] && rz[x.r + 1].length === MIEJSC[x.r + 1] && sila([...t, x.k]) > sila(rz[x.r + 1])) v -= 10; if (v > bv) { bv = v; b = x; } } return b; },
   tokeny: (s, x) => ['k' + x.k, 'r' + x.r], etap: () => 'gra', bezDziennika: true, jednostka: 'punkty', testM: 40, bezPunktow: true,
   etykieta: (s, x) => `${nazwa(x.k)} → ${RZ[x.r]}`, potwierdz: (s, x) => `${nazwa(x.k)} → ${RZ[x.r]}`,
-  wyjasnij: () => ['Bierzesz kartę z rynku i kładziesz w jednym ze swoich rzędów: przód 3, środek 5, tył 5. Raz położona zostaje.', 'Tył musi być co najmniej tak mocny jak środek, a środek jak przód; inaczej ręka spalona (przegrywa wszystkie rzędy z niespalonymi).', 'Układy od najmocniejszego: poker, kareta, full, kolor, strit (as też jako 1), trójka, dwie pary, para, wysoka karta. W przodzie liczą się tylko trójka, para, wysoka.', 'Z każdym przeciwnikiem osobno: rząd z rzędem, wygrany rząd = punkt. Partia: 4 rozdania.', 'Klikanie: karta z rynku, potem rząd.'],
+  uklady: () => [...POKER5.map(([n, p, u]) => [n, p, n === 'Strit' ? 'pięć kolejnych; as także jako 1' : u]), ['Przód: 3 karty', '', 'tylko trójka, para, wysoka karta']],
+  wyjasnij: () => ['Bierzesz kartę z rynku i kładziesz w jednym ze swoich rzędów: przód 3, środek 5, tył 5. Raz położona zostaje.', 'Tył musi być co najmniej tak mocny jak środek, a środek jak przód; inaczej ręka spalona (przegrywa wszystkie rzędy z niespalonymi).', 'W przodzie (3 karty) liczą się tylko trójka, para i wysoka karta.', 'Z każdym przeciwnikiem osobno: rząd z rzędem, wygrany rząd = punkt. Partia: 4 rozdania.', 'Klikanie: karta z rynku, potem rząd.'],
   widok(s, ja, U, m) {
     const ka = k => `<span class="k${S(k)}">${nazwa(k)}</span>`, opisR = (t, i) => t.length === MIEJSC[i] ? ` <small>${NAZ[kategoria(t)]}</small>` : '';
     const g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: [2, 1, 0].map(i => `${s.rzedy[p][i].map(ka).join(' ') || '·'}${opisR(s.rzedy[p][i], i)}`).join('<br>') };

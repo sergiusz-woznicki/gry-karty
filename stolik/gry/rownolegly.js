@@ -1,5 +1,6 @@
 // Poker równoległy (Quintet): obaj mają te same 25 kart i układają z nich pięć pakietów. Zasady: gry/wybrane/inne-poker-rownolegly.txt, symulator sim/rownolegly.mjs.
 import { S, R, talia, usun, karta, ZNAK, ranga, wynikPartii } from '../wspolne/karty.js'; import { los as zZiarna, tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { sila, kategoria } from './rzedy.js';
+import { POKER5 } from '../wspolne/uklady.js';
 export const WAGA = [3, 4, 5, 6, 7]; const NAZ = ['nic', 'para', 'dwie pary', 'trójka', 'strit', 'kolor', 'ful', 'czwórka', 'poker'], ZMIAN = 200;
 // --- strategia: każdy układ to pakiety [5 kart] w kolejności pokazów; szuka mieszanki, której nie da się wyraźnie pobić (podwójna wyrocznia) ---
 const pary = (a, b) => { let d = 0; for (let i = 0; i < 5; i++) d += WAGA[i] * Math.sign(a[i] - b[i]); return d; };
@@ -75,7 +76,8 @@ const G = {
   potwierdz: (s, x) => String(G.etykieta(s, x)).replace(/<[^>]*>/g, ''), opis: (s, x) => x.u ? 'odkrywa pakiety' : '',
   etap: s => s.reka.length ? 'układanie' : 'gotowe', bezDziennika: true, bezOcen: true, punktyNazwa: (m, i) => m.o.partia === '1' ? '' : `${['Ty', 'Bot'][i]} <b>${m.punkty[i]}</b>`, jednostka: 'punkty', testM: 10,
   karty: s => [...s.odp, ...s.reka, ...s.uk[0].flat()], talia: talia(7),
-  wyjasnij: () => ['Obaj macie te same 25 kart (siedem odkrytych odpadło na początku). Każdy układa z nich w ciemno pięć pakietów po pięć kart.', 'Potem porównujecie pierwszy z pierwszym, drugi z drugim i tak dalej. Pokazy są warte 3, 4, 5, 6 i 7 punktów. Remis pokazu: nikt nic nie dostaje. Kto ma więcej punktów, wygrywa rozdanie.', 'Układy od najmocniejszego: poker (pięć kolejnych w kolorze), czwórka, ful, kolor, strit, trójka, dwie pary, para, nic. As tylko najwyższy.', 'Klikanie: karta idzie do aktywnego pakietu (gruba ramka numeru), pełny pakiet ustępuje następnemu. Numer pakietu: układasz teraz ten. Karta z pakietu wraca po kliknięciu. ↑ zamienia pakiet z poprzednim.', 'Do wygranej starczy 13 z 25 punktów: często warto oddać jeden albo dwa pokazy i wygrać pozostałe.'],
+  uklady: () => POKER5.map(([n, p, u]) => [n === 'Kareta' ? 'Czwórka' : n, p, n === 'Strit' ? 'pięć kolejnych; as tylko najwyższy' : u]),
+  wyjasnij: () => ['Obaj macie te same 25 kart (siedem odkrytych odpadło na początku). Każdy układa z nich w ciemno pięć pakietów po pięć kart.', 'Potem porównujecie pierwszy z pierwszym, drugi z drugim i tak dalej. Pokazy są warte 3, 4, 5, 6 i 7 punktów. Remis pokazu: nikt nic nie dostaje. Kto ma więcej punktów, wygrywa rozdanie.', 'Klikanie: karta idzie do aktywnego pakietu (gruba ramka numeru), pełny pakiet ustępuje następnemu. Numer pakietu: układasz teraz ten. Karta z pakietu wraca po kliknięciu. ↑ zamienia pakiet z poprzednim.', 'Do wygranej starczy 13 z 25 punktów: często warto oddać jeden albo dwa pokazy i wygrać pozostałe.'],
   widok(s, ja, U) {
     const u = s.uk[0], moje = ja === 0 && !s.koniec;
     const siatka = t => `<div class="rowno">${[3, 2, 1, 0].flatMap(c => [14, 13, 12, 11, 10, 9, 8, 7].map(r => { const k = c * 16 + r; return t.includes(k) ? U.kz(k) : `<span class="${s.odp.includes(k) ? 'brak' : 'zabr'}">${s.odp.includes(k) ? '×' : '·'}</span>`; })).join('')}</div>`;
