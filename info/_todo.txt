@@ -8,9 +8,9 @@ LOS I MIARY (2026-12-21)
   1. ZROBIONE: Scopa cała talia od razu (domyślnie): mocny 2 os 75 -> 100%, 3 os 58 -> 90%.
   2. ZROBIONE: Kasyno Royal jako opcja (domyślnie bez, bo liczenie do 13): 2 os 91 -> 94%, 3 os 76 -> 77%, 4 os 58 -> 61%.
   3. ODRZUCONE: GOPS z jawną kolejnością nagród: 50 -> 53%, 3 os bez zmian; boty nie umieją zgadywania, pomiar nic nie rozstrzyga. Przy okazji poprawka: bot znał kolejność przyszłych nagród (losuj ich nie tasował).
-  4. ZROBIONE: Cuttle z jawnymi rękami jako opcja: 72 -> 80%, przewaga 0,48 -> 0,76 odch. (domyślna? do decyzji usera).
+  4. ZROBIONE: Cuttle z jawnymi rękami jako opcja: 72 -> 80%, przewaga 0,48 -> 0,76 odch. domyślne od 2026-12-21 (decyzja usera), zakryte w opcji.
   5. POMINIĘTE: Gin z pulą 5 odkrytych: mocny już 92%, a pula to głównie mniej losu (temat zamknięty); Oklahoma wymaga oczek.
-  6. ZROBIONE: Trzy rzędy, rynek 6 jako opcja: 81 -> 88%, przewaga 0,52 -> 0,73 (stary sim/rzedy.js między dobrymi graczami: bez zysku).
+  6. ZROBIONE: Trzy rzędy, rynek 6 jako opcja: 81 -> 88%, przewaga 0,52 -> 0,73 (stary sim/rzedy.js między dobrymi graczami: bez zysku); domyślny od 2026-12-21 (decyzja usera), rynek 4 w opcji.
   BEZ MECHANIZMU (strategia 3 to sprawa skali w przeglądzie miar, mocny już wygrywa 86-100%): Skat oficerski, Turnover, Spades, Pinochle, 358, MiniBridge. Kanasta: rynek 10-15 już mierzony (85-95%). Oh Hell: tajne zapowiedzi i łagodna punktacja już mierzone. Big Two: podawanie zrobione. Kierki: wybór rozdania odrzucony.
 - Przegląd miar w _spis na koniec, po poprawkach: brydż ma strategię 5 = sufit, równo z płytszymi grami (skala przycięta, rozważyć rozciągnięcie albo opis); los brydża brany z robra, nie z porównawczego (wziąć lepszy wariant). MiniBridge: wyrównanie PH domyślnie? (wygrane mocnego 78 -> 90%, los 3 -> 2, ale mnożenie 40 × PH: zasady 3 -> 4; teraz opcja wyłączona, miary bez zmian). Ogólnie: każda gra wg najlepszego wariantu, ta sama metoda dla wszystkich.
 

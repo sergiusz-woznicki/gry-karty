@@ -7,7 +7,7 @@ W skrócie: każdy buduje przed sobą trzy rzędy kart: krótki z przodu, dwa d�
 Zasady
 
  * Przed każdym trzy rzędy: przód 3 karty, środek 5, tył 5 (razem 13).
- * Rynek: 4 odkryte karty na środku, reszta to zakryta talia.
+ * Rynek: 6 odkrytych kart na środku, reszta to zakryta talia.
  * Tura, po kolei: weź jedną kartę z rynku i połóż ją odkrytą w jednym ze swoich rzędów, który ma jeszcze miejsce. Karty raz położonej nie przenosisz. Uzupełnij rynek z talii.
  * Koniec rozdania: każdy ma 13 kart.
 
@@ -30,6 +30,7 @@ Punkty
 
 Warianty
 
+ * Rynek 4 kart: mniej wyboru, trochę więcej losu.
  * Klasycznie: bez rynku. Na początek 5 kart w ciemno, rozkładasz je od razu; potem dobierasz po jednej z talii. Więcej losu i więcej spalonych rąk.
  * Pineapple: zamiast rynku dobierasz 3, dwie kładziesz, jedną odrzucasz zakrytą.
  * Z premią: za wygranie wszystkich trzech rzędów z jednym przeciwnikiem +3 (zamiast 3 punktów: 6). Ostrzej, więcej ryzyka.
@@ -53,5 +54,5 @@ Skąd te liczby (sim/rzedy.js; mocny ocenia ruch 40 losowymi dokończeniami, roz
  * Mocny z prostym: 94% partii (prosty pali 62% rąk); 2 rozdania: 87%.
  * Mocny z rozsądnym: 57% (remisy 20%), 8 rozdań 53%. Mocny pali 1% rąk, rozsądny 3%. Między przyzwoitymi graczami losu jest sporo.
  * Bez rynku (klasycznie, w ciemno): 61%, ale spalonych rąk 13 / 30%.
- * Rynek 2 kart: 55%, 6 kart: 53%. Przy 8 i 13 różnica między dobrymi graczami też nie rośnie, a spalone ręce znikają. Zostaje 4.
- * Boty Stolika (2026-12-21, sim/mocni.mjs, 400 partii po 4 rozdania, 2 os, mocny 200 prób, słaby 15): rynek 4: 81%, przewaga 0,52 odchylenia; rynek 6: 88%, 0,73. Przy większej różnicy umiejętności rynek 6 pomaga, między dobrymi graczami nie (wyżej). Rynek 6 jako opcja.
+ * Rynek 2 kart: 55%, 6 kart: 53%. Przy 8 i 13 różnica między dobrymi graczami też nie rośnie, a spalone ręce znikają.
+ * Boty Stolika (2026-12-21, sim/mocni.mjs, 400 partii po 4 rozdania, 2 os, mocny 200 prób, słaby 15): rynek 4: 81%, przewaga 0,52 odchylenia; rynek 6: 88%, 0,73. Przy większej różnicy umiejętności rynek 6 pomaga, między dobrymi graczami nie (wyżej). Dlatego od 2026-12-21 domyślnie rynek 6, rynek 4 w opcji.

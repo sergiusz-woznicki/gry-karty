@@ -42,11 +42,11 @@ function zagraj(s, p, r, zReki) {
 }
 const G = {
   id: 'cuttle', nazwa: 'Cuttle', krotko: 'Pojedynek do 21: karta to punkty, działanie albo trwały efekt', plik: 'wybrane/inne-cuttle.txt',
-  wersja: 'we dwoje z botem. Kontrę dwójką aplikacja proponuje zaraz po każdym działaniu (gdy nie masz dwójki, idzie dalej sama). Dziewiątka: trwała wraca na rękę i nie wolno jej zagrać w następnej turze. Bez wariantu w parach.',
-  opcje: [{ id: 'start', nazwa: 'Talia', lista: [['pelna', 'pełna'], ['lagodny', 'łagodny start: bez W i 8']] }, { id: 'rece', nazwa: 'Ręce', lista: [['zakryte', 'zakryte (ósemka: okulary)'], ['jawne', 'jawne od początku']] }],
+  wersja: 'we dwoje z botem, ręce jawne (zakryte z okularami w opcji). Kontrę dwójką aplikacja proponuje zaraz po każdym działaniu (gdy nie masz dwójki, idzie dalej sama). Dziewiątka: trwała wraca na rękę i nie wolno jej zagrać w następnej turze. Bez wariantu w parach.',
+  opcje: [{ id: 'start', nazwa: 'Talia', lista: [['pelna', 'pełna'], ['lagodny', 'łagodny start: bez W i 8']] }, { id: 'rece', nazwa: 'Ręce', lista: [['jawne', 'jawne od początku'], ['zakryte', 'zakryte (ósemka: okulary)']] }],
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2) }), nazwy: () => ['Ty', 'Bot'],
   rozdaj(m, l) { const t = tasuj(talia(1, 13).filter(k => m.o.start !== 'lagodny' || (R(k) !== 11 && R(k) !== 8)), l), d = (m.start + m.nr) & 1, z = 1 - d, rece = [[], []]; rece[d] = t.splice(0, 6); rece[z] = t.splice(0, 5);
-    return { n: 2, jawne: m.o.rece === 'jawne', rece, talia: t, odrz: [], pkt: [], trw: [[], []], zamr: [null, null], znane: [[], []], faza: 'tura', efekt: null, kontry: 0, ile4: 0, siodemka: null, pasy: 0, ost: null, tura: z, wygral: null, pauza: 0, koniec: false }; },
+    return { n: 2, jawne: m.o.rece !== 'zakryte', rece, talia: t, odrz: [], pkt: [], trw: [[], []], zamr: [null, null], znane: [[], []], faza: 'tura', efekt: null, kontry: 0, ile4: 0, siodemka: null, pasy: 0, ost: null, tura: z, wygral: null, pauza: 0, koniec: false }; },
   ruchy(s) {
     if (s.koniec) return []; const p = s.tura, h = s.rece[p];
     if (s.faza === 'kontra') return [...h.filter(k => R(k) === 2).map(k => ({ kontra: k })), 'nie'];

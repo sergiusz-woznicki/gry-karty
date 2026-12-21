@@ -19,10 +19,10 @@ function porownaj(s) { // punkty z porównań każdy z każdym
 }
 const G = {
   id: 'rzedy', nazwa: 'Trzy rzędy', krotko: 'Układy pokerowe w trzech rzędach, karty z odkrytego rynku', plik: 'wybrane/inne-trzy-rzedy.txt',
-  wersja: 'z botami, 2-4 osoby, partia 4 rozdania; z rynkiem (bez wariantów w ciemno i Pineapple). Układy porównuje aplikacja.',
-  opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['2', '2 osoby'], ['3', '3 osoby'], ['4', '4 osoby']] }, { id: 'premia', nazwa: 'Premia', lista: [['nie', 'bez premii'], ['tak', '+3 za wszystkie trzy rzędy']] }, { id: 'rynek', nazwa: 'Rynek', lista: [['4', '4 karty'], ['6', '6 kart']] }],
+  wersja: 'z botami, 2-4 osoby, partia 4 rozdania; z rynkiem 6 kart (4 w opcji; bez wariantów w ciemno i Pineapple). Układy porównuje aplikacja.',
+  opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['2', '2 osoby'], ['3', '3 osoby'], ['4', '4 osoby']] }, { id: 'premia', nazwa: 'Premia', lista: [['nie', 'bez premii'], ['tak', '+3 za wszystkie trzy rzędy']] }, { id: 'rynek', nazwa: 'Rynek', lista: [['6', '6 kart'], ['4', '4 karty']] }],
   mecz: (o, l) => ({ n: +o.osob, start: Math.floor(l() * +o.osob), tyly: Array(+o.osob).fill(0) }), nazwy: m => m.n === 2 ? ['Ty', 'Bot'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Lewy', 'Górny', 'Prawy'],
-  rozdaj(m, l) { const t = tasuj(talia(), l); return { n: m.n, premia: m.o.premia === 'tak', talia: t, rynek: t.splice(0, +(m.o.rynek || 4)), rzedy: Array.from({ length: m.n }, () => [[], [], []]), tura: (m.start + m.nr) % m.n, ruch: 0, ost: null, pauza: 0, koniec: false, nr: m.nr }; },
+  rozdaj(m, l) { const t = tasuj(talia(), l); return { n: m.n, premia: m.o.premia === 'tak', talia: t, rynek: t.splice(0, +(m.o.rynek || 6)), rzedy: Array.from({ length: m.n }, () => [[], [], []]), tura: (m.start + m.nr) % m.n, ruch: 0, ost: null, pauza: 0, koniec: false, nr: m.nr }; },
   ruchy(s) { if (s.koniec) return []; const p = s.tura, L = []; for (const k of s.rynek) for (let i = 0; i < 3; i++) if (s.rzedy[p][i].length < MIEJSC[i]) L.push({ k, r: i }); return L; },
   graj(s, x) { const p = s.tura; usun(s.rynek, x.k); s.rzedy[p][x.r].push(x.k); if (s.talia.length) s.rynek.push(s.talia.pop()); s.ost = { p, ...x }; s.ruch++; if (s.ruch >= 13 * s.n) { s.koniec = true; return; } s.tura = (p + 1) % s.n; },
   wynik(s) { const { pk, tyly, sp } = porownaj(s), N = G.nazwy(s); s.tylyR = tyly; return { punkty: pk, opis: `<strong>${pk.map((x, p) => `${N[p]} ${x}`).join(', ')}</strong>${sp.some(x => x) ? `<br>spalone: ${N.filter((_, p) => sp[p]).join(', ')}` : ''}` }; },

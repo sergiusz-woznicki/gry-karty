@@ -5,7 +5,7 @@ Wg https://www.pagat.com/combat/cuttle.html
 W skrócie: pojedynek do 21 punktów. Każdą kartę zagrywasz jako punkty, jako działanie (zniszcz, dobierz, odbierz) albo jako trwały efekt przed sobą.
 
 
-Cel: 21 punktów z kart na stole. Rozdający 6 kart, przeciwnik 5 i zaczyna.
+Cel: 21 punktów z kart na stole. Rozdający 6 kart, przeciwnik 5 i zaczyna. Ręce jawne: obaj grają z kartami odkrytymi (więcej liczenia, mniej zgadywania).
 
 W turze jedno z: dobierz kartę; zagraj kartę punktową; zagraj działanie; zagraj kartę trwałą.
 
@@ -27,7 +27,7 @@ Działania (karta idzie na odrzucone)
 
 Trwałe
 
- * 8: (bokiem, "okulary") przeciwnik gra z odkrytą ręką.
+ * 8: bez działania (przy jawnych rękach nic nie daje; w wariancie z zakrytymi to "okulary": przeciwnik gra z odkrytą ręką).
  * W: przejmujesz kartę punktową przeciwnika (położony na niej; można nałożyć kolejnego).
  * D: chroni twoje pozostałe karty (nie królowe) przed działaniami na pojedynczą kartę: 2, 9, W. Nie przed A, 6 ani zatopieniem.
  * K: obniża cel: 1 król 14, 2 - 10, 3 - 7, 4 - 5.
@@ -38,7 +38,7 @@ Warianty
 
  * 4: dwie odrzucane losowe (mocniejsza).
  * Łagodny start: bez W i 8.
- * Ręce jawne od początku (więcej liczenia ruchów, mniej zgadywania; ósemka już tylko punktowa). Stolik, sim/mocni.mjs 2000 partii, 2026-12-21: mocny wygrywa 72 -> 80%, przewaga 0,48 -> 0,76 odchylenia.
+ * Ręce zakryte (oryginał): każdy trzyma karty w ręku, ósemka trwała (bokiem, "okulary") odkrywa rękę przeciwnika. Więcej zgadywania: Stolik, sim/mocni.mjs 2000 partii, 2026-12-21: mocny wygrywa z jawnymi 80%, z zakrytymi 72% (przewaga 0,76 wobec 0,48 odchylenia), dlatego domyślnie jawne.
  * 4 os w parach: każdy osobna ręka, punkty pary wspólnie, cel 30 (królowie obniżają go jak przy 21).
 
 Inne tryby
