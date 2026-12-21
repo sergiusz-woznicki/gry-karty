@@ -3,6 +3,7 @@
 //    liczymy r² względem wyniku rozdania i stawkę b = ile punktów wyniku daje jednostka cechy (regresja). Wybrana: cecha o najwyższym r².
 // 2) Test: mocny (miejsce 0; w grach w parach para 0 i 2) przeciw słabym, M meczów po K rozdań. Wyrównanie nie zmienia gry (zależy tylko od rąk z rozdania),
 //    więc każdy mecz gramy raz i liczymy dwa razy: bez i z wyrównaniem (stawka 0,5b, b, 1,5b). Wyrównanie: każdy dopisuje b za każdą jednostkę cechy mniej niż najsilniejszy (w parach: suma pary).
+// Kalibracja: co najmniej 128 rozdań (przy 32 fałszywe r² do 0,33). Wolne gry (skitgubbe, haggis): ROWNY=15 PROB=40 SLABY=8.
 // node sim/wyrownanie.mjs gra '[opcje JSON]' [N kalibracja] [M meczów] [K rozdań]   (z katalogu głównego; PROB, SLABY: próby mocnego i słabych; CECHA=nazwa: wymuś cechę)
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import os from 'node:os';
 // gry w parach przy 4 osobach (mocni na miejscach 0 i 2)
@@ -39,7 +40,7 @@ if (isMainThread) {
   const praca = (tryb, ile) => Promise.all(Array.from({ length: W }, (_, i) => new Promise((ok, zle) => { const w = new Worker(new URL(import.meta.url), { workerData: { gra, O, K, tryb, od: (tryb === 'kal' ? 500000 : 1) + i * 10000, ile: Math.ceil(ile / W) } }); w.on('message', ok); w.on('error', zle); }))).then(x => x.flat());
   const D = await praca('kal', N), pary = D.every(d => d.pary), sr = a => a.reduce((x, y) => x + y, 0) / a.length;
   const nazwy = Object.keys(CECHY), y = D.map(d => d.y), my = sr(y), sy = Math.sqrt(sr(y.map(v => (v - my) ** 2)));
-  const wyn = nazwy.map(k => { const x = D.map(d => d.x[k]), mx = sr(x), vx = sr(x.map(v => (v - mx) ** 2)); if (!vx) return { k, r2: 0, b: 0 }; const c = sr(x.map((v, i) => (v - mx) * (y[i] - my))); return { k, r: c / Math.sqrt(vx) / sy, r2: (c / Math.sqrt(vx) / sy) ** 2, b: c / vx }; }).sort((a, b) => b.r2 - a.r2);
+  const wyn = nazwy.map(k => { const x = D.map(d => d.x[k]), mx = sr(x), vx = sr(x.map(v => (v - mx) ** 2)); if (!vx) return { k, r: 0, r2: 0, b: 0 }; const c = sr(x.map((v, i) => (v - mx) * (y[i] - my))); return { k, r: c / Math.sqrt(vx) / sy, r2: (c / Math.sqrt(vx) / sy) ** 2, b: c / vx }; }).sort((a, b) => b.r2 - a.r2);
   console.log(`${gra} ${JSON.stringify(O)}${pary ? ' (pary)' : ''}: kalibracja ${D.length} rozdań, wynik rozdania odch. std. ${sy.toFixed(1)}; ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   for (const w of wyn.slice(0, 6)) console.log(`  ${w.k.padEnd(28)} r² ${w.r2.toFixed(2)}  (korelacja ${w.r.toFixed(2)}, stawka ${w.b.toFixed(2)} za jednostkę)`);
   const best = process.env.CECHA ? wyn.find(w => w.k === process.env.CECHA) : wyn[0];
