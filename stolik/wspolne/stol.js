@@ -2,7 +2,7 @@
 //
 // Gra (domyślny eksport pliku gry/<id>.js), wszystko na zwykłych danych (JSON), bez dostępu do ekranu:
 //   id, nazwa, krotko, plik (zasady z katalogu gry/), wersja (co z tego jest w aplikacji)
-//   opcje: [{ id, nazwa, lista: [[wartość, 'opis'], ...], dom }]   domyślna: dom albo pierwsza
+//   opcje: [{ id, nazwa, lista: [[wartość, 'opis'], ...], dom }]   domyślna: dom albo pierwsza; testOpcje(o) -> czy test/gry.mjs ma grać to połączenie opcji (pomija bezsensowne)
 //   mecz(o, los) -> m                                           stan całej gry; pola wspólne: n (graczy), nr (rozdanie od 0), punkty[], historia[]
 //   rozdaj(m, los) -> s                                         stan rozdania; pola wspólne: tura, koniec, pauza (rośnie, gdy warto się zatrzymać, np. po lewie)
 //   ruchy(s) -> [ruch]                                          ruch: liczba (karta), tekst (przycisk) albo obiekt z tokenami
@@ -13,6 +13,7 @@
 //   losuj(s, kto, los) -> s'                                    kopia s z ukrytymi kartami wylosowanymi z punktu widzenia gracza
 //   steruje(s, p) -> gracz decydujący za miejsce p              (dziadek); domyślnie p
 //   szybki(s, L, los), kandydaci(s, L), ocena(s), horyzont, miesza(s), automat(s, los)   dla bota (bot.js); automat: ruch miejsca, które gra według reguł
+//   automatWTle: automat liczy się w wątku bota (ciężki, np. przebudowa stołu), a ekran pokazuje, że bot myśli
 //   wyjasnij(s, ja) -> ['html', ...]                          okno „?”: co znaczy to, co teraz na ekranie (zadania, przyciski, pojęcia)
 //   uklady(s) -> [[nazwa, przykład, uwaga], ...]             okno „?”: ściąga układów na górze (wspolne/uklady.js; przykład np. '7♥ 7♣', figury J Q K A)
 //   zaznacz(s, karty) -> ruch | null                            zamiast tokenów: gracz zaznacza dowolne karty z ręki, gra składa z nich ruch (null: nie da się)
@@ -75,11 +76,12 @@ export function przebieg(G, m, ziarno, ruchy, ja = 0) {
   const domknij = () => { if (zakryte) w.push(`(${zakryte === 1 ? 'ruch niejawny' : zakryte + ' ruchy niejawne'})`); zakryte = 0; };
   for (const r of ruchy) {
     const p = s.tura, moj = (G.steruje ? G.steruje(s, p) : p) === ja, przed = s.ost, naraz = !!(G.naraz && G.naraz(s)), o = G.opis && (kon || moj || !naraz) ? G.opis(s, r) : '', e = typeof r === 'number' ? C.karta(r) : etykieta(G, s, r);
-    G.graj(s, r);
+    const r0 = reka(s, ja); G.graj(s, r); const dr = doReki(r0, s, ja);
     const ma = l => Array.isArray(l) && l.some(x => x && x.k === r), lewa = typeof r !== 'number' ? '' : s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa) ? 'koniec' : ma(s.lewa) ? 'w' : ''; // rdzeń gier lewowych (lewy.js)
-    if (lewa === 'koniec') { domknij(); w.push(`Lewa ${++nr}: ${s.ost.lewa.map(x => `${imie(x.p)} ${tekstHTML(C.karta(x.k))}`).join(', ')}; bierze ${imie(s.ost.bierze)}${G.poLewie ? (d => d ? '; ' + tekstHTML(d) : '')(G.poLewie(s, ja, kon)) : ''}`); continue; }
+    if (lewa === 'koniec') { domknij(); w.push(`Lewa ${++nr}: ${s.ost.lewa.map(x => `${imie(x.p)} ${tekstHTML(C.karta(x.k))}`).join(', ')}; bierze ${imie(s.ost.bierze)}${G.poLewie ? (d => d ? '; ' + tekstHTML(d) : '')(G.poLewie(s, ja, kon)) : ''}`); if (dr && !w.at(-1).includes(tekstHTML(dr).slice(8))) w.push(`${imie(ja)}: ${tekstHTML(dr)}`); continue; }
     if (lewa === 'w') continue;
     if (kon || moj || o || (!naraz && G.jawny && G.jawny(s, r, p))) { domknij(); w.push(`${imie(p)}: ${tekstHTML(o || e)}`); } else zakryte++;
+    if (dr) { domknij(); w.push(`${imie(ja)}: ${tekstHTML(dr)}`); }
   }
   domknij();
   if (kon && s.lewa && s.lewa.length) w.push(`Niepełna lewa: ${s.lewa.map(x => `${imie(x.p)} ${tekstHTML(C.karta(x.k))}`).join(', ')}`);
@@ -114,18 +116,26 @@ export function obraz(G, s, m, ja, st = {}) {
 }
 
 // G.zdarzenia(s, r, przed) -> ['html', ...]: zdarzenia po ruchu (np. serca z lewy, ruch zimy), dopisane do dziennika po wpisie o samym ruchu (s po ruchu)
-export function wpis(G, s, m, r, p, przed, o, moj, pre, ja = 0) { const w = wpisR(G, s, m, r, p, przed, o, moj, pre, ja), e = G.zdarzenia ? G.zdarzenia(s, r, przed) : null; return e && e.length ? [...(w || []), ...e] : w; }
+// r0: ręka gracza ja przed ruchem (reka(s, ja)); karty, które do niej przyszły, a których wpis nie nazwał: w nawiasie przy własnym dobraniu, inaczej osobny wpis „do ręki”
+export function wpis(G, s, m, r, p, przed, o, moj, pre, ja = 0, r0 = null) { const w = wpisR(G, s, m, r, p, przed, o, moj, pre, ja), e = G.zdarzenia ? G.zdarzenia(s, r, przed) : null, x = e && e.length ? [...(w || []), ...e] : w, d = doReki(r0, s, ja, (x || []).join(' ')); if (!d) return x; if (moj && p === ja && x && x.length && x.at(-1).startsWith('@') && /dobr|ze stosu|z talii/.test(x.at(-1))) return [...x.slice(0, -1), `${x.at(-1)} (${d.slice(8)})`]; return [...(x || []), `${nazwy(G, m)[ja] || 'Ty'}: ${d}`]; }
+// karty, które przyszły do ręki gracza ja w czasie ruchu (dobrane, wzięte, oddane przez innych): wpis „do ręki”, gdy nie nazwał ich już opis ruchu
+export const reka = (s, ja) => { const r = Array.isArray(s.rece) ? s.rece[ja] : Array.isArray(s.reka) && Array.isArray(s.reka[ja]) ? s.reka[ja] : Array.isArray(s.reka) && ja === 0 ? s.reka : null; return Array.isArray(r) && r.every(k => typeof k === 'number') ? r.slice() : null; };
+export function doReki(przed, s, ja, juz = '') {
+  const po = reka(s, ja); if (!przed || !po) return null; const zost = przed.slice(), nowe = po.filter(k => { const i = zost.indexOf(k); if (i < 0) return true; zost.splice(i, 1); return false; });
+  if (!nowe.length || nowe.every(k => tekstHTML(juz).includes(tekstHTML(C.karta(k))))) return null;
+  return 'do ręki ' + (nowe.length > 8 ? `${nowe.length} kart` : C.karty(C.sortuj(nowe)));
+}
 // --- wątek bota: ten sam skrypt, uruchomiony bez strony ---
-function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms } = e.data; try { self.postMessage({ id, w: mysl(G, odtworz(G, m, ziarno, ruchy), { ms }) }); } catch (x) { self.postMessage({ id, blad: x.message }); } }; }
+function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms, auto } = e.data; try { const d = odtworz(G, m, ziarno, ruchy); self.postMessage({ id, w: auto !== undefined ? { r: G.automat(d, los(auto)) } : mysl(G, d, { ms }) }); } catch (x) { self.postMessage({ id, blad: x.message }); } }; }
 
 export function stolik(G) {
   if (typeof document === 'undefined') return watek(G);
   C.ustawFigury(figury()); const PAM = 'stolik-' + G.id, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
   let T = null, s = null, gen = 0, poziom = null, zazn = [], podp = null, info = '', mysli = false, blad = '', pauza = 0, log = [], numer = 0, wynik = null;
   let W = null; const czeka = new Map();
-  const bot = (ms) => new Promise((ok, zle) => {
+  const bot = (ms, auto) => new Promise((ok, zle) => {
     if (!W) { W = new Worker(URL.createObjectURL(new Blob([$('kod').textContent], { type: 'text/javascript' }))); W.onmessage = e => { const c = czeka.get(e.data.id); czeka.delete(e.data.id); if (c) e.data.blad ? c[1](new Error(e.data.blad)) : c[0](e.data.w); }; W.onerror = e => { for (const c of czeka.values()) c[1](new Error(e.message || 'wątek nie wystartował')); czeka.clear(); W = null; }; }
-    const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms });
+    const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms, auto });
   });
   const zapamietaj = () => pisz(PAM, T);
   function nowa(o) { const m = kolejnyMecz(G, o, T && T.m, !!(T && T.m) && (T.gotowe || szkoda())); T = { v: G.v || 1, o, m, ziarno: noweZiarno(), ruchy: [], ms: T ? T.ms : 800, gotowe: false }; start(); }
@@ -142,15 +152,15 @@ export function stolik(G) {
         if (s.koniec) { if (!T.gotowe) { T.m2 = kopia(T.m); wynik = zamknij(G, T.m2, s); T.gotowe = true; const k = koniecMeczu(); if (k) zapiszWynik(k); } zapamietaj(); rysuj(); return; }
         zapamietaj(); rysuj(); if (stoje()) return; // np. lewa albo tura bota czeka na obejrzenie
         if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0], true); continue; } return; }
-        let r = G.automat ? G.automat(s, los((T.ziarno + T.ruchy.length * 7919) >>> 0)) : null;
+        const z = (T.ziarno + T.ruchy.length * 7919) >>> 0; let r = null; if (G.automat && G.automatWTle) { mysli = true; rysuj(); const w = await bot(T.ms, z); if (g !== gen) return; mysli = false; r = w.r; } else if (G.automat) r = G.automat(s, los(z));
         if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(T.ms); if (g !== gen) return; mysli = false; r = w.r; }
         zagraj(r);
       }
     } catch (x) { if (g === gen) { mysli = false; blad = x.message; console.warn(x.stack || x.message); rysuj(); } }
   }
   // dziennik: co zrobiły boty od twojego ostatniego ruchu (i kto wziął lewę); zostaje na ekranie do twojego ruchu
-  function zagraj(r, sam = false) { const p = s.tura, moj = kto(G, s) === 0; if (moj && !sam && !(G.cichy && G.cichy(s, r))) log = []; const N = nazwy(G, T.m), o = G.opis && G.opis(s, r), przed = s.ost, pre = moj ? null : przedRuchem(G, s, r); T.ruchy.push(r); G.graj(s, r); if (moj && !sam) pauza = s.pauza || 0;
-    const t = wpis(G, s, T.m, r, p, przed, o, moj, pre); if (t) log.push(...t.map(x => x.replace(/^@/, (N[p] || (s.dz ? 'dziadek' : 'gracz ' + p)) + ': '))); if (log.length > 24) log.splice(0, log.length - 24); }
+  function zagraj(r, sam = false) { const p = s.tura, moj = kto(G, s) === 0; if (moj && !sam && !(G.cichy && G.cichy(s, r))) log = []; const N = nazwy(G, T.m), o = G.opis && G.opis(s, r), przed = s.ost, pre = moj ? null : przedRuchem(G, s, r), r0 = reka(s, 0); T.ruchy.push(r); G.graj(s, r); if (moj && !sam) pauza = s.pauza || 0;
+    const t = wpis(G, s, T.m, r, p, przed, o, moj, pre, 0, r0); if (t) log.push(...t.map(x => x.replace(/^@/, (N[p] || (s.dz ? 'dziadek' : 'gracz ' + p)) + ': '))); if (log.length > 24) log.splice(0, log.length - 24); }
   function mojRuch(r) { const przed = s.pauza || 0; zagraj(r); pauza = przed; if (G.bezPauzy) pauza = s.pauza || 0; zazn = []; podp = null; dalej(); }
   function cofnij() {
     if (T.gotowe) { const k = koniecMeczu(); if (k) { const a = czytaj(WYN, []), i = T.zapis ? a.findLastIndex(x => x.d === T.zapis) : a.length - 1; if (i >= 0) a.splice(i, 1); pisz(WYN, a); } delete T.zapis; T.gotowe = false; delete T.m2; wynik = null; }

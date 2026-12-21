@@ -16,7 +16,7 @@ LOS I MIARY (2026-12-21)
   - ODRZUCONE: Oh Hell atu wybiera najwyżej zapowiadający (55 -> 53), Bezik/Pinochle odkryty wierzch talonu (80 -> 79, 73 -> 75), Conquian 52 karty i ręka 10 (72 -> 70-74), Mgła dwójki-zwiadowcy (92 -> 93), Duel 52 długa (98 -> 99, sufit), Kierki Omnibus (nie pasuje do polskich kierek z rozdaniami).
   - POMINIĘTE z powodem: Peasant's Revolt podgląd wyzwania (bot planuje tylko bieżące wyzwanie: pomiar nic nie powie), Skitgubbe kilka kart naraz (przebudowa fazy 1, miód +1).
   BEZ MECHANIZMU (strategia 3 to sprawa skali w przeglądzie miar, mocny już wygrywa 86-100%): Skat oficerski, Turnover, Spades, Pinochle, 358, MiniBridge. Kanasta: rynek 10-15 już mierzony (85-95%). Oh Hell: tajne zapowiedzi i łagodna punktacja już mierzone. Big Two: podawanie zrobione. Kierki: wybór rozdania odrzucony.
-- Przegląd miar w _spis na koniec, po poprawkach: brydż ma strategię 5 = sufit, równo z płytszymi grami (skala przycięta, rozważyć rozciągnięcie albo opis); los brydża brany z robra, nie z porównawczego (wziąć lepszy wariant). MiniBridge: wyrównanie PH domyślnie? (wygrane mocnego 78 -> 90%, los 3 -> 2, ale mnożenie 40 × PH: zasady 3 -> 4; teraz opcja wyłączona, miary bez zmian). Ogólnie: każda gra wg najlepszego wariantu, ta sama metoda dla wszystkich.
+- PRZEGLĄD MIAR ZROBIONY (2026-12-21, dawnym sposobem: liczby z symulacji przy każdej grze, ocena na oko, najkorzystniejsza opcja; zmienił się głównie los): Scopa 1·2·4, Lampart 1·2·3, Duel 52 1·4·3, Spades 2·3·3, Skat oficerski 2·3·3, Kasyno 2·3·3, Cuttle 2·3·3, Trzy rzędy 2·2·3, 358 2·3·3, Conquian 2·2·3, Kanasta 2·4·3, Card Capture 2·2·3. Skala strategii poszerzona do 6 (brydż 1·5·6, los z porównawczego). Bez zmian z wątpliwością: MiniBridge (PH: los 2, ale zasady 4, miód ten sam), Front i German Whist (nowy pomiar z innym przeciwnikiem), Gin (bot Stolika nie lepszy od słabego: 45%, zasady mówią 92%; do sprawdzenia bot). Skat/Poker na 6 tylko z dowodem (nie ma pomiaru głębi powyżej 5).
 
 SYNCHRONIZACJA STOLIKA (dopisane 2026-12-21)
 - Przez prywatne repo na GitHubie: najprostsze, zero zależności poza gh (bez serwera bazy). Bez wielu użytkowników: każdy ma swoje dane.
@@ -30,7 +30,7 @@ MUMINKI W STOLIKU
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
 DALEKA PRZYSZŁOŚĆ
-- Bukiety Mamusi (i Machiavelli) na Stoliku: ręczne przesadzanie stołu zamiast układania przez aplikację, jeśli po zagraniu wyjdzie za łatwo albo nudno (teraz aplikacja sama rozcina ścieżki, a to główna łamigłówka gry).
+- Bukiety Mamusi na Stoliku: ręczne przesadzanie stołu (w Machiavellim zrobione 2026-12-21: Przekładaj sam; mechanizm do przeniesienia), jeśli po zagraniu wyjdzie za łatwo albo nudno (teraz aplikacja sama rozcina ścieżki, a to główna łamigłówka gry).
 - Konstrukcja na Stoliku (zaparkowana 2026-12-17, miód +1): wersja krótka, 6 kart w górę, użyty król odpada. Zasady: gry/wybrane/inne-konstrukcja.txt, bot do wzięcia z sim/konstrukcja.mjs. Do rozwiązania: duża plansza na ekranie, partie zakleszczone blokadami (rzadkie).
 
 ANGIELSKI (bardzo niski priorytet; decyzja 2026-12-18: kod nigdy, reszta opcjonalnie i dopiero po ustabilizowaniu kolekcji)

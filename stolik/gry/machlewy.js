@@ -29,6 +29,7 @@ const G = {
     L.push('koniec'); return L;
   },
   // wszystkie boty: proste reguły (drzewo z przebudową w każdej próbie byłoby za wolne)
+  automatWTle: true,
   automat(s) {
     if (s.koniec) return null; const p = s.tura, r = s.rece[p];
     if (s.faza === 'lewa') { const L = G.ruchy(s), nisko = t => t.reduce((a, b) => silna(s, b) < silna(s, a) ? b : a); if (!s.lewa.length) { const bez = L.filter(k => S(k) !== s.atu); return nisko(bez.length ? bez : L); }

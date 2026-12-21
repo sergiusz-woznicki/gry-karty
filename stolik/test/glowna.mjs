@@ -1,7 +1,7 @@
 // Strona główna z dist/: zrzuty 1000 i 390 px (jasny i ciemny), nic nie wystaje w bok, filtry, oceny, legenda mechanik i okno „?” działają. node test/glowna.mjs katalog
 import { chromium } from 'playwright-core'; import http from 'node:http'; import { readFileSync, existsSync } from 'node:fs'; import assert from 'node:assert/strict';
 const D = 'C:/serg/data/gry-karty/stolik/dist', srv = http.createServer((q, o) => { const p = D + q.url.split('?')[0] + (q.url.endsWith('/') ? 'index.html' : ''); if (!existsSync(p)) { o.statusCode = 404; return o.end('<p>gra</p>'); } o.setHeader('content-type', p.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8'); o.end(readFileSync(p)); }).listen(0);
-const br = await chromium.launch({ channel: 'chrome' }); const K = process.argv[2], adres = `http://localhost:${srv.address().port}/`;
+const br = await chromium.launch({ channel: 'chrome' }); const K = process.argv[2] || (await import('node:os')).tmpdir(), adres = `http://localhost:${srv.address().port}/`;
 const widoczne = pg => pg.evaluate(() => [...document.querySelectorAll('main a')].filter(a => !a.hidden).map(a => a.getAttribute('href')));
 for (const ciemny of [false, true]) for (const [w, h] of [[1000, 1400], [390, 1600]]) {
   const pg = await br.newPage({ viewport: { width: w, height: h } }); if (ciemny) await pg.addInitScript(() => localStorage.setItem('stolik-motyw', 'ciemny')); await pg.goto(adres); await pg.waitForTimeout(300);

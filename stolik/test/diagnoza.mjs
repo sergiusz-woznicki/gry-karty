@@ -3,7 +3,7 @@
 // 2. reguły: rodzaje ruchów w partiach szybkich botów: w ilu decyzjach dostępne i jak często wybierane; rodzaj nigdy niedostępny lub nigdy niewybierany to sygnał, że reguła nie działa
 import { readFileSync } from 'node:fs'; import { LISTA } from './lista.mjs'; import { los } from '../wspolne/los.js'; import { klucz, kto } from '../wspolne/bot.js'; import { nowyMecz, obraz, tokeny, etykieta } from '../wspolne/stol.js';
 const tylko = process.argv.slice(2), N = +process.env.N || 12;
-const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => (o.dom !== undefined ? [[o.dom]] : o.lista).map(([v]) => ({ ...x, [o.id]: v }))), [{}]); // opcje z dom (liczby, np. własna armia): tylko domyślna
+const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => (o.dom !== undefined ? [[o.dom]] : o.lista).map(([v]) => ({ ...x, [o.id]: v }))), [{}]).filter(o => !G.testOpcje || G.testOpcje(o)); // opcje z dom (liczby, np. własna armia): tylko domyślna
 const bezTagow = h => String(h).replace(/<[^>]*>/g, '');
 // rodzaj ruchu: obiekt -> pole a/t/typ albo zestaw kluczy; tekst -> etykieta bez liczb i kart; liczba -> karta
 const rodzaj = (G, s, r) => typeof r === 'number' ? 'karta' : typeof r === 'object' && r ? (typeof r.a === 'string' ? r.a : typeof r.typ === 'string' ? r.typ : typeof r.t === 'string' ? r.t : '{' + Object.keys(r).sort().join(',') + '}') : bezTagow(etykieta(G, s, r)).replace(/[0-9]+|[♣♦♥♠★]|\b[AKQJDW]\b|BA/g, '#').replace(/\s+/g, ' ').trim().slice(0, 28) || String(r);

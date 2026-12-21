@@ -90,7 +90,7 @@ E. LEWOWE Z ZAPOWIEDZIĄ (każdy mówi, ile weźmie)
 
  * Ninety-Nine [tt-ninety-nine]: 1-4 os, 36k, średnia, K S* C*. LEW ZAP. Okazje: NKS. Miary: 2·3·5 +5.
  * Oh Hell [tt-oh-hell]: 3-7 os, 52k, średnia, K. LEW ZAP. Okazje: 8NK. Miary: 3·2·3 +1.
- * Spades [tt-spades]: 1-4 os, 52k, średnia, K S* C*. LEW ZAP. Okazje: ŻKS. Miary: 3·3·3 +0.
+ * Spades [tt-spades]: 1-4 os, 52k, średnia, K S* C*. LEW ZAP. Okazje: ŻKS. Miary: 2·3·3 +1.
  * Gongor Whist [tt-solo-lewowe]: 1 os, 32k, szybka, S. LEW ZAP DZI. Okazje: S. Miary: 3·3·3 +0.
 
 
@@ -100,7 +100,7 @@ F. LEWOWE Z NARZUCONYM CELEM (cel daje rozdanie albo zadanie)
 
  * The Crew [tt-crew]: 1-5 os, 2×52k, szybka, C S*. LEW CEL. Okazje: Ż8NK. Miary: 2·2·4 +4.
  * Kierki [tt-kierki]: 2-4 os, 52k, długa, K. LEW CEL OCZ. Okazje: NKD. Miary: 2·2·3 +2. Z podawaniem 3 kart (od 2026-12-20).
- * 358 [tt-358]: 3 os, 52k, średnia, K. LEW CEL DZI. Okazje: K. Miary: 3·3·3 +0. Opcja wyrównania PH (od 2026-12-21).
+ * 358 [tt-358]: 3 os, 52k, średnia, K. LEW CEL DZI. Okazje: K. Miary: 2·3·3 +1. Opcja wyrównania PH (od 2026-12-21).
  * Lonely Hearts [tt-lonely-hearts]: 1-2 os, 52k, średnia, S C* K*. LEW CEL SIA. Okazje: Ż8DS. Miary: 2·3·4 +3.
 
 
@@ -124,7 +124,7 @@ H. INNE LEWOWE (bez licytacji i zapowiedzi)
  * Open Whist [tt-open-whist]: 1-4 os, 52k, średnia, K S* C*. LEW ODK DZI. Okazje: Ż8DS. Miary: 1·2·4 +5.
  * Open Bridge [tt-open-whist]: 1-4 os, 52k, średnia, K. LEW LIC ODK. Okazje: Ż8DS. Miary: 1·3·4 +4.
  * Turnover Bridge [tt-turnover-bridge]: 1-2 os, 52k, szybka, K S*. LEW ODK. Okazje: 8DS. Miary: 2·2·3 +2.
- * Skat oficerski [tt-skat-oficerski]: 1-2 os, 32k, szybka, K S*. LEW ODK OCZ. Okazje: 8DS. Miary: 3·3·3 +0.
+ * Skat oficerski [tt-skat-oficerski]: 1-2 os, 32k, szybka, K S*. LEW ODK OCZ. Okazje: 8DS. Miary: 2·3·3 +1.
  * Cross Purposes [tt-cross-purposes]: 2, 4 os, 52k, szybka, K. LEW. Okazje: KD. Miary: 1·2·4 +5.
  * Optrita: Lines [tt-optrita]: 1-2 os, 54k, średnia, S C* K*. LEW SIA. Okazje: ŻDS. Miary: 1·3·4 +4.
 
@@ -136,8 +136,8 @@ I. UKŁADOWE (remiki: układy na stół)
  * Machiavelli [uk-machiavelli]: 1-5 os, 52-104k, średnia, K S* C*. UKŁ PRZ DOB. Okazje: Ż8NKS. Miary: 2·1·5 +7.
  * Remik z rynkiem [uk-remik-rynek]: 2-5 os, 52-104k, średnia, K. UKŁ RYN. Okazje: 8NKD. Miary: 2·2·3 +2.
  * Gin [uk-gin]: 2 os, 52k, średnia, K. UKŁ DOB. Okazje: D. Miary: 2·2·3 +2.
- * Conquian [uk-conquian]: 2-3 os, 40k, szybka, K. UKŁ DOB. Okazje: D. Miary: 3·2·3 +1.
- * Kanasta [uk-kanasta]: 2-4 os, 108k, średnia, K. UKŁ DOB RYN. Okazje: NK. Miary: 3·4·3 -1.
+ * Conquian [uk-conquian]: 2-3 os, 40k, szybka, K. UKŁ DOB. Okazje: D. Miary: 2·2·3 +2.
+ * Kanasta [uk-kanasta]: 2-4 os, 108k, średnia, K. UKŁ DOB RYN. Okazje: NK. Miary: 2·4·3 +0.
  * Mahjong karciany [uk-mahjong]: 1-4 os, 2×52k, średnia, K S C. UKŁ DOB. Okazje: NKDS. Miary: 3·3·3 +0.
 
 
@@ -164,7 +164,7 @@ L. POKEROWE (układy pokerowe)
 
  * Poker [inne-poker]: 2-10 os, 52k, długa, K. POK BLF. Okazje: NKD. Miary: 3·3·5 +4. Klasyka: Texas Hold'em, Omaha, dobierany, stud.
  * Poker równoległy [inne-poker-rownolegly]: 2 os, 2×32k, szybka, K. POK CIE. Okazje: ND. Miary: 1·2·3 +3. Klasyka (Quintet, Phillips 1953).
- * Trzy rzędy [inne-trzy-rzedy]: 2-4 os, 52k, szybka, K. POK ODK RYN. Okazje: NKD. Miary: 3·2·3 +1. Nowa (Open-Face Chinese Poker z rynkiem). Rynek 6 domyślnie, 4 w opcji (od 2026-12-21).
+ * Trzy rzędy [inne-trzy-rzedy]: 2-4 os, 52k, szybka, K. POK ODK RYN. Okazje: NKD. Miary: 2·2·3 +2. Nowa (Open-Face Chinese Poker z rynkiem). Rynek 6 domyślnie, 4 w opcji (od 2026-12-21).
  * Front [inne-front]: 1-2 os, 52k, średnia, K S C. POK BIT. Okazje: 8NDS. Miary: 2·2·4 +4. Wariant: pięć kart na flagę (jak w pokerze), 5 flag.
 
 
@@ -172,8 +172,8 @@ L. POKEROWE (układy pokerowe)
 M. ZDOBYWANIE KART (ze stołu, z licytacji, z draftu)
 ==============================================
 
- * Kasyno [mix-kasyno-scopa]: 2-4 os, 52k, szybka, K. ZBI. Okazje: 8KD. Miary: 3·3·3 +0. Opcja Royal: figury jak liczby (od 2026-12-21).
- * Scopa [mix-kasyno-scopa]: 2-3 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·2·4 +4. Cała talia od razu (od 2026-12-21; klasycznie po 3 w opcji).
+ * Kasyno [mix-kasyno-scopa]: 2-4 os, 52k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·3·3 +1. Opcja Royal: figury jak liczby (od 2026-12-21).
+ * Scopa [mix-kasyno-scopa]: 2-3 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 1·2·4 +5. Cała talia od razu (od 2026-12-21; klasycznie po 3 w opcji).
  * Scopone [mix-kasyno-scopa]: 4 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·2·4 +4.
  * Kamienice [inne-kamienice]: 2-5 os, 52k, średnia, K. AUK CIE. Okazje: 8NKD. Miary: 2·2·4 +4. Nowa (w stronę For Sale).
  * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4.
@@ -186,8 +186,8 @@ N. POJEDYNKI (głównie we dwoje: blef, większość, moce kart)
 
  * Patroni [inne-patroni]: 2 os, 21 z 52k, szybka, K. WIĘ CIE. Okazje: D. Miary: 2·2·4 +4. Nowa (w stronę Hanamikoji).
  * GOPS [inne-gops]: 2-3 os, 52k, szybka, K. CIE BLF. Okazje: 8D. Miary: 1·1·3 +4.
- * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 3·3·3 +0. Ręce jawne domyślnie, zakryte w opcji (od 2026-12-21).
- * Lampart [inne-lampart]: 2 os, 2×52k, średnia, K. TAB DOB MOC. Okazje: 8ND. Miary: 2·2·3 +2. Klasyka (Robert Abbott, 1963). Domyślnie wolno brać wierzch odrzuconych [P], oryginał w opcji (od 2026-12-21).
+ * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 2·3·3 +1. Ręce jawne domyślnie, zakryte w opcji (od 2026-12-21).
+ * Lampart [inne-lampart]: 2 os, 2×52k, średnia, K. TAB DOB MOC. Okazje: 8ND. Miary: 1·2·3 +3. Klasyka (Robert Abbott, 1963). Domyślnie wolno brać wierzch odrzuconych [P], oryginał w opcji (od 2026-12-21).
  * Kwadrat [inne-kwadrat]: 2 os, 16k, szybka, K. SIA ODK. Okazje: 8ND. Miary: 1·1·4 +6. Autor: Lech Pijanowski. Dwa rozdania na tych samych kartach, zamiana rąk. Opisany wariant na 4 os.
  * Konstrukcja [inne-konstrukcja]: 2 os, 3×52k, średnia, K. MAP SIA ODK. Okazje: ND. Miary: 2·3·3 +1. Klasyka (Robert Abbott, 1963). Polecana wersja krótka; pełna jest długa. Poza Stolikiem.
 
@@ -209,10 +209,10 @@ P. KLIMATYCZNE (klimat jest trzonem gry)
  * Regicide [tt-regicide]: 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3.
  * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2.
  * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP MOC. Okazje: ND. Miary: 1·3·5 +6.
- * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 3·4·3 -1.
+ * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 1·4·3 +1.
  * Zaciąg [inne-zaciag]: 1-3 os, 2×52k, średnia, K S* C*. TAL RYN TAB SIL. Okazje: ŻND. Miary: 2·2·4 +4. Od 2026-12-15 z zapleczem, rynek losowy (5-10 kart).
  * Pogranicze [inne-pogranicze]: 2 os, 2×52k, średnia, K. TAL RYN MAP MOC. Okazje: ND. Miary: 2·3·4 +3.
- * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 3·2·3 +1.
+ * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·2·3 +2.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0.
  * Gridcannon [solo-gridcannon]: 1 os, 54k, szybka, S. SIA. Okazje: S. Miary: 4·3·2 -3.
  * Area 52 [solo-area-52]: 1 os, 52k, szybka, S. BIT. Okazje: S. Miary: 3·2·3 +1. Kolejność obcych do wyboru [P].

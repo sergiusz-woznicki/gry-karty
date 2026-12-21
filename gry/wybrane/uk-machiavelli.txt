@@ -20,7 +20,7 @@ Warianty
  * Dobierasz zawsze na początku tury, potem możesz wykładać. (Mniej pasowania.)
  * Limit czasu na przebudowę: klepsydra 2 min.
  * Trzydzieści sześć: pierwsze wyłożenie za co najmniej 36 oczek. Pomiń, to liczenie.
- * Rynek: zamiast zakrytego stosu 5 odkrytych kart, uzupełnianych. Mniej losu, więcej wyboru.
+ * Rynek: zamiast zakrytego stosu 5 odkrytych kart (albo 8, 12), uzupełnianych. Mniej losu, więcej wyboru.
  * Wynik za dłuższą grę: po zamknięciu minus 1 za każdą kartę na ręce; do -30.
  * Remik-rozbójnik jako łagodna wersja: wolno dokładać i zabierać skrajne karty układów, bez pełnej przebudowy.
 

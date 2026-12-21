@@ -1,7 +1,7 @@
 // Wszystkie gry w Node: node test/gry.mjs [id...]. Zasady się domykają, karty się nie gubią, bot i ekran nie znają cudzych kart, bot wygrywa z losowym.
 import assert from 'node:assert/strict'; import { readdirSync } from 'node:fs'; import { LISTA, szczegolowe as szcz } from './lista.mjs'; import { los } from '../wspolne/los.js'; import { klucz, kopia, kto, mysl } from '../wspolne/bot.js'; import { domyslne, nowyMecz, obraz, odtworz, podziel, przebieg, przedRuchem, tokeny, wpis, zamknij } from '../wspolne/stol.js'; import { karta } from '../wspolne/karty.js';
 const tylko = process.argv.slice(2), N = +process.env.N || 30, PROB = +process.env.PROB || 60, szczegolowe = szcz(LISTA[0]?.pref || 'gra-');
-const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => (o.dom !== undefined ? [[o.dom]] : o.lista).map(([v]) => ({ ...x, [o.id]: v }))), [{}]); // opcje z dom (liczby, np. własna armia): tylko domyślna
+const wszystkieOpcje = G => (G.opcje || []).reduce((a, o) => a.flatMap(x => (o.dom !== undefined ? [[o.dom]] : o.lista).map(([v]) => ({ ...x, [o.id]: v }))), [{}]).filter(o => !G.testOpcje || G.testOpcje(o)); // opcje z dom (liczby, np. własna armia): tylko domyślna
 const posortuj = t => t.slice().sort((a, b) => a - b), widok = (G, s, m, ja) => { const o = obraz(G, s, m, ja); return JSON.stringify([o.gora, o.gracze, o.srodek, o.reka, o.L, o.d.przyciski.map(r => G.etykieta ? G.etykieta(s, r) : r), o.w.pytanie]); };
 // każdy legalny ruch gracza da się wyklikać tak jak na ekranie: jego znaczniki są na ekranie i aktywne po kolei, a na końcu wybiera się właśnie on
 // (tak wyszedł bug kupna w Zaciągu: rynek miał inne znaczniki niż ruchy, a klikający losowo test w Chrome klikał wtedy „Koniec zakupów”)
