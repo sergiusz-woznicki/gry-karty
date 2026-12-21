@@ -46,3 +46,4 @@ Skąd te liczby (bot ze Stolika kontra prosta heurystyka, 70 meczów)
  * Mocny wygrywa: bezik 69%, pinochle 86%; bez oczek: bezik 74%, pinochle 84%.
  * Gdy w wersji bez oczek liczyć wszystkie lewy, mocny wygrywa 90-94%, ale meldunki tracą sens (ok. 5 punktów na rozdanie przy 24-32 za lewy). Dlatego liczy się tylko końcówka.
  * Na rozdanie (razem oboje): w beziku 3 pary, 1 bezik, 1-2 czwórki, sekwens co piąte rozdanie, podwójny bezik co siedemnaste.
+ * Odrzucone (2026-12-21, sim/mocni.mjs, 400 meczów po 4 rozdania): wierzchnia karta talonu odkryta (jak German Whist): bezik 80 -> 79%, pinochle 73 -> 75%. Nic.

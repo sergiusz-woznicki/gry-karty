@@ -21,3 +21,4 @@ Inne tryby: solo, koop - nie ma.
 Podpowiedzi: pamiętaj, które karty już nie wrócą (odrzucone karty są martwe); wymuszenie potrafi zabić przeciwnikowi plan: patrz, jaka karta psuje mu liczbę kart na ręce; trzymaj otwarte dwa kierunki.
 
 Skąd te liczby (sim/pom-inne.js conquian): stos kończy się bez zwycięzcy w ok. 7% partii; rozstrzyganie "kto wyłożył więcej" daje wynik w 3/4 z nich.
+Odrzucone (2026-12-21, boty Stolika, sim/mocni.mjs, 800 meczów po 4): talia 52 (70% wobec 72), po 10 kart z celem 11 (73), oba (74). Nic.

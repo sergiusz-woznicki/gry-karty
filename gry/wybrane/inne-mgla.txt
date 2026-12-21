@@ -37,3 +37,4 @@ Skąd te liczby (sim/mgla.js; w symulacji pierwsze cztery karty losowe)
 
  * Gracz liczący wygrywa z losowym 99%, z zachłannym 76. Zaczynający 54. Ok. 19 tur na gracza, 11 starć. Pat w 4% partii, remis 1% (z wchodzeniem na pole: liczący 72%, pat 3%).
  * W szkicu każdy miał 26 kart; po jednym kolorze strony są równe i wystarczy pamiętać trzynaście.
+ * Odrzucone (2026-12-21, boty Stolika, 600 partii): dwójki jako zwiadowcy (dowolnie daleko po prostej): mocny 93% wobec 92. Nic.

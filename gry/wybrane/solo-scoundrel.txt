@@ -16,6 +16,7 @@ W skrócie: przechodzisz loch pokojami po cztery karty: potwory, broń, mikstury
  * Talia przejdziona: wygrana, wynik = życie (albo życie + ostatnia mikstura, gdy masz 20). Zero: przegrana.
 
 Bez plecaka: oryginał, dużo losu (mocny wygrywa 6-8%).
+Plecak na 2 karty [P]: więcej planowania naprzód; wyjmujesz dalej jedną kartę na pokój.
 
 Inne tryby: koop - wspólnie decydujecie; kompet - kolejno przez tę samą talię (kto dalej).
 
@@ -25,4 +26,5 @@ Podpowiedzi: pierwszą broń bierz wcześnie na słabe potwory; mikstur nie marn
 Skąd te liczby (sim/ratunek.js scoundrel; mocny sprawdza ruchy rolloutami, prosty bierze najlepszy wynik pokoju)
 
  * Oryginał: mocny wygrywa 6-8%, prosty 0%. Z plecakiem: mocny 27-32%, prosty 1-3%. Wygrana rzadka, ale zależy od gry.
+ * Plecak na 2 karty (2026-12-21, 600 gier): mocny 43%, prosty 3% (plecak 1: 20 / 1%, bez: 4 / 0%). Bot Stolika: 43 -> 68%. Opcja.
  * Odrzucone: podgląd następnego pokoju (mocny 6%, nic nie daje bez plecaka; z plecakiem 20-24%), pokój 5 kart, życie 25 (z plecakiem 29%: nic nie zmienia).

@@ -22,3 +22,4 @@ Skąd te liczby
  * Koop (bez haka, zapowiedzi jawne, rozdania 1-8, wspólne życia) wyrzucony: w symulacji 4 os mocni mają średnio 11,4 pudła na partię, słabi 12,5. Za trudne i prawie bez wpływu gry.
  * Tajne zapowiedzi (sim/pom-lew.js ohhell, 4 os, rozdania od 10 do 1): mocny wygrywa 43% (jawne z hakiem: 40%, losowo byłoby 25%); trafia 65% zapowiedzi, prości 56%.
  * Łagodna punktacja (o jedną lewę obok: połowa) odrzucona (sim/lagodna.mjs, 4 os, 240 partii): mocny wygrywa 60% przy dokładnej, 50% przy ±1, 52% przy tylko +1. Przy rękach po kilka kart „o jedną obok” obejmuje prawie każdy wynik i precyzja przestaje się liczyć. Tu łagodzi już wariant „1 za lewę”.
+ * Odrzucone (2026-12-21, sim/mocni.mjs, 800 partii 4 os): atu wybiera ten, kto zapowiedział najwięcej (zapowiedzi bez atu): mocny 53% wobec 55% z odkrytą kartą. Nic.

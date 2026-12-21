@@ -8,11 +8,11 @@ const pct = (x, n) => (100 * x / n).toFixed(0) + '%';
 // ===================== SCOUNDREL =====================
 // karta {k: 'm'|'w'|'p', v}
 function scDeck() { const d = []; for (let s = 0; s < 2; s++) for (let v = 2; v <= 14; v++) d.push({ k: 'm', v }); for (let v = 2; v <= 10; v++) d.push({ k: 'w', v }, { k: 'p', v }); return E.shuffle(d); }
-const scClone = s => ({ life: s.life, w: s.w, last: s.last, deck: s.deck.slice(), room: s.room.slice(), skipped: s.skipped, bag: s.bag, potUsed: false });
+const scClone = s => ({ life: s.life, w: s.w, last: s.last, deck: s.deck.slice(), room: s.room.slice(), skipped: s.skipped, bag: s.bag.slice(), potUsed: false });
 function scEval(s, o) { // ocena stanu: zycie + uzytecznosc broni + plecak
   if (s.life <= 0) return -1000;
   const eff = s.w ? Math.min(s.w, s.last ? s.last - 1 : 14) : 0;
-  return s.life + 0.9 * eff + (s.bag ? (s.bag.k === 'w' ? 0.5 * s.bag.v : 0.6 * s.bag.v) : 0);
+  return s.life + 0.9 * eff + s.bag.reduce((a, b) => a + (b.k === 'w' ? 0.5 : 0.6) * b.v, 0);
 }
 // wszystkie zakonczenia rozpatrzenia pokoju: lista stanow
 function scEnds(s, o) {
@@ -20,11 +20,11 @@ function scEnds(s, o) {
   const rec = (st, done, usedBag) => {
     if (st.life <= 0) { out.push(st); return; }
     if (done === take || !st.room.length) { st.potUsed = false; out.push(st); return; }
-    if (st.bag && !usedBag) { const b = st.bag, t = scClone(st); t.potUsed = st.potUsed; t.bag = null; if (b.k === 'w') { t.w = b.v; t.last = 0; } else if (!t.potUsed) { t.life = Math.min(o.life || 20, t.life + b.v); t.potUsed = true; } rec(t, done, true); }
+    if (!usedBag) for (let j = 0; j < st.bag.length; j++) { const b = st.bag[j], t = scClone(st); t.potUsed = st.potUsed; t.bag.splice(j, 1); if (b.k === 'w') { t.w = b.v; t.last = 0; } else if (!t.potUsed) { t.life = Math.min(o.life || 20, t.life + b.v); t.potUsed = true; } rec(t, done, true); }
     for (let i = 0; i < st.room.length; i++) { const c = st.room[i];
       const base = () => { const t = scClone(st); t.potUsed = st.potUsed; t.room.splice(i, 1); return t; };
-      if (c.k === 'w') { const t = base(); t.w = c.v; t.last = 0; rec(t, done + 1, usedBag); if (o.bag && !st.bag) { const u = base(); u.bag = c; rec(u, done + 1, usedBag); } }
-      else if (c.k === 'p') { const t = base(); if (!t.potUsed) { t.life = Math.min(o.life || 20, t.life + c.v); t.potUsed = true; } rec(t, done + 1, usedBag); if (o.bag && !st.bag) { const u = base(); u.bag = c; rec(u, done + 1, usedBag); } }
+      if (c.k === 'w') { const t = base(); t.w = c.v; t.last = 0; rec(t, done + 1, usedBag); if (st.bag.length < (o.bag || 0)) { const u = base(); u.bag.push(c); rec(u, done + 1, usedBag); } }
+      else if (c.k === 'p') { const t = base(); if (!t.potUsed) { t.life = Math.min(o.life || 20, t.life + c.v); t.potUsed = true; } rec(t, done + 1, usedBag); if (st.bag.length < (o.bag || 0)) { const u = base(); u.bag.push(c); rec(u, done + 1, usedBag); } }
       else { const t = base(); t.life -= c.v; rec(t, done + 1, usedBag);
         if (st.w && (!st.last || c.v <= st.last)) { const u = base(); u.life -= Math.max(0, c.v - st.w); u.last = c.v; rec(u, done + 1, usedBag); } } }
   };
@@ -40,7 +40,7 @@ function scRun(s, o, pol) { for (let t = 0; t < 60; t++) { if (s.life <= 0) retu
 function scStrong(M, K) { return (s, o) => {
   const ends = scEnds(s, o).map(e => (e.skipped = false, e)); if (!s.skipped && s.deck.length) { const t = scClone(s); t.deck.push(...t.room); t.room = []; t.skipped = true; ends.push(t); }
   // unikalne, top K wg oceny
-  const seen = new Map(); for (const e of ends) { const k = [e.life, e.w, e.last, e.bag ? e.bag.k + e.bag.v : '', e.room.map(c => c.k + c.v).sort().join(), e.skipped].join('|'); if (!seen.has(k)) seen.set(k, e); }
+  const seen = new Map(); for (const e of ends) { const k = [e.life, e.w, e.last, e.bag.map(c => c.k + c.v).sort().join(), e.room.map(c => c.k + c.v).sort().join(), e.skipped].join('|'); if (!seen.has(k)) seen.set(k, e); }
   let cand = [...seen.values()].sort((x, y) => scEval(y, o) - scEval(x, o)).slice(0, K);
   const pk = o.peek || 0; let best = cand[0], bv = -1e9;
   for (const e of cand) { let sum = 0;
@@ -50,7 +50,7 @@ function scStrong(M, K) { return (s, o) => {
 function scoundrel() {
   const o = { room: 4, take: 3, peek: 0, bag: 0, ...O };
   let ws = 0, wg = 0, ls = 0, lg = 0, both = 0;
-  for (let g = 0; g < N; g++) { const d = scDeck(); const st = () => { const s = { life: o.life || 20, w: 0, last: 0, deck: d.slice(), room: [], skipped: false, bag: null }; scFill(s, o); return s; };
+  for (let g = 0; g < N; g++) { const d = scDeck(); const st = () => { const s = { life: o.life || 20, w: 0, last: 0, deck: d.slice(), room: [], skipped: false, bag: [] }; scFill(s, o); return s; };
     // podglad: mocny zna 'peek' kart talii (zawsze odkryte), prosty tez, ale nie liczy
     const r1 = Math.max(0, scRun(st(), o, scStrong(+O.M || 6, +O.K || 6))), r2 = Math.max(0, scRun(st(), o, scGreedy));
     if (r1) { ws++; ls += r1; } if (r2) { wg++; lg += r2; } if (r1 && r2) both++; }

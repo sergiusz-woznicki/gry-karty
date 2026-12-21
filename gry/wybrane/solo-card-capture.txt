@@ -24,6 +24,6 @@ Inne tryby
 
  * Kompet / koop: brak.
 
-Wariant: rząd 6 albo 8 kart zamiast czterech (przygotowanie i uzupełnianie). Więcej wyboru i dużo łatwiej: bot w Stoliku wygrywa przy 4 / 6 / 8 ok. 8 / 32 / 40% (25 gier, z grubsza).
+Wariant: rząd 6 albo 8 kart zamiast czterech (przygotowanie i uzupełnianie). Więcej wyboru i dużo łatwiej: bot w Stoliku wygrywa przy 4 / 6 / 8 ok. 8 / 32 / 40% (25 gier, z grubsza). Bez limitu czasu (sim/solo-mocni.mjs, 240 gier, 2026-12-21): mocny (200 prób) przy 4 / 6 kartach 59 / 86%, słaby (15 prób) 0 / 0%.
 
 Podpowiedzi: buduj talię z dwóch kolorów na raz; nie bierz 5-7 bez planu na 10; jokerów pilnuj do wysokich kart; usuwaj śmieci poświęceniem, dopóki rząd niski.

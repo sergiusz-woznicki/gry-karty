@@ -12,7 +12,7 @@ Przygotowanie
 
 Tura
 
- * Dobierz kartę. Potem jedną kartę połóż albo odrzuć (odkrytą). Położonych i odrzuconych nikt nie bierze z powrotem.
+ * Dobierz kartę z talii albo weź wierzchnią kartę odrzuconych [P]. Potem jedną kartę połóż albo odrzuć (odkrytą). Położonych nikt nie bierze z powrotem; odrzucając, oddajesz kartę przeciwnikowi.
  * Talia się skończyła: grasz dalej bez dobierania, do ostatniej karty.
 
 Gdzie co kłaść
@@ -41,6 +41,7 @@ Partia: 4 rozdania, rozdajecie na zmianę. Wygrywa suma.
 Warianty
 
  * Pierwotnie (1963, tak jest u Pijanowskiego): kolor 2 zamiast 3, koniec od 5, podwójnie powyżej 5. Autor zmienił to później, bo mało komu opłacało się zbierać kolor.
+ * Oryginał: dobiera się tylko z talii, odrzuconych nikt nie bierze.
  * 4 os w parach: jeden kwadrat na parę, po 8 kart, gracie na zmianę. Przed zakończeniem wolno spytać partnera; jego odpowiedź wiąże. Autor tę wersję porzucił.
 
 Inne tryby: solo, koop nie ma.
@@ -60,3 +61,4 @@ Skąd te liczby (sim/lampart.mjs, pary rozdań na tych samych kartach z zamianą
  * Rozdanie: ok. 40 ruchów, razem. W 99% ktoś kończy przed wyczerpaniem kart, średnio z kwadratem wartym 8.
  * Zaczynający wygrywa 54%. Każda karta ma co robić: na rozdanie 2-3 króle, 2-3 damy, 4 walety u przeciwnika, 4 zwykłe karty położone przeciwnikowi.
  * Wersja pierwotna jest trochę krótsza (36 ruchów), poza tym podobna.
+ * Boty Stolika (2026-12-21, sim/mocni.mjs, 400 partii po 4 rozdania, mocny 200 prób, słaby 15): z odrzuconymi mocny wygrywa 97% zamiast 90%, przewaga 1,02 zamiast 0,61 odchylenia. Dlatego domyślnie z odrzuconymi.

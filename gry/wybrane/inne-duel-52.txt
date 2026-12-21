@@ -28,3 +28,4 @@ Tryby
  * Koop: nie ma.
 
 Podpowiedzi: nie pchaj wszystkiego na jeden tor (5 jest mocne, ale odsłania plan); waleta lecz siódemką; królową trzymaj na koniec, gdy bazy ożyją.
+Skąd te liczby (boty Stolika, sim/mocni.mjs, 200 partii, 2026-12-21): mocny wygrywa 98% (długa, cała talia: 99%). Wariant długi nic nie zmienia.

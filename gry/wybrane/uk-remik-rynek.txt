@@ -22,3 +22,4 @@ Inne tryby: solo nie ma; koop: zob. uk-machiavelli.txt.
 Podpowiedzi: nie bierz z rynku karty, która nie łączy się z dwiema; licz, które rangi zeszły; karty oddawane na koniec tury czytaj jako listę tego, czego ktoś nie potrzebuje.
 
 Skąd te liczby (sim/pom-inne.js remikrynek; 2 os, 4 rozdania): gracz wybierający z rynku pod swoje układy i używający rozbójnika wygrywa z prostym 79%, remis 6%; przy rynku 3 kart 71%, przy 8 kartach 84%, przy 12 91%, przy 20 97% (tu już prawie samo liczenie). 3+ os niesprawdzone.
+Ponownie 2026-12-21 (4000 partii): rynek 5: 78%, 8: 85%, 12: 91%.
