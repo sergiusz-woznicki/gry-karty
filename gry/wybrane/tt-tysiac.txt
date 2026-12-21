@@ -69,3 +69,4 @@ Skąd te liczby (sim/tysiac.js; gracz mocny liczy rozgrywkę Monte Carlo i licyt
  * Meldunek (1500 rozdań): kontrakt wykonany 36%, gdy obrona wie o drugiej karcie, 36%, gdy nie wie; meldując dopiero przy czterech kartach 30%; bez meldunków 1%.
  * 2 os: mocny ze średnim wygrywa partię w 100% (średni licytuje zgrubnie i gra regułami), 95% (gra dobrze, licytuje za wysoko), 82% (licytuje dobrze, gra regułami). Bez oczek 98% i 75%. Związek siły ręki z wynikiem 0,22 (bez oczek 0,33): mniej losu niż we troje.
  * 2 os, meldunek: od razu 60% wykonanych, przy czterech kartach 65%, bez meldunków 1%.
+ * Wyrównanie PH bez oczek (2026-12-21, sim/wyrownanie.mjs, 2400 meczów po 8): PH tłumaczy 11% wyniku rozdania, mocny wygrywa 55 -> 57% po fakcie, w grze bez zmian. Odrzucone. Na oczka też nic.

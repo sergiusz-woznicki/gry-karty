@@ -21,4 +21,7 @@ export const lew = n => ile_(n, 'lewa', 'lewy', 'lew'), kart = n => ile_(n, 'kar
 // oczka i starszeństwo A 10 K Q J 9 8 7 (Schnapsen, Skat, Tysiąc)
 export const oczka = k => S(k) === 4 ? 0 : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 2, 3, 4, 11][R(k)], sumaOczek = t => t.reduce((a, k) => a + oczka(k), 0), SILA10 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 10, 11, 12, 14], silaSkat = k => SILA10[R(k)];
 export const koniecPartii = (m, prog) => { const naj = Math.max(...m.punkty); if (naj < prog) return null; return wynikPartii(m); };
+// wyrównanie wg siły ręki (jak PH w Półbrydżu): kto ma mniej od najsilniejszego, dopisuje ile(różnica); sim/wyrownanie.mjs
+export const PH = r => r.reduce((a, k) => a + (S(k) < 4 ? Math.max(0, R(k) - 10) : 0), 0);
+export const wyrownanie = (sila, ile) => sila.map(x => ile(Math.max(...sila) - x));
 export const wynikPartii = m => { const naj = Math.max(...m.punkty), ja = m.punkty[0] === naj, remis = ja && m.punkty.filter(x => x === naj).length > 1; return { wygrana: remis ? null : ja, tekst: `${remis ? 'Remis' : ja ? 'Wygrałeś' : 'Przegrałeś'} ${m.punkty.join(' : ')}` }; };

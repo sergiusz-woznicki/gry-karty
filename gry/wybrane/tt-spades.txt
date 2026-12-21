@@ -52,3 +52,4 @@ Skąd te liczby (sim/reszta.js; mocny / słaby)
 
  * Koop 2 os 86 / 43%, solo 79 / 31%. Automa wykonuje 69-88% kontraktów. Nulla w symulacji nie było.
  * Kompetytywnie 4 os (sim/pom-lew.js spades): mocna para (licytuje z rozkładu, gra z losowaniem rąk) wygrywa do 500: 50%, prościej do 40: 56%, krótsza partia. Zwykła heurystyka gra Spades prawie tak dobrze jak liczący gracz.
+ * Los (2026-12-21, Stolik, sim/mocni.mjs, 4 os do 500, 300 meczów po 8 rozdań): mocna para wygrywa 97%; zgodność powtórek 0,38. Wymiana z partnerem niepotrzebna (i w Tichu nic nie dała).

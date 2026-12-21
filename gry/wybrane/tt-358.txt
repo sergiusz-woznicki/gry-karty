@@ -28,6 +28,13 @@ Punkty
  * Po 9 rozdaniach (każdy rozdaje 3 razy) wygrywa najwyższa suma.
 
 
+Wyrównanie PH (opcja, mniej losu; najlepiej zamiast wymiany)
+
+ * Po rozdaniu, przed talonem i wymianą, każdy liczy PH w swoich 16 kartach (A 4, K 3, D 2, W 1) i mówi na głos.
+ * Kto ma mniej PH od najsilniejszego, dopisuje sobie 1 lewę za każde pełne 4 PH różnicy (różnica 9: +2). Niezależnie od tego, jak poszło rozdanie.
+ * Wymiana i tak nagradza lepszego gracza; bez wymiany wyrównanie daje to samo prościej.
+
+
 Bez wymiany (prościej)
 
  * Pomiń wymianę. Gra krótsza w tłumaczeniu, umiejętności liczą się prawie tak samo.
@@ -50,3 +57,4 @@ Skąd te liczby (sim/lewowe.js; mocny liczy Monte Carlo, średni gra regułami j
 
  * Mocny z dwoma średnimi wygrywa partię w 67% (los 33%), średnio o 10 lew na partię lepiej niż średni na tym samym miejscu. Bez wymiany 63%.
  * Wymiana podwaja rozrzut wyników (kto raz wygra, dostaje lepsze karty), ale przewaga mocnego rośnie razem z nim.
+ * Wyrównanie PH (2026-12-21, sim/wyrownanie.mjs i sim/mocni.mjs SOLO=1 ZAMKNIJ=1, 800 meczów po 9): mocny wygrywa z wymianą 88 -> 90%, bez wymiany 81 -> 89%. PH tłumaczy ok. 1/6 wyniku rozdania; stawka z kalibracji 0,27 lewy za PH, czyli 1 za 4 PH; wyższa szkodzi (×2: 79%, ×3: 68%).

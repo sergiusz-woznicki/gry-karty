@@ -80,7 +80,7 @@ D. LEWOWE Z LICYTACJĄ (przebijanie o kontrakt)
 ==============================================
 
  * 500 [tt-500]: 2-5 os, 43k, średnia, K. LEW LIC DZI. Okazje: KD. Miary: 3·4·4 +1.
- * Skat [tt-skat]: 3 os, 32k, średnia, K S*. LEW LIC DZI OCZ. Okazje: KS. Miary: 3·5·5 +2.
+ * Skat [tt-skat]: 3 os, 32k, średnia, K S*. LEW LIC DZI OCZ. Okazje: KS. Miary: 3·5·5 +2. Pełny z punktacją Seegera (od 2026-12-21).
  * Slim Tricks [tt-slim-tricks]: 2 os, 32k, średnia, K. LEW LIC DOB BLF. Okazje: D. Miary: 1·3·5 +6.
 
 
@@ -100,7 +100,7 @@ F. LEWOWE Z NARZUCONYM CELEM (cel daje rozdanie albo zadanie)
 
  * The Crew [tt-crew]: 1-5 os, 2×52k, szybka, C S*. LEW CEL. Okazje: Ż8NK. Miary: 2·2·4 +4.
  * Kierki [tt-kierki]: 2-4 os, 52k, długa, K. LEW CEL OCZ. Okazje: NKD. Miary: 2·2·3 +2. Z podawaniem 3 kart (od 2026-12-20).
- * 358 [tt-358]: 3 os, 52k, średnia, K. LEW CEL DZI. Okazje: K. Miary: 3·3·3 +0.
+ * 358 [tt-358]: 3 os, 52k, średnia, K. LEW CEL DZI. Okazje: K. Miary: 3·3·3 +0. Opcja wyrównania PH (od 2026-12-21).
  * Lonely Hearts [tt-lonely-hearts]: 1-2 os, 52k, średnia, S C* K*. LEW CEL SIA. Okazje: Ż8DS. Miary: 2·3·4 +3.
 
 

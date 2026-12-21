@@ -45,3 +45,4 @@ Podpowiedzi
 Skąd te liczby (sim/pom-lew.js schnapsen; mocny / prosty, partie)
 
  * Mocny wygrywa do 7: zwykłe zasady 93%, bez oczek (A i 10, kto 5) 97%; partia 9 rozdań zamiast 6.
+ * Los (2026-12-21, Stolik, sim/losrozdania.mjs i sim/mocni.mjs SOLO=1, 400 meczów po 8 rozdań): mocny wygrywa Schnapsen 87%, 66 92%, bez oczek 84% (losowo 50%). Same karty rozstrzygają ok. 1/3 wyniku rozdania (zgodność powtórek 0,31; bez oczek 0,36). Mało losu, mechanizm anty-los niepotrzebny.

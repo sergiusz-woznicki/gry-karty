@@ -2,9 +2,14 @@ DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
  [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści
 
 LOS I MIARY (2026-12-21)
-- Los dalej: Skat (los 3; np. wyrównanie wg waletów/siły ręki przy licytacji, porównawczy), Schnapsen/66 (los 2; talon), Skat oficerski (3), Spades (wymiana z partnerem, wątpliwa po Tichu). Najpierw zmierzyć (sim/mocni.mjs, losrozdania.mjs, miarareki.mjs), potem zasady.
+- Los dalej (zmierzone 2026-12-21, szczegóły w „Skąd te liczby”): Schnapsen/66 (mocny 84-92%), Skat oficerski (86-94%), Spades (para 97%) mają mało losu, nic nie robić; ich miary los do przeglądu: stare miary z szacunku i starych symulacji (Spades: stara para 50%, nowa 97%); „mocny wygrywa %” miesza los z różnicą botów, udział kart (losrozdania) mówi co innego: oficerski lewy 0,20, Schnapsen 0,31, Spades 0,38, Skat 0,38-0,47, oficerski oczka 0,46. W przeglądzie ustalić, jak łączyć obie liczby. Skat zrobiony: Seeger domyślny w pełnym, obrót rąk odrzucony. Wyrównanie wg siły ręki (porównanie do spodziewanego, jak PH) zmierzone we wszystkich lewowych (sim/wyrownanie.mjs, jedna metoda): zauważalne tylko 358 bez wymiany (81 -> 89%; z wymianą 88 -> 90%) (dodane jako opcja, domyślnie wyłączona); Skat pozornie +4-6, ale po powtarzaniu rozdań z samymi pasami (jak na Stoliku; sim/mocni.mjs ZAMKNIJ=1) nic: odrzucony; Tysiąc +2 odrzucony; reszta 0-3 albo cecha nic nie przewiduje. DO ZROBIENIA: to samo dla nielewowych (skitgubbe, sasiedzi, lancuch, gin, rynek, conquian, kanasta, mahjongk, scopa, kasyno, mgla, lampart, cuttle, duel52) i Haggisa (limit czasu). Przegląd miar: opcje wyrównania liczyć jako najlepszy wariant? UWAGA metoda: sim/mocni.mjs bez ZAMKNIJ=1 nie wywołuje G.zamknij (brak powtórki po pasach, brak wymiany w 358): w przeglądzie mierzyć z ZAMKNIJ=1; sprawdzić gry z G.zamknij (np. Skat oficerski, Kierki, Big Two, MiniBridge), czy ich liczby się nie zmieniają.
 - Strategia: przejrzeć gry ze strategią 3 i niżej w _spis, gdzie da się ją podbić (zasady, warianty, decyzje z większym wyborem); każdy pomysł zmierzyć (mocny przeciw słabemu: sim/mocni.mjs), dopiero potem zasady. Po losie, przed przeglądem miar.
 - Przegląd miar w _spis na koniec, po poprawkach: brydż ma strategię 5 = sufit, równo z płytszymi grami (skala przycięta, rozważyć rozciągnięcie albo opis); los brydża brany z robra, nie z porównawczego (wziąć lepszy wariant). MiniBridge: wyrównanie PH domyślnie? (wygrane mocnego 78 -> 90%, los 3 -> 2, ale mnożenie 40 × PH: zasady 3 -> 4; teraz opcja wyłączona, miary bez zmian). Ogólnie: każda gra wg najlepszego wariantu, ta sama metoda dla wszystkich.
+
+SYNCHRONIZACJA STOLIKA (dopisane 2026-12-21)
+- Przez prywatne repo na GitHubie: najprostsze, zero zależności poza gh (bez serwera bazy). Bez wielu użytkowników: każdy ma swoje dane.
+- Zakres: wszystko (bieżące rozdanie, zapisy, wyniki, ulubione); filtry nie.
+- Pytanie do rozstrzygnięcia: automatycznie czy ręcznie (przycisk Synchronizuj)?
 
 MUMINKI W STOLIKU
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.

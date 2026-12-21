@@ -37,3 +37,4 @@ Skąd te liczby (sim/tryby.js; mocny / prosty)
 
  * Solo: 9+ lew 70 / 39%, 10+ 52 / 24%, 11+ 34 / 13%.
  * Kompetytywnie (sim/pom-lew.js stosiki, do 100): na lewy z licytacją mocny wygrywa 100% (76% kontraktów wykonanych), Arlekin 100% (97%), Admirał 100% (69%).
+ * Los (2026-12-21, Stolik, sim/losrozdania.mjs i sim/mocni.mjs SOLO=1, 300 meczów po 8 rozdań): mocny wygrywa na lewy 94%, na oczka 86% (losowo 50%). Same karty rozstrzygają mało: zgodność powtórek 0,20 na lewy, 0,46 na oczka. Mechanizm anty-los niepotrzebny.
