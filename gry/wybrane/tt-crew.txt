@@ -29,8 +29,9 @@ Misje: wersja prosta (moja drabina, podbijaj po każdej wygranej)
 
 Zadanie = ty musisz wziąć lewę, w której padła ta karta (5♥ = weź 5♥).
 
- * 1: jedno zadanie. 2: dwa. 3: dwa w podanej kolejności. 4: trzy. 5: trzy, pierwsze wskazane musi być najpierw. 6: trzy, jedno na końcu.
- * 7: cztery. 8: cztery, dwa w kolejności. 9: ktoś (los) nie może wziąć żadnej lewy. 10: cztery bez meldunków. 11: pięć. 12: pięć, dwa pierwsze w kolejności. 13: trzy, a do tego każda z czterech rakiet musi wziąć lewę (obojętnie czyja). 14: sześć.
+ * Zadania wykonuje się w dowolnej kolejności, chyba że misja mówi inaczej.
+ * 1: jedno zadanie. 2: dwa w dowolnej kolejności. 3: dwa, pierwsze przed drugim. 4: trzy w dowolnej kolejności. 5: trzy, pierwsze przed dwoma pozostałymi (te w dowolnej). 6: trzy, ostatnie po dwóch pozostałych (te w dowolnej).
+ * 7: cztery w dowolnej kolejności. 8: cztery, pierwsze przed drugim (reszta w dowolnej). 9: ktoś (los) nie może wziąć żadnej lewy. 10: cztery w dowolnej kolejności, bez meldunków. 11: pięć w dowolnej kolejności. 12: pięć, pierwsze przed drugim (reszta w dowolnej). 13: trzy w dowolnej kolejności, a do tego każda z czterech rakiet musi wziąć lewę (obojętnie czyja). 14: sześć w dowolnej kolejności.
  * Licznik: ile prób do misji 14.
 
 

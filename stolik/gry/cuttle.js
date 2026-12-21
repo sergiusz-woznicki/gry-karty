@@ -3,7 +3,7 @@ import { S, R, K, karta, talia, usun, ZNAK, ranga, ile_ } from '../wspolne/karty
 const nazwa = k => ranga(R(k)) + ZNAK[S(k)], CEL = [21, 14, 10, 7, 5];
 const DZIAL = { 1: 'as: wszystkie punkty z gry', 2: 'dwójka: trwała z gry', 3: 'trójka: karta z odrzuconych', 4: 'czwórka: przeciwnik odrzuca 2', 5: 'piątka: dobierz 2', 6: 'szóstka: wszystkie trwałe z gry', 7: 'siódemka: zagraj wierzch talii', 9: 'dziewiątka: trwała wraca na rękę' };
 const kontrola = t => t.j.length ? t.j.at(-1).p : t.wl, punkty = (s, p) => s.pkt.filter(t => kontrola(t) === p).reduce((a, t) => a + R(t.k), 0), cel = (s, p) => CEL[Math.min(4, s.trw[p].filter(k => R(k) === 13).length)];
-const okulary = (s, p) => s.trw[p].some(k => R(k) === 8);
+const okulary = (s, p) => s.jawne || s.trw[p].some(k => R(k) === 8);
 // cele działań na jedną kartę (2, 9, W): przy królowej przeciwnika tylko królowe
 const chroni = (s, q) => s.trw[q].some(k => R(k) === 12);
 function celeTrwale(s, p) { const q = 1 - p, o = []; for (const k of s.trw[q]) if (!chroni(s, q) || R(k) === 12) o.push(k); if (!chroni(s, q)) for (const t of s.pkt) for (const j of t.j) if (j.p === q) o.push(j.k); return o; }
@@ -43,10 +43,10 @@ function zagraj(s, p, r, zReki) {
 const G = {
   id: 'cuttle', nazwa: 'Cuttle', krotko: 'Pojedynek do 21: karta to punkty, działanie albo trwały efekt', plik: 'wybrane/inne-cuttle.txt',
   wersja: 'we dwoje z botem. Kontrę dwójką aplikacja proponuje zaraz po każdym działaniu (gdy nie masz dwójki, idzie dalej sama). Dziewiątka: trwała wraca na rękę i nie wolno jej zagrać w następnej turze. Bez wariantu w parach.',
-  opcje: [{ id: 'start', nazwa: 'Talia', lista: [['pelna', 'pełna'], ['lagodny', 'łagodny start: bez W i 8']] }],
+  opcje: [{ id: 'start', nazwa: 'Talia', lista: [['pelna', 'pełna'], ['lagodny', 'łagodny start: bez W i 8']] }, { id: 'rece', nazwa: 'Ręce', lista: [['zakryte', 'zakryte (ósemka: okulary)'], ['jawne', 'jawne od początku']] }],
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2) }), nazwy: () => ['Ty', 'Bot'],
   rozdaj(m, l) { const t = tasuj(talia(1, 13).filter(k => m.o.start !== 'lagodny' || (R(k) !== 11 && R(k) !== 8)), l), d = (m.start + m.nr) & 1, z = 1 - d, rece = [[], []]; rece[d] = t.splice(0, 6); rece[z] = t.splice(0, 5);
-    return { n: 2, rece, talia: t, odrz: [], pkt: [], trw: [[], []], zamr: [null, null], znane: [[], []], faza: 'tura', efekt: null, kontry: 0, ile4: 0, siodemka: null, pasy: 0, ost: null, tura: z, wygral: null, pauza: 0, koniec: false }; },
+    return { n: 2, jawne: m.o.rece === 'jawne', rece, talia: t, odrz: [], pkt: [], trw: [[], []], zamr: [null, null], znane: [[], []], faza: 'tura', efekt: null, kontry: 0, ile4: 0, siodemka: null, pasy: 0, ost: null, tura: z, wygral: null, pauza: 0, koniec: false }; },
   ruchy(s) {
     if (s.koniec) return []; const p = s.tura, h = s.rece[p];
     if (s.faza === 'kontra') return [...h.filter(k => R(k) === 2).map(k => ({ kontra: k })), 'nie'];
@@ -87,7 +87,7 @@ const G = {
     const ptk = p => s.pkt.filter(t => kontrola(t) === p).map(t => U.cel('c' + t.k, `${nazwa(t.k)}${t.j.length ? `<small>${t.j.map(j => ranga(R(j.k)) + ZNAK[S(j.k)]).join(' ')}</small>` : ''}`, `karta k${S(t.k)}`)).join('');
     const trw = p => [...s.trw[p].map(k => U.cel('c' + k, nazwa(k), `karta k${S(k)}`)), ...s.pkt.flatMap(t => t.j.filter(j => j.p === p).map(j => U.cel('c' + j.k, `${nazwa(j.k)}<small>na ${nazwa(t.k)}</small>`, `karta k${S(j.k)}`)))].join('');
     const strona = p => `<div class="opis">${p === ja ? 'twoje' : 'bota'} punkty <b>${punkty(s, p)}</b> / ${cel(s, p)}</div><div class="karty">${ptk(p) || '·'}</div><div class="karty">${trw(p)}</div>`;
-    const g = { [q]: { info: `ręka ${s.rece[q].length}${okulary(s, ja) || s.koniec ? `: ${s.rece[q].map(ka).join(' ')}` : ''}` }, [ja]: { info: okulary(s, q) ? 'bot widzi twoją rękę (okulary)' : '' } };
+    const g = { [q]: { info: `ręka ${s.rece[q].length}${okulary(s, ja) || s.koniec ? `: ${s.rece[q].map(ka).join(' ')}` : ''}` }, [ja]: { info: s.jawne ? 'ręce jawne' : okulary(s, q) ? 'bot widzi twoją rękę (okulary)' : '' } };
     const akcje = moja && s.faza !== 'kontra' && s.faza !== 'odrzuc4' ? [...new Set(L.filter(x => typeof x === 'object' && x.a).map(x => x.a))].map(a => U.cel('a' + a, { pkt: 'Punkty', zat: 'Zatop', A: 'Działanie A', 2: 'Działanie 2', 3: 'Działanie 3', 4: 'Działanie 4', 5: 'Działanie 5', 6: 'Działanie 6', 7: 'Działanie 7', 9: 'Działanie 9', 8: 'Okulary', J: 'Przejmij (W)', Q: 'Królowa', K: 'Król' }[a])).join('') : '';
     const odrz = moja && L.some(x => x.a === '3') ? `<div class="opis">odrzucone:</div><div class="karty">${s.odrz.map(k => U.cel('c' + k, nazwa(k), `karta k${S(k)}`)).join('')}</div>` : s.odrz.length ? `<div class="opis">odrzucone ${s.odrz.length}, wierzch ${ka(s.odrz.at(-1))}</div>` : '';
     const sr = `${strona(q)}<hr>${s.siodemka !== null ? `<div class="wynik">z talii: <b>${ka(s.siodemka)}</b></div>` : ''}<hr>${strona(ja)}${odrz}`;

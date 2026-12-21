@@ -54,3 +54,4 @@ Skąd te liczby (sim/rzedy.js; mocny ocenia ruch 40 losowymi dokończeniami, roz
  * Mocny z rozsądnym: 57% (remisy 20%), 8 rozdań 53%. Mocny pali 1% rąk, rozsądny 3%. Między przyzwoitymi graczami losu jest sporo.
  * Bez rynku (klasycznie, w ciemno): 61%, ale spalonych rąk 13 / 30%.
  * Rynek 2 kart: 55%, 6 kart: 53%. Przy 8 i 13 różnica między dobrymi graczami też nie rośnie, a spalone ręce znikają. Zostaje 4.
+ * Boty Stolika (2026-12-21, sim/mocni.mjs, 400 partii po 4 rozdania, 2 os, mocny 200 prób, słaby 15): rynek 4: 81%, przewaga 0,52 odchylenia; rynek 6: 88%, 0,73. Przy większej różnicy umiejętności rynek 6 pomaga, między dobrymi graczami nie (wyżej). Rynek 6 jako opcja.

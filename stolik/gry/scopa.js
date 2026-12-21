@@ -12,11 +12,11 @@ export function liczenie(s) { const d = druz(s), ile_d = s.n === 4 ? 2 : s.n, x 
 const NAZ = (s, i) => s.n === 4 ? (i ? 'oni' : 'wy') : ['ty', 'lewy', 'prawy'].slice(0, s.n)[i].replace('lewy', s.n === 2 ? 'bot' : 'lewy');
 const G = {
   id: 'scopa', nazwa: 'Scopa i Scopone', krotko: 'Zbieranie ze stołu: karta równa albo suma kilku, punkt za wyczyszczenie stołu', plik: 'wybrane/mix-kasyno-scopa.txt',
-  wersja: 'Scopa we dwoje i we troje (po 3 karty, 4 na stole) i Scopone we czworo (pary, po 9 kart i 4 na stole). Do 11 punktów. Primiera do wyboru. Kasyno osobno.',
-  opcje: [{ id: 'osob', nazwa: 'Gra', lista: [['2', 'Scopa, 2 osoby'], ['3', 'Scopa, 3 osoby'], ['4', 'Scopone, 4 osoby w parach']] }, { id: 'prim', nazwa: 'Primiera', lista: [['nie', 'bez primiery (bez liczenia)'], ['tak', 'z primierą']] }],
+  wersja: 'Scopa we dwoje i we troje (cała talia od razu, 4 na stole; klasycznie po 3 karty z dobieraniem) i Scopone we czworo (pary, po 9 kart i 4 na stole). Do 11 punktów. Primiera do wyboru. Kasyno osobno.',
+  opcje: [{ id: 'osob', nazwa: 'Gra', lista: [['2', 'Scopa, 2 osoby'], ['3', 'Scopa, 3 osoby'], ['4', 'Scopone, 4 osoby w parach']] }, { id: 'prim', nazwa: 'Primiera', lista: [['nie', 'bez primiery (bez liczenia)'], ['tak', 'z primierą']] }, { id: 'cala', nazwa: 'Rozdanie', lista: [['tak', 'cała talia od razu (jak w Scopone)'], ['nie', 'klasycznie: po 3 karty, dobieranie']] }],
   mecz: (o, l) => { const n = +o.osob; return { n, start: Math.floor(l() * n), druzyny: n === 4 ? [0, 0] : null }; }, nazwy: m => m.n === 4 ? ['Ty', 'Lewy', 'Partner', 'Prawy'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Bot'],
   rozdaj(m, los) {
-    const n = m.n, t = tasuj(T40.slice(), los), pierwszy = (m.start + m.nr + 1) % n, ile1 = n === 4 ? 9 : 3, rece = Array.from({ length: n }, () => []); for (let p = 0; p < n; p++) rece[(pierwszy + p) % n] = t.splice(0, ile1);
+    const n = m.n, t = tasuj(T40.slice(), los), pierwszy = (m.start + m.nr + 1) % n, ile1 = n === 4 ? 9 : m.o.cala === 'tak' ? 36 / n : 3, rece = Array.from({ length: n }, () => []); for (let p = 0; p < n; p++) rece[(pierwszy + p) % n] = t.splice(0, ile1);
     return { n, rece, stol: t.splice(0, 4), talia: t, zebrane: rece.map(() => []), scopy: rece.map(() => 0), ostatni: null, ost: null, prim: m.o.prim === 'tak', pierwszy, tura: pierwszy, braki: rece.map(() => [0, 0, 0, 0, 0]), pauza: 0, koniec: false };
   },
   ruchy(s) { const L = []; for (const k of s.rece[s.tura]) { const z = zbicia(s.stol, k); if (z.length) for (const x of z) L.push({ k, z: x }); else L.push({ k, z: [] }); } return L; },

@@ -7,11 +7,12 @@ W skrócie: zagraną kartą zabierasz ze stołu kartę równą albo kilka o tej 
 
 Scopa (2 os, 40 kart: bez 8, 9, 10; W 8, D 9, K 10)
 
- * Po 3 na rękę, 4 odkryte na stół. Grasz kartę: równą jednej na stole albo sumie kilku - zabierasz (pojedyncza ma pierwszeństwo); inaczej zostaje na stole. Po trzech kartach następne 3.
+ * Cała talia od razu: 4 odkryte na stół, reszta po równo (2 os po 18, 3 os po 12). Bez dobierania: pod koniec wiesz, co kto ma. Grasz kartę: równą jednej na stole albo sumie kilku - zabierasz (pojedyncza ma pierwszeństwo); inaczej zostaje na stole.
  * Zbicie wszystkiego ze stołu: scopa, 1 punkt (nie ostatnią kartą rozdania).
  * Koniec: najwięcej kart 1, najwięcej karo 1, 7♦ 1, "primiera" 1 (najlepsza po jednej w kolorze: 7 = 21, 6 = 18, A = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12, figury 10). Do 11.
  * Pod założenia zbioru: pomiń primierę (arytmetyka). Scopa, karty, karo, 7♦.
- * 3 os: po 3, każdy sobie.
+ * 3 os: każdy sobie.
+ * Klasycznie (więcej losu): po 3 na rękę, po trzech kartach następne 3.
 
 Scopone (4 os w parach, 40 kart)
 
@@ -21,9 +22,12 @@ Kasyno (2-4 os, 52)
 
  * Po 4 karty i 4 na stole. Figura zabiera jedną figurę tej samej rangi. Karty A-10 biorą równe i sumy. Wolno budować: dołóż kartę do kart ze stołu i zapowiedz sumę, jeśli masz na ręce kartę, która ją weźmie (np. 3 na 5 "buduję 8").
  * Punkty: najwięcej kart 3, najwięcej pik 1, 10♦ 2, 2♠ 1, każdy as 1. Do 21 (krótko: 11).
+ * Royal (więcej budowania, więcej liczenia): W 11, D 12, K 13 liczą się jak liczby: biorą sumy i budują do 13.
 
 Inne tryby
 
  * Solo, koop: nie ma. Solo z automą biorącą najwięcej sprawdzone i odrzucone: mocny gracz wygrywał 33%, prosty 31%.
+
+Skąd te liczby (2026-12-21, boty Stolika, sim/mocni.mjs SOLO=1 ZAMKNIJ=1, 400 meczów po 8 rozdań): cała talia od razu: mocny wygrywa 2 os 100% (klasycznie po 3: 75%), przewaga na rozdanie 0,91 odchylenia (0,27); 3 os 90% (58%). Długość ta sama: zagrywa się tyle samo kart. Kasyno Royal (400 meczów po 4 rozdania): mocny wygrywa 2 os 91 -> 94%, przewaga na rozdanie 0,69 -> 0,83 odchylenia; 3 os 76 -> 77% (0,59 -> 0,66); 4 os 58 -> 61% (0,44 -> 0,52). Zysk umiarkowany kosztem liczenia do 13: opcja, domyślnie bez.
 
 Podpowiedzi: nie zostawiaj przeciwnikowi sum 7 i 10; pamiętaj siódemki i dwójki; zostawiaj na stole sumę większą niż jego największa możliwa karta.

@@ -38,6 +38,7 @@ Warianty
 
  * 4: dwie odrzucane losowe (mocniejsza).
  * Łagodny start: bez W i 8.
+ * Ręce jawne od początku (więcej liczenia ruchów, mniej zgadywania; ósemka już tylko punktowa). Stolik, sim/mocni.mjs 2000 partii, 2026-12-21: mocny wygrywa 72 -> 80%, przewaga 0,48 -> 0,76 odchylenia.
  * 4 os w parach: każdy osobna ręka, punkty pary wspólnie, cel 30 (królowie obniżają go jak przy 21).
 
 Inne tryby
