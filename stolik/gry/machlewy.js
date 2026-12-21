@@ -1,5 +1,6 @@
 // Machiavelli z lewami: kto weźmie lewę, ten kartami z lewy i z ręki przebudowuje stół; pozostali tylko dokładają. Zasady: gry/wybrane/mix-machiavelli-lewy.txt (przebudowa: uk-machiavelli.txt).
 import { S, R, K, karta, karty, usun, bez, ZNAK, kolor, ile_, DRUGA } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { uloz, najwiecej } from './machiavelli.js';
+import { REMIK, AS_OBA } from '../wspolne/uklady.js';
 const T52 = [0, 1, 2, 3].flatMap(c => Array.from({ length: 13 }, (_, i) => K(c, i + 2))), kart = n => ile_(n, 'karta', 'karty', 'kart');
 // układ z aplikacji: grupa (ta sama ranga) albo ciąg w kolorze; czy karta k go przedłuża bez przebudowy
 function pasuje(m, k) {
@@ -57,7 +58,8 @@ const G = {
   opis: (s, r) => typeof r === 'number' ? null : r === 'wyłóż' || r.lay ? `wyłożone ${karty(r.lay || s.zazn)}` : r === 'dołóż' || r.dok ? `dołożone ${karty(r.dok || s.zazn)}` : r === 'koniec' && s.faza === 'dok' && !s.dolozyl && s.talia.length ? 'dobrana karta' : '', cichy: (s, r) => r === 'odznacz' || r.t !== undefined, jawny: (s, r) => typeof r === 'number',
   zdarzenia: (s, r) => typeof r === 'number' && !s.lewa.length && s.ostLewa ? [`lewę bierze ${G.nazwy(s)[s.ostLewa.w]}`] : [],
   etykieta: (s, r) => typeof r === 'number' ? karta(r) : r === 'wyłóż' ? `Wyłóż zaznaczone (${s.zazn.length})` : r === 'dołóż' ? `Dołóż zaznaczone (${s.zazn.length})` : r === 'koniec' ? (s.faza === 'dok' && !s.dolozyl && s.talia.length ? 'Dobierz i koniec' : 'Koniec') : r === 'odznacz' ? 'Odznacz wszystkie' : r.lay ? `wyłóż ${karty(r.lay)}` : r.dok ? `dołóż ${karty(r.dok)}` : karta(r.t),
-  wyjasnij: s => ['Lewa: każdy po karcie, do koloru wyjścia (bez niego dowolna). Bierze najwyższe atu, bez atu najwyższa w kolorze wyjścia.', 'Kto weźmie lewę: dobiera kartę i ma pełną turę Machiavelli: kartami z lewy i z ręki może przebudować cały stół. Karty lewy, których nie użyje, odpadają.', 'Pozostali po kolei tylko dokładają z ręki do istniejących układów (bez przebudowy); kto nic nie dołoży, dobiera kartę.', 'Układy: 3-4 karty tej samej rangi w różnych kolorach albo co najmniej 3 kolejne w jednym kolorze (as nisko albo wysoko). Wygrywa pusta ręka.'],
+  uklady: () => REMIK(AS_OBA),
+  wyjasnij: s => ['Lewa: każdy po karcie, do koloru wyjścia (bez niego dowolna). Bierze najwyższe atu, bez atu najwyższa w kolorze wyjścia.', 'Kto weźmie lewę: dobiera kartę i ma pełną turę Machiavelli: kartami z lewy i z ręki może przebudować cały stół. Karty lewy, których nie użyje, odpadają.', 'Pozostali po kolei tylko dokładają z ręki do istniejących układów (bez przebudowy); kto nic nie dołoży, dobiera kartę.', 'Wygrywa pusta ręka.'],
   widok(s, ja, U, m) {
     const N = G.nazwy(m || s), g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: kart(s.rece[p].length) + (s.koniec && s.rece[p].length ? `: ${karty(s.rece[p])}` : '') };
     const uk = s.uklady.map(u => `<span class="uklad">${u.map(k => karta(k)).join('')}</span>`).join('');

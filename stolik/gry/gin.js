@@ -1,5 +1,6 @@
 // Gin: remik we dwoje, układy tylko na ręce, pukanie. Domyślnie bez oczek (liczba luźnych kart), do wyboru na oczka. Zasady: gry/wybrane/uk-gin.txt.
 import { S, R, talia, karta, ZNAK } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { podzial, pasuje } from '../wspolne/remik.js';
+import { REMIK, AS_NISKO } from '../wspolne/uklady.js';
 
 const oczko = k => Math.min(10, R(k)), kara = s => s.o.punkty === 'oczka' ? oczko : () => 1, prog = s => s.o.punkty === 'oczka' ? 10 : 2, DO = o => o.punkty === 'oczka' ? 100 : 15;
 const luz = (s, t) => podzial(t, { kara: kara(s) });
@@ -71,7 +72,8 @@ const G = {
     return { info: [`luźnych <b>${s.o.punkty === 'oczka' ? z.kara + ' pkt' : z.luzne.length}</b>`, `stos ${s.stos.length}`], gracze: { [1 - ja]: { info: `${op.length} kart${znane.length ? ' · ma ' + znane.map(karta).join(' ') : ''}`, karty: s.koniec ? U.tekst(op) : '' } },
       srodek: sr, reka: s.koniec ? U.tekst(r) : reka, pytanie: !U.gram ? '' : s.faza === 'odrzuc' ? `Odrzuć kartę${moznaPukac(s, r.slice(0, -1)) || r.some(k => moznaPukac(s, r.filter(x => x !== k))) ? ' albo zapukaj (kliknij Pukam i kartę)' : ''}.` : s.faza === 'oferta' ? `Wziąć odkrytą ${karta(s.odrz.at(-1))}?` : 'Dobierz: ze stosu albo odkrytą.' };
   },
-  wyjasnij: s => ['Układy na ręce: 3-4 karty tej samej rangi albo 3+ kolejne w kolorze (as tylko niski). Nie wykłada się ich w trakcie.', 'Tura: dobierz (stos albo wierzch odrzuconych), odrzuć jedną. Karty wziętej z odrzuconych nie odrzucasz od razu.', s && s.o.punkty === 'oczka' ? 'Pukasz, gdy luźne są warte najwyżej 10 (figury 10, as 1). Przeciwnik dokłada swoje luźne do twoich układów. Dostajesz różnicę; jeśli on ma tyle samo albo mniej, on dostaje różnicę + 10. Gin (zero luźnych): +20. Do 100.' : 'Pukasz, gdy masz najwyżej 2 luźne karty. Przeciwnik dokłada swoje luźne do twoich układów. Dostajesz różnicę liczby luźnych; jeśli on ma tyle samo albo mniej, on dostaje 2 + różnicę. Gin (zero luźnych): różnica + 3. Do 15.', 'Ręka jest ułożona: układy w ramkach, luźne osobno. Stos zszedł do 2 kart: rozdanie nieważne.'],
+  uklady: () => REMIK(AS_NISKO),
+  wyjasnij: s => ['Układy zbierasz na ręce, nie wykłada się ich w trakcie.', 'Tura: dobierz (stos albo wierzch odrzuconych), odrzuć jedną. Karty wziętej z odrzuconych nie odrzucasz od razu.', s && s.o.punkty === 'oczka' ? 'Pukasz, gdy luźne są warte najwyżej 10 (figury 10, as 1). Przeciwnik dokłada swoje luźne do twoich układów. Dostajesz różnicę; jeśli on ma tyle samo albo mniej, on dostaje różnicę + 10. Gin (zero luźnych): +20. Do 100.' : 'Pukasz, gdy masz najwyżej 2 luźne karty. Przeciwnik dokłada swoje luźne do twoich układów. Dostajesz różnicę liczby luźnych; jeśli on ma tyle samo albo mniej, on dostaje 2 + różnicę. Gin (zero luźnych): różnica + 3. Do 15.', 'Ręka jest ułożona: układy w ramkach, luźne osobno. Stos zszedł do 2 kart: rozdanie nieważne.'],
   karty: s => [...s.rece.flat(), ...s.odrz, ...s.stos], talia: talia(1, 13),
 };
 export default G;

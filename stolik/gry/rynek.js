@@ -1,5 +1,6 @@
 // Remik z rynkiem: 2-5 os, bez ślepego dobierania; bierzesz z odkrytych kart rynku (5, 8 albo 12), wolno zabrać skrajną kartę cudzego układu. Zasady: gry/wybrane/uk-remik-rynek.txt.
 import { S, R, talia, karta, DRUGA } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { uklady, podzial, pasuje, zabieralne } from '../wspolne/remik.js';
+import { REMIK, AS_OBA } from '../wspolne/uklady.js';
 
 const AW = { asWysoki: true }, TALIA = n => n > 2 ? [...talia(1, 13), ...talia(1, 13).map(k => k + DRUGA)] : talia(1, 13), ROZDAN = 4;
 const luz = t => podzial(t, { asWysoki: true }), naz = n => ['Ty', 'Lewy', 'Górny', 'Górny 2', 'Prawy'].slice(0, n).map((x, i, a) => n === 2 && i ? 'Bot' : n === 3 && i === 2 ? 'Prawy' : n === 4 && i === 3 ? 'Prawy' : x);
@@ -55,7 +56,8 @@ const G = {
       srodek: `<div class="opis">rynek</div>${ryn}<div class="opis">na stole</div><div class="karty">${stol}</div>`, reka: s.koniec ? U.tekst(h) : reka,
       pytanie: !moj ? '' : s.faza === 'bierz' ? 'Weź kartę z rynku (albo wierzch odrzuconych, jeśli od razu go wyłożysz).' : s.musi ? `Wyłóż układ z ${karta(s.musi)}.` : 'Wykładaj (zaznacz karty układu), dokładaj (karta i +), zabieraj z cudzych układów; na koniec odrzuć kartę.' };
   },
-  wyjasnij: () => ['Układy: 3-4 karty tej samej rangi w różnych kolorach albo 3+ kolejne w kolorze (as niski albo wysoki). Wyłożone są twoje, ale każdy może do nich dokładać.', 'Tura: weź kartę z rynku (uzupełnia się sam) albo wierzch odrzuconych, jeśli od razu go wyłożysz. Potem wykładaj i dokładaj, na koniec odrzuć jedną.', 'Rozbójnik: zabierz skrajną kartę cudzego układu (zostaje poprawny) i od razu wyłóż ją w swoim.', 'Ktoś zostaje bez kart: pozostali mają jeszcze po jednej turze. Minus 1 za każdą kartę na ręce. Cztery rozdania.'],
+  uklady: () => REMIK(AS_OBA),
+  wyjasnij: () => ['Wyłożone układy są twoje, ale każdy może do nich dokładać.', 'Tura: weź kartę z rynku (uzupełnia się sam) albo wierzch odrzuconych, jeśli od razu go wyłożysz. Potem wykładaj i dokładaj, na koniec odrzuć jedną.', 'Rozbójnik: zabierz skrajną kartę cudzego układu (zostaje poprawny) i od razu wyłóż ją w swoim.', 'Ktoś zostaje bez kart: pozostali mają jeszcze po jednej turze. Minus 1 za każdą kartę na ręce. Cztery rozdania.'],
   karty: s => [...s.rece.flat(), ...s.rynek, ...s.stos, ...s.odrz, ...s.stol.flatMap(x => x.u)], talia: s => TALIA(s.n),
 };
 // gracz jak w symulatorze: bierze z rynku pod swoje układy, wykłada, dokłada, zabiera; odrzuca najmniej potrzebną

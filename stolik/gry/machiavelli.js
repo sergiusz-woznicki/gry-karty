@@ -1,5 +1,6 @@
 // Machiavelli: remik, w którym wolno przebudować cały stół. Przebudowę liczy aplikacja: zaznaczasz karty z ręki, a ona sprawdza, czy stół da się ułożyć. Zasady: gry/wybrane/uk-machiavelli.txt.
 import { S, R, K, karta, karty, usun, bez, ile, ile_, DRUGA } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { rozdziel } from '../wspolne/lewy.js';
+import { REMIK, AS_OBA } from '../wspolne/uklady.js';
 const T52 = [1, ...Array.from({ length: 12 }, (_, i) => i + 2)].flatMap(r => [0, 1, 2, 3].map(c => K(c, r === 1 ? 14 : r))), rg = k => R(k) === 14 ? 1 : R(k); // as: 1 (może być też wysoko)
 const LIMIT = { solo: [17, 15, 13], 2: [14, 13, 12], 3: [13, 12, 11] }, kart = n => ile_(n, 'karta', 'karty', 'kart');
 // Grupy z resztek jednej rangi: każda 3-4 karty w różnych kolorach. Zwraca listę grup (kolory) albo null.
@@ -59,7 +60,8 @@ const G = {
   tokeny: (s, r) => r.t !== undefined ? ['k' + r.t] : r.lay ? r.lay.map(k => 'k' + k) : null, bezTestuSily: true, bezPunktow: true, bezOcen: true, bezDziennika: true, etap: s => s.zazn.length ? 'zazn' : 'gra',
   opis: (s, r) => r === 'wyłóż' || r.lay ? `wyłożone ${karty(r.lay || s.zazn)}` : r === 'dobierz' ? 'dobrana karta' : r === 'pas' ? 'pas' : '', cichy: (s, r) => r === 'odznacz' || r.t !== undefined,
   etykieta: (s, r) => r === 'wyłóż' ? `Wyłóż zaznaczone (${s.zazn.length})` : r === 'dobierz' ? 'Dobierz i koniec' : r === 'pas' ? 'Pas' : r === 'koniec' ? 'Koniec tury' : r === 'odznacz' ? 'Odznacz wszystkie' : r.lay ? `wyłóż ${karty(r.lay)}` : karta(r.t),
-  wyjasnij: () => ['Zaznacz karty z ręki, które chcesz wyłożyć. Aplikacja sprawdza, czy razem z całym stołem da się wszystko ułożyć w poprawne układy, i sama przebudowuje stół.', 'Układy: 3-4 karty tej samej rangi w różnych kolorach albo co najmniej 3 kolejne w jednym kolorze (as nisko A-2-3 albo wysoko D-K-A).', 'Podpowiedź pokazuje, ile kart da się teraz wyłożyć.'],
+  uklady: () => REMIK(AS_OBA),
+  wyjasnij: () => ['Zaznacz karty z ręki, które chcesz wyłożyć. Aplikacja sprawdza, czy razem z całym stołem da się wszystko ułożyć w poprawne układy, i sama przebudowuje stół.', 'Podpowiedź pokazuje, ile kart da się teraz wyłożyć.'],
   widok(s, ja, U) {
     const N = G.nazwy(s), g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: kart(s.rece[p].length) + (s.koniec && s.rece[p].length ? `: ${karty(s.rece[p])}` : '') };
     const uk = s.uklady.map(u => `<span class="uklad">${u.map(k => karta(k)).join('')}</span>`).join('');

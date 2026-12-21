@@ -17,3 +17,10 @@ export const POKER5 = [
   ['Para', '10♣ 10♥ A♠ 7♦ 4♣', ''],
   ['Wysoka karta', 'A♠ Q♦ 9♥ 6♣ 3♠', 'nic z powyższych: liczy się najwyższa'],
 ];
+// remiki: grupa i ciąg; as: [przykład, uwaga] albo nic
+export const REMIK = (as, { grupa = 'Grupa', ciag = 'Ciąg' } = {}) => [
+  [grupa, '7♣ 7♦ 7♥', '3-4 tej samej rangi, różne kolory'],
+  [ciag, '5♥ 6♥ 7♥ 8♥', '3 i więcej kolejnych w jednym kolorze'],
+  ...(as ? [['As', ...as]] : []),
+];
+export const AS_OBA = ['A♠ 2♠ 3♠ · Q♠ K♠ A♠', 'nisko albo wysoko, nie w środku (K-A-2 nie)'], AS_NISKO = ['A♠ 2♠ 3♠', 'tylko nisko (Q-K-A nie)'];
