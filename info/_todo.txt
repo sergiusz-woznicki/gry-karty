@@ -11,6 +11,9 @@ SYNCHRONIZACJA STOLIKA (dopisane 2026-12-21)
 - Zakres: wszystko (bieżące rozdanie, zapisy, wyniki, ulubione); filtry nie.
 - Pytanie do rozstrzygnięcia: automatycznie czy ręcznie (przycisk Synchronizuj)?
 
+TESTY
+- test/ekran.mjs bywa niestabilny: „rozdanie się nie kończy” (limit 900 kliknięć na rozdanie, część kliknięć na oślep) w pełnym przebiegu 2026-12-21 na pasjansie „zamek”, Russian Bank i Tichu; osobno wszystkie OK (zamek 310 s). Rozważyć: stałe ziarno klikania albo po N kliknięciach tylko podpowiedzi.
+
 MUMINKI W STOLIKU
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 
