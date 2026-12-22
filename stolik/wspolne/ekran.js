@@ -23,23 +23,28 @@ export const stanOkien = { nr: 0 };
 let wpisy = 0, cofam = 0, nadMenu = false, poZamknieciu = () => {};
 export const poWstecz = f => { poZamknieciu = f; }; // f(co, doMenu): doMenu = wstecz z podstrony Menu (pokaż Menu bez nowego wpisu)
 const pchnij = () => { try { history.pushState({ okno: wpisy + 1 }, ''); wpisy++; } catch { /* bez historii */ } };
+// Głębiej (Historia -> Mecz -> Rozdanie): okno z d.poprzednia ma własny wpis, wstecz i × wołają tę funkcję, która rysuje stronę pod spodem.
+const stos = []; async function wrocNizej() { const { f, y } = stos.pop(); await f(); $('okno').scrollTop = y; }
+/** × / Zamknij / Esc: true = wrócono do strony pod spodem */
+export function naPoprzednia() { if (!stos.length) return false; if (wpisy) { wpisy--; cofam++; history.back(); } wrocNizej(); return true; }
 /** d.wpis: 0 = bez nowego wpisu w historii (Menu na wejściu, powrót do Menu), domyślnie okno ma swój wpis; reszta d idzie do dataset */
-export function okno(co, h, d = {}) { const { wpis = 1, ...ds } = d, o = $('okno'), gora = o.dataset.co === co && o.dataset.id === ds.id ? o.scrollTop : 0, zMenu = !o.hidden && o.dataset.co === 'menu' && co !== 'menu';
+export function okno(co, h, d = {}) { const { wpis = 1, poprzednia = null, ...ds } = d, o = $('okno'), y = o.scrollTop, gora = o.dataset.co === co && o.dataset.id === ds.id ? o.scrollTop : 0, zMenu = !o.hidden && o.dataset.co === 'menu' && co !== 'menu';
   stanOkien.nr++; delete o.dataset.id; Object.assign(o.dataset, { co, ...ds }); o.innerHTML = `<div><button class="x" data-a="zamknij" aria-label="Zamknij">×</button>${h}<div class="rzad">${prz('zamknij', 'Zamknij', 1)}</div></div>`; o.hidden = false; o.scrollTop = gora;
-  if (typeof history === 'undefined') return; if (co === 'menu' && nadMenu) zdejmijPodstrone(); if (zMenu && !nadMenu) { nadMenu = true; pchnij(); } else if (wpis && !wpisy) pchnij(); }
+  if (typeof history === 'undefined') return; if (poprzednia) { stos.push({ f: poprzednia, y }); pchnij(); return; } if (co === 'menu' && nadMenu) zdejmijPodstrone(); if (zMenu && !nadMenu) { nadMenu = true; pchnij(); } else if (wpis && !wpisy) pchnij(); }
 // Esc działa jak wstecz: zamyka otwarte okno (tym samym przyciskiem Zamknij, więc strona odświeża się jak po kliknięciu)
 if (typeof document !== 'undefined') document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !$('okno') || $('okno').hidden) return; const z = $('okno').querySelector('[data-a=zamknij]'); if (z) { e.preventDefault(); z.click(); } });
-export function zamknijOkno() { const o = $('okno'); naWejsciu = false; stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; nadMenu = false; if (wpisy) { cofam++; const n = wpisy; wpisy = 0; history.go(-n); } }
+export function zamknijOkno() { const o = $('okno'); naWejsciu = false; stanOkien.nr++; o.hidden = true; o.innerHTML = ''; delete o.dataset.co; delete o.dataset.id; nadMenu = false; stos.length = 0; if (wpisy) { cofam++; const n = wpisy; wpisy = 0; history.go(-n); } }
 // stos stron: spis -> Menu na wejściu -> podstrona. × zdejmuje szczyt: z podstrony do Menu, z Menu na wejściu do spisu (nie do stołu); Menu otwarte przy stole zamyka się do stołu
 let naWejsciu = false; export const wejscie = () => { naWejsciu = true; };
 /** × / Zamknij / Esc na Menu: true = Menu z wejścia, strona wraca do spisu (wstecz, gdy przyszło się ze spisu; inaczej przejście bez nowego wpisu) */
 export function doSpisu() { const o = $('okno'); if (!naWejsciu || o.hidden || o.dataset.co !== 'menu') return false; const u = new URL(spis(), location.href).href.split(/[?#]/)[0], r = (document.referrer || '').split(/[?#]/)[0];
   if (r && (r === u || r === u + 'index.html') && history.length > 1) history.back(); else location.replace(u); return true; }
 /** zamknięcie podstrony Menu przyciskiem: zdejmuje jej wpis z historii; potem pokaż Menu z { wpis: 0 } */
-export function zdejmijPodstrone() { if (!nadMenu) return; nadMenu = false; if (wpisy) { wpisy--; cofam++; history.back(); } }
+export function zdejmijPodstrone() { if (!nadMenu) return; nadMenu = false; const n = Math.min(wpisy, stos.length + 1); stos.length = 0; if (n) { wpisy -= n; cofam++; history.go(-n); } }
 if (typeof window !== 'undefined' && typeof document !== 'undefined') addEventListener('popstate', () => {
   if (cofam) { cofam--; return; } // nasze własne cofnięcie
   const o = $('okno'); if (!o || o.hidden) { wpisy = 0; return; } const co = o.dataset.co;
+  if (stos.length) { wpisy = Math.max(0, wpisy - 1); wrocNizej(); return; }
   if (nadMenu) { nadMenu = false; wpisy = Math.max(0, wpisy - 1); poZamknieciu(co, true); return; }
   wpisy = 0; zamknijOkno(); poZamknieciu(co, false); });
 
@@ -68,8 +73,10 @@ export const bezInternetu = (id, pliki = []) => { if (location.protocol !== 'fil
 export const oceny = () => { try { return JSON.parse(localStorage.getItem('stolik-oceny')) || {}; } catch { return {}; } };
 export const gwiazdki = id => { const o = oceny()[id] || 0; return `<span class="oc" role="group" aria-label="Moja ocena" data-gra="${id}">${[1, 2, 3, 4, 5].map(n => `<button class="${o >= n ? 'jest' : ''}" data-gw="${n}" aria-label="Ocena ${n}">${o >= n ? '★' : '☆'}</button>`).join('')}</span>`; };
 if (typeof document !== 'undefined') document.addEventListener('click', e => {
-  const b = e.target.closest('.oc [data-gw]'); if (!b) return; e.preventDefault(); e.stopPropagation();
-  const s = b.closest('.oc'), id = s.dataset.gra, n = +b.dataset.gw, O = oceny(); if (O[id] === n) delete O[id]; else O[id] = n;
+  const s = e.target.closest('.oc'), b = s && e.target.closest('button'); if (!s || (!b && !s.classList.contains('pyta'))) return; e.preventDefault(); e.stopPropagation(); if (!b) return;
+  const id = s.dataset.gra, O = oceny(); for (const x of document.querySelectorAll('.oc.pyta')) if (x !== s) x.outerHTML = gwiazdki(x.dataset.gra);
+  if (b.dataset.gw) { const n = +b.dataset.gw; s.outerHTML = `<span class="oc pyta" role="group" aria-label="Potwierdź ocenę" data-gra="${id}" data-nowa="${n}">${O[id] === n ? 'Usunąć ocenę?' : `Ocena ${n}★?`}<button data-gwp="tak">Tak</button><button data-gwp="nie">Nie</button></span>`; return; } // pytanie: ochrona przed przypadkowym klikiem
+  if (b.dataset.gwp !== 'tak') { s.outerHTML = gwiazdki(id); return; } const n = +s.dataset.nowa; if (O[id] === n) delete O[id]; else O[id] = n;
   try { localStorage.setItem('stolik-oceny', JSON.stringify(O)); localStorage.setItem('stolik-oceny-d', JSON.stringify({ ...JSON.parse(localStorage.getItem('stolik-oceny-d') || '{}'), [id]: Date.now() })); } catch { /* bez pamięci */ } // -d: kiedy, dla kopii (synchro.js)
   s.outerHTML = gwiazdki(id); document.dispatchEvent(new CustomEvent('ocena', { detail: id }));
 }, true);

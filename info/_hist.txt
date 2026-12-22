@@ -1,0 +1,29 @@
+HISTORIA GIER
+Kod: stolik/wspolne/historia.js (dane, scalanie), stol.js (strony i kopia), ekran.js (wstecz i ×). Test: stolik/test/mecze.mjs. Wszystkie gry poza brydżem, który ma własną historię z analizą. Kopia na GitHubie: _synch.txt.
+
+STRONY
+- Menu -> Historia -> Mecz -> Rozdanie. Wstecz, × i Esc cofają o jedną stronę. Oglądanie nie zmienia gry na stole.
+- Historia: mecze od najnowszego, także niedokończone; gra na stole pierwsza. Liczba skończonych i wygranych. Po 60 wierszy, „Pokaż starsze”. Usuń przy wierszu, Usuń wszystkie; gry na stole nie da się usunąć przed końcem.
+- Mecz: zapis punktów, pod nim lista rozdań. Także przycisk przy stole po rozdaniu i w Menu.
+- Rozdanie: przebieg jako tekst, Kopiuj. W trakcie rozdania z cudzych ruchów tylko jawne, po końcu wszystko i ręce z początku.
+- Gdy mecz to jedno rozdanie: bez strony Mecz i bez jej przycisku, z historii od razu rozdanie. Przycisk Mecz pojawia się po pierwszym rozdaniu, jeśli mecz trwa dalej.
+
+GRANIE
+- Niedokończony mecz: „Graj dalej” na ostatnim rozdaniu. Wchodzi na stół, dotychczasowa gra wraca na listę.
+- Nowa gra w trakcie innej: tamta zostaje w historii jako niedokończona (o ile coś w niej zagrałeś).
+- Skończone rozdanie: klik we własny ruch, przy którym był wybór, robi kopię od chwili tuż przed nim; pierwszy ruch = od początku.
+- Kopia ma punkty meczu sprzed rozdania i może iść dalej do końca meczu. Nie trafia do historii, wyników ani repo; oryginał się nie zmienia. Jedna naraz, tylko na tym urządzeniu, zostaje po odświeżeniu. Przy stole „Kopia: mecz z 12.12, rozdanie 3” i „Wróć do gry”; Nowa gra też ją kończy.
+- Cofnij po końcu meczu: wynik znika, mecz znów jest niedokończony.
+- Bez odtwarzania krok po kroku.
+
+DANE
+- IndexedDB stolik-historia, bez limitu liczby. localStorage ma ok. 5 MB na cały Stolik, dlatego nie tam. Gra na stole: localStorage stolik-<gra>, kopia: kopia-stolik-<gra>.
+- Mecz: id (od daty początku), wersja gry, opcje, ostatni ruch, wynik końcowy, rozdania. Rozdanie: stan meczu przed nim, ziarno, ruchy, punkty meczu po nim. Każde otwiera się samo, nawet gdy innych brakuje.
+- Zapis powstaje po rozdaniu, przy odłożeniu gry i po Cofnij.
+- Przy otwarciu rozdanie jest odtwarzane i porównywane z zapisanymi punktami. Gdy zasady gry w aplikacji zmieniły się i zapis się nie zgadza: zostaje sam wynik.
+- Dawne wyniki, sprzed historii: wiersze bez rozdań, nieklikalne.
+- Rozmiar (pomiar, ruchy losowe): mecz mediana 2 KB, średnio 6 KB, najwięcej 88 KB (automa); 10 meczów dziennie = ok. 22 MB rocznie.
+
+ZNANE OGRANICZENIE
+- Mecz zaczęty w nowej wersji, a skończony na urządzeniu ze starą: wynik jest, a sam mecz zostaje obok jako niedokończony.
+- Liczba wygranych przy grze na stronie głównej liczy ostatnie 300 gier, Historia wszystkie.

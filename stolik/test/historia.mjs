@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core'; import assert from 'node:assert/strict'; import http from 'node:http'; import { readFileSync, existsSync } from 'node:fs';
 const srv = http.createServer((q, o) => { const p = 'dist' + q.url.split('?')[0] + (q.url.endsWith('/') ? 'index.html' : ''); if (!existsSync(p)) { o.statusCode = 404; return o.end(); } o.setHeader('content-type', p.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8'); o.end(readFileSync(p)); }).listen(0), adres = `http://localhost:${srv.address().port}/`;
 const br = await chromium.launch({ channel: 'chrome' });
-for (const [id, pod, pod2] of [['crew', 'zasady', 'wyniki'], ['mumin/przyjecie', 'przebieg', 'zapis'], ...(existsSync('dist/brydz/index.html') ? [['brydz', 'historia', 'zapis']] : [])]) {
+for (const [id, pod, pod2] of [['crew', 'zasady', 'historia'], ['mumin/przyjecie', 'rozdanie', 'historia'], ...(existsSync('dist/brydz/index.html') ? [['brydz', 'historia', 'zapis']] : [])]) {
   const pg = await (await br.newContext({ viewport: { width: 620, height: 840 } })).newPage(), bledy = []; pg.on('pageerror', e => bledy.push(e.message));
   const okno = () => pg.evaluate(() => { const o = document.querySelector('#okno'); return o.hidden ? null : o.dataset.co; }), gdzie = () => new URL(pg.url()).pathname, wstecz = async () => { await pg.goBack({ waitUntil: 'commit' }).catch(() => {}); await pg.waitForTimeout(250); };
   const kliknij = async s => { await pg.click(s); await pg.waitForTimeout(150); }, start = async () => { await pg.goto(adres); await pg.click(`a[href="${id}/"], a[href="${id.split('/').pop()}/"]`).catch(async () => { await pg.goto(adres + id + '/'); }); await pg.waitForSelector('#okno[data-co=menu]'); await pg.waitForTimeout(200); };

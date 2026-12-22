@@ -1,0 +1,43 @@
+SYNCHRONIZACJA (kopia na GitHubie)
+Kod: stolik/wspolne/synchro.js (wszystkie gry), stolik/czwarty/src/baza.js (rozdania brydża). Test: stolik/test/synchro.mjs, mecze.mjs (atrapa GitHuba: atrapa-github.mjs).
+
+PO CO
+- Kopia zapasowa stanu gier w prywatnym repo użytkownika. Granie na kilku urządzeniach przy okazji.
+- Nieobowiązkowa: bez połączenia Stolik działa tak samo, dane są w przeglądarce.
+
+POŁĄCZENIE
+- Strona główna, Menu, Kopia na GitHubie: repo (właściciel/nazwa) i token (fine-grained, tylko to repo, Contents: Read and write). Na każdym urządzeniu raz.
+- Token zostaje w tej przeglądarce (localStorage stolik-github), do repo nie trafia. Repo publicznego nie przyjmuje.
+- Odłącz (z potwierdzeniem): kasuje tu repo i token. Gry zostają tu i w repo.
+- Wyczyść (z potwierdzeniem): kasuje tu stan wszystkich gier, repo nietknięte. Połączone urządzenie pobiera zaraz wszystko z powrotem. Dodatkowe urządzenie: wyczyścić przed połączeniem, żeby jego śmieci nie weszły do repo.
+
+CO WYZWALA
+- Wejście na stronę główną i powrót na nią (przełączenie karty, aplikacji), też wyjście: wszystkie gry.
+- Wejście do gry, powrót i wyjście: ta gra i oceny.
+- Koniec rozdania; usunięcie z historii: ta gra i oceny.
+- Zmiana oceny: na stronie głównej same oceny, w Menu gry także ta gra.
+- Synchronizuj w oknie kopii: wszystko.
+- Nie wyzwalają: pojedynczy ruch, filtry, sortowanie, ustawienia.
+
+CO JEST W REPO
+- stan/<gra>.json: gra na stole (T), wyniki (do 300), usuniete (daty skasowanych wyników).
+- stan/oceny.json: gwiazdki i kiedy zmienione. stan/brydz.json: bieżąca gra brydża.
+- historia/<gra>/<rok-miesiąc>.json: mecze zaczęte w tym miesiącu (opis: _hist.txt).
+- rozdania/<rok-miesiąc>/<id>.json: rozdania brydża.
+- Nigdy: ustawienia, namysł bota, motyw, filtry, sortowanie, token, kopia do ćwiczenia.
+
+JAK SCALA
+- Zgodność poznaje po sumie pliku liczonej jak w gicie: zgodnych nie pobiera ani nie wysyła. Historia pamięta przy pliku ostatnią zgodną sumę i czy coś się tu zmieniło.
+- Gra na stole: zostaje ta z późniejszym ruchem gracza (T.d). Gdy to dwie różne gry, druga idzie do historii jako niedokończona.
+- Wyniki się sumują, skasowane nie wracają. Oceny: późniejsza zmiana.
+- Mecz w historii: wersja z późniejszym ruchem, z drugiej tylko brakujące wcześniejsze rozdania. Skasowany zostaje skasowany.
+- Dwie karty przeglądarki naraz: po kolei (blokada stolik-synchro).
+
+CO WIDAĆ
+- Okno kopii: „Synchronizuję… gry 12/66”, potem „historia, pobieranie 3/10” i „historia, wysyłanie 1/4”, na końcu godzina i liczba wysłanych i pobranych.
+- Pierwszy raz trwa długo: każda gra to osobny plik i osobny zapis, jeden po drugim. Potem idą tylko zmiany.
+- Brak internetu: bez alarmu, następna próba sama. Zły albo wygasły token, brak dostępu: pasek na stronie głównej.
+
+ZGODNOŚĆ WERSJI
+- Formatu stan/ i rozdania/ nie zmieniać: czyta je też starsza wersja na innym urządzeniu (pierwsza: 0072966). Nowe dane tylko w nowych plikach, nieznanych stara wersja nie rusza.
+- Limit GitHuba: 5000 zapytań na godzinę. Dlatego historia to plik na miesiąc, nie na mecz.

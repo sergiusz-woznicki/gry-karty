@@ -5,11 +5,6 @@ MIARY
 - Historia i decyzje: info/_miary.txt (przegląd zrobiony 2026-12-21).
 - Gin na Stoliku: bot nie lepszy od słabego (sim/mocni.mjs 45%), a zasady mówią 92% (sim/pom-inne.js). Sprawdzić bota Stolika.
 
-ROZSZERZONA HISTORIA (propozycja usera 2026-12-22, do decyzji; synchronizacja zrobiona, opis w stolik/README.txt)
-- Wyniki trzymają gry (mecze), gry trzymają rozdania; wszystko klikalne, wejście czyni je bieżącym, wcześniejsze zostaje na liście. Bez odtwarzania krok po kroku jak w brydżu.
-- Zalecane: niedokończoną gra się dalej; skończoną się ogląda, a granie od środka to kopia poza wynikami (oryginał nietykalny). Zapis, którego nowa wersja gry nie odtwarza: sam wynik. Pamięć: IndexedDB. Efort średni, ryzyko średnie (Cofnij po końcu gry kasuje dziś wynik).
-- Odradzane: kontynuacja meczu od starego rozdania (duży efort i ryzyko).
-
 TESTY
 - test/ekran.mjs bywa niestabilny: „rozdanie się nie kończy” (limit 900 kliknięć na rozdanie, część kliknięć na oślep) w pełnym przebiegu 2026-12-21 na pasjansie „zamek”, Russian Bank i Tichu; osobno wszystkie OK (zamek 310 s). Rozważyć: stałe ziarno klikania albo po N kliknięciach tylko podpowiedzi.
 
