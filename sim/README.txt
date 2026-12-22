@@ -137,6 +137,7 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  MS=45000 node loot.mjs 1000 3 10 1               Loot the Loop: podpowiedź Stolika; partii, głębokość (0 = na oślep), prób, ziarno
  MS=45000 TYLKO=mocny node rats.mjs 2 100 12 1    River Rats: graczy, partii, prób, ziarno (TRYB=1: zaawansowany)
  node rats-stolik.mjs 2 16 zwykly 1               River Rats: podpowiedź Stolika; graczy, prób, poziom, ziarno
+ node industry.mjs [partie] [d|n] [r|k] [limit ręki] [warianty]   Industry: czy jest kilka dróg (najlepsze wagi kolorów i najlepszy gracz stawiający na dany kolor), ile daje przewaga po 3 turach; opis wariantów w pliku
  node front.js 200 Xg; node front.js 200 XA '{"all":1}'   Front; solo do konca
  node mahjong.js 600 8 Xhhh                       Mahjong 4 os; XWW '{"wall":40}' solo, XWXW '{"wall":32}' koop
  node mj-pasjans.js 1000 4,4,4,4,4,4,4,4,4,4,4,4,4 1   Mahjong pasjans, 1 schowek

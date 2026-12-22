@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 20, czeka 10, do decyzji 7, nieznane 70, odradzam 40, odrzucone 2.
+ Dziś: zrobione 20, czeka 9, do decyzji 7, nieznane 70, odradzam 41, odrzucone 2.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi i Black Snake; kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zbiór dla wszystkich dziesięciu [CZEKA] jest pełny (2026-12-23), można robić gry.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -121,10 +121,6 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + koop z niepełną wiedzą, moce postaci. - przydaje się karta pomocy (moce i zdolności).
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
-[CZEKA] Industry (Femtitvå, Scott Huntington, 2013; z Race for the Galaxy): 52k. Bez symulacji.
-   + silnik, który rośnie, i zakup, który boli: wprost w stronę RftG. - czy są różne drogi, czy jedna, jak w Zaciągu; los dobierania; dodawanie przy płaceniu.
-   Notatki z zasad: karta to budynek albo pieniądz (liczba; figura 10). Start: 3 karty na ręce, po jednym ♠ i ♦ na stole. ♠ ile dobierasz, ♦ ile budujesz na turę, ♣ każdy budynek o 1 tańszy (baza 10), ♥ 2 punkty; reszta po 1; większość w kolorze +5. Koniec, gdy ktoś dobierze ostatnią kartę.
-   Zasady w całości: _ref/zasady/industry.txt. Większość +5 liczy się osobno w każdym kolorze, przy remisie nikt.
 [CZEKA] Hex (Plesznivy, autor Olm): 2 os, 54k, 30 min. Zasady w całości: _ref/zasady/hex.txt (deck.unlessgames.com/hex)
    Trzy postacie naprzeciw trzech, cztery klasy (W łucznik, D wiedźma, K wojownik, joker złodziej). Tura: akcja duża i mała. Kto pokona trzech, wygrywa.
    + najbliżej War Chest z tej grupy; karta z ręki to życie, atak albo zaklęcie. - dużo wyjątków; moce i liczba zasad userowi nie przeszkadzają.
@@ -229,6 +225,9 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [NIEZNANE] Syndicate: isaludo (Wil Wu). _spis, sekcja S: „odpuszczone” z resztą Isaludo, ale Skyway i Loot the Loop z tej reszty wyszły dobrze.
 [NIEZNANE] Hide and Seek: isaludo (Wil Wu). Jak Syndicate.
 
+[ODRADZAM] Industry (Femtitvå, Scott Huntington, 2013; z Race for the Galaxy): było [CZEKA], symulacja 2026-12-23 (sim/industry.mjs). Wada Zaciągu: jedna droga, biura (♠, dobieranie).
+   Kto po trzech turach ma więcej biur, wygrywa 93% partii; gra bez biur wygrywa 14%, stawianie na domy, banki albo fabryki 26-31%. Wynik średnio 20 punktów, różnica aż 15, w co trzeciej turze nic się nie buduje.
+   Dziewięć odmian (więcej biur albo kart na start, droższe biura, limit dobierania, domy po 3 i ich połączenia): dalej 79-94%. Zasady: _ref/zasady/industry.txt.
 [ODRADZAM] Jackhammer (Femtitvå, user się zgadza, p12): z Hey, That's My Fish. Chodzenie po siatce 6x6, wszystko odkryte, samo liczenie; ważny najsłabszy kolor.
 [ODRADZAM] Time of Death (Femtitvå, user się zgadza, p13-14): z Sleuth. Zgadywanie dwóch kart rywala pytaniami tak/nie, z notatkami; sama dedukcja.
 [ODRADZAM] Turncoat (Femtitvå, user się zgadza, p8): 2-4 os, misje i ukryty zdrajca. We dwoje nie ma kogo podejrzewać; jedno oskarżenie kończy grę.
