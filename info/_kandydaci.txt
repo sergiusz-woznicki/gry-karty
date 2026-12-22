@@ -14,9 +14,9 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 20, czeka 0, do decyzji 14, nieznane 78, odradzam 35, odrzucone 2.
+ Dziś: zrobione 20, czeka 0, do decyzji 15, nieznane 78, odradzam 34, odrzucone 2.
  Na nic nie ma teraz osobnej zgody. Jest ogólna, z 2026-12-22: „bierz kolejne z kandydatów, ewentualnie kontynuuj research”.
- User nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!), o reszcie nowych nic nie mówił.
+ Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3.
 
  Droga gry: NIEZNANE -> przeczytać zasady -> DO DECYZJI albo ODRADZAM -> symulacja -> zasady w gry/, Stolik, _spis -> ZROBIONE.
  Gry odrzucone wcześniej i odradzane klasyki: info/_spis.txt, sekcje S i T. Tutaj ich nie powtarzam.
@@ -27,39 +27,47 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
 ==============================================
 
 CZEGO SZUKAMY (słowa i decyzje usera)
- * GŁÓWNE KRYTERIUM: „głębia jest, ale nie przeciążenie kalkulusem”. Gdy liczba możliwości przytłacza i boli głowa, gra odpada (Kwadrat, Machiavelli).
- * Głębia ważniejsza, ale dynamika też: krótkie tury, mało czekania, gra się rozpędza. Głębia Race for the Galaxy przy tempie Star Realms.
- * Szukać szeroko, wyznacznikiem jest cała kolekcja. RftG to środek tarczy, nie granica.
- * Kombinowanie i decyzje wieloaspektowe tak, liczenie wszystkiego w głowie nie.
+ * GŁÓWNE KRYTERIUM: „głębia, ale na lekko”. Głębia jest, ale bez przeciążenia kalkulusem. Różne stopnie lekkości i złożoności, zawsze w granicach „non-excel-like”.
+ * Dlaczego lekko: po dniu programowania gra ma dać odpocząć. Gdy liczba możliwości przytłacza i boli głowa, gra odpada (Kwadrat, Machiavelli).
+ * Los jest jak sól do zupy. Bez niego robią się szachy i excel. Z nim można popuścić cugle, zaryzykować, pójść w ciemno, intuicyjnie. Ale nie wszystko oddane losowi.
+ * Musi zostać miejsce na ciekawe decyzje: radość z budowania (buildery) albo z obrania słusznej drogi (brydż).
+ * Budowanie talii i silnika: coś rośnie dzięki moim decyzjom, kumuluje się i daje coraz większy efekt. (Zaciąg się nie udał, ale to wada Zaciągu, nie gatunku.)
  * „Zakup boli”: płacę kartami, które sam chciałbym zagrać. Działa w RftG i w Ninety-Nine, ale tam jest już na granicy frustracji (wiązanie rąk).
+ * Dynamika: krótkie tury, mało czekania, gra się rozpędza. Głębia ważniejsza.
  * Interakcja NIE jest warunkiem. „Każdy sobie” jest w porządku, byle było ciekawe.
- * Budowanie talii samo w sobie jest super, tylko nie w Zaciągu.
- * Podobieństwo do lubianych gier (Sąsiedzi, Łańcuch, Haggis) to zaleta. Liczby zasad user się nie boi.
- * Mała, prosta, głęboka, szybka (najwyżej 1 h), bez rozkładania. Zwykła talia, żadnych drukowanych kart ani ściągi: znaczenie karty wynika z koloru, liczby i figury.
+ * Szukać szeroko, wyznacznikiem jest cała kolekcja. Podobieństwo do lubianych gier (Sąsiedzi, Łańcuch, Haggis) to zaleta.
+ * Standardowa talia: bez kupowania i drukowania specjalnych kart. Wydrukowana karta pomocy ze ściągą jest w porządku, a moce kart (MOC) bywają w dobrych grach.
+ * Najchętniej do 1 h i bez rozkładania. Liczby zasad user się nie boi.
 
-DRUGI WZÓR: MAGE KNIGHT (user; inspiracja, „może być kulą w płot”)
- * Super: karty robią wszystko i można je grać na różne sposoby (słaba zawsze jako 1), napięcie, trochę losu, świat, przygoda.
- * Nie: godziny grania, mapa, kości, pełny klimat. Z małych partii da się złożyć kampanię, ale bez 15 minut rozkładania i zapisu.
+WZORY (gry, które user lubi; środki tarczy, nie granice)
+ * Race for the Galaxy: silnik, zakup, który boli, kilka dróg do punktów, sam decydujesz, kiedy kończyć. Długo ulubiona.
+ * Star Realms: mała, szybka, zajmująca budowa talii, ale bez głębi. Cel: głębia RftG przy tempie Star Realms.
+ * War Chest: jak szachy, ale z domieszką losu, więc na lekko. Dokładnie ten poziom kombinowania; dlatego Rozkaz jest trafiony.
+ * Brydż, drugi biegun: więcej zasad i złożoności, ale gra na lata, z technikami, strategią i teorią do szlifowania. Nawet pamiętanie, co zeszło, nie odstraszyło.
+ * Mage Knight (inspiracja, „może być kulą w płot”): karty robią wszystko i można je grać na różne sposoby (słaba zawsze jako 1), napięcie, trochę losu, świat, przygoda. Nie: godziny grania, mapa, kości. Z małych partii da się złożyć kampanię, ale bez 15 minut rozkładania i zapisu.
 
-OCENY USERA (Stolik, _ref/oceny.json, 2026-12-22; 25 gier). 3 znaczy „mocny środek”, a nie „miernota”.
- 5: brydż, automa, The Crew, Patroni, Rozkaz
- 4: Ninety-Nine, półbrydż, Slim Tricks, Front, Kamienice, Pogranicze
- 3: Cross Purposes, Haggis, Optrita, Łańcuch, Sąsiedzi
- 2: German Whist, Machiavelli, remik z rynkiem, Scopa
+OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 26, ostatnia zmiana 2026-12-22)
+ 3 znaczy „mocny środek”, a nie „miernota”.
+ 5: Brydż, Brydż z automą, Patroni, Rozkaz, The Crew
+ 4: Front, Kamienice, Ninety-Nine, Pogranicze, Półbrydż, Slim Tricks
+ 3: Cross Purposes, Haggis, Jacks' Dream, Łańcuch, Optrita, Sąsiedzi
+ 2: German Whist, Machiavelli, Remik z rynkiem, Scopa i Scopone
  1: GOPS, Kwadrat, Mgła, Regicide, Zaciąg
- * Zaciąg, dlaczego nie: rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf. Miał być jak Star Realms; może na 54 kartach nie da się oddać różnorodności jego talii. Czy da się go uratować, nikt nie badał.
+ * Zaciąg, dlaczego nie (słowa usera): rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf. Miał być jak Star Realms; może na 54 kartach nie da się oddać różnorodności jego talii. Czy da się go uratować, nikt nie badał.
 
 PYTANIA DO KAŻDEGO KANDYDATA (Claude, z powyższego)
  * Czy w kolejnych partiach gram inaczej, bo karty i sytuacja pchają mnie w inną stronę? Czy wszystko prowadzi jedną drogą, jak w Zaciągu?
  * Czy wybór coś kosztuje? Czy poświęcenie daje coś w zamian, a nie tylko odbiera?
- * Czy opcji na turę jest kilka, a trudność leży w ocenie, nie w wyliczaniu?
+ * Czy opcji na turę jest kilka, a trudność leży w ocenie, nie w wyliczaniu? Czy da się zagrać na wyczucie i nie żałować?
+ * Czy coś rośnie i się kumuluje? A jeśli nie, czy jest technika, którą można szlifować?
+ * Czy los daje lekkość i ryzyko do wyboru, czy po prostu rozstrzyga?
  * Czy arytmetykę albo wypatrywanie może przejąć aplikacja?
 
 WNIOSKI CLAUDE'A Z OCEN (hipotezy, nie słowa usera)
  * Na górze: spór o te same rzeczy (Patroni, Front, Rozkaz, Kamienice), zobowiązanie do wypełnienia (brydż, Ninety-Nine, Crew, Slim Tricks), czytanie drugiej osoby z niepełnych danych.
  * Na dole: wyścig obok siebie (Zaciąg), samo zgadywanie (GOPS, Mgła), samo liczenie (Kwadrat).
  * Miód nie przewiduje oceny: Machiavelli +7 ma 2, Kwadrat +6 ma 1, Zaciąg +4 ma 1.
- * W RftG trzymać może: zakup, który boli; ręka startowa pcha w strategię; z wybranej fazy korzystają inni; sam decydujesz, kiedy kończyć. User to potwierdza.
+ * W RftG trzymać może też to, że ręka startowa pcha w inną strategię, a z wybranej fazy korzystają inni. User to potwierdza.
 
 POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
  * Karta działa mocniej z kartą tego samego koloru albo liczby zagraną w turze: z tych samych 54 kart wychodzą różne talie.
@@ -109,19 +117,20 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Loot the Loop: solo (isaludo, Wil Wu). Plik solo-loot-the-loop. Wygrane 30%.
    + oryginalne, liczy się plan. - ok. 11% partii przegranych przed pierwszym marszem; liczenie kart robi Stolik.
 [ZROBIONE] River Rats: solo i koop 1-4 (na Stoliku do 2), konkurs 2024, 8. solo i 10. wieloosobowa. Plik tt-river-rats. Wygrane solo 38%, we dwoje 34%.
-   + koop z niepełną wiedzą. - moce i zdolności wymagają ściągi.
+   + koop z niepełną wiedzą, moce postaci. - przydaje się karta pomocy (moce i zdolności).
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
 [DO DECYZJI] Industry (Femtitvå, 2013; z Race for the Galaxy): zasady przeczytane, bez symulacji.
    Karta to budynek albo pieniądz; kolory: ile dobierasz, ile budujesz, zniżka, punkty.
-   + zakup boli, wprost w stronę głównego wzoru. - czy są różne drogi, czy jedna, jak w Zaciągu; los dobierania; dodawanie przy płaceniu.
+   + silnik, który rośnie, i zakup, który boli: wprost w stronę RftG. - czy są różne drogi, czy jedna, jak w Zaciągu; los dobierania; dodawanie przy płaceniu.
 [DO DECYZJI] Galapagos (Parlett): 2 os, zasady przeczytane częściowo.
    + licytacja o karty, którymi potem grasz lewy i pozbywanie się kart: jedna karta, kilka celów.
 [DO DECYZJI] Duck Soup (Parlett): 2 os, lewy w dwóch częściach, w pierwszej bije najniższa. Zasady przeczytane częściowo.
 [DO DECYZJI] Concerto (Parlett): 4 os w parach, wspólne układy pokerowe i sygnały. Zasady przeczytane częściowo.
    + czytanie partnera. - na Stoliku partnerem byłby bot.
+[DO DECYZJI] Hex: pojedynek trzech postaci (deck.unlessgames.com/hex). - dużo wyjątków. Wcześniej odradzana z tego powodu, ale moce i liczba zasad userowi nie przeszkadzają.
 [DO DECYZJI] Base of Spades: solo, konkurs 2024, 2. solo (thread/3372614). Zasad nie czytałem w całości.
-   - pliki tylko do pobrania z itch.io (zapytać usera); plansza z rozkazami dla figur, czyli ściąga.
+   - pliki tylko do pobrania z itch.io (zapytać usera); plansza z rozkazami dla figur (wystarczy karta pomocy).
 [DO DECYZJI] Less Than Three: 2 os, zrzucanie układów, prostsze od Haggis. Raczej słabsza, bo mamy Haggis i Crisps!.
 [DO DECYZJI] Vidrasso: 2 os, lewy, 36k, dwa atuty. - suma oczek 180, dużo dodawania.
 [DO DECYZJI] Court (Femtitvå; z 7 Wonders i Sushi Go): 2-4 os, draft. - prostsze od Sąsiadów i Łańcucha, sumowanie.
@@ -221,7 +230,6 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ODRADZAM] Polarité: konkurs 2025, 3. wieloosobowa (thread/3569377). Pełna informacja, samo liczenie.
 [ODRADZAM] Chowdah: konkurs 2024, 3. wieloosobowa (thread/3361126). Dwie talie, remik.
 [ODRADZAM] Gauntlet: The Twenty Trials: solo, 54, 2025. Od wersji 4.0 własna talia (home.adelphi.edu/~stemkoski/g20/).
-[ODRADZAM] Hex: pojedynek trzech postaci, dużo wyjątków (deck.unlessgames.com/hex).
 [ODRADZAM] Melders High: sumowanie do 13.
 [ODRADZAM] Necromancer: lewy z zapowiedzią, 4-5 os.
 [ODRADZAM] Revolution / Mitch: pagat, 3-5 os. Proste układanie, zawiła punktacja.
