@@ -1,0 +1,54 @@
+DECK OF SPIES
+Solo, talia 52, 20-30 min. Budowanie talii: werbujesz szpiegów. Autor: James Newman (2021; rulespal.com/deck-of-spies/rulebook).
+
+W skrócie: masz same asy i blotki. Szpiedzy przychodzą po jednym, coraz mocniejsi. Każdego trzeba pobić albo zwerbować do swojej talii. Na końcu masz mieć większość figur.
+
+
+Przygotowanie
+
+ * Twoja talia: A 2 3 4 we wszystkich kolorach (16 kart). Potasuj, dobierz 5 na rękę.
+ * Szpiedzy: osobno potasuj 5-7, 8-10 i W D K. Ułóż jeden stos odkrytych kart: na wierzchu 5-7, pod nimi 8-10, na spodzie W D K. Widać tylko wierzchnią.
+ * Miejsce na dwa stosy: twoje odrzucone (wracają do talii) i straceni (nie wracają).
+
+
+Tura: wierzchni szpieg, jedno z dwóch
+
+ * A 1, W 11, D 12, K 13.
+ * POBIJ: odrzuć z ręki karty o sumie co najmniej wartości szpiega, kolory dowolne. Szpieg idzie do straconych.
+ * ZWERBUJ: to samo, ale wszystkie karty w kolorze szpiega. Szpieg idzie do twoich odrzuconych: jest twój.
+ * As przemalowuje: zagrany w werbunku zmienia pozostałe karty na swój kolor. Wolno go dodać, nawet gdy jego jedynka nie jest potrzebna do sumy.
+ * Nie dokładaj kart zbędnych. Za dużo wolno: piątkę możesz pobić przez 3 i 4, ale nie przez 3, 4 i 2.
+
+ Przykład: 9♣ zwerbujesz za A♣ 4♣ 4♠ (1 + 4 + 4, as robi z 4♠ trefla).
+
+Potem
+
+ * EMERYTURA: możesz raz odłożyć z ręki do straconych 2, 3 albo 4 karty tej samej wartości.
+ * Reszta ręki zostaje. Dobierz do 5. Pusta talia: potasuj odrzucone.
+
+Gdy cała ręka nie wystarcza
+
+ * Musisz ZABIĆ: usuń z gry jednego asa, z ręki, odrzuconych albo talii (wtedy ją przetasuj). Szpieg idzie do straconych, cała ręka do odrzuconych, dobierz 5. Bez emerytury.
+ * Nie masz już asa: przegrana.
+
+
+Koniec
+
+ * Po ostatnim szpiegu policz figury (W D K) w swojej talii, na ręce i w odrzuconych. Co najmniej 7 z 12: wygrana.
+ * Szósta stracona figura to przegrana od razu, bo większości już nie będzie.
+
+
+Podpowiedzi
+
+ * Asy to werbunek i ostatnia deska ratunku. Nie oddawaj ich na emeryturę bez potrzeby.
+ * Dwójki i trójki odsyłaj wcześnie: chudsza talia częściej daje mocną rękę.
+ * Zanim przyjdą figury, miej 8-10 w kilku kolorach. Figurę werbuje się wtedy dwiema kartami.
+ * Pięć figur wolno stracić. Czasem lepiej pobić waleta tanio i zachować mocne karty na następnego.
+
+
+Skąd te liczby (bot Stolika, sim/solo-mocni.mjs spies; wcześniej sim/szpiedzy.mjs)
+
+ * Bot 200 prób na ruch wygrywa ok. 63% (179 partii, błąd ok. ±4), 15 prób 7% (104 partie), 1000 prób 14 z 15 partii. Na oślep 0 z 400.
+ * Na partię (75 partii): 11 werbunków, 23-24 pobicia, 5-6 emerytur, zabicie w mniej więcej dwóch partiach na trzy. Średnio 6 ruchów do wyboru.
+ * Przegrywa się prawie zawsze przez szóstą straconą figurę, brak asa nie zdarzył się ani razu (75 partii).
+ * Zasady milczą, czy wolno odesłać asy na emeryturę. Tu wolno (bot robi to raz na trzy partie).

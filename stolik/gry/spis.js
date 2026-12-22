@@ -3,7 +3,7 @@
 export const SPIS = [
   { grupa: 'Brydż', gry: [{ gotowa: true, id: 'brydz', nazwa: 'Brydż', krotko: 'Prawdziwy brydż: ty i trzy boty, licytacja, rober, chicago, porównawczy, analiza', dane: '1 os, 52k, długa, K. LEW LIC. Miary: 1·5·6 +6.' }, 'automa', 'minibridge', 'openwhist', 'dwoje'] },
   { grupa: 'Lewowe', gry: ['polbrydz', 'slim', 'ninety', 'german', 'schnapsen', 'ohhell', 'kierki', 'trzy58', 'spades', 'turnover', 'lonely', 'skat', 'oficer', 'piecset', 'tysiac', 'pikieta', 'bezik', 'crew', 'cross'] },
-  { grupa: 'W pojedynkę', gry: ['emissary', 'optrita', 'area52', 'capture', 'stosy', 'mahjong', 'otwarte', 'jacks', 'feast', 'scoundrel', 'revolt', 'regicide', 'zamki', 'gridcannon', 'gongor'] },
+  { grupa: 'W pojedynkę', gry: ['emissary', 'optrita', 'area52', 'capture', 'stosy', 'mahjong', 'otwarte', 'jacks', 'feast', 'spies', 'scoundrel', 'revolt', 'regicide', 'zamki', 'gridcannon', 'gongor'] },
   { grupa: 'Inne', gry: ['scopa', 'kasyno', 'skitgubbe', 'front', 'duel52', 'mgla', 'lancuch', 'gops', 'rozkaz', 'kamienice', 'patroni', 'packs', 'court', 'olm', 'quarters', 'seven', 'sasiedzi', 'zaciag', 'pogranicze', 'cuttle', 'rzedy', 'poker', 'rownolegly', 'lampart', 'kwadrat', 'delfy', 'eleusis', 'russian'] },
   { grupa: 'Układanie', gry: ['machiavelli', 'machlewy', 'haggis', 'crisps', 'tichu', 'gin', 'rynek', 'conquian', 'kanasta', 'bigtwo', 'mahjongk'] },
 ];

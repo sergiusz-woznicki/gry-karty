@@ -120,6 +120,7 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node packs.mjs gra 160 '[{"w":"popr","tal":3}]' 800,200   Packs Kingdoms: w oryg|popr, tal 3 = 44 karty, a1 1 = jedna akcja w pierwszej turze; solo 210 '[{"w":"oryg","ai":2}]' 400
  node court.mjs 100 '[{"lo":6}]' 400,100           Court & Crown; "cel":1 do jednej twierdzy, "ban":"ulepsz" itp.
   node stolik.mjs olm 60 200,50 '{}' 'atakuje|totem'   dowolna gra ze Stolika jej własnym botem: siła, zaczynający, długość, częstość wyrazów w opisach ruchów (Olm, Quarters, Crisps!)
+ node solo-mocni.mjs spies 100                     Deck of Spies botem Stolika (z katalogu głównego: node sim/solo-mocni.mjs)
  node szpiedzy.mjs 40 40 1                         Deck of Spies: gier mocnego, prób, ziarno
  node jacks.mjs 200 200000                         Jacks' Dream: rozdań, limit szukania
  node seven.mjs 60 200                             Seven Waters solo: partii, prób; ile wygranych przy 20, 17, 14, 11 punktach automy na start

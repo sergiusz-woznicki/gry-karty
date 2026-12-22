@@ -71,7 +71,7 @@ DRUGA KRÓTKA LISTA (2026-12-22, zasady przeczytane; propozycja Claude'a)
     Joker z ręki: dowolna karta. Koniec: po wzięciu ostatniej karty piramidy każdy ma jeszcze turę. Punkty: 2 za kartę w zjeżdżalni, 1 za kartę w rzece, 5 za większy basen, 1 za każdą kartę w kolorze motywu (też liny zbudowanych zjeżdżalni), -1 za kartę na ręce, -2 za odrzuconą. Remis: większy basen.
     Za: każda karta pasuje w kilka miejsc, spór o piramidę, plan z lin od początku; blisko Sąsiadów i Quarters. Obawa: składanie dokładnych sum 10-40, czyli trochę arytmetyki (aplikacja może ją przejąć).
     boardgamegeek.com/thread/2730519; instrukcja w folderze autora na Google Drive (link w wątku), solo na s. 5
- 2. Deck of Spies (James Newman, 2021; solo, 52k; 1. miejsce ogólnie i solo 2021). Budowa talii, bliski krewny Card Capture (mamy).
+ 2. ZROBIONE 2026-12-22 (zasady i Stolik). Deck of Spies (James Newman, 2021; solo, 52k; 1. miejsce ogólnie i solo 2021). Budowa talii, bliski krewny Card Capture (mamy).
     Twoja talia: A-4. Szpiedzy odkryci: 5-7, potem 8-10, potem W-K. Ręka 5. Każdego trzeba pobić (suma co najmniej jego wartości, wypada), zwerbować (suma w jego kolorze; as przemalowuje karty na swój kolor; wchodzi do talii) albo zabić kosztem asa. Potem raz na turę można usunąć z talii 2-4 karty jednej wartości. Wygrana: ponad połowa W D K w talii.
     ZASYMULOWANE (sim/szpiedzy.mjs): na oślep 0% z 400, prosty 34% z 400, mocny (40 prób) 68% z 40 (błąd ok. ±7); ok. 6 ruchów do wyboru; na partię ok. 12 werbunków i 5 odchudzań. Za: decyzje się liczą, wydana karta boli, odchudzanie talii. Obawy: dodawanie do 13, podobne do Card Capture.
     rulespal.com/deck-of-spies/rulebook

@@ -50,5 +50,12 @@ NOWE GRY: DO ZROBIENIA PO KOLEI (decyzja usera 2026-12-22; każda: zasady w gry/
 NOWE GRY, DALEJ (user 2026-12-22: „bierz kolejne z kandydatów, ewentualnie kontynuuj research”; w pięć pierwszych jeszcze nie grał)
 Kolejność to propozycja Claude'a, źródła i linki w info/_kandydaci.txt:
 1. ZROBIONE 2026-12-22 (zasady i Stolik). Jacks' Dream i Feast Regale, solo.
-2. „DO PRZECZYTANIA” i zwycięzcy konkursów: Seven Waters ZROBIONE 2026-12-22 (zasady i Stolik). NASTĘPNE: Deck of Spies (już zasymulowane); zasady i liczby w „Druga krótka lista”. Potem Soluna, Swamp, Puzzle Poker, Club♣Fight, Sniper, Cardello.
+2. „DO PRZECZYTANIA” i zwycięzcy konkursów: Seven Waters ZROBIONE 2026-12-22 (zasady i Stolik). Deck of Spies ZROBIONE 2026-12-22 (zasady i Stolik). NASTĘPNE: Soluna, Swamp, Puzzle Poker, Club♣Fight, Sniper, Cardello.
 3. Research: źródła „nie ruszone”.
+
+
+SIŁA PRZECIWNIKA (odłożone przez usera 2026-12-22, nie musi być)
+- Zakres (przyjęty przez usera): „słabszy” dla wszystkich gier z przeciwnikiem, jedno ustawienie w Menu; „mocniejszy” tylko tam, gdzie user ciągle wygrywa, zaczynając od półbrydża. Po co: osłodzić naukę, gdy bot stale wygrywa.
+- Zmierzone (sim/mocni.mjs SOLO=1 ZAMKNIJ=1, mecze po 6 rozdań): półbrydż 1000 prób przeciw 15: 75% (96 meczów); 4000 przeciw 1000: 48% (48); Schnapsen 4000 przeciw 1000: 54% (48). Bot robi w 0,8 s zwykle tysiące prób, więc Namysł bota prawie nie zmienia siły (wyjątek może być Haggis, ok. 380 prób).
+- Słabszy: jedna zmiana we wspólnym bocie (czasem gorszy ruch) i pomiar gra po grze, ok. 1-1,5 h. Osobno brydż i boty grające z reguł.
+- Mocniejszy: każda gra osobno (lepsze szybki, kandydaci, ocena), drogo. Najpierw półbrydż, bo user stale wygrywa.
