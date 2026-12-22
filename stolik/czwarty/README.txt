@@ -7,6 +7,7 @@ Testy:   npm test                                zasady, zapis, licytacja, bot n
          node test/pomoc-ekran.mjs               „?” w roberze i chicago: okno od razu, znaczenia odzywek w tle, potem w pytaniu do Claude'a
          node test/tutor-ekran.mjs               historia, analiza, przegląd, ćwiczenie, GitHub i Claude (atrapy)
          node test/porownawczy-ekran.mjs         cały mecz porównawczy, boczne stoły i przegląd ich gry
+         node test/nowa-ekran.mjs                Nowa gra pyta, gdy trwa inna gra
          node test/motyw.mjs                     jasny i ciemny: przełącznik, kontrast tekstu
          node test/rozmiary.mjs                  13 rozmiarów ekranu, każdy etap: wszystko widać bez przewijania
          node test/malpa.mjs 400 1               klikanie na oślep, także w oknach i gdy boty myślą

@@ -3,7 +3,7 @@ Kod: stolik/wspolne/historia.js (dane, scalanie), stol.js (strony i kopia), ekra
 
 STRONY
 - Menu -> Historia -> Mecz -> Rozdanie. Wstecz, × i Esc cofają o jedną stronę. Oglądanie nie zmienia gry na stole.
-- Historia: mecze od najnowszego, także niedokończone; gra na stole pierwsza. Liczba skończonych i wygranych. Po 60 wierszy, „Pokaż starsze”. Usuń przy wierszu, Usuń wszystkie; gry na stole nie da się usunąć przed końcem.
+- Historia: mecze od najnowszego, także niedokończone; gra na stole pierwsza. Liczba skończonych i wygranych. Po 60 wierszy, „Pokaż starsze”. Usuń przy wierszu i Usuń wszystkie, oba pytają (Nie, × i wstecz wracają do listy); gry na stole nie da się usunąć przed końcem.
 - Mecz: zapis punktów, pod nim lista rozdań. Także przycisk przy stole po rozdaniu i w Menu.
 - Rozdanie: przebieg jako tekst, Kopiuj. W trakcie rozdania z cudzych ruchów tylko jawne, po końcu wszystko i ręce z początku.
 - Gdy mecz to jedno rozdanie: bez strony Mecz i bez jej przycisku, z historii od razu rozdanie. Przycisk Mecz pojawia się po pierwszym rozdaniu, jeśli mecz trwa dalej.

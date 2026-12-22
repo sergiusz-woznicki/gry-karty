@@ -376,7 +376,10 @@ const A = {
   podpowiedz, cofnij, nastepne, wroc: wrocDoGry, ponow: dalej, dalej() { pauza = false; dalej(); },
   powtorz() { B.wez(T.rec).then(r => r && cwicz(r, [], [])); }, 'od-nowa': zBazy(r => cwicz(r, [], [])),
   sam() { T.samOd = T.zagrania.length; sam = true; pauza = false; dalej(); },
-  graj(d) { nowaGra(d.r); poczatek(); zMenu = false; zamknijOkno(); czysc(); dalej(); grajBoczne(); },
+  graj(d) { // pyta, gdy jest co stracić: do porzuconej gry nie ma powrotu (w historii są tylko skończone rozdania)
+    const n = T.rozdania.length, b = T.cw ? T.odlozone : T, wTrakcie = !b.rec && b.odzywki.some((_, i) => ((b.dealer + i) & 3) === 2); if (zapis().koniec || !(n || wTrakcie)) return A['graj-tak'](d);
+    okno('pewno', `<h2>Zacząć nową grę?</h2><p>Trwa ${RODZAJE[T.gra.rodzaj].toLowerCase()}, skończone rozdania: ${n}. Nie da się do tej gry wrócić.${n ? ' Skończone rozdania zostają w historii.' : ''}${wTrakcie ? ' Rozdanie w trakcie przepadnie.' : ''}</p><div class="rzad lewo">${prz('graj-tak', 'Tak, nowa gra', 0, `data-r="${esc(d.r)}"`)}${prz('menu', 'Nie, wróć do menu')}</div>`); },
+  'graj-tak'(d) { T.d = Date.now(); nowaGra(d.r); poczatek(); zMenu = false; zamknijOkno(); czysc(); dalej(); grajBoczne(); },
   stol: zBazy((r, d) => { const b = r.boczne; przeglad({ ...r, o: b.o, z: b.stoly[+d.s].z, samOd: null, analiza: null }, 0); P.stol = +d.s + 1; rysuj(); }),
   pokaz: zBazy((r, d) => przeglad(r, +d.n)), 'p-1': () => przejdz(P.n - 1), 'p+1': () => przejdz(P.n + 1), 'p-lewa': () => przejdz(P.n % 4 ? P.n - P.n % 4 : P.n - 4), 'p+lewa': () => przejdz(P.n - P.n % 4 + 4),
   'p-blad': () => { const k = P.r.analiza.karty.find(k => k.i > P.n); if (k) przejdz(k.i); }, wyjdz: wyjdzZPrzegladu, 'zagraj-stad': () => cwicz(P.r, P.r.o, P.z.slice(0, P.n)),
@@ -387,7 +390,7 @@ const A = {
   async 'usun-wszystko'() { const n = (await B.wszystkie()).length; okno('usun', `<h2>Usunąć całą historię?</h2><p>Rozdań: ${n}. Na pewno? Tego nie da się cofnąć${Kopia.polaczenie() ? ' (znikną też z kopii na GitHubie)' : ''}. Bieżąca gra i jej zapis zostają.</p><div class="rzad lewo">${prz('usun-wszystko-tak', 'Tak, usuń wszystko')}${prz('historia', 'Nie')}</div>`); },
   async 'usun-wszystko-tak'() { await B.wyrzuc(...(await B.wszystkie()).map(r => r.id)); synchro(); okna.historia(); },
 };
-const GRAM = ['cofnij', 'nastepne', 'wroc', 'powtorz', 'od-nowa', 'zagraj-stad', 'sam', 'graj'];
+const GRAM = ['cofnij', 'nastepne', 'wroc', 'powtorz', 'od-nowa', 'zagraj-stad', 'sam'];
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
   if (d.b || d.k || GRAM.includes(d.a)) T.d = Date.now(); // ostatni ruch gracza, dla kopii: z dwóch urządzeń zostaje późniejszy
