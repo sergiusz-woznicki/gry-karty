@@ -1,0 +1,101 @@
+RIVER RATS
+Koop 1-4 osoby, 52 karty i 2 jokery, 20-30 min. Poker przeciw dwóm szczurom rzecznym. Autorzy: M. i R. Stokkel (nagradzana w konkursie BGG na zwykłą talię 2024); zasady wg rulespal.com/river-rats/rulebook. [P] = dopowiedziane przeze mnie.
+
+W skrócie: gracie w jednej drużynie. Co rundę układacie razem jedną rękę pokerową z pięciu kart, każdy dokłada po karcie. Ma być lepsza niż ręka szczura, której część jest zakryta. Kto przegra rundę, bierze dług. Pięć kart długu i odpada: dwa szczury, zanim wy.
+
+
+Przygotowanie
+
+ * Każdy bierze asa i kładzie go przed sobą: to jego postać i moc.
+ * Potasuj cztery króle, wylosuj dwa. Jeden odkryty to czynny szczur, drugi leży zakryty.
+ * Dwa jokery połóż zakryte obok.
+ * Resztę (także pozostałe asy i króle) potasuj. Każdy dostaje 2 karty. Odkryj 3 karty: to rynek.
+ * Pierwsza gra: bez mocy postaci i bez zdolności szczurów. Asy zostają w talii [P].
+
+
+Początek rundy
+
+ * Ręka szczura: jego król, 5 kart odkrytych i 2 zakryte.
+ * Dług: odkryj jedną kartę przy jokerach. To stawka rundy, a zarazem zakład jokera.
+ * Zostaw miejsce na waszą wspólną rękę.
+ * Nie wolno pokazywać kart ani mówić, co się ma albo na jaki układ się gra. O ogólnym planie wolno.
+
+
+Tura
+
+ 1. Dobierz po jednej do trzech kart na ręce: z rynku albo z talii. Rynek od razu uzupełniaj do trzech.
+ 2. Zagraj odkrytą kartę do wspólnej ręki.
+ 3. Możesz wykonać czynność jej koloru:
+    ♣ dołóż kartę z ręki na rynek (najwyżej 6 kart). Solo: wierzchnią kartę talii
+    ♦ zamień inną kartę wspólnej ręki (nie jokera) na kartę z ręki
+    ♥ podbij dług: dołóż do niego zakrytą kartę z talii
+    ♠ odrzuć kartę z ręki albo z rynku, uzupełnij rynek
+    Gdy to kolor twojego asa, możesz zamiast tego użyć mocy.
+ * Zamiast całej tury możesz położyć we wspólnej ręce odkrytego jokera: jest dowolną kartą. Jeden na rundę.
+ * Karta zamieniona przez ♦ nie uruchamia swojej czynności.
+
+
+Moce postaci
+
+ * ♣ do dwóch kart z ręki na rynek. Solo: do dwóch z talii.
+ * ♦ zamiana na kartę z rynku.
+ * ♥ odkryj jedną zakrytą kartę szczura. Dług podbijasz albo nie.
+ * ♠ odrzuć dowolnie wiele kart: albo z ręki, albo z rynku.
+
+
+Koniec rundy: we wspólnej ręce jest pięć kart
+
+ * Zakład jokera: jeśli wasza ręka jest dokładnie tym układem, odkryjcie jednego jokera, nawet gdy przegracie. Karta długu wskazuje układ:
+   A: poker
+   K: kareta
+   D, W, 10: full
+   9-6: kolor
+   5-2: strit
+ * Odkryjcie zakryte karty. Szczur gra najlepszą piątką ze wszystkich swoich, z królem włącznie.
+ * Wygrywa lepszy układ. Przy tym samym decydują karty układu, potem pozostałe. Zupełny remis wygrywa szczur.
+ * Wygraliście: cały dług idzie zakryty na szczura. Przegraliście: do was.
+ * Odrzućcie obie ręce. Karty na rękach i rynek zostają. Zagranego jokera usuńcie z gry. Zaczyna następny gracz.
+ * Gdy skończy się talia, przetasujcie odrzucone.
+
+
+Szczur ma 5 kart długu: pokonany
+
+ * Odrzućcie jego dług. Jego zdolność przestaje działać, ale król zostaje i gra w ręce drugiego szczura.
+ * Weźcie premię, odkryjcie drugiego szczura i zacznijcie nową rundę.
+
+ Szczur   Zdolność, póki gra                      Premia po pokonaniu
+ ♥        gdy wygra, dostajecie 1 dług więcej     odrzućcie 1 kartę swojego długu
+ ♠        pierwsza karta wspólnej ręki zakryta,   rynek ma 4 karty
+          bez czynności, bez zamiany, nie joker
+ ♣        2 zakryte karty więcej                  drugi szczur ma 1 zakrytą mniej
+ ♦        pierwszą kartą wspólnej ręki jest       wspólna ręka ma 6 kart,
+          wierzchnia karta talii                  liczy się najlepsza piątka
+
+
+Koniec gry
+
+ * Wygrana: obaj szczurzy pokonani. Przegrana: macie razem 5 kart długu.
+ * Trudniej: szczur ma o jedną zakrytą kartę więcej. (W oryginale zmienia się wtedy także użycie jokera; na Stoliku nie.)
+
+
+Układy, od najsilniejszego
+
+ * poker, kareta, full, kolor, strit, trójka, dwie pary, para, wysoka karta. As jest najwyższy, w stricie A-5 liczy się jako 1.
+
+
+Podpowiedzi
+
+ * Szczur układa piątkę z ośmiu kart, więc para rzadko wystarcza. Celujcie w kolor, strita albo fulla.
+ * Drugi szczur zaczyna od pary króli. Przygotujcie na niego jokera.
+ * ♥ podbija stawkę dla obu stron. Grajcie nim, gdy ręka jest już pewna, nie wcześniej.
+ * Słabą rundę przegrywajcie tanio: nie podbijajcie, a dobre karty zatrzymajcie na następną.
+ * Pierwsza karta mówi partnerowi najwięcej. Druga w tym samym kolorze to propozycja: gramy na kolor.
+
+
+Skąd te liczby (sim/rats-stolik.mjs, sim/rats.mjs)
+
+ * Program na oko (bez sprawdzania naprzód): solo 11%, we dwoje 3% (po 400 partii). Na oślep 0%.
+ * Podpowiedź Stolika, zwykły poziom: solo 38% (136), we dwoje 34% (134), błąd ok. 4. Każdy zna tylko swoją rękę, a program nie umie dawać partnerowi znaków kartami, więc ludzie mają zapas.
+ * Trudny: solo 30% (50), we dwoje 9% (45). Małe próby.
+ * Partia to ok. 7-8 rund. Pierwszy szczur pada w ok. 80% partii, przegrywa się zwykle z drugim.
+ * Gry w 3 i 4 osoby nie liczyłem; na Stoliku jej nie ma.

@@ -8,10 +8,8 @@ MIARY
 TESTY
 - test/ekran.mjs bywa niestabilny: „rozdanie się nie kończy” (limit 900 kliknięć na rozdanie, część kliknięć na oślep) w pełnym przebiegu 2026-12-21 na pasjansie „zamek”, Russian Bank i Tichu; osobno wszystkie OK (zamek 310 s). Rozważyć: stałe ziarno klikania albo po N kliknięciach tylko podpowiedzi.
 
-MUMINKI W STOLIKU
+MOŻE KIEDYŚ
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
-
-DALEKA PRZYSZŁOŚĆ
 - Bukiety Mamusi na Stoliku: ręczne przesadzanie stołu (w Machiavellim zrobione 2026-12-21: Przekładaj sam; mechanizm do przeniesienia), jeśli po zagraniu wyjdzie za łatwo albo nudno (teraz aplikacja sama rozcina ścieżki, a to główna łamigłówka gry).
 - Konstrukcja na Stoliku (zaparkowana 2026-12-17, miód +1): wersja krótka, 6 kart w górę, użyty król odpada. Zasady: gry/wybrane/inne-konstrukcja.txt, bot do wzięcia z sim/konstrukcja.mjs. Do rozwiązania: duża plansza na ekranie, partie zakleszczone blokadami (rzadkie).
 

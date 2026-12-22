@@ -4,9 +4,8 @@ Kryterium usera: szeroko, wyznacznikiem jest cała kolekcja; Race for the Galaxy
 
 STAN I KOLEJNOŚĆ (jedyne miejsce; każda gra: zasady w gry/, potem Stolik)
  User 2026-12-22: „bierz kolejne z kandydatów, ewentualnie kontynuuj research”. W pierwszą piątkę jeszcze nie grał. Kolejność to propozycja Claude'a.
- * Zrobione 2026-12-22 (zasady i Stolik): Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!, Jacks' Dream, Feast Regale, Seven Waters, Deck of Spies, Cardello, Club♣Fight, Swamp, Puzzle Poker, Alpine Solitaire, Skyway, Loot the Loop.
- * Następne: River Rats (zasymulowane).
- * Potem research: źródła „nie ruszone” (na końcu pliku).
+ * Zrobione 2026-12-22 (zasady i Stolik): Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!, Jacks' Dream, Feast Regale, Seven Waters, Deck of Spies, Cardello, Club♣Fight, Swamp, Puzzle Poker, Alpine Solitaire, Skyway, Loot the Loop, River Rats.
+ * Następne: research, źródła „nie ruszone” (na końcu pliku).
  * Odpuszczone przez usera: Soluna, Sniper.
 
 PIERWSZA KRÓTKA LISTA (2026-12-22, propozycja Claude'a z samych zasad; 1 i 2 zasymulowane przed napisaniem)
@@ -101,6 +100,7 @@ TRZECIA KRÓTKA LISTA (2026-12-22, zasady przeczytane na rulespal.com/<nazwa>/ru
     ZASYMULOWANE i ZROBIONE (sim/loot.mjs): na oślep 0%, plan o 1, 2, 3 marsze naprzód 10%, 24%, 30%; ok. 11% przegranych przed pierwszym marszem. Liczenie robi Stolik (widać całą pętlę i cele marszu), zostaje planowanie.
  4. River Rats (koop 1-4 i solo, 54k). Razem układacie rękę pokerową z pięciu kart lepszą niż ręka szczura (część kart zakryta); kolor zagranej karty daje akcję, każdy as inną moc. Za: koop z niepełną wiedzą. Obawa: moce i zdolności wymagają ściągi.
     ZASYMULOWANE (sim/rats.mjs; małe próby, program liczy tylko do końca rundy): na oślep 0%, na oko solo 14% i we dwoje 6% (po 300), mocny solo 27% (81, błąd ok. 5), we dwoje 47% (30, błąd ok. 9). Ok. 7 rund, 8-9 opcji na decyzję, każda czynność i moc zachodzi.
+    ZROBIONE (solo i koop z botem): podpowiedź Stolika wygrywa solo 38% (136), we dwoje 34% (134); trudny 30% i 9% (po ok. 50).
  Słabsze: Vidrasso (2 os, lewy, 36k, dwa atuty, suma oczek 180: dużo dodawania), Less Than Three (2 os, zrzucanie układów, prostsze od Haggis), Saint Poker (wybór dwóch kart do pokera, sam układ).
  Nie na zwykłą talię albo inna gra o tej samej nazwie na rulespal: Bubble Gum, Lepidoptery, Alchemy, Fire, Abroad, Teutons; Tartli: tradycyjna, wiele meldunków.
  Wciąż bez zasad (szukane 2026-12-22 na rulespal, bez wyniku): reszta zwycięzców z listy niżej; zostaje wątek konkursu w Chrome.
