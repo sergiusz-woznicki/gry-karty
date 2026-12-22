@@ -5,7 +5,7 @@ Budowa:  npm install ; node build.mjs            -> dist/index.html (strona), di
 Testy:   npm test                                zasady, zapis, licytacja, bot nie podgląda, kolejka wątków (analiza w tle ustępuje pilnym) (też na GitHubie przed publikacją)
          node test/ekran.mjs rober 12            przeglądarka (Chrome) gra całą grę; [rober|chicago|porownawczy|pojedyncze] [rozdań] [http|adres] [katalog zrzutów], Z=ziarno
          node test/pomoc-ekran.mjs               „?” w roberze i chicago: okno od razu, znaczenia odzywek w tle, potem w pytaniu do Claude'a
-         node test/tutor-ekran.mjs               historia, analiza, przegląd, ćwiczenie, plik, GitHub i Claude (atrapy)
+         node test/tutor-ekran.mjs               historia, analiza, przegląd, ćwiczenie, GitHub i Claude (atrapy)
          node test/porownawczy-ekran.mjs         cały mecz porównawczy, boczne stoły i przegląd ich gry
          node test/motyw.mjs                     jasny i ciemny: przełącznik, kontrast tekstu
          node test/rozmiary.mjs                  13 rozmiarów ekranu, każdy etap: wszystko widać bez przewijania
@@ -27,7 +27,7 @@ src/boczne.js     porównawczy: 3 stoły samych botów grają to samo rozdanie w
 src/zapis.js      rober, chicago, porównawczy (8 rozdań, IMP ze średnią bocznych stołów), rozdania pojedyncze: wszystko liczone z listy rozdań
 src/tutor.js      analiza własnych kart i odzywek, statystyka, opis rozdania i link do Claude'a
 narzedzia/        dla Claude'a (skill .claude/skills/brydz-tutor): rozdanie, karta, odzywka, historia; opis: node narzedzia/tutor.mjs
-src/baza.js       historia: IndexedDB, plik, opcjonalnie prywatne repo na GitHubie (rozdania/<rok-miesiąc>/<id>.json); usunięte pamiętane w localStorage czwarty-usuniete, żeby nie wróciły z GitHuba
+src/baza.js       historia: IndexedDB, opcjonalnie prywatne repo na GitHubie (połączenie i bieżąca gra: ../wspolne/synchro.js; rozdania/<rok-miesiąc>/<id>.json); usunięte pamiętane w localStorage czwarty-usuniete, żeby nie wróciły z GitHuba
 src/reguly-pl.js  nazwy reguł SAYC, 2/1 i WJ po polsku
 src/app.js        ekran i przebieg; stan = ziarno rozdania, lista odzywek, lista zagrań (napisy.js: karty i odzywki jako tekst)
 src/styl.css      rozmiary z --u, dobieranego do ekranu; kolor kart na tle (e-ink); jasny i ciemny jako zmienne na górze pliku, wybór w localStorage stolik-motyw, wspólny dla Stolika

@@ -5,7 +5,7 @@ const UZYCIE = `node narzedzia/tutor.mjs ...
   rozdanie <plik>                           opis z aplikacji -> rozkład, licytacja ze znaczeniem i zdaniem systemu, lewy w otwarte karty, wszystkie moje zagrania
   karta <plik> <lewa 1-13> [N|E|S|W]        każda karta, którą ta ręka mogła wtedy zagrać (bez gracza: S, a gdy gram ja, obie moje ręce)
   odzywka <ręka> <rozdaje> <po partii> [odzywki]   co mówi system (SAYC; inny: SYSTEM=2/1), np. odzywka AK942.K7.Q83.J52 N nikt "P P"; ręka piki.kiery.kara.trefle; po partii: nikt|NS|EW|wszyscy; odzywki P X XX 1C..7N
-  historia <katalog albo plik...>           statystyka z plików JSON (repo z historią: katalog rozdania/; albo plik zapisany z gry)
+  historia <katalog albo plik...>           statystyka z plików JSON (repo z kopią: katalog rozdania/)
   opis <plik.json> [id]                     rozdanie z historii -> opis, który czytają rozdanie i karta
 <plik> "-" = standardowe wejście.`;
 const bez = s => s.replace(/<[^>]+>/g, ''), o2 = o => bez(odz(o)), k2 = k => bez(karta(k)), M = G.MIEJSCA, f1 = x => (Math.round(x * 100) / 100).toFixed(2).replace('.', ','), koniec = t => { console.error(t); process.exit(1); };

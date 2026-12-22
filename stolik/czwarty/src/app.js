@@ -1,6 +1,6 @@
 import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
 import { PLIKI_WATKOW, watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak, ustawFigury } from './napisy.js';
-import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stanOkien, stempel, ustawPref, znaczniki, pokrewne, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js';
+import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stanOkien, stempel, ustawPref, znaczniki, pokrewne, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js'; import * as Kopia from '../../wspolne/synchro.js';
 ustawFigury(figury()); // preferencja Figury (W D K A albo J Q K A)
 
 const licyt = watek('licytacja'), gra = watek('gra'), tlo = watek('gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
@@ -17,8 +17,9 @@ function nowaGra(rodzaj) { T.gra = { id: stempel(), rodzaj, dealer0: 0 }; T.rozd
 const zapis = () => stanZapisu(T.gra.rodzaj, T.rozdania, T.gra.dealer0);
 function wczytaj() { // true: pierwsze uruchomienie
   try { T = JSON.parse(localStorage.getItem(PAMIEC)); } catch { T = null; }
+  if (T && T.gra && !T.ust) T.ust = { ms: 1200, system: 'sayc' }; // gra z kopii na nowym urządzeniu
   if (T && T.gra && T.ust && Array.isArray(T.odzywki) && T.zal) return false;
-  T = { ust: { ms: 1200, system: 'sayc' }, gra: null, rozdania: [], cw: null, odlozone: null }; nowaGra('rober');
+  T = { d: 0, ust: (T && T.ust) || { ms: 1200, system: 'sayc' }, gra: null, rozdania: [], cw: null, odlozone: null }; nowaGra('rober');
   try { // poprzednia wersja: przenieś wyniki do historii
     const s = JSON.parse(localStorage.getItem('czwarty-1') || 'null');
     if (s && Array.isArray(s.wyniki) && s.wyniki.length) B.zapisz(...s.wyniki.map((x, i) => ({ v: 1, id: `${T.gra.id}-s${String(i).padStart(3, '0')}`, gra: T.gra.id + '-s', rodzaj: 'pojedyncze', data: new Date().toISOString(), nr: i + 1, ziarno: x.ziarno, dealer: G.rozdajacy(x.nr), zal: G.zalozenia(x.nr), system: 'sayc', o: x.o, z: x.z, samOd: null, wynik: { lew: x.lew, w: x.w }, analiza: null }))).then(() => localStorage.removeItem('czwarty-1'));
@@ -75,9 +76,9 @@ function koniec(l, lew) {
   const cw = T.cw, r = { v: 1, id: `${stempel()}-${cw ? 'c' : 'r'}${String(T.nr).padStart(2, '0')}`, gra: cw ? null : T.gra.id, rodzaj: cw ? 'cwiczenie' : T.gra.rodzaj, data: new Date().toISOString(), nr: T.nr, ziarno: T.ziarno, dealer: T.dealer, zal: T.zal, system: T.ust.system, o: T.odzywki.slice(), z: T.zagrania.map(U.kod).join(''), samOd: T.samOd, wynik: { lew, w: wynikNS(l, lew, T.zal) }, analiza: null, ...(cw ? { zrodlo: cw.id } : {}), ...(naIMP() && !cw ? { boczne: gotoweBoczne(T) } : {}) };
   T.rec = r.id; if (!cw) T.rozdania.push({ ...(l.pas ? { id: r.id, pas: true } : { id: r.id, wysokosc: l.wysokosc, miano: l.miano, kontra: l.kontra, strona: G.strona(l.rozgrywajacy), lew }), ...(r.boczne ? { imp: porownaj(r.wynik.w, r.boczne).imp } : {}) });
   zapamietaj(); rysuj();
-  B.zapisz(r).then(() => { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); analizujKolejke(); grajBoczne(); }).catch(e => { blad = 'nie udało się zapisać historii: ' + e.message; rysuj(); });
+  B.zapisz(r).then(() => { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); synchro(); analizujKolejke(); grajBoczne(); }).catch(e => { blad = 'nie udało się zapisać historii: ' + e.message; rysuj(); });
 }
-function cofnijKoniec() { if (!T.rec) return; B.usun(T.rec).catch(() => {}); if (!T.cw) T.rozdania.pop(); T.rec = null; }
+function cofnijKoniec() { if (!T.rec) return; B.wyrzuc(T.rec).catch(() => {}); if (!T.cw) T.rozdania.pop(); T.rec = null; }
 function nastepne() { if (T.cw) return wrocDoGry(); if (!T.rec) return; if (zapis().koniec) return okna.menu(); poczatek(); czysc(); dalej(); grajBoczne(); }
 function cofnij() { // do ostatniej własnej decyzji (po "Dograj za mnie": do miejsca, w którym zaczął bot)
   const odtad = T.samOd; cofnijKoniec(); czysc(); T.samOd = null; const l = L();
@@ -105,39 +106,37 @@ const naIMP = () => T.gra.rodzaj === 'porownawczy', kluczB = r => [r.ziarno, r.d
 const gotoweBoczne = r => T.boczne && T.boczne.klucz === kluczB(r) ? { o: T.boczne.o, stoly: T.boczne.stoly } : null;
 let graBoczne = false; const bledneB = new Set();
 async function grajBoczne() {
-  if (graBoczne) return; graBoczne = true;
+  if (graBoczne) return; graBoczne = true; let nowe = false;
   try {
     for (;;) {
       const r = (await B.wszystkie()).find(x => x.rodzaj === 'porownawczy' && !x.boczne && !bledneB.has(x.id)) || (naIMP() && !T.cw && !T.rec && !gotoweBoczne(T) && !bledneB.has(kluczB(T)) ? { ziarno: T.ziarno, dealer: T.dealer, zal: T.zal, system: T.ust.system } : null); if (!r) break;
       let b = gotoweBoczne(r);
       try { b ||= await grajStoly(r, { licyt: licyt.tlo, gra: tlo }); } catch (e) { bledneB.add(r.id || kluczB(r)); console.warn('boczne stoły', r.id, e.message); continue; }
       if (!r.id) { T.boczne = { klucz: kluczB(r), ...b }; zapamietaj(); continue; }
-      await B.zmien(r.id, { boczne: b }); const x = T.rozdania.find(x => x.id === r.id); if (x) { x.imp = porownaj(r.wynik.w, b).imp; zapamietaj(); if (!P && T.rec === r.id) rysuj(); }
+      await B.zmien(r.id, { boczne: b }); nowe = true; const x = T.rozdania.find(x => x.id === r.id); if (x) { x.imp = porownaj(r.wynik.w, b).imp; zapamietaj(); if (!P && T.rec === r.id) rysuj(); }
       const o = $('okno').dataset; if (o.co === 'zapis') okna.zapis(); else if (o.co === 'analiza' && o.id === r.id) await okna.analiza(r.id);
     }
   } finally { graBoczne = false; }
-  if (T.ust.repo) synchro(true);
+  if (nowe) synchro();
 }
 
 // --- analiza w tle: po kolei wszystko, co jeszcze jej nie ma ---
 let pracuje = false; const bledne = new Set();
 async function analizujKolejke() {
-  if (pracuje) return; pracuje = true;
+  if (pracuje) return; pracuje = true; let nowe = false;
   try {
     for (;;) {
       const r = (await B.wszystkie()).reverse().find(x => !x.analiza && !bledne.has(x.id)); if (!r) break;
-      try { const a = await U.analizuj(r, { licyt: licyt.tlo, gra: tlo }, { ms: 1500 }); await B.zmien(r.id, { analiza: a }); } catch (e) { bledne.add(r.id); console.warn('analiza', r.id, e.message); }
+      try { const a = await U.analizuj(r, { licyt: licyt.tlo, gra: tlo }, { ms: 1500 }); await B.zmien(r.id, { analiza: a }); nowe = true; } catch (e) { bledne.add(r.id); console.warn('analiza', r.id, e.message); }
       const o = $('okno').dataset; if (o.co === 'analiza' && o.id === r.id) await okna.analiza(r.id);
     }
   } finally { pracuje = false; }
-  if (T.ust.repo) synchro(true);
+  if (nowe) synchro();
 }
-let synchroInfo = '', synchroTrwa = false;
-async function synchro(cicho) {
-  if (synchroTrwa || !T.ust.repo) return; synchroTrwa = true; synchroInfo = 'Wysyłam…';
-  try { const w = await B.synchronizuj(T.ust.repo); synchroInfo = `Zgodne z GitHubem (${new Date().toLocaleTimeString('pl').slice(0, 5)}), wysłane ${w.wyslane}, pobrane ${w.pobrane}.`; if (w.pobrane) analizujKolejke(); }
-  catch (e) { synchroInfo = `Nie udało się: ${e.message}. Historia na tym urządzeniu jest bezpieczna, następna próba po kolejnym rozdaniu.`; } finally { synchroTrwa = false; }
-  if (!cicho || $('okno').dataset.co === 'github') okna.github();
+// kopia na GitHubie (wspolne/synchro.js): historia rozdań, bieżąca gra i oceny; po wejściu, po analizie rozdania, przy wyjściu i powrocie na stronę
+async function synchro() {
+  const w = await Kopia.synchro(['brydz', 'oceny'], B.synchronizuj); if (!w) return; if (w.przed.pobrane) analizujKolejke();
+  if (w.pobrane.includes('brydz') && !P) { const u = T.ust; wczytaj(); T.ust = u; czysc(); sam = T.samOd !== null && !T.rec; dalej(); } if (w.pobrane.length && $('okno').dataset.co === 'menu') okna.menu(true);
 }
 
 // --- objaśnienia ---
@@ -317,7 +316,7 @@ const okna = {
     zMenu = true; const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)], n = T.rozdania.length, trwa = (n || T.odzywki.length) && !zapis().koniec;
     okno('menu', `<h2>Brydż</h2>${znaczniki()}${pokrewne()}${trwa ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}<h3>Nowa gra</h3>${trwa && n ? `<p>Trwa ${RODZAJE[T.gra.rodzaj].toLowerCase()} (${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')}). Nowa gra kończy ją w tym miejscu; rozegrane rozdania zostają w historii.</p>` : ''}
 <div class="wybor"><button data-a="graj" data-r="rober"><b>Rober</b><br>do dwóch partii, zwykle 4-8 rozdań</button><button data-a="graj" data-r="chicago"><b>Chicago</b><br>zawsze 4 rozdania, założenia z góry</button><button data-a="graj" data-r="porownawczy"><b>Porównawczy</b><br>${ROZDAN} rozdań; te same karty grają ${STOLOW} stoły samych botów, liczy się różnica (IMP)</button><button data-a="graj" data-r="pojedyncze"><b>Rozdania pojedyncze</b><br>bez końca, każde liczone osobno (zapis turniejowy)</button></div>
-<div class="rzad lewo">${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}${prz('github', 'Kopia na GitHubie')}</div>
+<div class="rzad lewo">${prz('zapis', 'Zapis')}${prz('historia', 'Historia')}</div>
 ${prefHTML()}<label>System licytacji (wszyscy przy stole): <select id="system">${SYSTEMY_LISTA.map(([v, t]) => `<option value="${v}" ${v === T.ust.system ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <p>Ty grasz na S, partner na N. Gdy rozgrywacie wy, prowadzisz obie ręce. A as, K król, D dama, W walet, BA bez atu, PH punkty honorowe.</p>
 <p><small>Na tym urządzeniu: ${m[0] === null ? 'jeszcze bez pomiaru' : `odzywka ${m[0]} ms${m[1] === null ? '' : `, zagranie ${m[1]} ms, losowań ${m[2]}`}`}. Wersja ${window.WERSJA}.</small></p>`, { wpis: x === true ? 0 : 1 });
@@ -331,9 +330,9 @@ ${prefHTML()}<label>System licytacji (wszyscy przy stole): <select id="system">$
     const nr = ++stanOkien.nr, a = (await B.wszystkie()).reverse(), trwala = await B.trwala(); if (nr !== stanOkien.nr) return;
     const st = U.statystyka(a), grupy = [], ile = T.ileGrup || 12; for (const r of a) { const k = r.gra || 'c', g = grupy.at(-1); if (g && g.k === k) g.r.push(r); else grupy.push({ k, r: [r] }); }
     const sr = x => x[0] ? `${liczba(x[1] / x[0])} lewy na rozdanie (rozdań ${x[0]})` : 'jeszcze nic';
-    okno('historia', `<h2>Historia</h2>${a.length ? '' : '<p>Jeszcze pusto: rozdania zapisują się same po skończeniu.</p>'}${trwala ? '' : '<p><b>Ta przeglądarka nie pozwala zapisać historii na stałe. Zapisuj ją do pliku.</b></p>'}
+    okno('historia', `<h2>Historia</h2>${a.length ? '' : '<p>Jeszcze pusto: rozdania zapisują się same po skończeniu.</p>'}${trwala ? '' : '<p><b>Ta przeglądarka nie pozwala zapisać historii na stałe. Włącz kopię: strona główna Stolika, Menu, Kopia na GitHubie.</b></p>'}
 ${st.rozdan ? `<p>Strata względem najlepszej gry, bez podglądania kart:<br>rozgrywka <b>${sr(st.rozgrywka)}</b><br>obrona <b>${sr(st.obrona)}</b><br>${st.imp[0] ? `porównawczy: <b>${zZnakiem(st.imp[1])} IMP</b> wobec botów (rozdań ${st.imp[0]})<br>` : ''}odzywki inne niż system: <b>${st.inne} z ${st.odzywek}</b>${st.reguly.length ? `, najczęściej pominięte: ${st.reguly.slice(0, 3).map(x => `${esc(regulaPL(x.regula))} (${x.ile})`).join('; ')}` : ''}</p>` : ''}
-${(n => n ? `<p>Czeka na analizę: ${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')} (liczy się w tle).</p>` : '')(a.filter(r => !r.analiza && !bledne.has(r.id)).length)}<div class="rzad lewo">${a.length ? prz('omow-historie', 'Omów z Claude’em') + prz('do-pliku', 'Zapisz do pliku') : ''}<label class="przycisk">Wczytaj z pliku<input type="file" id="plik" accept=".json,application/json" hidden></label>${a.length ? prz('usun-wszystko', 'Usuń całą historię') : ''}</div><p id="kopia"></p>
+${(n => n ? `<p>Czeka na analizę: ${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')} (liczy się w tle).</p>` : '')(a.filter(r => !r.analiza && !bledne.has(r.id)).length)}<div class="rzad lewo">${a.length ? prz('omow-historie', 'Omów z Claude’em') : ''}${a.length ? prz('usun-wszystko', 'Usuń całą historię') : ''}</div><p id="kopia"></p>
 ${grupy.slice(0, ile).map(g => { const x = g.r[0]; return `<h3>${x.rodzaj === 'cwiczenie' ? 'Ćwiczenia' : `${RODZAJE[x.rodzaj]} <small>${dataPL(g.r.at(-1))}</small>`}</h3>` + g.r.map(r => `<button class="wpis" data-a="analiza-z" data-id="${esc(r.id)}"><span>${dataPL(r)}</span><span>${krotko(r)}</span><span>${r.boczne ? `${zZnakiem(porownaj(r.wynik.w, r.boczne).imp)} IMP` : zZnakiem(r.wynik.w)}</span><small>${r.analiza ? (n => n ? `${n} ${odmiana(n, 'uwaga', 'uwagi', 'uwag')}` : 'bez uwag')(r.analiza.karty.length + r.analiza.licytacja.length) : bledne.has(r.id) ? '' : 'liczę…'}</small></button>`).join(''); }).join('')}${grupy.length > ile ? `<div class="rzad">${prz('wiecej', 'Starsze')}</div>` : ''}`);
   },
   async analiza(id = T.rec) {
@@ -349,11 +348,6 @@ ${grupy.slice(0, ile).map(g => { const x = g.r[0]; return `<h3>${x.rodzaj === 'c
     h += `<div class="rzad">${a ? prz('omow', 'Omów z Claude’em', 0, d) + prz('kopiuj', 'Kopiuj opis', 0, d) : ''}${l.pas ? '' : prz('pokaz', 'Przejrzyj grę', 0, d + ' data-n="0"')}${prz('od-nowa', 'Zagraj jeszcze raz', 0, d)}${prz('historia', 'Historia')}${prz('usun', 'Usuń z historii', 0, d)}</div><p id="kopia"></p>`;
     okno('analiza', h, { id });
   },
-  github() {
-    const u = T.ust.repo; okno('github', `<h2>Kopia na GitHubie</h2><p>Nieobowiązkowe. Rozdania trafiają do twojego prywatnego repo: kopia, ta sama historia na kilku urządzeniach i materiał dla Claude’a do analizy wielu gier.</p>
-${u ? `<p>Repo: <b>${esc(u.repo)}</b>. ${esc(synchroInfo)}</p><div class="rzad lewo">${prz('gh-teraz', 'Wyślij teraz')}${prz('gh-odlacz', 'Odłącz')}</div>` : `<ol><li>Załóż na GitHubie prywatne repo, np. <b>brydz-historia</b>.</li><li>Na GitHubie: Settings, Developer settings, Fine-grained tokens. Dostęp tylko do tego repo, uprawnienie Contents: Read and write.</li><li>Wpisz repo i token tutaj. Token zostaje w tej przeglądarce.</li></ol>
-<label>Repo (właściciel/nazwa): <input id="gh-repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nazwa/brydz-historia"></label><label>Token: <input id="gh-token" type="password" autocomplete="off"></label><div class="rzad lewo">${prz('gh-polacz', 'Połącz')}</div><p id="gh-info"></p>`}`);
-  },
 };
 
 // --- Claude ---
@@ -361,14 +355,14 @@ async function tresc(id) {
   const r = await B.wez(id), zn = await Promise.all(r.o.map((o, i) => o === 'P' ? null : znaczenie(r.system, r.o.slice(0, i + 1), KTO[r.dealer], U.zalTekst(r.zal)).then(w => w && w.wiedza)));
   return U.prosba(U.opisRozdania(r, { odzywki: zn }));
 }
-const repa = () => [U.REPO, ...(T.ust.repo ? [T.ust.repo.repo] : [])];
+const repa = () => [U.REPO, ...(Kopia.polaczenie() ? [Kopia.polaczenie().repo] : [])];
 function otworz(dajTekst) { // karta otwarta od razu przy dotknięciu, adres po policzeniu: inaczej przeglądarka by ją zablokowała
   const k = window.open('about:blank', '_blank'), p = $('kopia');
   dajTekst().then(t => { const u = U.link(t, repa()); if (k) { k.opener = null; k.location.href = u; } else if (p) p.innerHTML = `<a href="${esc(u)}" target="_blank" rel="noopener">Otwórz Claude’a</a>`; }).catch(e => { if (k) k.close(); if (p) p.textContent = 'Nie udało się: ' + e.message; });
 }
 async function historiaDlaClaude() {
   const a = await B.wszystkie(), zle = a.filter(r => r.analiza && r.rodzaj !== 'cwiczenie').flatMap(r => r.analiza.licytacja.map(x => `${r.o.slice(0, x.i).join(' ') || '-'}: ja ${x.moja}, system ${x.sys}`)).slice(-15);
-  return `Uzyj skilla brydz-tutor i powiedz, co powtarza sie w moich bledach i co cwiczyc najpierw.\n\n${U.opisStatystyki(U.statystyka(a))}${zle.length ? `\nOstatnie odzywki inne niz system (licytacja przede mna: moja odzywka):\n${zle.join('\n')}` : ''}${T.ust.repo ? `\n\nPelna historia: repo ${T.ust.repo.repo}, katalog rozdania/.` : ''}`;
+  return `Uzyj skilla brydz-tutor i powiedz, co powtarza sie w moich bledach i co cwiczyc najpierw.\n\n${U.opisStatystyki(U.statystyka(a))}${zle.length ? `\nOstatnie odzywki inne niz system (licytacja przede mna: moja odzywka):\n${zle.join('\n')}` : ''}${Kopia.polaczenie() ? `\n\nPelna historia: repo ${Kopia.polaczenie().repo}, katalog rozdania/.` : ''}`;
 }
 async function kopiuj(t) { try { await navigator.clipboard.writeText(t); return true; } catch { const p = document.createElement('textarea'); p.value = t; document.body.append(p); p.select(); const ok = document.execCommand('copy'); p.remove(); return ok; } }
 
@@ -388,19 +382,15 @@ const A = {
   'p-blad': () => { const k = P.r.analiza.karty.find(k => k.i > P.n); if (k) przejdz(k.i); }, wyjdz: wyjdzZPrzegladu, 'zagraj-stad': () => cwicz(P.r, P.r.o, P.z.slice(0, P.n)),
   omow: d => otworz(() => tresc(d.id)), 'omow-historie': () => otworz(historiaDlaClaude),
   kopiuj: d => tresc(d.id).then(kopiuj).then(ok => { if ($('kopia')) $('kopia').textContent = ok ? 'Skopiowane. Wklej w rozmowie z Claude’em.' : 'Nie udało się skopiować.'; }),
-  async 'do-pliku'() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([await B.doPliku()], { type: 'application/json' })); a.download = `czwarty-${stempel().slice(0, 8)}.json`; a.click(); },
-  async 'gh-polacz'() {
-    const u = { repo: $('gh-repo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/(\.git)?\/?$/, ''), token: $('gh-token').value.trim() }; $('gh-info').textContent = 'Sprawdzam…';
-    try { if (!/^[\w.-]+\/[\w.-]+$/.test(u.repo) || !u.token) throw new Error('podaj repo jako właściciel/nazwa oraz token'); u.repo = await B.sprawdzRepo(u); T.ust.repo = u; zapamietaj(); await synchro(); } catch (e) { if ($('gh-info')) $('gh-info').textContent = `Nie udało się: ${e.message}.`; }
-  },
-  usun: zBazy(r => okno('usun', `<h2>Usunąć z historii?</h2><p>${dataPL(r)}: ${krotko(r)}. Na pewno? Tego nie da się cofnąć${T.ust.repo ? ' (zniknie też z kopii na GitHubie)' : ''}.</p><div class="rzad lewo">${prz('usun-tak', 'Tak, usuń', 0, `data-id="${esc(r.id)}"`)}${prz('analiza-z', 'Nie', 0, `data-id="${esc(r.id)}"`)}</div>`)),
-  async 'usun-tak'(d) { await B.wyrzuc(d.id); synchro(true); okna.historia(); },
-  async 'usun-wszystko'() { const n = (await B.wszystkie()).length; okno('usun', `<h2>Usunąć całą historię?</h2><p>Rozdań: ${n}. Na pewno? Tego nie da się cofnąć${T.ust.repo ? ' (znikną też z kopii na GitHubie)' : ''}. Bieżąca gra i jej zapis zostają.</p><div class="rzad lewo">${prz('usun-wszystko-tak', 'Tak, usuń wszystko')}${prz('historia', 'Nie')}</div>`); },
-  async 'usun-wszystko-tak'() { await B.wyrzuc(...(await B.wszystkie()).map(r => r.id)); synchro(true); okna.historia(); },
-  'gh-teraz': () => synchro(), 'gh-odlacz'() { delete T.ust.repo; synchroInfo = ''; zapamietaj(); okna.github(); },
+  usun: zBazy(r => okno('usun', `<h2>Usunąć z historii?</h2><p>${dataPL(r)}: ${krotko(r)}. Na pewno? Tego nie da się cofnąć${Kopia.polaczenie() ? ' (zniknie też z kopii na GitHubie)' : ''}.</p><div class="rzad lewo">${prz('usun-tak', 'Tak, usuń', 0, `data-id="${esc(r.id)}"`)}${prz('analiza-z', 'Nie', 0, `data-id="${esc(r.id)}"`)}</div>`)),
+  async 'usun-tak'(d) { await B.wyrzuc(d.id); synchro(); okna.historia(); },
+  async 'usun-wszystko'() { const n = (await B.wszystkie()).length; okno('usun', `<h2>Usunąć całą historię?</h2><p>Rozdań: ${n}. Na pewno? Tego nie da się cofnąć${Kopia.polaczenie() ? ' (znikną też z kopii na GitHubie)' : ''}. Bieżąca gra i jej zapis zostają.</p><div class="rzad lewo">${prz('usun-wszystko-tak', 'Tak, usuń wszystko')}${prz('historia', 'Nie')}</div>`); },
+  async 'usun-wszystko-tak'() { await B.wyrzuc(...(await B.wszystkie()).map(r => r.id)); synchro(); okna.historia(); },
 };
+const GRAM = ['cofnij', 'nastepne', 'wroc', 'powtorz', 'od-nowa', 'zagraj-stad', 'sam', 'graj'];
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+  if (d.b || d.k || GRAM.includes(d.a)) T.d = Date.now(); // ostatni ruch gracza, dla kopii: z dwóch urządzeń zostaje późniejszy
   if (d.a) { if ($('okno').hidden) zMenu = false; return A[d.a](d); }
   if (d.o !== undefined) { objasnij(+d.o).then(() => { if ($('okno').dataset.co === 'licytacja') okna.licytacja(); }); return; }
   if (P) return;
@@ -408,16 +398,15 @@ document.addEventListener('click', e => {
   if (d.b) { poziom = null; const l = L(); if (l.koniec || l.tura !== 2 || mysli || !G.wolno(T.odzywki, T.dealer, d.b)) return; T.odzywki.push(d.b); info = ''; wybrana = -1; return dalej(); }
   if (d.k) { const l = L(); if (!l.koniec || l.pas || mysli || sam) return; const s = S(), [c, r] = d.k.split(',').map(Number), k = { s: c, r }, p = KTO.indexOf(b.closest('section').id); if (s.koniec || p !== s.tura || !moj(p, l) || !G.dozwolone(s.zostalo[p], s.lewa).some(x => G.taSama(x, k))) return; dodaj(k); dalej(); }
 });
-document.addEventListener('change', async e => {
+document.addEventListener('change', e => {
   if (e.target.id === 'ms') { T.ust.ms = +e.target.value; zapamietaj(); }
   if (e.target.id === 'system') { T.ust.system = e.target.value; zapamietaj(); }
   if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); dwaKolory(); poziom = null; ustawFigury(figury()); }
-  if (e.target.id === 'plik' && e.target.files[0]) { let t; try { t = `Nowych rozdań: ${await B.zPliku(await e.target.files[0].text())}.`; analizujKolejke(); } catch (x) { t = `Nie udało się wczytać: ${x.message}.`; } await okna.historia(); if ($('kopia')) $('kopia').textContent = t; }
 });
 
 let zMenu = false; poWstecz((co, doMenu) => { if (doMenu) okna.menu(true); else { zMenu = false; rysuj(); } }); let poziom = null; // wstecz z podstrony Menu: z powrotem do Menu
 wczytaj(); sam = T.samOd !== null && !T.rec;
-window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !synchroTrwa }; // do testów
-dalej(); wejscie(); okna.menu(true); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000);
+window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !Kopia.stan.trwa }; // do testów
+dalej(); wejscie(); okna.menu(true); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000); synchro(); document.addEventListener('visibilitychange', () => synchro()); document.addEventListener('ocena', () => synchro());
 
 bezInternetu(location.pathname.includes('/czwarty/') ? 'czwarty' : 'brydz', PLIKI_WATKOW);

@@ -1,18 +1,24 @@
 // Strona główna Stolika: przełącznik jasny / ciemny, wyniki i oceny przy grach, filtry, legenda mechanik, zapisanie wszystkich gier do gry bez internetu.
-import { $, dwaKolory, esc, gwiazdki, okno, oceny as wczytajOceny, prefHTML, przelacznik, ustawPref, zamknijOkno, zmienMotyw } from './ekran.js';
+import { $, dwaKolory, esc, gwiazdki, okno, oceny as wczytajOceny, prefHTML, przelacznik, ustawPref, prz, zamknijOkno, zmienMotyw } from './ekran.js'; import { akcjeKopii, stan as kopia, synchro } from './synchro.js';
 let MECH = {}; try { MECH = JSON.parse($('mech').textContent); } catch { /* bez objaśnień */ }
 let menuOtw = false;
-const rysuj = () => { $('nav').innerHTML = `<button class="menu" data-a="pomoc" aria-label="Objaśnienia skrótów">?</button><span class="ust"><button class="menu" data-a="menu" aria-expanded="${menuOtw}">Menu</button><div ${menuOtw ? '' : 'hidden'}><h3>Ustawienia</h3>${prefHTML()}</div></span>${przelacznik()}`; };
-const pomoc = () => okno('pomoc', `<h2>Objaśnienia</h2><h3>Czas</h3><p>◔ do 15 min, ◑ 15-40 min, ● dłużej.</p><h3>Tryby</h3><p><b>K</b> kompetytywnie, <b>S</b> solo, <b>C</b> kooperacyjnie (* tryb dopisany).</p><h3>Miary</h3><p>Trzy liczby: los · zasady · strategia, potem miód (jak bardzo wciąga).</p><h3>Moja ocena</h3><p>Gwiazdki przy grze: 1-5, drugi klik w tę samą zeruje. Zapis tylko w tej przeglądarce.</p><h3>Kolejność</h3><p>Do trzech poziomów sortowania; pierwsza dzieli stronę na części. Strzałka: ↑ od najmniejszej, ↓ od największej. Gry bez oceny stoją na dole. Nowa ocena przestawia grę przy następnym otwarciu strony albo po zmianie sortowania.</p><h3>Mechaniki</h3><table>${Object.entries(MECH).sort((x, y) => x[0].localeCompare(y[0], 'pl')).map(([k, v]) => `<tr><td><span class="tag">${k}</span></td><td>${v}</td></tr>`).join('')}</table>`);
+const rysuj = () => { $('nav').innerHTML = `<button class="menu" data-a="pomoc" aria-label="Objaśnienia skrótów">?</button><span class="ust"><button class="menu" data-a="menu" aria-expanded="${menuOtw}">Menu</button><div ${menuOtw ? '' : 'hidden'}><h3>Ustawienia</h3>${prefHTML()}<p>${prz('github', 'Kopia na GitHubie')}</p></div></span>${przelacznik()}`; };
+const pomoc = () => okno('pomoc', `<h2>Objaśnienia</h2><h3>Czas</h3><p>◔ do 15 min, ◑ 15-40 min, ● dłużej.</p><h3>Tryby</h3><p><b>K</b> kompetytywnie, <b>S</b> solo, <b>C</b> kooperacyjnie (* tryb dopisany).</p><h3>Miary</h3><p>Trzy liczby: los · zasady · strategia, potem miód (jak bardzo wciąga).</p><h3>Moja ocena</h3><p>Gwiazdki przy grze: 1-5, drugi klik w tę samą zeruje.</p><h3>Kolejność</h3><p>Do trzech poziomów sortowania; pierwsza dzieli stronę na części. Strzałka: ↑ od najmniejszej, ↓ od największej. Gry bez oceny stoją na dole. Nowa ocena przestawia grę przy następnym otwarciu strony albo po zmianie sortowania.</p><h3>Mechaniki</h3><table>${Object.entries(MECH).sort((x, y) => x[0].localeCompare(y[0], 'pl')).map(([k, v]) => `<tr><td><span class="tag">${k}</span></td><td>${v}</td></tr>`).join('')}</table>`);
 document.addEventListener('change', e => { if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); dwaKolory(); } });
-document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (a === 'motyw') { zmienMotyw(); rysuj(); } else if (a === 'menu') { menuOtw = !menuOtw; rysuj(); } else if (a === 'pomoc') pomoc(); else if (a === 'zamknij') zamknijOkno(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (a === 'motyw') { zmienMotyw(); rysuj(); } else if (a === 'menu') { menuOtw = !menuOtw; rysuj(); } else if (a === 'pomoc') pomoc(); else if (a === 'zamknij') zamknijOkno(); else if (KOPIA[a]) { if (menuOtw) { menuOtw = false; rysuj(); } KOPIA[a](); } });
+// kopia na GitHubie: wszystkie gry po wejściu na stronę i po powrocie na nią; błąd, z którym trzeba coś zrobić (np. token wygasł), widać u góry
+async function kopiuj() { const w = await synchro(); $('synchro').hidden = !kopia.blad; $('synchro').textContent = kopia.blad && `Kopia na GitHubie nie działa: ${kopia.blad}. Menu, Kopia na GitHubie.`; if (w && w.pobrane.length) { for (const a of document.querySelectorAll('main a')) { wyniki(a); oceny(a, true); } filtruj(); } }
+const KOPIA = akcjeKopii(kopiuj); document.addEventListener('visibilitychange', kopiuj); document.addEventListener('ocena', () => synchro(['oceny']));
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('okno').hidden) return; if (menuOtw) { menuOtw = false; rysuj(); } });
-// oceny: 1-5 gwiazdek, brak = 0; tylko w tej przeglądarce
+// oceny: 1-5 gwiazdek, brak = 0
 const idGry = a => a.getAttribute('href').split('/')[0];
-function oceny(a) { const id = idGry(a), o = wczytajOceny()[id]; if (!a.querySelector('.oc')) (a.querySelector('.dane') || a.querySelector('.nz')).insertAdjacentHTML('beforeend', gwiazdki(id)); a.dataset.ocena = o ? '★' + o : 'bez'; } // gwiazdki w prawej kolumnie; kliknięcie obsługuje ekran.js
-for (const a of document.querySelectorAll('main a')) { // gier skończonych i wygranych, zapisane przez stol.js
+function oceny(a, nowe) { const id = idGry(a), o = wczytajOceny()[id]; if (nowe) a.querySelector('.oc')?.remove(); if (!a.querySelector('.oc')) (a.querySelector('.dane') || a.querySelector('.nz')).insertAdjacentHTML('beforeend', gwiazdki(id)); a.dataset.ocena = o ? '★' + o : 'bez'; } // gwiazdki w prawej kolumnie; kliknięcie obsługuje ekran.js
+function wyniki(a) { // gier skończonych i wygranych, zapisane przez stol.js
+  let w = []; try { w = JSON.parse(localStorage.getItem(`stolik-${idGry(a)}-wyniki`)) || []; } catch { /* brak */ } a.querySelector('.wyn')?.remove(); if (w.length) a.querySelector('.nz').insertAdjacentHTML('beforeend', `<small class="wyn">wygrane ${w.filter(x => x.w === true).length} z ${w.length}</small>`);
+}
+for (const a of document.querySelectorAll('main a')) {
   const id = idGry(a); if (location.protocol === 'file:') a.href = id + '/index.html';
-  let w = []; try { w = JSON.parse(localStorage.getItem(`stolik-${id}-wyniki`)) || []; } catch { /* brak */ } if (w.length) a.querySelector('.nz').insertAdjacentHTML('beforeend', `<small class="wyn">wygrane ${w.filter(x => x.w === true).length} z ${w.length}</small>`);
+  wyniki(a);
   for (const t of a.querySelectorAll('.tag')) if (MECH[t.textContent]) t.title = MECH[t.textContent];
   oceny(a);
 }
@@ -47,5 +53,5 @@ function filtruj() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === 'zero') F = {}; else { const t = F[b.dataset.f] ||= [], i = t.indexOf(b.dataset.v); if (i >= 0) t.splice(i, 1); else t.push(b.dataset.v); } filtruj(); });
 document.addEventListener('ocena', e => { const a = document.querySelector(`main a[href^="${e.detail}/"], main a[href^="${e.detail}/index.html"]`); if (a) oceny(a); filtruj(); });
-filtruj(); rysuj();
+filtruj(); rysuj(); kopiuj();
 if (navigator.serviceWorker && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => [location.href, ...[...document.links].map(a => a.href), ...(document.body.dataset.kol ? [] : ['licytacja.js', 'gra.js'].map(p => new URL('brydz/' + p, location.href).href))].forEach(u => r.active.postMessage(u.split(/[?#]/)[0]))).catch(() => {});

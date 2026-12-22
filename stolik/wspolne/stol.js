@@ -30,6 +30,7 @@
 // stół staje (Dalej / Cofnij), także gdy teraz twoja kolej: nic, co zrobił bot, nie znika bez obejrzenia.
 import { tabelaUkladow } from './uklady.js';
 import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, zamknijOkno, zmienMotyw, znaczniki, pokrewne } from './ekran.js';
+import { synchro } from './synchro.js';
 import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
 
 export const MIEJSCA = { 1: [], 2: ['N'], 3: ['W', 'E'], 4: ['W', 'N', 'E'], 5: ['W', 'N', 'N2', 'E'] };
@@ -138,7 +139,7 @@ export function stolik(G) {
     const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms, auto });
   });
   const zapamietaj = () => pisz(PAM, T);
-  function nowa(o) { const m = kolejnyMecz(G, o, T && T.m, !!(T && T.m) && (T.gotowe || szkoda())); T = { v: G.v || 1, o, m, ziarno: noweZiarno(), ruchy: [], ms: T ? T.ms : 800, gotowe: false }; start(); }
+  function nowa(o) { const m = kolejnyMecz(G, o, T && T.m, !!(T && T.m) && (T.gotowe || szkoda())); T = { v: G.v || 1, o, m, ziarno: noweZiarno(), ruchy: [], ms: T ? T.ms : 800, gotowe: false, d: T && T.m ? Date.now() : 0 }; start(); } // d: ostatni ruch gracza (0 = świeży stół), dla kopii
   function start() { czysc(); log = []; wynik = null; s = odtworz(G, T.m, T.ziarno, T.ruchy); pauza = s.pauza || 0; if (T.gotowe) wynik = G.wynik(s); }
   function czysc() { poziom = null; zazn = []; podp = null; info = ''; blad = ''; mysli = false; }
   let czekaNowa = null, zMenu = false; const trwa = () => !!(T.ruchy.length || T.m.nr) && !(T.gotowe && koniecMeczu()); // rozpoczęta gra (może być tylko z ruchami botów za oknem opcji)
@@ -149,7 +150,7 @@ export function stolik(G) {
     const g = ++gen; czysc();
     try {
       for (;;) {
-        if (s.koniec) { if (!T.gotowe) { T.m2 = kopia(T.m); wynik = zamknij(G, T.m2, s); T.gotowe = true; const k = koniecMeczu(); if (k) zapiszWynik(k); } zapamietaj(); rysuj(); return; }
+        if (s.koniec) { if (!T.gotowe) { T.m2 = kopia(T.m); wynik = zamknij(G, T.m2, s); T.gotowe = true; const k = koniecMeczu(); if (k) zapiszWynik(k); zapamietaj(); doKopii(); } zapamietaj(); rysuj(); return; }
         zapamietaj(); rysuj(); if (stoje()) return; // np. lewa albo tura bota czeka na obejrzenie
         if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0], true); continue; } return; }
         const z = (T.ziarno + T.ruchy.length * 7919) >>> 0; let r = null; if (G.automat && G.automatWTle) { mysli = true; rysuj(); const w = await bot(T.ms, z); if (g !== gen) return; mysli = false; r = w.r; } else if (G.automat) r = G.automat(s, los(z));
@@ -159,17 +160,21 @@ export function stolik(G) {
     } catch (x) { if (g === gen) { mysli = false; blad = x.message; console.warn(x.stack || x.message); rysuj(); } }
   }
   // dziennik: co zrobiły boty od twojego ostatniego ruchu (i kto wziął lewę); zostaje na ekranie do twojego ruchu
-  function zagraj(r, sam = false) { const p = s.tura, moj = kto(G, s) === 0; if (moj && !sam && !(G.cichy && G.cichy(s, r))) log = []; const N = nazwy(G, T.m), o = G.opis && G.opis(s, r), przed = s.ost, pre = moj ? null : przedRuchem(G, s, r), r0 = reka(s, 0); T.ruchy.push(r); G.graj(s, r); if (moj && !sam) pauza = s.pauza || 0;
+  function zagraj(r, sam = false) { const p = s.tura, moj = kto(G, s) === 0; if (moj && !sam && !(G.cichy && G.cichy(s, r))) log = []; const N = nazwy(G, T.m), o = G.opis && G.opis(s, r), przed = s.ost, pre = moj ? null : przedRuchem(G, s, r), r0 = reka(s, 0); T.ruchy.push(r); if (moj && !sam) T.d = Date.now(); G.graj(s, r); if (moj && !sam) pauza = s.pauza || 0;
     const t = wpis(G, s, T.m, r, p, przed, o, moj, pre, 0, r0); if (t) log.push(...t.map(x => x.replace(/^@/, (N[p] || (s.dz ? 'dziadek' : 'gracz ' + p)) + ': '))); if (log.length > 24) log.splice(0, log.length - 24); }
   function mojRuch(r) { const przed = s.pauza || 0; zagraj(r); pauza = przed; if (G.bezPauzy) pauza = s.pauza || 0; zazn = []; podp = null; dalej(); }
   function cofnij() {
-    if (T.gotowe) { const k = koniecMeczu(); if (k) { const a = czytaj(WYN, []), i = T.zapis ? a.findLastIndex(x => x.d === T.zapis) : a.length - 1; if (i >= 0) a.splice(i, 1); pisz(WYN, a); } delete T.zapis; T.gotowe = false; delete T.m2; wynik = null; }
+    T.d = Date.now();
+    if (T.gotowe) { const k = koniecMeczu(); if (k) { const a = czytaj(WYN, []), i = T.zapis ? a.findLastIndex(x => x.d === T.zapis) : a.length - 1; if (i >= 0) skresl(a.splice(i, 1)); pisz(WYN, a); } delete T.zapis; T.gotowe = false; delete T.m2; wynik = null; }
     let n = T.ruchy.length - 1; const t = G.rozdaj(T.m, los(T.ziarno)), moje = []; for (let i = 0; i <= n; i++) { if (kto(G, t) === 0 && G.ruchy(t).length > 1) moje.push(i); G.graj(t, T.ruchy[i]); }
     if (!moje.length) n = -1; else n = moje.at(-1); if (n < 0) return dalej(); T.ruchy.length = n; start(); pauza = s.pauza || 0; dalej();
   }
   const moznaCofnac = () => { const t = G.rozdaj(T.m, los(T.ziarno)); for (const r of T.ruchy) { if (kto(G, t) === 0 && G.ruchy(t).length > 1) return true; G.graj(t, r); } return false; };
-  function nastepne() { if (!T.gotowe) return; if (koniecMeczu()) return okna.menu(); T.m = T.m2; delete T.m2; T.gotowe = false; T.ziarno = noweZiarno(); T.ruchy = []; start(); dalej(); }
-  function zapiszWynik(k) { const a = czytaj(WYN, []); T.zapis = stempel(); a.push({ d: T.zapis, o: T.o, w: k.wygrana, t: k.tekst, p: T.m2.punkty }); pisz(WYN, a.slice(-300)); }
+  function nastepne() { if (!T.gotowe) return; if (koniecMeczu()) return okna.menu(); T.m = T.m2; delete T.m2; T.gotowe = false; T.ziarno = noweZiarno(); T.ruchy = []; T.d = Date.now(); start(); dalej(); }
+  // kopia na GitHubie (synchro.js): po wejściu, po rozdaniu, przy wyjściu i powrocie na stronę; nowszy stan z innego urządzenia wchodzi na stół
+  async function doKopii() { const w = await synchro([G.id, 'oceny']); if (!w || !w.pobrane.length) return; const n = czytaj(PAM, null), st = T; if (n && n.v === (G.v || 1) && JSON.stringify(n) !== JSON.stringify(T)) { T = n; try { start(); } catch { T = st; start(); } dalej(); } if ($('okno').dataset.co === 'menu') okna.menu(true); }
+  const USU = PAM + '-usuniete', skresl = a => pisz(USU, [...czytaj(USU, []), ...a.map(x => x.d)]); // usunięte wyniki: żeby nie wróciły z kopii
+  function zapiszWynik(k) { const a = czytaj(WYN, []); T.zapis = stempel(); if (czytaj(USU, []).includes(T.zapis)) pisz(USU, czytaj(USU, []).filter(x => x !== T.zapis)); a.push({ d: T.zapis, o: T.o, w: k.wygrana, t: k.tekst, p: T.m2.punkty }); pisz(WYN, a.slice(-300)); }
 
   async function podpowiedz() {
     const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(1500, T.ms * 2)); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
@@ -228,7 +233,7 @@ export function stolik(G) {
   const promptGemini = q => `Gram w aplikacji Stolik (${location.href.split('?')[0]}). ${opisSytuacji()}\n\nPytanie: ${q || '(dopiszę poniżej)'}\n\n${CEL} Opieraj się na zasadach poniżej.\n\nW aplikacji: ${G.wersja}\n\nZASADY:\n${dlaGracza(zasadyTekst())}`;
   const LINK_MAX = 7000, linkClaude = q => { const u = x => `https://claude.ai/code?prompt=${encodeURIComponent(x)}&repositories=${encodeURIComponent('sergiusz-woznicki/gry-karty')}`, l = u(promptClaude(q)); return l.length <= LINK_MAX ? l : u(promptClaude(q, false)); }; // długi przebieg nie mieści się w linku: wtedy tylko ekran, całość przez Kopiuj
   document.addEventListener('input', e => { if (e.target.id === 'pytanie' && $('doClaude')) $('doClaude').href = linkClaude(e.target.value); });
-  const A = { ...okna, usunWynik(b) { const a = czytaj(WYN, []); a.splice(+b.dataset.i, 1); pisz(WYN, a); okna.wyniki(); }, usunWyniki() { okno('usun', `<h2>Usunąć wszystkie wyniki?</h2><p>${G.nazwa}: ${czytaj(WYN, []).length}. Nie da się ich przywrócić.</p><div class="rzad lewo">${prz('usunTak', 'Tak, usuń', 1)}${prz('wyniki', 'Nie, wróć')}</div>`); }, usunTak() { pisz(WYN, []); okna.wyniki(); }, kopiujPrzebieg() { const t = przebieg(G, T.m, T.ziarno, T.ruchy, 0) || ''; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('kopia').textContent = 'Skopiowane do schowka.'; }, () => { $('kopia').textContent = 'Nie udało się skopiować.'; }); }, kopiujPytanie() { const t = promptClaude($('pytanie') ? $('pytanie').value : ''); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('kopia').textContent = 'Skopiowane: wklej w rozmowie z Claude’em.'; }, () => { $('kopia').textContent = 'Nie udało się skopiować.'; }); }, doGemini() { const t = promptGemini($('pytanie') ? $('pytanie').value : ''), k = navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject(), w = window.open('https://gemini.google.com/app', '_blank', 'noopener'); k.then(() => { $('kopia').textContent = 'Skopiowane: wklej w Gemini (Ctrl+V).'; }, () => { $('kopia').textContent = 'Nie udało się skopiować: użyj „Kopiuj”.'; }); return w; }, zamknij() { if (zMenu && $('okno').dataset.co !== 'menu') return okna.menu(true); if (doSpisu()) return; zMenu = false; zamknijOkno(); rysuj(); }, wznow() { zMenu = false; zamknijOkno(); rysuj(); }, motyw() { zmienMotyw(); rysuj(); }, podpowiedz, cofnij, nastepne, ponow: () => dalej(), dalej() { pauza = s.pauza || 0; dalej(); }, odznacz() { zazn = []; rysuj(); },
+  const A = { ...okna, usunWynik(b) { const a = czytaj(WYN, []); skresl(a.splice(+b.dataset.i, 1)); pisz(WYN, a); okna.wyniki(); doKopii(); }, usunWyniki() { okno('usun', `<h2>Usunąć wszystkie wyniki?</h2><p>${G.nazwa}: ${czytaj(WYN, []).length}. Nie da się ich przywrócić.</p><div class="rzad lewo">${prz('usunTak', 'Tak, usuń', 1)}${prz('wyniki', 'Nie, wróć')}</div>`); }, usunTak() { skresl(czytaj(WYN, [])); pisz(WYN, []); okna.wyniki(); doKopii(); }, kopiujPrzebieg() { const t = przebieg(G, T.m, T.ziarno, T.ruchy, 0) || ''; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('kopia').textContent = 'Skopiowane do schowka.'; }, () => { $('kopia').textContent = 'Nie udało się skopiować.'; }); }, kopiujPytanie() { const t = promptClaude($('pytanie') ? $('pytanie').value : ''); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('kopia').textContent = 'Skopiowane: wklej w rozmowie z Claude’em.'; }, () => { $('kopia').textContent = 'Nie udało się skopiować.'; }); }, doGemini() { const t = promptGemini($('pytanie') ? $('pytanie').value : ''), k = navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject(), w = window.open('https://gemini.google.com/app', '_blank', 'noopener'); k.then(() => { $('kopia').textContent = 'Skopiowane: wklej w Gemini (Ctrl+V).'; }, () => { $('kopia').textContent = 'Nie udało się skopiować: użyj „Kopiuj”.'; }); return w; }, zamknij() { if (zMenu && $('okno').dataset.co !== 'menu') return okna.menu(true); if (doSpisu()) return; zMenu = false; zamknijOkno(); rysuj(); }, wznow() { zMenu = false; zamknijOkno(); rysuj(); }, motyw() { zmienMotyw(); rysuj(); }, podpowiedz, cofnij, nastepne, ponow: () => dalej(), dalej() { pauza = s.pauza || 0; dalej(); }, odznacz() { zazn = []; rysuj(); },
     potwierdz() { const d = podziel(G, s, G.ruchy(s), zazn); if (d.gotowy) mojRuch(d.gotowy.r); },
     graj() { const o = { ...T.o }; for (const e of document.querySelectorAll('[data-op]')) { const l = G.opcje.find(x => x.id === e.dataset.op).lista; o[e.dataset.op] = l[e.selectedIndex][0]; } if (szkoda()) { czekaNowa = o; return okno('pewno', `<h2>Zacząć nową grę?</h2><p>Trwająca gra przepadnie, nie da się jej przywrócić.</p><div class="rzad lewo">${prz('grajTak', 'Tak, nowa gra', 1)}${prz('menu', 'Nie, wróć do menu')}</div>`); } zMenu = false; zamknijOkno(); nowa(o); dalej(); },
     grajTak() { const o = czekaNowa || { ...T.o }; czekaNowa = null; zMenu = false; zamknijOkno(); nowa(o); dalej(); } };
@@ -243,8 +248,8 @@ export function stolik(G) {
   document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); } if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); poziom = null; C.ustawFigury(figury()); } });
   poWstecz((co, doMenu) => { if (doMenu) okna.menu(true); else { zMenu = false; rysuj(); } }); // wstecz z podstrony Menu: z powrotem do Menu
   pilnujRozmiaru(); T = czytaj(PAM, null);
-  try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = null; T = { ms: 800 }; nowa(domyslne(G)); }
+  try { if (!T || T.v !== (G.v || 1)) throw 0; start(); } catch { T = { ms: (T && T.ms) || 800 }; nowa(domyslne(G)); }
   if (G.opcje && G.opcje.length) { const brak = G.opcje.filter(o => !(o.id in T.o)); for (const o of brak) T.o[o.id] = domyslne({ opcje: [o] })[o.id]; }
   window.gra = { G, stan: () => T, s: () => s, ziarno(z, o) { if (o) T = { ...T, o, m: nowyMecz(G, o, z) }; delete T.m2; T.gotowe = false; T.ziarno = z; T.ruchy = []; zamknijOkno(); start(); dalej(); }, spokoj: () => !mysli }; // do testów
-  dalej(); wejscie(); okna.menu(true); { const h = decodeURIComponent(location.hash); if (h.startsWith('#zasady')) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch { /* bez historii */ } okna.zasady(h.split(':')[1]); } } bezInternetu(G.id); // #zasady[:dodatek]: wejście z linku w cudzych zasadach // wejście zawsze przez Menu
+  dalej(); wejscie(); okna.menu(true); { const h = decodeURIComponent(location.hash); if (h.startsWith('#zasady')) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch { /* bez historii */ } okna.zasady(h.split(':')[1]); } } document.addEventListener('visibilitychange', doKopii); document.addEventListener('ocena', doKopii); doKopii(); bezInternetu(G.id); // #zasady[:dodatek]: wejście z linku w cudzych zasadach // wejście zawsze przez Menu
 }
