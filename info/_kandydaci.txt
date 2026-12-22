@@ -16,6 +16,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
 
  Dziś: zrobione 20, czeka 8, do decyzji 7, nieznane 78, odradzam 34, odrzucone 2.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA]; kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
+ Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Brakuje: Industry, Court, Base of Spades.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
 
  Droga gry: NIEZNANE -> przeczytać zasady -> DO DECYZJI albo ODRADZAM -> symulacja -> zasady w gry/, Stolik, _spis -> ZROBIONE.
@@ -124,18 +125,21 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + silnik, który rośnie, i zakup, który boli: wprost w stronę RftG. - czy są różne drogi, czy jedna, jak w Zaciągu; los dobierania; dodawanie przy płaceniu.
    Notatki z zasad: karta to budynek albo pieniądz (liczba; figura 10). Start: 3 karty na ręce, po jednym ♠ i ♦ na stole. ♠ ile dobierasz, ♦ ile budujesz na turę, ♣ każdy budynek o 1 tańszy (baza 10), ♥ 2 punkty; reszta po 1; większość w kolorze +5. Koniec, gdy ktoś dobierze ostatnią kartę.
    Źródło: PDF autora na Google Drive (s. 4-5), link w wątku BGG 942367, czyli Chrome. Symulacja może ruszyć z notatek; przed spisaniem zasad sprawdzić pełny tekst.
-[CZEKA] Hex: pojedynek trzech postaci. Bez Chrome: deck.unlessgames.com/hex
-   + najbliżej War Chest z tej grupy. - dużo wyjątków; moce i liczba zasad userowi nie przeszkadzają.
-[CZEKA] Galapagos (Parlett, 1995): 2 os, 52k. Zasady przeczytane częściowo. Bez Chrome: parlettgames.uk/oricards/glapgos.html
-   + licytacja o karty, którymi potem grasz lewy i pozbywanie się kart: jedna karta, kilka celów. - wyrosła z GOPS, a GOPS ma u usera 1.
-[CZEKA] Duck Soup (Parlett): 2 os, 52k, lewy w dwóch częściach, w pierwszej bije najniższa. Zasady przeczytane częściowo. Bez Chrome: parlettgames.uk/oricards/ducksoup.html
-[CZEKA] Less Than Three: 2 os, 40k, zrzucanie układów, prostsze od Haggis. Bez Chrome: rulespal.com/less-than-three/rulebook
+[CZEKA] Hex (Plesznivy, autor Olm): 2 os, 54k, 30 min. Zasady w całości: _ref/zasady/hex.txt (deck.unlessgames.com/hex)
+   Trzy postacie naprzeciw trzech, cztery klasy (W łucznik, D wiedźma, K wojownik, joker złodziej). Tura: akcja duża i mała. Kto pokona trzech, wygrywa.
+   + najbliżej War Chest z tej grupy; karta z ręki to życie, atak albo zaklęcie. - dużo wyjątków; moce i liczba zasad userowi nie przeszkadzają.
+[CZEKA] Galapagos (Parlett, 1995): 2 os, 52k. Zasady w całości: _ref/zasady/galapagos.txt (parlettgames.uk/oricards/glapgos.html)
+   + licytacja o karty, którymi potem grasz lewy i pozbywanie się kart: jedna karta, kilka celów. - wyrosła z GOPS, a GOPS ma u usera 1; długa (do 1000 punktów), sporo punktowania.
+[CZEKA] Duck Soup (Parlett): 2 os, 52k, lewy w dwóch częściach, w pierwszej bije najniższa. Zasady w całości: _ref/zasady/duck-soup.txt (parlettgames.uk/oricards/ducksoup.html)
+   + wynik to iloczyn punktów z obu części, więc trzeba równowagi; parą można przebić, a rywal może przebić trójką. - bez obowiązku do koloru.
+[CZEKA] Less Than Three: 2 os, 40k, zrzucanie układów, prostsze od Haggis. Zasady w całości: _ref/zasady/less-than-three.txt (rulespal.com/less-than-three/rulebook)
+   + można zapukać z mniej niż 3 kartami; dwie „miotły” na całą grę.
    - raczej słabsza, bo mamy Haggis i Crisps!.
-[CZEKA] Concerto (Parlett): 4 os w parach, wspólne układy pokerowe i sygnały. Zasady przeczytane częściowo. Bez Chrome: parlettgames.uk/oricards/concerto.html
+[CZEKA] Concerto (Parlett): 4 os w parach, wspólne układy pokerowe i sygnały. Zasady w całości, z systemem sygnałów autora: _ref/zasady/concerto.txt (parlettgames.uk/oricards/concerto.html)
    + czytanie partnera. - na Stoliku partnerem byłby bot.
 [CZEKA] Court (Femtitvå; z 7 Wonders i Sushi Go): 2-4 os, 52k i jokery, draft, 3 rundy. - prostsze od Sąsiadów i Łańcucha, sumowanie.
    Notatki z zasad: pary figur (KD 5, KW 4, DW 3), jeden as 5, dwa 3, trzy 1, najwyższa suma w kolorze 5. Źródło jak Industry (s. 6-7), czyli Chrome.
-[CZEKA] Base of Spades: solo, konkurs 2024, 2. solo. Zasad nie czytałem w całości. Potrzebny Chrome (thread/3372614) i zgoda na pobranie pliku z itch.io.
+[CZEKA] Base of Spades: solo, konkurs 2024, 2. solo. Zasad nie czytałem w całości. Plik do pobrania: greggjewell.itch.io/base-of-spades (potrzebna zgoda usera); wątek: thread/3372614.
    - plansza z rozkazami dla figur (wystarczy karta pomocy).
 
 [DO DECYZJI] Vidrasso: 2 os, lewy, 36k, dwa atuty. - suma oczek 180, dużo dodawania.
