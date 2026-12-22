@@ -16,7 +16,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
 
  Dziś: zrobione 20, czeka 8, do decyzji 7, nieznane 78, odradzam 34, odrzucone 2.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA]; kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
- Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Brakuje: Industry, Court, Base of Spades.
+ Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Brakuje: Industry i Court (jeden PDF, potrzebny Chrome albo link od usera).
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
 
  Droga gry: NIEZNANE -> przeczytać zasady -> DO DECYZJI albo ODRADZAM -> symulacja -> zasady w gry/, Stolik, _spis -> ZROBIONE.
@@ -139,8 +139,9 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + czytanie partnera. - na Stoliku partnerem byłby bot.
 [CZEKA] Court (Femtitvå; z 7 Wonders i Sushi Go): 2-4 os, 52k i jokery, draft, 3 rundy. - prostsze od Sąsiadów i Łańcucha, sumowanie.
    Notatki z zasad: pary figur (KD 5, KW 4, DW 3), jeden as 5, dwa 3, trzy 1, najwyższa suma w kolorze 5. Źródło jak Industry (s. 6-7), czyli Chrome.
-[CZEKA] Base of Spades: solo, konkurs 2024, 2. solo. Zasad nie czytałem w całości. Plik do pobrania: greggjewell.itch.io/base-of-spades (potrzebna zgoda usera); wątek: thread/3372614.
-   - plansza z rozkazami dla figur (wystarczy karta pomocy).
+[CZEKA] Base of Spades: solo, konkurs 2024, 2. solo. 24 karty i 6 rozkazów (K i J bez pików), 15-20 min. Zasady w całości: _ref/zasady/base-of-spades/ (greggjewell.itch.io/base-of-spades); wątek: thread/3372614.
+   Przesuwasz bohaterów w rzędzie dziewięciu, aż kolory zgodzą się z królestwami nad nimi. Wtedy atak: ile par daje razem 7, taką obronę (2-7) burzysz. Trzy obrony = wygrana.
+   + krótkie zasady, 3 kolory do wyboru na ruch, każda zburzona obrona daje swobodę ruchu. - rozkazów jest najwyżej 21 na całą grę, więc może ciągnąć w liczenie ruchów naprzód; tabela rozkazów (wystarczy karta pomocy).
 
 [DO DECYZJI] Vidrasso: 2 os, lewy, 36k, dwa atuty. - suma oczek 180, dużo dodawania.
 [DO DECYZJI] Le Truc: 2 os, 32k, trzy lewy i podbijanie. + blef. - dużo losu.
