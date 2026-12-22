@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 21, czeka 8, do decyzji 7, nieznane 70, odradzam 41, odrzucone 2.
+ Dziś: zrobione 22, czeka 8, do decyzji 7, nieznane 70, odradzam 40, odrzucone 2.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi i Black Snake; kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zbiór dla wszystkich [CZEKA] jest pełny (2026-12-23), można robić gry.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -47,12 +47,12 @@ WZORY (gry, które user lubi; środki tarczy, nie granice)
  * Brydż, drugi biegun: więcej zasad i złożoności, ale gra na lata, z technikami, strategią i teorią do szlifowania. Nawet pamiętanie, co zeszło, nie odstraszyło.
  * Mage Knight (inspiracja, „może być kulą w płot”): karty robią wszystko i można je grać na różne sposoby (słaba zawsze jako 1), napięcie, trochę losu, świat, przygoda. Nie: godziny grania, mapa, kości. Z małych partii da się złożyć kampanię, ale bez 15 minut rozkładania i zapisu.
 
-OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 26, ostatnia zmiana 2026-12-22)
+OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 28, ostatnia zmiana 2026-12-23)
  3 znaczy „mocny środek”, a nie „miernota”.
  5: Brydż, Brydż z automą, Patroni, Rozkaz, The Crew
  4: Front, Kamienice, Ninety-Nine, Pogranicze, Półbrydż, Slim Tricks
- 3: Cross Purposes, Haggis, Jacks' Dream, Łańcuch, Optrita, Sąsiedzi
- 2: German Whist, Machiavelli, Remik z rynkiem, Scopa i Scopone
+ 3: Cross Purposes, Feast Regale, Haggis, Jacks' Dream, Łańcuch, Optrita, Sąsiedzi
+ 2: German Whist, Machiavelli, Oh Hell, Remik z rynkiem, Scopa i Scopone
  1: GOPS, Kwadrat, Mgła, Regicide, Zaciąg
  * Zaciąg, dlaczego nie (słowa usera): rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf. Miał być jak Star Realms; może na 54 kartach nie da się oddać różnorodności jego talii. Czy da się go uratować, nikt nie badał.
 
@@ -122,13 +122,17 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Hex: 2 os (Plesznivy, autor Olm). Plik inne-hex.
    + najbliżej War Chest; karta to życie, cios, czar albo odłożona akcja; klasy wyrównane, myślenie dużo daje (88%). - sporo wyjątków, przydaje się karta pomocy.
    Zmiana względem oryginału: pierwsza tura tylko z dużą akcją (bez tego zaczynający 69%, z nią 54%).
+[ZROBIONE] Paparazzi: 2-4 os (Femtitvå, Scott Huntington; z Samurai Knizii). Plik inne-paparazzi.
+   + bardzo krótkie zasady, spór o te same rzeczy, karta działa na dwie gwiazdy naraz; planowanie dużo daje (75% ze słabszym sobą). - ok. 60 zagrań do wyboru na początku; sumy liczy Stolik.
+   Zmiana względem oryginału: we dwoje remis wygrywa zaczynający (drugi ma ostatnie słowo).
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
-[CZEKA] Paparazzi (Femtitvå; z Samurai Knizii): 2-4 os, 52k, zasady _ref/zasady/femtitva/strony/p17.png
-   Dwanaście figur w siatce 3x4, każdy ma A-10 swojego koloru i trzy karty na ręce. Kładziesz kartę obok jednej albo dwóch figur; figurę bierze wyższa suma wokół niej. K 5, D 4, W 3, premia za figury jednego koloru.
-   + spór o te same rzeczy, jak w Patronach i Froncie; karta między dwiema figurami działa na obie; 10 zagrań na osobę. - małe sumy wokół 12 figur, układ na stole duży.
 [CZEKA] Galapagos (Parlett, 1995): 2 os, 52k. Zasady w całości: _ref/zasady/galapagos.txt (parlettgames.uk/oricards/glapgos.html)
    + licytacja o karty, którymi potem grasz lewy i pozbywanie się kart: jedna karta, kilka celów. - wyrosła z GOPS, a GOPS ma u usera 1; długa (do 1000 punktów), sporo punktowania.
+[CZEKA] Industry (Femtitvå, Scott Huntington, 2013; z Race for the Galaxy): user 2026-12-23: robimy mimo symulacji, może po zagraniu okaże się fajna, bo w stronę RftG.
+   Symulacja 2026-12-23 (sim/industry.mjs): wada Zaciągu: jedna droga, biura (♠, dobieranie).
+   Kto po trzech turach ma więcej biur, wygrywa 93% partii; gra bez biur wygrywa 14%, stawianie na domy, banki albo fabryki 26-31%. Wynik średnio 20 punktów, różnica aż 15, w co trzeciej turze nic się nie buduje.
+   Dziewięć odmian (więcej biur albo kart na start, droższe biura, limit dobierania, domy po 3 i ich połączenia): dalej 79-94%. Zasady: _ref/zasady/industry.txt.
 [CZEKA] Duck Soup (Parlett): 2 os, 52k, lewy w dwóch częściach, w pierwszej bije najniższa. Zasady w całości: _ref/zasady/duck-soup.txt (parlettgames.uk/oricards/ducksoup.html)
    + wynik to iloczyn punktów z obu części, więc trzeba równowagi; parą można przebić, a rywal może przebić trójką. - bez obowiązku do koloru.
 [CZEKA] Less Than Three: 2 os, 40k, zrzucanie układów, prostsze od Haggis. Zasady w całości: _ref/zasady/less-than-three.txt (rulespal.com/less-than-three/rulebook)
@@ -225,9 +229,6 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [NIEZNANE] Syndicate: isaludo (Wil Wu). _spis, sekcja S: „odpuszczone” z resztą Isaludo, ale Skyway i Loot the Loop z tej reszty wyszły dobrze.
 [NIEZNANE] Hide and Seek: isaludo (Wil Wu). Jak Syndicate.
 
-[ODRADZAM] Industry (Femtitvå, Scott Huntington, 2013; z Race for the Galaxy): było [CZEKA], symulacja 2026-12-23 (sim/industry.mjs). Wada Zaciągu: jedna droga, biura (♠, dobieranie).
-   Kto po trzech turach ma więcej biur, wygrywa 93% partii; gra bez biur wygrywa 14%, stawianie na domy, banki albo fabryki 26-31%. Wynik średnio 20 punktów, różnica aż 15, w co trzeciej turze nic się nie buduje.
-   Dziewięć odmian (więcej biur albo kart na start, droższe biura, limit dobierania, domy po 3 i ich połączenia): dalej 79-94%. Zasady: _ref/zasady/industry.txt.
 [ODRADZAM] Jackhammer (Femtitvå, user się zgadza, p12): z Hey, That's My Fish. Chodzenie po siatce 6x6, wszystko odkryte, samo liczenie; ważny najsłabszy kolor.
 [ODRADZAM] Time of Death (Femtitvå, user się zgadza, p13-14): z Sleuth. Zgadywanie dwóch kart rywala pytaniami tak/nie, z notatkami; sama dedukcja.
 [ODRADZAM] Turncoat (Femtitvå, user się zgadza, p8): 2-4 os, misje i ukryty zdrajca. We dwoje nie ma kogo podejrzewać; jedno oskarżenie kończy grę.

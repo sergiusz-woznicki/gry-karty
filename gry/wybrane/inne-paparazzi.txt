@@ -1,0 +1,43 @@
+PAPARAZZI
+2-4 os, talia 52, ok. 15 min. Walka o większość na siatce. Autor: Scott Huntington (Femtitvå 1.2; w stronę Samurai Reinera Knizii). [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: dwanaście figur to gwiazdy na czerwonym dywanie, wy robicie zdjęcia. Karta położona między dwiema gwiazdami działa na obie. Gwiazdę bierze ten, kto ma przy niej wyższą sumę.
+
+
+Przygotowanie
+
+ * Potasuj 12 figur i rozłóż odkryte: 3 rzędy po 4, z odstępami na kartę z każdej strony.
+ * Każdy dostaje liczby jednego koloru. We dwoje A-10 (as = 1), we troje 2-10, we czworo 3-10.
+ * Każdy tasuje swoje i dobiera 3.
+
+
+Tura
+
+ * Połóż jedną kartę na wolnym miejscu obok gwiazdy: nad, pod, z lewej albo z prawej. Między dwiema gwiazdami jest jedno wspólne miejsce, na skos nie wolno.
+ * Dobierz kartę ze swojej talii, póki jest.
+ * Miejsc jest 31. We czworo ostatnia karta zostaje na ręce. [P]
+
+
+Koniec
+
+ * Gdy wszystkie karty leżą, przy każdej gwieździe każdy sumuje swoje karty dookoła. Karta między gwiazdami liczy się przy obu.
+ * Najwyższa suma bierze gwiazdę. Remis: nikt.
+ * Punkty: K 5, D 4, W 3. Dwie gwiazdy tego samego koloru +2, trzy +3.
+ * We dwoje remis w punktach wygrywa ten, kto zaczynał. [Z]
+
+ Przykład: między K♥ i D♠ leży twoja 9, z drugiej strony króla 7 przeciwnika, z drugiej strony damy jego 10. Bierzesz króla (9 do 7), on damę (10 do 9).
+
+
+Podpowiedzi
+
+ * Najwięcej dają miejsca między dwiema gwiazdami, na skraju karta działa raz.
+ * Wysokie karty zostaw na odpowiedź. Niską możesz zająć miejsce, którego potrzebuje przeciwnik.
+ * Obaj macie te same liczby. Policz, które wysokie już leżą.
+ * Gwiazda z ostatnim wolnym miejscem należy do tego, kto ma na nie dość wysoką kartę.
+
+
+Skąd te liczby (sim/stolik.mjs paparazzi, bot Stolika)
+
+ * Planowanie dużo daje: 200 prób na ruch przeciw 40 wygrywa 75%, przeciw prostemu graczowi 98% (po 60 partii, błąd ±6).
+ * Równi gracze we dwoje kończą po ok. 27 punktów.
+ * Drugi gracz ma ostatnie słowo: bez rozstrzygania remisów zaczynający wygrywa 40%, drugi ok. 53%, remisów jest ok. 8% (320 partii). Stąd remis dla zaczynającego.
