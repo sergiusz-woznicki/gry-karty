@@ -1,0 +1,55 @@
+SWAMP
+Solo, talia 52, 10 min. Głodne mokradło. Autor: Playlines Games (2025; konkurs BGG na zwykłą talię). [P] = dopowiedziane przeze mnie.
+
+W skrócie: na mokradle żyją aligatory, niedźwiedzie, dziki i kaczki. Każdy ruch to jedno zwierzę zjadające sąsiada. Pilnujesz, żeby żaden gatunek się nie rozpanoszył i żeby zawsze było co jeść.
+
+
+Przygotowanie
+
+ * Potasuj 52 karty i wyłóż rzędami siatkę: 4 karty w poziomie, 3 w pionie [P: który bok jest dłuższy].
+ * Wartości nic nie znaczą, liczy się kolor:
+   ♠ ALIGATOR, połóż go w poziomie
+   ♣ NIEDŹWIEDŹ, w pionie
+   ♥ DZIK, w pionie
+   ♦ KACZKA, połóż zakrytą
+ * Gdyby przy wykładaniu trzy takie same zwierzęta (♠, ♣ albo ♥) znalazły się obok siebie w rzędzie lub kolumnie, ostatnie z nich odwróć: jest kaczką.
+ * Nikt nie może nic zjeść na samym początku: wyłóż od nowa [P].
+
+
+Ruch: zwierzę wchodzi na sąsiednie pole i zjada to, co tam leży
+
+ * ♠ aligator: w lewo i w prawo. Zjada ♥ i kaczki.
+ * ♣ niedźwiedź: w górę i w dół. Zjada ♠ i kaczki.
+ * ♥ dzik: we wszystkie cztery strony. Zjada kaczki, a ♣ tylko wtedy, gdy przed ruchem stoi obok innego ♥ (nie po skosie).
+ * Kaczka się nie rusza.
+ * Na puste pole wejść nie wolno: ruch to zawsze zjedzona karta. Zjedzoną odłóż.
+
+
+Przebieg
+
+ * 4 rundy po 4 tury. W rundzie 1 robisz w turze jeden ruch, w rundzie 2 dwa, w rundzie 3 trzy, w rundzie 4 cztery.
+ * Puste pola uzupełniasz z talii dopiero po całej turze (rzędami, od lewej). ♦ zakryte.
+ * Zjedzone karty układaj w kupki, po jednej na turę: widać, która to tura.
+
+
+Koniec
+
+ * Przegrana, od razu, także w środku tury: trzy ♣ obok siebie w rzędzie, trzy ♠ jeden nad drugim albo nikt nie może nic zjeść.
+ * Trzy ♣ w kolumnie, trzy ♠ w rzędzie i trzy ♥ gdziekolwiek nie szkodzą.
+ * Wygrana: położona ostatnia karta z talii.
+
+
+Podpowiedzi
+
+ * Kaczki to zapas: zje je każdy. Zostaw je na długie tury, gdy pole pustoszeje.
+ * Dwa ♣ w rzędzie z pustym miejscem na trzeciego to zakład, że nie przyjdzie ♣. Tak samo dwa ♠ w kolumnie.
+ * ♣ zjada ♠, a ♠ nie rusza ♣. Niedźwiedzi ubywa tylko dzięki dzikom, więc trzymaj dwa dziki obok siebie.
+ * Odłożone karty są jawne: policz, czego jeszcze dużo w talii. Stolik pokazuje to sam.
+
+
+Skąd te liczby (sim/bagno.mjs)
+
+ * Wygrane: na oślep 1,5% (3600 partii), na oko 31% (3600), mocny 71% (150, błąd ok. 4). Sam los nie wystarczy, a dobry plan zwykle tak.
+ * Do wyboru jest zwykle 5-7 ruchów.
+ * Ruchów w całej grze jest 40, tyle co kart w talii. Dlatego żadnego nie można opuścić.
+ * Przegrane na oko rozkładają się prawie równo: trzy w linii po własnym ruchu, trzy w linii po uzupełnieniu, brak ruchu.

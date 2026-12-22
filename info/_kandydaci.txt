@@ -59,7 +59,7 @@ KRÓTKA LISTA (2026-12-22, propozycja Claude'a z samych zasad; 1 i 2 już zasymu
  * Chowdah: 2 talie, remik z cudzymi wzorami; remiki user ocenia nisko.
  * Necromancer: lewy z zapowiedzią, 4-5 os. Polarité: pełna informacja. Gauntlet: od wersji 4.0 własna talia.
  * Dreamkeepers: strona z zasadami nie istnieje; życie i energia do liczenia.
- * River Rats: zasad nie odczytałem (strona 404); koop, układy pokerowe, 1-4 os, 20-30 min, wzór Balatro.
+ * River Rats: zasady odczytane później, patrz trzecia krótka lista.
  ZROBIONE 2026-12-22 (zasady i Stolik), solo z deck.unlessgames.com: Jacks' Dream (1. solo 2025; ok. 6 ruchów do wyboru, zawsze da się ułożyć, bez planu 0%) i Feast Regale (co najmniej 92% do wygrania, bez planu 4%; do 48 ustawień na kartę, więc bliżej kalkulusu; matriarchat prawie niewykonalny; odmiany 2-4 os nie zbadałem: punktacja na odejmowaniu i mnożeniu).
 
 DRUGA KRÓTKA LISTA (2026-12-22, zasady przeczytane; propozycja Claude'a)
@@ -79,6 +79,19 @@ DRUGA KRÓTKA LISTA (2026-12-22, zasady przeczytane; propozycja Claude'a)
  * Beanstalks (2 os): wyścig A-10 w kolorze, decyduje dobieranie, figury mieszają. Los i jedna droga.
  * The Four Winds (koop 3-4 os): każdy zagrywa kartę, najsilniejsza rusza statek; tester: karty szybko się kończą i gra się toczy na oślep.
  Wstrzymane: Base of Spades (solo): pliki tylko do pobrania z itch.io, a gra wymaga planszy z rozkazami dla figur, czyli ściągi.
+
+TRZECIA KRÓTKA LISTA (2026-12-22, zasady przeczytane na rulespal.com/<nazwa>/rulebook, bez Chrome; propozycja Claude'a)
+ 1. Alpine Solitaire (solo, 52k; 3. solo 2022). Ręka 10 kart, zagrywasz trasy coraz wyższe: ciąg w górę (dowolne kolory), karty tej samej wartości, ciąg w dół w jednym kolorze (może mieć dziury). Kolor ostatniej karty mówi, za co dobierasz: ♥ za wyższe karty w ręce, ♣ za niższe, ♦ za kara w ręce, ♠ za inne kolory w trasie; najwyżej tyle, ile zagrałeś.
+    Pusta ręka = obóz, a trasa, która ją opróżniła, zostaje kamieniem milowym; każdy następny musi być wyższy. Trzy kamienie wygrywają, koniec talii przegrywa. Odpoczynek: czyścisz stół, ale bierzesz karty zmęczenia (coraz więcej). Do tego 14 wyzwań (ośmiotysięczniki) i trzy poziomy.
+    ZASYMULOWANE (sim/alpy.mjs, bez jokerów): na oślep 0%, na oko 2,5% (120 partii), mocny 47% (75, błąd ok. 6), na łatwym 76% (25, błąd ok. 9); ok. 26 tur, 15 tras do wyboru.
+    Za: każde zagranie kosztuje i to ty wybierasz cenę kolorem ostatniej karty; napięcie między pozbywaniem się kart a wysokością; wyzwania dają różnorodność jak kampania, bez rozkładania. Obawa: najwięcej zasad, dużo tras przy pełnej ręce.
+ 2. Skyway (isaludo; solo, 40k). Trzy przejścia przez talię: z rynku bierzesz jeden z trzech stosików (2, 2 i 1 karta) i kładziesz na siatce 3x3; stos ma najwyżej 3 karty, spodnie wypadają. Cel: w każdym kolorze rosnący ciąg z co najmniej 5 kart po sąsiednich polach.
+    ZASYMULOWANE (sim/skyway.mjs): na oślep 0%, na oko 15% (300), mocny 71% (80, błąd ok. 5); 17-18 tur, po 27 ustawień. Za: bardzo krótkie zasady, każda karta coś przykrywa. Obawa: wypatrywanie ścieżek w czterech kolorach naraz, w stronę kalkulusu (aplikacja może je pokazywać).
+ 3. Loot the Loop (isaludo; solo, 53k), niezasymulowane. Talia to okrągła świątynia: odkryta liczba na wierzchu mówi, ile kart przełożyć na spód; zbierasz cztery asy i wychodzisz jokerem, figury to pułapki, trzy karty można odłożyć jako notatki. Oryginalne, ale to liczenie kart w talii.
+ 4. River Rats (koop 1-4 i solo, 54k), niezasymulowane; zasady wreszcie odczytane. Razem układacie rękę pokerową z pięciu kart lepszą niż ręka szczura (część kart zakryta); kolor zagranej karty daje akcję, każdy as inną moc. Za: koop z niepełną wiedzą. Obawa: moce i zdolności wymagają ściągi.
+ Słabsze: Vidrasso (2 os, lewy, 36k, dwa atuty, suma oczek 180: dużo dodawania), Less Than Three (2 os, zrzucanie układów, prostsze od Haggis), Saint Poker (wybór dwóch kart do pokera, sam układ).
+ Nie na zwykłą talię albo inna gra o tej samej nazwie na rulespal: Bubble Gum, Lepidoptery, Alchemy, Fire, Abroad, Teutons; Tartli: tradycyjna, wiele meldunków.
+ Wciąż bez zasad (szukane 2026-12-22 na rulespal, bez wyniku): reszta zwycięzców z listy niżej; zostaje wątek konkursu w Chrome.
 
 SKALA OCEN (słowa usera): 3 znaczy „mocny środek”, a nie „miernota”. Sąsiedzi i Łańcuch (3) to dobre gry, Haggis (3) go zainteresował; podobieństwo do nich to zaleta.
 CO SIĘ USEROWI PODOBA (oceny ze Stolika, _ref/oceny.json, 2026-12-22; 25 gier, reszta bez oceny)
@@ -137,8 +150,8 @@ DO PRZECZYTANIA (nagrodzone na BGG; Packs Kingdoms, A Matter of Honor, Dreamkeep
  * Royal Rescue (R. Lenherr): koop 1-4, 54k + 6 kości; 1. wieloosobowa 2022. Walka kart z kośćmi; Regicide ma u usera 1, więc ostrożnie. thread/2964000
  * Infiltraitors (John i Liam Kean): 2-5 os, koop, dedukcja; 1. w kat. 2 os i 3+ os 2021, potem wydana. Sprawdzić wersję na zwykłą talię.
  * Quarters: 2 os, dwór, wybór naraz. thread/3415510
- * Base of Spades (thread/3372614), Deck of Spies, Kni54ts, Club♣Fight, Sandcastle Solitaire: solo.
- * Seven Waters: 2 os. Puzzle Poker 2 os (thread/3360704), Chowdah 2-4 (thread/3361126).
+ * Base of Spades (thread/3372614), Kni54ts, Sandcastle Solitaire: solo.
+ * Chowdah 2-4 (thread/3361126).
  * Gauntlet: The Twenty Trials (Lee Stemkoski), solo: home.adelphi.edu/~stemkoski/g20/ . Ranicide (Mark Anderson).
  * Reszta Femtitvå: Black Snake (Ticket to Ride), Time of Death (Sleuth), Turncoat (zdrajca), Paparazzi (Samurai), Jackhammer, Virus, Break In, Hatchet.
  * Pagat, invented: Finesse (4 os w parach, lewy), Ascension (koop 2 os), Android Whist (partner robot), Royal Lines, Portraits (solo, rynek), Jungle.
@@ -153,14 +166,13 @@ RACZEJ NIE
 
 PRZECZYTANE 2026-12-22, KONKURSY 2023-2025
  * ZROBIONE (zasady i Stolik). Cardello (Marek Kolcun, 2025; 2 os): docs.google.com/document/d/1ww-AEXKouZ-IkQTLxyVjD4kVc2hJspgukwO1k31Y8hw
- * Soluna (J.-B. Lévêque, 2025; solo, 24 karty): zgadujesz cechę następnej karty (8 pól), pudło blokuje pole. ZASYMULOWANE (sim/soluna.mjs, tryb normalny, 200 prób): na oślep 0%, zawsze największa szansa 25%, mocny 45% (±4). Każdy ruch to zakład, a sztuka to pamiętanie, co wyszło. Claude radzi pominąć. docs.google.com/document/d/1ObbBUY16D7QLOFszxDibxyUg1GkfAK8pCTCa6-4vE1Y
- * Sniper (wordbandar, 2025; 2 os): broń z 1-3 kart (dodawanie i odejmowanie wg barwy) musi trafić dokładnie w wartość celu. Samo dopasowywanie sum: Claude radzi pominąć. docs.google.com/document/d/1BPSwDvHFhRHDd-Q4Jeasj-3463rNEdGa8HsOfUldhl4
- * Swamp (quantumpotato, 2025; solo, 10 min), niezasymulowane: siatka 4x3, wartości bez znaczenia. ♠ chodzi w poziomie i je ♥, ♣ w pionie i je ♠, ♥ w obie strony i je ♣ (gdy przed ruchem stoi obok innego ♥); wszyscy jedzą zakryte ♦. 4 rundy po 4 tury, w rundzie n po n ruchów na turę, potem uzupełnij siatkę. Trzy ♣ obok siebie w poziomie, trzy ♠ w pionie albo brak ruchu: przegrana. Wygrana: położona ostatnia karta. docs.google.com/document/d/1b_qAVxnY8amahzmgwYy4db-67nL7yt8G_GtZALYzYto
- * NASTĘPNA wg Claude'a, niezasymulowana: Club♣Fight (D. Teuber, 2023; solo, 10 min, najlepsza gra solo konkursu 2023). 13 trefli (ręka 4) kontra reszta talii z 1 jokerem (łatwa) albo 2 (trudna), odkryta w siatce 3x3. As 1, W 11, D 12, K 13. Tura: odrzuć trefla, zrób jedną akcję, uzupełnij siatkę (od lewej, od góry) i rękę do 4. Wygrana: pusta siatka i talia siatki.
-     Zawsze: RÓWNE usuń wszystkie o tej wartości; SUMA dowolne karty o sumie równej treflowi; JEDNA dowolna karta, też joker.
-     Do zablokowania (3 lub więcej kart koloru w siatce): RZĄD albo kolumna z kartą tej samej wartości, też z jokerem (blokują ♦); NIŻSZE/WYŻSZE treflem 2-7 wszystkie niższe, 7-D wszystkie wyższe (♠); CIĄG karty, które z treflem tworzą kolejne wartości, K z A się nie łączy (♥).
-     Za: karta grana na sześć sposobów, blokady, 13 tur. Obawy (opinie z wątku): trochę sumowania, słabe karty gorsze, końcówka to łamigłówka. boardgamegeek.com/thread/3152302, zasady na Drive autora (v24.07.10)
- * Puzzle Poker (Vincent Bugica, 2024; 2 os i solo, 10 min), niezasymulowane: bez figur, siatka 5x3 ze wspólnym środkowym rzędem, 5 kart i joker. Karta na swoją połowę 3x3; linia trzech (trójka 2 pkt, kolor 1, strit po kolei 1, nie po kolei 0; wspólny rząd +1, pięć kart +1) daje następną kartę, dalej tylko za inny rodzaj linii. Koniec, gdy ktoś nie dobierze do 5. Obawa: szukanie układów i łańcuchów na siatce, blisko Kwadratu (ocena 1). docs.google.com/document/d/1Q7r3_UwhVfU8NIAnZwcaaCgkwQFB0fxWFy4t4i9Egq0
+ * Soluna (J.-B. Lévêque, 2025; solo, 24 karty): zgadujesz cechę następnej karty (8 pól), pudło blokuje pole. ZASYMULOWANE (sim/soluna.mjs, tryb normalny, 200 prób): na oślep 0%, zawsze największa szansa 25%, mocny 45% (±4). Każdy ruch to zakład, a sztuka to pamiętanie, co wyszło. ODPUSZCZONE przez usera 2026-12-22. docs.google.com/document/d/1ObbBUY16D7QLOFszxDibxyUg1GkfAK8pCTCa6-4vE1Y
+ * Sniper (wordbandar, 2025; 2 os): broń z 1-3 kart (dodawanie i odejmowanie wg barwy) musi trafić dokładnie w wartość celu. Samo dopasowywanie sum. ODPUSZCZONE przez usera 2026-12-22. docs.google.com/document/d/1BPSwDvHFhRHDd-Q4Jeasj-3463rNEdGa8HsOfUldhl4
+ * ZROBIONE 2026-12-22 (zasady i Stolik; liczby w plikach zasad):
+   - Club♣Fight (D. Teuber, 2023; solo): na oślep 0%, najwięcej kart 34%, mocny 87% (dwa jokery 81%). boardgamegeek.com/thread/3152302
+   - Swamp (Playlines Games, 2025; solo): na oślep 1,5%, na oko 31%, mocny 71%; bez liczenia. docs.google.com/document/d/1b_qAVxnY8amahzmgwYy4db-67nL7yt8G_GtZALYzYto
+   - Puzzle Poker (Vincent Bugica, 2024; 2 os): najsłabsza z tych trzech: patrzenie dalej niż jedna karta daje 67% z graczem chciwym; szukanie układów na siatce, w stronę Kwadratu. docs.google.com/document/d/1Q7r3_UwhVfU8NIAnZwcaaCgkwQFB0fxWFy4t4i9Egq0
+ * Zasady na Google Docs da się pobrać bez Chrome: adres dokumentu + /export?format=txt (bez obrazków).
 
 ZWYCIĘZCY KONKURSÓW (źródło: geeklista BGG 207777, strony 4-7; 2024 i 2025 z wątków)
  Traditional Deck Game Design Contest (tylko zwykła talia, od 2021):
@@ -173,9 +185,20 @@ ZWYCIĘZCY KONKURSÓW (źródło: geeklista BGG 207777, strony 4-7; 2024 i 2025 
  54-Card Contest, kategoria zwykłej talii:
   2018 Skyline 54, Board Game Smugglers = Saint Poker; 2019 Secret Agent, Regicide: A Dozen Ways to Die, Fano; 2020 Dragonscale, Deprived; 2021 Clearing, Sacrifice, Realms & Royals; 2022 The Farmer and the Deal, Hi MiLo!, Solitaire Legends: Tiger Lily; 2023 Solitaire Legends: Guinevere, 13, Sagebrush Symbiosis; 2024 Blackjack Lite, Fold 'em = Captain Jack; 2025 Ranicide = Gauntlet, Bet and Bridle; 2026 głosowanie do 31 grudnia
 
-ŹRÓDŁA
- przejrzane: _ref/pasj, thesimplethings.com, PlayingCardDecks "40+ great card games", geeklista 154272 (tytuły), pagat invented (tylko opisy, filtr po słowach), spis gier Parletta (parlettgames.uk/oricards)
- częściowo: cbc.ca, PlayingCardDecks "best 2 player", pagat polecane 2 os
- przejrzane 2026-12-22 później: metasyn.pw/traditional-deck (tropy: isaludo Wila Wu: Skyway, Syndicate, Area 52, Loot the Loop, Hide and Seek; strony autora nie znalazłem), geeklista 357483 (prawie cała; tropy 2 os: Trifle, Tartli, Vidrasso, Dibble, Bubble Gum, Less Than Three, Spandauer, Lepidoptery; Klondike TrickTaker solo)
- częściowo: geeklisty 385605 i 350190 (pierwsze strony, głównie klasyka), pagat polecane 3 os (klasyka)
- nie ruszone: pagat polecane 4 os, wiki BGG, geeklisty 171804, 35075, 276783, 335582, wątek 2779344, reszta _links.txt; gry sklepowe grywalne zwykłą talią; koop; nowoczesne lewowe
+ŹRÓDŁA (co przejrzeć i co już przejrzane; jedyne miejsce z tą listą)
+ Zadane przez usera
+  * _ref/pasj/* (Pijanowski): przejrzane.
+  * info/_links.txt: część adresów; reszta nie ruszona.
+  * geeklista 154272, ulubione gry lewowe na zwykłą talię: tylko tytuły. boardgamegeek.com/geeklist/154272
+  * PlayingCardDecks, "40+ great card games for all occasions": przejrzane. boardgamegeek.com/blog/165/blogpost/87815
+  * PlayingCardDecks, "The best two player games with a standard deck": częściowo. boardgamegeek.com/blog/165/blogpost/124842
+  * cbc.ca, najlepsze gry na zwykłą talię: częściowo. cbc.ca/life/culture/the-best-card-games-to-play-with-a-standard-deck-1.5836447
+  * thesimplethings.com/blog/cardschool: przejrzane.
+  * wiki BGG, gry na zwykłą talię: nie ruszone. boardgamegeek.com/wiki/page/standard_deck_playing_card_games
+  * 54-Card Game Design Contest, co rok na BGG; user: przeszukać systematycznie, rok po roku. Zwycięzcy kategorii zwykłej talii 2018-2025 spisani wyżej, samych gier w większości nie czytałem; 2026 po głosowaniu.
+    Głosowanie 2026: boardgamegeek.com/thread/3746297 ; inne wątki: boardgamegeek.com/thread/2159824/article/32484401 ; wyszukiwarka: boardgamegeek.com/forums/search?searchTerm=54-Card%20Game%20Design%20Contest&forumuid=974620
+ Znalezione przy okazji
+  * przejrzane: pagat invented (tylko opisy, filtr po słowach), spis gier Parletta (parlettgames.uk/oricards), metasyn.pw/traditional-deck (tropy: isaludo Wila Wu: Skyway, Syndicate, Area 52, Loot the Loop, Hide and Seek; strony autora nie znalazłem), geeklista 357483 (prawie cała; tropy 2 os: Trifle, Tartli, Vidrasso, Dibble, Bubble Gum, Less Than Three, Spandauer, Lepidoptery; Klondike TrickTaker solo)
+  * częściowo: geeklisty 385605 i 350190 (pierwsze strony, głównie klasyka), pagat polecane 2 os i 3 os (klasyka)
+  * nie ruszone: pagat polecane 4 os, geeklisty 171804, 35075, 276783, 335582, wątek 2779344
+ Tematy jeszcze nie szukane: gry sklepowe grywalne zwykłą talią, koop, nowoczesne lewowe.

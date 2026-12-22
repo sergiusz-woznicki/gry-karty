@@ -1,0 +1,64 @@
+PUZZLE POKER
+2 os, 42 karty: od asa do dziesiątki i dwa jokery, 10-15 min. Pojedynek na linie. Autor: Vincent Bugica (2024; konkurs BGG, wątek 3360704). [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: dokładacie karty do siatki, której środkowy rząd jest wspólny. Trzy karty w linii, które tworzą układ, dają punkty i następną kartę. Układ innego rodzaju daje kolejną, i tak dalej.
+
+
+Przygotowanie
+
+ * Odłóż figury. Potasuj resztę bez jokerów, każdy dostaje 5 kart na rękę i jokera, który leży przed nim odkryty.
+ * Siatka: 5 rzędów po 3 pola. Twoja połowa to trzy rzędy od twojej strony, przeciwnika trzy od jego strony. Środkowy rząd należy do obu.
+ * Kto zaczyna, losujecie.
+
+
+Tura
+
+ 1. Połóż jedną kartę z ręki (albo jokera) na wolne pole swojej połowy.
+    Połowa pusta: tylko w jednym z dwóch rzędów bliżej środka. Połowa pełna: kładziesz u przeciwnika.
+ 2. Karta zrobiła układ? MUSISZ dołożyć następną. Jeśli i ona zrobi układ, ale innego rodzaju niż ten, który dał ci tę kartę, dokładasz jeszcze jedną. I tak dalej.
+ 3. Policz punkty za wszystkie układy i zdejmij ich karty z siatki.
+ 4. Dobierz do 5 kart (joker się nie liczy).
+
+
+Układy
+
+ * Co najmniej 3 karty obok siebie w linii: w poziomie, w pionie albo po skosie. Nieważne, czyje.
+ * TRÓJKA (ta sama wartość): 2 punkty.
+ * KOLOR: 1 punkt.
+ * STRIT po kolei, rosnąco albo malejąco (A 2 3): 1 punkt.
+ * STRIT nie po kolei (8 6 7): 0 punktów, ale daje następną kartę. Przy sprawdzaniu, czy rodzaj jest inny, oba strity to jeden rodzaj [P].
+ * As łączy się i z 2, i z 10: 10 A 2 to strit.
+ * Do tego, raz na turę: +1, gdy w układach była karta ze środkowego rzędu, i +1 za układ z pięciu kart.
+ * Jedna karta może należeć do kilku układów, każdy liczy się osobno. Z dłuższej linii jednego rodzaju liczy się tylko cała, nie jej kawałki [P].
+ * Joker to dowolna karta. Wartość dostaje, gdy pierwszy raz wejdzie do układu, i już jej nie zmienia. Joker, który leży bez układu, może posłużyć każdemu.
+
+ Przykład: leżą A♠ 2♠, dokładasz 3♠: kolor i strit naraz, ale następna karta jest tylko jedna. Dokładasz 4♦: strit A 2 3 4, grasz dalej, jeśli poprzednią kartę uznasz za premię za kolor. Punkty: kolor 1, strit 1.
+
+
+Koniec
+
+ * Gdy ktoś nie może dobrać do 5 kart, gra kończy się od razu. Tak samo, gdy cała siatka jest pełna [P].
+ * Więcej punktów wygrywa. Remis: kto ma jeszcze jokera; potem kto ma mniej kart na swojej połowie (ze środkowym rzędem [P]); potem ten, kto nie zaczynał.
+
+
+Odmiany z oryginału (na Stoliku nie ma; niesprawdzone)
+
+ * Zostająca karta: po punktach możesz zostawić w siatce jedną kartę z układów, byle nie ze środkowego rzędu.
+ * Krócej: bez dziesiątek. Dłużej: cała talia.
+ * Solo: siatka 3x3, bez figur i dziesiątek, liczą się dopiero układy po pierwszym w łańcuchu, cel ponad 20 punktów.
+
+
+Podpowiedzi
+
+ * Dwie karty jednego koloru albo kolejne w środkowym rzędzie to prezent dla przeciwnika: on też może dołożyć trzecią.
+ * Dodatkową kartę musisz zagrać. Zanim zrobisz układ, sprawdź, czym go przedłużysz albo gdzie bezpiecznie odłożysz.
+ * Strit nie po kolei nic nie daje sam, ale zaczyna łańcuch.
+ * Joker wart jest najwięcej w środku łańcucha, gdy od razu tworzy układ innego rodzaju.
+
+
+Skąd te liczby (bot Stolika; sim/stolik.mjs puzzlepoker, sim/puzzle.mjs)
+
+ * Gra trwa ok. 12 tur na gracza, wynik ok. 9 : 9. Na partię, razem dla obu: 9-10 dodatkowych kart.
+ * Zaczynający wygrywa na punkty 47% partii (150, błąd ok. 4), ok. 8% to remisy punktowe.
+ * Patrzenie dalej niż jedna karta pomaga, ale umiarkowanie: bot (150 prób) wygrywa z graczem, który zawsze bierze najwięcej punktów od razu, 67% (72 partie, błąd ok. 6). 300 prób przeciw 75: 50 do 42% (90 partii, w granicach błędu).
+ * Układ z pięciu kart trafia się raz na pięć partii.

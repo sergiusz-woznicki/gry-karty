@@ -1,0 +1,26 @@
+// Club♣Fight (D. Teuber, 2023), solo: node sim/trefl.mjs partii prób jokery ziarno. Gracze: na oślep, najwięcej kart, na oko (też kolory i wartość trefla), mocny (dogrywki „na oko” z losowaniem zakrytych)
+const [N = 100, PR = 40, JOK = 1, Z = 1] = process.argv.slice(2).map(Number);
+let z = Z >>> 0; const l = () => { z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const tasuj = a => { for (let i = a.length - 1; i > 0; i--) { const j = l() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// karta: kolor*16+wartość, kolory 1 karo, 2 kier, 3 pik; joker 15; 0 puste. siatka 3x3 rzędami
+const S = k => k >> 4, R = k => k & 15, JK = 15, LINIE = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8]], bit = m => { let n = 0; for (; m; m &= m - 1) n++; return n; }, BIT = Array.from({ length: 512 }, (_, m) => bit(m));
+const nowa = () => { const t = [], c = tasuj(Array.from({ length: 13 }, (_, i) => i + 1)); for (let s = 1; s < 4; s++) for (let r = 1; r < 14; r++) t.push(s * 16 + r); for (let i = 0; i < JOK; i++) t.push(JK); tasuj(t); return { g: t.splice(0, 9), t, r: c.splice(0, 4), c, k: null }; };
+const blok = g => { const n = [0, 0, 0, 0]; for (const k of g) n[S(k)]++; return n.map(x => x > 2); };
+export function maski(g, v, B = blok(g)) { const M = new Map(), d = (m, n) => { if (m && !M.has(m)) M.set(m, n); }; let r = 0; for (let i = 0; i < 9; i++) if (R(g[i]) === v && g[i]) r |= 1 << i; d(r, 'rowne');
+  if (!B[1]) for (const L of LINIE) if (L.some(i => r >> i & 1)) d(L.reduce((m, i) => g[i] ? m | 1 << i : m, 0), 'rzad');
+  if (!B[3]) { let a = 0, b = 0; for (let i = 0; i < 9; i++) if (g[i] && g[i] !== JK) { if (R(g[i]) < v) a |= 1 << i; if (R(g[i]) > v) b |= 1 << i; } if (v > 1 && v < 8) d(a, 'nizsze'); if (v > 6 && v < 13) d(b, 'wyzsze'); }
+  if (!B[2]) { const P = w => g.flatMap((k, i) => k && k !== JK && R(k) === w ? [i] : []); let dol = [0]; for (let a = v; a >= 1; a--) { if (a < v) { const p = P(a); if (!p.length) break; dol = dol.flatMap(m => p.map(i => m | 1 << i)); } let gor = dol; for (let b = v; b <= 13; b++) { if (b > v) { const p = P(b); if (!p.length) break; gor = gor.flatMap(m => p.map(i => m | 1 << i)); } for (const m of gor) d(m, 'ciag'); } } }
+  const poz = []; for (let i = 0; i < 9; i++) if (g[i] && g[i] !== JK && R(g[i]) < v) poz.push(i); const su = (i, m, s) => { if (s === v) return d(m, 'suma'); for (; i < poz.length; i++) { const x = s + R(g[poz[i]]); if (x <= v) su(i + 1, m | 1 << poz[i], x); } }; su(0, 0, 0);
+  for (let i = 0; i < 9; i++) if (g[i]) d(1 << i, 'jedna'); return M; }
+const ruchy = s => { const B = blok(s.g), L = []; for (const v of s.r) for (const [m, n] of maski(s.g, v, B)) L.push({ v, m, n }); return L; };
+function graj(s, a) { s.r.splice(s.r.indexOf(a.v), 1); for (let i = 0; i < 9; i++) if (a.m >> i & 1) s.g[i] = 0; for (let i = 0; i < 9 && s.t.length; i++) if (!s.g[i]) s.g[i] = s.t.pop(); if (s.c.length) s.r.push(s.c.pop()); if (!s.t.length && s.g.every(k => !k)) s.k = 1; else if (!s.r.length) s.k = 0; }
+const zost = s => s.t.length + s.g.filter(k => k).length;
+// kara za kolory zostające w siatce, wartość trefla na później (średnie i wysokie robią więcej)
+const oko = (s, a) => { const n = [0, 0, 0, 0]; let jk = 0; for (let i = 0; i < 9; i++) if (a.m >> i & 1) { if (s.g[i] === JK) jk++; } else n[S(s.g[i])]++; const w = s.t.length ? 1 : .2; return BIT[a.m] + .8 * jk - w * .35 * (Math.max(0, n[1] - 1) + Math.max(0, n[2] - 1) + 1.5 * Math.max(0, n[3] - 1)) - (a.v > 5 ? .5 : 0) * w; };
+const naj = (L, f) => { let b, v = -99; for (const a of L) { const x = f(a) + l() * .01; if (x > v) { v = x; b = a; } } return b; };
+const kop = s => ({ g: s.g.slice(), t: s.t.slice(), r: s.r.slice(), c: s.c.slice(), k: null });
+function mocny(s) { let L = ruchy(s); L = L.map(a => ({ a, o: oko(s, a), v: 0 })).sort((a, b) => b.o - a.o).slice(0, 24); if (L.length === 1) return L[0].a;
+  for (let i = 0; i < PR; i++) { const d = kop(s); tasuj(d.t); tasuj(d.c); for (const x of L) { const e = kop(d); graj(e, x.a); while (e.k === null) graj(e, naj(ruchy(e), a => oko(e, a))); x.v += e.k * 10 - zost(e); } } return L.sort((a, b) => b.v - a.v)[0].a; }
+const boty = { oslep: s => { const L = ruchy(s); return L[l() * L.length | 0]; }, najwiecej: s => naj(ruchy(s), a => BIT[a.m]), oko: s => naj(ruchy(s), a => oko(s, a)), mocny };
+for (const [n, f] of Object.entries(boty)) { if (process.env.TYLKO && process.env.TYLKO !== n) continue; const G = n === 'mocny' ? N : N * 20, u = {}, kr = {}; let w = 0, zo = 0, bl = 0, tu = 0, wy = 0, ob = 0; for (let i = 0; i < G; i++) { const s = nowa(); while (s.k === null) { const B = blok(s.g); if (B.some(x => x)) bl++; tu++; const a = f(s); wy += ruchy(s).length; u[a.n] = (u[a.n] || 0) + 1; kr[a.n] = (kr[a.n] || 0) + BIT[a.m]; graj(s, a); } w += s.k; if (!s.k) zo += zost(s); if (!s.k && zost(s) < 4) ob++; } const p = w / G;
+  console.log(n.padEnd(10), `wygrane ${(100 * p).toFixed(1)}% ±${(100 * Math.sqrt(p * (1 - p) / G)).toFixed(1)}, w przegranej zostaje ${(zo / Math.max(1, G - w)).toFixed(1)} kart (do 3: ${ob}), tury z blokadą ${(100 * bl / tu).toFixed(0)}%, ruchów ${(wy / tu).toFixed(0)};`, Object.keys(u).map(k => `${k} ${(u[k] / G).toFixed(1)}x${(kr[k] / u[k]).toFixed(1)}`).join(' ')); }

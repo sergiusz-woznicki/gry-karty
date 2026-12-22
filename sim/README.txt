@@ -127,6 +127,11 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node jacks.mjs 200 200000                         Jacks' Dream: rozdań, limit szukania
  node seven.mjs 60 200                             Seven Waters solo: partii, prób; ile wygranych przy 20, 17, 14, 11 punktach automy na start
  node uczta.mjs 100 500                            Feast Regale solo: rozdań, szerokość szukania
+ TYLKO=mocny node trefl.mjs 25 40 1 7              Club♣Fight: partii mocnego, prób, jokery, ziarno (bez TYLKO wszyscy gracze); dzielić na części z różnym ziarnem
+ TYLKO=mocny node bagno.mjs 25 25 7                Swamp: partii mocnego, prób, ziarno
+ node puzzle.mjs 24 150 1                          Puzzle Poker: bot Stolika przeciw chciwemu (partii, prób, ziarno)
+ TYLKO=mocny node alpy.mjs 25 8 zwykly 11           Alpine Solitaire: partii, prób, tryb (lagodny|zwykly|ostry), ziarno
+ TYLKO=mocny node skyway.mjs 40 10 21              Skyway: partii, prób, ziarno
  node front.js 200 Xg; node front.js 200 XA '{"all":1}'   Front; solo do konca
  node mahjong.js 600 8 Xhhh                       Mahjong 4 os; XWW '{"wall":40}' solo, XWXW '{"wall":32}' koop
  node mj-pasjans.js 1000 4,4,4,4,4,4,4,4,4,4,4,4,4 1   Mahjong pasjans, 1 schowek

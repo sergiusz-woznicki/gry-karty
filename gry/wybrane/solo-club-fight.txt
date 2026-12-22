@@ -1,0 +1,57 @@
+CLUB♣FIGHT
+Solo, talia 53 karty (52 i joker) albo 54, 10 min. Trefle przeciw reszcie talii. Autor: D. Teuber (2023; najlepsza gra solo konkursu BGG na zwykłą talię, wątek 3152302). [P] = dopowiedziane przeze mnie.
+
+W skrócie: masz trzynaście trefli, a przed sobą siatkę 3x3 z pozostałych kart. Każdym treflem zabierasz z niej karty na jeden z siedmiu sposobów. Trzy karty w jednym kolorze blokują część sposobów. Wszystko ma zniknąć, zanim skończą się trefle.
+
+
+Przygotowanie
+
+ * Trefle potasuj osobno, weź 4 na rękę.
+ * Resztę potasuj z jednym jokerem (łatwiej) albo dwoma (trudniej). Wyłóż odkrytą siatkę 3x3, pozostałe karty to talia siatki.
+ * Wartości: A 1, W 11, D 12, K 13.
+
+
+Tura
+
+ 1. Zagraj trefla i zrób nim jedną akcję.
+ 2. Uzupełnij puste pola z talii siatki (rzędami, od lewej).
+ 3. Dobierz trefla do 4 na ręce.
+
+
+Akcje, które zawsze wolno
+
+ * RÓWNE: wszystkie karty tej samej wartości co trefl.
+ * SUMA: dowolne karty, które razem dają wartość trefla.
+ * JEDNA: jedna dowolna karta. Oprócz RZĘDU tylko tak usuniesz jokera.
+
+
+Akcje, które można zablokować
+
+ * RZĄD: cały rząd albo cała kolumna, w której leży karta równa treflowi. Także z jokerem. Blokują ♦.
+ * CIĄG: karty, które razem z treflem tworzą kolejne wartości, po jednej z każdej. K z A się nie łączy. Blokują ♥.
+ * NIŻSZE: treflem 2-7 wszystkie niższe karty. WYŻSZE: treflem 7-D wszystkie wyższe. Jokery zostają. Blokują ♠.
+ * Kolor blokuje, gdy w siatce leżą co najmniej 3 jego karty.
+
+ Przykład: w siatce 5♦ 6♦ 8♥ i 2♠. Trefl 7: ciąg 5 6 (7) 8, zabierasz trzy karty. Albo suma 5 + 2, dwie karty. Albo niższe: 5, 6 i 2.
+
+
+Koniec
+
+ * Wygrana: siatka i jej talia są puste.
+ * Przegrana: zagrałeś ostatniego trefla, a coś zostało.
+
+
+Podpowiedzi
+
+ * Do usunięcia jest 40 kart (41 z dwoma jokerami), a trefli 13: potrzeba trochę ponad trzy karty na trefla.
+ * Zanim zabierzesz karty, zobacz, co zostanie. Trzy ♠ albo ♥ w siatce zamykają akcje, które dają najwięcej.
+ * Joker najtaniej schodzi przy okazji rzędu. Sam kosztuje całego trefla.
+ * Małych trefli pozbywaj się, gdy mają co zabrać (niższe, ciąg). A bierze prawie zawsze jedną lub dwie karty.
+
+
+Skąd te liczby (sim/trefl.mjs, 200 partii mocnego gracza, 4000 pozostałych)
+
+ * Wygrane z jednym jokerem: na oślep 0%, zawsze najwięcej kart 34%, na oko (też kolory, które zostają) 42%, mocny 87%.
+ * Z dwoma jokerami: 0%, 20%, 30%, 81%. Błąd dla mocnego ok. 3.
+ * Do wyboru jest ok. 40 zagrań na turę, ale większość to pojedyncze karty i małe sumy. Jakiś kolor blokuje w każdej turze, bo na dziewięciu polach leżą trzy kolory.
+ * Mocny gracz używa wszystkich akcji. Na partię: 2-3 razy ciąg (po 4 karty), suma i rząd (po 3), 2-3 razy wyższe albo niższe (4-5) i 2 razy jedną kartę.

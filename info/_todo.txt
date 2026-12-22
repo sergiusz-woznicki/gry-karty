@@ -23,21 +23,7 @@ Wycena 2026-12-18 (sesja = ok. jedna gra Muminków dziś). Poziomy 1 i 2 idą w 
 Kolejność, gdyby kiedyś: Czwarty, mechanizm + zwykłe gry z ich zasadami, README, Muminki. Razem ok. 20 sesji, potem każda zmiana ok. +50%.
 
 ROZBUDOWA KOLEKCJI
-Przejrzyj kandydatów z:
-/_ref/pasj/*
-/info/_links.txt
-https://boardgamegeek.com/geeklist/154272/your-favorite-trick-taking-games-played-with-a-sta
-https://boardgamegeek.com/wiki/page/standard_deck_playing_card_games#
-https://boardgamegeek.com/blog/165/blogpost/87815/40-plus-great-card-games-for-all-occasions
-https://boardgamegeek.com/blog/165/blogpost/124842/the-best-two-player-games-with-a-standard-deck-of
-https://www.cbc.ca/life/culture/the-best-card-games-to-play-with-a-standard-deck-1.5836447
-https://www.thesimplethings.com/blog/cardschool
-
-+ na bgg jest doroczny contest 54-Card Game Design Contest
-przykładowe linki niżej, ale to trzeba przeszukać systematycznie, rok po roku; tu tylko wyrywkowo:
-https://boardgamegeek.com/forums/search?searchTerm=54-Card%20Game%20Design%20Contest&forumuid=974620
-https://boardgamegeek.com/thread/3746297/voting-started-2026-54-card-game-design-contest
-https://boardgamegeek.com/thread/2159824/article/32484401#32484401
+Źródła do przejrzenia, ich stan i kandydaci: info/_kandydaci.txt.
 
 NOWE GRY: DO ZROBIENIA PO KOLEI (decyzja usera 2026-12-22; każda: zasady w gry/, potem Stolik; opisy, linki i liczby w info/_kandydaci.txt)
 1. ZROBIONE 2026-12-22 (zasady i Stolik). Packs Kingdoms: poprawka testera (ręka 2, ♥ daje akcję, ♦ po 1) i 44 karty na 2 os; solo z automą (32 karty, poziomy: karty automy na start); 3 os do wyrównania.
@@ -50,8 +36,9 @@ NOWE GRY: DO ZROBIENIA PO KOLEI (decyzja usera 2026-12-22; każda: zasady w gry/
 NOWE GRY, DALEJ (user 2026-12-22: „bierz kolejne z kandydatów, ewentualnie kontynuuj research”; w pięć pierwszych jeszcze nie grał)
 Kolejność to propozycja Claude'a, źródła i linki w info/_kandydaci.txt:
 1. ZROBIONE 2026-12-22 (zasady i Stolik). Jacks' Dream i Feast Regale, solo.
-2. „DO PRZECZYTANIA” i zwycięzcy konkursów: Seven Waters ZROBIONE 2026-12-22 (zasady i Stolik). Deck of Spies ZROBIONE 2026-12-22 (zasady i Stolik). Cardello ZROBIONE 2026-12-22 (zasady i Stolik). Soluna zasymulowana, Sniper przeczytany: Claude radzi pominąć (powody w _kandydaci.txt). NASTĘPNE: Club♣Fight, potem Swamp i Puzzle Poker (zasady wszystkich trzech spisane w _kandydaci.txt, do zasymulowania).
-3. Research: źródła „nie ruszone”.
+2. „DO PRZECZYTANIA” i zwycięzcy konkursów: Seven Waters ZROBIONE 2026-12-22 (zasady i Stolik). Deck of Spies ZROBIONE 2026-12-22 (zasady i Stolik). Cardello ZROBIONE 2026-12-22 (zasady i Stolik). Soluna i Sniper: user odpuszcza (2026-12-22). Club♣Fight, Swamp i Puzzle Poker ZROBIONE 2026-12-22 (zasady i Stolik).
+3. Trzecia krótka lista w _kandydaci.txt: Alpine Solitaire, potem Skyway (oba zasymulowane, dobre).
+4. Research: źródła „nie ruszone”.
 
 
 SIŁA PRZECIWNIKA (odłożone przez usera 2026-12-22, nie musi być)
