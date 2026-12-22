@@ -151,6 +151,17 @@ RACZEJ NIE
  * Szal francuski (dubluje Mahjong pasjans), Klamra, Kolej żelazna, Brylant, Uwaga (zakryty talon).
  * Briscola, Golf, Spite & Malice, Speed, Blitz, Palace, Crazy Eights, Red Dog, Knockout Whist: dużo losu albo zręczność.
 
+PRZECZYTANE 2026-12-22, KONKURSY 2023-2025
+ * ZROBIONE (zasady i Stolik). Cardello (Marek Kolcun, 2025; 2 os): docs.google.com/document/d/1ww-AEXKouZ-IkQTLxyVjD4kVc2hJspgukwO1k31Y8hw
+ * Soluna (J.-B. Lévêque, 2025; solo, 24 karty): zgadujesz cechę następnej karty (8 pól), pudło blokuje pole. ZASYMULOWANE (sim/soluna.mjs, tryb normalny, 200 prób): na oślep 0%, zawsze największa szansa 25%, mocny 45% (±4). Każdy ruch to zakład, a sztuka to pamiętanie, co wyszło. Claude radzi pominąć. docs.google.com/document/d/1ObbBUY16D7QLOFszxDibxyUg1GkfAK8pCTCa6-4vE1Y
+ * Sniper (wordbandar, 2025; 2 os): broń z 1-3 kart (dodawanie i odejmowanie wg barwy) musi trafić dokładnie w wartość celu. Samo dopasowywanie sum: Claude radzi pominąć. docs.google.com/document/d/1BPSwDvHFhRHDd-Q4Jeasj-3463rNEdGa8HsOfUldhl4
+ * Swamp (quantumpotato, 2025; solo, 10 min), niezasymulowane: siatka 4x3, wartości bez znaczenia. ♠ chodzi w poziomie i je ♥, ♣ w pionie i je ♠, ♥ w obie strony i je ♣ (gdy przed ruchem stoi obok innego ♥); wszyscy jedzą zakryte ♦. 4 rundy po 4 tury, w rundzie n po n ruchów na turę, potem uzupełnij siatkę. Trzy ♣ obok siebie w poziomie, trzy ♠ w pionie albo brak ruchu: przegrana. Wygrana: położona ostatnia karta. docs.google.com/document/d/1b_qAVxnY8amahzmgwYy4db-67nL7yt8G_GtZALYzYto
+ * NASTĘPNA wg Claude'a, niezasymulowana: Club♣Fight (D. Teuber, 2023; solo, 10 min, najlepsza gra solo konkursu 2023). 13 trefli (ręka 4) kontra reszta talii z 1 jokerem (łatwa) albo 2 (trudna), odkryta w siatce 3x3. As 1, W 11, D 12, K 13. Tura: odrzuć trefla, zrób jedną akcję, uzupełnij siatkę (od lewej, od góry) i rękę do 4. Wygrana: pusta siatka i talia siatki.
+     Zawsze: RÓWNE usuń wszystkie o tej wartości; SUMA dowolne karty o sumie równej treflowi; JEDNA dowolna karta, też joker.
+     Do zablokowania (3 lub więcej kart koloru w siatce): RZĄD albo kolumna z kartą tej samej wartości, też z jokerem (blokują ♦); NIŻSZE/WYŻSZE treflem 2-7 wszystkie niższe, 7-D wszystkie wyższe (♠); CIĄG karty, które z treflem tworzą kolejne wartości, K z A się nie łączy (♥).
+     Za: karta grana na sześć sposobów, blokady, 13 tur. Obawy (opinie z wątku): trochę sumowania, słabe karty gorsze, końcówka to łamigłówka. boardgamegeek.com/thread/3152302, zasady na Drive autora (v24.07.10)
+ * Puzzle Poker (Vincent Bugica, 2024; 2 os i solo, 10 min), niezasymulowane: bez figur, siatka 5x3 ze wspólnym środkowym rzędem, 5 kart i joker. Karta na swoją połowę 3x3; linia trzech (trójka 2 pkt, kolor 1, strit po kolei 1, nie po kolei 0; wspólny rząd +1, pięć kart +1) daje następną kartę, dalej tylko za inny rodzaj linii. Koniec, gdy ktoś nie dobierze do 5. Obawa: szukanie układów i łańcuchów na siatce, blisko Kwadratu (ocena 1). docs.google.com/document/d/1Q7r3_UwhVfU8NIAnZwcaaCgkwQFB0fxWFy4t4i9Egq0
+
 ZWYCIĘZCY KONKURSÓW (źródło: geeklista BGG 207777, strony 4-7; 2024 i 2025 z wątków)
  Traditional Deck Game Design Contest (tylko zwykła talia, od 2021):
   2021 ogólnie: Deck of Spies, Seven Waters, Augmented; solo: Deck of Spies, Island of Cards, Optrita (mamy); 2 os: Infiltraitors, Seven Waters, Bread; 3+: Infiltraitors, Augmented, Bread

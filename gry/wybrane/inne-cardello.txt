@@ -1,0 +1,84 @@
+CARDELLO
+2 os, talia 52, 15-25 min. Szybki pojedynek na karty w linii. Autor: Marek Kolcun (2025; konkurs BGG, wątek 3610656; w stronę Mindbug). [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: wystawiasz karty przed siebie i nimi atakujesz albo bronisz trzech wodzów. Karty można łączyć w oddziały i zagrywać zakryte, a za straconego wodza podkraść przeciwnikowi to, co właśnie zagrał.
+
+
+Przygotowanie
+
+ * Wodzowie: każdy dostaje 3 losowe figury (W D K) i kładzie je przed sobą odkryte. Kolor i wartość nic nie znaczą.
+ * Liczby A-10 (as = 1): po 15 zakrytych kart. Obejrzyj swoje, potasuj, dobierz 5. Pozostałych 10 kart nie używa się i nikt ich nie ogląda.
+ * Każdy ma swoją talię, swoje odrzucone (odkryte) i linię: karty wystawione na stół.
+
+
+Tura: jedno z czterech
+
+ * ZAGRAJ do linii: jedną kartę odkrytą, jedną zakrytą albo oddział.
+ * ATAKUJ jedną kartą (oddziałem) z linii.
+ * DOBIERZ do 5 kart.
+ * PODKRADNIJ, gdy masz za co (niżej).
+
+
+Atak
+
+ * Przeciwnik wybiera:
+   BRONI SIĘ jedną kartą ze swojej linii. Wyższa siła wygrywa i zostaje, niższa idzie na odrzucone. Równe: obie na odrzucone.
+   NIE BRONI SIĘ: odwraca jednego wodza, a karta atakująca idzie na odrzucone.
+ * Karta w linii może atakować i bronić co turę, od razu po zagraniu.
+
+
+Kolory (działają na odkrytych)
+
+ * ♥ atakuje: bronić może tylko ♥ albo karta zakryta.
+ * ♦ broni: połóż ją bokiem. Gdy pierwszy raz miałaby zginąć w obronie, zamiast tego obróć ją pionowo.
+ * ♠ atakuje: jeśli przeciwnik się broni, ty wskazujesz czym.
+ * ♣ atakuje: jeśli przeżyje walkę, może od razu zaatakować drugi raz. Po drugim ataku idzie na odrzucone.
+
+
+Oddział
+
+ * Kilka kart zagranych razem, odkrytych: każda w innym kolorze, suma najwyżej 10. Nic się potem nie dokłada.
+ * Działa jak jedna karta: siła to suma, zdolności wszystkich swoich kolorów. Ginie w całości.
+
+
+Zakryta
+
+ * Odkrywa się ją dopiero w walce. W tej walce ma podwójną siłę i żadnej zdolności.
+ * Jeśli przeżyje, zostaje odkryta i odtąd jest zwykłą kartą ze swoją zdolnością.
+
+ Przykład: zakryta 6♣ bije w walce 10♥ (12 do 10). Potem leży odkryta jako 6♣.
+
+
+Podkradanie
+
+ * Każdy stracony wódz to jedno podkradnięcie: odłóż go na dobre.
+ * Bierzesz do swojej linii kartę, którą przeciwnik zagrał w turze tuż przed twoją. To cała twoja tura.
+ * Z oddziału tylko jedną kartę; reszta zostaje u niego. Zakryta zostaje zakryta, możesz ją obejrzeć.
+ * Podkradzionej nie można odkraść. Jest już twoja, także gdy trafi na odrzucone [P].
+
+
+Pusta talia
+
+ * Od razu potasuj odrzucone w nową talię, a wierzchnią kartę usuń z gry. Usunięta jest odkryta [P].
+
+
+Koniec
+
+ * Kto straci trzeciego wodza, przegrywa.
+
+
+Podpowiedzi
+
+ * Pusta linia to stracony wódz: zawsze zostaw coś do obrony. Nawet as zatrzyma jeden atak.
+ * Pierwszego wodza można oddać: atakująca karta schodzi ze stołu, a ty zyskujesz podkradnięcie.
+ * Gdy przeciwnik ma podkradnięcie, uważaj, co mu podsuwasz: zagrana dziesiątka może zaraz stanąć po jego stronie.
+ * Dobieranie kosztuje turę, więc dobieraj przy pustej albo prawie pustej ręce.
+ * ♠ i ♥ wykorzystasz najlepiej w ataku, ♦ w obronie. Zakrytej dziesiątki nic odkrytego nie przebije.
+
+
+Skąd te liczby (bot Stolika; sim/stolik.mjs cardello, sim/cardello.mjs)
+
+ * Strony są równe: zaczynający wygrywa ok. 50% (268 partii, błąd ok. ±3). Remis przez brak końca po 100 turach: 1 na 80 partii.
+ * Lepsza gra się opłaca: 200 prób na ruch przeciw 30 wygrywa 88% (60 partii), 1000 przeciw 150 83% (48 partii).
+ * Każdy mechanizm coś daje, żaden nie rozstrzyga. Gracz, który z niego rezygnuje, wygrywa z równym sobie (po 80 partii, błąd ok. ±6): bez podkradania 23%, bez zakrytych 36%, bez oddziałów 40%.
+ * Na partię botów ok. 35-40 tur na gracza (tura to jeden ruch), średnio 8-9 ruchów do wyboru; ok. 30 ataków, 15 zakrytych, 8 oddziałów, 2-3 podkradnięcia, 5 przetasowań.

@@ -218,6 +218,7 @@ P. KLIMATYCZNE (klimat jest trzonem gry)
  * Pogranicze [inne-pogranicze]: 2 os, 2×52k, średnia, K. TAL RYN MAP MOC. Okazje: ND. Miary: 2·3·4 +3.
  * Court & Crown [inne-court-crown]: 2 os, 52k, średnia, K. BIT MAP TAL CIE. Okazje: ND. Miary: 2·3·4 +3. Autor: Dustin Gray (2025); krótka do jednej twierdzy [P], oryginał do dwóch.
  * Olm [inne-olm]: 2 os, 54k, średnia, K. BIT RYN TAB MOC. Okazje: ND. Miary: 2·4·4 +2. Autor: Ákos Plesznivy; pojedynek na sześć trafień, atak układem, kartę oddajesz rywalowi.
+ * Cardello [inne-cardello]: 2 os, 52k, średnia, K. BIT TAB CIE. Okazje: ND. Miary: 2·3·4 +3. Autor: Marek Kolcun (2025); w stronę Mindbug: linia atakuje i broni wodzów, zakryte, oddziały, podkradanie.
  * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·2·3 +2.
  * Deck of Spies [solo-deck-of-spies]: 1 os, 52k, średnia, S. TAL. Okazje: NS. Miary: 2·2·3 +2. Autor: James Newman (2021); werbujesz szpiegów, na końcu większość figur.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0.
