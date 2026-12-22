@@ -246,7 +246,7 @@ function rysujStol() {
   }
   const moja = !mysli && !kon && (l.koniec ? moj(s.tura, l) : l.tura === 2);
   h += '<div class="rzad">' + (kon ? (T.cw ? prz('wroc', 'Wróć do gry', 1) : zapis().koniec ? prz('nowa', 'Nowa gra', 1) : prz('nastepne', 'Następne rozdanie', 1)) + prz('analiza', 'Analiza') + (T.cw ? '' : prz('zapis', 'Mecz')) + prz('powtorz', 'To samo jeszcze raz') : '')
-    + (s && !kon && pauza && !moj(s.tura, l) && !sam ? prz('dalej', 'Dalej', 1) : '') + (moja ? prz('podpowiedz', 'Podpowiedź') : '') + (moznaCofnac() && !mysli ? prz('cofnij', 'Cofnij') : '')
+    + (s && !kon && pauza && !moj(s.tura, l) && !sam ? prz('dalej', 'Dalej', 1) : '') + (moja ? prz('podpowiedz', 'Podpowiedź') : '') + (moznaCofnac() ? prz('cofnij', 'Cofnij') : '')
     + (s && !kon && moja ? prz('licytacja', 'Licytacja') + prz('sam', 'Dograj za mnie') : '') + (T.cw && !kon ? prz('wroc', 'Wróć do gry') : '') + '</div>';
   $('panel').innerHTML = h;
 }

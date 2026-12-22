@@ -145,6 +145,7 @@ export function stolik(G) {
     if (!W) { W = new Worker(URL.createObjectURL(new Blob([$('kod').textContent], { type: 'text/javascript' }))); W.onmessage = e => { const c = czeka.get(e.data.id); czeka.delete(e.data.id); if (c) e.data.blad ? c[1](new Error(e.data.blad)) : c[0](e.data.w); }; W.onerror = e => { for (const c of czeka.values()) c[1](new Error(e.message || 'wątek nie wystartował')); czeka.clear(); W = null; }; }
     const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms, auto });
   });
+  const przerwij = () => { if (!W || !czeka.size) return; W.terminate(); W = null; czeka.clear(); }; // Cofnij w trakcie myślenia: stare liczenie nie blokuje następnego
   // Kopia do ćwiczenia (z historii, od wybranego ruchu): T.kopia = { d: data meczu, nr: rozdanie albo 0 }; gra właściwa czeka w odl. Kopia jest jedna, tylko na tym urządzeniu, poza historią i wynikami.
   let odl = null; const glowna = () => odl || T, zapamietaj = () => pisz(T.kopia ? KOP : PAM, T), odlozKopie = () => { if (!odl) return; T = odl; odl = null; try { localStorage.removeItem(KOP); } catch { /* bez pamięci */ } };
   const zapisStolu = t => { const k = koniecMeczu(t); return H.zeStolu(G.id, t, k ? { d: t.zapis || stempel(), w: k.wygrana, t: k.tekst, p: t.m2.punkty } : null); };
@@ -174,7 +175,7 @@ export function stolik(G) {
     const t = wpis(G, s, T.m, r, p, przed, o, moj, pre, 0, r0); if (t) log.push(...t.map(x => x.replace(/^@/, (N[p] || (s.dz ? 'dziadek' : 'gracz ' + p)) + ': '))); if (log.length > 24) log.splice(0, log.length - 24); }
   function mojRuch(r) { const przed = s.pauza || 0; zagraj(r); pauza = przed; if (G.bezPauzy) pauza = s.pauza || 0; zazn = []; podp = null; dalej(); }
   function cofnij() {
-    T.d = Date.now(); const skonczone = T.gotowe && !T.kopia;
+    przerwij(); T.d = Date.now(); const skonczone = T.gotowe && !T.kopia;
     if (T.gotowe) { const k = koniecMeczu(); if (k && !T.kopia) { const a = czytaj(WYN, []), i = T.zapis ? a.findLastIndex(x => x.d === T.zapis) : a.length - 1; if (i >= 0) skresl(a.splice(i, 1)); pisz(WYN, a); } delete T.zapis; T.gotowe = false; delete T.m2; wynik = null; }
     let n = T.ruchy.length - 1; const t = G.rozdaj(T.m, los(T.ziarno)), moje = []; for (let i = 0; i <= n; i++) { if (kto(G, t) === 0 && G.ruchy(t).length > 1) moje.push(i); G.graj(t, T.ruchy[i]); }
     if (!moje.length) n = -1; else n = moje.at(-1); if (n < 0) return dalej(); T.ruchy.length = n; if (skonczone) zapiszMecz(); start(); pauza = s.pauza || 0; dalej();
@@ -212,7 +213,7 @@ export function stolik(G) {
       if (sa && pref('licytacja') === 'kompakt') { const wys = [...new Set(siatka.map(r => r.slice(0, -1)))]; if (!wys.includes(poziom)) poziom = null; const naj = podp && siatka.find(r => (podp.get('r' + klucz(r)) || {}).naj);
         h += `<div class="kompakt"><div>${wys.map(w => `<button data-poziom="${w}" class="${poziom === w ? 'glowny' : ''}${naj && naj.slice(0, -1) === w ? ' naj' : ''}">${w}</button>`).join('')}</div><div>${[...M].slice(0, kol).map(c => { const r = poziom && siatka.find(x => x === poziom + c); return `<button ${r ? `data-r="${esc(klucz(r))}"` : 'disabled'} class="${r && naj === r ? 'naj' : ''}">${c === 'N' ? 'BA' : C.kolor('CDHS'.indexOf(c))}</button>`; }).join('')}</div></div>`; }
       else h += `<div class="${kol ? 'odzywki' : 'rzad'}" ${kol ? `style="grid-template-columns:repeat(${kol},1fr);margin-top:calc(6px * var(--u))"` : ''}>${siatka.map(guzik).join('')}</div>`; }
-    const potw = zazn.length && o.d.gotowy; h += '<div class="rzad">' + (s.koniec ? (!koniecMeczu() ? prz('nastepne', 'Dalej', 1) : T.kopia ? '' : prz('nowa', 'Nowa gra', 1)) + (maMecz(T) ? prz('mecz', 'Mecz') : '') : '') + (potw ? prz('potwierdz', G.potwierdz ? G.potwierdz(s, o.d.gotowy.r) : 'Zagraj', 1) : '') + (zazn.length ? prz('odznacz', 'Odznacz') : '') + (stoi ? prz('dalej', 'Dalej', 1) : '') + (o.gram && o.L.length > 1 ? prz('podpowiedz', 'Podpowiedź') : '') + (moznaCofnac() && !mysli ? prz('cofnij', 'Cofnij') : '') + '</div>';
+    const potw = zazn.length && o.d.gotowy; h += '<div class="rzad">' + (s.koniec ? (!koniecMeczu() ? prz('nastepne', 'Dalej', 1) : T.kopia ? '' : prz('nowa', 'Nowa gra', 1)) + (maMecz(T) ? prz('mecz', 'Mecz') : '') : '') + (potw ? prz('potwierdz', G.potwierdz ? G.potwierdz(s, o.d.gotowy.r) : 'Zagraj', 1) : '') + (zazn.length ? prz('odznacz', 'Odznacz') : '') + (stoi ? prz('dalej', 'Dalej', 1) : '') + (o.gram && o.L.length > 1 ? prz('podpowiedz', 'Podpowiedź') : '') + (moznaCofnac() ? prz('cofnij', 'Cofnij') : '') + '</div>';
     $('panel').innerHTML = h; dopasuj((s.koniec ? 'k' : G.etap ? G.etap(s) : 'g') + T.ziarno);
   }
   function koncowka() { const k = koniecMeczu(), N = nazwy(G, T.m); return `<div class="wynik">${wynik.opis || ''}${k ? `<br><strong>${k.tekst}</strong>` : ''}${G.bezPunktow ? '' : `<br>${N.map((x, i) => G.punktyNazwa ? G.punktyNazwa(T.m2, i) : `${x} <b>${T.m2.punkty[i]}</b>`).filter(Boolean).join(', ')}`}</div>`; }
