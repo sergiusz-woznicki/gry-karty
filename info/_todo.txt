@@ -45,3 +45,10 @@ NOWE GRY: DO ZROBIENIA PO KOLEI (decyzja usera 2026-12-22; każda: zasady w gry/
 3. ZROBIONE 2026-12-22 (zasady i Stolik). Olm: liczby zasad user się nie boi; czy to kalkulus, zobaczymy w grze.
 4. ZROBIONE 2026-12-22 (zasady i Stolik). Quarters: podobieństwo do Sąsiadów i Łańcucha to zaleta, dobre gry.
 5. ZROBIONE 2026-12-22 (zasady i Stolik). Crisps!: Haggis usera zainteresował; najpierw przeczytać pełne zasady (karta Crisps).
+
+
+NOWE GRY, DALEJ (user 2026-12-22: „bierz kolejne z kandydatów, ewentualnie kontynuuj research”; w pięć pierwszych jeszcze nie grał)
+Kolejność to propozycja Claude'a, źródła i linki w info/_kandydaci.txt:
+1. Jacks' Dream i Feast Regale (solo, deck.unlessgames.com): przeczytać zasady, sprawdzić kryterium (głębia bez kalkulusu), dobre robić: zasady w gry/, potem Stolik.
+2. „DO PRZECZYTANIA” i zwycięzcy konkursów: najpierw Seven Waters, Deck of Spies, Base of Spades, The Four Winds, Beanstalks.
+3. Research: źródła „nie ruszone”.
