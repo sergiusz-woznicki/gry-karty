@@ -1,0 +1,58 @@
+CRISPS!
+2 os, 40 kart (2-10 i asy), ok. 15 min. Lekka wspinaczka. Autor: Shreesh Bhat (2025).
+Wg https://rulespal.com/crisps/rulebook i skrótu zasad na Board Game Arena. Oryginał ma własne karty 1-9 i cztery Crispy; tu 1-9 to 2-10, a Crisp to as.
+
+W skrócie: pozbywasz się kart kombinacjami, a przeciwnik musi położyć taką samą, równą albo wyższą. Pas kończy kolejkę i obaj dobieracie po karcie, ale wybiera ten, kto nie spasował. Trzy wygrane rozdania dają mecz.
+
+
+Rozdanie
+
+ * Po 12 kart. Cztery zakryte na bok, w tym rozdaniu nie grają. Z reszty talia, wierzchnia karta odkryta obok niej.
+ * Kolory nie mają znaczenia. Od najniższej: 2 3 ... 10 A.
+ * Zaczyna dowolny gracz, potem ten, kto ma mniej wygranych. Przy remisie ten, kto nie zaczynał poprzedniego.
+
+
+Kolejka
+
+ * Zaczynający kładzie dowolną kombinację. Potem na zmianę: przebij albo spasuj.
+ * Pas od razu kończy kolejkę. Zagrane karty na bok. Ten, kto nie spasował, bierze na rękę odkrytą kartę albo wierzchnią z talii, drugi bierze tę pozostałą.
+ * Odkryj następną kartę z talii. Kolejkę zaczyna ten, kto nie spasował.
+ * Talia się skończyła: nie ma odkrytej karty i nikt już nie dobiera.
+
+
+Kombinacje
+
+ * JEDNA karta. PARA: 7 7.
+ * CIĄG: trzy albo więcej kolejnych, 4 5 6. Bez asów.
+ * SCHODY: dwie albo więcej kolejnych par, 4 4 5 5. Bez asów.
+ * Przebijasz tym samym rodzajem i tą samą liczbą kart. Wartość równa wystarczy.
+
+ * TRÓJKA i CZWÓRKA są specjalne. Możesz nimi zacząć kolejkę, a przebijasz nimi tylko:
+   asa albo parę asów;
+   słabszą trójkę lub czwórkę: wyższą tego samego rodzaju, a czwórką każdą trójkę.
+
+ Przykład: 9, 10, 10, A. Na asa kładziesz 3 3 3, przeciwnik 5 5 5, pasujesz.
+
+
+Koniec
+
+ * Kto pozbędzie się ostatniej karty, od razu wygrywa rozdanie. Gracie do trzech.
+
+
+Wariant
+
+ * Bez odkrytej karty: po pasie obaj dobierają z talii w ciemno.
+
+
+Podpowiedzi
+
+ * Pas kosztuje kartę, ale wygrana kolejka też: ręka maleje tylko tym, co kładziesz. Wychodź długimi ciągami.
+ * Mała trójka to bomba na asa. Nie rozrywaj jej na pojedyncze.
+ * Odkrytą kartę bierz także po to, żeby nie dostał jej przeciwnik.
+
+
+Skąd te liczby (sim/stolik.mjs crisps, po 120-200 rozdań, błąd ok. ±4)
+
+ * Rozdanie to ok. 30-34 ruchy i 9 pasów. Zaczynający wygrywa 39-51%.
+ * 200 prób na ruch przeciw prostemu graczowi: 76% rozdań, 300 przeciw 50: 71%. W rozdaniu sporo zależy od kart, dlatego gra się do trzech.
+ * Trójka pada w 3 rozdaniach na 4, schody w co trzecim, czwórka w co ósmym.

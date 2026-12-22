@@ -1,0 +1,109 @@
+OLM
+2 os, talia 54 (z dwoma jokerami), ok. 25 min. Pojedynek na układy. Autor: Ákos Plesznivy (deck.unlessgames.com/olm). [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: kładziesz runy (liczby), stawiasz na nich duchy (figury) i atakujesz układami z pola i ręki. Kartę z ręki, która domyka układ, oddajesz przeciwnikowi, a trafiony sam wybiera, którą kartę zamienia w ranę. Kto trafi sześć razy, wygrywa.
+
+Pierwsza partia: bez części „Dodatki”, tak radzi autor.
+
+
+Przygotowanie
+
+ * Runy: A-10 wszystkich kolorów (40 kart, as = 1). Duchy: W D K i jokery (14 kart). Dwie osobne talie, każda ma swoje odrzucone, zawsze odkryte.
+ * Po 6 run na rękę.
+ * Między wami kraina: 3 miejsca na odkryte duchy. Przed każdym pole na 6 run i miejsce na rany.
+ * Obaj kładą zakrytą runę z ręki na swoje pole i razem odkrywają. Wyższa zaczyna; remis: jeszcze po jednej. Te runy zostają na polach.
+
+
+Stany kart
+
+ * AKTYWNA: pionowo. ŚPI: bokiem, odkryta. ŚLEPA: bokiem, zakryta; nie działa i nie można jej zaatakować.
+ * Uśpić to przejść o stopień dalej (aktywna, śpi, ślepa), obudzić to o stopień wrócić.
+ * Duch stoi na runie i razem z nią jest jedną rzeczą: razem śpią i razem się budzą. Runa pod duchem niczego sama nie robi.
+
+
+Tura
+
+1. Ładowanie: uzupełnij krainę do 3 duchów, obudź o stopień wszystko na swoim polu i w krainie, dobierz jedną runę.
+2. Runa: możesz położyć jedną runę z ręki na wolne miejsce, aktywną.
+3. Przywołania, ile chcesz: weź aktywnego ducha z krainy i postaw na swojej runie bez ducha.
+   Użyj jednej albo dwóch swoich run (odkrytych, bez ducha): jedna musi być aktywna i zasypia jako zapłata, jedna musi mieć kolor ducha. Duch staje na jednej z nich. Jeśli na tej, która zapłaciła, to śpi.
+   Joker wchodzi za każdy kolor i ma potem kolor runy pod sobą.
+4. Ataki, ile chcesz.
+
+ Pierwsza runda: zaczynający po ładowaniu odrzuca jedną kartę z ręki, potem drugi usypia jednego ducha w krainie. W swoich pierwszych turach nikt nie atakuje.
+
+
+Atak
+
+ * Trzeba trzech rzeczy: uśpić aktywnego ducha, uśpić jedną aktywną runę z układu, oddać przeciwnikowi jedną kartę układu z ręki.
+ * Układy:
+   PARA: 5♣ 5♥.
+   STRIT: trzy kolejne, 6♦ 7♣ 8♦ albo A♠ 2♣ 3♥.
+   KOLOR: trzy w kolorze, 3♥ 6♥ 9♥.
+ * Trzecia karta układu leży na twoim polu bez ducha, aktywna albo śpiąca.
+ * Cel do wyboru:
+   DUCH przeciwnika, odkryty: idzie na odrzucone. Jeśli spał, przepada też runa pod nim.
+   PRZECIWNIK: wybiera kartę z ręki i kładzie ją przed sobą jako ranę. Szósta rana kończy grę.
+
+ Przykład: masz aktywnego W♦, na polu 7♠, na ręce 7♥. Usypiasz W♦ i 7♠, oddajesz 7♥: trafienie.
+
+
+Rany
+
+ * Odkrytą raną możesz zapłacić za przywołanie albo atak, jak aktywną runą. Potem jest zakryta i już się nie budzi.
+ * Może być też trzecią kartą układu; wtedy zostaje odkryta.
+
+
+Moc ducha
+
+ W swojej turze, o każdej porze po ładowaniu, możesz uśpić aktywnego ducha dla efektu jego koloru:
+ * ♣: przeciwnik odrzuca wybraną przez siebie runę z ręki.
+ * ♦: dobierasz dwie runy, potem jedną odrzucasz.
+ * ♠: usypiasz dwie różne karty na polu albo w krainie, nie ♥. Duch na runie liczy się za dwie.
+ * ♥: odrzucasz jedną swoją ranę, w jej miejsce kładziesz odkrytą wierzchnią runę z talii.
+
+
+Poświęcenie
+
+ Aktywnego ducha możesz odrzucić. Runa pod nim zostaje aktywna.
+ * W, w czasie ataków, jedno z trzech: wierzchnia runa z odrzuconych na twoje pole, aktywna; albo odrzucasz swoją aktywną runę bez ducha; albo przeciwnik odrzuca swoją, wybiera sam.
+ * K, w czasie ataków: przeciwnik dobiera runę i zostaje trafiony. Nie może to być szóste trafienie.
+ * D, w turze przeciwnika: odpiera jeden atak na ciebie albo na innego twojego ducha. Karta, którą dostałeś, zostaje u ciebie.
+ * Joker: jak dowolny z nich.
+
+
+Dodatki
+
+Premie za układy
+ * POKER, czyli strit w kolorze (4♣ 5♣ 6♣): po ataku masz efekt tego koloru.
+ * KOLOR albo poker, gdy atakuje duch tego samego koloru: efekt koloru. Poker z takim duchem daje więc dwa.
+ * ŁAŃCUCH: 2-4 aktywne duchy tej samej figury atakują razem trójką (6♣ 6♥ 6♦): tyle trafień, ile duchów. Tylko w przeciwnika; dobiera tyle run, żeby miał z czego położyć rany. Każde trafienie można odeprzeć osobną damą. Joker nie zastępuje figury, ale dwa jokery atakują razem.
+
+Strażnicy (A i 10)
+ * Działają, gdy trafiają na odrzucone z jakiegokolwiek powodu.
+ * As usypia, dziesiątka budzi o stopień wszystkie odkryte karty swojego koloru na obu polach i w krainie. Duch na runie liczy się według własnego koloru [P].
+ * Ten, czyja była karta, dostaje efekt jej koloru.
+
+Totemy
+ * Masz trzy odkryte duchy jednego koloru: zamiast położyć runę możesz wyłożyć kartę z ręki obok pola jako totem. Działa do końca tury, zależnie od koloru duchów.
+ * ♣: w dowolnej chwili bierzesz na rękę wierzchnią runę z odrzuconych, totem odrzucasz.
+ * ♦: totem działa jak odkryta rana, jeden raz; po turze wraca na rękę.
+ * ♠: płacić możesz także śpiącymi kartami w kolorze totemu; ślepną. Po turze totem odrzucasz.
+ * ♥: po turze możesz odrzucić totem razem z odkrytą raną tego samego koloru albo tej samej liczby. Masz o ranę mniej. Nie pasuje: sam totem na odrzucone [P].
+
+
+Podpowiedzi
+
+ * Aktywny duch to atak albo obrona: dama uśpiona do ataku nie odeprze niczego w turze przeciwnika.
+ * Patrz, co oddajesz. Karta, która domyka twój układ, może domknąć jego.
+ * Śpiący duch przeciwnika jest cenniejszym celem niż aktywny: znika też runa.
+ * Najtańsza trzecia karta układu to śpiąca runa albo odkryta rana: nic nie kosztuje.
+ * W grze z dodatkami as i dziesiątka na ręce to ukryty efekt, gdy przeciwnik każe ci odrzucać.
+
+
+Skąd te liczby (sim/stolik.mjs olm, bot Stolika, po 60-210 partii)
+
+ * Ok. 8 tur na gracza. Zaczynający wygrywa 54% (błąd ±3), bez dodatków 55% (±5).
+ * 200 prób na ruch przeciw 50: 72%, przeciw prostemu graczowi 100% (błąd ±6).
+ * Na partię ok. 16 przywołań i 14 ataków (para prawie w połowie z nich), 4-5 poświęceń i ok. 4 strażników. Łańcuch zdarza się w co dziesiątej partii, totem w co dwunastej.
+ * Wyborów na decyzję średnio 9.

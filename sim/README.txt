@@ -24,6 +24,7 @@ Symulator, z którego są liczby w tt-polbrydz.txt, tt-polbrydz-ext.txt, _teoria
  wyspy.js    Wyspy Tatusia           zaciag.js   Zaciąg (i koop)
  lancuch.js  Łańcuch                 mgla.js     Mgła
  pogranicze.js  Pogranicze (deckbuilder na mapie)   front.js  Front (uklady pokerowe na flagach)
+ packs.mjs   Packs Kingdoms (gra, solo, los)   court.mjs  Court & Crown
  mahjong.js  Mahjong karciany (kompet, solo i koop z wiatrami)   mj-pasjans.js  Mahjong pasjans (solver)
  rozkaz2v2.js  Rozkaz 2 na 2     gabinet2.js  Gabinet snów, gracz planujący i oko
  ratunek.js  Scoundrel, Area 52, Gridcannon: próby ratunku; też Przyjęcie w ogrodzie (gridcannon z opcjami mum)
@@ -116,6 +117,9 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node lancuch.js 200 GRRR '{"start":3}'           Łańcuch
  node mgla.js 150 M g '{"adv":0}'                  Mgła
  node pogranicze.js 400 Xg                         Pogranicze; '{"W":5}' mapa 5x5
+ node packs.mjs gra 160 '[{"w":"popr","tal":3}]' 800,200   Packs Kingdoms: w oryg|popr, tal 3 = 44 karty, a1 1 = jedna akcja w pierwszej turze; solo 210 '[{"w":"oryg","ai":2}]' 400
+ node court.mjs 100 '[{"lo":6}]' 400,100           Court & Crown; "cel":1 do jednej twierdzy, "ban":"ulepsz" itp.
+  node stolik.mjs olm 60 200,50 '{}' 'atakuje|totem'   dowolna gra ze Stolika jej własnym botem: siła, zaczynający, długość, częstość wyrazów w opisach ruchów (Olm, Quarters, Crisps!)
  node front.js 200 Xg; node front.js 200 XA '{"all":1}'   Front; solo do konca
  node mahjong.js 600 8 Xhhh                       Mahjong 4 os; XWW '{"wall":40}' solo, XWXW '{"wall":32}' koop
  node mj-pasjans.js 1000 4,4,4,4,4,4,4,4,4,4,4,4,4 1   Mahjong pasjans, 1 schowek

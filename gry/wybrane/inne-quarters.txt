@@ -1,0 +1,80 @@
+QUARTERS
+2 os (4 os z dwiema taliami), talia 52, ok. 30 min. Draft i werbowanie. Autor: Ákos Plesznivy (deck.unlessgames.com/quarters), w stronę 7 Wonders.
+
+W skrócie: bierzesz kartę, resztę ręki oddajesz. Z liczb składasz pary, ciągi i barwy, a za nie werbujesz figury. Niższa figura obniża cenę wyższych. W każdym z czterech kwartałów walczycie o jednego asa.
+
+
+Przygotowanie
+
+ * Odłóż cztery asy, potasuj, połóż zakryte: to stawki kwartałów.
+ * Resztę (48 kart) potasuj.
+ * Każdy zostawia przed sobą miejsce na trzy figury, pod nimi na trzy zestawy liczb, obok na zwerbowanych, spalone (zakryte) i karty odłożone na czwarty kwartał (odkryte).
+
+
+Kwartał
+
+ * Odkryj asa. Każdy dostaje 8 kart. W czwartym kwartale zamiast rozdania bierzecie na rękę swoje odłożone karty (6).
+ * Sześć tur, w każdej razem:
+   1. Wybierz kartę z ręki, połóż zakrytą. Odkryjcie naraz.
+   2. Połóż ją w swojej strefie albo spal.
+   3. Werbuj, jeśli możesz i chcesz.
+   4. Zamieńcie się rękami.
+ * Po szóstej turze zamiast zamiany: dwie karty, które zostały ci na ręce, odkładasz odkryte na czwarty kwartał.
+
+
+Kładzenie
+
+ * W D K: na górze, najwyżej trzy naraz.
+ * 2-9: do jednego z trzech zestawów na dole, nowego albo zaczętego.
+ * 10: na górze jak figura albo na dole, sama jako cały zestaw.
+ * Kart nie przekładasz między zestawami, nie zabierasz i nie łączysz zestawów.
+ * SPAL: odkryta karta idzie zakryta na spalone. Razem z nią możesz spalić wszystko z jednego miejsca: figurę albo zestaw. Karty, która nigdzie nie pasuje, nie masz wyboru: spal.
+
+
+Werbowanie
+
+ * Zestaw może kupić dowolną figurę z góry; miejsca nad sobą nic nie znaczą. Figura z zestawem idzie do zwerbowanych, miejsca się zwalniają.
+   W: para, 7♠ 7♦.
+   D: trzy kolejne liczby, 5♣ 6♠ 7♥.
+   K: pięć kart jego barwy (czarne albo czerwone), kolor bez znaczenia.
+   10: co najmniej dwie karty o sumie 10, 5♦ 2♣ 3♠.
+ * Dziesiątka jako zestaw werbuje sama dowolną figurę swojego koloru.
+ * Zniżki w tej samej barwie: zwerbowany W to o jedną kartę mniej na D i na K, zwerbowana D o jedną mniej na K. Drugi taki sam nic nie dodaje.
+
+ Przykład: masz zwerbowanego W♦. Czerwona dama kosztuje dwie kolejne liczby, czerwony król cztery czerwone karty. Zwerbuj jeszcze D♥, a król kosztuje trzy.
+
+
+As kwartału
+
+ * Po szóstej turze każdy liczy karty w kolorze asa u wszystkich swoich zwerbowanych: liczby z zestawów (także dziesiątka) po wartości, figury W 1, D 2, K 3. Zwerbowana dziesiątka nie daje nic.
+ * Więcej bierze asa. Remis, także 0 do 0: as zostaje i za kwartał rozstrzyga się osobno, obok nowego. Po czwartym kwartale przepada.
+
+
+Punkty na koniec
+
+ * Zwerbowani: W 1, D 2, K 3, 10 3. As 4. Karty z zestawów nic.
+ * Ten sam kolor (zwerbowani i asy): 3 karty 3, 4 karty 6, 5 kart 10.
+ * Ta sama wartość: 3 karty 7, 4 karty 12.
+ * Remis: wygrywa, kto ma mniej kart spalonych i niedokończonych razem.
+
+
+Na cztery osoby
+
+ * Dwie talie, odkrywacie po dwa asy na kwartał, ręce idą w lewo.
+ * Nie można mieć dwóch takich samych zwerbowanych: drugi W♦ od razu na spalone.
+ * Kto wygrałby drugiego asa tego samego koloru, oddaje go drugiemu w kolejności (jeśli ten ma więcej niż 0).
+
+
+Podpowiedzi
+
+ * Zacznij od waleta: para jest najtańsza, a przecenia damy i króla.
+ * Od drugiej tury znasz obie ręce. Kartę, której przeciwnik potrzebuje, możesz wziąć i spalić.
+ * Dwie ostatnie karty kwartału wrócą do ciebie w czwartym. Nie są stracone.
+ * Kolor asa liczy się z zestawów: do tego samego waleta lepsza para z wysokich liczb w kolorze stawki.
+
+
+Skąd te liczby (sim/stolik.mjs quarters, bot Stolika, po 60-100 partii, błąd ok. ±5)
+
+ * Równi gracze kończą średnio po 28-30 punktów. Na partię razem ok. 9 zwerbowanych i 6-7 spaleń, cztery asy znajdują właściciela prawie zawsze.
+ * 400 prób na ruch przeciw 100: 77%, 200 przeciw prostemu graczowi: 98%.
+ * As przechodzi na następny kwartał w co trzeciej partii.

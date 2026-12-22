@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict'; import G, { bije, kombinacje, rozpoznaj } from '../gry/crisps.js'; import { K } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const m = (...r) => rozpoznaj(r.map((x, i) => K(i % 4, x))), typ = (...r) => { const x = m(...r); return x && x.t + x.n; };
+// kombinacje z zasad; as nie wchodzi do ciągu ani schodów
+assert.deepEqual([typ(7), typ(7, 7), typ(4, 5, 6), typ(4, 4, 5, 5), typ(6, 6, 6), typ(6, 6, 6, 6), typ(4, 5), typ(9, 10, 14), typ(10, 10, 14, 14), typ(4, 4, 6, 6), typ(4, 4, 5), typ(14, 14)], ['s1', 'p2', 'c3', 'x4', 'z3', 'z4', null, null, null, null, null, 'p2']);
+// równe też biją; rodzaj i długość te same; trójka na asa, na parę asów, na słabszą trójkę; czwórka na każdą trójkę
+assert.ok(bije(m(7), m(7)) && !bije(m(6), m(7)) && bije(m(4, 5, 6), m(4, 5, 6)) && !bije(m(4, 5, 6, 7), m(4, 5, 6)) && !bije(m(8, 8), m(7))); assert.ok(bije(m(2, 2, 2), m(14)) && bije(m(2, 2, 2), m(14, 14)) && !bije(m(2, 2, 2), m(10)) && !bije(m(9, 9, 9), m(4, 5, 6))); assert.ok(bije(m(3, 3, 3), m(2, 2, 2)) && !bije(m(2, 2, 2), m(2, 2, 2)) && bije(m(2, 2, 2, 2), m(14, 14, 14)) && !bije(m(14, 14), m(2, 2, 2))); assert.ok(bije(m(14, 14, 14), m(10, 10, 10)));
+assert.ok(kombinacje([K(0, 4), K(1, 4), K(0, 5), K(1, 5), K(0, 6)]).some(x => x.t === 'x' && x.n === 4));
+// rozdanie: po 12, 4 na boku, odkryta karta; 40 kart
+const mecz = nowyMecz(G, { do: '3', dobor: 'wybor' }, 1); let s = G.rozdaj(mecz, los(2)); assert.deepEqual([s.rece[0].length, s.rece[1].length, s.bok.length, s.talia.length], [12, 12, 4, 11]); assert.ok(s.odkr !== null); assert.equal(G.karty(s).length, 40); assert.ok(!G.ruchy(s).includes('pas'), 'wychodzący musi zagrać');
+// pas: kto nie spasował, wybiera kartę, drugi dostaje pozostałą; potem nowa odkryta i wyjście tego, kto nie spasował
+for (const w of ['odkryta', 'talia']) { s = G.rozdaj(mecz, los(2)); const p = s.tura, q = 1 - p, o = s.odkr, t = s.talia.at(-1); G.graj(s, G.ruchy(s)[0]); G.graj(s, 'pas'); assert.deepEqual([s.faza, s.tura], ['dobor', p]); const n = s.rece[p].length; G.graj(s, w); assert.ok(s.rece[p].includes(w === 'odkryta' ? o : t) && s.rece[q].includes(w === 'odkryta' ? t : o)); assert.equal(s.rece[p].length, n + 1); assert.equal(s.rece[q].length, 13); assert.deepEqual([s.faza, s.tura, s.top], ['gra', p, null]); assert.ok(s.odkr !== null); assert.deepEqual(s.jawne[w === 'odkryta' ? p : q], [o]); }
+// talia pusta: bez dobierania; ostatnia odkryta z pustą talią trafia do tego, kto nie spasował
+s = G.rozdaj(mecz, los(2)); s.zagr = s.talia.splice(0); s.zagr.push(s.odkr); s.odkr = null; const p0 = s.tura; G.graj(s, G.ruchy(s)[0]); G.graj(s, 'pas'); assert.deepEqual([s.faza, s.tura, s.rece[1 - p0].length], ['gra', p0, 12]);
+// koniec: ostatnia karta, 1 punkt, bez dobierania; następne zaczyna ten, kto ma mniej, przy remisie kto nie zaczynał
+s = G.rozdaj(mecz, los(2)); s.rece[s.tura] = [K(0, 7)]; const z = s.tura; G.graj(s, G.ruchy(s)[0]); assert.ok(s.koniec); assert.deepEqual(G.wynik(s).punkty, z ? [0, 1] : [1, 0]); const n = { ...mecz, nr: 1, punkty: [1, 0], zacz: 0 }; assert.equal(G.rozdaj(n, los(3)).tura, 1); assert.equal(G.rozdaj({ ...n, nr: 2, punkty: [1, 1], zacz: 1 }, los(3)).tura, 0); assert.equal(G.koniecMeczu({ ...n, punkty: [2, 1] }), null); assert.equal(G.koniecMeczu({ ...n, punkty: [3, 1] }).wygrana, true);
+// wariant: dobieranie w ciemno
+s = G.rozdaj(nowyMecz(G, { do: '3', dobor: 'slepo' }, 1), los(2)); assert.equal(s.odkr, null); const h = s.tura; G.graj(s, G.ruchy(s)[0]); const przed = s.rece[h].length; G.graj(s, 'pas'); assert.deepEqual([s.faza, s.rece[h].length, s.rece[1 - h].length], ['gra', przed + 1, 13]);
+console.log('crisps: zasady OK');

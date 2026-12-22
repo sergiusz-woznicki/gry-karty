@@ -1,0 +1,85 @@
+PACKS KINGDOMS
+2-4 os albo solo z automą, talia 52 (we dwoje gra 44), ok. 20 min. Rynek i budowanie przed sobą. Autor: Ben Hazard (2024), w stronę Pax Pamir. Zmiany [P] poniżej sprawdzone symulatorem.
+
+W skrócie: budujesz królestwo z czterech kolorów. Kto pierwszy ma trzy kolory po trzy karty w rzędzie, wygrywa. Kartę kupujesz, kładąc pieniądze na kartach, które pominąłeś: weźmie je ten, kto kupi tamte. Każdy kolor coś robi, tym mocniej, im więcej go masz.
+
+
+Przygotowanie
+
+ * Talia zależy od liczby osób. 2 i 3 os: liczby 3-10 oraz D K A (44 karty). 4 os: cała (52).
+ * Potasuj same liczby. Rozdaj z nich zakryte karty jako pieniądze, bez oglądania. Od zaczynającego: 2 os 2, 3; 3 os 2, 2, 3; 4 os 1, 2, 3, 4. Więcej pieniędzy w grze nie będzie.
+ * Z liczb wyłóż rynek: dwa rzędy po sześć odkrytych kart. Do reszty liczb wtasuj figury i asy: to talia, leży z prawej strony rynku.
+
+Tura
+
+ * Dwie akcje, wolno dwa razy tę samą. Zaczynający w swojej pierwszej turze ma jedną [P].
+   KUP: karta z rynku na rękę. Na ręce najwyżej dwie karty [P].
+   WYŁÓŻ: karta z ręki przed siebie.
+   ODRZUĆ: karta z ręki na odrzucone.
+ * Po turze karty w każdym rzędzie zsuwają się w lewo, razem z leżącymi na nich pieniędzmi, a z prawej dokładasz nowe z talii. Talia pusta: przetasuj odrzucone.
+
+Kupowanie
+
+ * Skrajna lewa kolumna jest za darmo, następna kosztuje 1, potem 2, 3, 4, 5.
+ * Płacisz, kładąc po jednym pieniądzu na każdej karcie na lewo od kupowanej, w tym samym rzędzie. Gdzie w rzędzie jest dziura, połóż na karcie z tej samej kolumny drugiego rzędu.
+ * Leżały na kupionej karcie pieniądze: są twoje.
+ * Karty, na której w tej turze położyłeś pieniądz, w tej turze nie kupisz.
+
+Wykładanie
+
+ * W kolorze najwyżej trzy karty, po kolei. Pierwsza dowolna, następna o 1 wyższa albo niższa od leżących: do 4 5 pasuje 3 albo 6.
+ * Figury i asy zastępują dowolną liczbę swojego koloru i nie trzeba mówić, którą: do 4 W pasuje 2, 3, 5, 6 albo druga figura.
+ * Wyłożona karta zostaje do końca.
+
+Kolory
+
+ * ♦ DOCHÓD: po wyłożeniu ♦ bierzesz z rynku po 1 pieniądzu za każde swoje ♦ [P], z dowolnych kart. Jest mniej: bierzesz wszystko.
+ * ♥ LUDNOŚĆ: po wyłożeniu ♥ masz dodatkową akcję [P].
+ * ♠ NAPAD: po wyłożeniu ♠ każdy przeciwnik oddaje ci tyle, ile masz ♠, minus tyle, ile sam ma ♣. Sam wybiera: pieniądze albo karty z ręki. Nie ma dość: oddaje, co ma. Masz teraz za dużo kart na ręce: odrzuć nadmiar z tych zabranych.
+ * ♣ MURY: nic nie robią przy wyłożeniu, bronią przed każdym napadem.
+
+ Przykład: masz 5♠ i wykładasz 6♠. Przeciwnik bez ♣ oddaje 2, z jednym ♣ oddaje 1, z dwoma nic.
+
+Koniec
+
+ * Trzy kolory po trzy karty: wygrywasz od razu.
+
+
+Solo z automą
+
+ * Przygotowanie: liczby 5-10 oraz K A (32 karty). Ty 2 pieniądze, automa 3. Zaczynasz i od razu masz dwie akcje. Z reszty kart weź 2, 3, 4, W, D i potasuj: to talia automy.
+ * Poziom: łatwo; normalnie, trudno, bardzo trudno. Automa ma na start 0, 1, 2, 3 karty: odkrywaj talię rynku, aż trafią się takie, które jej pasują. Nic wtedy nie działa.
+ * Tura automy: odkryj kartę z jej talii. Automa kupuje jedną kartę z rynku (płaci jak ty) i od razu ją wykłada.
+   D: najtańsza, która pasuje automie.
+   W: najtańsza, która pasuje tobie.
+   Liczba: najtańsza w kolorze tej karty, która pasuje automie.
+   Nie ma takiej: najtańsza pasująca automie, potem najtańsza pasująca tobie, potem ta, na której automa najwięcej zarobi.
+   Remis: ta, która pasuje automie, potem tobie, potem z większą liczbą pieniędzy, potem z górnego rzędu.
+ * Najważniejsze, przed wszystkim innym: automa bierze kartę, która daje jej wygraną; jeśli nie ma, tę, która dałaby wygraną tobie.
+ * Kupiona karta nie pasuje automie: na odrzucone (pieniądze z niej bierze).
+ * ♦: zbiera od najtańszych kolumn, górny rząd pierwszy. ♥: kupuje drugą kartę, jak przy D (po drugim ♥ już nie). ♠ i ♣ jak u ciebie.
+ * Oddałeś automie kartę z ręki: wykłada ją od razu, jeśli pasuje (♠ i ♦ działają, ♥ nie), inaczej odrzuca [P].
+
+
+Oryginał (bez zmian [P])
+
+ * Na ręce 1 karta i po jednej więcej za każde swoje ♥; ♥ nie daje akcji. ♦: po 2 pieniądze za każde ♦.
+ * 2 os: liczby 5-10 oraz K A (32 karty). 3 os: pieniądze 2, 3, 3. Zaczynający ma od razu dwie akcje.
+
+
+Podpowiedzi
+
+ * Pieniądz położony na karcie to prezent dla następnego. Kładź go na kartach, których przeciwnik nie potrzebuje, albo na takich, które sam weźmiesz w następnej turze.
+ * Karta z pieniędzmi z lewej strony rynku to darmowy zarobek: czasem warto ją wziąć i odrzucić.
+ * Patrz, czego brakuje przeciwnikowi z dwoma pełnymi kolorami: jego karta za darmo w lewej kolumnie to twoja przegrana.
+ * Jedno ♣ zatrzymuje pierwszy napad w całości. Przed napadem wydaj pieniądze i wyłóż karty: z pustego nie ma co oddać.
+ * Nie rezygnuj z góry z żadnego koloru. Zwycięzca prawie zawsze ma coś we wszystkich czterech.
+
+
+Skąd te liczby (sim/packs.mjs; mocny gra drzewem prób bez znajomości talii, prosty bierze najlepszą kartę na oko)
+
+ * Mocny z prostym we dwoje: 92%. Mocny 800 prób przeciw 200: 81% (oryginalne ♥ i ♦: 77%). Ok. 12 tur na gracza, ok. 5 ruchów na akcję, z tego 2 dobre. Układ kart prawie nie przesądza wyniku.
+ * Ręka 2, ♥ daje akcję, ♦ po 1 to propozycja testera. W oryginale ♥ są najsłabsze: zwycięzca zaczyna od nich w 7-8% partii, po zmianie w 15-18%.
+ * 44 karty we dwoje: talia 32 kart kończy się i ostatnia trzecia partii to te same karty; przy 44 tylko 3-4%.
+ * Jedna akcja na początku: 2 os 52:48 zamiast 62:38. 3 os 36:34:30 zamiast 41:30:28 (z pieniędzmi 2, 2, 3). 4 os 21:32:26:19 zamiast 31:28:16:23.
+ * Solo, poziomy po kolei: mocny wygrywa 98, 87, 78, 60%.

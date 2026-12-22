@@ -21,3 +21,27 @@ Wycena 2026-12-18 (sesja = ok. jedna gra Muminków dziś). Poziomy 1 i 2 idą w 
 2. Materiały: zasady gry/wybrane i spec-coop-klimat (ok. 60 tys. słów, bez odrzuconych), _spis.txt, README (główny, Stolika, Czwartego). Robocze (_todo, notatki) zostają po polsku; PDF-y wstrzymane. Układ: gry/en/<ta sama nazwa>.txt, polski jest źródłem, w nagłówku en hash oryginału, test w npm test zgłasza brakujące i nieaktualne. README: README.md po angielsku + README.pl.md, wzajemne linki w pierwszej linii. Najpierw słowniczek (dziadek: dummy / widow, lewa: trick, meldunek: meld). Koszt 6-8 sesji. Ryzyko niskie-średnie: niuanse zasad, utrzymanie dwóch wersji.
 3. Kod: NIE. (Ok. 14 tys. linii Stolika, 20 tys. Czwartego, 8 tys. sim; id gier w adresach, klucze localStorage i format zapisu; pożytek żaden.)
 Kolejność, gdyby kiedyś: Czwarty, mechanizm + zwykłe gry z ich zasadami, README, Muminki. Razem ok. 20 sesji, potem każda zmiana ok. +50%.
+
+ROZBUDOWA KOLEKCJI
+Przejrzyj kandydatów z:
+/_ref/pasj/*
+/info/_links.txt
+https://boardgamegeek.com/geeklist/154272/your-favorite-trick-taking-games-played-with-a-sta
+https://boardgamegeek.com/wiki/page/standard_deck_playing_card_games#
+https://boardgamegeek.com/blog/165/blogpost/87815/40-plus-great-card-games-for-all-occasions
+https://boardgamegeek.com/blog/165/blogpost/124842/the-best-two-player-games-with-a-standard-deck-of
+https://www.cbc.ca/life/culture/the-best-card-games-to-play-with-a-standard-deck-1.5836447
+https://www.thesimplethings.com/blog/cardschool
+
++ na bgg jest doroczny contest 54-Card Game Design Contest
+przykładowe linki niżej, ale to trzeba przeszukać systematycznie, rok po roku; tu tylko wyrywkowo:
+https://boardgamegeek.com/forums/search?searchTerm=54-Card%20Game%20Design%20Contest&forumuid=974620
+https://boardgamegeek.com/thread/3746297/voting-started-2026-54-card-game-design-contest
+https://boardgamegeek.com/thread/2159824/article/32484401#32484401
+
+NOWE GRY: DO ZROBIENIA PO KOLEI (decyzja usera 2026-12-22; każda: zasady w gry/, potem Stolik; opisy, linki i liczby w info/_kandydaci.txt)
+1. ZROBIONE 2026-12-22 (zasady i Stolik). Packs Kingdoms: poprawka testera (ręka 2, ♥ daje akcję, ♦ po 1) i 44 karty na 2 os; solo z automą (32 karty, poziomy: karty automy na start); 3 os do wyrównania.
+2. ZROBIONE 2026-12-22 (zasady i Stolik; dodana krótka gra do jednej twierdzy). Court & Crown: spróbować w grze mimo słabej symulacji (zarzut na papierze może być niesłuszny).
+3. ZROBIONE 2026-12-22 (zasady i Stolik). Olm: liczby zasad user się nie boi; czy to kalkulus, zobaczymy w grze.
+4. ZROBIONE 2026-12-22 (zasady i Stolik). Quarters: podobieństwo do Sąsiadów i Łańcucha to zaleta, dobre gry.
+5. ZROBIONE 2026-12-22 (zasady i Stolik). Crisps!: Haggis usera zainteresował; najpierw przeczytać pełne zasady (karta Crisps).

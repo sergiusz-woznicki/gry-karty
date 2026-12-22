@@ -1,0 +1,64 @@
+// Court & Crown (Dustin Gray, 2025): plansza 6 x 6, zdobyć oba asy rywala; karta z ręki = ruch, wystawienie albo ulepszenie w swoim kolorze, a w walce liczy się jej wartość. Równolegle.
+// node sim/court.mjs [partii] '[{opcje},...]' [gracze]   gracze np. 400,100: próby na ruch; 0 prosty, -1 losowy   env W wątki, OD ziarno
+// opcje: cel: 1 = wystarczy jeden as; lo: najwyższa karta talii startowej (6 z zasad, 7 późniejsza wersja); ban: 'ulepsz' | 'wymien' | 'oba' | 'max2' (gracz 0 nie ulepsza / nie wymienia / ani to, ani to / ulepsza najwyżej 2 razy)
+// Założenia (zasady milczą): kto nie ma już karty w ręce, walczy z wartością 0; karty zagrane w walce idą na odrzucone; obrońca dobiera dopiero po swojej turze.
+// karta: kolor (0, 1: dwa kolory gracza) * 16 + wartość; jednostka: gracz*8 + kolor*4 + ranga (1 J 2 D 3 K); as: gracz*8
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import os from 'node:os';
+export const rng = z => () => { z |= 0; z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const tasuj = (a, r) => { for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0, x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+const SAS = Array.from({ length: 36 }, (_, i) => { const L = [], w = i / 6 | 0, k = i % 6; if (w) L.push(i - 6); if (w < 5) L.push(i + 6); if (k) L.push(i - 1); if (k < 5) L.push(i + 1); return L; });
+const ODL = (a, b) => Math.abs((a / 6 | 0) - (b / 6 | 0)) + Math.abs(a % 6 - b % 6), MAXT = 100;
+export function setup(o, r) { const S = { o, r, pl: new Array(36).fill(-1), asy: [[7, 10], [25, 28]], tura: 0, kto: 0, akcji: 2, nr: 0, win: -1, walka: null, st: null, P: [0, 1].map(() => { const d = []; for (let s = 0; s < 2; s++) for (let v = 2; v <= o.lo; v++) d.push(s * 16 + v); tasuj(d, r); return { h: d.splice(0, 5), d, x: [], rez: [[1, 2, 3], [1, 2, 3]], ul: [o.lo + 1, o.lo + 1], u: 0 }; }) };
+  S.asy.forEach((a, p) => a.forEach(i => S.pl[i] = p * 8)); return S; }
+const klon = S => ({ ...S, st: null, pl: S.pl.slice(), asy: S.asy.map(a => a.slice()), walka: S.walka && { ...S.walka }, P: S.P.map(p => ({ h: p.h.slice(), d: p.d.slice(), x: p.x.slice(), rez: p.rez.map(a => a.slice()), ul: p.ul.slice(), u: p.u })) });
+const ile = (S, k, x = 1) => { if (S.st) S.st[k] = (S.st[k] || 0) + x; };
+// ruch: [typ, karta, skąd, dokąd]; typ 0 wystaw, 1 rusz, 2 ulepsz, 3 wymień (2. karta w polu skąd, -1 brak). Na akcję idzie zawsze najniższa karta koloru, na wymianę dwie najniższe (uproszczenie dla bota).
+export function ruchy(S) { const p = S.kto, P = S.P[p], L = [], b = S.st0 !== undefined && S.st0 === p ? S.o.ban : null, nis = [-1, -1]; for (const c of P.h) { const s = c >> 4; if (nis[s] < 0 || c < nis[s]) nis[s] = c; }
+  for (let s = 0; s < 2; s++) { const c = nis[s]; if (c < 0) continue;
+    if (P.rez[s].length) { const seen = new Set(); for (const a of S.asy[p]) for (const z of SAS[a]) if (S.pl[z] < 0 && !seen.has(z)) { seen.add(z); L.push([0, c, 0, z]); } }
+    for (let i = 0; i < 36; i++) { const u = S.pl[i]; if (u < 0 || (u & 7) === 0 || u >> 3 !== p || (u >> 2 & 1) !== s) continue; for (const z of SAS[i]) if (S.pl[z] < 0 || S.pl[z] >> 3 !== p) L.push([1, c, i, z]); }
+    if (P.ul[s] <= 10 && b !== 'ulepsz' && b !== 'oba' && !(b === 'max2' && P.u >= 2)) L.push([2, c, 0, 0]); }
+  if (b !== 'wymien' && b !== 'oba' || !L.length) { const h = P.h.slice().sort((x, y) => (x & 15) - (y & 15)).slice(0, 2); if (h.length) L.push([3, h[0], h.length > 1 ? h[1] : -1, 0]); }
+  return L; }
+const wyrzuc = (P, c) => { P.h.splice(P.h.indexOf(c), 1); P.x.push(c); };
+function dalej(S) { S.kto = S.tura; if (S.win >= 0 || S.akcji > 0) return; const P = S.P[S.tura]; while (P.h.length < 5) { if (!P.d.length) { if (!P.x.length) break; P.d = tasuj(P.x, S.r); P.x = []; } P.h.push(P.d.pop()); } S.tura = S.kto = 1 - S.tura; S.akcji = 2; if (++S.nr >= MAXT * 2) S.win = 2; }
+export function graj(S, a) { const p = S.kto, P = S.P[p], [t, c, x, z] = a; wyrzuc(P, c); S.akcji--; ile(S, ['wystaw', 'rusz', 'ulepsz', 'wymiana'][t]);
+  if (t === 0) S.pl[z] = p * 8 + (c >> 4) * 4 + P.rez[c >> 4].shift(); else if (t === 2) { P.x.push((c >> 4) * 16 + P.ul[c >> 4]++); P.u++; } else if (t === 3) { if (x >= 0) wyrzuc(P, x); }
+  else if (S.pl[z] >= 0) { S.walka = { x, z }; return; } else { S.pl[z] = S.pl[x]; S.pl[x] = -1; } dalej(S); }
+// walka: karty wybrane naraz
+export function rozstrzyg(S, ca, co) { const { x, z } = S.walka, p = S.tura, A = S.P[p], O = S.P[1 - p], u = S.pl[x], w = S.pl[z], as = (w & 7) === 0; S.walka = null; const va = ca < 0 ? 0 : ca & 15, vo = co < 0 ? 0 : co & 15; if (ca >= 0) wyrzuc(A, ca); if (co >= 0) wyrzuc(O, co);
+  const ra = u & 3, ro = as ? 4 : w & 3, k = va !== vo ? va - vo : ra - ro; ile(S, as ? 'atakAsa' : 'atak'); if (va === vo) ile(S, 'remisKart');
+  const wroc = (P, u) => { P.rez[u >> 2 & 1].push(u & 3); P.rez[u >> 2 & 1].sort(); };
+  if (k > 0) { ile(S, as ? 'asZdobyty' : 'atakUdany'); if (as) { const L = S.asy[1 - p]; L.splice(L.indexOf(z), 1); if (!L.length || S.o.cel === 1) S.win = p; } else wroc(O, w); S.pl[z] = u; S.pl[x] = -1; } else if (k < 0) { S.pl[x] = -1; wroc(A, u); }
+  dalej(S); }
+const mocKart = P => { let s = 0, n = 0; for (const L of [P.h, P.d, P.x]) for (const c of L) { s += c & 15; n++; } return s / n; };
+function ocena(S) { const w = p => { const P = S.P[p]; let v = S.asy[p].length * 5 + mocKart(P) * .8, best = 9; for (let i = 0; i < 36; i++) { const u = S.pl[i]; if (u < 0 || u >> 3 !== p || (u & 7) === 0) continue; let d = 9; for (const a of S.asy[1 - p]) d = Math.min(d, ODL(i, a)); v += .5 + (u & 3) * .15 + (6 - d) * .15; if (d < best) best = d; } return v + (8 - best) * .3 + P.h.reduce((a, c) => a + (c & 15), 0) * .06; }; return 1 / (1 + Math.exp((w(1) - w(0)) * .55)); }
+function waga(S, a) { const p = S.kto, P = S.P[p], [t, , x, z] = a; if (t === 0) { let d = 9, g = 9; for (const e of S.asy[1 - p]) d = Math.min(d, ODL(z, e)); for (let i = 0; i < 36; i++) if (S.pl[i] >= 0 && S.pl[i] >> 3 !== p && (S.pl[i] & 7) !== 0) g = Math.min(g, ODL(i, z)); let na = 0; for (let i = 0; i < 36; i++) if (S.pl[i] >= 0 && S.pl[i] >> 3 === p && (S.pl[i] & 7) !== 0) na++; return (na < 2 ? 5 : 1.5) + (g <= 1 ? 2 : 0) - d * .2 + 1; }
+  if (t === 2) return S.nr < 16 ? 3 : 1.5; if (t === 3) return .6; const hi = Math.max(0, ...P.h.map(c => c & 15)), w = S.pl[z]; if (w >= 0) return (w & 7) === 0 ? (hi >= 6 ? 9 : 4) : hi >= 5 ? 5 : 2;
+  let d0 = 9, d1 = 9; for (const e of S.asy[1 - p]) { d0 = Math.min(d0, ODL(x, e)); d1 = Math.min(d1, ODL(z, e)); } return d1 < d0 ? 4 : .4; }
+const wagaK = (S, c) => { const v = c & 15; return S.walka && (S.pl[S.walka.z] & 7) === 0 ? v * v : v * 3; };
+const los = (S, L, f) => { let su = 0; const W = L.map(x => { const v = f(x); su += v; return v; }); let x = S.r() * su; for (let i = 0; i < L.length; i++) if ((x -= W[i]) <= 0) return L[i]; return L[L.length - 1]; };
+const karty = (S, p) => S.P[p].h.length ? S.P[p].h : [-1];
+function proba(S) { let k = 0; while (S.win < 0 && k++ < 24) { if (S.walka) rozstrzyg(S, los(S, karty(S, S.tura), c => wagaK(S, c) + .1), los(S, karty(S, 1 - S.tura), c => wagaK(S, c) + .1)); else graj(S, los(S, ruchy(S), a => waga(S, a) ** 2)); } return S.win === 0 ? 1 : S.win === 1 ? 0 : S.win === 2 ? .5 : ocena(S); }
+const klucz = a => a[0] + a[1] * 4 + (a[2] + 1) * 256 + a[3] * 16384;
+// drzewo prób; ja = kto pyta (jego ręka znana, rywala losowana z jego talii); w walce obie strony wybierają niezależnie
+export function mysl(S, ja, N, info) { const kor = { n: 0, d: new Map() }, r = S.r, walka = !!S.walka;
+  for (let k = 0; k < N; k++) { const Q = klon(S), O = Q.P[1 - ja], n = O.h.length; const u = tasuj(O.h.concat(O.d), r); O.h = u.splice(0, n); O.d = u; tasuj(Q.P[ja].d, r); let w = kor; const sc = [];
+    const wyb = (M, L, kf, wf, p) => { let b = null, bv = -1, a = null; for (const x of L) { const e = M.get(kf(x)); const v = e ? 0 : wf(x) * (.5 + r()); if (!e && v > bv) { bv = v; a = x; } } if (a !== null) { b = { n: 0, v: 0, av: 0, p, a }; M.set(kf(a), b); sc.push(b); return [a, true]; } bv = -1; for (const x of L) { const e = M.get(kf(x)); e.av++; const u = e.v / e.n + .5 * Math.sqrt(Math.log(e.av + 1) / e.n); if (u > bv) { bv = u; b = e; a = x; } } sc.push(b); return [a, false]; };
+    for (let g = 0; Q.win < 0 && g < 12; g++) { let nowy, kk; if (Q.walka) { w.a ||= new Map(); w.o ||= new Map(); const t = Q.tura, [a, n1] = wyb(w.a, karty(Q, t), x => x, c => wagaK(Q, c) + .1, t), [o, n2] = wyb(w.o, karty(Q, 1 - t), x => x, c => wagaK(Q, c) + .1, 1 - t); rozstrzyg(Q, a, o); nowy = n1 || n2; kk = -1 - (a + 1) * 64 - o - 1; } else { const p = Q.kto, [a, n1] = wyb(w.d, ruchy(Q), klucz, x => waga(Q, x), p); graj(Q, a); nowy = n1; kk = klucz(a); }
+      w.nx ||= new Map(); let y = w.nx.get(kk); if (!y) { y = { n: 0, d: new Map() }; w.nx.set(kk, y); } w = y; if (nowy) break; }
+    const v = Q.win < 0 ? proba(Q) : Q.win === 0 ? 1 : Q.win === 1 ? 0 : .5; for (const x of sc) { x.n++; x.v += x.p ? 1 - v : v; } }
+  if (walka) { const M = [...(ja === S.tura ? kor.a : kor.o).values()], mx = Math.max(...M.map(x => x.n)); return los(S, M.filter(x => x.n > mx * .3), x => x.n).a; }
+  let b = null; for (const x of kor.d.values()) if (!b || x.n > b.n) b = x; if (info) { const v = b.v / b.n; info.v = v; info.dobre = [...kor.d.values()].filter(x => x.n >= b.n * .25 && x.v / x.n >= v - .05).length; } return b.a; }
+export function partia(o, sily, z) { const S = setup(o, rng(z)); S.r = rng(z * 31 + 7); S.st = {}; if (o.ban) S.st0 = z % 2; const inf = { dec: 0, op: 0, dob: 0, dn: 0, zm: 0 }; let lid = -1; const pierw = [[], []];
+  while (S.win < 0) { if (S.walka) { const t = S.tura, w = p => { const L = karty(S, p), s = sily[p]; return L.length === 1 ? L[0] : s < 0 ? L[S.r() * L.length | 0] : s === 0 ? los(S, L, c => wagaK(S, c) ** 2 + .1) : mysl(S, p, s); }; const a = w(t), b = w(1 - t); rozstrzyg(S, a, b); continue; }
+    const p = S.kto, s = sily[p], L = ruchy(S); let a, i = {}; if (L.length === 1) a = L[0]; else if (s < 0) a = L[S.r() * L.length | 0]; else if (s === 0) { let bw = -1; for (const x of L) { const v = waga(S, x) + S.r() * .5; if (v > bw) { bw = v; a = x; } } } else a = mysl(S, p, s, i);
+    inf.dec++; inf.op += L.length; if (i.dobre) { inf.dob += i.dobre; inf.dn++; const l = i.v > .6 ? p : i.v < .4 ? 1 - p : lid; if (lid >= 0 && l !== lid) inf.zm++; lid = l; } graj(S, a); }
+  return { win: S.win, tur: S.nr / 2, st: S.st, ul: S.P.map(P => P.u), moc: S.P.map(mocKart), kol: S.P.map(P => P.ul.map(x => x - o.lo - 1)), ...inf }; }
+if (!isMainThread && workerData?.court) { const { o, sily, od, n } = workerData, W = []; for (let i = 0; i < n; i++) { const z = od + i, g = z % 2, x = partia(o, g ? [sily[1], sily[0]] : sily, z); x.g = g; W.push(x); } parentPort.postMessage(W); }
+else if (isMainThread && process.argv[1]?.endsWith('court.mjs')) { const N = +(process.argv[2] || 100), WAR = JSON.parse(process.argv[3] || '[{}]'), sily = (process.argv[4] || '200,0').split(',').map(Number), W = +process.env.W || Math.min(os.cpus().length, 7);
+  for (const w of WAR) { const t0 = Date.now(), o = { lo: 6, ...w }, R = (await Promise.all(Array.from({ length: W }, (_, i) => new Promise((ok, zle) => { const x = new Worker(new URL(import.meta.url), { workerData: { court: 1, o, sily, od: i * 100000 + (+(process.env.OD || 0)), n: Math.ceil(N / W) } }); x.on('message', ok); x.on('error', zle); })))).flat();
+    const n = R.length, pr = k => (100 * k / n).toFixed(0) + '%', sr = f => R.reduce((a, x) => a + f(x), 0) / n; console.log(`\n== ${JSON.stringify(w)} gracze ${sily} partii ${n} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+    console.log(`gracz 0 wygrywa ${pr(R.filter(x => x.win === x.g).length)} (błąd ±${(50 / Math.sqrt(n)).toFixed(0)}), remis ${pr(R.filter(x => x.win === 2).length)}; zaczynający ${pr(R.filter(x => x.win === 0).length)}; tur na gracza ${sr(x => x.tur).toFixed(1)}; ruchów na akcję ${(sr(x => x.op) / sr(x => x.dec)).toFixed(1)}, dobrych ${(sr(x => x.dob) / Math.max(1e-9, sr(x => x.dn))).toFixed(1)}; zmian prowadzenia ${sr(x => x.zm).toFixed(1)}`);
+    const K = [...new Set(R.flatMap(x => Object.keys(x.st)))].sort(); console.log('na partię: ' + K.map(k => `${k} ${sr(x => x.st[k] || 0).toFixed(1)}`).join(', '));
+    const Z = R.filter(x => x.win < 2); console.log(`ulepszeń: zwycięzca ${(Z.reduce((a, x) => a + x.ul[x.win], 0) / Z.length).toFixed(1)}, przegrany ${(Z.reduce((a, x) => a + x.ul[1 - x.win], 0) / Z.length).toFixed(1)}; zwycięzca ulepszył 0-1: ${pr(Z.filter(x => x.ul[x.win] < 2).length)}, 2-4: ${pr(Z.filter(x => x.ul[x.win] > 1 && x.ul[x.win] < 5).length)}, 5+: ${pr(Z.filter(x => x.ul[x.win] > 4).length)}; więcej ulepszeń miał zwycięzca ${pr(Z.filter(x => x.ul[x.win] > x.ul[1 - x.win]).length)}, tyle samo ${pr(Z.filter(x => x.ul[0] === x.ul[1]).length)}`); } }

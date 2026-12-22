@@ -1,0 +1,62 @@
+COURT & CROWN
+2 os, talia 52, ok. 20 min (krótka) albo 40-60 min (oryginał). Bitwa na planszy i budowa talii. Autor: Dustin Gray (2025). [P] = dopisane przeze mnie, sprawdzone symulatorem.
+
+W skrócie: wystawiasz figury i idziesz nimi na twierdze (asy) przeciwnika. Każda akcja kosztuje kartę z ręki, a w walce liczy się najwyższa karta, jaka ci na ręce została. Po drodze dokładasz do talii coraz wyższe karty.
+
+
+Przygotowanie
+
+ * Jeden bierze czarne (♠ ♣), drugi czerwone (♥ ♦).
+ * Plansza 6 x 6 pól, bez rysowania. Asy to twierdze: każdy kładzie swoje w drugim rzędzie od siebie, w drugiej i piątej kolumnie. Odstępy odmierz innymi kartami.
+ * Każdy ze swoich kart układa:
+   Talia: liczby 2-6 w obu kolorach, potasowane. Dobierz 5 na rękę.
+   Do ulepszania: liczby 7-10, odkryte obok.
+   Rezerwa: W D K w obu kolorach, odkryte obok.
+
+
+Cel
+
+ * Krótka [P]: zdobądź jedną twierdzę przeciwnika.
+ * Oryginał: zdobądź obie.
+
+
+Tura
+
+ * Dwie akcje, wolno dwa razy tę samą, także tą samą figurą. Potem dobierz do 5 kart. Talia pusta: przetasuj odrzucone.
+ * Każda akcja zaczyna się od odrzucenia karty z ręki. Liczy się jej kolor, wartość nie ma znaczenia.
+   WYSTAW: najniższa figura tego koloru z rezerwy (W, potem D, potem K) wchodzi na puste pole obok którejkolwiek twojej twierdzy.
+   RUSZ: figura tego koloru idzie na sąsiednie pole, na którym nie ma twojej karty. Stoi tam karta przeciwnika: walka.
+   ULEPSZ: najniższa z kart do ulepszania w tym kolorze trafia na twoje odrzucone.
+   WYMIEŃ: kolor dowolny; możesz odrzucić jeszcze jedną kartę. Zysk masz przy dobieraniu.
+ * Sąsiednie znaczy bokiem, nigdy po skosie. Asy się nie ruszają.
+
+
+Walka
+
+ * Obaj wybierają z ręki zakrytą kartę i razem odkrywają. Kolor bez znaczenia, wyższa wygrywa.
+ * Równe karty: wygrywa wyższa figura, W < D < K < A. Figury też równe: atakujący zostaje na swoim polu.
+ * Wygrany zajmuje pole. Pokonana figura wraca do rezerwy właściciela. Zdobyta twierdza wypada z gry.
+ * Obie karty z walki idą na odrzucone [P]. Obrońca dobiera dopiero po swojej turze. Kto nie ma karty, walczy z wartością 0 [P].
+
+ Przykład: D♣ wchodzi na W♥, obaj odkrywają szóstki. Wygrywa dama, W♥ wraca do rezerwy czerwonych.
+
+
+Warianty
+
+ * Talia na start 2-7, do ulepszania 8-10 (późniejsza próba autora). Przebieg prawie ten sam.
+
+
+Podpowiedzi
+
+ * Na akcje wydawaj niskie karty, wysokie trzymaj do walki. Atak drugą akcją to już tylko trzy karty na ręce do wyboru.
+ * Każdy atak kosztuje obrońcę kartę, której nie uzupełni przed swoją turą. Po pierwszym ataku drugi jest łatwiejszy.
+ * Twierdza wygrywa przy równych kartach: atakuj ją, gdy masz kartę wyższą niż wszystko, co przeciwnik może mieć.
+ * Ulepszona karta przychodzi dopiero po przetasowaniu, więc ulepszaj wcześnie. Kto nie ulepsza wcale, przegrywa prawie zawsze.
+ * Figura stojąca obok twierdzy nie pozwala przeciwnikowi wystawić się na tym polu.
+
+
+Skąd te liczby (sim/court.mjs, po 60-100 partii, błąd ok. ±5; gracze liczą próby bez znajomości cudzej ręki)
+
+ * Krótka: ok. 8-10 tur na gracza, remisów nie było, zaczynający 48-54%. 400 prób na ruch przeciw 100: 93%. Ok. 17 ruchów na akcję, z tego 3 dobre.
+ * Oryginał do dwóch twierdz: ok. 35 tur na gracza i 3-8% partii bez końca po 100 turach.
+ * Ulepszanie, krótka: zwycięzca robi 2-4 ulepszenia w 53-68% partii, 5 i więcej w 28-41%. Kto nie ulepsza wcale, wygrywa 2%, kto najwyżej dwa razy, 20%. W oryginale odpowiednio 0 i 1%, a zwycięzca robi zwykle 5 i więcej.

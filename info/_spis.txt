@@ -154,6 +154,7 @@ K. WSPINACZKOWE (pozbądź się kart kombinacjami)
 
  * Big Two [wsp-big-two]: 2-4 os, 52k, szybka, K. WSP POK. Okazje: NK. Miary: 2·2·3 +2. Z podawaniem 3 kart (od 2026-12-20).
  * Haggis [wsp-haggis]: 2-3 os, 52k, średnia, K. WSP. Okazje: KD. Miary: 2·3·4 +3.
+ * Crisps! [wsp-crisps]: 2 os, 40k, szybka, K. WSP DOB. Okazje: 8ND. Miary: 3·1·3 +2. Autor: Shreesh Bhat (2025); równe też bije, po pasie obaj dobierają.
  * Tichu [wsp-tichu]: 3-4 os, 56k, długa, K. WSP POK MOC. Okazje: NK. Miary: 3·4·4 +1.
  * Skitgubbe [mix-skitgubbe]: 2-4 os, 52k, szybka, K. LEW WSP. Okazje: 8NK. Miary: 3·2·3 +1.
 
@@ -176,8 +177,10 @@ M. ZDOBYWANIE KART (ze stołu, z licytacji, z draftu)
  * Scopa [mix-kasyno-scopa]: 2-3 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 1·2·4 +5. Cała talia od razu (od 2026-12-21; klasycznie po 3 w opcji).
  * Scopone [mix-kasyno-scopa]: 4 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·2·4 +4.
  * Kamienice [inne-kamienice]: 2-5 os, 52k, średnia, K. AUK CIE. Okazje: 8NKD. Miary: 2·2·4 +4. Nowa (w stronę For Sale).
+ * Packs Kingdoms [inne-packs-kingdoms]: 1-4 os, 52k, średnia, K S. RYN TAB MOC. Okazje: NKDS. Miary: 2·3·4 +3. Autor: Ben Hazard (2024), w stronę Pax Pamir; z poprawką testera i jedną akcją na start [P].
  * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4.
  * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 2·3·4 +3.
+ * Quarters [inne-quarters]: 2, 4 os, 52k, średnia, K. DRA SIL TAB CIE. Okazje: NKD. Miary: 2·3·4 +3. Autor: Ákos Plesznivy, w stronę 7 Wonders. Na Stoliku we dwoje.
 
 
 ==============================================
@@ -212,6 +215,8 @@ P. KLIMATYCZNE (klimat jest trzonem gry)
  * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 1·4·3 +1.
  * Zaciąg [inne-zaciag]: 1-3 os, 2×52k, średnia, K S* C*. TAL RYN TAB SIL. Okazje: ŻND. Miary: 2·2·4 +4. Od 2026-12-15 z zapleczem, rynek losowy (5-10 kart).
  * Pogranicze [inne-pogranicze]: 2 os, 2×52k, średnia, K. TAL RYN MAP MOC. Okazje: ND. Miary: 2·3·4 +3.
+ * Court & Crown [inne-court-crown]: 2 os, 52k, średnia, K. BIT MAP TAL CIE. Okazje: ND. Miary: 2·3·4 +3. Autor: Dustin Gray (2025); krótka do jednej twierdzy [P], oryginał do dwóch.
+ * Olm [inne-olm]: 2 os, 54k, średnia, K. BIT RYN TAB MOC. Okazje: ND. Miary: 2·4·4 +2. Autor: Ákos Plesznivy; pojedynek na sześć trafień, atak układem, kartę oddajesz rywalowi.
  * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·2·3 +2.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0.
  * Gridcannon [solo-gridcannon]: 1 os, 54k, szybka, S. SIA. Okazje: S. Miary: 4·3·2 -3.

@@ -5,7 +5,7 @@ import { LISTA } from './lista.mjs'; import { los } from '../wspolne/los.js'; im
 const ZAKRYTE = /^zakryty /, STAN = /^powtórzone|^środek opisuje/; // karty odkładane w ciemno; zapowiedzi i stan na stole
 const WOLNO = {
   dwoje: [ZAKRYTE], slim: [ZAKRYTE], ninety: [ZAKRYTE], trzy58: [ZAKRYTE], skat: [ZAKRYTE], piecset: [ZAKRYTE], zamki: [ZAKRYTE],
-  openwhist: [STAN], cross: [STAN], crew: [STAN], poker: [STAN], tichu: [STAN], kanasta: [STAN, /^bez wpisu wyklad/], gin: [STAN], melodia: [STAN], maszyna: [STAN], sen: [STAN], wyrocznia: [STAN], przepowiednie: [STAN],
+  openwhist: [STAN], cross: [STAN], crew: [STAN], poker: [STAN], tichu: [STAN], crisps: [STAN], kanasta: [STAN, /^bez wpisu wyklad/], gin: [STAN], melodia: [STAN], maszyna: [STAN], sen: [STAN], wyrocznia: [STAN], przepowiednie: [STAN],
   emissary: [STAN], zielnik: [STAN], buka: [STAN], perly: [STAN], // wynik poprzedniej lewy stoi tylko w środku, dziennik go nie powtarza
   duel52: [/^bez wpisu/], machiavelli: [/^bez wpisu/], machlewy: [/^bez wpisu/], mahjongk: [/^bez wpisu porwanie/], // „koniec” po opisanych ruchach; bot nie zdradza, że mógł porwać
 };
