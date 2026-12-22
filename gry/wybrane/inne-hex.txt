@@ -1,0 +1,99 @@
+HEX
+2 os, talia 54 (z jokerami), ok. 30 min. Pojedynek drużyn. Autor: Ákos Plesznivy (deck.unlessgames.com/hex). [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: trzy twoje postacie stoją naprzeciw trzech przeciwnika. Cztery klasy, każda walczy inaczej. Karta z ręki jest życiem, ciosem, czarem albo odłożoną akcją. Kto pierwszy pokona trzy postacie, wygrywa.
+
+
+Przygotowanie
+
+ * Jeden gra czerwonymi (♥ ♦), drugi czarnymi (♣ ♠). Każdy bierze swoje figury i jokera: to jego siedem postaci.
+ * Swoje A-10 (20 kart) każdy tasuje osobno i dobiera 6.
+ * Wystawianie: czerwony jedną postać, czarny dwie, czerwony dwie, czarny jedną. Wybierz figurę, połóż na niej kartę życia z ręki, postaw na jednym z trzech miejsc, dobierz kartę.
+ * Zaczyna czerwony. W pierwszej turze ma tylko akcję dużą. [Z]
+
+
+Tura
+
+ * Jedna akcja DUŻA i jedna MAŁA, w dowolnej kolejności. Zamiast dużej możesz zrobić drugą małą.
+ * Na koniec dobierz do 6 kart. Karty odłożone na później liczą się do sześciu.
+ * Pusta talia: potasuj spalone. [P: autor tylko je odwraca]
+
+
+Trafienie
+
+ * Karta ciosu musi być co najmniej tak wysoka, jak obie karty życia: twojej postaci i celu.
+ * Ma inny kolor niż twoja postać: musi być wyższa od obu.
+ * As w ataku bije wszystko (11). Jako karta życia jest najsłabszy (1).
+ * Postać bez karty życia trafi każda karta, ale twoja własna karta życia nadal się liczy.
+ * Każda postać zadaje najwyżej jeden cios na turę.
+
+ Przykład: twój K♠ ma życie 6♠, cel ma 8♥. Trafi 8♠, 9♠, 10♠, a z trefli 9♣ i 10♣. Oba asy też.
+
+
+Życie
+
+ * Nowa postać ma 3 życia, karta życia leży pionowo.
+ * Pierwsze trafienie: obróć kartę w bok (2). Drugie: spal ją (1). Trzecie: postać ginie, figurę bierze przeciwnik.
+ * Po śmierci swojej postaci zaczynasz turę od wystawienia nowej na puste miejsce. To akcja mała.
+ * Z martwą postacią spalone są wszystkie jej karty.
+
+
+W: łucznik (dowolny cel)
+
+ * DUŻA, strzał: spal kartę z ręki, trafiasz wybraną postać.
+ * MAŁA, strzała na później: połóż kartę odkrytą przy łuczniku.
+ * MAŁA, wypuść przygotowaną strzałę.
+ * Do strzału z ręki możesz dodać przygotowaną strzałę: wartości się sumują, as to 11. [P] Obie muszą być w kolorze łucznika, inaczej suma ma być wyższa, a nie równa.
+
+
+D: wiedźma (tylko karty jej koloru)
+
+ * MAŁA, przygotuj czar: połóż kartę zakrytą przy wiedźmie, najwyżej jedną.
+ * MAŁA, rzuć go:
+   CIOS w postać naprzeciwko. Jej własna karta życia nie przeszkadza.
+   LECZENIE dowolnej swojej postaci: czar staje się jej nową kartą życia, znowu 3 życia. Raz na wiedźmę (obróć figurę).
+   UROK na dowolną postać przeciwnika: nic nie może robić, ale można ją trafić i leczyć. Jedna wiedźma trzyma jeden urok, następny kasuje poprzedni. Na postaci najwyżej jeden.
+ * Zdjęcie uroku: MAŁA i karta równa albo niższa. Dziesiątkę zdejmie każda karta, asa tylko as albo dziesiątka. Najwcześniej w drugiej swojej turze po rzuceniu. Urok znika też ze śmiercią wiedźmy.
+
+
+K: wojownik (tylko naprzeciwko)
+
+ * DUŻA, wyjmij broń: połóż kartę odkrytą przy wojowniku.
+ * MAŁA, cios bronią. Broń zostaje na następne tury.
+ * Broń pęka, gdy postać naprzeciwko zginie, wszystko jedno, od czego.
+
+
+★: złodziej (tylko dwie postacie, które NIE stoją naprzeciwko)
+
+ * DUŻA, cios kartą z ręki. Kolor nie gra roli.
+ * MAŁA, kradzież: spal kartę, żeby spalić przygotowaną strzałę, broń albo czar. Twoja musi być co najmniej równa. Przygotowany as liczy się tu jako 1. [P]
+   Zakryty czar okazał się wyższy: kradzież się nie udaje, ale już go znasz.
+
+
+Małe akcje każdego
+
+ * Wymień kartę: spal jedną z ręki, od razu dobierz.
+ * Zdejmij urok.
+ * Odłóż akcję: połóż kartę z ręki zakrytą obok. W późniejszej turze weź ją na rękę i masz dodatkową małą akcję. Trzy naraz dają dodatkową dużą.
+
+Swoją przygotowaną kartę możesz w swojej turze spalić za darmo, na przykład żeby położyć lepszą.
+
+
+Dłuższa gra: do 4 albo 5 pokonanych.
+
+
+Podpowiedzi
+
+ * Wysoka karta życia chroni, ale sama postać trafia wtedy tylko wysokimi. Wiedźmie to nie przeszkadza.
+ * Postać na ostatnim życiu dobijesz najsłabszą kartą, jeśli atakujący sam ma niskie życie.
+ * Wojownik zwraca się dopiero po drugim ciosie. Złodziej z boku może mu broń zabrać.
+ * Odłożona akcja przydaje się w turze, w której możesz dobić.
+
+
+Skąd te liczby (sim/stolik.mjs hex, sim/hex.mjs, bot Stolika)
+
+ * Partia do trzech: ok. 10 tur na gracza. 200 prób na ruch przeciw 50: 88%, przeciw prostemu graczowi 98% (po 40 partii, błąd ±8).
+ * Zaczynający przy pełnej pierwszej turze wygrywa 69% (280 partii), z samą małą akcją 41%, z samą dużą 54% (po ok. 165). Stąd zmiana.
+ * Żadna klasa nie jest obowiązkowa: skład z jednym łucznikiem, wiedźmą, wojownikiem albo złodziejem na starcie wygrywa 48-53% (280 partii). Karta życia też nie rozstrzyga: 46-55%.
+ * Kto pierwszy straci postać, wygrywa jeszcze w ok. 35% partii.
+ * Na partię: 9 strzałów z ręki, 6-7 ciosów złodzieja, 2 bronią, 2 leczenia, 1-2 uroki, 1 kradzież, 6-7 odłożonych akcji.

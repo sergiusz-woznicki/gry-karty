@@ -14,9 +14,9 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 20, czeka 9, do decyzji 7, nieznane 70, odradzam 41, odrzucone 2.
+ Dziś: zrobione 21, czeka 8, do decyzji 7, nieznane 70, odradzam 41, odrzucone 2.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi i Black Snake; kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
- Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zbiór dla wszystkich dziesięciu [CZEKA] jest pełny (2026-12-23), można robić gry.
+ Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zbiór dla wszystkich [CZEKA] jest pełny (2026-12-23), można robić gry.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
 
  Droga gry: NIEZNANE -> przeczytać zasady -> DO DECYZJI albo ODRADZAM -> symulacja -> zasady w gry/, Stolik, _spis -> ZROBIONE.
@@ -119,11 +119,11 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + oryginalne, liczy się plan. - ok. 11% partii przegranych przed pierwszym marszem; liczenie kart robi Stolik.
 [ZROBIONE] River Rats: solo i koop 1-4 (na Stoliku do 2), konkurs 2024, 8. solo i 10. wieloosobowa. Plik tt-river-rats. Wygrane solo 38%, we dwoje 34%.
    + koop z niepełną wiedzą, moce postaci. - przydaje się karta pomocy (moce i zdolności).
+[ZROBIONE] Hex: 2 os (Plesznivy, autor Olm). Plik inne-hex.
+   + najbliżej War Chest; karta to życie, cios, czar albo odłożona akcja; klasy wyrównane, myślenie dużo daje (88%). - sporo wyjątków, przydaje się karta pomocy.
+   Zmiana względem oryginału: pierwsza tura tylko z dużą akcją (bez tego zaczynający 69%, z nią 54%).
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
-[CZEKA] Hex (Plesznivy, autor Olm): 2 os, 54k, 30 min. Zasady w całości: _ref/zasady/hex.txt (deck.unlessgames.com/hex)
-   Trzy postacie naprzeciw trzech, cztery klasy (W łucznik, D wiedźma, K wojownik, joker złodziej). Tura: akcja duża i mała. Kto pokona trzech, wygrywa.
-   + najbliżej War Chest z tej grupy; karta z ręki to życie, atak albo zaklęcie. - dużo wyjątków; moce i liczba zasad userowi nie przeszkadzają.
 [CZEKA] Paparazzi (Femtitvå; z Samurai Knizii): 2-4 os, 52k, zasady _ref/zasady/femtitva/strony/p17.png
    Dwanaście figur w siatce 3x4, każdy ma A-10 swojego koloru i trzy karty na ręce. Kładziesz kartę obok jednej albo dwóch figur; figurę bierze wyższa suma wokół niej. K 5, D 4, W 3, premia za figury jednego koloru.
    + spór o te same rzeczy, jak w Patronach i Froncie; karta między dwiema figurami działa na obie; 10 zagrań na osobę. - małe sumy wokół 12 figur, układ na stole duży.
@@ -297,7 +297,7 @@ NIE RUSZONE
 ADRESY ZASAD GIER ZROBIONYCH (pozostałe w plikach zasad)
  * Packs Kingdoms: docs.google.com/presentation/d/1S0AjfJPcq_dJfJz0qeISDzcb3UOgDSgqnk_7NQwJLFY ; thread/3367319
  * Court & Crown: docs.google.com/document/d/19BrxfnzU8p5EcFX9C-llE3LPIq1-PEHyoAkAHC7Py-o ; thread/3576802
- * Olm, Quarters: deck.unlessgames.com/olm , /quarters ; Quarters thread/3415510
+ * Olm, Quarters, Hex: deck.unlessgames.com/olm , /quarters , /hex ; Quarters thread/3415510
  * Seven Waters: thread/2730519 (instrukcja w folderze autora, link w wątku)
  * Cardello: docs.google.com/document/d/1ww-AEXKouZ-IkQTLxyVjD4kVc2hJspgukwO1k31Y8hw
  * Swamp: docs.google.com/document/d/1b_qAVxnY8amahzmgwYy4db-67nL7yt8G_GtZALYzYto
