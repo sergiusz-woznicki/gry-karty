@@ -1,0 +1,43 @@
+JACKS' DREAM
+Solo, 36 kart: od asa do ósemki i cztery walety, 10-15 min. Otwarty pasjans. Autor: Ákos Plesznivy (deck.unlessgames.com/jacks-dream).
+
+W skrócie: wszystko leży odkryte. Zbierasz po cztery karty tej samej wartości, każda czwórka staje się poduszką. Na koniec każdy walet ma leżeć na poduszce i pod poduszką.
+
+
+Przygotowanie
+
+ * Odłóż 9, 10, damy i króle. Walety weź na rękę.
+ * Potasuj 32 karty od asa do ósemki, rozłóż odkryte w 5 kolumn po 6. Dwie ostatnie połóż na pierwszą i piątą kolumnę.
+
+
+Przekładanie (zawsze wierzch kolumny)
+
+ * Karta: na kartę tej samej wartości, na waleta albo na pustą kolumnę. Kolor się nie liczy.
+ * Karty tej samej wartości leżące na sobie to stos. Przenosisz go w całości, tak jak kartę.
+ * PODUSZKA: gdy w stosie są cztery karty, jedną zostaw zakrytą, trzy odłóż. Poduszkę kładziesz tylko na waleta albo na pustą kolumnę. Na poduszce może leżeć tylko walet.
+ * WALET z ręki: w dowolnej chwili na kolumnę, w której nie ma waleta (także pustą), albo na poduszkę. Na rękę nie wraca. Na stole przenosisz go według tej samej zasady.
+ * Na waleta można położyć wszystko oprócz drugiego waleta.
+
+ Przykład: 2♠ może przejść na stos 2♣ 2♥ albo stos na 2♠. Na 3♠ żadne z nich.
+
+
+Wygrana
+
+ * Cztery kolumny, w każdej od spodu: poduszka, walet, poduszka. Piąta pusta.
+
+Trudniej: w kolumnie najwyżej jeden walet, nawet gdy dzieli je poduszka.
+
+
+Podpowiedzi
+
+ * Walet to schowek: przykrywa jedną wartość, a kładziesz na nim dowolną inną. Są tylko cztery i każdy blokuje to, co pod nim.
+ * Zacznij od wartości, której karty leżą najpłycej.
+ * Pusta kolumna jest cenniejsza niż walet. Pierwszą poduszkę połóż na jej dnie, potem waleta.
+
+
+Skąd te liczby (sim/jacks.mjs, 200 rozdań)
+
+ * Każde z 200 rozdań dało się ułożyć, także w trudniejszej grze. Los prawie nie przeszkadza: przegrana to błąd planu.
+ * Bez planu nie wygrywa się wcale: gracz na oślep i gracz biorący za każdym razem najładniejszy ruch mieli 0 na 200.
+ * Do wyboru jest średnio 6 ruchów. Droga znaleziona przez komputer ma ok. 75 ruchów (nie najkrótsza).
+ * Na Stoliku 120 ruchów bez nowej poduszki kończy rozdanie (dopisane, żeby nie krążyć w kółko).

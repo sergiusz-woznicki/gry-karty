@@ -120,6 +120,9 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node packs.mjs gra 160 '[{"w":"popr","tal":3}]' 800,200   Packs Kingdoms: w oryg|popr, tal 3 = 44 karty, a1 1 = jedna akcja w pierwszej turze; solo 210 '[{"w":"oryg","ai":2}]' 400
  node court.mjs 100 '[{"lo":6}]' 400,100           Court & Crown; "cel":1 do jednej twierdzy, "ban":"ulepsz" itp.
   node stolik.mjs olm 60 200,50 '{}' 'atakuje|totem'   dowolna gra ze Stolika jej własnym botem: siła, zaczynający, długość, częstość wyrazów w opisach ruchów (Olm, Quarters, Crisps!)
+ node szpiedzy.mjs 40 40 1                         Deck of Spies: gier mocnego, prób, ziarno
+ node jacks.mjs 200 200000                         Jacks' Dream: rozdań, limit szukania
+ node uczta.mjs 100 500                            Feast Regale solo: rozdań, szerokość szukania
  node front.js 200 Xg; node front.js 200 XA '{"all":1}'   Front; solo do konca
  node mahjong.js 600 8 Xhhh                       Mahjong 4 os; XWW '{"wall":40}' solo, XWXW '{"wall":32}' koop
  node mj-pasjans.js 1000 4,4,4,4,4,4,4,4,4,4,4,4,4 1   Mahjong pasjans, 1 schowek

@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict'; import G, { SASIEDZI, braki, potrawa } from '../gry/feast.js'; import { K } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const T = 0, C = 1, H = 2, P = 3, nowa = (z, wariant = 'zwykla') => G.rozdaj(nowyMecz(G, { wariant }, z), los(z)), pusty = v => ({ m: Array(12).fill(K(T, 5)), w: Array(12).fill(1), p: Array(5).fill(K(T, 1)), g: Array(12).fill(0), v });
+assert.deepEqual(SASIEDZI[0], [11, 1, 6]); assert.deepEqual(SASIEDZI[1], [0, 2, 11]); assert.deepEqual(SASIEDZI[7], [6, 8, 5]); assert.deepEqual([0, 1, 5, 6, 7, 11].map(potrawa), [0, 0, 4, 4, 4, 0]);
+for (let i = 0; i < 12; i++) for (const j of SASIEDZI[i]) assert.ok(SASIEDZI[j].includes(i));
+{ const s = nowa(1); assert.deepEqual(s.g.map((g, i) => g ? i + 1 : 0).filter(x => x), [1, 3, 5, 7, 10]); assert.equal(s.kf.length, 7); assert.equal(s.kg.length, 7); assert.ok(G.ruchy(s).every(r => r.k === s.kf[0])); assert.equal(G.ruchy(s).length, 7 + 5); }
+// król: remis dobry, wyższy sąsiad nie; as najniższy; wysokie trony
+{ const x = pusty(); x.g[3] = K(C, 13); assert.equal(braki(x, 3).length, 0); x.m[9] = K(C, 7); assert.equal(braki(x, 3).length, 1); x.m[3] = K(C, 1); x.m[9] = K(C, 3); assert.equal(braki(x, 3).length, 1); x.m[3] = K(C, 10); assert.equal(braki(x, 3).length, 0); x.v = 'trony'; assert.equal(braki(x, 3).length, 1); x.w[3] = 2; assert.equal(braki(x, 3).length, 0); }
+// dama: przykład z zasad 9♦ 10♦ J♦; druga dama obok psuje; potrawa się liczy
+{ const x = pusty(); x.g[3] = K(C, 12); x.m[2] = K(C, 9); x.m[4] = K(C, 10); assert.equal(braki(x, 3).length, 1); x.g[2] = K(C, 11); assert.equal(braki(x, 3).length, 0); x.g[2] = 0; x.p[2] = K(C, 3); assert.equal(braki(x, 3).length, 0); x.g[9] = K(P, 12); assert.equal(braki(x, 3).length, 1); }
+// walet: krzesło do 5 i dama obok; paczka
+{ const x = pusty(); x.g[3] = K(C, 11); assert.equal(braki(x, 3).length, 1); x.g[9] = K(H, 12); assert.equal(braki(x, 3).length, 0); x.m[3] = K(H, 7); assert.equal(braki(x, 3).length, 1); x.m[3] = K(H, 5); x.g[6] = K(H, 11); x.v = 'paczka'; assert.equal(braki(x, 3).length, 1); x.g[6] = 0; x.g[4] = K(H, 11); assert.equal(braki(x, 3).length, 0); }
+// przesiadka: tylko kolor położonej karty, nie właśnie posadzony gość; ciasno: tylko obok; zwinni: sąsiad w każdym kolorze; cierpliwość: wybór kolejki
+const uloz = v => { const s = nowa(1, v); s.g = Array(12).fill(0); s.g[0] = K(T, 13); s.g[2] = K(H, 12); s.kf = [K(T, 3)]; s.kg = [K(T, 11)]; return s; };
+{ const s = uloz('zwykla'); G.graj(s, { k: K(T, 3), d: 'm1' }); assert.equal(s.faza, 'przesiadka'); assert.ok(G.ruchy(s).every(r => r === 'bez' || r.g === K(T, 13))); assert.equal(G.ruchy(s).length, 10 + 1); G.graj(s, { g: K(T, 13), d: 'm1' }); assert.equal(s.g[1], K(T, 13)); assert.equal(s.g[0], 0); assert.equal(s.m[1].at(-1), K(T, 3)); G.graj(s, { k: K(T, 11), d: 'm3' }); assert.ok(G.ruchy(s).every(r => r === 'bez' || r.g === K(T, 13))); }
+{ const s = uloz('ciasno'); G.graj(s, { k: K(T, 3), d: 'p1' }); assert.deepEqual(G.ruchy(s).map(r => r.d || r).sort(), ['bez', 'm1', 'm11', 'm6']); }
+{ const s = uloz('zwinni'); G.graj(s, { k: K(T, 3), d: 'p1' }); G.graj(s, 'bez'); G.graj(s, { k: K(T, 11), d: 'm3' }); assert.ok(G.ruchy(s).some(r => r.g === K(H, 12))); }
+{ const s = uloz('cierpliwosc'); assert.equal(new Set(G.ruchy(s).map(r => r.k)).size, 2); G.graj(s, { k: K(T, 11), d: 'm3' }); G.graj(s, 'bez'); assert.deepEqual([...new Set(G.ruchy(s).map(r => r.k))], [K(T, 3)]); }
+// podpowiedź prowadzi ucztę do końca legalnie i zwykle wygrywa
+{ let w = 0; for (let z = 1; z <= 6; z++) { const s = nowa(z); while (!s.koniec) { const r = G.rada(s), J = JSON.stringify; assert.ok(G.ruchy(s).some(y => J(y) === J(r)), 'rada spoza listy'); G.graj(s, r); } w += s.wygrana; } assert.ok(w >= 4, `wygrane ${w} z 6`); }

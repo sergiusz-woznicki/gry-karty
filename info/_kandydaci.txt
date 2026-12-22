@@ -60,7 +60,25 @@ KRÓTKA LISTA (2026-12-22, propozycja Claude'a z samych zasad; 1 i 2 już zasymu
  * Necromancer: lewy z zapowiedzią, 4-5 os. Polarité: pełna informacja. Gauntlet: od wersji 4.0 własna talia.
  * Dreamkeepers: strona z zasadami nie istnieje; życie i energia do liczenia.
  * River Rats: zasad nie odczytałem (strona 404); koop, układy pokerowe, 1-4 os, 20-30 min, wzór Balatro.
- Solo do rozważenia: Jacks' Dream (1. solo 2025, otwarty pasjans, 15 min), Feast Regale (sadzanie gości przy stole, 20 min), oba na deck.unlessgames.com.
+ ZROBIONE 2026-12-22 (zasady i Stolik), solo z deck.unlessgames.com: Jacks' Dream (1. solo 2025; ok. 6 ruchów do wyboru, zawsze da się ułożyć, bez planu 0%) i Feast Regale (co najmniej 92% do wygrania, bez planu 4%; do 48 ustawień na kartę, więc bliżej kalkulusu; matriarchat prawie niewykonalny; odmiany 2-4 os nie zbadałem: punktacja na odejmowaniu i mnożeniu).
+
+DRUGA KRÓTKA LISTA (2026-12-22, zasady przeczytane; propozycja Claude'a)
+ 1. Seven Waters (Kevin Privalle, 2021; 2 os, solo z automą, 54k, 15-20 min; 2. miejsce ogólnie 2021; w stronę 7 Wonders Duel). Bez symulacji.
+    Piramida 28 kart w 7 rzędach, na przemian odkryte i zakryte (góra i dół odkryte). Każdy: 4 liny po 1, 2, 3 i 4 karty (odkryte) i 3 karty na ręce. Tura, jedno z trzech:
+    WEŹ odsłoniętą kartę piramidy (ręka najwyżej 7; odkrytą zakrytą kartę odwróć), ODRZUĆ dowolnie wiele kart, BUDUJ dowolnie wieloma kartami w jednym miejscu:
+    zjeżdżalnia: karty o sumie dokładnie takiej jak lina (A 1, figury 10, joker w linie 10), cała od razu; daje dodatkową akcję, także łańcuchem; w całej grze najwyżej 7 zjeżdżalni
+    rzeka: ciąg kolejnych liczb, dokładasz z jednego końca na turę; basen: karty jednego koloru; motyw: raz w grze jedna zakryta karta, nie joker
+    Joker z ręki: dowolna karta. Koniec: po wzięciu ostatniej karty piramidy każdy ma jeszcze turę. Punkty: 2 za kartę w zjeżdżalni, 1 za kartę w rzece, 5 za większy basen, 1 za każdą kartę w kolorze motywu (też liny zbudowanych zjeżdżalni), -1 za kartę na ręce, -2 za odrzuconą. Remis: większy basen.
+    Za: każda karta pasuje w kilka miejsc, spór o piramidę, plan z lin od początku; blisko Sąsiadów i Quarters. Obawa: składanie dokładnych sum 10-40, czyli trochę arytmetyki (aplikacja może ją przejąć).
+    boardgamegeek.com/thread/2730519; instrukcja w folderze autora na Google Drive (link w wątku), solo na s. 5
+ 2. Deck of Spies (James Newman, 2021; solo, 52k; 1. miejsce ogólnie i solo 2021). Budowa talii, bliski krewny Card Capture (mamy).
+    Twoja talia: A-4. Szpiedzy odkryci: 5-7, potem 8-10, potem W-K. Ręka 5. Każdego trzeba pobić (suma co najmniej jego wartości, wypada), zwerbować (suma w jego kolorze; as przemalowuje karty na swój kolor; wchodzi do talii) albo zabić kosztem asa. Potem raz na turę można usunąć z talii 2-4 karty jednej wartości. Wygrana: ponad połowa W D K w talii.
+    ZASYMULOWANE (sim/szpiedzy.mjs): na oślep 0% z 400, prosty 34% z 400, mocny (40 prób) 68% z 40 (błąd ok. ±7); ok. 6 ruchów do wyboru; na partię ok. 12 werbunków i 5 odchudzań. Za: decyzje się liczą, wydana karta boli, odchudzanie talii. Obawy: dodawanie do 13, podobne do Card Capture.
+    rulespal.com/deck-of-spies/rulebook
+ Odpadają po przeczytaniu:
+ * Beanstalks (2 os): wyścig A-10 w kolorze, decyduje dobieranie, figury mieszają. Los i jedna droga.
+ * The Four Winds (koop 3-4 os): każdy zagrywa kartę, najsilniejsza rusza statek; tester: karty szybko się kończą i gra się toczy na oślep.
+ Wstrzymane: Base of Spades (solo): pliki tylko do pobrania z itch.io, a gra wymaga planszy z rozkazami dla figur, czyli ściągi.
 
 SKALA OCEN (słowa usera): 3 znaczy „mocny środek”, a nie „miernota”. Sąsiedzi i Łańcuch (3) to dobre gry, Haggis (3) go zainteresował; podobieństwo do nich to zaleta.
 CO SIĘ USEROWI PODOBA (oceny ze Stolika, _ref/oceny.json, 2026-12-22; 25 gier, reszta bez oceny)

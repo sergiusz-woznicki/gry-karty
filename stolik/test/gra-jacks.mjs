@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict'; import G, { rozwiaz } from '../gry/jacks.js'; import { K } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const nowa = (z, trudnosc = 'zwykla') => G.rozdaj(nowyMecz(G, { trudnosc }, z), los(z)), jest = (s, z, d) => G.ruchy(s).some(m => m.z === z && m.d === d), st = (...r) => ({ g: r }), P = x => ({ p: x }), J = c => ({ j: K(c, 11) });
+{ const s = nowa(1); assert.equal(G.karty(s).length, 36); assert.equal(s.reka.length, 4); }
+// przykład z zasad: 2♠ i stos 2♣ 2♥ łączą się w obie strony, na 3♠ nie idzie nic; czwarta trójka robi poduszkę
+{ const s = nowa(1); s.k = [[st(K(3, 2))], [st(K(0, 2), K(2, 2))], [st(K(3, 3))], [st(K(0, 3), K(1, 3), K(2, 3))], [P(K(0, 1))]]; assert.ok(jest(s, 0, 1) && jest(s, 1, 0) && !jest(s, 0, 2) && !jest(s, 1, 2)); assert.ok(!jest(s, 0, 4), 'liczba na poduszkę'); assert.ok(!jest(s, 4, 0), 'poduszka na liczbę');
+  s.odl = []; G.graj(s, { z: 2, d: 3 }); assert.equal(s.k[3].length, 1); assert.ok(s.k[3][0].p !== undefined); assert.equal(s.odl.length, 3); assert.ok(jest(s, 3, 2), 'poduszka na pustą'); assert.ok(!jest(s, 3, 4), 'poduszka na poduszkę'); }
+// walety: jeden na kolumnę, na poduszkę także drugi (zwykła), w trudniejszej nie; na waleta wszystko oprócz waleta
+for (const t of ['zwykla', 'trudniej']) { const s = nowa(2, t); s.k = [[P(1), J(0), P(2)], [J(1)], [st(K(0, 5))], [P(3), J(2)], [P(4)]]; s.reka = [K(3, 11)]; assert.equal(jest(s, -1, 0), t === 'zwykla'); assert.equal(jest(s, 1, 0), t === 'zwykla'); assert.ok(!jest(s, -1, 1) && jest(s, -1, 2) && !jest(s, -1, 3) && jest(s, -1, 4) && jest(s, 2, 1) && jest(s, 4, 1) && !jest(s, 3, 1)); }
+{ const s = nowa(3); s.k = [[P(1), J(0), P(2)], [P(3), J(1), P(4)], [P(5), J(2), P(6)], [P(7), J(3)], [P(8)]]; s.reka = []; G.graj(s, { z: 4, d: 3 }); assert.ok(s.koniec && s.wygrana); }
+// podpowiedź prowadzi do wygranej, także po tym samym rozdaniu na innym poziomie; ruchy podpowiedzi są legalne
+for (let z = 1; z <= 15; z++) for (const t of ['zwykla', 'trudniej']) { const s = nowa(z, t); while (!s.koniec) { const r = rozwiaz(s); assert.ok(r && jest(s, r.z, r.d), `podpowiedź ${t} ${z}`); G.graj(s, r); } assert.ok(s.wygrana, `${t} ${z}`); }

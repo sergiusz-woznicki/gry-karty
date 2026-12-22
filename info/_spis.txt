@@ -232,6 +232,8 @@ Q. PASJANSE (solo, we dwoje, koop)
  * Bisley [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 2·1·3 +3.
  * Beleaguered Castle [solo-pasjanse-otwarte]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6.
  * Black Hole [solo-pasjanse-otwarte]: 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4.
+ * Jacks' Dream [solo-jacks-dream]: 1 os, 36k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4. Autor: Ákos Plesznivy (2025); czwórki na poduszki, cztery walety jako schowki.
+ * Feast Regale [solo-feast-regale]: 1 os, 36k, średnia, S. PAS SIA ODK. Okazje: S. Miary: 1·3·4 +4. Autor: Ákos Plesznivy; sadzanie figur przy stole, każda ma swoje wymagania.
  * Cztery stosy [solo-cztery-stosy]: 1-4 os, 52k, szybka, C S. PAS. Okazje: Ż8NKS. Miary: 3·1·3 +2. Nowa (w stronę The Game).
  * Russian Bank (Crapette) [solo-russian-bank]: 2 os, 2×52k, średnia, K. PAS ODK. Okazje: D. Miary: 3·2·3 +1.
  * Mahjong pasjans [solo-mahjong-pasjans]: 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S. Miary: 2·1·3 +3.

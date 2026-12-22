@@ -1,0 +1,67 @@
+FEAST REGALE
+Solo, 36 kart (dodatek: 2-4 os), 20 min. Łamigłówka z sadzaniem gości. Autor: Ákos Plesznivy (deck.unlessgames.com/feast-regale).
+
+W skrócie: dwanaście figur siada do stołu. Każda ma wymagania co do krzesła, potraw i sąsiadów. Kładziesz karty w znanej kolejności, a każda pozwala przesadzić jednego gościa w swoim kolorze. Na końcu wszyscy mają być zadowoleni.
+
+
+Przygotowanie
+
+ * Goście: 12 figur, potasuj. Potrawy: A 3 5 7 9 10 we wszystkich kolorach (24 karty), potasuj. Reszta odpada.
+ * Z potraw wyłóż odkryte: 5 kart w rzędzie na środku (stół), 5 krzeseł nad nim, 5 pod nim, po jednym na obu szczytach.
+ * Pięciu gości od razu siada: licząc zgodnie z zegarem od lewego szczytu (1), na krzesłach 1, 3, 5, 7 i 10. Krzesło ma być widoczne pod gościem.
+ * Zostało 7 potraw i 7 gości: rozłóż odkryte w dwie kolejki.
+
+
+Gra
+
+ * Na zmianę: potrawa, gość, potrawa, gość... Zawsze pierwsza karta z kolejki.
+ * Potrawę kładziesz na wolne krzesło (staje się nowym krzesłem) albo na stół, na inną potrawę. Liczy się wierzchnia karta.
+ * Gościa sadzasz na wolnym krześle.
+ * PRZESIADKA: po każdej położonej karcie możesz przesadzić jednego gościa w jej kolorze (nie tego, który właśnie usiadł) na dowolne wolne krzesło.
+
+
+Wymagania
+
+ * Każdy gość ma trzech sąsiadów: z lewej, z prawej i naprzeciwko. Dwa szczyty stołu siedzą naprzeciwko siebie.
+ * K: jego krzesło nie jest niższe od krzesła żadnego sąsiada. Równe wystarczy. As jest najniższy.
+ * D: żadna inna dama obok. Do tego co najmniej 3 karty w jej kolorze z ośmiu: jej krzesło, jej potrawa, krzesła trzech sąsiadów i sami sąsiedzi. Potrawa gościa na szczycie to skrajna karta stołu.
+ * W: krzesło najwyżej 5 i co najmniej jedna dama obok.
+
+ Przykład: D♦ siedzi między krzesłami 9♦ i 10♦, na jednym z nich jest W♦. Trzy kara, D♦ zadowolona.
+
+ * Wygrana: po ostatniej karcie zadowolona cała dwunastka. W trakcie gry wymagania wolno łamać.
+
+
+Łatwiej (jedno albo oba)
+
+ * Cierpliwość: gdy obie kolejki są równe, wybierasz, z której kładziesz.
+ * Zwinni goście: po posadzeniu gościa możesz zamiast zwykłej przesiadki przesadzić jednego z jego sąsiadów, kolor dowolny.
+
+Trudniej
+
+ * Ciasno: przesiadka tylko na krzesło sąsiednie (z boku albo naprzeciwko).
+ * Wysokie trony: każdy król siedzi na krześle z co najmniej dwóch kart.
+ * Paczka: wszystkie walety tworzą jedną grupę połączoną sąsiedztwem.
+ * Matriarchat: każda dama siedzi wyżej niż król jej koloru. Prawie niewykonalne (niżej); na Stoliku go nie ma.
+
+
+Na 2-4 osoby (na Stoliku nie ma; niesprawdzone)
+
+ * Stół z 5 zakrytych kart z odłożonych, 12 krzeseł z potraw. Resztę potraw i wszystkich gości potasuj razem i rozdaj: po 12, 8 albo 6 kart.
+ * Każdy ciągnie zakrytą czwórkę: jej kolor to jego rodzina (W D K).
+ * Tura: połóż jedną kartę, potem możesz przesadzić dowolnego gościa na sąsiednie wolne krzesło, ale nie tego, którego poprzedni gracz położył albo ruszył. Resztę ręki oddaj poprzedniemu graczowi.
+ * Punkty rodziny: K suma różnic (jego krzesło minus krzesło sąsiada), D +4 za każdą kartę jej koloru wokół i -8 za każdą damę obok, W (jego potrawa minus krzesło) razy liczba dam obok.
+
+
+Podpowiedzi
+
+ * Zacznij od dam: są cztery i żadne dwie nie mogą sąsiadować, a każdy walet potrzebuje jednej obok.
+ * 9 i 10 trzymaj dla królów, asy, 3 i 5 dla waletów. Niskie krzesła obok króla pasują waletom.
+ * Znasz obie kolejki do końca. Sprawdź, jakim kolorem przyjdą ostatnie karty: tylko tych gości da się jeszcze przesadzić.
+
+
+Skąd te liczby
+
+ * Bez planu: karty na oślep 0 na 100, najlepsze miejsce dla każdej karty z osobna 4 na 100, z krótkim planem 33 na 100, przy szerokim szukaniu 92 na 100 (sim/uczta.mjs 100 500).
+ * Podpowiedź Stolika, po 40 rozdań: zwykła 90%, cierpliwość 92%, zwinni goście 98%, ciasno 68%, wysokie trony 25%, paczka 28%. To dolna granica: co najmniej tyle rozdań da się wygrać.
+ * Matriarchat: nawet gdy wolno było ustawić wszystkie karty dowolnie, pełny układ wyszedł w 1 z 3418 prób (paczka w 1619 z 1706, zwykła gra zawsze).
