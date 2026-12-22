@@ -1,0 +1,60 @@
+SKYWAY
+Solo, 40 kart (A-10), 10-15 min. Węzeł drogowy na dziewięciu polach. Autor: Wil Wu (isaludo); zasady wg rulespal.com/skyway/rulebook. [P] = dopowiedziane przeze mnie.
+
+W skrócie: trzy razy przechodzisz przez talię. Co turę bierzesz z rynku jeden z trzech stosików i kładziesz go na siatce 3 x 3. Na polu mieszczą się tylko trzy karty, starsze wypadają. Na koniec w każdym kolorze ma być droga z pięciu rosnących kart.
+
+
+Przygotowanie
+
+ * Odłóż figury, zostaje 40 kart. A to 1.
+ * Trzy dowolne figury połóż odkryte obok: to licznik przejść. Pierwszą od razu odwróć.
+ * Potasuj talię. Zostaw miejsce na rynek (3 stosiki), siatkę 3 x 3 i karty odrzucone.
+
+
+Tura
+
+ 1. Rynek: odkryj 5 kart w trzy stosiki: 2, 2 i 1 karta. Wykładaj zawsze tak samo: po jednej na każdy stosik, potem czwartą na pierwszy i piątą na drugi [P].
+ 2. Wybierz jeden stosik. Pozostałe dwa odrzuć.
+ 3. Połóż go na dowolnym polu siatki, na wierzchu kart, które tam leżą. Kolejności kart nie zmieniaj. Rozsuń je, żeby było widać wszystkie.
+ 4. Gdy na polu są więcej niż trzy karty, odrzuć nadmiar od spodu.
+
+ Przykład: na polu leżą od spodu 4♥ 2♦ 3♣. Kładziesz 7♥ 6♣. Wypadają 4♥ i 2♦, zostaje 3♣ 7♥ 6♣.
+
+
+Koniec talii
+
+ * Potasuj karty odrzucone, to nowa talia. Odwróć następną figurę. Jeśli talia skończyła się w połowie rynku, dołóż brakujące karty z nowej.
+ * Talię przechodzisz trzy razy. Gdy w trzecim przejściu zabraknie kart do rynku, przetasuj jeszcze raz, dopełnij ten rynek i zagraj ostatnią turę.
+
+
+Droga
+
+ * Karty jednego koloru, coraz wyższe. Mogą być dziury: 2 4 5 9 10.
+ * Każda następna leży na polu obok poprzedniej: w bok albo w pionie, nie po skosie i nie na tym samym polu.
+ * Droga może wracać na pola, na których już była.
+ * Nieważne, czy karta leży na wierzchu, czy na spodzie.
+
+
+Koniec
+
+ * Wygrana: w każdym z czterech kolorów droga z co najmniej 5 kart.
+ * Wynik: suma długości czterech dróg, czyli co najmniej 20.
+ * Trudny cel [P]: każda droga z co najmniej 6 kart.
+
+
+Podpowiedzi
+
+ * Liczy się tylko siatka na końcu. W pierwszym przejściu szukaj dobrych miejsc, nie gotowych dróg.
+ * Karta na wierzchu jest bezpieczna, na spodzie wypadnie pierwsza. Dokładaj tam, gdzie spód i tak nic nie daje.
+ * Środek sąsiaduje z czterema polami, róg tylko z dwoma.
+ * Dwa sąsiednie pola wystarczą na całą drogę: tam i z powrotem.
+ * Stosik z jedną kartą wypycha najmniej. Pod koniec bywa najlepszy.
+ * Stolik sam znajduje najdłuższe drogi, a po wybraniu stosika pokazuje na każdym polu, co się zmieni.
+
+
+Skąd te liczby (sim/skyway.mjs; podpowiedź Stolika: sim/skyway-stolik.mjs)
+
+ * Cel 5: na oślep 0%, na oko (najlepsze pole teraz, bez myślenia naprzód) ok. 16% (600 partii), podpowiedź Stolika ok. 94% (481). Prawie każde rozdanie da się wygrać.
+ * Średni wynik wygranej podpowiedzi to 22. Więcej to już dobra gra.
+ * Cel 6: podpowiedź wygrała 10 z 195.
+ * Partia ma ok. 17 tur, w każdej 27 ustawień.

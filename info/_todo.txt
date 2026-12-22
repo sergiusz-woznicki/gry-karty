@@ -23,23 +23,7 @@ Wycena 2026-12-18 (sesja = ok. jedna gra Muminków dziś). Poziomy 1 i 2 idą w 
 Kolejność, gdyby kiedyś: Czwarty, mechanizm + zwykłe gry z ich zasadami, README, Muminki. Razem ok. 20 sesji, potem każda zmiana ok. +50%.
 
 ROZBUDOWA KOLEKCJI
-Źródła do przejrzenia, ich stan i kandydaci: info/_kandydaci.txt.
-
-NOWE GRY: DO ZROBIENIA PO KOLEI (decyzja usera 2026-12-22; każda: zasady w gry/, potem Stolik; opisy, linki i liczby w info/_kandydaci.txt)
-1. ZROBIONE 2026-12-22 (zasady i Stolik). Packs Kingdoms: poprawka testera (ręka 2, ♥ daje akcję, ♦ po 1) i 44 karty na 2 os; solo z automą (32 karty, poziomy: karty automy na start); 3 os do wyrównania.
-2. ZROBIONE 2026-12-22 (zasady i Stolik; dodana krótka gra do jednej twierdzy). Court & Crown: spróbować w grze mimo słabej symulacji (zarzut na papierze może być niesłuszny).
-3. ZROBIONE 2026-12-22 (zasady i Stolik). Olm: liczby zasad user się nie boi; czy to kalkulus, zobaczymy w grze.
-4. ZROBIONE 2026-12-22 (zasady i Stolik). Quarters: podobieństwo do Sąsiadów i Łańcucha to zaleta, dobre gry.
-5. ZROBIONE 2026-12-22 (zasady i Stolik). Crisps!: Haggis usera zainteresował; najpierw przeczytać pełne zasady (karta Crisps).
-
-
-NOWE GRY, DALEJ (user 2026-12-22: „bierz kolejne z kandydatów, ewentualnie kontynuuj research”; w pięć pierwszych jeszcze nie grał)
-Kolejność to propozycja Claude'a, źródła i linki w info/_kandydaci.txt:
-1. ZROBIONE 2026-12-22 (zasady i Stolik). Jacks' Dream i Feast Regale, solo.
-2. „DO PRZECZYTANIA” i zwycięzcy konkursów: Seven Waters ZROBIONE 2026-12-22 (zasady i Stolik). Deck of Spies ZROBIONE 2026-12-22 (zasady i Stolik). Cardello ZROBIONE 2026-12-22 (zasady i Stolik). Soluna i Sniper: user odpuszcza (2026-12-22). Club♣Fight, Swamp i Puzzle Poker ZROBIONE 2026-12-22 (zasady i Stolik).
-3. Trzecia krótka lista w _kandydaci.txt: Alpine Solitaire, potem Skyway (oba zasymulowane, dobre).
-4. Research: źródła „nie ruszone”.
-
+Wszystko w info/_kandydaci.txt: stan i kolejność na górze, źródła na końcu.
 
 SIŁA PRZECIWNIKA (odłożone przez usera 2026-12-22, nie musi być)
 - Zakres (przyjęty przez usera): „słabszy” dla wszystkich gier z przeciwnikiem, jedno ustawienie w Menu; „mocniejszy” tylko tam, gdzie user ciągle wygrywa, zaczynając od półbrydża. Po co: osłodzić naukę, gdy bot stale wygrywa.

@@ -1,0 +1,95 @@
+ALPINE SOLITAIRE
+Solo, talia 52, 15-20 min. Wspinaczka z ręki pełnej kart. Autor: Austin Palmer (v2.1). 3. miejsce solo w konkursie BGG na zwykłą talię 2022; zasady wg rulespal.com/alpine-solitaire/rulebook. [P] = dopowiedziane przeze mnie.
+
+W skrócie: zagrywasz z ręki coraz wyższe trasy, a po każdej dobierasz karty, zależnie od koloru, którym ją skończyłeś. Gdy uda ci się opróżnić rękę, masz obóz, a ostatnia trasa zostaje kamieniem milowym. Trzy coraz wyższe kamienie to szczyt.
+
+
+Przygotowanie
+
+ * Potasuj 52 karty, weź 10 na rękę. Jedną zakrytą odłóż obok: to zmęczenie. A 1, W 11, D 12, K 13.
+ * Zostaw miejsce na trasy (stół) i na kamienie milowe.
+
+
+Tura: zagraj trasę albo odpocznij
+
+
+Trasa
+
+ * WEJŚCIE: co najmniej dwie kolejne karty w górę, kolory dowolne. K z A się nie łączy. Ostatnia jest najwyższa.
+ * TRAWERS: karty tej samej wartości, może być jedna. Ostatnią wybierasz sam.
+ * ZEJŚCIE: co najmniej dwie karty jednego koloru w dół, mogą być dziury. Ostatnia jest najniższa.
+ * Trasa musi być wyższa od poprzedniej na stole. Porównuj po kolei:
+   1. więcej kart
+   2. rodzaj: wejście, potem trawers, potem zejście
+   3. wyższa ostatnia karta
+ * Potem dobierasz. Decyduje kolor ostatniej karty:
+   ♥ za każdą kartę na ręce wyższą od niej
+   ♣ za każdą niższą
+   ♦ za każde karo na ręce
+   ♠ za każdy inny kolor niż pik w samej trasie
+   Nigdy więcej, niż zagrałeś.
+ * Gdy talia się skończy, dobierasz ze zmęczenia.
+
+ Przykład: 7♣ 8♣ 9♥, na ręce zostają D♠ W♦ 10♣ 2♣. Trzy karty wyższe od 9: dobierasz 3.
+
+
+Obóz: trasa opróżniła rękę
+
+ * Nic za nią nie dobierasz.
+ * Jeśli jest wyższa od ostatniego kamienia milowego (albo to pierwszy), zostaje nowym kamieniem. Jeśli nie, odpada.
+ * Odrzuć trasy ze stołu, dobierz 10 kart, dołóż jedną zakrytą kartę do zmęczenia.
+
+
+Odpoczynek
+
+ * Odrzuć trasy ze stołu. Karty zmęczenia weź na rękę.
+ * Z talii odłóż nowe zmęczenie: o jedną kartę więcej, niż było.
+ * Wolno zawsze, także kilka razy z rzędu. Gdy nie masz wyższej trasy, musisz.
+
+
+Koniec
+
+ * Wygrana: trzeci kamień milowy.
+ * Przegrana: musisz dobrać, a nie ma już talii ani zmęczenia. Albo nie masz co zagrać ani po co odpoczywać [P].
+
+
+Poziomy
+
+ * Łagodny: każdy obóz daje kamień milowy.
+ * Zwykły: jak wyżej.
+ * Ostry: kamień musi mieć więcej kart niż poprzedni.
+ * Oryginał pozwala dodać jokery (dowolna karta trasy, ale nie ostatnia; joker na ręce to jedna karta więcej do dobrania). Na Stoliku ich nie ma.
+
+
+Wyprawy: czternaście ośmiotysięczników (w nawiasie liczba kamieni do wygranej)
+
+  1. Cho Oyu (2): kamieniem zostaje tylko trasa z co najmniej 6 kart.
+  2. Shishapangma (3): po ♦ i ♠ dobierasz o kartę więcej, po ♥ i ♣ o kartę mniej. Dalej najwyżej tyle, ile zagrałeś.
+  3. Manaslu (4): obóz nie dokłada zmęczenia, a odpoczynek zawsze odkłada jedną kartę.
+  4. Broad Peak (3): trasa musi kończyć się innym kolorem niż poprzednia, a kamień innym niż wszystkie wcześniejsze.
+  5. Gasherbrum II (4): dobierasz o kartę mniej, niż wychodzi. Ale gdy nie wychodziła żadna, dobierasz tyle, ile zagrałeś.
+  6. Mount Everest (5): na początku i w obozie dobierasz 7 kart.
+  7. Dhaulagiri (3): kamień zostaje tylko wtedy, gdy na stole leży trawers z co najmniej dwóch kart. Może to być ta sama trasa.
+  8. Gasherbrum I (3): ostatnia karta trasy nie może być nieparzysta (też A, W, K).
+  9. Kangczendzonga (4): ostatnią kartą może być dowolna karta trasy.
+ 10. Lhotse (3): każda trasa ma co najmniej dwie karty.
+ 11. Makalu (4): po zagraniu trasy możesz odrzucić dowolną kartę z ręki, zanim dobierzesz [P]. Gdy to była ostatnia karta, masz obóz [P].
+ 12. Nanga Parbat (3): tylko wejścia. Nie muszą być kolejne, ale odstępy mają być równe (2 5 8 W).
+ 13. K2 (3): możesz dobrać więcej kart, niż zagrałeś.
+ 14. Annapurna (4): gdy dobierzesz kartę w kolorze, którym skończyłeś trasę, cała trasa wraca na rękę (nie w obozie). Jej wysokość nadal obowiązuje [P]. 18 kart na ręce to przegrana.
+
+
+Podpowiedzi
+
+ * Wybieraj ostatnią kartę, nie tylko trasę. ♥ kończ wysoko, ♣ nisko, ♦ wtedy, gdy nie masz innych kar. Trasa z samych pików nic nie kosztuje.
+ * Planuj od końca: którą trasą opróżnisz rękę? Niech będzie wyższa od wszystkiego, co zagrasz wcześniej.
+ * Pierwszy kamień niech będzie niski. Każdy następny musi go przebić.
+ * Odpoczynek kosztuje coraz więcej. Lepiej odpocząć raz wcześnie niż kilka razy pod koniec talii.
+
+
+Skąd te liczby (sim/alpy.mjs; podpowiedź Stolika: sim/alpine-stolik.mjs)
+
+ * Zwykły poziom: na oślep 0%, na oko 2,5% (120 partii), z krótkim sprawdzaniem naprzód 47% (75 partii, błąd ok. 6). Podpowiedź Stolika 42% (80).
+ * Łagodny: 45-70%, zależnie od programu i liczby prób. Ostry 27% (30 partii).
+ * Partia ma ok. 30 ruchów, do wyboru zwykle ok. 15 tras.
+ * Wyprawy są trudne. Podpowiedź przy 6 próbach wygrała (małe próby, 6-29 partii): Makalu 14 z 29, K2 6 z 13, Nanga Parbat 3 z 8, Lhotse 5 z 26, Broad Peak 2 z 13, Shishapangma 2 z 16, Manaslu 2 z 25. Pozostałych siedmiu ani razu; to nie dowód, że się nie da. Na początek wybierz do nich poziom łagodny.

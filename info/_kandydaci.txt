@@ -2,8 +2,15 @@ KANDYDACI DO KOLEKCJI (przegląd 2026-12-22, w toku)
 Wstępny wybór z opisów; bez symulacji i miar, chyba że napisano inaczej. Odrzuconych i odradzanych ze _spis.txt (S, T) nie ma na liście.
 Kryterium usera: szeroko, wyznacznikiem jest cała kolekcja; Race for the Galaxy to środek tarczy, nie granica. Kombinowanie i decyzje wieloaspektowe tak; liczenie wszystkiego w głowie nie.
 
-KRÓTKA LISTA (2026-12-22, propozycja Claude'a z samych zasad; 1 i 2 już zasymulowane)
- DECYZJA USERA 2026-12-22: robimy wszystkie pięć, w kolejności z listy (patrz _todo.txt „NOWE GRY”). Court & Crown też, mimo symulacji.
+STAN I KOLEJNOŚĆ (jedyne miejsce; każda gra: zasady w gry/, potem Stolik)
+ User 2026-12-22: „bierz kolejne z kandydatów, ewentualnie kontynuuj research”. W pierwszą piątkę jeszcze nie grał. Kolejność to propozycja Claude'a.
+ * Zrobione 2026-12-22 (zasady i Stolik): Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!, Jacks' Dream, Feast Regale, Seven Waters, Deck of Spies, Cardello, Club♣Fight, Swamp, Puzzle Poker, Alpine Solitaire, Skyway, Loot the Loop.
+ * Następne: River Rats (zasymulowane).
+ * Potem research: źródła „nie ruszone” (na końcu pliku).
+ * Odpuszczone przez usera: Soluna, Sniper.
+
+PIERWSZA KRÓTKA LISTA (2026-12-22, propozycja Claude'a z samych zasad; 1 i 2 zasymulowane przed napisaniem)
+ DECYZJA USERA 2026-12-22: robimy wszystkie pięć, w kolejności z listy. Court & Crown też, mimo symulacji.
  1. Packs Kingdoms (B. Hazard, v1.3; 1-4 os, 52k, 15-25 min; 1. miejsce solo i wieloosobowa 2024, w stronę Pax Pamir)
     Cel: po 3 karty w rzędzie w 3 kolorach. Tura: 2 akcje z: kup, zagraj, odrzuć. Rynek 2 x 6; zapłatę kładzie się na kartach, które się pominęło, i bierze ją ten, kto je potem kupi. Pieniędzy na 2 os jest 5 na całą grę.
     Kolor działa tym mocniej, im więcej go masz: ♦ dochód, ♥ większa ręka, ♠ napad (rywal oddaje kartę lub pieniądz), ♣ obrona. Figury i asy to jokery.
@@ -24,6 +31,7 @@ KRÓTKA LISTA (2026-12-22, propozycja Claude'a z samych zasad; 1 i 2 już zasymu
     * UWAGA, dróg jest mniej, niż pisałem: zwycięzca prawie zawsze wykłada wszystkie cztery kolory (bez któregoś w ogóle: 1-7%), a gracz, który z góry rezygnuje z jednego koloru, wygrywa 8-24% z równym sobie. Różni się kolejność, dopasowanie do rynku i blokowanie, a nie strategia na całą partię. To raczej taktyka niż różnorodność RftG.
     * Solo z automą: mocny wygrywa 96-97%, z dwiema kartami automy na start 76-77%; prosty 47-50%. Poziomy trudności potrzebne.
     * 3 os: zaczynający 43-45%, drugi 30-33%, trzeci 22-28% (pieniądze 2/3/3): trzeci poszkodowany, do poprawienia.
+    * ZROBIONE jako: poprawka testera i 44 karty na 2 os; solo z automą na 32 kartach, poziomy to karty automy na start. DO ZROBIENIA: wyrównać 3 os.
     * Miary na oko: 2·3·4 +3. Najlepsza wersja: poprawka i talia 44 karty (solo zostaje przy 32, bo automa używa odłożonych kart).
  2. Court & Crown (Dustin Gray, 2025; 2 os, 52k, 20 min)
     Plansza 6 x 6, zdobyć 2 twierdze (asy) rywala. Każdy ma własną talię 2-6 (autor testował potem 2-7), ręka 5, tura 2 akcje: odrzuć kartę i wystaw, rusz albo ulepsz W TYM KOLORZE (albo wymień karty). Walka: obaj zakryta karta z ręki, wyższa bije.
@@ -36,17 +44,18 @@ KRÓTKA LISTA (2026-12-22, propozycja Claude'a z samych zasad; 1 i 2 już zasymu
     * Duże pole wyboru: ok. 15 ruchów na akcję, z tego 3-4 dobre.
     * Na plus: decyzje się liczą (400 prób przeciw 100: 95%, z talią 2-7 90%), zaczynający bez przewagi. Talia startowa 2-7 niczego nie zmienia.
     * POPRAWKA 2026-12-22, do jednej twierdzy ("cel":1): 8-10 tur na gracza zamiast 35, bez remisów, zaczynający 48-54%, 400 prób przeciw 100: 93%. Zwycięzca robi 2-4 ulepszenia w 53-68% partii; kto nie ulepsza, wygrywa 2%, kto najwyżej dwa razy, 20% (było 0 i 1%). Pełna talia od startu ("lo":10) nie skraca (32 tury).
+    * ZROBIONE jako: pełna gra i dodana krótka, do jednej twierdzy.
     * Luki w zasadach: co z kartami zagranymi w walce, atak bez karty w ręce (przyjęte: odrzucone, wartość 0).
     * Pomysł do wzięcia: karta wydana na akcję przepada dla walki.
  3. Olm (Plesznivy i Hahn; 2 os, 54k, 25 min; 1. wieloosobowa 2025)
     Pojedynek na 6 trafień. Pole 6 liczb, na nich figury. Atak to układ (para, strit, kolor) z pola i ręki, a kartę z ręki ODDAJE SIĘ rywalowi. Obrażenia też są kartami, których można użyć. Figura: moc koloru za obrót albo mocniejsza za poświęcenie.
-    Za: dużo głębi, atak wzmacnia rywala, przegrywający dostaje środki. Obawy: najwięcej zasad z listy, stany kart (aktywna, bierna, oślepiona), sporo kombinacji w turze: może wpaść w kalkulus.
+    Za: dużo głębi, atak wzmacnia rywala, przegrywający dostaje środki. Obawy: najwięcej zasad z listy, stany kart (aktywna, bierna, oślepiona), sporo kombinacji w turze: może wpaść w kalkulus. User: liczby zasad się nie boi, a czy to kalkulus, zobaczymy w grze.
     deck.unlessgames.com/olm
  4. Quarters (ci sami; 2 os, 52k, 30-40 min; 9. wieloosobowa 2024, w stronę 7 Wonders)
-    Draft; J chce pary, Q strita z 3, K pięciu kart barwy; niższa figura tanieje wyższe. Obawy: podobne do Sąsiadów i Łańcucha (po 3), sumy przy asach.
+    Draft; J chce pary, Q strita z 3, K pięciu kart barwy; niższa figura tanieje wyższe. Podobieństwo do Sąsiadów i Łańcucha to dla usera zaleta (dobre gry). Obawa: sumy przy asach.
     deck.unlessgames.com/quarters
  5. Crisps! (Shreesh Bhat; 2 os, 40k: 2-10 i Q wg geeklisty; do 3 wygranych rozdań)
-    Zrzucanie układów jak w Haggis (3); kto weźmie lewę, pierwszy wybiera nową kartę. Zasady przeczytane 2026-12-22 (rulespal.com/crisps/rulebook, Board Game Arena): 1-9 i cztery Crispy, u nas 2-10 i asy. Obawa: Haggis ma u usera 3.
+    Zrzucanie układów jak w Haggis (3); kto weźmie lewę, pierwszy wybiera nową kartę. Zasady przeczytane 2026-12-22 (rulespal.com/crisps/rulebook, Board Game Arena): 1-9 i cztery Crispy, u nas 2-10 i asy. Haggis (3) usera zainteresował.
  2026-12-22: wszystkie pięć ma zasady i jest na Stoliku; pomiary Olm, Quarters i Crisps! (sim/stolik.mjs) są w zasadach, „Skąd te liczby”.
  Po symulacjach: Packs Kingdoms na czele; kolejność bez zmian: 1-5.
 
@@ -87,8 +96,11 @@ TRZECIA KRÓTKA LISTA (2026-12-22, zasady przeczytane na rulespal.com/<nazwa>/ru
     Za: każde zagranie kosztuje i to ty wybierasz cenę kolorem ostatniej karty; napięcie między pozbywaniem się kart a wysokością; wyzwania dają różnorodność jak kampania, bez rozkładania. Obawa: najwięcej zasad, dużo tras przy pełnej ręce.
  2. Skyway (isaludo; solo, 40k). Trzy przejścia przez talię: z rynku bierzesz jeden z trzech stosików (2, 2 i 1 karta) i kładziesz na siatce 3x3; stos ma najwyżej 3 karty, spodnie wypadają. Cel: w każdym kolorze rosnący ciąg z co najmniej 5 kart po sąsiednich polach.
     ZASYMULOWANE (sim/skyway.mjs): na oślep 0%, na oko 15% (300), mocny 71% (80, błąd ok. 5); 17-18 tur, po 27 ustawień. Za: bardzo krótkie zasady, każda karta coś przykrywa. Obawa: wypatrywanie ścieżek w czterech kolorach naraz, w stronę kalkulusu (aplikacja może je pokazywać).
- 3. Loot the Loop (isaludo; solo, 53k), niezasymulowane. Talia to okrągła świątynia: odkryta liczba na wierzchu mówi, ile kart przełożyć na spód; zbierasz cztery asy i wychodzisz jokerem, figury to pułapki, trzy karty można odłożyć jako notatki. Oryginalne, ale to liczenie kart w talii.
- 4. River Rats (koop 1-4 i solo, 54k), niezasymulowane; zasady wreszcie odczytane. Razem układacie rękę pokerową z pięciu kart lepszą niż ręka szczura (część kart zakryta); kolor zagranej karty daje akcję, każdy as inną moc. Za: koop z niepełną wiedzą. Obawa: moce i zdolności wymagają ściągi.
+    * ZROBIONE: aplikacja sama znajduje drogi i pokazuje, co zmieni stosik na każdym polu. Podpowiedź Stolika wygrywa ok. 94% (481 partii), z celem po 6 kart 5% (195).
+ 3. Loot the Loop (isaludo; solo, 53k). Talia to okrągła świątynia: odkryta liczba na wierzchu mówi, ile kart przełożyć na spód; zbierasz cztery asy i wychodzisz jokerem, figury to pułapki, trzy karty można odłożyć jako notatki. Oryginalne, ale to liczenie kart w talii.
+    ZASYMULOWANE i ZROBIONE (sim/loot.mjs): na oślep 0%, plan o 1, 2, 3 marsze naprzód 10%, 24%, 30%; ok. 11% przegranych przed pierwszym marszem. Liczenie robi Stolik (widać całą pętlę i cele marszu), zostaje planowanie.
+ 4. River Rats (koop 1-4 i solo, 54k). Razem układacie rękę pokerową z pięciu kart lepszą niż ręka szczura (część kart zakryta); kolor zagranej karty daje akcję, każdy as inną moc. Za: koop z niepełną wiedzą. Obawa: moce i zdolności wymagają ściągi.
+    ZASYMULOWANE (sim/rats.mjs; małe próby, program liczy tylko do końca rundy): na oślep 0%, na oko solo 14% i we dwoje 6% (po 300), mocny solo 27% (81, błąd ok. 5), we dwoje 47% (30, błąd ok. 9). Ok. 7 rund, 8-9 opcji na decyzję, każda czynność i moc zachodzi.
  Słabsze: Vidrasso (2 os, lewy, 36k, dwa atuty, suma oczek 180: dużo dodawania), Less Than Three (2 os, zrzucanie układów, prostsze od Haggis), Saint Poker (wybór dwóch kart do pokera, sam układ).
  Nie na zwykłą talię albo inna gra o tej samej nazwie na rulespal: Bubble Gum, Lepidoptery, Alchemy, Fire, Abroad, Teutons; Tartli: tradycyjna, wiele meldunków.
  Wciąż bez zasad (szukane 2026-12-22 na rulespal, bez wyniku): reszta zwycięzców z listy niżej; zostaje wątek konkursu w Chrome.

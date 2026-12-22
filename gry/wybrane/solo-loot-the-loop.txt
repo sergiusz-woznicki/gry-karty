@@ -1,0 +1,56 @@
+LOOT THE LOOP
+Solo, 52 karty i joker, 10-15 min. Złodziej w okrągłej świątyni. Autor: Wil Wu (isaludo); zasady wg rulespal.com/loot-the-loop/rulebook. [P] = dopowiedziane przeze mnie.
+
+W skrócie: talia to świątynia w kształcie pętli, a karta na wierzchu to miejsce, w którym stoisz. Idziesz zawsze naprzód, przekładając karty z wierzchu na spód. Trzeba zebrać cztery asy i wylądować na jokerze, omijając figury.
+
+
+Karty
+
+ * A: klejnot. Potrzebujesz wszystkich czterech.
+ * 2-10: drobny łup, a zarazem długość marszu.
+ * W, D, K: pułapki.
+ * Joker: wyjście.
+
+
+Przygotowanie
+
+ * Potasuj 53 karty i trzymaj zakrytą talię w ręce. Zostaw miejsce na notatki (najwyżej 3 karty) i na łup.
+
+
+Tura: jedna z czterech czynności
+
+ * ROZEJRZYJ SIĘ: tylko gdy wierzchnia karta jest zakryta. Odkryj ją i następną, zostaw obie na miejscu. Tak zdobytej karty nie bierzesz.
+ * MARSZ: gdy wśród dwóch wierzchnich kart jest odkryta liczba, wybierz jedną z nich i przełóż dokładnie tyle kart z wierzchu na spód, bez zmiany kolejności. Te dwie też się liczą. Nowa wierzchnia karta to miejsce, w którym lądujesz:
+   zakryta: nic się nie dzieje, nawet jeśli to pułapka
+   odkryta liczba albo as: bierzesz ją do łupu
+   odkryta figura: przegrywasz
+   odkryty joker: z czterema asami wygrywasz, inaczej nic
+ * ODŁÓŻ: gdy na wierzchu jest odkryta liczba, a w notatkach są mniej niż trzy karty, przenieś ją do notatek.
+ * WRÓĆ: połóż dowolną notatkę odkrytą na wierzch talii.
+
+ Przykład: na wierzchu 4♦ 6♦ 10♥, zakryta, K♠, zakryta, W♥. Marsz o 4 kończy się na K♠, o 6 na W♥. Kładziesz na wierzch notatkę 7♣ i idziesz o 4: lądujesz na zakrytej karcie przed K♠.
+
+
+Koniec
+
+ * Wygrana: lądujesz na odkrytym jokerze i masz cztery asy. Wynik to liczba kart w łupie. Z asami w ręku nie musisz wychodzić od razu, możesz jeszcze zbierać.
+ * Przegrana: lądujesz na odkrytej figurze albo nie możesz zrobić nic.
+ * Odkryte karty w talii wolno przeglądać i liczyć zawsze, zakrytych nigdy.
+
+
+Podpowiedzi
+
+ * W pierwszym okrążeniu odkrywaj jak najwięcej i zapełniaj notatki. Zbierać zaczniesz w drugim.
+ * Notatki przesuwają wszystko o jeden: odłożenie przybliża dalsze karty, powrót oddala. To główny sposób, żeby trafić w asa.
+ * Na odkrytego asa albo jokera nie wchodź bez planu na następny ruch: gdy za jokerem leży figura albo zakryta karta, a notatek nie masz, utkniesz.
+ * Każda zdobyta liczba to mniej dróg. Im dłużej zostajesz, tym więcej wokół pułapek.
+ * Nie każdą kartę warto odkrywać: na zakrytą figurę można bezpiecznie wejść.
+ * Stolik pokazuje całą pętlę i sam odlicza kroki.
+
+
+Skąd te liczby (sim/loot.mjs)
+
+ * Wygrane: na oślep 0% (2000 partii). Program, który nie zna zakrytych kart i planuje o jeden marsz naprzód: 10% (1000), o dwa: 24% (553), o trzy: 30% (200, błąd ok. 3). To gra trudna, a planowanie się opłaca.
+ * Podpowiedź Stolika planuje o trzy marsze. Nie jest nieomylna.
+ * Ok. 11% partii przegrywa się, zanim zrobisz pierwszy marsz, bo na początku nie ma żadnej liczby. Wtedy po prostu zacznij od nowa.
+ * Partia ma ok. 25 marszów, wygrana daje zwykle 12-15 kart łupu.

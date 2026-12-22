@@ -1,0 +1,4 @@
+// Alpine Solitaire: jak często podpowiedź Stolika wygrywa: node sim/alpine-stolik.mjs partii prób poziom wyprawa,wyprawa ziarno (ograniczenie czasu: env MS)
+import G, { WYP, rada } from '../stolik/gry/alpine.js'; import { nowyMecz } from '../stolik/wspolne/stol.js'; import { los } from '../stolik/wspolne/los.js';
+const [N = 10, PR = 4, poziom = 'zwykly', W = 'zwykla', Z = 1] = process.argv.slice(2), KON = Date.now() + (+process.env.MS || 55000);
+for (const w of W === 'wszystkie' ? Object.keys(WYP) : W.split(',')) { let g = 0, n = 0, t = 0, k = 0; for (; n < +N && Date.now() < KON; n++) { const z = +Z * 1000 + n, s = G.rozdaj(nowyMecz(G, { poziom, wyprawa: w }, z), los(z)); while (!s.koniec) { G.graj(s, rada(s, +PR)); t++; } g += s.wygrana; k += s.szl.length; } console.log(`${w} ${poziom} ${g}/${n}, ruchów ${(t / Math.max(1, n)).toFixed(0)}, kamieni ${(k / Math.max(1, n)).toFixed(1)} z ${WYP[w].cel}`); }

@@ -132,6 +132,10 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node puzzle.mjs 24 150 1                          Puzzle Poker: bot Stolika przeciw chciwemu (partii, prób, ziarno)
  TYLKO=mocny node alpy.mjs 25 8 zwykly 11           Alpine Solitaire: partii, prób, tryb (lagodny|zwykly|ostry), ziarno
  TYLKO=mocny node skyway.mjs 40 10 21              Skyway: partii, prób, ziarno
+ MS=60000 node alpine-stolik.mjs 30 6 zwykly makalu,k2 9   Alpine: podpowiedź Stolika; partii, prób, poziom, wyprawy, ziarno
+ MS=45000 node skyway-stolik.mjs 100 30 1 5        Skyway: podpowiedź Stolika; partii, prób, ziarno, cel (5|6)
+ MS=45000 node loot.mjs 1000 3 10 1               Loot the Loop: podpowiedź Stolika; partii, głębokość (0 = na oślep), prób, ziarno
+ MS=45000 TYLKO=mocny node rats.mjs 2 100 12 1    River Rats: graczy, partii, prób, ziarno (TRYB=1: zaawansowany)
  node front.js 200 Xg; node front.js 200 XA '{"all":1}'   Front; solo do konca
  node mahjong.js 600 8 Xhhh                       Mahjong 4 os; XWW '{"wall":40}' solo, XWXW '{"wall":32}' koop
  node mj-pasjans.js 1000 4,4,4,4,4,4,4,4,4,4,4,4,4 1   Mahjong pasjans, 1 schowek
