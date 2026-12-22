@@ -181,6 +181,7 @@ M. ZDOBYWANIE KART (ze stołu, z licytacji, z draftu)
  * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4.
  * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 2·3·4 +3.
  * Quarters [inne-quarters]: 2, 4 os, 52k, średnia, K. DRA SIL TAB CIE. Okazje: NKD. Miary: 2·3·4 +3. Autor: Ákos Plesznivy, w stronę 7 Wonders. Na Stoliku we dwoje.
+ * Seven Waters [inne-seven-waters]: 1-2 os, 54k, średnia, K S. SIA RYN TAB. Okazje: DS. Miary: 2·3·4 +3. Autor: Kevin Privalle (2021), w stronę 7 Wonders Duel; solo z automą, trzy poziomy [P].
 
 
 ==============================================

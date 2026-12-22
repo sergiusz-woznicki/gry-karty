@@ -1,0 +1,6 @@
+// Seven Waters solo: node sim/seven.mjs [partii] [prób] [ziarno]   ile wygrywa bot z automą, która zaczyna z 20, 17, 14... punktami; zasady i bot: stolik/gry/seven.js. We dwoje: node sim/stolik.mjs seven 100 400,100
+import G, { rozbicie } from '../stolik/gry/seven.js'; import { mysl } from '../stolik/wspolne/bot.js'; import { los } from '../stolik/wspolne/los.js'; import { nowyMecz } from '../stolik/wspolne/stol.js';
+const [n = 60, prob = 200, od = 0] = process.argv.slice(2).map(Number), D = [], cz = [{}, {}];
+for (let i = od; i < od + n; i++) { const s = G.rozdaj(nowyMecz(G, { tryb: 'a20' }, i), los(i * 7 + 1)), l = los(i + 9); while (!s.koniec) { const L = G.ruchy(s); G.graj(s, s.tura ? 'automa' : prob && L.length > 1 ? mysl(G, s, { prob, ms: Infinity, los: l }).r : G.szybki(s, L, l)); }
+  const R = [0, 1].map(p => rozbicie(s, p)); R.forEach((r, p) => { for (const k in r) cz[p][k] = (cz[p][k] || 0) + r[k] / n; }); D.push(R[0].suma - R[1].suma); }
+console.log(`prób ${prob}, partii ${n}: ` + [20, 17, 14, 11].map(b => `${b}: ${(100 * D.filter(x => x + 20 - b > 0).length / n).toFixed(0)}%`).join(', ') + '; średnio ' + cz.map(c => Object.entries(c).filter(x => x[1]).map(([k, v]) => `${k} ${v.toFixed(1)}`).join(' ')).join(' | '));

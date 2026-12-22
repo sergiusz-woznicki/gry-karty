@@ -13,6 +13,7 @@
 //   losuj(s, kto, los) -> s'                                    kopia s z ukrytymi kartami wylosowanymi z punktu widzenia gracza
 //   steruje(s, p) -> gracz decydujący za miejsce p              (dziadek); domyślnie p
 //   szybki(s, L, los), kandydaci(s, L), ocena(s), horyzont, miesza(s), automat(s, los)   dla bota (bot.js); automat: ruch miejsca, które gra według reguł
+//   bot: ta sama gra z krótszą listą ruchów dla bota i podpowiedzi (Seven Waters)
 //   automatWTle: automat liczy się w wątku bota (ciężki, np. przebudowa stołu), a ekran pokazuje, że bot myśli
 //   wyjasnij(s, ja) -> ['html', ...]                          okno „?”: co znaczy to, co teraz na ekranie (zadania, przyciski, pojęcia)
 //   uklady(s) -> [[nazwa, przykład, uwaga], ...]             okno „?”: ściąga układów na górze (wspolne/uklady.js; przykład np. '7♥ 7♣', figury J Q K A)
@@ -66,7 +67,7 @@ export function pomoce({ mozna = new Set(), zazn = [], podp = null, gram = false
   const lewa = (n, t, { bierze = -1, tura = -1, miejsca = null } = {}) => { const M = miejsca || ({ 2: 'sn', 3: 'swe', 4: 'swne' }[n] || ''); if (!M) return `<div class="lewa lista">${Array.from({ length: n }, (_, p) => { const x = t.find(y => y.p === p); return `<span class="${bierze === p ? 'bierze' : ''}"><small>${imiona?.[p] ?? NAZWY[n][p]}</small><br>${x ? C.karta(x.k) : tura === p ? '?' : '·'}</span>`; }).join('')}</div>`; return `<div class="lewa${n === 2 ? ' dwie' : ''}">${[...M].map((g, p) => { const x = t.find(y => y.p === p); return `<span class="${bierze === p ? 'bierze' : ''}" style="grid-area:${g}">${x ? C.karta(x.k) : tura === p ? '?' : ''}</span>`; }).join('')}</div>`; };
   // ręka odkryta po rozdaniu, jako tekst
   const tekst = (t, o = {}) => reka(t, { ...o, klik: false });
-  return { cel, k, kz, reka, rzad, lewa, tekst, karta: C.karta, karty: C.karty, kolor: C.kolor };
+  return { cel, zazn, k, kz, reka, rzad, lewa, tekst, karta: C.karta, karty: C.karty, kolor: C.kolor };
 }
 // --- przebieg bieżącego rozdania jako tekst (pytanie do Claude'a i Gemini), z punktu widzenia gracza ja ---
 // W trakcie rozdania: własne ruchy, cudze tylko jawne: karta z pełnej lewy, ruch z G.opis (ten i tak idzie do dziennika) albo G.jawny(s, r, p).

@@ -1,0 +1,69 @@
+SEVEN WATERS
+2 os albo solo z automą, talia 52 i dwa jokery, ok. 20 min. Karty z piramidy i budowanie przed sobą. Autor: Kevin Privalle (2021), w stronę 7 Wonders Duel.
+
+W skrócie: dwa parki wodne. Bierzesz karty z piramidy i budujesz z nich zjeżdżalnie, rzekę i basen. Każda karta pasuje w kilka miejsc, a wzięcie karty odsłania następną przeciwnikowi.
+
+
+Przygotowanie
+
+ * Piramida z 28 kart: rzędy po 1, 2, 3... 7, każdy niższy przykrywa wyższy. Rzędy 1, 3, 5 i 7 odkryte, 2, 4 i 6 zakryte.
+ * Każdy dostaje cztery odkryte liny: z 1, 2, 3 i 4 kart.
+ * Każdy 3 karty na rękę. Cała talia jest w grze.
+
+
+Tura: jedno z trzech
+
+ * WEŹ kartę z piramidy na rękę. Dostępna jest ta, na której nic nie leży. Jeśli odsłoniła zakrytą, odwróć tamtą. Na ręce najwyżej 7 kart.
+ * BUDUJ w jednym miejscu, dowolnie wieloma kartami z ręki.
+ * ODRZUĆ dowolnie wiele kart, zakrytych. Na koniec kosztują.
+
+
+Miejsca
+
+ * ZJEŻDŻALNIA: karty o sumie dokładnie takiej jak jedna z twoich lin, wszystkie naraz. A 1, W D K 10, joker w linie 10. Po zbudowaniu masz od razu dodatkową akcję, dowolną, także następną zjeżdżalnię.
+   Obaj razem zbudujecie najwyżej siedem zjeżdżalni. Kto się spóźni, nie dokończy czwartej.
+ * RZEKA: kolejne liczby, kolory dowolne, A na dole, K na górze. Zacznij od dowolnie długiego ciągu, potem dokładaj; w jednej turze tylko z jednej strony.
+ * BASEN: karty jednego koloru, zawsze tego samego.
+ * MOTYW: raz w grze jedna zakryta karta, nie joker. Jej kolor da punkty na koniec.
+ * Joker z ręki to dowolna karta (w zjeżdżalni 1-10). Rzeki i basenu nie zaczniesz samymi jokerami.
+
+ Przykład: liny 7♦ (7) i 2♣ 3♠ (5). Kładziesz 4♦ 3♦ na pierwszą, w dodatkowej akcji 5♥ na drugą, w następnej dodatkowej bierzesz kartę z piramidy.
+
+
+Koniec
+
+ * Ktoś wziął ostatnią kartę piramidy: każdy ma jeszcze jedną turę, najpierw przeciwnik. Wolno w niej nic nie robić.
+ * Punkty:
+   2 za każdą kartę w zjeżdżalniach (bez kart z lin).
+   1 za każdą kartę w rzece.
+   5 za basen większy niż u przeciwnika. Równe: nikt.
+   Motyw: 1 za każdą kartę jego koloru w twoim parku, razem z nim samym i z linami zbudowanych zjeżdżalni. Joker się nie liczy.
+   -1 za kartę na ręce, -2 za odrzuconą.
+ * Remis: większy basen.
+
+
+Solo z automą
+
+ * Automa nie ma lin ani ręki. Jej talia to 13 kart, które zostały. Odkryj z niej pierwszą (joker: weź inną): zaczyna basen automy. Dołóż do niego karty tego koloru z dolnego rzędu piramidy.
+ * Zaczynasz. Limit siedmiu zjeżdżalni nie działa.
+ * Tura automy: odkryj kartę z jej talii. Automa bierze z piramidy dostępną kartę w tym kolorze; nie ma: w tej barwie (czerwone, czarne); nie ma: jakąkolwiek. Z kilku tę najdalej z lewej. Joker pasuje zawsze, a odkryty z jej talii znaczy: pierwsza z lewej. Tak samo, gdy jej talia się skończy.
+ * Wzięta karta: ta sama wartość co odkryta to zjeżdżalnia; inaczej, jeśli pasuje do basenu, basen; inaczej rzeka, bez kolejności. Joker: basen. Odkryta karta wypada z gry.
+ * Ty masz po ostatniej karcie piramidy jeszcze jedną turę.
+ * Punkty automy: 20, 3 za zjeżdżalnię, 1 za kartę w rzece, 5 za większy basen. Twoje jak we dwoje.
+ * Łatwiej [P]: automa ma na start 17 (normalnie) albo 14 (łatwo) zamiast 20.
+
+
+Podpowiedzi
+
+ * Zjeżdżalnia płaci za karty, nie za sumę: 26 z pięciu małych kart daje 10 punktów, z trzech dużych 6. Zbieraj asy, 2, 3 i 4.
+ * Motyw wybieraj późno, gdy widać, którego koloru masz najwięcej. Policz też liny.
+ * Zjeżdżalnia to darmowa tura. Zbuduj ją wtedy, gdy w dodatkowej akcji masz co wziąć.
+ * Zanim weźmiesz kartę, sprawdź, co odsłaniasz.
+
+
+Skąd te liczby (sim/stolik.mjs seven, sim/seven.mjs, bot Stolika)
+
+ * 400 prób na ruch przeciw 100: 62% do 30%; 200 przeciw prostemu graczowi 94% (po 100 partii, błąd ok. ±5).
+ * Zaczynający wygrywa 48-49%. Średnio po 29 punktów, ok. 21 tur na gracza.
+ * Na partię razem 6,6 zjeżdżalni, więc limit siedmiu zwykle działa. Rzeka, basen i motyw są w prawie każdej partii, odrzucanie w 2%.
+ * Solo, bot 500 prób, 90 partii: przy 20 punktach automy wygrywa 37%, przy 17 68%, przy 14 91%. Prosty gracz przy 20: 1%. Najwięcej dają zjeżdżalnie (ok. 23 punkty) i motyw (9), basen automa ma prawie zawsze większy.
