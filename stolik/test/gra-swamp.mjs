@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict'; import G, { ruchyZ, zapasc, rada } from '../gry/swamp.js'; import { S } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const nowa = z => G.rozdaj(nowyMecz(G, {}, z), los(z)), Z = t => [...t.replace(/\s/g, '')].map(c => '.NKDA'.indexOf(c) - 1), jest = (z, a, b) => ruchyZ(z).some(m => m.z === a && m.d === b);
+// N niedźwiedź 0, K kaczka 1, D dzik 2, A aligator 3
+{ const z = Z('AD.. KAK. N..N'); assert.ok(jest(z, 0, 1), 'aligator zjada dzika w poziomie'); assert.ok(!jest(z, 0, 4), 'aligator nie chodzi w pionie'); assert.ok(jest(z, 5, 4) && jest(z, 5, 6)); assert.ok(jest(z, 8, 4), 'niedźwiedź zjada kaczkę w pionie'); assert.ok(!ruchyZ(z).some(m => m.z === 11), 'puste pole to nie ruch'); assert.ok(!jest(z, 1, 5), 'dzik nie zjada aligatora'); }
+{ const z = Z('.A.. .N.. ....'); assert.ok(jest(z, 5, 1)); assert.equal(ruchyZ(z).length, 1); }
+{ const z = Z('DN.. K... ....'); assert.ok(jest(z, 0, 4)); assert.ok(!jest(z, 0, 1), 'sam dzik nie zje niedźwiedzia'); z[4] = 2; assert.ok(jest(z, 0, 1), 'dzik obok dzika'); z[4] = -1; z[5] = 2; assert.ok(!jest(z, 0, 1), 'po skosie się nie liczy'); assert.ok(!jest(z, 5, 1)); }
+assert.ok(!jest(Z('...D K... ....'), 3, 4), 'przez krawędź się nie chodzi');
+assert.equal(zapasc(Z('.NNN .... ....')), 0); assert.equal(zapasc(Z('..NN N... ....')), -1); assert.equal(zapasc(Z('A... A... A...')), 3); assert.equal(zapasc(Z('AAA. .... ....')), -1); assert.equal(zapasc(Z('N... N... N...')), -1); assert.equal(zapasc(Z('DDD. .... ....')), -1);
+for (let q = 1; q < 200; q++) { const s = nowa(q); assert.equal(zapasc(s.z), -1); assert.ok(ruchyZ(s.z).length); assert.equal(s.talia.length, 40); s.g.forEach((k, i) => assert.ok(S(k) === s.z[i] || s.z[i] === 1)); }
+// tury po 1, 2, 3, 4 ruchy: razem 40, tyle co kart w talii; uzupełnianie dopiero po turze
+{ let w = 0; for (let q = 1; q <= 10; q++) { const s = nowa(q); let n = 0; while (!s.koniec) { const t = s.nrTury, p = s.z.filter(c => c < 0).length; assert.equal(p, s.ruch); G.graj(s, rada(s, 15)); n++; if (!s.koniec) assert.equal(s.nrTury > t, s.ruch === 0); } if (s.wygrana) { w++; assert.equal(n, 40); assert.equal(s.nrTury, 16); } else assert.ok(s.talia.length); } assert.ok(w >= 3, `wygrane ${w} z 10`); }
+{ const s = nowa(4), t = structuredClone(s); t.talia.reverse(); assert.deepEqual(rada(s, 10), rada(t, 10)); }
