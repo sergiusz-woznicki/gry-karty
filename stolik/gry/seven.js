@@ -60,7 +60,7 @@ function sensowne(s) {
 }
 
 const G = {
-  id: 'seven', nazwa: 'Seven Waters', krotko: 'Dwa parki wodne: karty z piramidy na zjeżdżalnie, rzekę, basen i motyw (w stronę 7 Wonders Duel)', plik: 'wybrane/inne-seven-waters.txt',
+  id: 'seven', nazwa: 'Seven Waters', krotko: 'Dwa parki wodne: karty z piramidy na zjeżdżalnie, rzekę, basen i motyw (w stronę 7 Cudów Świata: Pojedynek)', plik: 'wybrane/inne-seven-waters.txt',
   wersja: 'we dwoje z botem albo solo z automą. Aplikacja liczy sumy: dotknij liny, a podświetlą się karty, z których da się ją złożyć.',
   opcje: [{ id: 'tryb', nazwa: 'Tryb', lista: [['2', 'we dwoje z botem'], ['a14', 'solo z automą, łatwo'], ['a17', 'solo z automą, normalnie'], ['a20', 'solo z automą, trudno (oryginał)']] }],
   mecz: (o, l) => ({ n: 2, start: o.tryb[0] === 'a' ? 0 : Math.floor(l() * 2) }), nazwy: m => imiona({ auto: m.o && m.o.tryb[0] === 'a' }),

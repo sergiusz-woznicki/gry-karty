@@ -100,7 +100,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + zawsze da się ułożyć, ok. 6 ruchów do wyboru, bez planu 0%.
 [ZROBIONE] Feast Regale: solo. Plik solo-feast-regale.
    + co najmniej 92% rozdań do wygrania, bez planu 4%. - do 48 ustawień na kartę, bliżej kalkulusu. Odmiany 2-4 os nie badałem.
-[ZROBIONE] Seven Waters: 2 os i solo, konkurs 2021, 2. ogólnie, w stronę 7 Wonders Duel. Plik inne-seven-waters.
+[ZROBIONE] Seven Waters: 2 os i solo, konkurs 2021, 2. ogólnie, w stronę 7 Cudów Świata: Pojedynek. Plik inne-seven-waters.
    + każda karta pasuje w kilka miejsc, spór o piramidę. - dokładne sumy.
 [ZROBIONE] Deck of Spies: solo, konkurs 2021, 1. ogólnie i 1. solo. Plik solo-deck-of-spies. Wygrane 63%.
    + budowa talii, wydana karta boli. - dodawanie do 13, podobne do Card Capture.
