@@ -1,0 +1,71 @@
+THE GAUNTLET: DWADZIEŚCIA PRÓB
+Solo, 10 min. Dwa tryby: przechodzisz próby albo sam je układasz. Autor: Lee Stemkoski (2025), wersja 3.0.
+Talia: 52k + 2 jokery (jokery to mikstury).
+
+W skrócie: masz cztery karty na ręce. Każdą próbę pokonujesz dwiema, które do niej pasują. Gdy żadne nie pasują, dobierasz i odrzucasz, a talia się kończy. Liczy się, które dwie karty zostawisz na później.
+
+
+Przygotowanie (as to 1)
+
+ * Loch: czarne A-10, czyli dwadzieścia prób, i figury. Potasuj, a 10♠ połóż na sam spód.
+ * Akcje: czerwone A-10. Potasuj osobno. Kolor akcji nie ma znaczenia.
+ * Dwa jokery odkryte obok: mikstury.
+ * Figury do wyboru: wszystkie, tylko czerwone (łatwiej), żadne (jak grasz pierwszy raz) albo tylko czarne (najtrudniej).
+
+
+Próba
+
+ 1. Dobierz akcje, aż masz cztery.
+ 2. Odkrywaj karty lochu, aż wyjdzie liczba. To próba, a liczba to jej poziom. Figury po drodze działają tak:
+    ♣ odrzuć kartę akcji.
+    ♠ poziom o 1 wyżej, najwyżej 10.
+    ♦ poziom o 1 niżej, najmniej 1. Użyj teraz albo odłóż na później.
+    ♥ odrzuć ją zamiast karty akcji. Użyj teraz albo odłóż na później.
+ 3. Odrzuć dwie karty akcji, które pasują:
+    ♣ STWÓR: karty równe albo sąsiednie, razem więcej niż poziom. Na siódemkę dobre są 4 5 i 8 8, a 4 6 i 2 3 nie.
+    ♠ CZAR: suma albo różnica równa dokładnie poziomowi. Na piątkę dobre są A 4 i 3 8.
+    Żadne nie pasują: dobierz kartę, potem jedną odrzuć. Powtarzaj, aż się uda.
+ 4. Odłóż próbę i zacznij następną.
+
+ * Mikstura: wypij ją, kiedy chcesz, raz każdą. Ręka i odrzucone akcje wracają do talii, tasujesz i dobierasz cztery. Nie w trakcie odrzucania. [P]
+
+
+Koniec
+
+ * Pokonana 10♠: wygrana. Policz karty na ręce i w talii akcji: 0-3 brąz, 4-6 srebro, 7 i więcej złoto.
+ * Nic nie pasuje, talia akcji pusta, mikstury wypite: przegrana.
+
+
+Drugi tryb: mistrz prób
+
+ Teraz ty układasz próby, a śmiałek gra sam według stałych reguł. Chcesz, żeby padł przed końcem.
+
+ 1. Śmiałek ma odkryty rząd kart. Dokłada z lewej, aż są trzy. Ty dobierasz z lochu, aż masz cztery próby. Figury po drodze odkładasz obok i dobierasz dalej.
+ 2. Wybierz próbę z ręki. Figury ♦ działają od razu. Czarnych użyj, kiedy chcesz: ♠ to poziom o 1 wyżej, ♣ zabiera śmiałkowi kartę z prawej.
+ 3. Śmiałek dokłada karty, aż jakieś dwie pasują, i odrzuca je. Gdy pasuje kilka par, bierze tę najbliżej prawej strony: najpierw patrz na jej lewą kartę, potem na prawą. [P]
+    Pusta talia: pije miksturę i kładzie cztery nowe karty.
+ 4. Zostało więcej niż dwie karty: odrzuca od prawej, aż są dwie. Każda figura ♥ ratuje jedną kartę.
+
+ * Śmiałkowi brakło kart i mikstur: wygrywasz. Pokonał wszystkie próby: przegrywasz.
+ * Tu czarne figury pomagają tobie, a czerwone śmiałkowi.
+
+ [P]: tego oryginał nie mówi, dopowiedziane tutaj.
+ Oryginał ma też pojedynek na dwie osoby, śmiałek przeciw mistrzowi prób. Tutaj go nie ma.
+
+
+Podpowiedzi
+
+ * Gdy pasuje kilka par, patrz na dwie karty, które zostaną, nie na te, które oddajesz.
+ * Pamiętaj, jakie próby jeszcze są w lochu. Duże ♣ biją tylko duże karty, po dwie obok siebie.
+ * Mikstury nie pij za wcześnie: im więcej odrzuconych, tym więcej odzyskasz.
+ * Na 10♠ potrzebujesz dwóch kart o sumie 10.
+ * Mistrz prób: dawaj próbę, do której nic w rzędzie nie pasuje i mało co z talii pomoże.
+
+
+Skąd te liczby (sim/gauntlet.mjs; losowy i prosty po 300 partii, mocny po 60)
+
+ * Losowy bierze pierwszą lepszą parę, prosty patrzy, które dwie karty zostawić, mocny sprawdza każdy ruch dogrywkami.
+ * Śmiałek, wszystkie figury: losowy wygrywa 18%, prosty 89%, mocny 95% i kończy zwykle ze złotem. Prawie każdą partię da się wygrać.
+ * Tylko czerwone: 40 / 96 / 95%. Bez figur: 26 / 71 / 85%. Tylko czarne: 9 / 54 / 50%, tu już sporo zależy od kart.
+ * Mistrz prób: wszystkie figury 35 / 93 / 97%, bez figur 35 / 92 / 98%, tylko czerwone 15 / 79 / 93%, tylko czarne 58 / 97 / 100%. Dla mistrza najtrudniej jest z samymi czerwonymi.
+ * Partia to około 40 decyzji śmiałka albo 20 mistrza.

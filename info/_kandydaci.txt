@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 36, czeka 3, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
+ Dziś: zrobione 38, czeka 0, do decyzji 0, nieznane 70, odradzam 31, odrzucone 10.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -159,15 +159,15 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
 (Niżej gry zaakceptowane przez usera 2026-12-23. Teksty zasad w _ref/zasady/.)
-[CZEKA] Shadow Market (Drew Grgich, konkurs 2025, 2. wieloosobowa, thread/3617857): 3-4 os jedną talią, 15-20 min. Zasady przeczytane w całości 2026-12-23: _ref/zasady/shadow-market.txt. Claude: raczej TAK, z dwoma botami.
-   Zaczynający pasuje i dobiera, odrzuca 6-10 dla mocy koloru (filtr, dobranie, kradzież, wymiana) albo wystawia kartę rynku. Wszyscy naraz kładą stawkę: najwyższa suma bierze kartę i traci całą stawkę, reszta zabiera swoje karty. As to 0, blef. Na końcu jedna licytacja o wszystko.
-   + ta sama karta to pieniądz albo moc, krótkie zasady, blisko Kamienic, które user ma na 4 [user: to zaleta, nie wada]. - stawki w ciemno, czyli trochę zgadywania; sumy liczy Stolik; nie na dwie osoby.
-[CZEKA] A Matter of Honor (Edin Mujadžević, konkurs 2023, 1. wieloosobowa, thread/3199688): 2 os, 52k, 15 min, pojedynek z budową talii. Zasady przeczytane w całości 2026-12-23: _ref/zasady/a-matter-of-honor.txt. Claude: TAK, najpierw symulacja.
+[ZROBIONE] Shadow Market: 3-4 os (Drew Grgich, 2025). Plik inne-shadow-market.
+   + przegrana stawka wraca, wygrana przepada, więc liczy się wyczucie, ile kto da. - dużo pasów i zbierania, licytacji ze trzy na partię; z mocy opłaca się prawie tylko ♣.
+[ODRZUCONE] A Matter of Honor (Edin Mujadžević, konkurs 2023, 1. wieloosobowa, thread/3199688): 2 os, 52k, 15 min, pojedynek z budową talii. Zasady przeczytane w całości 2026-12-23: _ref/zasady/a-matter-of-honor.txt. Claude: TAK, najpierw symulacja.
    Draft ośmiu kart 2-5 na startową talię. Co turę jedna karta: ♦ kupno, ♣ atak, ♥ leczenie, ♠ obrona w turze rywala, albo wyrzucasz słabą kartę z gry. Figury zostają na stole i wzmacniają kolor, as je zdejmuje. Brakujące pieniądze dopłacasz życiem, ceny figur rosną z zakupami.
    + kilka dróg, prawie bez losu, „zakup boli”; recenzent w wątku 8/10. - inny tester: opłaca się tylko od razu atakować (wada Zaciągu), to trzeba zmierzyć; rynek zawsze ten sam.
-[CZEKA] Gauntlet: The Twenty Trials (Lee Stemkoski, konkurs 54 kart 2025, 2. miejsce): solo albo 2 os, 52k i 2 jokery, 10 min. Zasady wersji 3.0 (zwykła talia; dopiero 4.0 ma własną) w całości: _ref/zasady/gauntlet.txt. Claude: może.
-   Dwadzieścia prób, na każdą odrzucasz dwie z czterech kart z ręki. ♣: karty równe albo sąsiednie o sumie większej niż próba. ♠: suma albo różnica dokładnie równa próbie. Nie pasuje: dobierasz i odrzucasz, a talia się kurczy. Dwie mikstury ją odnawiają. Czerwone figury pomagają i można je odłożyć na później, czarne szkodzą.
-   + krótka, cztery stopnie trudności; drugi tryb solo: to ty układasz próby, żeby wykończyć śmiałka; pojedynek dla dwojga z różnymi rolami. - ciągłe dodawanie i odejmowanie (na Stoliku pasujące pary można podświetlać); sporo zależy od tego, co przyjdzie. Bez symulacji.
+   Zmierzone 2026-12-23 (sim/honor.mjs, po 16-40 partii): sam atak nie działa (2 wygrane na 30 z botem). Ale dwaj dobrzy gracze w 31-43% partii się blokują: ♣ i ♠ w kółko, bez końca. Rynek prawie martwy: 4 zakupy na partię u obu razem, figury i asy rzadko.
+   Poprawka „♠ użyty do obrony wypada z gry”: pat 5%, partia około 15 tur na osobę, ale zakupów jeszcze mniej (2,6). Odrzucone przez usera 2026-12-23: budowę talii w pojedynku mamy w Zaciągu i Pograniczu, tu płytsza.
+[ZROBIONE] Gauntlet: The Twenty Trials: solo, dwa tryby (Lee Stemkoski, 2025). Plik solo-gauntlet.
+   + krótka, dobra gra wygrywa prawie zawsze, losowa rzadko; drugi tryb: ty układasz próby. - ciągłe dodawanie i odejmowanie, na Stoliku pasujące karty są podświetlone. Pojedynek dla dwojga z oryginału niezrobiony.
 
 [NIEZNANE] Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). - potrzebuje 6 kości; walka z figurami, a Regicide ma u usera 1.
 [NIEZNANE] Kni54ts: konkurs 2022, 1. solo.
@@ -240,21 +240,22 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [NIEZNANE] Syndicate: isaludo (Wil Su). _spis, sekcja S: „odpuszczone” z resztą Isaludo, ale Skyway i Loot the Loop z tej reszty wyszły dobrze.
 [NIEZNANE] Hide and Seek: isaludo (Wil Su). Jak Syndicate.
 
-[ODRADZAM] Jackhammer (Femtitvå, user się zgadza, p12): z Hey, That's My Fish. Chodzenie po siatce 6x6, wszystko odkryte, samo liczenie; ważny najsłabszy kolor.
-[ODRADZAM] Time of Death (Femtitvå, user się zgadza, p13-14): z Sleuth. Zgadywanie dwóch kart rywala pytaniami tak/nie, z notatkami; sama dedukcja.
-[ODRADZAM] Turncoat (Femtitvå, user się zgadza, p8): 2-4 os, misje i ukryty zdrajca. We dwoje nie ma kogo podejrzewać; jedno oskarżenie kończy grę.
-[ODRADZAM] Break In (Femtitvå, user się zgadza, p9): z Diamant. Odkrywasz karty i uciekasz przed strażnikiem; sam los i odwaga.
-[ODRADZAM] Virus (Femtitvå, user się zgadza, p15-16): z Cash 'n Guns. Jednoczesne gesty, samo zgadywanie, zabawa towarzyska.
-[ODRADZAM] Hatchet (Femtitvå, user się zgadza, p18): zakrywanie symboli na kartach; dobierasz i kładziesz, na Stoliku bez sensu.
-[ODRADZAM] The Four Winds: koop 3-4 os, konkurs 2025. Karty szybko się kończą, gra się na oślep.
 [ODRADZAM] Polarité: konkurs 2025, 3. wieloosobowa (thread/3569377). Pełna informacja, samo liczenie.
-[ODRADZAM] Chowdah: konkurs 2024, 3. wieloosobowa (thread/3361126). Dwie talie, remik.
-[ODRADZAM] Revolution / Mitch: pagat, 3-5 os. Proste układanie, zawiła punktacja.
-[ODRADZAM] Tartli: 2 os, tradycyjna, wiele meldunków.
 [ODRADZAM] Mate, Besikovich's Game, Stucco, Parity, Abstrac, Packnstack: pełna informacja, samo liczenie.
-[ODRADZAM] Szal francuski: pasjans, dubluje Mahjong pasjans.
-[ODRADZAM] Klamra, Kolej żelazna, Brylant, Uwaga: pasjanse z zakrytym talonem.
-[ODRADZAM] Briscola, Golf, Spite & Malice, Speed, Blitz, Palace, Crazy Eights, Red Dog, Knockout Whist: dużo losu albo zręczność.
+
+[ODRZUCONE] Jackhammer (Femtitvå, user się zgadza, p12): z Hey, That's My Fish. Chodzenie po siatce 6x6, wszystko odkryte, samo liczenie; ważny najsłabszy kolor.
+[ODRZUCONE] Time of Death (Femtitvå, user się zgadza, p13-14): z Sleuth. Zgadywanie dwóch kart rywala pytaniami tak/nie, z notatkami; sama dedukcja.
+[ODRZUCONE] Turncoat (Femtitvå, user się zgadza, p8): 2-4 os, misje i ukryty zdrajca. We dwoje nie ma kogo podejrzewać; jedno oskarżenie kończy grę.
+[ODRZUCONE] Break In (Femtitvå, user się zgadza, p9): z Diamant. Odkrywasz karty i uciekasz przed strażnikiem; sam los i odwaga.
+[ODRZUCONE] Virus (Femtitvå, user się zgadza, p15-16): z Cash 'n Guns. Jednoczesne gesty, samo zgadywanie, zabawa towarzyska.
+[ODRZUCONE] Hatchet (Femtitvå, user się zgadza, p18): zakrywanie symboli na kartach; dobierasz i kładziesz, na Stoliku bez sensu.
+[ODRZUCONE] The Four Winds: koop 3-4 os, konkurs 2025. Karty szybko się kończą, gra się na oślep.
+[ODRZUCONE] Chowdah: konkurs 2024, 3. wieloosobowa (thread/3361126). Dwie talie, remik.
+[ODRZUCONE] Revolution / Mitch: pagat, 3-5 os. Proste układanie, zawiła punktacja.
+[ODRZUCONE] Tartli: 2 os, tradycyjna, wiele meldunków.
+[ODRZUCONE] Szal francuski: pasjans, dubluje Mahjong pasjans.
+[ODRZUCONE] Klamra, Kolej żelazna, Brylant, Uwaga: pasjanse z zakrytym talonem.
+[ODRZUCONE] Briscola, Golf, Spite & Malice, Speed, Blitz, Palace, Crazy Eights, Red Dog, Knockout Whist: dużo losu albo zręczność.
 
 [ODRZUCONE] Beanstalks (Mark, konkurs 2025, thread/3570031): 2 os, 54k, 10 min. Zasady przeczytane w całości 2026-12-23: _ref/zasady/beanstalks.txt. User 2026-12-23.
    Wyścig, kto pierwszy ułoży A-10 w jednej barwie; dwie łodygi naraz. Dobierasz 2 i odrzucasz 1 albo bierzesz odrzuconą; możesz przyciąć łodygę za lepsze dobranie. W wymienia kartę z rywalem, D szuka następnej, K zmienia barwę.
