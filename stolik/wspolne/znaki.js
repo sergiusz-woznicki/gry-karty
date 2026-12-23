@@ -3,16 +3,16 @@
 // Ten sam znak = to samo w każdej grze. Tylko emoji sprzed 2019 (starszy Android).
 //   🎴 dobierz   ♻ z odrzuconych   🗑 odrzuć   💥 usuń z gry   ↩ wraca   🔄 zamień   👁 podejrzyj   💰 pieniądze   ⚔ atak   🛡 ochrona   ❤ leczenie
 //   👣 ruch   ➡ przenieś   💤 uśpij   ❄ zamroź   ⏩ dodatkowa akcja   ★ dowolna karta   ⇅ u obu   ↓ tylko u siebie
+//   All In, symbole z kart (talie.js): ▮ fioletowa karta   ▯ biała   ⇄ biała ze strzałkami   ✋n ręka z liczbą   ◎ moneta   🌀 spirala   👁 oko
 //   🙃 na odwrót   ⭐ punkty   🎒 schowek   🌲 las   👤 ludzie albo pionek   💎 klejnot   💀 pułapka   🚪 wyjście
-import { S, R, DRUGA, ZNAK, ranga } from './karty.js'; import { ROSLINY, symbole } from '../spec/talie.js';
+import { S, R, DRUGA, ZNAK, ranga } from './karty.js'; import { ROSLINY, symbole, ikona, ikony } from '../spec/talie.js';
 const as = k => R(k) === 1 || R(k) === 14, fig = k => S(k) < 4 && R(k) > 10 && R(k) < 14, jok = k => S(k) === 4, ros = k => !!ROSLINY[k & 127];
 // moc zależna od koloru: tablica ♣ ♦ ♥ ♠
 const kolory = t => (s, k) => jok(k) ? null : t[S(k)];
 // doradcy: jeden na rangę, bez koloru; n: [nazwa, opis] asa, króla, damy, waleta
 const doradcy = n => (s, k, ja, stol) => { const i = !stol || jok(k) ? -1 : as(k) ? 0 : fig(k) ? 14 - R(k) : -1; return i < 0 ? null : [['🙃', '🔄', '👁', '🔄🎒'][i], n[i][1], true, n[i][0]]; };
-// All In: znaki symboli z karty, opisy zależą od gry
-const symb = (Z, O) => (s, k) => { const y = [...symbole(k)].map(x => /\d/.test(x) ? ['n', x] : [x, x]).filter(([x]) => O[x]); return y.length ? [y.map(([x, n]) => Z[x] + (x === 'n' ? n : '')).join(''), y.map(([x, n]) => `${n}: ${O[x].replace('#', n)}`).join('; ')] : null; };
-const ALLIN = { F: '🎴', B: '♻', W: '🔄', n: '🔎', M: '💰', S: '💤', O: '👁' };
+// All In: ikony symboli z karty (talie.js), opisy zależą od gry
+const symb = O => (s, k) => { const y = [...symbole(k)].map(x => /\d/.test(x) ? ['n', x] : [x, x]).filter(([x]) => O[x]); return y.length ? [ikony(y.map(x => x[1]).join('')), y.map(([x, n]) => `${ikona(n)} ${O[x].replace('#', n)}`).join('; ')] : null; };
 
 export const MOCE = {
   cuttle(s, k, ja) {
@@ -72,12 +72,12 @@ export const MOCE = {
   },
   zima: (s, k) => as(k) && !jok(k) ? ['🛡', 'as obok palącego się ogniska: zima zgasi najpierw jego'] : null,
   // --- All In ---
-  gabinet: symb(ALLIN, { F: 'dobierz z talii', B: 'weź wierzch odrzuconych', W: 'wymiana karty', n: 'odkryj # z talii, weź jedną', M: 'olśnienie (moneta)', S: 'pacjent zasypia, najbliższy dzwonek go nie liczy', O: 'ręce otwarte do końca twojej następnej tury' }),
-  maszyna: symb({ ...ALLIN, S: '💬' }, { F: 'dobierz z talii', B: 'weź z ekspozycji', W: 'wymień z ekspozycją', n: 'odkryj # z talii, weź jedną', M: 'żeton runy', S: 'partner mówi najwyższy układ (solo: podejrzyj dwie z talii)', O: 'partner pokazuje cztery karty (solo: podejrzyj dwie z talii)' }),
-  sen: symb({ ...ALLIN, S: '⤓' }, { M: 'wspólny żeton runy', S: 'widoczna scena idzie na spód', n: 'obejrzyj # następnych scen i ułóż', O: 'ręce odkryte do końca następnej lewy' }),
+  gabinet: symb({ F: 'dobierz z talii', B: 'weź wierzch odrzuconych', W: 'wymiana karty', n: 'odkryj # z talii, weź jedną', M: 'olśnienie (moneta)', S: 'pacjent zasypia, najbliższy dzwonek go nie liczy', O: 'ręce otwarte do końca twojej następnej tury' }),
+  maszyna: symb({ F: 'dobierz z talii', B: 'weź z ekspozycji', W: 'wymień z ekspozycją', n: 'odkryj # z talii, weź jedną', M: 'żeton runy', S: 'partner mówi najwyższy układ (solo: podejrzyj dwie z talii)', O: 'partner pokazuje cztery karty (solo: podejrzyj dwie z talii)' }),
+  sen: symb({ M: 'wspólny żeton runy', S: 'widoczna scena idzie na spód', n: 'obejrzyj # następnych scen i ułóż', O: 'ręce odkryte do końca następnej lewy' }),
   przepowiednie: (s, k) => s.faza !== 'odloz' || jok(k) ? null : ['=' + [3, 0, 2, 1][S(k)], `odłożona dodaje do zapowiedzi ${[3, 0, 2, 1][S(k)]}`],
 };
 export const moc = (G, s, k, ja, stol = false) => (MOCE[G.id] && MOCE[G.id](s, k, ja, stol)) || null;
 export const mocHTML = (G, s, k, ja, stol = false) => { const m = moc(G, s, k, ja, stol); return m ? `<small class="moc${m[2] === false ? ' slaba' : ''}" data-k="${k}"${stol ? ' data-stol="1"' : ''}>${m[0]}</small>` : ''; };
-// okno „?”: wszystkie znaki tej gry, każdy opis raz (All In: litery symboli objaśnia już wyjasnij)
+// okno „?”: wszystkie znaki tej gry, każdy opis raz (All In: symbole objaśnia już wyjasnij)
 export function legenda(G, s, ja = 0) { if (!MOCE[G.id] || ['gabinet', 'maszyna', 'sen'].includes(G.id)) return []; const w = new Map(); for (const stol of [false, true]) for (const d of [0, DRUGA]) for (let r = 0; r < 15; r++) for (let c = 0; c < 5; c++) { const m = moc(G, s, c * 16 + r + d, ja, stol); if (m && !w.has(m[1])) w.set(m[1], m[0]); } return [...w].map(([o, z]) => `<b class="znak">${z}</b> ${o}`); }

@@ -78,10 +78,10 @@ Wszystkie przeszły przez symulator, żadna nie była na stole. Imiona jak w ksi
 ==============================================
 
 Zegar (♠), maska (♥), skarabeusz (niebieski), drzewo (♣). Symbole od góry:
-F fioletowa karta, B biała, W biała ze strzałkami, n ręka z liczbą, M moneta, S spirala, O oko.
+▮ fioletowa karta, ▯ biała, ⇄ biała ze strzałkami, ✋ ręka z liczbą, ◎ moneta, 🌀 spirala, 👁 oko.
 
- * Zegar: 2 FFF, 3 FFB, 4 4M, 5 FBM, 6 5S, 7 BM, 8 4, 9 BFS, 10 FF, W BS, D 3, K BS, A F.
- * Maska: 2 FFM, 3 FFB, 4 4M, 5 FBM, 6 5S, 7 BM, 8 FM, 9 BFS, 10 FF, W BF, D FS, K BS, A F.
- * Skarabeusz: 2 BMO, 3 4M, 4 FFB, 5 FBO, 6 BM, 7 FFS, 8 BWS, 9 FF, 10 BFS, W 3, D BS, K FS, A B.
- * Drzewo: 2 BWW, 3 4M, 4 BWM, 5 5S, 6 BM, 7 FFS, 8 BWS, 9 FF, 10 BW, W FS, D BF, K FS, A B.
- * Dwie karty run: MM, B, O.
+ * Zegar: 2 ▮▮▮, 3 ▮▮▯, 4 ✋4◎, 5 ▮▯◎, 6 ✋5🌀, 7 ▯◎, 8 ✋4, 9 ▯▮🌀, 10 ▮▮, W ▯🌀, D ✋3, K ▯🌀, A ▮.
+ * Maska: 2 ▮▮◎, 3 ▮▮▯, 4 ✋4◎, 5 ▮▯◎, 6 ✋5🌀, 7 ▯◎, 8 ▮◎, 9 ▯▮🌀, 10 ▮▮, W ▯▮, D ▮🌀, K ▯🌀, A ▮.
+ * Skarabeusz: 2 ▯◎👁, 3 ✋4◎, 4 ▮▮▯, 5 ▮▯👁, 6 ▯◎, 7 ▮▮🌀, 8 ▯⇄🌀, 9 ▮▮, 10 ▯▮🌀, W ✋3, D ▯🌀, K ▮🌀, A ▯.
+ * Drzewo: 2 ▯⇄⇄, 3 ✋4◎, 4 ▯⇄◎, 5 ✋5🌀, 6 ▯◎, 7 ▮▮🌀, 8 ▯⇄🌀, 9 ▮▮, 10 ▯⇄, W ▮🌀, D ▯▮, K ▮🌀, A ▯.
+ * Dwie karty run: ◎◎, ▯, 👁.

@@ -31,7 +31,7 @@ t = sym([K(P, 6), K(P, 5), K(C, 4), K(D, 4)], [K(H, 12), K(C, 11), K(D, 13), K(P
 t = sym([K(D, 2), K(P, 5), K(C, 4), K(H, 4)], [K(H, 12), K(C, 11)]); const oko = L(t).find(r => r.y === 'O'); G.graj(t, oko); assert.equal(t.oko, 1); assert.match(obraz(G, t, mk('4'), 0, {}).gracze.W, /<span class="karta/, 'ręce odkryte');
 // koniec: 10 lew; cel 6-10; koniecMeczu
 for (const [cel, hit, ok] of [[8, 8, true], [8, 7, false], [6, 6, true], [10, 9, false]]) { const m = mk('2', String(cel)); m.nr = 1; m.punkty = [hit, 0, 0, 0]; assert.equal(G.koniecMeczu(m).wygrana, ok); }
-{ const m = mk(), o = obraz(G, nowa('2', 5, m), m, 0, {}); assert.match(o.srodek, /Scena/); assert.match(o.srodek, /Symbole z lewy/); assert.match(o.gora, /sceny przyśnione/); assert.ok(o.reka.includes('<sub>') || true); }
+{ const m = mk(), o = obraz(G, nowa('2', 5, m), m, 0, {}); assert.match(o.srodek, /Scena/); assert.match(o.srodek, /Symbole z lewy/); assert.match(o.gora, /sceny przyśnione/); assert.match(o.reka, /class="sy"/); }
 // partie
 const Z = {}; const ile = (k, d = 1) => { Z[k] = (Z[k] || 0) + d; }; const rnd = los(23);
 for (const osob of ['1', '2', '3', '4']) for (let i = 0; i < 25; i++) { const m = nowyMecz(G, { osob, cel: '8', latwo: i % 4 === 0 ? 'tak' : 'nie' }, i + 4), x = G.rozdaj(m, los(i * 5 + 2)); let k = 0;

@@ -63,7 +63,7 @@ t = uloz({ done: 11, rece: [[K(P, 5)], [K(C, 2)]], pats: fot([K(P, 11), K(P, 3)]
 // talia pusta: odrzucone tasowane
 t = uloz({ k: 1, rece: [[K(H, 3)], [K(C, 2)]], deck: [K(D, 2)], disc: [K(D, 3), K(D, 4), K(D, 5)], pats: fot([K(P, 11)], [K(H, 11)], [K(D, 11)]), pile: [K(P, 12)] }); G.graj(t, G.ruchy(t).find(r => r.a === 'i')); pomin(t); assert.match(t.zd.join(' '), /tasowane/); assert.equal(t.rece[0].length, 2);
 // ekran: objaśnienie symboli, wspomnienia, fotele klikalne; zasady nie zdradzają ręki bota
-const m = nowyMecz(G, { osob: '2', cierp: '10' }, 1); s = nowa('2'); ob = obraz(G, s, m, 0, {}); assert.match(ob.srodek, /F dobierz/); assert.match(ob.w.pytanie, /Zagraj kartę/); assert.ok(G.wyjasnij(s).join(' ').includes('S spirala'));
+const m = nowyMecz(G, { osob: '2', cierp: '10' }, 1); s = nowa('2'); ob = obraz(G, s, m, 0, {}); assert.match(ob.srodek, /▮.*dobierz/); assert.match(ob.w.pytanie, /Zagraj kartę/); assert.ok(G.wyjasnij(s).join(' ').includes('🌀 spirala'));
 // partie: liczniki każdej reguły i rodzaju ruchu (zero = reguła nie działa)
 const C0 = {}; const ile = (k, d = 1) => { C0[k] = (C0[k] || 0) + d; }; let wygr = 0, gry = 0;
 for (const [osob, cierp] of [['2', '10'], ['1', '9'], ['3', '9'], ['4', '10'], ['2', '8']]) for (let i = 0; i < 24; i++) {

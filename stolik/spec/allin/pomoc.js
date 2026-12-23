@@ -1,5 +1,5 @@
 // Wspólne pomocnicze rzeczy gier kolekcji All In: karty z symbolami na ręce (U.reka pokazuje same znaki, a tu o wyborze decydują symbole).
-import { S, R, ZNAK, ranga } from '../../wspolne/karty.js'; import { symbole } from '../talie.js';
-// jedna karta: ranga, znak koloru jest w nagłówku grupy; ukaz(symbole) -> tekst indeksu (np. tylko litera M)
-export const kartaSym = (U, x, klik, ukaz = y => y) => { const t = `${S(x) === 4 ? '↯' : ranga(R(x))}${(() => { const y = ukaz(symbole(x)); return y ? `<sub>${y}</sub>` : ''; })()}`, kl = `k${S(x) === 4 ? 3 : S(x)}`; return klik ? U.cel('k' + x, t, `karta ${kl}`) : `<span class="karta ${kl}" title="symbole: ${symbole(x)}">${t}</span>`; };
+import { S, R, ZNAK, ranga } from '../../wspolne/karty.js'; import { symbole, ikony, ikonyT } from '../talie.js';
+// jedna karta: ranga, znak koloru jest w nagłówku grupy; symbole pokazuje znak mocy pod kartą; ukaz(symbole) -> tylko te symbole, przy randze (np. sama moneta)
+export const kartaSym = (U, x, klik, ukaz) => { const t = `${S(x) === 4 ? '↯' : ranga(R(x))}${(() => { const y = ukaz ? ukaz(symbole(x)) : ''; return y ? ikony(y) : ''; })()}`, kl = `k${S(x) === 4 ? 3 : S(x)}`; return klik ? U.cel('k' + x, t, `karta ${kl}`) : `<span class="karta ${kl}" title="symbole: ${ikonyT(symbole(x))}">${t}${ukaz ? '' : U.moc(x)}</span>`; };
 export const rekaSym = (U, h, klik, ukaz) => '<div class="karty">' + [3, 2, 0, 1, 4].map(c => { const g = h.filter(x => S(x) === c).sort((a, b) => R(b) - R(a)); return g.length ? `<div class="kolor">${c < 4 ? `<b class="k${c}">${ZNAK[c]}</b>` : ''}${g.map(x => kartaSym(U, x, klik, ukaz)).join('')}</div>` : ''; }).join('') + '</div>';
