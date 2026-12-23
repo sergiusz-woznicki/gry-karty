@@ -5,7 +5,7 @@
 //   👣 ruch   ➡ przenieś   💤 uśpij   ❄ zamroź   ⏩ dodatkowa akcja   ★ dowolna karta   ⇅ u obu   ↓ tylko u siebie
 //   All In, symbole z kart (talie.js): ▮ fioletowa karta   ▯ biała   ⇄ biała ze strzałkami   ✋n ręka z liczbą   ◎ moneta   🌀 spirala   👁 oko
 //   🙃 na odwrót   ⭐ punkty   🎒 schowek   🌲 las   👤 ludzie albo pionek   💎 klejnot   💀 pułapka   🚪 wyjście
-import { S, R, DRUGA, ZNAK, ranga } from './karty.js'; import { postac } from './klimat.js'; import { ROSLINY, symbole, ikona, ikony } from '../spec/talie.js';
+import { S, R, DRUGA, ZNAK, ranga } from './karty.js'; import { postac } from './klimat.js'; import { RYS } from './postacie.js'; import { ROSLINY, symbole, ikona, ikony } from '../spec/talie.js';
 const as = k => R(k) === 1 || R(k) === 14, fig = k => S(k) < 4 && R(k) > 10 && R(k) < 14, jok = k => S(k) === 4, ros = k => !!ROSLINY[k & 127];
 // moc zależna od koloru: tablica ♣ ♦ ♥ ♠
 const kolory = t => (s, k) => jok(k) ? null : t[S(k)];
@@ -57,11 +57,11 @@ export const MOCE = {
   industry: (s, k) => jok(k) ? null : [['−1💰', '♣ bank: budynki kosztują o 1 mniej'], ['⏩', '♦ fabryka: jeden budynek w turze więcej'], ['⭐', `♥ dom: ${s.v === 'szersza' ? 3 : 2} punkty na końcu, inne budynki po 1`], ['🎴', '♠ biuro: karta więcej na koniec każdej tury']][S(k)],
   alpine: kolory([['🎴↓', '♣ jako ostatnia karta trasy: dobierasz za każdą niższą od niej kartę na ręce'], ['🎴♦', '♦ jako ostatnia karta trasy: dobierasz za każde ♦ na ręce'], ['🎴↑', '♥ jako ostatnia karta trasy: dobierasz za każdą wyższą od niej kartę na ręce'], ['🎴◫', '♠ jako ostatnia karta trasy: dobierasz za każdy kolor trasy oprócz ♠']]),
   // --- Muminki --- (przed znakiem figury dochodzi postać: klimat.js, postac)
-  buka(s, k) { const c = S(k), r = R(k), t = c === 2 ? ['🔥−1', 'płomyk: −1 w waszej lewie'] : k % 128 === 60 ? ['🏮−13', 'lampa: −13 w waszej lewie'] : null, f = { 11: ['👁', 'odkrywasz zakrytą kartę Buki'], 12: ['🔄', 'po lewie wymieniasz się kartą z partnerem'], 13: ['🥶1', 'Buka dokłada w tej lewie tylko jedną kartę'], 14: ['▶', 'kto zagrał asa, zaczyna następną lewę'] }[r]; return !t ? f || null : f ? [t[0] + f[0], `${f[1]}; ${t[1]}`] : t; },
+  buka(s, k) { const c = S(k), r = R(k), t = c === 2 ? ['🔥−1', 'płomyk: −1 w waszej lewie'] : k % 128 === 60 ? ['🏮−13', 'lampa: −13 w waszej lewie'] : null, f = { 11: ['👁', 'odkrywasz zakrytą kartę Buki'], 12: ['🔄', 'po lewie wymieniasz się kartą z partnerem'], 13: [RYS.buka + '1', 'Buka dokłada w tej lewie tylko jedną kartę'], 14: ['▶', 'kto zagrał asa, zaczyna następną lewę'] }[r]; return !t ? f || null : f ? [t[0] + f[0], `${f[1]}; ${t[1]}`] : t; },
   perly: (s, k) => s.o.poziom === 'trudno' ? null : { 11: ['±2', 'następny koral może różnić się o dwa'], 12: ['↔', 'następny ruch drugiej osoby może być także z twoich kępek'], 13: ['⏩', 'zagrywasz jeszcze raz'] }[R(k)] || null,
   pary: (s, k) => ({ 1: ['⏩', 'po tej parze grasz jeszcze raz'], 11: ['🔓', 'w następnej parze jedna karta może być niewolna'], 12: ['💃', 'następny ruch drugiej osoby może być z całej sali'], 13: ['⏩', 'po tej parze grasz jeszcze raz'] })[R(k)] || null,
   kapelusz: (s, k) => { const p = jok(k) ? null : postac('kapelusz', R(k)); return p ? [p[0], `${p[1]}: do czwórki tak samo jak każda inna karta`] : null; },
-  teatr: (s, k) => { const x = s.rek.find(y => y.k === k); return R(k) === 11 ? ['🎩', 'Tatuś: atu, najwyższy jest pikowy'] : x ? ['🎁', 'rekwizyt: ma paść w lewie, którą weźmie jego właściciel, w swoim akcie', !x.st] : null; },
+  teatr: (s, k) => { const x = s.rek.find(y => y.k === k); return R(k) === 11 ? [RYS.tatus, 'Tatuś: atu, najwyższy jest pikowy'] : x ? ['🎁', 'rekwizyt: ma paść w lewie, którą weźmie jego właściciel, w swoim akcie', !x.st] : null; },
   wyspy: (s, k) => [39, 24, 9, ...(s.n === 5 ? [37, 54] : [])].includes(k) ? ['🌸', 'ogródek: dość takich roślin w waszych lewach w udanej wyprawie to dodatkowa muszla'] : null,
   zielnik: doradcy([['Mała Mi', 'raz: ta lewa liczy się na odwrót'], ['Muminek', 'raz: wymień kartę z ręki z następną zakrytą kartą ścieżki'], ['Panna Migotka', 'raz: odkryj całą ścieżkę (gdy już odkryta: kapelusz)'], ['Tatuś', 'raz: wymień kartę z ręki z tą w kapeluszu, w ciemno']]),
   goscie: (s, k) => !fig(k) || S(k) === 1 || S(k) === 2 ? null : R(k) === 13 ? ['☯', 'Muminek: pojedynczo bez względu na barwę'] : R(k) === 12 ? ['🎴', 'Panna Migotka, gdy jej użyjesz: karta z talii do rzędu'] : k >= DRUGA ? ['♻', 'Tatuś, gdy go użyjesz: karta z odrzuconych do rzędu'] : ['↩', 'Mała Mi: raz w turze odesłanie gościa bez straty'],
