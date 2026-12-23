@@ -1,0 +1,73 @@
+MELDERS HIGH
+2-4 os albo solo, talia 52, ok. 15 min. Zbieranie układów. Autor: Ákos Plesznivy (deck.unlessgames.com), w stronę Indian Chief.
+
+W skrócie: w czterech rundach odkładasz cztery grupy, z 4, 3, 2 i 1 karty, każdą raz. Każda punktuje inaczej, a jedna karta pasuje do kilku. Kto odłożył mniejszą grupę, pierwszy bierze nową kartę.
+
+
+Przygotowanie
+
+ * Figury potasuj osobno: to NAUCZYCIELE. Każdy dostaje jednego, odkrytego. Reszta figur wypada z gry.
+ * Karty 1-10 to uczniowie. Po 7 na rękę, cztery odkryte na środek: WYMIANA.
+ * Wylosujcie, kto zaczyna z OSŁEM (joker przed graczem).
+
+
+Runda, razem cztery
+
+ 1. Każdy wybiera z ręki jedną grupę, której jeszcze nie ma, i kładzie ją zakrytą. Odkryjcie naraz.
+ 2. Każdy bierze na rękę jedną kartę z wymiany. Kolejność: od najmniejszej grupy. Przy równych pierwszy jest gracz z osłem, potem następni zgodnie z ruchem zegara.
+ 3. Kto brał ostatni, dostaje osła. Resztę wymiany odrzućcie, odkryjcie cztery nowe.
+
+ * W czwartej rundzie cała ręka to twoja ostatnia grupa. Potem liczycie punkty.
+
+
+Grupy (punkty na koniec)
+
+ * SPORTOWCY, 4 karty. Dodaj karty swojego najliczniejszego koloru. Porównaj z sąsiadem z lewej i z prawej (we dwoje raz). Za każdą wygraną i za remis: tyle punktów, ile masz kart w tym kolorze.
+ * KUJONY, 3 karty. Muszą dać razem dokładnie 13. Wtedy 3 punkty za każdy różny kolor, najwyżej 9.
+ * ELITA, 2 karty. Za każdą z nich 1 punkt za każdą kartę jej koloru w klasie gracza po prawej.
+ * SAMOTNIK, 1 karta. −1 za każdą twoją kartę w tym samym kolorze albo tej samej wartości. Gdy nie ma żadnej: +4.
+
+ * KLASA to wszystkie cztery grupy gracza i jego nauczyciel.
+ * W sportowcach dwa kolory po tyle samo kart: liczy się ten z wyższą sumą. [P]
+
+ Przykłady: sportowcy 10♠ 6♠ 3♠ 2♣ to suma 19, a wygrana daje 3 punkty. Kujony 6♠ 4♣ 3♦ dają 9, a 6♥ 4♥ 3♣ tylko 6. Elita ♦ ♥, gdy sąsiad ma 4 kara i 2 kiery: 6 punktów. Samotnik 6♣, gdy masz jeszcze 7♣ i 6♦: −2.
+
+
+Nauczyciel (premia)
+
+ * Walet: +1 za każdego sportowca w jego kolorze.
+ * Dama: +4, gdy kujony mają trzy różne kolory, a ona czwarty. Nawet gdy nie dają 13.
+ * Król: +2 za każdą kartę elity w jego kolorze.
+
+
+Koniec
+
+ * Wygrywa najwięcej punktów. Remis wygrywa gracz z osłem, jeśli jest wśród remisujących. Inaczej zostaje remis.
+
+
+Solo (na Stoliku nie ma)
+
+ * Rozdaj sobie 7 kart, nauczyciela sobie i przeciwnikowi, a do wymiany 5 kart. Najwyższa z wymiany zaczyna sportowców przeciwnika.
+ * Runda: odkładasz grupę. Sportowcy przeciwnika zabierają z wymiany karty swojego koloru, od najwyższej, aż mają cztery. Bierzesz jedną kartę, resztę dokładasz do innych grup przeciwnika. Odkryj cztery nowe.
+ * Do jego sportowców innego koloru dołożyć nie wolno. Wyjątek: na koniec trzeciej rundy, gdy pasujących już nie ma.
+ * Po trzeciej rundzie obie klasy mają być pełne. Jego kujony muszą dać 13, a każda karta jego elity mieć swój kolor w twojej klasie. Inaczej przegrywasz.
+ * Raz w grze możesz odrzucić całą wymianę i odkryć tyle samo nowych, także zanim wezmą sportowcy. Płacisz nauczycielem: zakryj go, już się nie liczy.
+ * Wygrywasz, gdy masz więcej punktów.
+
+
+Podpowiedzi
+
+ * Kujony są najpewniejsze: 9 punktów nie zależy od nikogo. Gdy masz trzynastkę w trzech kolorach, odłóż ją.
+ * Sportowców zostaw raczej na koniec. Zbierasz do nich z wymiany, a widzisz, co rywal już odłożył.
+ * Samotnik wcześnie to pierwszy wybór z wymiany. Potem pilnuj, żeby nic do niego nie pasowało.
+ * Elita czeka, aż widać kolory sąsiada. On też widzi twoją i może ich unikać.
+ * Karty wzięte z wymiany wszyscy znają.
+
+
+Skąd te liczby (bot Stolika, równi gracze po 200 prób, chyba że podano inaczej)
+
+ * We dwoje 200 prób na ruch wygrywa z prostym graczem 78% gier (1449 gier, błąd ±1), we troje 62% (równo byłoby 33%), we czworo 49% (równo 25%). 600 prób przeciw 150: 56% (388 gier, ±3), więc dłuższe liczenie daje już mało.
+ * We dwoje gracz ma na koniec średnio 17 punktów: kujony 8, elita 6, sportowcy 2, nauczyciel 2, samotnik 0. Różnica 4 punkty.
+ * Trzynastka udaje się prawie zawsze (97%), samotnik bez podobnych w co czwartej grze (27%).
+ * Sportowcy schodzą w ostatniej rundzie w 59% gier, kujony w pierwszych dwóch w 76%.
+ * Osioł na start nic nie zmienia (49% wygranych, 700 gier). Nauczyciele są blisko siebie: walet 47%, dama 49%, król 54% (2444 gry, ±1).

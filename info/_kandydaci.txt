@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 30, czeka 9, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
+ Dziś: zrobione 31, czeka 8, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -47,11 +47,11 @@ WZORY (gry, które user lubi; środki tarczy, nie granice)
  * Brydż, drugi biegun: więcej zasad i złożoności, ale gra na lata, z technikami, strategią i teorią do szlifowania. Nawet pamiętanie, co zeszło, nie odstraszyło.
  * Mage Knight (inspiracja, „może być kulą w płot”): karty robią wszystko i można je grać na różne sposoby (słaba zawsze jako 1), napięcie, trochę losu, świat, przygoda. Nie: godziny grania, mapa, kości. Z małych partii da się złożyć kampanię, ale bez 15 minut rozkładania i zapisu.
 
-OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 28, ostatnia zmiana 2026-12-23)
+OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 29, ostatnia zmiana 2026-12-23)
  3 znaczy „mocny środek”, a nie „miernota”.
- 5: Brydż, Brydż z automą, Patroni, Rozkaz, The Crew
- 4: Front, Kamienice, Ninety-Nine, Pogranicze, Półbrydż, Slim Tricks
- 3: Cross Purposes, Feast Regale, Haggis, Jacks' Dream, Łańcuch, Optrita, Sąsiedzi
+ 5: Brydż, Brydż z automą, Patroni, The Crew
+ 4: Front, Kamienice, Ninety-Nine, Pogranicze, Półbrydż, Rozkaz, Slim Tricks
+ 3: Cross Purposes, Feast Regale, Haggis, Jacks' Dream, Łańcuch, Optrita, Sąsiedzi, Skyway
  2: German Whist, Machiavelli, Oh Hell, Remik z rynkiem, Scopa i Scopone
  1: GOPS, Kwadrat, Mgła, Regicide, Zaciąg
  * Zaciąg, dlaczego nie (słowa usera): rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf. Miał być jak Star Realms; może na 54 kartach nie da się oddać różnorodności jego talii. Czy da się go uratować, nikt nie badał.
@@ -144,13 +144,11 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Black Snake: 2-4 os (Femtitvå, Scott Huntington). Plik inne-black-snake.
    + bardzo proste, czekać na dłuższy ciąg czy brać teraz, rywal zmienia tor. - blisko remika, sporo dobierania.
    Zmiana [Z]: równa liczba tur (zaczynający 63% -> 46%), oryginał w opcji.
+[ZROBIONE] Melders High: 2-4 os (Ákos Plesznivy). Plik inne-melders-high. Solo tylko w zasadach.
+   + każda karta pasuje do kilku grup, kolejność grup to decyzja, krótka, zaczynanie i nauczyciele wyrównane. - cztery różne punktacje do zapamiętania (liczy Stolik); dłuższe planowanie daje już mało.
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
 (Niżej gry zaakceptowane przez usera 2026-12-23. Teksty zasad w _ref/zasady/.)
-[CZEKA] Melders High: 2-4 os i solo, 52k, ok. 15 min, Plesznivy (autor Olm, Hexa, Feast Regale). Zasady w całości: _ref/zasady/melders-high.txt. Claude: TAK.
-   Cztery rundy, w każdej wszyscy naraz odkładają z ręki jedną z czterech grup, każdą raz w grze: 4 karty (jeden kolor, wysokie; porównanie z rywalem), 3 karty (suma dokładnie 13, najlepiej różne kolory), para (punkty za jej kolory u rywala), jedna karta (nie może pasować do reszty twoich).
-   Po rundzie bierzesz kartę z odkrytych czterech, najpierw ten, kto odłożył mniejszą grupę. Każdy ma figurę, która premiuje jedną grupę.
-   + każda karta pasuje do kilku grup, kolejność grup to decyzja, krótka. - punktacja z wielu części (na Stoliku liczy aplikacja). Mój wcześniejszy opis „sumowanie do 13” dotyczył tylko jednej z czterech grup.
 [CZEKA] Vidrasso: 2 os, lewy, 36k (1-9, jedynka najmocniejsza). Zasady w całości: _ref/zasady/vidrasso.txt. Claude: raczej TAK, najpierw symulacja.
    Każdy ma 8 kart na ręce i 5 odkrytych na 5 zakrytych. Jeden wybiera kolor atutowy, drugi wartość atutową (ta bije wszystko, druga taka sama bije pierwszą). Przed grą oddajesz rywalowi jedną kartę. Przebić wolno, nawet mając kolor.
    + karta jest warta tyle, ile na niej napisane, a najmocniejsze są warte najmniej: 9 to łup, a nie broń. - oczek 180, na Stoliku liczy aplikacja; 17 lew to długo.
