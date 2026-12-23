@@ -130,12 +130,12 @@ const G = {
   widok(s, ja, U) {
     const b = 1 - ja, kto = U.gram && s.tura === ja;
     const pole = (c, t, p) => {
-      const widac = widzi(c, ja), martwa = !zywa(s, c), tresc = widac ? karta(c.k) : martwa ? 'baza' : '?', hp = zycie(c) - c.dmg, pod = `<small>${c.odk ? '' : widac ? 'zakryta ' : ''}${c.dmg ? `♥${hp}` : ''}</small>`;
+      const widac = widzi(c, ja), martwa = !zywa(s, c), tresc = widac ? karta(c.k) : martwa ? 'baza' : '?', hp = zycie(c) - c.dmg, pod = `<small>${c.odk ? '' : widac ? 'zakryta ' : ''}${c.dmg ? `♥${hp}` : ''}</small>${widac && (!c.odk || [8, 9, 10, 11].includes(R(c.k))) ? U.moc(c.k) : ''}`; // odkryta: tylko moce, które dalej działają
       const kl = `tk ${c.odk ? 'odk' : 'zak'}${c.dmg ? ' ranna' : ''}`;
       return kto && !martwa && s.tor[t] < 0 ? U.cel('u' + c.u, tresc + pod, kl) : `<span class="${kl}">${tresc}${pod}</span>`;
     };
     const tor = t => `<div class="tor"><div class="strona">${s.tory[t][b].map(c => pole(c, t, b)).join('')}</div>${kto && !s.wybor && s.tor[t] < 0 ? U.cel('l' + t, `Tor ${t + 1}`, 'fl') : `<span class="nrtor">${s.tor[t] >= 0 ? (s.tor[t] === ja ? '✓ twój' : '✗ bota') : `Tor ${t + 1}`}</span>`}<div class="strona">${s.tory[t][ja].map(c => pole(c, t, ja)).join('')}</div>${s.zamr[ja][t] ? '<small>zamrożony (6)</small>' : ''}</div>`;
-    const reka = `<div class="karty">${s.rece[ja].slice().sort((x, y) => R(x) - R(y) || S(x) - S(y)).map(k => kto ? U.kz(k) : `<span class="karta">${karta(k)}</span>`).join('')}</div>`;
+    const reka = `<div class="karty">${s.rece[ja].slice().sort((x, y) => R(x) - R(y) || S(x) - S(y)).map(k => kto ? U.kz(k) : `<span class="karta">${karta(k)}${U.moc(k)}</span>`).join('')}</div>`;
     const odk = kto && !s.wybor && mozliwoscOdkrycia(s, ja).length ? `<div class="rzad">${U.cel('odk', 'Odkryj', 'kosz')}</div>` : '';
     const pyt = !kto ? '' : s.wybor ? (s.wybor.r === 2 ? 'Dwójka: odrzuć kartę z ręki.' : s.wybor.r === 4 ? 'Czwórka: wskaż zakrytą kartę przeciwnika.' : 'Dama: wskaż swoją kartę z innego toru albo zrezygnuj.') : `Akcje: ${s.akcji}. Zagraj (karta i tor), odkryj (swoja zakryta i Odkryj), atakuj (swoja odkryta i cel).`;
     return { info: [`akcje <b>${s.tura === ja ? s.akcji : 0}</b>`, `talia ${s.talia.length}`], gracze: { [b]: { info: `${ile_(s.rece[b].length, 'karta', 'karty', 'kart')} na ręce` } },

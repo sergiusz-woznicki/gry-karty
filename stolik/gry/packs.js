@@ -113,7 +113,7 @@ const G = {
     const N = imiona(s), akt = U.gram ? s.faza : '', kr = p => `<div class="krol">${s.st[p].map((t, c) => `<span class="zad${t.length === 3 ? ' ok' : ''}"><b class="k${c}">${ZNAK[c]}</b> ${t.slice().sort((a, b) => R(a) - R(b)).map(k => ranga(R(k))).join(' ')}${t.length < 3 ? ' ·'.repeat(3 - t.length) : ' ✓'}</span>`).join('')}</div>`;
     const g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { info: `● ${s.m[p]}${s.auto && p === 1 ? ` · jej talia ${s.ait.length}` : ` · ręka ${s.rece[p].map(karta).join(' ') || '—'}`}`, karty: kr(p) };
     g[ja] = { info: `● ${s.m[ja]} · na ręce do ${limit(s, ja)}` };
-    const mon = i => s.mon[i] > 3 ? `${s.mon[i]} ●` : '●'.repeat(s.mon[i]) || '&nbsp;', pole = i => s.ryn[i] < 0 ? '<span class="pusto"></span>' : U.cel('r' + i, `${nazwa(s.ryn[i])}<small>${mon(i)}</small>`, `karta k${S(s.ryn[i])}`);
+    const mon = i => s.mon[i] > 3 ? `${s.mon[i]} ●` : '●'.repeat(s.mon[i]) || '&nbsp;', pole = i => s.ryn[i] < 0 ? '<span class="pusto"></span>' : U.cel('r' + i, `${nazwa(s.ryn[i])}<small>${mon(i)}</small>${U.moc(s.ryn[i])}`, `karta k${S(s.ryn[i])}`);
     const rynek = `<div class="packs">${[0, 1, 2, 3, 4, 5].map(c => `<small>${c ? `za ${c}` : 'darmo'}</small>`).join('')}${s.ryn.map((_, i) => pole(i)).join('')}</div>`;
     const H = s.rece[ja].slice().sort((a, b) => S(a) - S(b) || R(a) - R(b)), cele = akt === 'akcja' && H.length ? U.cel('wyloz', 'Wyłóż') + U.cel('odrzuc', 'Odrzuć') : '';
     const reka = `${kr(ja)}<div class="karty">${H.length ? H.map(k => U.cel('k' + k, nazwa(k), `karta k${S(k)}`)).join('') + cele : s.koniec ? '' : 'ręka pusta'}</div>`;

@@ -12,7 +12,7 @@ W turze jedno z: dobierz kartę; zagraj kartę punktową; zagraj działanie; zag
 
 Punkty
 
- * A 1, 2-10 wartość. Karta punktowa: na stół jako punkty albo ZATOPIENIE: wyrzuć punktową przeciwnika, wyższą kartą (równą rangą tylko starszym kolorem: ♣ < ♦ < ♥ < ♠). Obie odpadają.
+ * A 1, 2-10 wartość. Karta punktowa: na stół jako punkty albo ZATOPIENIE: wyrzuć punktową przeciwnika, wyższą kartą (albo równą rangą tylko starszym kolorem: ♣ < ♦ < ♥ < ♠). Obie odpadają.
 
 Działania (karta idzie na odrzucone)
 

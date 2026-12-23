@@ -99,7 +99,7 @@ const G = {
   potwierdz: (s, r) => G.etykieta(s, r),
   kolumny: () => 0, etap: s => s.faza, bezDziennika: true, jednostka: 'zamek', testM: 30,
   widok(s, ja, U) {
-    const N = NAZ[s.n], zam = s.zamki.map((z, i) => { const t = `${karta(z.k)}${s.n === 5 ? `<small>cel ${celZamku(s, z.k)}</small>` : ''}`; return s.faza === 'zamek' && z.st === null && U.gram ? U.cel('z' + i, t, 'karta') : `<span class="zad${z.st === 'moc' || z.st === 'tak' ? ' ok' : z.st === 'nie' ? ' zle' : ''}${i === s.zamek ? ' to' : ''}">${karta(z.k)}${z.st === 'moc' ? '★' : z.st === 'tak' ? '✓' : z.st === 'nie' ? '✗' : ''}</span>`; }).join(' ');
+    const N = NAZ[s.n], zam = s.zamki.map((z, i) => { const t = `${karta(z.k)}${s.n === 5 ? `<small>cel ${celZamku(s, z.k)}</small>` : ''}${U.moc(z.k)}`; return s.faza === 'zamek' && z.st === null && U.gram ? U.cel('z' + i, t, 'karta') : `<span class="zad${z.st === 'moc' || z.st === 'tak' ? ' ok' : z.st === 'nie' ? ' zle' : ''}${i === s.zamek ? ' to' : ''}">${karta(z.k)}${z.st === 'moc' ? '★' : z.st === 'tak' ? '✓' : z.st === 'nie' ? '✗' : U.moc(z.k)}</span>`; }).join(' ');
     const moce = s.moce.length ? s.moce.slice().sort().map(m => `${kolor(m)} ${MOC[m]}`).join(', ') : 'brak';
     const kol = `<div class="karty">${s.kol.map((c, i) => `<div class="kolor">${c.length ? (s.faza === 'szpieg' && U.gram ? U.cel('c' + i, karta(c.at(-1)), 'karta') : `<span class="duza">${karta(c.at(-1))}</span>`) : '·'}<small>${c.length > 1 ? `+${c.length - 1}` : ''}</small></div>`).join('')}</div>`;
     const gr = {}; for (let p = 0; p < s.n; p++) if (p !== ja) gr[p] = { nazwa: N[p], info: `${lewT(s.lewy[p])}${p === s.wodz ? ' · wódz' : ''}${!automa(p) && s.rece[p] ? ` · ${s.rece[p].length} kart` : ''}` };

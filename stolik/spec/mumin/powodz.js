@@ -132,7 +132,7 @@ const G = {
   etap: s => s.mig ? 'Migotka' : s.odl ? 'odkładanie' : 'ruchy',
   widok(s, ja, U) {
     const o = 1 - ja, g = s.g[ja], go = s.g[o], L = U.gram ? ruchy(s) : [], ob = L.filter(x => typeof x === 'object' && x.k !== undefined), src = new Set(ob.map(x => x.k)), dst = new Set(ob.map(x => x.d === 'b' ? 'b' + S(x.k) : x.d));
-    const kk = k => src.has(k) ? U.kz(k) : `<span class="karta pole">${karta(k)}</span>`;
+    const kk = k => src.has(k) ? U.kz(k) : `<span class="karta pole">${karta(k)}${U.moc(k)}</span>`;
     const bazy = s.b.map((v, i) => { const x = i >> 1, t = 'b' + x, h = v ? karta(x * 16 + v) : '<small>·</small>'; return dst.has(t) ? U.cel(t, h, 'stos mala') : `<span class="karta pole mala">${h}</span>`; }).join('');
     const kol = s.k.map((c, i) => `<div class="otk">${c.map((k, j) => j === c.length - 1 || src.has(k) ? kk(k) : `<span class="karta odk">${karta(k)}</span>`).join('')}${dst.has('c' + i) ? U.cel('c' + i, '<small>▼</small>', 'dol') : ''}</div>`).join('');
     const zap = (x, moj) => x.zapas.length ? (moj ? kk(gora(x.zapas)) : `<span class="karta pole">${karta(gora(x.zapas))}</span>`) : '<small>pusty</small>';

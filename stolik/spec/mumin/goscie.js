@@ -100,7 +100,7 @@ const G = {
   etap: s => s.fala2 ? 'fala2' : 'fala1',
   widok(s, ja, U) {
     const o = 1 - ja, L = U.gram ? ruchy(s) : [], ma = t => L.some(x => G.tokeny(s, x).includes(t));
-    const kk = k => ma('k' + k) ? U.kz(k) : `<span class="karta pole">${karta(k)}</span>`, rz = g => g.rzad.map(kk).join('') || '<small>pusty</small>';
+    const kk = k => ma('k' + k) ? U.kz(k) : `<span class="karta pole">${karta(k)}${U.moc(k)}</span>`, rz = g => g.rzad.map(kk).join('') || '<small>pusty</small>';
     const prz = Object.keys(s.J).map(c => `${PRZ[c]} ${s.J[c] ? '✓' : '·'}`).join(', ');
     const pyt = s.koniec ? '' : s.tura !== ja ? 'Kolej: Bot.' : `${s.pend.length > 1 ? 'Wybierz gościa, potem' : `Gość ${karta(s.pend[0])}:`} para (dwie karty o sumie, jedna może być z rzędu Bota), pojedynczo (twoja wyższa, przeciwnej barwy) albo karta + Odeślij.`;
     const przyc = U.gram && s.tura === ja ? `${ma('odeslij') ? U.cel('odeslij', 'Odeślij', 'kosz') : ''}${ma('hat') ? U.cel('hat', 'Hatifnatowie', 'kosz') : ''}${ma('wl') ? U.cel('wl', 'Włóczykij', 'kosz') : ''}${ma('ryjek') ? U.cel('ryjek', 'Ryjek', 'kosz') : ''}` : '';
