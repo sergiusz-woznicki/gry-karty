@@ -1,0 +1,66 @@
+DUCK SOUP
+2 os, talia 52, ok. 15 min rozdanie, partia to zwykle 2-4 rozdania. Lewowa w dwóch częściach. Autor: David Parlett.
+Wg https://www.parlettgames.uk/oricards/ducksoup.html. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: w pierwszej części lewę bierze najniższa karta, w drugiej najwyższa. Punkty z obu części mnożysz, więc trzeba brać po równo. Każdą kartę możesz przebić parą, ale przeciwnik może dołożyć trzecią taką samą.
+
+
+Rozdanie
+
+ * Po 13 kart. Reszta to zakryty stos, wierzchnią kartę odkryj.
+ * Rozdajecie na zmianę, wychodzi nierozdający. Potem wychodzi zwycięzca lewy.
+
+
+Lewa
+
+ * Drugi gracz dokłada dowolną kartę. Do koloru nie trzeba, atutu nie ma.
+ * Bije tylko karta w kolorze wyjścia. W innym kolorze: lewę bierze wychodzący.
+ * Dwie karty jednego koloru to 1 punkt. Dwa różne kolory to 2 punkty.
+
+
+Kwak
+
+ * Dołożyłeś kartę tej samej wartości co wyjście: mówisz „kwak” i bierzesz lewę za 2.
+ * Chyba że wychodzący dołoży trzecią taką samą: „kwak-kwak”. Nie musi, nawet gdy ją ma. Wtedy grasz jeszcze jedną kartę:
+    czwarta taka sama („duck soup”): bierzesz obie lewy, po 2 punkty;
+    każda inna: obie bierze wychodzący, pierwszą za 2, drugą za 1, gdy twoja karta jest w kolorze trzeciej, albo za 2, gdy nie jest.
+
+ Przykład: wyjście 7♣, dokładasz 7♥, przeciwnik 7♠. Czwartej siódemki nie masz. Dokładasz pika: przeciwnik ma 2 + 1. Dokładasz kiera: 2 + 2.
+
+
+Część 1 (duck): bije najniższa
+
+ * As jest najniższy, król najwyższy.
+ * Po lewie zwycięzca bierze odkrytą kartę stosu, drugi następną, zakrytą. Odkryjcie następną.
+ * Po kwak-kwak dobieracie po dwie, na zmianę: odkryta jest tylko pierwsza. [P] Gdy w stosie są już tylko dwie karty, bierzecie po jednej i w drugiej części zagracie po 12 kart.
+ * Gdy stos się skończy, zapiszcie punkty z tej części.
+
+
+Część 2 (soup): bije najwyższa
+
+ * As jest najwyższy. Nic już nie dobieracie, gracie ręce do końca. Punkty liczy się tak samo, osobno.
+
+
+Wynik
+
+ * Punkty z części 1 razy punkty z części 2. Przykład: 7 i 8 to 56, a 14 i 1 tylko 14.
+ * Gracie do 250. Wygrywa wyższy wynik, remis: jeszcze jedno rozdanie [P].
+ * Przegrany poniżej 125: wygrana liczy się podwójnie.
+ * Kto w jednym rozdaniu zdobędzie co najmniej 125, od razu wygrywa partię podwójnie. Gdy zrobią to obaj, wyższy. [P]
+
+
+Podpowiedzi
+
+ * Oddajesz lewę? Dołóż w kolorze, stracisz 1 zamiast 2.
+ * W części 1 średnie karty (6-10) są prawie bezużyteczne, nimi oddawaj. Asy i niskie biorą teraz, figury w części 2. As jest mocny w obu.
+ * Punkt w słabszej części jest wart więcej. Przy 12 i 5 każdy dodatkowy punkt w drugiej daje 12, w pierwszej 5.
+ * Wychodź kartą, której masz parę: na kwak odpowiesz kwak-kwak. Zanim sam zakwakasz, policz, ile kart tej wartości już zeszło.
+ * Patrz na odkrytą kartę stosu. Czasem warto oddać lewę, żeby jej nie brać.
+
+
+Skąd te liczby (bot Stolika)
+
+ * Myślenie dużo daje: 1200 prób na ruch przeciw 300 wygrywa 76% rozdań (109 rozdań, błąd ±5), 1000 przeciw prostemu graczowi 87% (77, ±6).
+ * Równi gracze zbierają razem ok. 18 punktów w każdej części, czyli po ok. 9, i kończą z ok. 80 na głowę.
+ * W rozdaniu jest ok. 6 kwaków i 1 kwak-kwak, a „duck soup” pada w co trzecim.
+ * Kto prowadzi po części 1, wygrywa rozdanie w ok. 80%.

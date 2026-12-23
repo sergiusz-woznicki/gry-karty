@@ -121,6 +121,7 @@ H. INNE LEWOWE (bez licytacji i zapowiedzi)
 ==============================================
 
  * German Whist [tt-german-whist]: 1-2 os, 52k, szybka, K S*. LEW DOB. Okazje: 8DS. Miary: 2·1·4 +5.
+ * Duck Soup [tt-duck-soup]: 2 os, 52k, średnia, K. LEW DOB. Okazje: ND. Miary: 2·2·4 +4. Autor: David Parlett; najpierw bije najniższa, potem najwyższa, punkty z obu części się mnoży.
  * Open Whist [tt-open-whist]: 1-4 os, 52k, średnia, K S* C*. LEW ODK DZI. Okazje: Ż8DS. Miary: 1·2·4 +5.
  * Open Bridge [tt-open-whist]: 1-4 os, 52k, średnia, K. LEW LIC ODK. Okazje: Ż8DS. Miary: 1·3·4 +4.
  * Turnover Bridge [tt-turnover-bridge]: 1-2 os, 52k, szybka, K S*. LEW ODK. Okazje: 8DS. Miary: 2·2·3 +2.
