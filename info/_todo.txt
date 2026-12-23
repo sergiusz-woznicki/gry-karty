@@ -26,6 +26,11 @@ Muminki i All In: odwrotnie. To gry tematyczne, nie ma tu abstraktów: nawet zwy
 INDUSTRY (user 2026-12-23: „gra jest bardzo fajna i warta dopracowania”)
  [x] ZROBIONE 2026-12-24: wersja duża (dłuższa, biura słabsze, różne miasta). Czeka na wrażenia usera.
 
+RÓWNA LICZBA TUR (user 2026-12-24, przy Industry)
+ [ ] Większy przegląd: znaleźć gry, w których ktoś kończy grę swoim ruchem, a druga osoba nie ma już tury, choć POWINNA ją mieć, i poprawić. W Industry zrobione we wszystkich wersjach.
+     Przy każdej grze zmierzyć, ile wygrywa zaczynający przed zmianą i po: równe tury mogą przechylić grę na drugą osobę (w Industry trzeba było dać zaczynającemu kartę więcej). Bez odrzuconych.
+     Tam, gdzie koniec jest celem wyścigu (kto pierwszy pozbędzie się kart, kto pierwszy dojdzie), nie ruszać bez pytania. Stare zapisy muszą się odtwarzać.
+
 MIARY
 - Historia i decyzje: info/_miary.txt (przegląd zrobiony 2026-12-21).
 - Gin na Stoliku: bot nie lepszy od słabego (sim/mocni.mjs 45%), a zasady mówią 92% (sim/pom-inne.js). Sprawdzić bota Stolika.

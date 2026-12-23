@@ -1,6 +1,6 @@
 INDUSTRY
 2 os, ok. 15 min. Budowanie miasta, które się rozpędza. Autor: Scott Huntington (Femtitvå 1.2, 2013), w stronę Race for the Galaxy. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
-Talia: 52k, bez jokerów.
+Talia: 52k, bez jokerów. Do długiej dużej dwie takie talie.
 
 W skrócie: każda karta to budynek albo pieniądze na inny budynek. Kolor mówi, co budynek ci daje: więcej kart, więcej budów, niższe ceny albo punkty. Liczy się miasto, gdy skończy się stos.
 
@@ -17,7 +17,7 @@ Kolory
 Przygotowanie
 
  * Każdy dostaje losowego pika i losowe karo, odkryte: to początek miasta, jedno biuro i jedna fabryka.
- * Resztę potasuj, każdy bierze po 3 karty na rękę. Zostaje stos.
+ * Resztę potasuj, zaczynający bierze 4 karty na rękę, drugi 3. Zostaje stos. [Z] W oryginale obaj po 3.
 
 
 Tura
@@ -32,7 +32,7 @@ Tura
 
 Koniec
 
- * Gra kończy się od razu, gdy ktoś weźmie ostatnią kartę stosu.
+ * Gra kończy się, gdy ktoś weźmie ostatnią kartę stosu. Jeśli to zaczynający, drugi ma jeszcze jedną turę. [Z] W oryginale koniec jest od razu.
  * Punkty za budynki (dom 2, reszta po 1), łącznie z tymi z początku.
  * W każdym kolorze +5 dla tego, kto ma go w mieście więcej. Przy równej liczbie nikt.
 
@@ -48,12 +48,12 @@ Dłuższa, biura nie rozstrzygają, a miasta wychodzą różne. Zmiany:
  * Walet, dama i król w mieście działają jak dwa budynki swojego koloru: dwie karty, dwie budowy albo ceny niższe o 2. Punkty dają za jeden i w przewagach liczą się za jeden.
  * Dom daje 3 punkty.
  * Gdy stos się skończy, potasuj odrzucone.
- * Koniec, gdy ktoś ma na koniec swojej tury 18 kart w mieście. Jeśli to zaczynający, drugi ma jeszcze jedną turę.
+ * Koniec, gdy ktoś ma na koniec swojej tury 18 kart w mieście. Dłużej: 20, a z dwiema taliami 24 albo 30. Jeśli to zaczynający, drugi ma jeszcze jedną turę.
 
 
 Krótka wyrównana (na Stoliku w opcji) [Z]
 
- * Jak oryginał, ale zaczynacie z dwoma biurami i fabryką, drugi gracz z 4 kartami na ręce.
+ * Jak oryginał, ale zaczynacie z dwoma biurami i fabryką.
  * W turze dobierasz najwyżej 4 karty, dom daje 3 punkty.
 
 
@@ -74,8 +74,10 @@ Skąd te liczby (sim/industry.mjs, sim/industry2.mjs, sim/industry-bot.mjs i bot
    kto po 3 turach ma więcej biur, wygrywa: krótka 76%, duża 55%.
    budynków na osobę: 8 i 16, tur 6,5 i 7,4. Różnica w miastach (suma po kolorach): 3,9 i 7,1. Prowadzenie zmienia się 2,8 i 3,5 raza.
    bot z 200 próbami na ruch przeciw 50 wygrywa: 60% i 71%. W dużej myślenie daje dużo więcej.
-   zaczynający wygrywa: 51% i 46%. W dużej bez czwartej karty 34%, z piątą 59%.
+   zaczynający wygrywa: 51% (jeszcze bez równych tur) i 46%. W dużej bez czwartej karty 34%, z piątą 59%.
  * Duża, start z asem ♣ ♦ ♥: 52%, 50%, 48%. As ♠ dawał 63%, dlatego go nie ma.
  * Duża, uproszczony gracz stawiający głównie na jeden kolor przeciw najlepszemu: domy 33-39%, banki 40-46%, fabryki 33-36% (w krótkiej 30%, 28%, 31%). Bez biur 19-33% (w krótkiej 15%). Drugie biuro dalej warto mieć.
+ * Długość dużej (300-800 partii, błąd ±2-3). Jedna talia, do 18 i 20: 7,5 i 8,5 tury. Dwie talie, do 24 i 30: 10 i 11 tur, kto po 3 turach ma więcej biur, wygrywa 54-59%, zaczynający 48-53%. Na jednej talii od 22 brakuje kart do dobierania, a różnica wyniku rośnie z 8 do 14-18.
+ * Równe tury w oryginale i krótkiej: zaczynający wygrywa 42% i 40%, z czwartą kartą 53% i 54% (ok. 700 partii, ±2). Stąd czwarta karta.
  * Sprawdzone i odrzucone: same dwie talie albo samo wtasowanie odrzuconych (biura dalej 84-87%), biuro bez punktów (82-88%), limit 6 kart (64-83%).
- * Oryginał: zaczynający wygrywa 57% (1292 partie).
+ * Oryginał bez zmian (po 3 karty, koniec od razu): zaczynający wygrywa 57% (1292 partie).
