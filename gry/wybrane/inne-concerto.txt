@@ -1,0 +1,74 @@
+CONCERTO
+4 os w parach, talia 52, ok. 15 min rozdanie, partia do czterech rozdań. Wspólne układy pokerowe. Autor: David Parlett (1977, poprawki 2008 i 2013).
+Wg https://www.parlettgames.uk/oricards/concerto.html. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: razem z partnerem budujesz układ pokerowy, kartę po karcie, i nie wolno wam rozmawiać. O tym, co masz na ręce, mówi mu tylko to, co kładziesz. Każda para układa cztery układy i pilnuje, żeby nic dobrego nie zostało na ręce.
+
+
+Rozdanie
+
+ * Po 13 kart. Partnerzy siedzą naprzeciw. Rozdajecie na zmianę, w lewo.
+ * Pierwszy układ zaczyna gracz na lewo od rozdającego, następny gracz na lewo od niego i tak dalej. Pary układają więc na zmianę, a każdy zaczyna dwa razy.
+ * Gdy zaczynającemu skończyły się karty, zaczyna jego partner. [P]
+
+
+Układ
+
+ * Zaczynający musi położyć kartę. Potem na zmianę z partnerem, aż na stole jest pięć kart. Przeciwnicy w tym czasie nic nie robią.
+ * W swojej kolejce kładziesz jedną kartę albo pasujesz. Po dwóch pasach pod rząd ten, kto spasował pierwszy, musi położyć.
+ * Zamiast pasować możesz powiedzieć „graj”: partner kończy układ sam. Gdy zabraknie mu kart, resztę dokładasz ty.
+ * Gotowe układy leżą odkryte do końca rozdania.
+
+
+Punkty
+
+  Para 1, dwie pary 2, trójka 3, strit 5, kolor 6, full 8.
+  Kareta 8, gdy cztery karty dał jeden z was; 12, gdy trzy i jedną; 16, gdy po dwie. Piąta karta się nie liczy.
+  Poker 10, gdy całego dał jeden z was; 15, gdy cztery i jedną; 20, gdy trzy i dwie.
+
+ * As w stricie jest najwyższy albo najniższy (A 2 3 4 5).
+
+
+Resztki
+
+ * Po ośmiu układach para, która ma mniej, odkrywa sześć kart, które jej zostały. Przeciwnicy dostają 10 razy tyle, ile jest wart najlepszy układ z pięciu z nich. Trzy pary: 60.
+ * Przy karecie i pokerze liczy się podział między ręce, jak w grze. [P]
+ * Przy remisie resztki odkrywa para rozdającego.
+
+ Przykład: zostało 5 6 7 8 9 A w różnych kolorach. To strit, przeciwnicy dopisują 50.
+
+
+Partia
+
+ * Cztery rozdania albo do 100 punktów jednej z par.
+ * Gdy 100 osiągnęła tylko jedna para, dopisuje 100 i jeszcze 100 za każde nierozegrane rozdanie.
+
+
+Jak rozmawiać kartami
+
+ Wystarczy prosta umowa:
+ * Pierwsza karta: z tego, czego masz najwięcej. Najpierw szukaj pokera i karety, potem fulla i koloru, na końcu par.
+ * Partner po pierwszej karcie zwykle pasuje. Dopiero druga mówi, o co chodzi:
+    ta sama wartość: kareta albo full;
+    ten sam kolor, blisko: poker;
+    ten sam kolor, daleko: kolor;
+    inny kolor, blisko: strit.
+ * Układ masz gotowy na ręce? Kładź kartę po karcie, partner pasuje.
+
+ Autor ma własny, dużo dokładniejszy system: kolejność „niska, wysoka” mówi, ile kart masz w ciągu. Tabela jest na jego stronie.
+
+
+Podpowiedzi
+
+ * Resztki są warte więcej niż układy. W ostatnim układzie patrz głównie na to, co wam zostanie: lepiej wziąć mniej i rozbić parę na ręce.
+ * Najwięcej dają układy z obu rąk. Własnego fulla możesz położyć później, wspólnej karety partner nie zgadnie.
+ * Patrz na odkryte układy. Jeżeli dwie siódemki już leżą, karety z siódemek nie będzie.
+
+
+Skąd te liczby (bot Stolika)
+
+ * Boty układają średnio 30 punktów na rozdanie, prosty gracz 18. Para myśląca wygrywa z nim 83% rozdań (248 rozdań, błąd ±3). Dłuższy namysł już prawie nic nie daje.
+ * Najczęstszy układ to full (ok. 1,4 na cztery), potem kolor. Poker albo kareta wychodzi parze w ok. 7 rozdaniach na 10.
+ * Resztki dają średnio 6 punktów, czyli większość rozdań kończy się bez nich, ale jeden wpadnięty strit to 50. Kto zaczyna rozdanie, nie ma znaczenia.
+ * Gdyby partnerzy widzieli swoje ręce, mieliby 40 punktów zamiast 29 i wygrywali 84% rozdań (139, ±4). Tyle najwyżej może dać dobra umowa.
+ * Bot czyta karty partnera, ale z innym botem prawie nic na tym nie zyskuje (52% z 252 rozdań, ±3): sam nie gra według tabeli autora.
