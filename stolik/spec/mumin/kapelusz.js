@@ -99,15 +99,15 @@ const G = {
   etap: s => s.faza,
   jawny: () => true,
   widok(s, ja, U) {
-    const g = {}, czwo = p => s.czw.filter(c => c.p === p).map(c => KROT[c.r]), panel = p => `${kart(s.rece[p].length)} · zbiera: ${zbiera(s, p).map(r => KROT[r]).join(', ') || 'nic'}${czwo(p).length ? ` · odczarowane: ${czwo(p).join(', ')}` : ''}`;
+    const ikR = r => r > 10 ? U.zk({ 11: 'mi', 12: 'mg', 13: 'mu', 14: 'para' }[r]) : '', g = {}, czwo = p => s.czw.filter(c => c.p === p).map(c => KROT[c.r]), panel = p => `${kart(s.rece[p].length)} · zbiera: ${zbiera(s, p).map(r => ikR(r) + KROT[r]).join(', ') || 'nic'}${czwo(p).length ? ` · ${U.zk('czw')} odczarowane: ${czwo(p).join(', ')}` : ''}`;
     const bob = s.faza === 'bob' && U.gram && s.n > 2;
     for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { nazwa: imie(s, p), info: bob ? U.cel('q' + p, `${panel(p)} · dostaje od Bobka`, 'stos') : panel(p), karty: s.odk || s.koniec ? U.tekst(s.rece[p]) : '' };
     const kap = s.hat.length ? `<div class="karty">${s.hat.map(k => U.kz(k)).join(' ')}</div>` : '<div class="opis">pusty</div>';
-    const wolne = RANGI.filter(r => s.claim[r] < 0 && !s.czw.some(c => c.r === r)).map(r => KROT[r]);
+    const wolne = RANGI.filter(r => s.claim[r] < 0 && !s.czw.some(c => c.r === r)).map(r => ikR(r) + KROT[r]);
     const pyt = s.koniec ? '' : !U.gram ? `${imie(s, s.tura)} ${s.faza === 'wyjmij' ? 'wyjmuje' : 'wrzuca'}.` : s.faza === 'wrzuc' ? `Twoja tura: ${s.zap ? '' : 'możesz zapowiedzieć rangę, '}wrzuć kartę do Kapelusza (dotknij karty w ręce) albo „Nie wrzucam”${s.bob ? '' : '; albo Bobek'}.`
       : s.faza === 'wyjmij' ? (s.hat.length > CAP ? 'W Kapeluszu są cztery karty: jedną musisz wyjąć (nie tę właśnie wrzuconą).' : 'Wyjmij jedną kartę z Kapelusza (nie tę właśnie wrzuconą) albo „Nie wyjmuję”.') : `Bobek: dotknij karty z ręki${s.n > 2 ? ' i gracza, który ją dostanie' : ', dostanie ją Bot'}.`;
-    return { info: [`runda <b>${runda(s)}</b> z ${s.rund}`, `czwórki <b>${s.czw.length}</b> z 8`, `Bobek ${s.bob ? 'użyty' : 'jest'}`, `niezapowiedziane: ${wolne.join(' ') || 'nic'}`], gracze: g,
-      srodek: `<div class="opis">Kapelusz (${s.hat.length}${s.hat.length > CAP ? ', za dużo' : ` z ${CAP}`})</div>${kap}`,
+    return { info: [`${U.zk('zeg')} runda <b>${runda(s)}</b> z ${s.rund}`, `${U.zk('czw')} czwórki <b>${s.czw.length}</b> z 8`, `${U.zk('bob')} Bobek ${s.bob ? 'użyty' : 'jest'}`, `niezapowiedziane: ${wolne.join(' ') || 'nic'}`], gracze: g,
+      srodek: `<div class="opis">${U.zk('kap')} Kapelusz (${s.hat.length}${s.hat.length > CAP ? ', za dużo' : ` z ${CAP}`})</div>${kap}`,
       reka: `<div class="opis">${panel(ja)}</div>${U.reka(s.rece[ja])}`, pytanie: pyt };
   },
   wyjasnij: () => ['Talia: 32 karty, 7 8 9 10 W D K A. Dwie leżą odkryte w Kapeluszu, resztę rozdano. Cel: osiem czwórek (cztery takie same), zanim skończy się zegar.',

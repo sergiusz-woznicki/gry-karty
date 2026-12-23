@@ -50,8 +50,8 @@ const G = {
     const L = U.gram ? ruchyP(s) : [], graj = new Set(L.flatMap(r => r === 'pas' ? [] : r.t === 's' ? [r.a] : [r.a, r.b])), odk = k => `<span class="karta odk">${karta(k)}</span>`, czyja = ['ty', 'bot', 'wsp.'];
     // od góry (na szerokim ekranie od lewej): strona bota, wspólna, twoja; sąsiedzi leżą obok siebie
     const kol = Array.from({ length: N }, (_, i) => N - 1 - i).map(c => `<div class="mjk"><small class="opis" style="min-width:2.4em;align-self:center;text-align:center">${czyja[wlasc(c)]}</small>${s.k[c].slice(0, s.h[c]).map((k, j) => j === s.h[c] - 1 && (wolna(s.h, c) || graj.has(k)) ? U.kz(k) : odk(k)).join('') || '<span class="karta pusta">·</span>'}</div>`).join('');
-    const opisS = p => `schowek ${s.sch[p].length}/${s.C}`, moce = [...(s.sala ? [`<b>Panna Migotka:</b> ${s.tura === ja ? 'twój' : 'jego'} ruch może być z całej sali`] : []), ...(s.mi ? ['<b>Mała Mi:</b> w następnej parze jedna karta może być niewolna'] : [])];
-    return { info: [`zostało <b>${zostalo(s)}</b>`, ...(s.pasy ? [`pas <b>${s.pasy}</b> (dwa z rzędu kończą)`] : [])],
+    const opisS = p => `${U.zk('sch')} schowek ${s.sch[p].length}/${s.C}`, moce = [...(s.sala ? [`${U.zk('mg')} <b>Panna Migotka:</b> ${s.tura === ja ? 'twój' : 'jego'} ruch może być z całej sali`] : []), ...(s.mi ? [U.zk('mi') + ' <b>Mała Mi:</b> w następnej parze jedna karta może być niewolna'] : [])];
+    return { info: [`${U.zk('sala')} zostało <b>${zostalo(s)}</b>`, ...(s.pasy ? [`pas <b>${s.pasy}</b> (dwa z rzędu kończą)`] : [])],
       gracze: { 1: { nazwa: 'Bot', rola: s.C ? opisS(1) : '', karty: s.sch[1].length ? `<div class="karty">${s.sch[1].map(odk).join('')}</div>` : '' }, 0: { rola: s.C ? opisS(0) : 'bez schowka' } },
       srodek: `<div class="mj">${kol}</div>${s.koniec ? '' : moce.map(x => `<div class="opis">${x}</div>`).join('')}`,
       reka: s.C ? `<div class="karty">${s.sch[0].map(k => graj.has(k) ? U.kz(k) : odk(k)).join('')}${L.some(r => r.t === 's') ? U.cel('schowek', 'do schowka', 'kosz') : ''}</div>` : '',

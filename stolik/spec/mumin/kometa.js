@@ -104,12 +104,12 @@ const G = {
   jawny: () => true,
   widok(s, ja, U) {
     const g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { nazwa: imie(s, p), info: kart(s.rece[p].length), karty: s.odk || s.koniec ? U.tekst(s.rece[p]) : '' };
-    const droga = q => `<div class="opis">${U.cel('d' + q, `<b>${KTO[q]}</b> ${s.drogi[q].length}/${s.dl[q]}<small>${nast(s, q)}</small>`, 'stos')} ${karty(s.drogi[q])}</div>`;
-    const kom = `<div class="opis">${U.cel('kom', `<b>Kometa</b><small>${s.odp >= 0 ? 'czeka w tej turze' : s.lim < START ? `najwyżej ${s.lim}` : 'dowolna'}</small>`, 'stos')} ${karty(s.kom.slice(-5))}</div>`;
+    const droga = q => `<div class="opis">${U.cel('d' + q, `${U.zk(['mu', 'wl', 'mg', 'ry'][q])} <b>${KTO[q]}</b> ${s.drogi[q].length}/${s.dl[q]}<small>${nast(s, q)}</small>`, 'stos')} ${karty(s.drogi[q])}</div>`;
+    const kom = `<div class="opis">${U.cel('kom', `${U.zk('kom')} <b>Kometa</b><small>${s.odp >= 0 ? 'czeka w tej turze' : s.lim < START ? `najwyżej ${s.lim}` : 'dowolna'}</small>`, 'stos')} ${karty(s.kom.slice(-5))}</div>`;
     const kb = k => U.cel('k' + k, `${ranga(R(k))}${ZNAK[S(k)]}`, `karta k${S(k)}`), h = s.rece[ja];
     const pyt = s.koniec ? '' : !U.gram ? `Kolej: ${imie(s, s.tura)}.` : s.odp >= 0 ? 'Roślina: kometa w tej turze czeka. Połóż jeszcze coś na drogi (karta, potem droga) albo „Koniec tury”.'
       : `Połóż karty na drogi (karta, potem droga), na koniec jedną na kometę (karta, potem Kometa)${s.harm ? ' albo harmonijka' : ''}.`;
-    return { info: [`talia <b>${s.talia.length}</b>`, `gotowe drogi <b>${s.drogi.filter((_, q) => gotowa(s, q)).length}</b> z 4`, `harmonijka ${s.harm ? 'jest' : 'użyta'}`], gracze: g,
+    return { info: [`talia <b>${s.talia.length}</b>`, `${U.zk('jas')} gotowe drogi <b>${s.drogi.filter((_, q) => gotowa(s, q)).length}</b> z 4`, `${U.zk('har')} harmonijka ${s.harm ? 'jest' : 'użyta'}`], gracze: g,
       srodek: `${kom}${[0, 1, 2, 3].map(droga).join('')}`, reka: `<div class="karty">${sortuj(h).map(kb).join('')}</div>`, pytanie: pyt };
   },
   wyjasnij: s => ['Talia: 2-10 i asy (40 kart), bez figur. Ręka 5, solo 6. Cel: drogi czworga wędrowców gotowe, zanim kometa uderzy. Drogi: Muminek i Włóczykij po 5 kart, Panna Migotka i Ryjek po 4 (łatwo wszystkie 4, trudno wszystkie 5).',

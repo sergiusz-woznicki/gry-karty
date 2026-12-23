@@ -117,13 +117,13 @@ const G = {
   sam: s => !s.koniec && ruchy(s).length === 1,
   etap: s => s.asP ? 'as' : utknal(s) ? 'utknięci' : s.talia.length ? 'gra' : 'bez talii',
   widok(s, ja, U) {
-    const st = p => { const t = s.wierzch[p], sg = s.sig.map((x, q) => x === p ? KTO[q] : null).filter(Boolean); return U.cel('p' + p, `<small>${NAZ[p]} ${UP(p) ? '↑' : '↓'}</small><br>${t === null ? (UP(p) ? 'od 2♣' : 'od A♠') : karta(t)}${sg.length ? `<br><small>⚑ ${sg.join(', ')}</small>` : ''}`, 'stos'); };
-    const prz = [...(s.J.b !== undefined ? [`Bobek ${s.J.b ? 'jest' : 'użyty'}`] : []), ...(s.J.h !== undefined ? [`Hatifnatowie ${s.J.h ? 'są' : 'użyci'}`] : [])];
+    const st = p => { const t = s.wierzch[p], sg = s.sig.map((x, q) => x === p ? KTO[q] : null).filter(Boolean); return U.cel('p' + p, `<small>${U.zk(UP(p) ? 'noc' : 'dz')} ${NAZ[p]} ${UP(p) ? '↑' : '↓'}</small><br>${t === null ? (UP(p) ? 'od 2♣' : 'od A♠') : karta(t)}${sg.length ? `<br><small>⚑ ${sg.join(', ')}</small>` : ''}`, 'stos'); };
+    const prz = [...(s.J.b !== undefined ? [`${U.zk('bob')} Bobek ${s.J.b ? 'jest' : 'użyty'}`] : []), ...(s.J.h !== undefined ? [`${U.zk('hat')} Hatifnatowie ${s.J.h ? 'są' : 'użyci'}`] : [])];
     const h = s.rece[ja].slice().sort((a, b) => V(a) - V(b)), U0 = U.gram && s.tura === ja;
     const pyt = s.koniec ? '' : s.tura !== ja ? 'Kolej: Bot.' : s.asP ? 'Muminek i Migotka: dotknij karty, którą wkładasz pod spód talii.'
       : utknal(s) ? `Utknęliście: ${s.J.b ? 'Bobek (karta, potem dowolny stos)' : ''}${s.J.b && s.J.h ? ' albo ' : ''}${s.J.h ? 'Hatifnatowie (przycisk)' : ''}.`
       : `Połóż kartę na stos (noc: wyższą, dzień: niższą${s.cof ? '; cofka: ta sama ranga w drugą stronę' : ''}${s.mi ? '; Mała Mi: jedna pod prąd o 1-4' : ''}). ${s.polozone >= potrzeba(s) ? 'Możesz skończyć turę.' : `Jeszcze ${potrzeba(s) - s.polozone}.`}`;
-    return { info: [`dzień <b>${s.dzien}</b> z 6`, `talia <b>${s.talia.length}</b>`, ...(s.koniec ? [] : [`${s.tura === ja ? 'położone' : 'Bot położył'} ${s.polozone} z ${potrzeba(s)}`]), ...(prz.length ? [prz.join(', ')] : ['przyjaciół jeszcze nie ma']), ...(s.syg ? [] : ['dziś bez sygnału']), ...(s.cof ? [] : ['bez cofki'])],
+    return { info: [`${U.zk('ld')} dzień <b>${s.dzien}</b> z 6`, `talia <b>${s.talia.length}</b>`, ...(s.koniec ? [] : [`${s.tura === ja ? 'położone' : 'Bot położył'} ${s.polozone} z ${potrzeba(s)}`]), ...(prz.length ? [prz.join(', ')] : ['przyjaciół jeszcze nie ma']), ...(s.syg ? [] : ['dziś bez sygnału']), ...(s.cof ? [] : ['bez cofki'])],
       gracze: { 1: { nazwa: 'Bot', info: `${kart(s.rece[1 - ja].length)}${s.sig[1 - ja] >= 0 ? `, ⚑ ${NAZ[s.sig[1 - ja]]}` : ''}`, karty: s.koniec ? U.tekst(s.rece[1 - ja]) : '' } },
       srodek: `${s.ruch === 0 ? `<div class="opis"><i>${DNI[s.dzien - 1].tekst}</i></div>` : ''}<div class="karty">${[0, 1, 2, 3].map(st).join('')}</div>`,
       reka: `<div class="karty">${h.map(k => U.kz(k)).join('')}${U0 && s.syg && !s.sigDany && !s.asP && !utknal(s) ? U.cel('sig', '⚑ Nie ruszajcie', 'kosz') : ''}</div>`, pytanie: pyt };

@@ -149,12 +149,12 @@ const G = {
   etap: s => s.wziete ? 'miejsce' : 'nowe miejsce',
   widok(s, ja, U) {
     const p = s.tura, me = s.P[p], L = U.gram ? ruchy(s) : [], cele = [...new Set(L.filter(r => typeof r === 'object').map(cel))], E = ETAPY[s.etap - 1];
-    const panel = q => { const P = s.P[q]; return `siły <b>${Math.max(0, P.z)}</b> z ${s.L}${s.cap > s.L ? ` (konfitury do ${s.cap})` : ''} · sposób ${P.sp ? `${karta(P.sp)}${P.last ? ` (następne zagrożenie najwyżej ${P.last})` : ''}` : 'brak'}${P.naSp.length ? ` · na sposobie: ${karty(P.naSp)}` : ''} · przyjaciele: ${P.pr.length ? P.pr.map(nazwaK).join(', ') : 'nikt'}`; };
-    const g = { 1: { nazwa: s.solo ? 'Włóczykij' : 'Włóczykij (bot)', info: panel(1) } };
-    const ja0 = `<div class="opis"><b>Ryjek</b>: ${panel(0)}</div>`;
+    const panel = q => { const P = s.P[q]; return `${U.zk('sily')} siły <b>${Math.max(0, P.z)}</b> z ${s.L}${s.cap > s.L ? ` (${U.zk('konf')} konfitury do ${s.cap})` : ''} · ${U.zk('sp')} sposób ${P.sp ? `${karta(P.sp)}${P.last ? ` (następne zagrożenie najwyżej ${P.last})` : ''}` : 'brak'}${P.naSp.length ? ` · na sposobie: ${karty(P.naSp)}` : ''} · przyjaciele: ${P.pr.length ? P.pr.map(nazwaK).join(', ') : 'nikt'}`; };
+    const g = { 1: { nazwa: U.zk('wl') + (s.solo ? ' Włóczykij' : ' Włóczykij (bot)'), info: panel(1) } };
+    const ja0 = `<div class="opis">${U.zk('ry')} <b>Ryjek</b>: ${panel(0)}</div>`;
     const pyt = s.koniec ? '' : !U.gram ? `${KTO[p]} przechodzi miejsce.` : `${s.solo ? `<b>${KTO[p]}</b>: ` : ''}rozpatrz ${s.ile === 3 ? 'trzy z czterech kart' : 'wszystkie karty'} (zostało ${kart3(s)}). Dotknij karty${cele.length ? ', a gdy trzeba, sposobu użycia' : ''}.`;
-    return { info: [`etap <b>${s.etap}</b> z 6${s.proba ? ' (powtórka)' : ''}`, `talia ${s.talia.length}`, `plecak: ${s.plecak ? karta(s.plecak) : 'pusty'}`, `skrót Włóczykija: ${s.wl ? 'jest' : 'zużyty'}`, ...(s.pot ? ['konfitura w tym miejscu już zadziałała'] : [])], gracze: g,
-      srodek: `${s.ruch === 0 ? `<div class="opis"><i>${E.tekst}</i></div>` : ''}<div class="opis">miejsce${s.koniec ? '' : ` (${KTO[p]})`}</div><div class="karty">${s.miejsce.map(k => U.kz(k)).join('') || '·'}</div>`,
+    return { info: [`${U.zk('etap')} etap <b>${s.etap}</b> z 6${s.proba ? ' (powtórka)' : ''}`, `talia ${s.talia.length}`, `${U.zk('plec')} plecak: ${s.plecak ? karta(s.plecak) : 'pusty'}`, `skrót Włóczykija: ${s.wl ? 'jest' : 'zużyty'}`, ...(s.pot ? ['konfitura w tym miejscu już zadziałała'] : [])], gracze: g,
+      srodek: `${s.ruch === 0 ? `<div class="opis"><i>${E.tekst}</i></div>` : ''}<div class="opis">miejsce${s.koniec ? '' : ` (${U.zk(p ? 'wl' : 'ry')} ${KTO[p]})`}</div><div class="karty">${s.miejsce.map(k => U.kz(k)).join('') || '·'}</div>`,
       reka: `${ja0}<div class="karty">${cele.map(t => U.cel(t, CEL[t], 'kosz')).join('')}</div>`, pytanie: pyt };
   },
   wyjasnij: s => [

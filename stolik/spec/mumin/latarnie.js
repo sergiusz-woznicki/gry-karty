@@ -168,18 +168,18 @@ const G = {
   tokeny: (s, r) => ['k' + r],
   widok(s, ja, U) {
     const moja = s.tura === ja && !s.koniec && U.gram, P = sila(s.reka), lat = p => s.g[p].pal !== null ? karta(s.g[p].pal) : '—';
-    const pan = p => `latarnia ${lat(p)} · talia ${s.g[p].talia.length}, zużyte ${s.g[p].zuz.length}`;
+    const pan = p => `${U.zk('z0')} latarnia ${lat(p)} · talia ${s.g[p].talia.length}, zużyte ${s.g[p].zuz.length}`;
     const g = {}; for (let p = 0; p < s.n; p++) if (p !== ja) g[p] = { nazwa: 'Bot', info: pan(p), karty: s.tura === p && !s.koniec ? karty(s.dzial ? s.zostaje : s.reka) : '' };
-    const stan = `<div class="wynik">chłód Buki <b>${Math.max(0, s.chlod)}</b> · ciepło domu <b>${Math.max(0, s.cieplo)}</b>${s.mgla ? ` · mgła <b>${s.mgla}</b>` : ''}</div>`;
-    const wysp = `<div class="opis">wyspa</div><div class="karty">${s.rynek.map(k => U.cel('k' + k, `${ranga(R(k))}${ZNAK[S(k)]}<small>${koszt(k)}</small>`, `karta k${S(k)}`)).join('')}</div>`;
+    const stan = `<div class="wynik">${U.zk('bu')}${U.zk('ch')} chłód Buki <b>${Math.max(0, s.chlod)}</b> · ${U.zk('z2')} ciepło domu <b>${Math.max(0, s.cieplo)}</b>${s.mgla ? ` · ${U.zk('mg_')} mgła <b>${s.mgla}</b>` : ''}</div>`;
+    const wysp = `<div class="opis">${U.zk('wy')} wyspa</div><div class="karty">${s.rynek.map(k => U.cel('k' + k, `${ranga(R(k))}${ZNAK[S(k)]}<small>${koszt(k)}</small>`, `karta k${S(k)}`)).join('')}</div>`;
     const mig = s.faza === 'migotka' ? `<div class="opis">Panna Migotka: wierzch talii Buki ${nazwa(s.mtalia[s.mtalia.length - 1])}</div>` : '';
     const tat = s.faza === 'tatus' && s.tura === ja ? `<div class="opis">twoje zużyte</div><div class="karty">${[...new Set(s.g[ja].zuz)].sort((a, b) => S(a) - S(b) || R(a) - R(b)).map(k => kb(U, k)).join('')}</div>` : '';
-    const sil = s.reka.length && s.tura === ja ? `<div class="opis">${[3, 1, 2, 0].filter(c => s.reka.some(k => S(k) === c)).map(c => `${ZNAK[c]} ${RODZ[c]} ${c === 0 ? (s.faza === 'zloto' || s.faza === 'figury' ? (nowaLat(s) !== null ? karta(nowaLat(s)) : '—') : '') : P[c]}${s.dzial && s.dzial.z.includes(c) ? ' (w spiżarnię)' : ''}`).join(', ')}${s.mi ? ' · Mała Mi: przez mgłę' : ''}${s.hat ? ' · Hatifnatowie +5' : ''}${s.faza === 'kupno' || s.faza === 'wyrzuc' ? ` · spiżarnia ${s.zloto}` : ''}</div>` : '';
+    const sil = s.reka.length && s.tura === ja ? `<div class="opis">${[3, 1, 2, 0].filter(c => s.reka.some(k => S(k) === c)).map(c => `${ZNAK[c]} ${U.zk('z' + c)} ${RODZ[c]} ${c === 0 ? (s.faza === 'zloto' || s.faza === 'figury' ? (nowaLat(s) !== null ? karta(nowaLat(s)) : '—') : '') : P[c]}${s.dzial && s.dzial.z.includes(c) ? ' (w spiżarnię)' : ''}`).join(', ')}${s.mi ? ' · Mała Mi: przez mgłę' : ''}${s.hat ? ' · Hatifnatowie +5' : ''}${s.faza === 'kupno' || s.faza === 'wyrzuc' ? ` · spiżarnia ${s.zloto}` : ''}</div>` : '';
     const moje = s.tura === ja && !s.koniec ? (s.dzial ? s.zostaje : s.reka) : [];
     const reka = `<div class="opis">${pan(ja)}</div><div class="karty">${moje.slice().sort((a, b) => S(a) - S(b) || R(a) - R(b)).map(k => kb(U, k)).join('')}</div>${s.kupione.length && s.tura === ja ? `<div class="opis">zaproszone: ${karty(s.kupione)}</div>` : ''}`;
     const pyt = s.koniec ? '' : !moja ? 'Kolej: Bot.' : s.faza === 'migotka' ? 'Panna Migotka: zostawić tę kartę na wierzchu talii Buki czy położyć pod spód?' : s.faza === 'tatus' ? 'Tatuś: którą kartę ze zużytych weźmiesz na rękę?'
       : s.faza === 'zloto' ? 'Które kolory w spiżarnię?' : s.faza === 'kupno' ? (s.ryj ? 'Ryjek: dotknij karty na wyspie (za darmo).' : `Spiżarnia ${s.zloto}: dotknij karty na wyspie albo koniec.`) : 'Odesłać na zawsze jedną zagraną kartę? Potem Buka.';
-    const przy = Object.keys(PRZ).filter(x => x in s.J).map(x => s.J[x] ? PRZ[x] : `<s>${PRZ[x]}</s>`);
+    const przy = Object.keys(PRZ).filter(x => x in s.J).map(x => U.zk({ h: 'hat', w: 'wl', r: 'ry', b: 'bob' }[x]) + ' ' + (s.J[x] ? PRZ[x] : `<s>${PRZ[x]}</s>`));
     return { info: [...(s.ile > 1 ? [`noc ${s.nr + 1} z ${s.ile}`] : []), `talia Buki ${s.mtalia.length}`, ...(przy.length ? [`przyjaciele: ${przy.join(', ')}`] : [])], gracze: g,
       srodek: `${s.ruch === 0 && s.tura === 0 ? `<div class="opis"><i>${NOCE[s.noc - 1][1]}</i></div>` : ''}${stan}${mig}${wysp}${tat}${sil}`, reka, pytanie: pyt };
   },

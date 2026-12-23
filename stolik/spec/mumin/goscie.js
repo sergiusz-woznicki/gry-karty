@@ -101,13 +101,13 @@ const G = {
   widok(s, ja, U) {
     const o = 1 - ja, L = U.gram ? ruchy(s) : [], ma = t => L.some(x => G.tokeny(s, x).includes(t));
     const kk = k => ma('k' + k) ? U.kz(k) : `<span class="karta pole">${karta(k)}${U.moc(k)}</span>`, rz = g => g.rzad.map(kk).join('') || '<small>pusty</small>';
-    const prz = Object.keys(s.J).map(c => `${PRZ[c]} ${s.J[c] ? '✓' : '·'}`).join(', ');
+    const prz = Object.keys(s.J).map(c => `${U.zk({ h: 'hat', w: 'wl', r: 'ry', b: 'bob' }[c])} ${PRZ[c]} ${s.J[c] ? '✓' : '·'}`).join(', ');
     const pyt = s.koniec ? '' : s.tura !== ja ? 'Kolej: Bot.' : `${s.pend.length > 1 ? 'Wybierz gościa, potem' : `Gość ${karta(s.pend[0])}:`} para (dwie karty o sumie, jedna może być z rzędu Bota), pojedynczo (twoja wyższa, przeciwnej barwy) albo karta + Odeślij.`;
     const przyc = U.gram && s.tura === ja ? `${ma('odeslij') ? U.cel('odeslij', 'Odeślij', 'kosz') : ''}${ma('hat') ? U.cel('hat', 'Hatifnatowie', 'kosz') : ''}${ma('wl') ? U.cel('wl', 'Włóczykij', 'kosz') : ''}${ma('ryjek') ? U.cel('ryjek', 'Ryjek', 'kosz') : ''}` : '';
-    return { info: [`noc <b>${s.noc}</b>`, `${s.fala2 ? 'druga' : 'pierwsza'} noc z gośćmi`, `goście w talii <b>${s.goscie.length}</b>`, `twoja talia ${s.g[ja].talia.length}`, ...(prz ? [prz] : ['bez przyjaciół'])],
+    return { info: [`${U.zk('noc')} noc <b>${s.noc}</b>`, `${s.fala2 ? 'druga' : 'pierwsza'} noc z gośćmi`, `goście w talii <b>${s.goscie.length}</b>`, `twoja talia ${s.g[ja].talia.length}`, ...(prz ? [prz] : ['bez przyjaciół'])],
       gracze: { [o]: { nazwa: 'Bot', info: `talia ${s.g[o].talia.length}, odrzucone ${s.g[o].odrz.length}`, karty: `<div class="karty">${rz(s.g[o])}</div>` } },
-      srodek: `${s.ruch === 0 ? `<div class="opis"><i>${NOCE[s.noc - 1].tekst}</i></div>` : ''}<div class="opis">goście${s.koniec ? '' : s.tura === ja ? ' u ciebie' : ' u Bota'}</div><div class="karty">${s.pend.map(a => s.pend.length > 1 ? kk(a) : `<span class="karta pole">${karta(a)}</span>`).join('') || '—'}</div>`,
-      reka: `<div class="karty">${rz(s.g[ja])}${przyc}</div><div class="opis"><small>odrzucone ${s.g[ja].odrz.length}, najedzeni goście ${s.odg.length}</small></div>`, pytanie: pyt };
+      srodek: `${s.ruch === 0 ? `<div class="opis"><i>${NOCE[s.noc - 1].tekst}</i></div>` : ''}<div class="opis">${U.zk('go')} goście${s.koniec ? '' : s.tura === ja ? ' u ciebie' : ' u Bota'}</div><div class="karty">${s.pend.map(a => s.pend.length > 1 ? kk(a) : `<span class="karta pole">${karta(a)}</span>`).join('') || '—'}</div>`,
+      reka: `<div class="karty">${rz(s.g[ja])}${przyc}</div><div class="opis"><small>odrzucone ${s.g[ja].odrz.length}, ${U.zk('naj')} najedzeni goście ${s.odg.length}</small></div>`, pytanie: pyt };
   },
   wyjasnij: s => ['Spiżarnia: czarne karty twojej talii (A 1, W 11, D 12, K 13), rząd odkrytych przed tobą (3, w noc 1: 4). Goście: czerwone 2-10 obu talii. Na zmianę: oboje uzupełniacie rzędy, ten, czyja tura, odkrywa trzech gości (noc 5: czterech) i załatwia każdego, w dowolnej kolejności:',
     '<b>Para</b>: dwie karty o sumie równej gościowi (jedna może być z rzędu drugiej osoby); gość odchodzi, karty zostają. <b>Pojedynczo</b>: twoja karta wyższa i przeciwnej barwy; gość zostaje w rzędzie zamiast niej, ona na odrzucone. <b>Odesłanie</b>: twoja karta na odrzucone, gość pod spód talii gości.',
