@@ -14,6 +14,7 @@ const doradcy = n => (s, k, ja, stol) => { const i = !stol || jok(k) ? -1 : as(k
 // All In: ikony symboli z karty (talie.js), opisy zależą od gry
 const symb = O => (s, k) => { const y = [...symbole(k)].map(x => /\d/.test(x) ? ['n', x] : [x, x]).filter(([x]) => O[x]); return y.length ? [ikony(y.map(x => x[1]).join('')), y.map(([x, n]) => `${ikona(n)} ${O[x].replace('#', n)}`).join('; ')] : null; };
 
+const GAB = symb({ F: 'dobierz z talii', B: 'weź wierzch odrzuconych', W: 'wymiana karty', n: 'odkryj # z talii, weź jedną', M: 'olśnienie (moneta)', S: 'pacjent zasypia, najbliższy dzwonek go nie liczy', O: 'ręce otwarte do końca twojej następnej tury' });
 export const MOCE = {
   cuttle(s, k, ja) {
     const r = R(k), q = 1 - ja, j = s.pkt.flatMap(t => t.j), kr = s.trw[ja].filter(x => R(x) === 13).length, chr = s.trw[q].some(x => R(x) === 12), cel = s.trw[q].length > 0 || (!chr && j.some(x => x.p === q));
@@ -72,7 +73,7 @@ export const MOCE = {
   },
   zima: (s, k) => as(k) && !jok(k) ? ['🛡', 'as obok palącego się ogniska: zima zgasi najpierw jego'] : null,
   // --- All In ---
-  gabinet: symb({ F: 'dobierz z talii', B: 'weź wierzch odrzuconych', W: 'wymiana karty', n: 'odkryj # z talii, weź jedną', M: 'olśnienie (moneta)', S: 'pacjent zasypia, najbliższy dzwonek go nie liczy', O: 'ręce otwarte do końca twojej następnej tury' }),
+  gabinet: (s, k) => { const y = GAB(s, k); return !as(k) ? y : ['⚡' + (y ? y[0] : ''), `as, przełom: od razu wyjaśnia sen waleta albo damy swojego klanu${y ? `; albo symbole: ${y[1]}` : ''}`]; },
   maszyna: symb({ F: 'dobierz z talii', B: 'weź z ekspozycji', W: 'wymień z ekspozycją', n: 'odkryj # z talii, weź jedną', M: 'żeton runy', S: 'partner mówi najwyższy układ (solo: podejrzyj dwie z talii)', O: 'partner pokazuje cztery karty (solo: podejrzyj dwie z talii)' }),
   sen: symb({ M: 'wspólny żeton runy', S: 'widoczna scena idzie na spód', n: 'obejrzyj # następnych scen i ułóż', O: 'ręce odkryte do końca następnej lewy' }),
   przepowiednie: (s, k) => s.faza !== 'odloz' || jok(k) ? null : ['=' + [3, 0, 2, 1][S(k)], `odłożona dodaje do zapowiedzi ${[3, 0, 2, 1][S(k)]}`],

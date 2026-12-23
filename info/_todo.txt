@@ -18,7 +18,7 @@ Muminki i All In: odwrotnie. To gry tematyczne, nie ma tu abstraktów: nawet zwy
  [x] ZROBIONE 2026-12-23 (▮ ▯ ⇄ ✋n ◎ 🌀 👁; ikona, ikony w stolik/spec/talie.js): All In, krok 1 (podstawa): litery specjalne na kartach zamienić na ikonki, wszędzie, gdzie się pokazują: karta (stolik/spec/talie.js: symbole, allin, OPIS_SYMBOLI), podpisy, legendy, „?”, dziennik. Dziś F B W n M S O i cyfry.
      Przykład usera, Miasto Wyroczni (wyrocznia, bez wpisu w znaki.js): „Karta w siatce: ród i ranga; M moneta (po znalezieniu żeton), O oko (po znalezieniu odkryj trzy zakryte karty), S wydma (tylko sezon 4)”.
      Na prawdziwych kartach All In są symbole graficzne, nie litery (sprostowanie usera 2026-12-23). Litery to tylko nasz zapis w aplikacji i zasadach. Ikonki mają być jak najbliższe symbolom z kart, żeby pasowały do prawdziwej talii; liter w legendzie nie trzymać. Co jest na kartach (OPIS_SYMBOLI w talie.js): fioletowa karta (F), biała karta (B), biała karta ze strzałkami (W), ręka z liczbą (cyfra), moneta (M), spirala (S), oko (O).
- [ ] All In, krok 2: warstwa klimatyczna osobna dla każdej gry, jak w Muminkach: gabinet, maszyna, przepowiednie, sen, wyrocznia.
+ [x] ZROBIONE 2026-12-23 (wspolne/klimat.js, U.zk; opis po dotknięciu, legenda w „?”): All In, krok 2: warstwa klimatyczna osobna dla każdej gry, jak w Muminkach: gabinet, maszyna, przepowiednie, sen, wyrocznia.
 
 MIARY
 - Historia i decyzje: info/_miary.txt (przegląd zrobiony 2026-12-21).

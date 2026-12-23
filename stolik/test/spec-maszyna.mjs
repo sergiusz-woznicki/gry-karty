@@ -55,7 +55,7 @@ s = uloz([[K(C, 2), K(C, 3), K(D, 4), K(D, 6), K(D, 7)], [K(H, 2), K(H, 3), K(H,
 // ---- koniec meczu: części 6 (maszyna rusza), 7 (dojeżdża), 5 i mniej (utknęliście); koniec po ostatnim skoku ----
 for (const [wolne, ok, txt] of [[[], true, /dojeżdża/], [[3], true, /rusza/], [[3, 4], false, /utknęliście/]]) { const m = mk(); m.wolne = wolne; m.nr = 4; const k = G.koniecMeczu(m); assert.equal(k.wygrana, ok); assert.match(k.tekst, txt); } { const m = mk(); m.nr = 3; assert.equal(G.koniecMeczu(m), null); m.wolne = []; assert.ok(G.koniecMeczu(m), 'wszystkie części: koniec wcześniej'); }
 // ekran: części, ekspozycja, legenda symboli, zakryte karty, kolejka symboli; cudze ręce zakryte, znasz tylko pokazane
-{ const m = mk(), t2 = nowa('2', 5, m), o = obraz(G, t2, m, 0, {}); assert.match(o.srodek, /1 para/); assert.match(o.srodek, /▮.*dobierz z talii/); assert.match(o.gora, /runy/); assert.match(o.w.pytanie, /Twoja tura/); assert.ok(o.reka.includes('class="sy">'), 'symbole na kartach ręki'); }
+{ const m = mk(), t2 = nowa('2', 5, m), o = obraz(G, t2, m, 0, {}); assert.match(o.srodek, /data-z="1">⚙.?<\/span> para/); assert.match(o.srodek, /▮.*dobierz z talii/); assert.match(o.gora, /runy/); assert.match(o.w.pytanie, /Twoja tura/); assert.ok(o.reka.includes('class="sy">'), 'symbole na kartach ręki'); }
 // ---- partie: liczniki każdej reguły i ruchu ----
 const Z = {}; const ile = (k, d = 1) => { Z[k] = (Z[k] || 0) + d; }; const rnd = los(17);
 for (const osob of ['1', '2', '3', '4']) for (let i = 0; i < 14; i++) { const m = nowyMecz(G, { osob, poziom: i % 2 ? 'latwiej' : 'normalny' }, i + 5); let z = i * 13 + 1;
