@@ -12,12 +12,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [DO DECYZJI]   coś o grze wiadomo, ale user nie powiedział ani tak, ani nie.
   [NIEZNANE]     sama nazwa albo jedno zdanie opisu. Najpierw trzeba przeczytać zasady.
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
-  [ODRZUCONE] Beanstalks (Mark, konkurs 2025, thread/3570031): 2 os, 54k, 10 min. Zasady przeczytane w całości 2026-12-23: _ref/zasady/beanstalks.txt. User 2026-12-23.
-   Wyścig, kto pierwszy ułoży A-10 w jednej barwie; dwie łodygi naraz. Dobierasz 2 i odrzucasz 1 albo bierzesz odrzuconą; możesz przyciąć łodygę za lepsze dobranie. W wymienia kartę z rywalem, D szuka następnej, K zmienia barwę.
-   + sprytne przycinanie i wymiana na ślepo. - w stronę gry dla dzieci (autor daje 6+), decyduje dobieranie.
-[ODRZUCONE] Dreamkeepers (ZASAD NIE MA, sprawdzone w Chrome 2026-12-23) (R. Stokkel, konkurs 2023, 2. za klimat, thread/3152890; potem Dream Guardians): 1-4 os, koop, budowa talii.
-   Strona zasad, przebieg tury i obie wersje online usunięte, w archiwum internetu też nic. Zostały strzępy: _ref/zasady/dreamkeepers.txt. User 2026-12-23: skreślić.
-[ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
+  [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
  Dziś: zrobione 22, czeka 16, do decyzji 0, nieznane 70, odradzam 32, odrzucone 9.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake i osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
@@ -268,6 +263,11 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ODRADZAM] Klamra, Kolej żelazna, Brylant, Uwaga: pasjanse z zakrytym talonem.
 [ODRADZAM] Briscola, Golf, Spite & Malice, Speed, Blitz, Palace, Crazy Eights, Red Dog, Knockout Whist: dużo losu albo zręczność.
 
+[ODRZUCONE] Beanstalks (Mark, konkurs 2025, thread/3570031): 2 os, 54k, 10 min. Zasady przeczytane w całości 2026-12-23: _ref/zasady/beanstalks.txt. User 2026-12-23.
+   Wyścig, kto pierwszy ułoży A-10 w jednej barwie; dwie łodygi naraz. Dobierasz 2 i odrzucasz 1 albo bierzesz odrzuconą; możesz przyciąć łodygę za lepsze dobranie. W wymienia kartę z rywalem, D szuka następnej, K zmienia barwę.
+   + sprytne przycinanie i wymiana na ślepo. - w stronę gry dla dzieci (autor daje 6+), decyduje dobieranie.
+[ODRZUCONE] Dreamkeepers (ZASAD NIE MA, sprawdzone w Chrome 2026-12-23) (R. Stokkel, konkurs 2023, 2. za klimat, thread/3152890; potem Dream Guardians): 1-4 os, koop, budowa talii.
+   Strona zasad, przebieg tury i obie wersje online usunięte, w archiwum internetu też nic. Zostały strzępy: _ref/zasady/dreamkeepers.txt. User 2026-12-23: skreślić.
 [ODRZUCONE] Bredulia: pasjans, 52k, Pijanowski (_ref/pasj 1, s. 52). Claude: raczej nie.
    Asy na bazach, 16 kupek po 3, odkryte. W dół tym samym kolorem, puste miejsca zostają puste. Gdy utkniesz, tasujesz resztę i rozkładasz od nowa (dwa razy). - mało ruchów do wyboru, ratuje tasowanie, czyli los.
 [ODRZUCONE] Pasjans turecki: 104k, Pijanowski (_ref/pasj 2, s. 70). Claude: raczej nie.
