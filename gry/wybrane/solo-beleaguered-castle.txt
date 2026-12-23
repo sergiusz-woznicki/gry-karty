@@ -1,0 +1,39 @@
+BELEAGUERED CASTLE (Oblężony zamek)
+Solo, 52 karty, 10-20 min. Otwarty pasjans. Wg artykułu w Wikipedii.
+
+W skrócie: wszystkie karty leżą odkryte. Przekładasz po jednej, bez żadnego schowka, aż cztery kolory zejdą na bazy od asa do króla.
+
+
+Przygotowanie
+
+ * Wyjmij cztery asy i połóż je na środku jako bazy.
+ * Resztę (48 kart) rozłóż odkrytą na zakładkę w 8 kolumn po 6: cztery po lewej stronie asów, cztery po prawej.
+
+
+Ruch: zawsze jedna karta, wierzch kolumny
+
+ * Na bazę: w kolorze, o jeden wyżej.
+ * Na wierzch innej kolumny: na kartę o jeden wyższą. Kolor i barwa obojętne.
+ * Na pustą kolumnę: dowolna karta.
+
+ Przykład: 6♥ możesz położyć na dowolnej siódemce.
+
+
+Wygrana
+
+ * Wszystkie karty na bazach.
+
+
+Podpowiedzi
+
+ * Pusta kolumna to jedyny schowek. Zdobądź ją wcześnie i nie zajmuj bez planu.
+ * Ciągu nie przeniesiesz naraz: każda karta położona na kolumnie to później osobny ruch.
+ * Najpierw odkop dwójki i trójki.
+ * We dwoje: to samo rozdanie z dwóch talii, kto dalej, albo jedna zagadka razem.
+
+
+Skąd te liczby (solver ze Stolika, 100 rozdań; wcześniej sim/pasj2.js)
+
+ * Komputer w krótkim limicie ułożył 37 rozdań na 100; co najmniej 32 z pozostałych są nierozstrzygnięte. Trudniejszy niż FreeCell i częściej po prostu się nie da.
+ * Gracz bez planu, który tylko odkłada na bazy, co się da: 1 na 100.
+ * Na Stoliku 120 ruchów bez nowej karty na bazie kończy rozdanie (dopisane, żeby nie krążyć w kółko).

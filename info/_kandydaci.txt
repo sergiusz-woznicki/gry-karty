@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 22, czeka 8, do decyzji 7, nieznane 70, odradzam 40, odrzucone 2.
+ Dziś: zrobione 22, czeka 8, do decyzji 15, nieznane 70, odradzam 31, odrzucone 2.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi i Black Snake; kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zbiór dla wszystkich [CZEKA] jest pełny (2026-12-23), można robić gry.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -149,14 +149,45 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    W turze dobierasz dwie karty (trzy odkryte albo stos) albo kładziesz ciąg w górę lub w dół na wspólny tor: 1, 2, 3, 4+ kart to 1, 3, 5, 7 pkt. Figury zastępują liczby.
    + proste, czekać na dłuższy ciąg czy brać teraz; rywal może zmienić tor. - blisko remika, a remiki user ocenia nisko; dobieranie.
 
-[DO DECYZJI] Vidrasso: 2 os, lewy, 36k, dwa atuty. - suma oczek 180, dużo dodawania.
-[DO DECYZJI] Le Truc: 2 os, 32k, trzy lewy i podbijanie. + blef. - dużo losu.
-[DO DECYZJI] Saint Poker: 54, 2018. Wybór dwóch kart do układów pokerowych, nic więcej.
-[DO DECYZJI] Stary samotnik: pasjans, 52k, Pijanowski (_ref/pasj). Otwarty, bez symulacji.
-[DO DECYZJI] Bredulia: pasjans, 52k, dwa tasowania, Pijanowski. Otwarty, bez symulacji.
-[DO DECYZJI] Wiatrak: pasjans, 104k, Pijanowski. Otwarty, bez symulacji. - dwie talie.
-[DO DECYZJI] Pasjans turecki: 104k, Pijanowski. Otwarty, bez symulacji. - dwie talie.
-   Cztery pasjanse wypisałem z książki. Nikt ich nie zatwierdził. Wspólna obawa: wszystko odkryte, więc sporo liczenia.
+(Opisy rozszerzone 2026-12-23 na prośbę usera; kolejność: od najbardziej polecanych przez Claude'a. Teksty zasad w _ref/zasady/.)
+[CZEKA] Melders High: 2-4 os i solo, 52k, ok. 15 min, Plesznivy (autor Olm, Hexa, Feast Regale). Zasady w całości: _ref/zasady/melders-high.txt. Claude: TAK.
+   Cztery rundy, w każdej wszyscy naraz odkładają z ręki jedną z czterech grup, każdą raz w grze: 4 karty (jeden kolor, wysokie; porównanie z rywalem), 3 karty (suma dokładnie 13, najlepiej różne kolory), para (punkty za jej kolory u rywala), jedna karta (nie może pasować do reszty twoich).
+   Po rundzie bierzesz kartę z odkrytych czterech, najpierw ten, kto odłożył mniejszą grupę. Każdy ma figurę, która premiuje jedną grupę.
+   + każda karta pasuje do kilku grup, kolejność grup to decyzja, krótka. - punktacja z wielu części (na Stoliku liczy aplikacja). Mój wcześniejszy opis „sumowanie do 13” dotyczył tylko jednej z czterech grup.
+[CZEKA] Vidrasso: 2 os, lewy, 36k (1-9, jedynka najmocniejsza). Zasady w całości: _ref/zasady/vidrasso.txt. Claude: raczej TAK, najpierw symulacja.
+   Każdy ma 8 kart na ręce i 5 odkrytych na 5 zakrytych. Jeden wybiera kolor atutowy, drugi wartość atutową (ta bije wszystko, druga taka sama bije pierwszą). Przed grą oddajesz rywalowi jedną kartę. Przebić wolno, nawet mając kolor.
+   + karta jest warta tyle, ile na niej napisane, a najmocniejsze są warte najmniej: 9 to łup, a nie broń. - oczek 180, na Stoliku liczy aplikacja; 17 lew to długo.
+[CZEKA] Dilemma (Parlett): 2 os, 52k, lewy z czterech kart, po jednej z każdego koloru. Zasady w całości: _ref/zasady/dilemma.txt. Claude: może.
+   Kto wychodzi, kładzie pierwszą. Drugi wybiera: przebić i położyć trzecią albo nie przebić i położyć czwartą. Lewę bierze wyższa suma dwóch swoich kart, a punktuje tylko czwarta karta. Dobieracie po dwie.
+   + ciekawy wybór: kto kładzie ostatni, ten ustala wartość lewy. - w każdej lewie porównywanie sum.
+[CZEKA] Saint Poker (R. Rix, 2018, jest na Board Game Arena): 2-5 os, 52k, 8 rund. Zasady w całości: _ref/zasady/saint-poker.txt. Claude: może.
+   Każdy ma 10 kart. Na wspólny stół trafiają karty znane rundę wcześniej i po jednej od każdego gracza, potem każdy naraz pokazuje dwie z ręki; najlepszy poker bierze tyle punktów, który to numer rundy. Potem po dwie karty wracają na rękę, przegrany wybiera pierwszy.
+   + zarządzanie ręką przez całą grę, rundy coraz droższe. - wybór naraz i zgadywanie; blisko Puzzle Pokera i Pokera równoległego, które mamy.
+[CZEKA] Stary samotnik: pasjans, 52k, Pijanowski (_ref/pasj 1, s. 60). Claude: może, najlepszy z tej czwórki.
+   10 rzędów po 5 kart i dwie osobno, wszystko odkryte. Skrajną kartę kładziesz na sąsiednią w tym samym kolorze, w górę albo w dół, także przez asa. Pusty rząd przyjmuje dowolną kartę. Cel: zebrać całe kolory, od dowolnej karty.
+   + swobodniejszy niż Bisley, bez baz. - otwarty, więc plan i liczenie. Radzę poczekać, aż user zagra w FreeCell, Bisley, Beleaguered Castle i Black Hole.
+[ODRZUCONE] Bredulia: pasjans, 52k, Pijanowski (_ref/pasj 1, s. 52). Claude: raczej nie.
+   Asy na bazach, 16 kupek po 3, odkryte. W dół tym samym kolorem, puste miejsca zostają puste. Gdy utkniesz, tasujesz resztę i rozkładasz od nowa (dwa razy). - mało ruchów do wyboru, ratuje tasowanie, czyli los.
+[CZEKA] Wiatrak: pasjans, 104k, Pijanowski (_ref/pasj 2, s. 75). Claude: raczej nie.
+   12 stosów, 8 baz (cztery od asów, cztery od króli). Przekładasz w kolorze w górę albo w dół, także przez asa; na puste miejsce tylko as albo król; dwa ponowne rozłożenia bez tasowania. W książce „nad wszystkie pasjanse”. - dwie talie, długi, dużo kart na małym ekranie.
+[ODRZUCONE] Pasjans turecki: 104k, Pijanowski (_ref/pasj 2, s. 70). Claude: raczej nie.
+   13 kolumn po 8, bazy od asów i od króli, przekładanie w kolorze w obie strony, puste zostają puste, potem ponowne rozłożenia po 6 i po 4. Książka: „najtrudniejszy, byle pomyłka gmatwa karty”. - jak Bisley, tylko dwa razy większy.
+[CZEKA] Shadow Market (Drew Grgich, konkurs 2025, 2. wieloosobowa, thread/3617857): 3 os jedna talia, 4-5 os dwie. Claude: czekać na pełne zasady (PDF 1.1 na BGG, trzeba Chrome z loginem).
+   Licytacja w ciemno o karty z rynku, płaci się kartami z ręki. Przegrani biorą stawkę z powrotem, zwycięzca traci wszystko, co położył. Średnie karty można spalić dla mocy koloru. Na końcu jedna licytacja o wszystko, co zostało.
+   - nie na dwie osoby (z dwoma botami da się), blisko Kamienic, które user ma na 4 [user: to zaleta, nie wada].
+[ODRZUCONE] Le Truc: 2 os, 32k. Mam pełne zasady odmiany katalońskiej (_ref/zasady/truc.txt), francuskiej tylko w skrócie. Claude: raczej nie.
+   Po trzy karty, trzy lewy bez obowiązku koloru, wygrywa kto weźmie dwie. W każdej chwili możesz podbić stawkę, a rywal gra dalej albo oddaje rozdanie. + szybki blef jak w pokerze. - z trzema kartami prawie sam los i odwaga.
+[ODRZUCONE] Infiltraitors (J. i L. Kean, konkurs 2021, 1. w kat. 2 os i 3+ os): koop, dedukcja, 2-5 os. Claude: nie.
+   Każdy trzyma zakrytego podejrzanego, reszta zgaduje kolor i liczbę. Wskazówka to karta z ręki: pasuje, gdy ma ten sam kolor, tę samą liczbę albo jest jej wielokrotnością lub dzielnikiem. Mało strzałów.
+   - sama dedukcja z tabliczką mnożenia; wydana wersja ma 70 kart (2-15 w pięciu kolorach, _ref/zasady/infiltraitors.txt), konkursowej na zwykłą talię nie widziałem.
+[CZEKA] A Matter of Honor (konkurs 2023, 1. wieloosobowa, thread/3199688): pojedynek z budową talii, 2 os. Claude: raczej nie; zasady tylko na BGG (Chrome z loginem).
+   Jedna karta na turę, kolor mówi co robi: ♦ kupno, ♣ atak, ♠ obrona, ♥ leczenie. Płaci się życiem. - według testera opłaca się tylko od razu atakować: wada Zaciągu.
+[CZEKA] Beanstalks (Mark, konkurs 2025, thread/3570031): 2 os. Claude: raczej nie; więcej tylko na BGG (Chrome z loginem).
+   Wyścig, kto pierwszy ułoży od asa do 10 w kolorze, figury mieszają szyki. - decyduje dobieranie, jedna droga.
+[CZEKA] Dreamkeepers (R. Stokkel, konkurs 2023, 2. za klimat, thread/3152890): 1-4 os, budowa talii, sny. Claude: bez zasad nie ma o czym decydować.
+   Strona z zasadami nie istnieje; szukane jeszcze raz 2026-12-23 bez skutku. Wiadomo tylko, że liczy się życie i energię. Ostatnia szansa: wątek na BGG.
+[ODRZUCONE] Necromancer: lewy z zapowiedzią, 4-5 os. Claude: raczej nie, mamy już kilka takich, a ta nie jest na dwie osoby.
+   Zasad drugi raz nie znalazłem (2026-12-23); gra o tej nazwie na rulespal to plansza z żetonami, nie ta.
 
 [NIEZNANE] Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). - potrzebuje 6 kości; walka z figurami, a Regicide ma u usera 1.
 [NIEZNANE] Kni54ts: konkurs 2022, 1. solo.
@@ -235,19 +266,10 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ODRADZAM] Break In (Femtitvå, user się zgadza, p9): z Diamant. Odkrywasz karty i uciekasz przed strażnikiem; sam los i odwaga.
 [ODRADZAM] Virus (Femtitvå, user się zgadza, p15-16): z Cash 'n Guns. Jednoczesne gesty, samo zgadywanie, zabawa towarzyska.
 [ODRADZAM] Hatchet (Femtitvå, user się zgadza, p18): zakrywanie symboli na kartach; dobierasz i kładziesz, na Stoliku bez sensu.
-[ODRADZAM] A Matter of Honor: konkurs 2023, 1. wieloosobowa (thread/3199688). Opłaca się tylko od razu atakować: wada Zaciągu; do tego liczenie życia.
-[ODRADZAM] Shadow Market: konkurs 2025, 2. wieloosobowa (thread/3617857). Licytacja dla 3-4 os, blisko Kamienic, nie na dwie osoby. Zasady przeczytane do połowy.
-[ODRADZAM] Infiltraitors: koop, dedukcja, konkurs 2021, 1. w kat. 2 os i 3+ os. Wskazówki przez wielokrotności i dzielniki. Oceniona wersja wydana, tej na zwykłą talię nie sprawdziłem.
-[ODRADZAM] Dreamkeepers: konkurs, 2. za klimat 2023 (thread/3152890). Strona z zasadami nie istnieje; liczenie życia i energii.
-[ODRADZAM] Beanstalks: 2 os, konkurs 2025 (thread/3570031). Wyścig A-10 w kolorze, decyduje dobieranie, jedna droga.
 [ODRADZAM] The Four Winds: koop 3-4 os, konkurs 2025. Karty szybko się kończą, gra się na oślep.
 [ODRADZAM] Polarité: konkurs 2025, 3. wieloosobowa (thread/3569377). Pełna informacja, samo liczenie.
 [ODRADZAM] Chowdah: konkurs 2024, 3. wieloosobowa (thread/3361126). Dwie talie, remik.
-[ODRADZAM] Gauntlet: The Twenty Trials: solo, 54, 2025. Od wersji 4.0 własna talia (home.adelphi.edu/~stemkoski/g20/).
-[ODRADZAM] Melders High: sumowanie do 13.
-[ODRADZAM] Necromancer: lewy z zapowiedzią, 4-5 os.
 [ODRADZAM] Revolution / Mitch: pagat, 3-5 os. Proste układanie, zawiła punktacja.
-[ODRADZAM] Dilemma (Parlett): 2 os, lewy z czterech kart, sumowanie.
 [ODRADZAM] Tartli: 2 os, tradycyjna, wiele meldunków.
 [ODRADZAM] Mate, Besikovich's Game, Stucco, Parity, Abstrac, Packnstack: pełna informacja, samo liczenie.
 [ODRADZAM] Szal francuski: pasjans, dubluje Mahjong pasjans.

@@ -1,0 +1,40 @@
+BISLEY
+Solo, 52 karty, 10-15 min. Otwarty pasjans. Wg artykułu w Wikipedii.
+
+W skrócie: wszystkie karty leżą odkryte. Każdy kolor ma dwie bazy, od asa w górę i od króla w dół. Wygrywasz, gdy się spotkają.
+
+
+Przygotowanie
+
+ * Wyjmij cztery asy i połóż je na stole jako bazy.
+ * Resztę (48 kart) rozłóż odkrytą na zakładkę: 4 kolumny po 3 pod asami, obok 9 kolumn po 4.
+
+
+Ruch: zawsze jedna karta, wierzch kolumny
+
+ * Na bazę od asa: w tym samym kolorze, o jeden wyżej.
+ * Król z wierzchu kolumny zakłada drugą bazę swojego koloru. Na nią kładziesz w tym samym kolorze, o jeden niżej.
+ * Na wierzch innej kolumny: ten sam kolor, o jeden wyżej albo o jeden niżej.
+ * Pusta kolumna zostaje pusta.
+
+ Przykład: 7♠ możesz położyć na 6♠ albo na 8♠, na 8♣ nie.
+
+
+Wygrana
+
+ * Wszystkie karty na bazach. Bazy jednego koloru mogą się spotkać w dowolnym miejscu.
+
+
+Podpowiedzi
+
+ * Szukaj króli: odsłonięty król otwiera drugą drogę dla swojego koloru.
+ * Pusta kolumna nic nie daje, więc nie opróżniaj jej dla samego opróżnienia.
+ * Każda karta ma najwyżej dwa miejsca w kolumnach. Zanim ją przełożysz, sprawdź, co przykryje.
+ * We dwoje: to samo rozdanie z dwóch talii, kto dalej, albo jedna zagadka razem.
+
+
+Skąd te liczby (solver ze Stolika, 100 rozdań)
+
+ * Komputer ułożył 84 rozdania na 100. Droga ma średnio 66 ruchów.
+ * Gracz bez planu, który tylko odkłada na bazy, co się da: 7 na 100.
+ * Na Stoliku 120 ruchów bez nowej karty na bazie kończy rozdanie (dopisane, żeby nie krążyć w kółko).

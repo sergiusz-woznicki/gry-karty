@@ -1,5 +1,5 @@
 // Korale Mamusi (Muminki, talia fioletowa): Black Hole we dwoje, na zmianę, w ciszy. Zasady: gry/spec-coop-klimat/coop-klimat-muminki-perly.txt, sim/perly.js.
-// Silnik osobny (otwarte.js zostaje bez zmian): 17 kępek po 3 odkryte, as pik na sznurze, ruch = wierzch własnej albo wspólnej kępki o jeden wyżej lub niżej.
+// Silnik osobny (wspolne/otwarte.js zostaje bez zmian): 17 kępek po 3 odkryte, as pik na sznurze, ruch = wierzch własnej albo wspólnej kępki o jeden wyżej lub niżej.
 import { S, R, K, talia, karta, kart } from '../../wspolne/karty.js'; import { tasuj } from '../../wspolne/los.js'; import { kopia } from '../../wspolne/bot.js';
 const AS = K(3, 1), SKRAJ = 8, WSP = 16, POZ = { latwo: 'łatwo (z kieszeniami)', normalnie: 'normalnie', trudno: 'trudno (bez mocy postaci)' };
 const wlasc = i => i < SKRAJ ? 0 : i < 2 * SKRAJ ? 1 : WSP, gora = (s, i) => s.f[i][s.h[i] - 1];

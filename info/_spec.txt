@@ -13,7 +13,7 @@ MAPOWANIE: gra z kolekcji głównej -> wersja Muminki / All In (1 linia na grę 
  * solo-scoundrel (Scoundrel) -> Wyprawa do obserwatorium [coop-klimat-muminki-wyprawa]
  * solo-area-52 (Area 52) -> Zimowi goście [coop-klimat-muminki-goscie]
  * solo-gridcannon (Gridcannon) -> Przyjęcie w ogrodzie [coop-klimat-muminki-przyjecie]
- * solo-pasjanse-otwarte (Black Hole) -> Korale Mamusi [coop-klimat-muminki-perly]
+ * solo-black-hole (Black Hole) -> Korale Mamusi [coop-klimat-muminki-perly]
  * solo-mahjong-pasjans (Mahjong pasjans) -> Pary do tańca [coop-klimat-muminki-pary]
  * tt-lonely-hearts (Lonely Hearts) -> Buka [coop-klimat-muminki-buka]
  * tt-ninety-nine (Ninety-Nine) -> Przepowiednie [coop-klimat-allin-przepowiednie]

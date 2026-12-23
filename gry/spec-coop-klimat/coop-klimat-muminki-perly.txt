@@ -1,5 +1,5 @@
 KORALE MAMUSI
-Muminki, talia fioletowa. Koop 2 os, ok. 10 min, trzy poziomy. Pasjans otwarty we dwoje: wszystko widać, ale każde rusza tylko swoje karty i ruchy idą na zmianę. Na podst. Black Hole (solo-pasjanse-otwarte.txt). Sprawdzone solverem.
+Muminki, talia fioletowa. Koop 2 os, ok. 10 min, trzy poziomy. Pasjans otwarty we dwoje: wszystko widać, ale każde rusza tylko swoje karty i ruchy idą na zmianę. Na podst. Black Hole (solo-black-hole.txt). Sprawdzone solverem.
 
 W skrócie: po burzy w ogrodzie Mamusi zerwał się sznur korali i rozsypał po trawie. Nawlekacie je z powrotem po kolei: każdy następny koral musi być o jeden większy albo mniejszy od poprzedniego. Każde z was zbiera ze swojej strony ogrodu, na zmianę, i nie wolno się umawiać.
 
@@ -48,7 +48,7 @@ Podpowiedzi
  * Wspólną kępkę bierzcie wtedy, gdy własne nic nie dają, a nie na początku.
 
 
-Zmiany względem pierwowzoru (Black Hole, solo-pasjanse-otwarte.txt)
+Zmiany względem pierwowzoru (Black Hole, solo-black-hole.txt)
 
  * Koop 2 os: każde bierze tylko ze swoich ośmiu kępek albo ze wspólnej, na zmianę, w ciszy. Ruch obowiązkowy; oboje pasujecie po kolei: koniec.
  * Nowe: moce figur (Muminek drugi ruch, Migotka cudze kępki dla drugiej osoby, Mała Mi różnica o dwa) i kieszeń na poziomie łatwym.

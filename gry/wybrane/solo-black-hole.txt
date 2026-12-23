@@ -1,0 +1,38 @@
+BLACK HOLE (Czarna dziura)
+Solo, 52 karty, 5-10 min. Otwarty pasjans. Autor: David Parlett. Wg artykułu w Wikipedii.
+Wersja tematyczna Black Hole (Muminki, koop 2 os): Korale Mamusi, coop-klimat-muminki-perly.txt
+
+W skrócie: wszystkie karty leżą odkryte. Wrzucasz je po jednej do dziury, zawsze o jeden wyższą albo niższą od poprzedniej. Czysta łamigłówka: zaplanuj ścieżkę, zanim zaczniesz.
+
+
+Przygotowanie
+
+ * A♠ na środek: to dziura.
+ * Resztę (51 kart) rozłóż odkrytą w 17 wachlarzy po 3.
+
+
+Ruch
+
+ * Wierzchnią kartę dowolnego wachlarza wrzuć do dziury, jeśli jest o jeden wyższa albo o jeden niższa od ostatniej w dziurze. Kolor obojętny. Król i as sąsiadują, w obie strony.
+ * Nic innego nie wolno.
+
+ Przykład: na A♠ wrzucisz dowolną dwójkę albo dowolnego króla.
+
+
+Wygrana
+
+ * Wszystkie karty w dziurze.
+
+
+Podpowiedzi
+
+ * Sprawdź, które wartości leżą głęboko, i zostaw na nie sąsiadów.
+ * Możesz zawracać: 7, 8, 7, 6 to dobra droga.
+ * Nie opróżniaj jednego wachlarza do końca, gdy inne stoją nietknięte: mniej wachlarzy to mniejszy wybór.
+ * We dwoje: to samo rozdanie z dwóch talii, kto dalej, albo jedna zagadka razem.
+
+
+Skąd te liczby (sim/pasj2.js; prosty solver z limitem)
+
+ * Komputer ułożył co najmniej 66% rozdań, 21% było dla niego za ciężkie; w źródłach da się ok. 87%.
+ * Gracz bez planu: prawie nigdy.

@@ -21,7 +21,7 @@ function podobne(x) {
   const f = x.plik && x.plik.split('/').pop().replace('.txt', ''); return (RECZNIE[f] || []).flatMap(p => GLOWNE.filter(y => y !== x && y.plik && y.plik.endsWith('/' + p + '.txt')));
 }
 // bez wspólnej mechaniki z inną grupą: ręcznie, jak POD w pdf/src/zbior.py (plik zasad -> pliki podobnych)
-const RECZNIE = { 'tt-oh-hell': ['tt-polbrydz', 'tt-358'], 'tt-spades': ['tt-500'], 'wsp-haggis': ['uk-machiavelli', 'inne-trzy-rzedy'], 'tt-regicide': ['solo-cztery-stosy', 'tt-crew'], 'inne-rozkaz': ['inne-cuttle'], 'solo-area-52': ['mix-kasyno-scopa'], 'solo-scoundrel': ['solo-pasjanse-otwarte'],
+const RECZNIE = { 'tt-oh-hell': ['tt-polbrydz', 'tt-358'], 'tt-spades': ['tt-500'], 'wsp-haggis': ['uk-machiavelli', 'inne-trzy-rzedy'], 'tt-regicide': ['solo-cztery-stosy', 'tt-crew'], 'inne-rozkaz': ['inne-cuttle'], 'solo-area-52': ['mix-kasyno-scopa'], 'solo-scoundrel': ['solo-black-hole', 'solo-freecell'],
   'solo-cztery-stosy': ['tt-crew'], 'mix-kasyno-scopa': ['solo-card-capture', 'solo-area-52'], 'inne-kamienice': ['inne-gops'], 'inne-patroni': ['inne-front'] };
 // wersje tematyczne z nagłówka zasad (przed „W skrócie”): [plik kolekcji, nazwa]; linia z nazwą gry („Wersja tematyczna Black Hole”) tylko dla tej gry
 const naglowek = plik => readFileSync(new URL(`../../gry/${plik}`, import.meta.url), 'utf8').split(/\nW skrócie/)[0];
