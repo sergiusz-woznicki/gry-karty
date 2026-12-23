@@ -91,7 +91,7 @@ function opis(s, x) {
 const etykieta = (s, x) => s.faza === 'konce' ? `${karta(x.k)} ${x.gdzie === 'n' ? 'do notesu' : 'na strony'}` : x === 'pas' ? 'Pas' : x === 'migotka' ? 'Panna Migotka: następne wydarzenie' : x.ryj !== undefined ? `Ryjek: ${karta(x.ryj)} z odrzuconych` : x.mi ? `Mała Mi: odrzuć ${karta(x.k)}` : `Dołóż ${karta(x.k)}${x.tat ? ' (Tatuś)' : x.mum ? ' (Muminek)' : ''}`;
 
 const G = {
-  id: 'pamietnik', nazwa: 'Pamiętniki Tatusia', krotko: 'Koop we dwoje: opowieść z kart na zmianę (±1 albo ten sam kolor), notes daje dobieranie, strony dają wygraną; kampania czterech rozdziałów (na podstawie Peasant’s Revolt)', plik: 'spec-coop-klimat/coop-klimat-muminki-pamietnik.txt', talia: 'rosliny',
+  id: 'pamietnik', nazwa: 'Pamiętniki Tatusia', krotko: 'Koop we dwoje: opowieść z kart na zmianę (±1 albo ten sam kolor), notes daje dobieranie, strony dają wygraną; kampania czterech rozdziałów (w stronę Peasant’s Revolt)', plik: 'spec-coop-klimat/coop-klimat-muminki-pamietnik.txt', talia: 'rosliny',
   wersja: 'Grasz z botem, ręce zakryte. O końcach udanej opowieści (notes czy strony) i o Pannie Migotce decyduje ten, kto zaczął wydarzenie. Mała Mi: odrzucasz karty przed pierwszym dołożeniem, dobierasz tyle samo przy pierwszym ruchu. Włóczykij działa sam, gdy słuchaczowi zabraknie najwyżej dwóch kart. Przegrany rozdział powtarzacie raz.',
   opcje: [{ id: 'start', nazwa: 'Rozdział', lista: ROZ.map((r, i) => [String(i + 1), i ? `od rozdziału ${i + 1}. ${r.nazwa}` : 'od rozdziału 1 (cała kampania)']) }, { id: 'zakres', nazwa: 'Ile', lista: [['kampania', 'do czwartego'], ['jeden', 'tylko ten rozdział']] }],
   mecz: o => ({ n: 2, roz: +o.start, od: +o.start, jeden: o.zakres === 'jeden', proba: 0, rozdz: [] }),

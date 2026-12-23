@@ -136,7 +136,7 @@ function opis(s, r) {
 const kb = (U, k, kl = '') => U.cel('k' + k, `${ranga(R(k))}${ZNAK[S(k)]}${R(k) === 11 ? `<small>${PL(k) ? 'Tatuś' : 'Mi'}</small>` : ''}`, `karta k${S(k)} ${kl}`);
 
 const G = {
-  id: 'latarnie', nazwa: 'Latarnie', krotko: 'Koop budowania talii 1-2 os: ogrzewacie Bukę światłem, latarnie i ciepło domu chronią; kampania siedmiu nocy (na podstawie Zaciągu)', plik: 'spec-coop-klimat/coop-klimat-muminki-latarnie.txt', talia: 'fiolet',
+  id: 'latarnie', nazwa: 'Latarnie', krotko: 'Koop budowania talii 1-2 os: ogrzewacie Bukę światłem, latarnie i ciepło domu chronią; kampania siedmiu nocy (w stronę Zaciągu)', plik: 'spec-coop-klimat/coop-klimat-muminki-latarnie.txt', talia: 'fiolet',
   wersja: 'Ty grasz fioletową talią, bot roślinną (solo: fioletowa). Siłę kolorów liczy aplikacja; ty decydujesz, co idzie w spiżarnię, kogo zapraszasz i co odsyłasz. Postacie robią swoje od razu po dobraniu ręki (Muminek dobiera sam), tylko Panna Migotka na koniec tury, tuż przed Buką; Hatifnatowie i Bobek przed zagraniem, Ryjek przy zapraszaniu, Włóczykij na końcu tury. Przyjaciół macie wspólnych, każdego raz na noc.',
   opcje: [{ id: 'gracze', nazwa: 'Gracze', lista: [['2', 'we dwoje z botem'], ['solo', 'solo']] }, { id: 'kampania', nazwa: 'Kampania', lista: [['7', 'siedem nocy'], ['3', 'krócej: noce 1, 4 i 7'], ['1', 'jedna noc, bez przyjaciół']] }],
   mecz: o => ({ n: o.gracze === 'solo' ? 1 : 2, noce: KAMP[o.kampania], i: 0, wyniki: [] }),

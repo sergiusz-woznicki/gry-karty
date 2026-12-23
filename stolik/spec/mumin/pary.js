@@ -29,7 +29,7 @@ export function rozwiaz(s, LIM = 300000) {
   if (DROGA.size > 4000) DROGA.clear(); const d = rec(lekka(s)); if (!d || !d.length) { DROGA.set(k0, null); return null; } const st = lekka(s); for (const r of d) { DROGA.set(klucz(st), r); grajP(st, r); } return d[0]; }
 const moc = r => r === 'pas' || r.t === 's' ? '' : { 13: 'K', 1: 'A', 12: 'Q', 11: 'J' }[R(r.a)] || '';
 const G = {
-  id: 'pary', nazwa: 'Pary do tańca', krotko: 'Pasjans otwarty we dwoje, na zmianę i w ciszy: zdejmujcie pary tej samej rangi, każde ze swojej strony (na podstawie Mahjong pasjansa)', plik: 'spec-coop-klimat/coop-klimat-muminki-pary.txt', talia: 'fiolet', v: 1,
+  id: 'pary', nazwa: 'Pary do tańca', krotko: 'Pasjans otwarty we dwoje, na zmianę i w ciszy: zdejmujcie pary tej samej rangi, każde ze swojej strony (w stronę Mahjong pasjansa)', plik: 'spec-coop-klimat/coop-klimat-muminki-pary.txt', talia: 'fiolet', v: 1,
   wersja: 'Ty i bot na zmianę (ty zaczynasz). Bot szuka rozwiązania do końca, jakbyście oboje grali najlepiej, i gra w ciszy; zdania „tę kolejkę zostawiam” nie ma. Podpowiedź korzysta z tego samego.',
   opcje: [{ id: 'poziom', nazwa: 'Poziom', lista: Object.entries(POZ) }],
   mecz: () => ({ n: 2 }), jawna: true,

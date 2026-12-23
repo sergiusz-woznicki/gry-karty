@@ -1,0 +1,58 @@
+LESS THAN THREE
+2 os, 40 kart (A-10), ok. 20 min. Zrzucanie układów, sześć rozdań.
+Wg https://rulespal.com/less-than-three/rulebook. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: pozbywasz się kart układami, a przeciwnik musi położyć taki sam, wyższy. Z jedną albo dwiema kartami możesz zapukać i wziąć małe punkty albo grać dalej o duże. Dwie miotły na całą partię ratują z opresji.
+
+
+Rozdanie
+
+ * Po 15 kart. Dziesięć zakrytych na bok, w tym rozdaniu nie grają. Nikt nic nie dobiera.
+ * As jest najniższy, dziesiątka najwyższa.
+ * Każdy dostaje na całą partię dwie miotły: dwie dowolne figury, odkryte przed sobą.
+ * Pierwszy zaczyna dowolny gracz, potem ten, kto ma mniej punktów. Przy remisie ten, kto nie zaczynał poprzedniego.
+
+
+Układy
+
+ * JEDNA karta.
+ * GRUPA: dwie, trzy albo cztery tej samej wartości, 7 7.
+ * CIĄG: dwie albo więcej kolejnych w jednym kolorze, 5♦ 6♦.
+
+
+Kolejka
+
+ * Zaczynający kładzie dowolny układ. Potem na zmianę przebijacie: ten sam układ, tyle samo kart, wyższy. Kolor nie ma znaczenia, równy nie bije.
+ * Zamiast przebijać możesz spasować. Zagrane karty na bok, przeciwnik wychodzi, czym chce.
+ * Albo użyć miotły: odwróć jedną, zagrane karty na bok i sam wychodzisz, czym chcesz.
+ * W rozdaniu może paść tylko jedna miotła, twoja albo przeciwnika. Zużyta nie wraca.
+
+ Przykład: 3♣ 4♣ 5♣, na to 4♥ 5♥ 6♥, na to 8♠ 9♠ 10♠. Tego nic nie przebije: pas albo miotła.
+
+
+Koniec rozdania
+
+ * PUKANIE: zagrałeś i zostały ci jedna albo dwie karty. Możesz od razu zapukać, zanim przeciwnik odpowie. Kto ma mniej kart, dostaje różnicę. Wolno pukać także wtedy, gdy masz ich tyle samo (nikt nic nie dostaje) albo więcej.
+ * ZEJŚCIE: pozbyłeś się wszystkich kart. Dostajesz tyle, ile kart ma przeciwnik, i 5 premii.
+ * Na pukanie i zejście nie ma już odpowiedzi, także miotłą. [P]
+
+ Przykład: pukasz z 2 kartami, przeciwnik ma 5. Dostajesz 3. Gdybyś zszedł, byłoby 10.
+
+ * Po sześciu rozdaniach wygrywa wyższy wynik. Przy równym obaj.
+
+
+Podpowiedzi
+
+ * Zejście jest warte kilka razy więcej niż pukanie. Pukaj, gdy z ostatnimi kartami utkniesz albo gdy przeciwnik zaraz sam zejdzie.
+ * Zostaw na koniec wysoką kartę albo parę, a niskich pozbywaj się, gdy to ty wychodzisz.
+ * Wychodź długim ciągiem: trudno go przebić, a ręka szybko maleje.
+ * Mioteł jest razem cztery, a rozdań sześć. Kto pierwszy użyje miotły, zabiera ją w tym rozdaniu także drugiemu.
+ * Remis z pukania też bywa dobry: zero dla przeciwnika zamiast dziesięciu.
+
+
+Skąd te liczby (bot Stolika)
+
+ * Myślenie się opłaca: 800 prób na ruch przeciw prostemu graczowi wygrywa 89% partii (41 partii, błąd ±8), 200 prób 74% (151, ±4), a 1200 przeciw 300 już tylko 59% (166, ±4).
+ * Rozdanie to ok. 21 ruchów i 5 pasów, średnio 8 punktów. Zaczynający wygrywa ok. 54% rozstrzygniętych rozdań.
+ * Dwa rozdania na trzy kończą się zejściem, jedno pukaniem. Kto mógł zapukać i grał dalej, wygrał rozdanie w ok. 84%.
+ * Miotła pada w dwóch rozdaniach na trzy, czyli prawie wszystkie cztery w partii.

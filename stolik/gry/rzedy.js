@@ -18,7 +18,7 @@ function porownaj(s) { // punkty z porównań każdy z każdym
   return { pk, tyly, sp };
 }
 const G = {
-  id: 'rzedy', nazwa: 'Trzy rzędy', krotko: 'Układy pokerowe w trzech rzędach, karty z odkrytego rynku (na podstawie Open-Face Chinese Poker)', plik: 'wybrane/inne-trzy-rzedy.txt',
+  id: 'rzedy', nazwa: 'Trzy rzędy', krotko: 'Układy pokerowe w trzech rzędach, karty z odkrytego rynku (w stronę Open-Face Chinese Poker)', plik: 'wybrane/inne-trzy-rzedy.txt',
   wersja: 'z botami, 2-4 osoby, partia 4 rozdania; z rynkiem 6 kart (4 w opcji; bez wariantów w ciemno i Pineapple). Układy porównuje aplikacja.',
   opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['2', '2 osoby'], ['3', '3 osoby'], ['4', '4 osoby']] }, { id: 'premia', nazwa: 'Premia', lista: [['nie', 'bez premii'], ['tak', '+3 za wszystkie trzy rzędy']] }, { id: 'rynek', nazwa: 'Rynek', lista: [['6', '6 kart'], ['4', '4 karty']] }],
   mecz: (o, l) => ({ n: +o.osob, start: Math.floor(l() * +o.osob), tyly: Array(+o.osob).fill(0) }), nazwy: m => m.n === 2 ? ['Ty', 'Bot'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Lewy', 'Górny', 'Prawy'],

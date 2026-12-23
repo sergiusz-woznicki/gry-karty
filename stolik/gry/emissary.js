@@ -9,7 +9,7 @@ function nowaDebata(s) { s.gl = []; s.odwr = false; s.faza = 'debata'; s.tura = 
 function mozliwi(s) { if (s.gl.length || s.wybor) return []; const d = s.doradcy; return ['A', 'K', 'Q', 'J'].filter(x => d[x] && (x === 'A' ? !s.odwr : x === 'K' ? nast(s) < N9 && (s.cala || !s.szpieg) : x === 'Q' ? (s.cala ? !s.sakwaOdk : !s.szpieg && nast(s) < N9) : s.rece[0].length)); }
 const ileDor = s => s.doradcy.A + s.doradcy.K + s.doradcy.Q + s.doradcy.J;
 const G = {
-  id: 'emissary', nazwa: 'The Emissary', krotko: 'Osiem królestw: w każdym wygraj dokładnie tyle debat, ile trzeba (na podstawie The Emissary i For Northwood! Wila Su)', plik: 'wybrane/tt-the-emissary.txt',
+  id: 'emissary', nazwa: 'The Emissary', krotko: 'Osiem królestw: w każdym wygraj dokładnie tyle debat, ile trzeba (w stronę The Emissary i For Northwood! Wila Su)', plik: 'wybrane/tt-the-emissary.txt',
   wersja: 'solo albo koop z botem. Kolory królestw po dwa z każdego. Doradców używasz ty (kupiec i przemytnik wymieniają twoją kartę). Wygrana gra: co najmniej 6 królestw.',
   opcje: [{ id: 'osob', nazwa: 'Gracze', lista: [['1', 'solo'], ['2', 'koop z botem']] }, { id: 'kolejka', nazwa: 'Kolejka władcy', lista: [['3', 'widać trzy karty naprzód'], ['9', 'cała odkryta (łatwiej)']] }],
   mecz(o, l) { const c = tasuj([0, 0, 1, 1, 2, 2, 3, 3], l); return { n: +o.osob, kr: c.map((x, i) => K(x, i + 2)), zdobyte: [], stracone: [], doradcy: { A: 0, K: 0, Q: 0, J: 0 }, zostalo: ['A', 'K', 'Q', 'J'].flatMap(x => [x, x, x, x]), jokery: 2, lista: [] }; }, nazwy: m => m.n === 1 ? ['Ty'] : ['Ty', 'Partner'],

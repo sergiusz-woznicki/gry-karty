@@ -111,7 +111,7 @@ const CEL = { bierz: 'Weź sposób', plecak: 'Do plecaka', dla0: 'Dla Ryjka', dl
 const cel = r => r.a === 'u' ? (SPOS(r.k) ? 'bierz' : 'dla' + r.q) : r.a === 'p' ? 'plecak' : r.a;
 
 const G = {
-  id: 'wyprawa', nazwa: 'Wyprawa do obserwatorium', krotko: 'Koop we dwoje: miejsca po cztery karty na zmianę, czwarta karta zostaje dla drugiej osoby; kampania sześciu etapów (na podstawie Scoundrela)', plik: 'spec-coop-klimat/coop-klimat-muminki-wyprawa.txt', talia: 'rosliny',
+  id: 'wyprawa', nazwa: 'Wyprawa do obserwatorium', krotko: 'Koop we dwoje: miejsca po cztery karty na zmianę, czwarta karta zostaje dla drugiej osoby; kampania sześciu etapów (w stronę Scoundrela)', plik: 'spec-coop-klimat/coop-klimat-muminki-wyprawa.txt', talia: 'rosliny',
   wersja: 'Ty jesteś Ryjkiem, bot Włóczykijem (solo: grasz za oboje). Decyduje ten, czyja kolej, także o plecaku i o skrócie Włóczykija. Przegrany etap powtarzacie raz, potem idziecie dalej. Konfitury z plecaka nie da się wyjąć, gdy w tym miejscu już jedna zadziałała (i tak by przepadła). Tatusia wolno użyć w dowolnej chwili swojej kolejki.',
   opcje: [{ id: 'gracze', nazwa: 'Gracze', lista: [['2', 'we dwoje: ty Ryjek, bot Włóczykij'], ['solo', 'solo: grasz za oboje']] }, { id: 'start', nazwa: 'Kampania', lista: [['1', 'od etapu 1'], ...[2, 3, 4, 5, 6].map(e => [String(e), `od etapu ${e}. ${ETAPY[e - 1].nazwa}`])] }],
   mecz: o => ({ n: 2, etap: +o.start, proba: 0, od: +o.start, etapy: [] }),

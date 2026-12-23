@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 25, czeka 14, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
+ Dziś: zrobione 26, czeka 13, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -92,7 +92,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + każda karta ma kilka użyć, dobrą boli wydać. - w symulacji wypadła słabo: jedna droga (kto nie ulepsza, nie wygrywa), oryginał długi. User: spróbujmy mimo to. Dodana krótka gra do jednej twierdzy.
 [ZROBIONE] Olm: 2 os, konkurs 2025, 1. wieloosobowa. Plik inne-olm.
    + dużo głębi, atak wzmacnia rywala. - dużo zasad i stanów kart; czy to kalkulus, okaże się w grze.
-[ZROBIONE] Quarters: 2 os, konkurs 2024, 9. wieloosobowa, w stronę 7 Wonders. Plik inne-quarters.
+[ZROBIONE] Quarters: 2 os, konkurs 2024, 9. wieloosobowa, w stronę 7 Cudów. Plik inne-quarters.
    + draft bliski Sąsiadom i Łańcuchowi. - sumy przy asach.
 [ZROBIONE] Crisps!: 2 os, 2025. Plik wsp-crisps.
    + lżejszy krewny Haggis; kto bierze lewę, pierwszy wybiera nową kartę. - w rozdaniu sporo zależy od kart.
@@ -133,11 +133,10 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    Opcja wyrównana [Z]: dwa biura na start, dobierasz do 4, dom za 3, drugi zaczyna z 4 kartami (zaczynający 57% -> 47%, różnica wyniku 15 -> 8).
 [ZROBIONE] Duck Soup: 2 os (Parlett). Plik tt-duck-soup.
    + myślenie bardzo dużo daje (76% z czterokrotnie słabszym sobą), iloczyn wymusza równowagę, każda karta dobra kiedy indziej; krótkie zasady. - warto pamiętać, które wartości już zeszły; mnożenie na końcu (liczy Stolik).
+[ZROBIONE] Less Than Three: 2 os, prostsze od Haggis. Plik wsp-less-than-three.
+   + krótkie zasady, pukać czy iść po wszystko, dwie miotły na całą partię. - blisko Haggis i Crisps!, sporo zależy od kart.
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
-[CZEKA] Less Than Three: 2 os, 40k, zrzucanie układów, prostsze od Haggis. Zasady w całości: _ref/zasady/less-than-three.txt (rulespal.com/less-than-three/rulebook)
-   + można zapukać z mniej niż 3 kartami; dwie „miotły” na całą grę.
-   - raczej słabsza, bo mamy Haggis i Crisps!.
 [CZEKA] Concerto (Parlett): 4 os w parach, wspólne układy pokerowe i sygnały. Zasady w całości, z systemem sygnałów autora: _ref/zasady/concerto.txt (parlettgames.uk/oricards/concerto.html)
    + czytanie partnera. - na Stoliku partnerem byłby bot.
 [CZEKA] Court (to nie Court & Crown, które jest zrobione) (Femtitvå; z 7 Wonders i Sushi Go): 2-4 os, 52k i jokery, draft, 3 rundy. - prostsze od Sąsiadów i Łańcucha, sumowanie.

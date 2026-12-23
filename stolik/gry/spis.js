@@ -5,5 +5,5 @@ export const SPIS = [
   { grupa: 'Lewowe', gry: ['polbrydz', 'slim', 'ninety', 'german', 'ducksoup', 'schnapsen', 'ohhell', 'kierki', 'trzy58', 'spades', 'turnover', 'lonely', 'skat', 'oficer', 'piecset', 'tysiac', 'pikieta', 'bezik', 'crew', 'cross'] },
   { grupa: 'W pojedynkę', gry: ['emissary', 'optrita', 'rats', 'area52', 'capture', 'stosy', 'mahjong', 'freecell', 'bisley', 'castle', 'blackhole', 'jacks', 'feast', 'spies', 'clubfight', 'swamp', 'alpine', 'skyway', 'loot', 'scoundrel', 'revolt', 'regicide', 'zamki', 'gridcannon', 'gongor'] },
   { grupa: 'Inne', gry: ['scopa', 'kasyno', 'skitgubbe', 'front', 'duel52', 'mgla', 'lancuch', 'gops', 'rozkaz', 'kamienice', 'patroni', 'paparazzi', 'galapagos', 'packs', 'industry', 'court', 'olm', 'hex', 'cardello', 'quarters', 'puzzlepoker', 'seven', 'sasiedzi', 'zaciag', 'pogranicze', 'cuttle', 'rzedy', 'poker', 'rownolegly', 'lampart', 'kwadrat', 'delfy', 'eleusis', 'russian'] },
-  { grupa: 'Układanie', gry: ['machiavelli', 'machlewy', 'haggis', 'crisps', 'tichu', 'gin', 'rynek', 'conquian', 'kanasta', 'bigtwo', 'mahjongk'] },
+  { grupa: 'Układanie', gry: ['machiavelli', 'machlewy', 'haggis', 'crisps', 'less3', 'tichu', 'gin', 'rynek', 'conquian', 'kanasta', 'bigtwo', 'mahjongk'] },
 ];

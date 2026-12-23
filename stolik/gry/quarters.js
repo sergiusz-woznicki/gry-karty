@@ -33,7 +33,7 @@ const po = (s, p, r) => { const k = s.odk[p], lid = s.lid[p], zes = s.zes[p]; le
 const ulozenia = (s, p) => { const k = s.odk[p], L = [], r = R(k); if (r >= 10 && s.lid[p].length < 3) L.push('lider'); if (r <= 10) { let pusty = false; s.zes[p].forEach((z, j) => { if (!z.length) { if (pusty) return; pusty = true; L.push({ a: 'zes', j }); } else if (sensowny([...z, k])) L.push({ a: 'zes', j }); }); } return L; };
 
 const G = {
-  id: 'quarters', nazwa: 'Quarters', krotko: 'Draft we dwoje: z liczb zbierasz pary, ciągi i barwy, żeby zwerbować figury; w każdym kwartale walka o asa (w stronę 7 Wonders)', plik: 'wybrane/inne-quarters.txt',
+  id: 'quarters', nazwa: 'Quarters', krotko: 'Draft we dwoje: z liczb zbierasz pary, ciągi i barwy, żeby zwerbować figury; w każdym kwartale walka o asa (w stronę 7 Cudów)', plik: 'wybrane/inne-quarters.txt',
   wersja: 'we dwoje z botem (gry na cztery osoby i dwie talie nie ma). Od drugiej tury kwartału ręka bota jest odkryta: to karty, które mu podałeś.',
   mecz: () => ({ n: 2 }), nazwy: () => N,
   rozdaj(m, l) { const s = { n: 2, dlon: [[], []], talia: tasuj(talia(2, 13), l), asT: tasuj(talia(14, 14), l), as: [], lid: [[], []], zes: [[[], [], []], [[], [], []]], zal: [[], []], asy: [[], []], spal: [[], []], tyl: [[], []], wyb: [null, null], odk: [null, null], e: -1, t: 0, faza: 'wybor', tura: 1, ost: null, pauza: 0, koniec: false, op: null }; kwartalStart(s); return s; },

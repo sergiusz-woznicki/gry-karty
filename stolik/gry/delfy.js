@@ -3,7 +3,7 @@ import { talia, karta, wynikPartii, ile_ } from '../wspolne/karty.js'; import { 
 import { BOTY, POZIOMY, dopisz, historia, liniaHTML, losujRegule, opisReguly, pasuje, rodzaje, szansa, wnioski } from '../wspolne/regula.js';
 const CEL = { pol: 17, cala: 36 }, zet = n => ile_(n, 'żeton', 'żetony', 'żetonów'); // cel solo: tyle średnio zbiera średni bot (sim/regula.mjs)
 const G = {
-  id: 'delfy', nazwa: 'Delfy', krotko: 'Wyrocznia zna tajną regułę: zgaduj, czy następna karta pasuje, aż regułę odkryjesz (na podstawie Eleusis)', plik: 'wybrane/inne-delfy.txt',
+  id: 'delfy', nazwa: 'Delfy', krotko: 'Wyrocznia zna tajną regułę: zgaduj, czy następna karta pasuje, aż regułę odkryjesz (w stronę Eleusis)', plik: 'wybrane/inne-delfy.txt',
   wersja: 'wyrocznią jest zawsze komputer: losuje regułę ze 171 (od łatwych po trudne) i pokazuje ją na końcu. Solo albo z 1-2 botami, które widzą to samo co ty i też muszą regułę odgadnąć. Pomyłka kosztuje 1 żeton.',
   opcje: [{ id: 'osob', nazwa: 'Gracze', lista: [['1', 'solo'], ['2', 'ty i bot'], ['3', 'ty i 2 boty']] }, { id: 'poz', nazwa: 'Reguły', lista: POZIOMY }, { id: 'talia', nazwa: 'Długość', lista: [['pol', 'pół talii (25 kart do zgadnięcia)'], ['cala', 'cała talia (51 kart)']] }, { id: 'bot', nazwa: 'Boty', lista: BOTY }],
   mecz: o => ({ n: +o.osob }), naraz: () => true, bezPauzy: true, bezOcen: true, bezDziennika: true,
