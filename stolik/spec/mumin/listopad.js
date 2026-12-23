@@ -90,7 +90,7 @@ function etykieta(s, x) {
 }
 
 const G = {
-  id: 'listopad', nazwa: 'Listopad', krotko: 'Koop we dwoje: Cztery stosy w pustym domu Muminków, figury to wspomnienia, jokery to przyjaciele; kampania sześciu dni', plik: 'spec-coop-klimat/coop-klimat-muminki-listopad.txt', talia: 'fiolet',
+  id: 'listopad', nazwa: 'Listopad', krotko: 'Koop we dwoje: cztery stosy w pustym domu Muminków, figury to wspomnienia, jokery to przyjaciele; kampania sześciu dni (na podstawie Czterech stosów)', plik: 'spec-coop-klimat/coop-klimat-muminki-listopad.txt', talia: 'fiolet',
   wersja: 'Grasz z botem; o kartach cisza, wolno tylko sygnał ⚑ (bot daje swój po dobraniu, gdy ma kartę tuż przy wierzchu, i szanuje twój). Przyjaciół wołacie tylko, gdy ten, czyja kolej, utknie. Mała Mi: karta pod prąd to karta, której nie dałoby się położyć zwyczajnie. Muminek i Migotka: wkładanie pod talię obowiązkowe, gdy talia nie jest pusta i w ręce zostały co najmniej dwie karty (jak w symulatorze). Moc działa też przy figurze położonej przez Bobka i pod prąd.',
   opcje: [{ id: 'start', nazwa: 'Dzień', lista: DNI.map((d, i) => [String(i + 1), i ? `od dnia ${i + 1}. ${d.nazwa}` : 'od dnia 1 (cały listopad)']) }, { id: 'zakres', nazwa: 'Ile', lista: [['kampania', 'do szóstego dnia'], ['jeden', 'tylko ten dzień']] }],
   mecz: o => ({ n: 2, dzien: +o.start, od: +o.start, jeden: o.zakres === 'jeden', dni: [] }),

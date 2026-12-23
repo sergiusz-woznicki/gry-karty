@@ -41,7 +41,7 @@ function zagraj(s, p, r, zReki) {
   s.efekt = { p, k: r.k, a: r.a, c: r.c }; s.kontry = 0; s.faza = 'kontra'; s.tura = q;
 }
 const G = {
-  id: 'cuttle', nazwa: 'Cuttle', krotko: 'Pojedynek do 21: karta to punkty, działanie albo trwały efekt', plik: 'wybrane/inne-cuttle.txt',
+  id: 'cuttle', nazwa: 'Cuttle', krotko: 'Pojedynek do 21: karta to punkty, działanie albo trwały efekt (w duchu Race for the Galaxy)', plik: 'wybrane/inne-cuttle.txt',
   wersja: 'we dwoje z botem, ręce jawne (zakryte z okularami w opcji). Kontrę dwójką aplikacja proponuje zaraz po każdym działaniu (gdy nie masz dwójki, idzie dalej sama). Dziewiątka: trwała wraca na rękę i nie wolno jej zagrać w następnej turze. Bez wariantu w parach.',
   opcje: [{ id: 'start', nazwa: 'Talia', lista: [['pelna', 'pełna'], ['lagodny', 'łagodny start: bez W i 8']] }, { id: 'rece', nazwa: 'Ręce', lista: [['jawne', 'jawne od początku'], ['zakryte', 'zakryte (ósemka: okulary)']] }],
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2) }), nazwy: () => ['Ty', 'Bot'],

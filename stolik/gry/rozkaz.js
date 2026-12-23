@@ -37,7 +37,7 @@ function ruchyGry(s) {
 const odpory = (s, q) => { const a = s.atak, u = s.b[a.x]; return s.reka[q].filter(k => S(k) === u.s && sila(k) > sila(a.c)); };
 function ocenaPola(s, p) { let v = 0; for (let k = 0; k < 12; k++) { const u = s.b[k]; if (!u) continue; const z = u.p === p ? 1 : -1; v += z * (1 + .55 * (u.c.length - 1)); if ((k >> 2) === 1) v += z * 1.1; } const g = cele(s, p), q = cele(s, 1 - p); if (g >= 3) v += 3; if (q >= 3) v -= 4; const kart = x => s.reka[x].length + s.talia[x].length + s.zuz[x].length; return v + .18 * (kart(p) - kart(1 - p)); }
 const G = {
-  id: 'rozkaz', nazwa: 'Rozkaz', krotko: 'Bitewniak na siatce 4×3: karta to oddział albo rozkaz', plik: 'wybrane/inne-rozkaz.txt',
+  id: 'rozkaz', nazwa: 'Rozkaz', krotko: 'Bitewniak na siatce 4×3: karta to oddział albo rozkaz (w stronę War Chest i Nieustraszonych)', plik: 'wybrane/inne-rozkaz.txt',
   wersja: 'we dwoje z botem, gotowe armie (Mur, Artyleria, Jazda), klimat do wyboru (same nazwy, zasady te same). Gdy bot cię atakuje, sam decydujesz, czy odpierasz. Remis po 120 turach każdego. Armia gotowa albo własna (ile kart w kolorach; ♠ dopełnia do 13), wariant ♥ po skosie. Bez wariantu 2 na 2.',
   opcje: [{ id: 'klimat', nazwa: 'Klimat', lista: [['sredniowiecze', 'średniowiecze: pikinierzy, kusznicy, konnica'], ['nowsze', 'nowsze czasy: saperzy, działa, pojazdy']] }, { id: 'ty', nazwa: 'Twoja armia', lista: [['mur', 'Mur: 6♠ 4♦ 1♣ 2♥'], ['artyleria', 'Artyleria: 5♠ 5♦ 1♣ 2♥'], ['jazda', 'Jazda: 3♠ 2♦ 6♣ 2♥'], ['wlasna', 'własna: ile ♣ ♦ ♥ niżej, ♠ reszta do 13']] },
     ...[[0, '♣', 1], [1, '♦', 4], [2, '♥', 2]].map(([c, z, d]) => ({ id: 'w' + c, nazwa: `Własna armia: ${z}`, dom: String(d), lista: Array.from({ length: 14 }, (_, i) => [String(i), `${i}${z}`]) })),

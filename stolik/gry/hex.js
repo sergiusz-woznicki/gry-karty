@@ -55,7 +55,7 @@ function waga(s, r) {
 const strona = (s, p) => s.lup[p].length * 3.2 + s.pole[p].reduce((a, m) => a + (m ? m.hp + (m.z >= 0 ? .035 * R(m.z) : 0) + (m.c >= 0 ? .35 : 0) - (m.u ? .8 : 0) + (klasa(m.f) === 12 && !m.lecz ? .3 : 0) : 2.6), 0) + s.odl[p].length * .15 + s.rece[p].reduce((a, k) => a + (cios(k) > 7 ? .1 : 0), 0);
 
 const G = {
-  id: 'hex', nazwa: 'Hex', krotko: 'Trzy postacie naprzeciw trzech: łucznik, wiedźma, wojownik i złodziej; karta z ręki to życie, cios, czar albo odłożona akcja', plik: 'wybrane/inne-hex.txt',
+  id: 'hex', nazwa: 'Hex', krotko: 'Trzy postacie naprzeciw trzech: łucznik, wiedźma, wojownik i złodziej; karta z ręki to życie, cios, czar albo odłożona akcja (w stronę War Chest)', plik: 'wybrane/inne-hex.txt',
   wersja: 'pojedynek z botem. Czerwone zaczynają, kolory zmieniają się co partię; pierwsza tura jest skrócona do jednej akcji (moja poprawka). Karty, której zmiana jest zbędna, nie trzeba osobno spalać: nowa sama zastępuje starą. Po 60 turach na gracza remis.',
   opcje: [{ id: 'cel', nazwa: 'Gra do', lista: [[3, '3 pokonanych'], [4, '4 pokonanych'], [5, '5 pokonanych (długa)']] }],
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2) }), nazwy: () => N,

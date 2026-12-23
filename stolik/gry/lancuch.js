@@ -8,7 +8,7 @@ export function punkty(g) { return g.pik + g.gotowe.reduce((a, k) => a + (figura
 function produkcja(s) { for (let c = 0; c < 4; c++) for (const g of s.g) { let n = ile(g.gotowe, k => S(k) === c) + (c === 0 ? 3 : 0); while (n-- > 0) moneta(g, c); } }
 function rozdajRunde(s) { const n = s.n, h = REKA[n]; s.rece = Array.from({ length: n }, () => s.talia.splice(0, h)); s.wyb = Array(n).fill(null); s.tura = 0; }
 const G = {
-  id: 'lancuch', nazwa: 'Łańcuch', krotko: 'Draft i silnik: każdy kolor żywi następny', plik: 'wybrane/inne-lancuch.txt',
+  id: 'lancuch', nazwa: 'Łańcuch', krotko: 'Draft i silnik: każdy kolor żywi następny (w stronę Nowego Wspaniałego Świata)', plik: 'wybrane/inne-lancuch.txt',
   wersja: '2-4 osoby, 4 rundy, trzy darmowe ♣. Monety rozkłada aplikacja: na budowę, która ich potrzebuje, najpierw najbliższą końca. Wybieracie naraz: boty nie widzą twojego wyboru.',
   opcje: [{ id: 'osob', nazwa: 'Gracze', lista: [['3', '3 osoby'], ['2', '2 osoby'], ['4', '4 osoby']] }],
   mecz: o => ({ n: +o.osob }), nazwy: m => m.n === 4 ? ['Ty', 'Lewy', 'Górny', 'Prawy'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Bot'],

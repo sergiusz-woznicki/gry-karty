@@ -28,7 +28,7 @@ function ocenaP(s, p) { const me = s.g[p], op = s.g[1 - p]; let v = (me.zycie - 
   v += tal(me) * 2 - tal(op) * 2; for (const [g, q, z] of [[me, p, 1], [op, 1 - p, -1]]) for (const x of g.pionki) v += z * ((x >= 0 && rzad(x) === wroga(q) ? 12 : 0) + 4 + (W + 1 - dyst(x, q)) * 1.5 + (x >= 0 ? wart(s.mapa[x]) * .3 : 0)); return v; }
 const KOL = [2, 1, 0, 3];
 const G = {
-  id: 'pogranicze', nazwa: 'Pogranicze', krotko: 'Budowanie talii na mapie 4×4: mapa jest rynkiem, pionki oblegają bazę wroga', plik: 'wybrane/inne-pogranicze.txt',
+  id: 'pogranicze', nazwa: 'Pogranicze', krotko: 'Budowanie talii na mapie 4×4: mapa jest rynkiem, pionki oblegają bazę wroga (w stronę Star Realms, ale z mapą)', plik: 'wybrane/inne-pogranicze.txt',
   wersja: 'we dwoje z botem. Karty zagrywasz po kolei: karta, potem pole (albo baza, albo kosz, gdy karta ma nic nie robić). Do zakupu i ataku zaznacz kilka kart naraz, potem pole. „Koniec tury” odkłada resztę ręki.',
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2) }), nazwy: () => ['Ty', 'Bot'],
   rozdaj(m, l) {

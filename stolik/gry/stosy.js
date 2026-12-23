@@ -17,7 +17,7 @@ function kolejny(s) { // koniec tury: dobierz, następny gracz z kartami
 function sprawdz(s) { if (s.polozone < potrzeba(s) && !kladzenia(s).length) { s.koniec = true; s.wygrana = false; } }
 const zostalo = s => s.talia.length + s.rece.reduce((a, r) => a + r.length, 0);
 const G = {
-  id: 'stosy', nazwa: 'Cztery stosy', krotko: 'Koop albo solo: cała talia na cztery stosy, dwa w górę, dwa w dół; o kartach nie wolno mówić', plik: 'wybrane/solo-cztery-stosy.txt',
+  id: 'stosy', nazwa: 'Cztery stosy', krotko: 'Koop albo solo: cała talia na cztery stosy, dwa w górę, dwa w dół; o kartach nie wolno mówić (w stronę The Game)', plik: 'wybrane/solo-cztery-stosy.txt',
   wersja: 'pełne zasady. Partnerzy to boty: widzą tylko swoje karty, szanują twój sygnał „nie ruszajcie” i dają własny po dobraniu kart, gdy mają kartę tuż przy wierzchu.',
   opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['1', 'solo (ręka 6)'], ['2', 'ty i bot (ręka 5)'], ['3', 'ty i dwa boty (ręka 5)'], ['4', 'ty i trzy boty (ręka 5)']] },
     { id: 'poziom', nazwa: 'Poziom', lista: [['normalny', 'normalny'], ['latwo', 'łatwo: ręka o jedną większa'], ['trudno', 'trudno: ręka o jedną mniejsza']] },

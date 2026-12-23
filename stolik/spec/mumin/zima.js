@@ -53,7 +53,7 @@ function normalizuj(s) { // puste fazy pomijamy bez klikania
 }
 const ruchyZagraj = s => { const h = s.rece[s.tura], L = ['dość']; for (const k of [...new Set(h)]) { if (R(k) === 14) for (const o of asyDo(s)) L.push({ a: 'as', k, o }); else if (drewno(s, k)) L.push(k); } return L; };
 const G = {
-  id: 'zima', nazwa: 'Słońce wraca', krotko: 'Koop: cztery ogniska budzą śpiących, zima co turę próbuje coś zgasić', plik: 'spec-coop-klimat/coop-klimat-muminki-zima.txt', talia: 'fiolet',
+  id: 'zima', nazwa: 'Słońce wraca', krotko: 'Koop: cztery ogniska budzą śpiących, zima co turę próbuje coś zgasić (luźno na podstawie Regicide)', plik: 'spec-coop-klimat/coop-klimat-muminki-zima.txt', talia: 'fiolet',
   wersja: 'Mała Mi warczy na zimę: decyduję ja (wspólna decyzja), także gdy zima odkryta w turze bota; kwiat Panny Migotki bierze ten, czyja tura (bierze kartę do własnej ręki). Jokera odkrytego przez zimę nie da się pominąć warczeniem. Kwiat nie bierze jokerów z odrzuconych. Odrzucone są jawne. Wolno rozmawiać o kolorach i planach, nie o liczbach.',
   opcje: [{ id: 'osob', nazwa: 'Gracze', lista: [['2', '2 osoby'], ['3', '3 osoby'], ['1', 'solo']] }, { id: 'poziom', nazwa: 'Poziom', lista: [['6', 'normalny (6 zasp)'], ['8', 'łatwy (8 zasp)'], ['5', 'trudny (5 zasp)']] }],
   mecz: o => ({ n: +o.osob, lim: +o.poziom, ok: null }), nazwy: m => ({ 1: ['Ty'], 2: ['Ty', 'Partner'], 3: ['Ty', 'Lewy', 'Prawy'] })[m.n], steruje: (s, p) => s.faza === 'warcz' ? 0 : p,

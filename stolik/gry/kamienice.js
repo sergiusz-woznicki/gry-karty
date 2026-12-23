@@ -5,7 +5,7 @@ const aktywni = s => s.w.reduce((a, x, i) => x ? a.concat(i) : a, []), zwrot = (
 function nowaRunda(s, p0) { s.odkryte = s.talia.splice(0, s.n).sort((a, b) => wart(a) - wart(b)); s.stawka = Array(s.n).fill(0); s.w = Array(s.n).fill(true); s.tura = p0; s.runda++; }
 function sprzedaj(s) { const t = s.wybor.map((k, p) => [k, p]).sort((a, b) => wart(b[0]) - wart(a[0])); s.ostSprz = t.map(([k, p], i) => ({ p, k, z: s.n - 1 - i })); for (const x of s.ostSprz) { s.zap[x.p] += x.z; usun(s.domy[x.p], x.k); } s.wybor = Array(s.n).fill(null); s.runda++; s.pauza++; s.ost = { sprz: s.ostSprz, nr: s.runda }; if (!s.domy[0].length) s.koniec = true; s.tura = 0; }
 const G = {
-  id: 'kamienice', nazwa: 'Kamienice', krotko: 'Licytacja jawna, potem sprzedaż naraz: najładniejsza kamienica bierze najwięcej', plik: 'wybrane/inne-kamienice.txt',
+  id: 'kamienice', nazwa: 'Kamienice', krotko: 'Licytacja jawna, potem sprzedaż naraz: najładniejsza kamienica bierze najwięcej (w stronę For Sale)', plik: 'wybrane/inne-kamienice.txt',
   wersja: 'z botami, 2-5 osób. Zapałki liczy aplikacja. Remis rozstrzyga wyższa kamienica w ostatniej sprzedaży.',
   opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['4', '4 osoby'], ['3', '3 osoby'], ['5', '5 osób'], ['2', '2 osoby']] }, { id: 'pas', nazwa: 'Przy pasie', lista: [['1', 'stawka wraca bez jednej zapałki'], ['0', 'łagodniej: wraca cała'], ['x', 'ostrzej: przepada']] }],
   mecz: (o, l) => ({ n: +o.osob, start: Math.floor(l() * +o.osob) }),

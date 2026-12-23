@@ -32,5 +32,5 @@ Diagnoza: node test/diagnoza.mjs [id...]   czy każdy legalny ruch da się wykli
 ZASADA NACZELNA EKRANU (wszystkie gry): informacja o ruchu bota i o stanie gry ma być pojedyncza i wyczerpująca: w jednym miejscu, raz, ze wszystkim, co się stało (co zagrał, kupił, zabrał, ile to dało). Ruch bota opisuje dziennik pod stołem; nie powtarzać go w środku ani przy graczu.
 Twardo: o każdym ruchu nie-gracza gracz ma wiedzieć tyle, co przy prawdziwym stole (kto, czym, w co, z jakim skutkiem; o zakrytej karcie tylko to, że padła). Pilnuje tego test/audyt.mjs w npm test: gra, która coś ukrywa albo powtarza, nie przechodzi.
 Sprawdzanie ręczne: node test/audyt.mjs [id...] (podejrzane miejsca: ruch bez wpisu, zakryty, powtórzony na ekranie), node test/dziennik.mjs id (partia jako tekst).
-Nowa gra: plik w gry/, wpis w spis.js, test/gra-<id>.mjs z przykładami z zasad.
+Nowa gra: plik w gry/, wpis w spis.js, test/gra-<id>.mjs z przykładami z zasad. Gdy gra ma pierwowzór albo wzór, krotko kończy się nim w nawiasie („w stronę X”, „na podstawie X”, „w duchu X”), tak samo w spec/: widać to na stronie głównej.
 Publikacja: push do main buduje i testuje wszystko (.github/workflows/stolik.yml).

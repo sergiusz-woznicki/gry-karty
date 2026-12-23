@@ -36,7 +36,7 @@ function waga(s, r) {
 }
 
 const G = {
-  id: 'cardello', nazwa: 'Cardello', krotko: 'Szybki pojedynek: karty w linii atakują i bronią trzech wodzów; łączysz je w oddziały, zakrywasz, a za straconego wodza podkradasz zagranie', plik: 'wybrane/inne-cardello.txt',
+  id: 'cardello', nazwa: 'Cardello', krotko: 'Szybki pojedynek: karty w linii atakują i bronią trzech wodzów; łączysz je w oddziały, zakrywasz, a za straconego wodza podkradasz zagranie (w stronę Mindbug)', plik: 'wybrane/inne-cardello.txt',
   wersja: 'pojedynek z botem (odmian na 3-4 osoby nie ma). Po 100 turach na gracza remis.',
   mecz: (o, l) => ({ n: 2, start: Math.floor(l() * 2) }), nazwy: () => N,
   rozdaj(m, l) {

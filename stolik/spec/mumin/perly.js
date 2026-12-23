@@ -31,7 +31,7 @@ function rozwiaz(s, LIM = 120000) {
   const wys = (st, r) => { const k = typeof r === 'number' ? r : r.k, i = st.f.findIndex((f, j) => st.h[j] && gora(st, j) === k); return i < 0 ? 0 : st.h[i]; };
   const d = rec(lekka(s)); if (!d) return null; let st = lekka(s); for (const r of d) { DROGA.set(pelny(st), r); grajO(st, r); } if (DROGA.size > 4000) DROGA.clear(); return d[0]; }
 const G = {
-  id: 'perly', nazwa: 'Korale Mamusi', krotko: 'Pasjans otwarty we dwoje, na zmianę i w ciszy: nawlecz sznur korali', plik: 'spec-coop-klimat/coop-klimat-muminki-perly.txt', talia: 'fiolet',
+  id: 'perly', nazwa: 'Korale Mamusi', krotko: 'Pasjans otwarty we dwoje, na zmianę i w ciszy: nawlecz sznur korali (na podstawie Black Hole)', plik: 'spec-coop-klimat/coop-klimat-muminki-perly.txt', talia: 'fiolet',
   wersja: 'Ty i bot na zmianę (ty zaczynasz); jokery to kieszenie (poziom łatwy). Bot gra w ciszy, jego ruchy są w dzienniku. Oboje spasowaliście po kolei: koniec.',
   opcje: [{ id: 'poziom', nazwa: 'Poziom', lista: [['normalnie', POZ.normalnie], ['latwo', POZ.latwo], ['trudno', POZ.trudno]] }],
   mecz: () => ({ n: 2 }), jawna: true,

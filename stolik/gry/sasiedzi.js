@@ -15,7 +15,7 @@ function rozlicz(s) {
 const wynikKonc = s => s.pkt.map((x, p) => x + s.kol[p].reduce((a, y) => a + y.length, 0) + Math.floor(s.mon[p] / 2));
 function chciwy(s, p, L, l) { let b = L[0], bv = -99; for (const r of L) { const a = r.z ? -1 : moze(s, p, r.k), c = S(r.k); let v; if (a < 0) v = -1 + l() * .1; else { v = 2 - (a > 0 ? .8 : 0) - (R(r.k) - wierzch(s, p, c) - 1) * .15 + l() * .2; const dl = s.kol[p][c].length + 1; for (const q of sasiedzi(s, p)) { const x = s.kol[q][c].length; v += (dl === x + 1 ? .9 : dl === x ? .4 : .1) * (s.e + 1) * .4; } } if (v > bv) { bv = v; b = r; } } return b; }
 const G = {
-  id: 'sasiedzi', nazwa: 'Sąsiedzi', krotko: 'Draft w trzech epokach: kolumny w kolorach, brakujący stopień kupujesz od sąsiada', plik: 'wybrane/inne-sasiedzi.txt',
+  id: 'sasiedzi', nazwa: 'Sąsiedzi', krotko: 'Draft w trzech epokach: kolumny w kolorach, brakujący stopień kupujesz od sąsiada (w stronę 7 Cudów)', plik: 'wybrane/inne-sasiedzi.txt',
   wersja: 'z botami, 3 albo 4 osoby; we dwoje z Włóczęgą (gra losowo, jak w zasadach). Kupujesz od sąsiada z lewej, a jeśli on nie ma, z prawej. Liczy aplikacja.',
   opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['4', '4 osoby'], ['3', '3 osoby'], ['2', '2 osoby z Włóczęgą']] }],
   mecz: (o, l) => ({ n: o.osob === '2' ? 3 : +o.osob }), nazwy: m => m.o && m.o.osob === '2' ? ['Ty', 'Bot', 'Włóczęga'] : m.n === 3 ? ['Ty', 'Lewy', 'Prawy'] : ['Ty', 'Lewy', 'Górny', 'Prawy'],

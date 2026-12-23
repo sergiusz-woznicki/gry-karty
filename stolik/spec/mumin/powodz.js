@@ -102,7 +102,7 @@ function etykieta(s, x) {
 }
 
 const G = {
-  id: 'powodz', nazwa: 'Powódź', krotko: 'Koop we dwoje: Russian Bank, każdy swój zapas kłopotów, wspólne bazy i kolumny, woda rośnie; kampania sześciu rozdziałów', plik: 'spec-coop-klimat/coop-klimat-muminki-powodz.txt', talia: 'dwie', dwaKolory: () => true,
+  id: 'powodz', nazwa: 'Powódź', krotko: 'Koop we dwoje: pasjans, każdy swój zapas kłopotów, wspólne bazy i kolumny, woda rośnie; kampania sześciu rozdziałów (na podstawie Russian Bank)', plik: 'spec-coop-klimat/coop-klimat-muminki-powodz.txt', talia: 'dwie', dwaKolory: () => true,
   wersja: 'Grasz talią fioletową, Bot roślinną (❀ i podpis „talia roślinna” na jego kartach). Ręka Bota zakryta. Odkładanie na odrzucone kończy ruchy na stole w tej turze. Przyjaciół wołacie w swojej turze (Bot: gdy utknie; Włóczykija przed ostatnią kreską wody). Najwyżej 30 przełożeń z kolumny na kolumnę w turze.',
   opcje: [{ id: 'start', nazwa: 'Rozdział', lista: ROZ.map((r, i) => [String(i + 1), i ? `od rozdziału ${i + 1}. ${r.nazwa}` : 'od rozdziału 1 (cała kampania)']) }, { id: 'zakres', nazwa: 'Ile', lista: [['kampania', 'do szóstego'], ['krocej', 'krócej: rozdziały 1, 3 i 6'], ['jeden', 'tylko ten rozdział']] }],
   mecz: o => { const kol = o.zakres === 'krocej' ? [1, 3, 6].filter(x => x >= +o.start) : o.zakres === 'jeden' ? [+o.start] : [1, 2, 3, 4, 5, 6].filter(x => x >= +o.start); return { n: 2, kol: kol.length ? kol : [+o.start], i: 0, od: +o.start, roz: [] }; },

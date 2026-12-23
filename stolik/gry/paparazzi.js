@@ -16,7 +16,7 @@ function zysk(s, r) { const p = s.tura; let v = 0; for (const f of PRZY[r.i]) { 
 const gdzie = (s, i) => PRZY[i].length > 1 ? `między ${karta(s.fig[PRZY[i][0]])} i ${karta(s.fig[PRZY[i][1]])}` : `${i < 15 ? 'z boku' : i < 19 ? 'nad' : 'pod'} ${karta(s.fig[PRZY[i][0]])}`;
 
 const G = {
-  id: 'paparazzi', nazwa: 'Paparazzi', krotko: 'Dwanaście gwiazd na siatce: karta położona między dwiema działa na obie, gwiazdę bierze wyższa suma dookoła', plik: 'wybrane/inne-paparazzi.txt',
+  id: 'paparazzi', nazwa: 'Paparazzi', krotko: 'Dwanaście gwiazd na siatce: karta położona między dwiema działa na obie, gwiazdę bierze wyższa suma dookoła (w stronę Samurai)', plik: 'wybrane/inne-paparazzi.txt',
   wersja: 'na 2-4 osoby, resztę grają boty. Sumy przy gwiazdach liczy aplikacja.',
   opcje: [{ id: 'osob', nazwa: 'Osób', lista: [[2, '2'], [3, '3'], [4, '4']] }],
   mecz: (o, l) => ({ n: +o.osob || 2, start: Math.floor(l() * (+o.osob || 2)) }),
