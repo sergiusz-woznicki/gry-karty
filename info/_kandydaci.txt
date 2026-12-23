@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 22, czeka 16, do decyzji 0, nieznane 70, odradzam 32, odrzucone 9.
+ Dziś: zrobione 22, czeka 16, do decyzji 1, nieznane 70, odradzam 31, odrzucone 9.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake i osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -175,6 +175,10 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    Draft ośmiu kart 2-5 na startową talię. Co turę jedna karta: ♦ kupno, ♣ atak, ♥ leczenie, ♠ obrona w turze rywala, albo wyrzucasz słabą kartę z gry. Figury zostają na stole i wzmacniają kolor, as je zdejmuje. Brakujące pieniądze dopłacasz życiem, ceny figur rosną z zakupami.
    + kilka dróg, prawie bez losu, „zakup boli”; recenzent w wątku 8/10. - inny tester: opłaca się tylko od razu atakować (wada Zaciągu), to trzeba zmierzyć; rynek zawsze ten sam.
 
+[DO DECYZJI] Gauntlet: The Twenty Trials (Lee Stemkoski, konkurs 54 kart 2025, 2. miejsce): solo albo 2 os, 52k i 2 jokery, 10 min. Zasady wersji 3.0 (zwykła talia; dopiero 4.0 ma własną) w całości: _ref/zasady/gauntlet.txt. Claude: może.
+   Dwadzieścia prób, na każdą odrzucasz dwie z czterech kart z ręki. ♣: karty równe albo sąsiednie o sumie większej niż próba. ♠: suma albo różnica dokładnie równa próbie. Nie pasuje: dobierasz i odrzucasz, a talia się kurczy. Dwie mikstury ją odnawiają. Czerwone figury pomagają i można je odłożyć na później, czarne szkodzą.
+   + krótka, cztery stopnie trudności; drugi tryb solo: to ty układasz próby, żeby wykończyć śmiałka; pojedynek dla dwojga z różnymi rolami. - ciągłe dodawanie i odejmowanie (na Stoliku pasujące pary można podświetlać); sporo zależy od tego, co przyjdzie. Bez symulacji.
+
 [NIEZNANE] Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). - potrzebuje 6 kości; walka z figurami, a Regicide ma u usera 1.
 [NIEZNANE] Kni54ts: konkurs 2022, 1. solo.
 [NIEZNANE] Sandcastle Solitaire: konkurs 2023, 2. solo.
@@ -255,7 +259,6 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ODRADZAM] The Four Winds: koop 3-4 os, konkurs 2025. Karty szybko się kończą, gra się na oślep.
 [ODRADZAM] Polarité: konkurs 2025, 3. wieloosobowa (thread/3569377). Pełna informacja, samo liczenie.
 [ODRADZAM] Chowdah: konkurs 2024, 3. wieloosobowa (thread/3361126). Dwie talie, remik.
-[ODRADZAM] Gauntlet: The Twenty Trials: solo, 54, 2025. Od wersji 4.0 własna talia (home.adelphi.edu/~stemkoski/g20/).
 [ODRADZAM] Revolution / Mitch: pagat, 3-5 os. Proste układanie, zawiła punktacja.
 [ODRADZAM] Tartli: 2 os, tradycyjna, wiele meldunków.
 [ODRADZAM] Mate, Besikovich's Game, Stucco, Parity, Abstrac, Packnstack: pełna informacja, samo liczenie.
