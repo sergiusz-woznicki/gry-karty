@@ -12,11 +12,16 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [DO DECYZJI]   coś o grze wiadomo, ale user nie powiedział ani tak, ani nie.
   [NIEZNANE]     sama nazwa albo jedno zdanie opisu. Najpierw trzeba przeczytać zasady.
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
-  [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
+  [ODRZUCONE] Beanstalks (Mark, konkurs 2025, thread/3570031): 2 os, 54k, 10 min. Zasady przeczytane w całości 2026-12-23: _ref/zasady/beanstalks.txt. User 2026-12-23.
+   Wyścig, kto pierwszy ułoży A-10 w jednej barwie; dwie łodygi naraz. Dobierasz 2 i odrzucasz 1 albo bierzesz odrzuconą; możesz przyciąć łodygę za lepsze dobranie. W wymienia kartę z rywalem, D szuka następnej, K zmienia barwę.
+   + sprytne przycinanie i wymiana na ślepo. - w stronę gry dla dzieci (autor daje 6+), decyduje dobieranie.
+[ODRZUCONE] Dreamkeepers (ZASAD NIE MA, sprawdzone w Chrome 2026-12-23) (R. Stokkel, konkurs 2023, 2. za klimat, thread/3152890; potem Dream Guardians): 1-4 os, koop, budowa talii.
+   Strona zasad, przebieg tury i obie wersje online usunięte, w archiwum internetu też nic. Zostały strzępy: _ref/zasady/dreamkeepers.txt. User 2026-12-23: skreślić.
+[ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 22, czeka 18, do decyzji 0, nieznane 70, odradzam 31, odrzucone 7.
- Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake i dziesięć gier z dawnej listy [DO DECYZJI] (pięć odrzucił); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
- Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasad brakuje tylko Dreamkeepers (zniknęły z sieci); resztę [CZEKA] można robić, Chrome niepotrzebny.
+ Dziś: zrobione 22, czeka 16, do decyzji 0, nieznane 70, odradzam 32, odrzucone 9.
+ Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake i osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
+ Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
 
  Droga gry: NIEZNANE -> przeczytać zasady -> DO DECYZJI albo ODRADZAM -> symulacja -> zasady w gry/, Stolik, _spis -> ZROBIONE.
@@ -174,11 +179,6 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [CZEKA] A Matter of Honor (Edin Mujadžević, konkurs 2023, 1. wieloosobowa, thread/3199688): 2 os, 52k, 15 min, pojedynek z budową talii. Zasady przeczytane w całości 2026-12-23: _ref/zasady/a-matter-of-honor.txt. Claude: TAK, najpierw symulacja.
    Draft ośmiu kart 2-5 na startową talię. Co turę jedna karta: ♦ kupno, ♣ atak, ♥ leczenie, ♠ obrona w turze rywala, albo wyrzucasz słabą kartę z gry. Figury zostają na stole i wzmacniają kolor, as je zdejmuje. Brakujące pieniądze dopłacasz życiem, ceny figur rosną z zakupami.
    + kilka dróg, prawie bez losu, „zakup boli”; recenzent w wątku 8/10. - inny tester: opłaca się tylko od razu atakować (wada Zaciągu), to trzeba zmierzyć; rynek zawsze ten sam.
-[CZEKA] Beanstalks (Mark, konkurs 2025, thread/3570031): 2 os, 54k, 10 min. Zasady przeczytane w całości 2026-12-23: _ref/zasady/beanstalks.txt. Claude: raczej nie.
-   Wyścig, kto pierwszy ułoży A-10 w jednej barwie; dwie łodygi naraz. Dobierasz 2 i odrzucasz 1 albo bierzesz odrzuconą; możesz przyciąć łodygę za lepsze dobranie. W wymienia kartę z rywalem, D szuka następnej, K zmienia barwę.
-   + sprytne przycinanie i wymiana na ślepo. - w stronę gry dla dzieci (autor daje 6+), decyduje dobieranie.
-[CZEKA] Dreamkeepers (ZASAD NIE MA, sprawdzone w Chrome 2026-12-23) (R. Stokkel, konkurs 2023, 2. za klimat, thread/3152890; potem Dream Guardians): 1-4 os, koop, budowa talii.
-   Strona zasad, przebieg tury i obie wersje online usunięte, w archiwum internetu też nic. Zostały strzępy: _ref/zasady/dreamkeepers.txt. Nie da się zrobić bez autora; decyzja usera, czy skreślić.
 
 [NIEZNANE] Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). - potrzebuje 6 kości; walka z figurami, a Regicide ma u usera 1.
 [NIEZNANE] Kni54ts: konkurs 2022, 1. solo.
@@ -260,6 +260,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ODRADZAM] The Four Winds: koop 3-4 os, konkurs 2025. Karty szybko się kończą, gra się na oślep.
 [ODRADZAM] Polarité: konkurs 2025, 3. wieloosobowa (thread/3569377). Pełna informacja, samo liczenie.
 [ODRADZAM] Chowdah: konkurs 2024, 3. wieloosobowa (thread/3361126). Dwie talie, remik.
+[ODRADZAM] Gauntlet: The Twenty Trials: solo, 54, 2025. Od wersji 4.0 własna talia (home.adelphi.edu/~stemkoski/g20/).
 [ODRADZAM] Revolution / Mitch: pagat, 3-5 os. Proste układanie, zawiła punktacja.
 [ODRADZAM] Tartli: 2 os, tradycyjna, wiele meldunków.
 [ODRADZAM] Mate, Besikovich's Game, Stucco, Parity, Abstrac, Packnstack: pełna informacja, samo liczenie.
