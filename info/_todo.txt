@@ -10,16 +10,7 @@ Muminki i All In: odwrotnie. To gry tematyczne, nie ma tu abstraktów: nawet zwy
  [x] ZROBIONE 2026-12-23: gry główne, nazwy kolorów na stole (U.mocKol w stol.js): Industry, Packs Kingdoms, Rozkaz, Regicide (odporność przekreślona), Zaciąg („Wyjdzie…”). Łańcuch miał wcześniej; Pogranicze nie ma nazw kolorów na stole. Latarnie i Melodia: przy Muminkach.
  [x] ZROBIONE 2026-12-23, ekran wszystkich 20 gier (wspolne/klimat.js: stałe znaki postaci, rzeczy, zagrożenia, liczniki; postać także na figurach w ręce).
  [-] Znaki w tekstach zasad Muminków i All In: user powiedział NIE (2026-12-23).
- [ ] Muminki, postacie do poprawki (user 2026-12-23; POST w wspolne/klimat.js, słownik na górze tego pliku):
-     Muminek 🦛: wygląda jak świnka, dać coś innego.
-     Panna Migotka 🎀: raczej lusterko albo bransoletka.
-     Mała Mi 😠: ok, złośnica, ale czy nie ma czerwonej?
-     Tatuś 🎩: ok, kapelusz pasuje.
-     Włóczykij 🎣: lepsze zielony kapelusz, fajka albo harmonijka.
-     Ryjek 🐽: to nie ryj świnki. Wygląda jak kangurek, długie uszka i ryjek. Znaleźć w necie, jak wygląda, i poszukać lepszej.
-     Hatifnatowie 👻: ok, biały duszek, ale czy nie ma chudszego: chudy i długi.
-     Bobek 🐹: bardziej czarny, rozczochrany, nastroszony, niemal jak gruby jeż (włosy jak igły).
-     Buka 🥶: ok, zostaje.
+ [x] ZROBIONE 2026-12-24: Muminki, postacie to własne rysunki (wspolne/postacie.js), przyjęte przez usera.
      Muminki, przykłady usera (wszystkie zrobione na ekranie):
      Randki: MOC, a ikonek nie widać (wpis w znaki.js jest: sprawdzić, czy znaki są na ekranie).
      Buka: „kier = płomyk (−1), dama pik = lampa”, sam tekst.
@@ -33,7 +24,7 @@ Muminki i All In: odwrotnie. To gry tematyczne, nie ma tu abstraktów: nawet zwy
  [x] ZROBIONE 2026-12-23 (wspolne/klimat.js, U.zk; opis po dotknięciu, legenda w „?”): All In, krok 2: warstwa klimatyczna osobna dla każdej gry, jak w Muminkach: gabinet, maszyna, przepowiednie, sen, wyrocznia.
 
 INDUSTRY (user 2026-12-23: „gra jest bardzo fajna i warta dopracowania”)
- [ ] Za szybko się kończy. User z botem szli łeb w łeb i tylko 1 ruch zadecydował, że bot doszedł wcześniej. Obejrzeć zapis tej partii usera w jego repo (storage). Pomysł usera: może dwie talie? Dostroić.
+ [x] ZROBIONE 2026-12-24: wersja duża (dłuższa, biura słabsze, różne miasta). Czeka na wrażenia usera.
 
 MIARY
 - Historia i decyzje: info/_miary.txt (przegląd zrobiony 2026-12-21).

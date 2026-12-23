@@ -130,7 +130,8 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    Zmiana względem oryginału: karty z licytacji leżą odkryte.
 [ZROBIONE] Industry: 2 os (Femtitvå, Scott Huntington, 2013; z Race for the Galaxy). Plik inne-industry. Zrobione na życzenie usera mimo symulacji.
    + bardzo krótkie zasady, zakup boli, miasto rośnie. - w oryginale jedna droga, biura (kto ma ich więcej po 3 turach, wygrywa 91-95%); myślenie daje niewiele (58% ze słabszym sobą).
-   Opcja wyrównana [Z]: dwa biura na start, dobierasz do 4, dom za 3, drugi zaczyna z 4 kartami (zaczynający 57% -> 47%, różnica wyniku 15 -> 8).
+   Krótka wyrównana [Z]: dwa biura na start, dobierasz do 4, dom za 3, drugi zaczyna z 4 kartami (zaczynający 57% -> 47%, różnica wyniku 15 -> 8).
+   Duża [Z], 2026-12-24 na życzenie usera (ocena 4): koniec przy 18 kartach w mieście, figury działają podwójnie, dobierasz 3 i za biura, najwyżej 5. Biura po 3 turach 76% -> 55%, myślenie 60% -> 71%.
 [ZROBIONE] Duck Soup: 2 os (Parlett). Plik tt-duck-soup.
    + myślenie bardzo dużo daje (76% z czterokrotnie słabszym sobą), iloczyn wymusza równowagę, każda karta dobra kiedy indziej; krótkie zasady. - warto pamiętać, które wartości już zeszły; mnożenie na końcu (liczy Stolik).
 [ZROBIONE] Less Than Three: 2 os, prostsze od Haggis. Plik wsp-less-than-three.

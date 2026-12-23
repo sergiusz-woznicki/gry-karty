@@ -39,27 +39,43 @@ Koniec
  Przykład: ♥4 ♠2 ♣3 ♦2 przeciw ♥3 ♠3 ♣3 ♦3. Pierwszy: 8+2+3+2 i 5 za domy, razem 20. Drugi: 6+3+3+3 i po 5 za biura i fabryki, razem 25.
 
 
-Wyrównana (na Stoliku w opcji) [Z]
+Duża (na Stoliku domyślna) [Z]
 
- * Zaczynacie z dwoma biurami i fabryką.
- * W turze dobierasz najwyżej 4 karty.
+Dłuższa, biura nie rozstrzygają, a miasta wychodzą różne. Zmiany:
+ * Na początek jedna osoba dostaje 2♠ i 2♦, druga 3♠ i 3♦. Do tego każda losuje jednego asa z trzech: ♣ ♦ ♥. To trzy pierwsze budynki. As ♠ i trzeci as wracają do talii.
+ * Zaczynający bierze 4 karty na rękę, drugi 3.
+ * W turze dobierasz 3 karty i po jednej za każde biuro, razem najwyżej 5.
+ * Walet, dama i król w mieście działają jak dwa budynki swojego koloru: dwie karty, dwie budowy albo ceny niższe o 2. Punkty dają za jeden i w przewagach liczą się za jeden.
  * Dom daje 3 punkty.
- * Drugi gracz zaczyna z 4 kartami na ręce.
+ * Gdy stos się skończy, potasuj odrzucone.
+ * Koniec, gdy ktoś ma na koniec swojej tury 18 kart w mieście. Jeśli to zaczynający, drugi ma jeszcze jedną turę.
+
+
+Krótka wyrównana (na Stoliku w opcji) [Z]
+
+ * Jak oryginał, ale zaczynacie z dwoma biurami i fabryką, drugi gracz z 4 kartami na ręce.
+ * W turze dobierasz najwyżej 4 karty, dom daje 3 punkty.
 
 
 Podpowiedzi
 
- * Najpierw biura: bez kart nie ma ani czego budować, ani czym płacić. W wyrównanej czwarte biuro to ostatnie, które coś dobiera, dalsze są tylko na przewagę.
- * Buduj niskie, płać wysokimi. Figura w mieście to 10 wyrzucone.
+ * Oryginał: najpierw biura, bez kart nie ma ani czego budować, ani czym płacić. W krótkiej czwarte biuro to ostatnie, które coś dobiera, dalsze są tylko na przewagę.
+ * Duża: do pełnych 5 kart wystarczą dwa biura. Potem rozpędzają banki i fabryki, a domy i przewagi zostaw na koniec.
+ * Buduj niskie, płać wysokimi. Figura w mieście to 10 wyrzucone; w dużej figura za to działa podwójnie, więc wczesny król ♦ albo ♣ się opłaca, a król ♥ prawie nigdy.
  * Bank zwraca się powoli, stawiaj go wcześnie albo wcale.
  * Pod koniec licz kolory: jeden budynek, który przełamuje remis, daje 6 punktów, a taki, który z przegranej robi remis, zabiera przeciwnikowi 5.
- * Pilnuj stosu. Kto dobiera dużo, wybiera, kiedy skończyć.
+ * Pilnuj końca: w oryginale stosu, w dużej liczby kart w mieście. Kto ma więcej fabryk, wybiera, kiedy skończyć.
 
 
-Skąd te liczby (sim/industry.mjs i bot Stolika)
+Skąd te liczby (sim/industry.mjs, sim/industry2.mjs, sim/industry-bot.mjs i bot Stolika)
 
  * Oryginał ma jedną mocną drogę: biura. W symulacji najlepszy gracz bez biur wygrywa 15%, stawiający głównie na domy, banki albo fabryki 26-30%. Kto po trzech turach ma więcej biur, wygrywa 95%.
- * W wyrównanej te same liczby to 20%, 28-30% i 81%, a przeciętna różnica wyniku spada z 15 do 8 punktów. Biura dalej są najważniejsze.
- * Myślenie: bot z 200 próbami na ruch przeciw 50 wygrywa 58% (ok. 900 partii na wersję, błąd ±2). To niedużo, sporo zależy od kart.
- * Zaczynający wygrywa 57% w oryginale (1292 partie) i 47% w wyrównanej (1145 partii, ±1). Bez czwartej karty dla drugiego było 60-63%.
- * W oryginale w 30% tur nic się nie buduje, w wyrównanej w 18%.
+ * Krótka i duża, bot Stolika sam ze sobą (3400 i 900 partii, błąd ±1 i ±2):
+   kto po 3 turach ma więcej biur, wygrywa: krótka 76%, duża 55%.
+   budynków na osobę: 8 i 16, tur 6,5 i 7,4. Różnica w miastach (suma po kolorach): 3,9 i 7,1. Prowadzenie zmienia się 2,8 i 3,5 raza.
+   bot z 200 próbami na ruch przeciw 50 wygrywa: 60% i 71%. W dużej myślenie daje dużo więcej.
+   zaczynający wygrywa: 51% i 46%. W dużej bez czwartej karty 34%, z piątą 59%.
+ * Duża, start z asem ♣ ♦ ♥: 52%, 50%, 48%. As ♠ dawał 63%, dlatego go nie ma.
+ * Duża, uproszczony gracz stawiający głównie na jeden kolor przeciw najlepszemu: domy 33-39%, banki 40-46%, fabryki 33-36% (w krótkiej 30%, 28%, 31%). Bez biur 19-33% (w krótkiej 15%). Drugie biuro dalej warto mieć.
+ * Sprawdzone i odrzucone: same dwie talie albo samo wtasowanie odrzuconych (biura dalej 84-87%), biuro bez punktów (82-88%), limit 6 kart (64-83%).
+ * Oryginał: zaczynający wygrywa 57% (1292 partie).
