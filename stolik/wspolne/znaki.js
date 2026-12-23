@@ -1,12 +1,15 @@
-// Znaki mocy pod kartami: MOCE[id gry](s, k, ja, stol) -> null | [znak, opis, czynna = true]. Rysuje je stol.js (pomoce): pod każdą kartą ręki (token k...)
-// sam, na stole tam, gdzie gra wstawi U.moc(k) (wtedy stol = true). Dotknięcie karty pokazuje opis, „?” ma legendę. czynna = false: moc teraz nie zadziała (znak blady).
+// Znaki mocy pod kartami: MOCE[id gry](s, k, ja, stol) -> null | [znak, opis, czynna = true, nazwa zamiast karty (doradca)]. Rysuje je stol.js (pomoce): pod każdą kartą ręki (token k...)
+// sam, na stole tam, gdzie gra wstawi U.moc(k) (wtedy stol = true). Dotknięcie karty pokazuje opis, „?” ma legendę. czynna = false: moc teraz nie zadziała (znak przekreślony).
 // Ten sam znak = to samo w każdej grze. Tylko emoji sprzed 2019 (starszy Android).
 //   🎴 dobierz   ♻ z odrzuconych   🗑 odrzuć   💥 usuń z gry   ↩ wraca   🔄 zamień   👁 podejrzyj   💰 pieniądze   ⚔ atak   🛡 ochrona   ❤ leczenie
 //   👣 ruch   ➡ przenieś   💤 uśpij   ❄ zamroź   ⏩ dodatkowa akcja   ★ dowolna karta   ⇅ u obu   ↓ tylko u siebie
-import { S, R, DRUGA } from './karty.js'; import { ROSLINY, symbole } from '../spec/talie.js';
+//   🙃 na odwrót   ⭐ punkty   🎒 schowek   🌲 las   👤 ludzie albo pionek   💎 klejnot   💀 pułapka   🚪 wyjście
+import { S, R, DRUGA, ZNAK, ranga } from './karty.js'; import { ROSLINY, symbole } from '../spec/talie.js';
 const as = k => R(k) === 1 || R(k) === 14, fig = k => S(k) < 4 && R(k) > 10 && R(k) < 14, jok = k => S(k) === 4, ros = k => !!ROSLINY[k & 127];
 // moc zależna od koloru: tablica ♣ ♦ ♥ ♠
 const kolory = t => (s, k) => jok(k) ? null : t[S(k)];
+// doradcy: jeden na rangę, bez koloru; n: [nazwa, opis] asa, króla, damy, waleta
+const doradcy = n => (s, k, ja, stol) => { const i = !stol || jok(k) ? -1 : as(k) ? 0 : fig(k) ? 14 - R(k) : -1; return i < 0 ? null : [['🙃', '🔄', '👁', '🔄🎒'][i], n[i][1], true, n[i][0]]; };
 // All In: znaki symboli z karty, opisy zależą od gry
 const symb = (Z, O) => (s, k) => { const y = [...symbole(k)].map(x => /\d/.test(x) ? ['n', x] : [x, x]).filter(([x]) => O[x]); return y.length ? [y.map(([x, n]) => Z[x] + (x === 'n' ? n : '')).join(''), y.map(([x, n]) => `${n}: ${O[x].replace('#', n)}`).join('; ')] : null; };
 const ALLIN = { F: '🎴', B: '♻', W: '🔄', n: '🔎', M: '💰', S: '💤', O: '👁' };
@@ -35,6 +38,12 @@ export const MOCE = {
   },
   hex: (s, k) => jok(k) ? ['🗡', 'złodziej, tylko dwie postacie nie naprzeciwko. Duża: cios kartą z ręki. Mała: kradzież strzały, broni albo czaru kartą co najmniej równą'] : { 11: ['🏹', 'łucznik, dowolny cel. Duża: strzał kartą z ręki. Mała: strzała na później albo wypuszczenie jej'], 12: ['🔮', 'wiedźma, tylko karty jej koloru. Mała: zakryty czar. Mała: rzucenie go: cios naprzeciwko, leczenie albo urok'], 13: ['⚔', 'wojownik, tylko naprzeciwko. Duża: broń z ręki. Mała: cios bronią, broń zostaje'] }[R(k)] || null,
   scoundrel: (s, k) => jok(k) ? null : S(k) === 1 ? ['⚔', 'broń: zakładasz ją, stara odpada'] : S(k) === 2 ? ['❤', `mikstura: + wartość do życia, najwyżej 20${s.miksUzyta ? '; w tym pokoju jedna już zadziałała, ta przepadnie' : ''}`, !s.miksUzyta] : ['👹', 'potwór: gołymi rękami tracisz jego wartość, bronią różnicę'],
+  emissary: doradcy([['błazen', 'As, raz: ta debata liczy się na odwrót, wygrana jako przegrana i odwrotnie'], ['kupiec', 'Król, raz: wymień kartę z ręki z następną zakrytą kartą kolejki'], ['szpieg', 'Dama, raz: odkryj całą kolejkę (gdy już odkryta: sakwę)'], ['przemytnik', 'Walet, raz: wymień kartę z ręki z tą w sakwie, w ciemno']]),
+  lancuch(s, k) { // czym płacisz -> co daje
+    if (jok(k)) return null; const c = S(k), x = [['🌲→🌲', '♣ las: płacisz lasem ♣; gotowa daje las na ♣ i ♦'], ['🌲→💰', '♦ złoto: płacisz lasem ♣; gotowa daje złoto na ♥'], ['💰→👤', '♥ ludzie: płacisz złotem ♦; gotowa daje ludzi na ♠'], ['👤→⚔', '♠ miecze: płacisz ludźmi ♥; gotowa daje miecze, każdy to punkt']][c];
+    return fig(k) ? [x[0] + '⭐', `${x[1]}. Figura kosztuje 4 i liczy punkt za każdą twoją gotową ${ZNAK[c]}`] : [x[0], `${x[1]}. Kosztuje tyle, ile na karcie, i tyle daje punktów`]; },
+  loot: (s, k, ja, stol) => !stol ? null : jok(k) ? ['🚪', 'joker: wyjście. Wygrywasz, gdy na nim wylądujesz z czterema asami'] : as(k) ? ['💎', 'as: klejnot, potrzebujesz czterech'] : fig(k) ? ['💀', 'figura: pułapka. Odkryta kończy grę, gdy na niej wylądujesz; minąć ją wolno'] : null,
+  feast: (s, k, ja, stol) => !stol || !fig(k) ? null : { 13: ['≥ obok', 'krzesło nie niższe niż krzesła trzech sąsiadów'], 12: [`3${ZNAK[S(k)]} bez ${ranga(12)}`, `${ranga(12)}: co najmniej 3 karty jej koloru z ośmiu (jej krzesło i potrawa, krzesła sąsiadów, sąsiedzi) i żadnej innej damy obok`], 11: [`≤5 z ${ranga(12)}`, 'krzesło najwyżej 5 i co najmniej jedna dama obok'] }[R(k)],
   gauntlet: (s, k) => fig(k) ? [['🗑', '♣ śmiałek odrzuca kartę akcji'], ['▼', '♦ poziom próby o 1 niżej'], ['🛡', '♥ odrzucana zamiast karty akcji'], ['▲', '♠ poziom próby o 1 wyżej']][S(k)] : null,
   rats(s, k, ja) {
     if (jok(k)) return ['★', 'joker: dowolna karta']; const c = S(k), m = s.moc[ja] === c, z = s.n > 1 ? 'z ręki' : 'z talii';
@@ -47,6 +56,7 @@ export const MOCE = {
   industry: (s, k) => jok(k) ? null : [['−1💰', '♣ bank: budynki kosztują o 1 mniej'], ['⏩', '♦ fabryka: jeden budynek w turze więcej'], ['⭐', `♥ dom: ${s.v === 'szersza' ? 3 : 2} punkty na końcu, inne budynki po 1`], ['🎴', '♠ biuro: karta więcej na koniec każdej tury']][S(k)],
   alpine: kolory([['🎴↓', '♣ jako ostatnia karta trasy: dobierasz za każdą niższą od niej kartę na ręce'], ['🎴♦', '♦ jako ostatnia karta trasy: dobierasz za każde ♦ na ręce'], ['🎴↑', '♥ jako ostatnia karta trasy: dobierasz za każdą wyższą od niej kartę na ręce'], ['🎴◫', '♠ jako ostatnia karta trasy: dobierasz za każdy kolor trasy oprócz ♠']]),
   // --- Muminki ---
+  zielnik: doradcy([['Mała Mi', 'raz: ta lewa liczy się na odwrót'], ['Muminek', 'raz: wymień kartę z ręki z następną zakrytą kartą ścieżki'], ['Panna Migotka', 'raz: odkryj całą ścieżkę (gdy już odkryta: kapelusz)'], ['Tatuś', 'raz: wymień kartę z ręki z tą w kapeluszu, w ciemno']]),
   goscie: (s, k) => !fig(k) || S(k) === 1 || S(k) === 2 ? null : R(k) === 13 ? ['☯', 'Muminek: pojedynczo bez względu na barwę'] : R(k) === 12 ? ['🎴', 'Panna Migotka, gdy jej użyjesz: karta z talii do rzędu'] : k >= DRUGA ? ['♻', 'Tatuś, gdy go użyjesz: karta z odrzuconych do rzędu'] : ['↩', 'Mała Mi: raz w turze odesłanie gościa bez straty'],
   kometa: (s, k) => as(k) && !jok(k) ? ['☄★', 'Mała Mi: tylko na kometę, następna karta na niej dowolna'] : ros(k) && !jok(k) ? ['❀⏸', 'roślina położona na drogę: kometa w tej turze czeka', s.odp < 0] : null,
   latarnie(s, k) { if (jok(k)) return null; const x = [['🗼', '♣ latarnia: zatrzyma tyle chłodu, ile ma'], ['💰', '♦ spiżarnia: zapraszasz karty z wyspy'], ['❤', '♥ ciepło domu'], ['💡', '♠ światło: zmniejsza chłód Buki']][S(k)], f = { 13: ['🎴', 'Muminek: dobierz kartę'], 12: ['👁', 'Panna Migotka: na koniec tury oglądasz wierzch talii Buki'], 11: k >= DRUGA ? ['♻', 'Tatuś: karta ze zużytych na rękę'] : ['🌫', 'Mała Mi: światło przechodzi przez mgłę'] }[R(k)]; return f ? [x[0] + f[0], `${x[1]}; figura podwaja siłę koloru (raz). ${f[1]}`] : x; },

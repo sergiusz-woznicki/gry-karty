@@ -1,6 +1,24 @@
 DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
  [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści
 
+IKONKI (user 2026-12-23: „super”; zakres rozszerzony, robić po dokończeniu pięciu gier z handoffu 23 j)
+Mechanizm: stolik/wspolne/znaki.js. W grach głównych bez zmian: nic na siłę, nie dawać w lewych, remikach, pokerach, zwykłych pasjansach.
+Każda ikonka na kolorowym tle ma własne tło: białe w trybie jasnym, czarne w ciemnym (user 2026-12-23, bardzo ważne: inaczej nieczytelna na e-ink). Nieczynna przekreślona, nie blada.
+Muminki i All In: odwrotnie. To gry tematyczne, nie ma tu abstraktów: nawet zwykłe LEW i PAS są o czymś. Przejrzeć porządnie WSZYSTKIE gry obu kolekcji, jedną po drugiej (ekran i zasady), nie tylko przykłady niżej.
+- Ikonki nie tylko na kartach: także postacie, rzeczy, zjawiska, obszary, zagrożenia, zasoby, liczniki. Gdzie dziś sam tekst objaśnia znaczenie koloru albo figury, ma być ikonka.
+- Ten sam znak = to samo w każdej grze (słownik na górze znaki.js). Tylko emoji sprzed 2019. Opis po dotknięciu i legenda w „?”.
+ [ ] Muminki, przykłady usera:
+     Randki: MOC, a ikonek nie widać (wpis w znaki.js jest: sprawdzić, czy znaki są na ekranie).
+     Buka: „kier = płomyk (−1), dama pik = lampa”, sam tekst.
+     Melodia: „♣ gąszcz · ♦ iskra · ♥ smutek · ♠ chłód”, sam tekst (karty ręki mają ikonki, zagrożenia nie).
+     Korale Mamusi (perly): niby zwykły pasjans, a też o czymś.
+     Kometa: Kometa, Muminek, Ryjek i reszta postaci. Wyspy: morze.
+     Bez żadnego wpisu w znaki.js: buka, bukiety, kapelusz, pamietnik, pary, perly, teatr, wyspy. Mają wpis, ale tylko dla kart, więc też do przejrzenia: goscie, kometa, latarnie, listopad, melodia, park, powodz, przyjecie, randki, wyprawa, zielnik, zima.
+ [ ] All In, krok 1 (podstawa): litery specjalne na kartach zamienić na ikonki, wszędzie, gdzie się pokazują: karta (stolik/spec/talie.js: symbole, allin, OPIS_SYMBOLI), podpisy, legendy, „?”, dziennik. Dziś F B W n M S O i cyfry.
+     Przykład usera, Miasto Wyroczni (wyrocznia, bez wpisu w znaki.js): „Karta w siatce: ród i ranga; M moneta (po znalezieniu żeton), O oko (po znalezieniu odkryj trzy zakryte karty), S wydma (tylko sezon 4)”.
+     Na prawdziwych kartach All In są symbole graficzne, nie litery (sprostowanie usera 2026-12-23). Litery to tylko nasz zapis w aplikacji i zasadach. Ikonki mają być jak najbliższe symbolom z kart, żeby pasowały do prawdziwej talii; liter w legendzie nie trzymać. Co jest na kartach (OPIS_SYMBOLI w talie.js): fioletowa karta (F), biała karta (B), biała karta ze strzałkami (W), ręka z liczbą (cyfra), moneta (M), spirala (S), oko (O).
+ [ ] All In, krok 2: warstwa klimatyczna osobna dla każdej gry, jak w Muminkach: gabinet, maszyna, przepowiednie, sen, wyrocznia.
+
 MIARY
 - Historia i decyzje: info/_miary.txt (przegląd zrobiony 2026-12-21).
 - Gin na Stoliku: bot nie lepszy od słabego (sim/mocni.mjs 45%), a zasady mówią 92% (sim/pom-inne.js). Sprawdzić bota Stolika.
