@@ -1,0 +1,84 @@
+GALAPAGOS
+2 os, talia 52, ok. 25 min rozdanie. Trzy gry w jednej: licytacja o karty, lewy i zrzucanie kart. Autor: David Parlett (1995).
+Wg https://www.parlettgames.uk/oricards/glapgos.html. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: licytujesz kartami z ręki o nowe karty. Za układy w ulepszonej ręce są punkty, potem grasz nią 13 lew, każdy z własnym atutem. Karty, którymi licytowałeś, wracają na koniec: kto pierwszy je zrzuci, ten zarabia.
+
+
+Przygotowanie
+
+ * Każdy dostaje 13 kart. Reszta to zakryty stos, wierzchnią kartę odkryj. As najwyższy.
+
+
+1. Licytacja (13 razy)
+
+ * Obaj wybieracie po karcie z ręki i odkrywacie je naraz. Wyższa wygrywa.
+ * Zwycięzca wybiera: bierze odkrytą kartę, a przeciwnik następną ze stosu, zakrytą, albo odwrotnie.
+ * Równe: wygrywa karta w kolorze tej odkrytej. Gdy żadna nie jest w jej kolorze, ta w jej barwie (czerwona, czarna). Gdy i to nie rozstrzyga, ♠ i ♥ trzymają razem przeciw ♣ i ♦.
+ * Karty z licytacji odkładacie, każdy swoje, odkryte. [Z] U autora leżą zakryte.
+ * Odkryjcie następną kartę. Gdy stos się skończy, macie po 13 kart w ręce i po 13 odłożonych.
+
+ Przykład: leży 6♥, zagraliście W♠ i W♣. Żaden nie jest czerwony, ale ♠ trzyma z ♥, więc wygrywa W♠.
+
+
+2. Atut i meldunki
+
+ * Zaczyna ten, kto wziął ostatnią kartę stosu. Podaje swój atut (każdy ma własny, mogą być takie same) i pokazuje układy z ręki. Potem drugi.
+ * Po kolei w jednym kolorze: 3 karty 10, 4 karty 20, 5 kart 50, 6 kart 60 i dalej po 10 za kartę.
+ * Trzy tej samej wartości: 15, a 30, gdy brakująca karta jest w twoim atucie. Cztery: 40, cztery trójki 60, cztery dwójki 80.
+ * As stoi za królem albo przed dwójką, ale D-K-A-2 to nadal tylko D-K-A.
+ * Karta może być naraz w układzie po kolei i w układzie tej samej wartości.
+
+
+3. Lewy
+
+ * Wychodzi ten, kto wziął ostatnią kartę stosu, potem zwycięzca lewy. Do koloru trzeba dołożyć. Kto nie ma koloru, gra, co chce.
+ * Lewę bierze wyższa karta w kolorze wyjścia albo twój atut na wyjście w innym kolorze.
+ * Wyjście w atut przeciwnika przebijesz swoim atutem tylko wtedy, gdy twoja karta jest wyższa.
+ * Lew jest 13, więc jeden z was ma ich nieparzystą liczbę: dostaje po 10 za lewę. Drugi dostaje po 5.
+
+ Przykład: 7 lew do 6 to 70 do 30, ale 8 do 5 to 40 do 50.
+
+
+4. Zrzut
+
+ * Weźcie na rękę karty odłożone w licytacji. Zaczyna zwycięzca ostatniej lewy.
+ * Zagraj jedną kartę, dwie, trzy albo cztery tej samej wartości, albo co najmniej trzy po kolei (kolory dowolne, as na początku albo na końcu).
+ * Przeciwnik przebija układem tego samego rodzaju, z tylu samych kart, ale wyższym, albo pasuje. Pasować wolno zawsze.
+ * Tak na zmianę, aż ktoś spasuje. Drugi zaczyna wtedy od nowa, czym chce.
+ * Kto pierwszy pozbędzie się kart, dostaje po 10 za każdą kartę, która została przeciwnikowi.
+
+
+Premia za setkę
+
+ * Sprawdzacie ją po meldunkach, po lewach i po zrzucie. Kto ma w tym rozdaniu co najmniej 100 punktów, a przeciwnik nie, dostaje premię: 100 po meldunkach, 50 po lewach, 30 po zrzucie.
+ * Premia jest jedna na rozdanie. Gdy obaj doszliście do setki w tej samej części, nie ma jej wcale. [P]
+
+
+Partia
+
+ * Jedno rozdanie, do 500 [P] albo do 1000 (u autora). Rozdanie zawsze gracie do końca, wygrywa wyższy wynik.
+ * Do 1000: przegrany poniżej 1000 to przegrana podwójna, poniżej 750 potrójna, poniżej 500 poczwórna.
+
+
+Jokery (u autora dodatek, na Stoliku ich nie ma)
+
+ * Każdy zaczyna z jokerem i 12 kartami. Joker działa raz: w licytacji zawsze wygrywa (dwa naraz: ten w barwie odkrytej karty), przed meldunkami możesz go wymienić na jedną ze swoich odłożonych kart, w lewach jest atutem niższym od dwójki, a w zrzucie powiększa grupę o jedną kartę albo stoi za asem lub przed dwójką.
+
+
+Podpowiedzi
+
+ * Kartą z licytacji zagrasz jeszcze raz. Asy i króle są w zrzucie mocne, a pojedyncze niskie karty przeszkadzają. Licytuj też tak, żeby odłożone pasowały do siebie.
+ * Wygrana licytacja nie znaczy, że trzeba brać odkrytą kartę. Słabą oddaj i weź zakrytą.
+ * Patrz, co daje odkryta karta przeciwnikowi: te, które wziął odkryte, znasz.
+ * Atut wybieraj razem z trójkami: brakująca karta w atucie podwaja trójkę.
+ * Pod koniec lew licz, czy opłaca ci się jeszcze jedna. Ósma lewa po siódmej to 40 zamiast 70.
+ * Setka po samych meldunkach daje 100 premii, prawie tyle, ile średnio zbierasz w całym rozdaniu.
+
+
+Skąd te liczby (bot Stolika)
+
+ * Myślenie się opłaca: 80 prób na ruch przeciw 20 wygrywa 74% rozdań (480 rozdań, błąd ±2), 200 przeciw 50 70% (240, ±3).
+ * W rozdaniu gracz zbiera średnio ok. 47 punktów z meldunków, 48 z lew i 28 ze zrzutu. Kto wygra jedną z tych części, wygrywa rozdanie w 61-67% (109 rozdań), więc żadna nie rozstrzyga sama.
+ * Premia za setkę pada w 77% rozdań, średnio 52 punkty.
+ * Zwycięzca licytacji oddaje odkrytą kartę mniej więcej w co drugiej licytacji.
