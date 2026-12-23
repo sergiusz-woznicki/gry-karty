@@ -1,0 +1,49 @@
+BLACK SNAKE
+2-4 os, talia 52, ok. 15 min. Układanie torów. Autor: Scott Huntington (Femtitvå 1.2), w stronę Wsiąść do pociągu.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: w turze dobierasz dwie karty albo kładziesz ciąg na jeden ze wspólnych torów. Dłuższy ciąg daje dużo więcej, ale zanim go zbierzesz, ktoś może zmienić tor.
+
+
+Przygotowanie
+
+ * TORY: tyle odkrytych kart, ilu graczy. Figury zamień na inne karty.
+ * Po 3 karty na rękę. Trzy karty odkryte obok talii.
+
+
+Tura: dobierasz albo kładziesz
+
+ * DOBIERASZ dwie karty, odkryte albo z talii, w dowolnym połączeniu. Zabraną odkrytą od razu uzupełnij z talii.
+ * KŁADZIESZ ciąg na jeden tor. Pierwsza karta jest o jeden wyższa albo niższa od wierzchu toru, następne idą dalej w tę samą stronę. Kolory nie mają znaczenia.
+
+  1 karta 1 punkt, 2 karty 3, 3 karty 5, 4 i więcej 7.
+
+ * Tor jest pętlą: po 10 idzie as, a przed asem 10.
+ * FIGURA zastępuje dowolną liczbę, ale nie może być ostatnią kartą ciągu. W jednym ciągu wolno użyć kilku.
+
+ Przykład: na torach 7 i 4, masz A 2 3 3 5 6. Na 4 kładziesz 3 2 A za 5 punktów albo 5 6 za 3. Na 7 kładziesz 6 5 za 3. Ciągu 3 2 3 położyć nie wolno, bo zawraca.
+
+ * Talia się skończyła: potasuj karty spod torów. Wierzchnie i odkryte zostają.
+ * Nie masz czego dobrać ani położyć: pasujesz. Gdy spasują wszyscy po kolei, koniec gry. [P]
+
+
+Koniec
+
+ * Gracie do 30, dłuższa gra do 40.
+ * Gdy ktoś dojdzie, dokańczacie kolejkę, żeby każdy miał tyle samo tur. Wygrywa więcej punktów, przy równych remis. [Z] W oryginale gra kończy się od razu.
+
+
+Podpowiedzi
+
+ * Cztery karty to 7 punktów za trzy tury (dwa dobrania i położenie). Pojedyncza karta to strata tury.
+ * Piąta i szósta karta nic nie dają. Zostaw je na następny ciąg.
+ * Bierz karty, które pasują do dwóch torów albo w obie strony.
+ * Figury oszczędzaj na brakującą kartę w środku długiego ciągu.
+ * Tor, na którym rywal zbiera, możesz zmienić, choćby krótkim ciągiem.
+
+
+Skąd te liczby (bot Stolika, we dwoje do 30)
+
+ * 200 prób na ruch wygrywa z prostym graczem 81% gier (57 gier, błąd ±7), a 600 przeciw 150 73% (41 gier, ±8). Planowanie dużo daje mimo dobierania.
+ * Oryginał: zaczynający wygrywa 63% (169 gier, ±4). Przy równej liczbie tur 46% (332, ±3). Dodatkowa karta dla drugiego przechyla za mocno (32%).
+ * W grze pada ok. 10 ciągów, z tego 6 po cztery karty i więcej.
