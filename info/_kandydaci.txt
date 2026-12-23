@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 23, czeka 16, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
+ Dziś: zrobione 24, czeka 15, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -128,12 +128,11 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Galapagos: 2 os (Parlett, 1995). Plik inne-galapagos.
    + licytacja o karty, którymi potem grasz lewy, a karty z licytacji zrzucasz na końcu; myślenie dużo daje (74% ze słabszym sobą), żadna część nie rozstrzyga sama. - długa, sporo punktowania (liczy Stolik); licytacja naraz, jak w GOPS, a GOPS ma u usera 1.
    Zmiana względem oryginału: karty z licytacji leżą odkryte.
+[ZROBIONE] Industry: 2 os (Femtitvå, Scott Huntington, 2013; z Race for the Galaxy). Plik inne-industry. Zrobione na życzenie usera mimo symulacji.
+   + bardzo krótkie zasady, zakup boli, miasto rośnie. - w oryginale jedna droga, biura (kto ma ich więcej po 3 turach, wygrywa 91-95%); myślenie daje niewiele (58% ze słabszym sobą).
+   Opcja wyrównana [Z]: dwa biura na start, dobierasz do 4, dom za 3, drugi zaczyna z 4 kartami (zaczynający 57% -> 47%, różnica wyniku 15 -> 8).
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
-[CZEKA] Industry (na razie tylko symulacja, gry nie ma) (Femtitvå, Scott Huntington, 2013; z Race for the Galaxy): user 2026-12-23: robimy mimo symulacji, może po zagraniu okaże się fajna, bo w stronę RftG.
-   Symulacja 2026-12-23 (sim/industry.mjs): wada Zaciągu: jedna droga, biura (♠, dobieranie).
-   Kto po trzech turach ma więcej biur, wygrywa 93% partii; gra bez biur wygrywa 14%, stawianie na domy, banki albo fabryki 26-31%. Wynik średnio 20 punktów, różnica aż 15, w co trzeciej turze nic się nie buduje.
-   Dziewięć odmian (więcej biur albo kart na start, droższe biura, limit dobierania, domy po 3 i ich połączenia): dalej 79-94%. Zasady: _ref/zasady/industry.txt.
 [CZEKA] Duck Soup (Parlett): 2 os, 52k, lewy w dwóch częściach, w pierwszej bije najniższa. Zasady w całości: _ref/zasady/duck-soup.txt (parlettgames.uk/oricards/ducksoup.html)
    + wynik to iloczyn punktów z obu części, więc trzeba równowagi; parą można przebić, a rywal może przebić trójką. - bez obowiązku do koloru.
 [CZEKA] Less Than Three: 2 os, 40k, zrzucanie układów, prostsze od Haggis. Zasady w całości: _ref/zasady/less-than-three.txt (rulespal.com/less-than-three/rulebook)

@@ -1,0 +1,64 @@
+INDUSTRY
+2 os, talia 52, ok. 15 min. Budowanie miasta, które się rozpędza. Autor: Scott Huntington (Femtitvå 1.2, 2013), w stronę Race for the Galaxy. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: każda karta to budynek albo pieniądze na inny budynek. Kolor mówi, co budynek ci daje: więcej kart, więcej budów, niższe ceny albo punkty. Liczy się miasto, gdy skończy się stos.
+
+
+Kolory
+
+ * ♠ biuro: na koniec tury dobierasz kartę za każde swoje biuro. 1 punkt.
+ * ♦ fabryka: za każdą fabrykę możesz postawić w turze jeden budynek. Nowa działa od razu. [P] 1 punkt.
+ * ♣ bank: budynki kosztują cię o 1 mniej. 1 punkt.
+ * ♥ dom: nic nie robi, ale daje 2 punkty.
+ * Liczba na karcie w mieście nic nie znaczy.
+
+
+Przygotowanie
+
+ * Każdy dostaje losowego pika i losowe karo, odkryte: to początek miasta, jedno biuro i jedna fabryka.
+ * Resztę potasuj, każdy bierze po 3 karty na rękę. Zostaje stos.
+
+
+Tura
+
+ 1. Budujesz, najwyżej tyle budynków, ile masz fabryk. Możesz nie budować.
+    Budynek kosztuje 10, o 1 mniej za każdy twój bank. Kartę z ręki kładziesz w mieście i płacisz innymi kartami z ręki na odrzucone.
+    As jest wart 1, liczby tyle, ile pokazują, figury 10. Reszty nie ma, ale nadpłata liczy się na następny budynek w tej samej turze.
+ 2. Dobierasz tyle kart, ile masz biur. Limitu ręki nie ma. [P]
+
+ Przykład: 3 biura, 2 banki, 2 fabryki, na ręce K♦ 7♥ 9♥ 4♣. Budujesz 4♣ za 8 i płacisz K♦, zostają 2. To trzeci bank, więc 7♥ kosztuje już 7: masz 2, dopłacasz 9♥. Dobierasz 3.
+
+
+Koniec
+
+ * Gra kończy się od razu, gdy ktoś weźmie ostatnią kartę stosu.
+ * Punkty za budynki (dom 2, reszta po 1), łącznie z tymi z początku.
+ * W każdym kolorze +5 dla tego, kto ma go w mieście więcej. Przy równej liczbie nikt.
+
+ Przykład: ♥4 ♠2 ♣3 ♦2 przeciw ♥3 ♠3 ♣3 ♦3. Pierwszy: 8+2+3+2 i 5 za domy, razem 20. Drugi: 6+3+3+3 i po 5 za biura i fabryki, razem 25.
+
+
+Wyrównana (na Stoliku w opcji) [Z]
+
+ * Zaczynacie z dwoma biurami i fabryką.
+ * W turze dobierasz najwyżej 4 karty.
+ * Dom daje 3 punkty.
+ * Drugi gracz zaczyna z 4 kartami na ręce.
+
+
+Podpowiedzi
+
+ * Najpierw biura: bez kart nie ma ani czego budować, ani czym płacić. W wyrównanej czwarte biuro to ostatnie, które coś dobiera, dalsze są tylko na przewagę.
+ * Buduj niskie, płać wysokimi. Figura w mieście to 10 wyrzucone.
+ * Bank zwraca się powoli, stawiaj go wcześnie albo wcale.
+ * Pod koniec licz kolory: jeden budynek, który przełamuje remis, daje 6 punktów, a taki, który z przegranej robi remis, zabiera przeciwnikowi 5.
+ * Pilnuj stosu. Kto dobiera dużo, wybiera, kiedy skończyć.
+
+
+Skąd te liczby (sim/industry.mjs i bot Stolika)
+
+ * Oryginał ma jedną mocną drogę: biura. W symulacji najlepszy gracz bez biur wygrywa 15%, stawiający głównie na domy, banki albo fabryki 26-30%. Kto po trzech turach ma więcej biur, wygrywa 95%.
+ * W wyrównanej te same liczby to 20%, 28-30% i 81%, a przeciętna różnica wyniku spada z 15 do 8 punktów. Biura dalej są najważniejsze.
+ * Myślenie: bot z 200 próbami na ruch przeciw 50 wygrywa 58% (ok. 900 partii na wersję, błąd ±2). To niedużo, sporo zależy od kart.
+ * Zaczynający wygrywa 57% w oryginale (1292 partie) i 47% w wyrównanej (1145 partii, ±1). Bez czwartej karty dla drugiego było 60-63%.
+ * W oryginale w 30% tur nic się nie buduje, w wyrównanej w 18%.
