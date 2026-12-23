@@ -1,0 +1,67 @@
+SHADOW MARKET
+3-4 os, ok. 15-20 min. Licytacja w ciemno o karty z rynku. Autor: Drew Grgich (2025).
+Talia: 52k, bez jokerów.
+
+W skrócie: na rynku leżą dwie karty. Kto zaczyna rundę, zbiera siły albo wystawia jedną z nich na licytację. Stawiacie zakrytymi kartami z ręki. Najwyższa suma bierze kartę, ale traci całą stawkę, a reszta zabiera swoje karty z powrotem. Wygrywa najwyższa suma zdobytych kart.
+
+
+Wartości
+
+ * As 0, 2-10 tyle, ile pokazują, W 11, D 12, K 13. To samo w stawce i na koniec.
+
+
+Przygotowanie
+
+ * Dwie odkryte karty na środek: rynek. Każdy dostaje sześć.
+ * Na start wolno mieć najwyżej jedną figurę. Kto ma więcej, pokazuje nadmiar, wsuwa go pod spód talii i dobiera tyle samo. Znowu za dużo: powtarza.
+ * Wylosujcie, kto zaczyna pierwszą rundę.
+
+
+Runda
+
+ 1. Zaczynający dobiera kartę. W pierwszej rundzie nie.
+ 2. Zaczynający robi jedną z trzech rzeczy:
+    PAS: dobiera jeszcze jedną kartę.
+    MOC: odrzuca z ręki kartę 6-10. Działa jej kolor:
+      ♠ dobierz 3, jedną zostaw, jedną połóż na spód talii, jedną odrzuć.
+      ♥ dobierz 2.
+      ♦ zabierz losową kartę z ręki wybranej osoby.
+      ♣ dobierz 4, dwie zostaw, dwie odrzuć.
+    LICYTACJA: wskazuje jedną kartę rynku.
+ 3. Następną rundę zaczyna osoba po lewej.
+
+
+Licytacja
+
+ * Wszyscy naraz kładą zakryte dowolnie wiele kart z ręki. Wolno nie położyć nic. [P]
+ * Odkryjcie. Najwyższa suma bierze kartę z rynku i kładzie ją przed sobą. Całą swoją stawkę odrzuca. Pozostali biorą swoje karty na rękę.
+ * Remis: wygrywa ten, kto ma w stawce wyższą najwyższą kartę. Dalej remis: kto siedzi bliżej zaczynającego, licząc od niego w lewo. [P]
+ * Nikt nic nie położył: karta zostaje na rynku. [P]
+ * Dołóżcie na rynek kartę, żeby znowu były dwie.
+ * Przykład: stawki 5 4, 7 2 i as. Dwie pierwsze to po 9, ale siódemka jest wyższa od piątki. Druga osoba bierze kartę i odrzuca 7 i 2.
+
+
+Koniec
+
+ * Gdy ktoś weźmie ostatnią kartę talii, dokończcie to, co robicie. Potem jest jedna, ostatnia licytacja o cały rynek naraz.
+ * Karty zostawione na ręce nic nie dają. Wygrywa najwyższa suma kart zdobytych. Remis: wygrywacie razem. [P]
+
+ [P]: tego oryginał nie mówi, dopowiedziane tutaj.
+
+
+Podpowiedzi
+
+ * Przegrana licytacja nic nie kosztuje, wygrana kosztuje wszystko, co położysz. Nie bij z dużym zapasem.
+ * Zobaczysz wtedy, co mają inni, a oni zobaczą twoje karty.
+ * As nic nie dodaje, ale z daleka stawka wygląda na większą.
+ * Zachowaj siłę na ostatnią licytację: są w niej dwie karty, a oszczędzać już nie ma na co. Samo oszczędzanie przez całą grę jednak przegrywa.
+ * ♣ to najlepsza moc: z czterech kart wybierasz dwie. ♥ daje tyle samo kart, co pas.
+
+
+Skąd te liczby (bot Stolika, po 150-300 partii)
+
+ * Z prostymi graczami, którzy wystawiają co chwilę i stawiają według wartości karty, bot wygrywa we troje 96% gier, we czworo 89% (równo byłoby 33% i 25%).
+ * Kto tylko zbiera karty na ostatnią licytację, przegrywa z graczem, który licytuje, gdy się opłaca: ten wygrywa 1,9 razy częściej, niż wypadałoby po równo.
+ * Równi gracze: zaczynający wygrywa 30% we troje i 23% we czworo, więc nic nie zyskuje.
+ * Partia to około 12 rund we troje i 9 we czworo. Boty pasują w 40-45% rund, używają mocy w 30-35%, licytują w 25%: razem ze trzy licytacje i ostatnia.
+ * Z mocy bot używa prawie tylko ♣.

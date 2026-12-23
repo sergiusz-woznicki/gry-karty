@@ -184,6 +184,7 @@ M. ZDOBYWANIE KART (ze stołu, z licytacji, z draftu)
  * Scopa [mix-kasyno-scopa]: 2-3 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 1·2·4 +5. Autor/źródło: gra tradycyjna. Cała talia od razu (od 2026-12-21; klasycznie po 3 w opcji).
  * Scopone [mix-kasyno-scopa]: 4 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·2·4 +4. Autor/źródło: gra tradycyjna.
  * Kamienice [inne-kamienice]: 2-5 os, 52k, średnia, K. AUK CIE. Okazje: 8NKD. Miary: 2·2·4 +4. Autor/źródło: pomysł własny. Nowa (w stronę For Sale).
+ * Shadow Market [inne-shadow-market]: 3-4 os, 52k, średnia, K. AUK CIE RYN MOC. Okazje: NK. Miary: 3·2·3 +1. Autor/źródło: Drew Grgich (2025). Licytacja w ciemno kartami z ręki; stawkę traci tylko zwycięzca, karty 6-10 mają moce.
  * Packs Kingdoms [inne-packs-kingdoms]: 1-4 os, 52k, średnia, K S. RYN TAB MOC. Okazje: NKDS. Miary: 2·3·4 +3. Autor/źródło: Ben Hazard (2024). W stronę Pax Pamir; z poprawką testera i jedną akcją na start [P].
  * Industry [inne-industry]: 2 os, 52k, szybka, K. SIL TAB DOB. Okazje: ND. Miary: 3·1·3 +2. Autor/źródło: Scott Huntington (2013). W stronę Race for the Galaxy; karta to budynek albo pieniądze. Opcja wyrównana [Z]: 2 biura na start, dobierasz do 4, dom za 3.
  * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4. Autor/źródło: pomysł własny.
