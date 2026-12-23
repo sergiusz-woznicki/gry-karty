@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict'; import G, { T104, naBazach, nowe, po, ruchyW } from '../gry/wiatrak.js'; import { K } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { domyslne, nowyMecz } from '../wspolne/stol.js';
+const Z = { T: 0, C: 1, H: 2, P: 3 }, k = x => K(Z[x[0]], +x.slice(1)), t = a => a ? a.split(' ').map(k) : [], nowa = (z, o = domyslne(G)) => G.rozdaj(nowyMecz(G, o, z), los(z));
+const uloz = (stosy, x = {}) => ({ mr: 3, r: 1, n: 1, tura: 0, pauza: 0, koniec: false, wygrana: false, ost: null, bez: 0, k: Array.from({ length: 12 }, (_, i) => t(stosy[i] || '')), up: [1, 1, 1, 1], dn: [13, 13, 13, 13], kol: [0, 1, 2, 3], tal: [], ...x }), ma = (s, kk, d) => ruchyW(s).some(m => m.k === k(kk) && m.d === d);
+// rozkładanie: po dwanaście, pierwszy as i król każdego koloru na środek, drugi zostaje na stosie
+{ const tal = t('P1 T13 P1 H5 T2 P2 C3 C4 H9 P12 H2 H3 C8').reverse(), s = nowe(() => .5); const x = po({ ...uloz([]), up: [0, 0, 0, 0], dn: [14, 14, 14, 14], kol: [], tal }, 'dalej');
+  assert.deepEqual([x.up, x.dn, x.kol, x.tal.length], [[0, 0, 0, 1], [13, 14, 14, 14], [3, 0], 1]); assert.deepEqual(x.k[2], t('P1')); assert.equal(x.k[0].length + x.k[1].length, 0); assert.equal(s.k.flat().length + naBazach(s), 12);
+  // ze skrzydła (stos 6) pik na bazę; trefl ze skrzydła (stos 5) nie pasuje, bo asa trefl nie ma; pik ze stosu 10 pasuje na bazę od króla dopiero, gdy ta jest, a kolumna 1 to piki
+  assert.ok(ma(x, 'P2', 'u3') && !ma(x, 'T2', 'u0')); const y = { ...x, dn: [13, 14, 14, 13] }; assert.ok(ma(y, 'P12', 'd3')); assert.ok(!ma({ ...y, kol: [0, 3] }, 'P12', 'd3')); assert.ok(!ruchyW(x).some(m => m.d && m.d[0] === 'c')); }
+// porządkowanie: kolor, o jeden, na okrągło; wolne miejsce tylko dla asa i króla; ciąg się odwraca; z budynku na każdą bazę
+{ const s = uloz(['H9 P6 P7 P8', 'P9', 'T1', 'T13', '', 'C5 H2', 'H1', 'T7 C13', 'H9', 'H9', 'H9', 'H9']); assert.ok(ma(s, 'P8', 'c1') && ma(s, 'P6', 'c1') && !ma(s, 'H9', 'c1') && ma(s, 'T1', 'c3') && ma(s, 'T13', 'c2') && ma(s, 'H2', 'u2') && ma(s, 'H2', 'c6')); assert.ok(ma(s, 'C13', 'c4') && !ma(s, 'P8', 'c4') && !ma(s, 'T1', 'c4')); assert.deepEqual(po(s, { k: k('P6'), d: 'c1' }).k[1], t('P9 P8 P7 P6')); }
+// między bazami: tylko gdy się spotkają; as i król, które bazę zaczynają, zostają
+{ const s = uloz(['P1'], { up: [7, 1, 3, 13], dn: [8, 2, 5, 13] }), b = ruchyW(s).filter(m => m.k === null).map(m => m.d); assert.deepEqual(b.sort(), ['d0', 'u0', 'u1']); const x = po(s, { k: null, d: 'd0', t: 0 }); assert.deepEqual([x.up[0], x.dn[0]], [6, 7]); }
+// zbieranie: stos 1 od spodu jest rozłożony pierwszy; tak wychodzi z rys. 28 i 29 w książce (pierwszy stos od spodu 4♣ D♣ ...)
+{ const s = uloz(['T4 T12 H8', 'C9 C2']), x = po(s, 'zbierz'); assert.deepEqual(x.k.slice(0, 5).map(c => c[0]), t('T4 T12 H8 C9 C2')); assert.equal(x.r, 2); assert.ok(!ruchyW({ ...uloz(['T4']), r: 3 }).includes('zbierz')); assert.ok(!ruchyW({ ...uloz(['T4']), r: 2, mr: 2 }).includes('zbierz')); }
+// rada wygrywa i zna tylko to, co widać: przy innej kolejności nierozłożonych kart ta sama
+for (let z = 0; z < 5; z++) { const s = nowa(z), l = los(z); let n = 0; assert.deepEqual(G.karty(s).sort(), T104.map(x => x & 127).sort()); while (!s.koniec && n++ < 700) { if (s.r === 1 && s.tal.length) assert.deepEqual(G.rada(G.losuj(s, 0, l)), G.rada(s)); if (z === 1 && n % 9 === 0) { const L = G.ruchy(s).filter(m => m.k); if (L.length) { G.graj(s, L[Math.floor(l() * L.length)]); continue; } } G.graj(s, G.rada(s)); } assert.ok(s.wygrana, `ziarno ${z}: na bazach ${naBazach(s)}`); assert.equal(naBazach(s), 104); }
+// martwe: ostatnie rozłożenie bez wyjścia
+{ const pelne = { up: [13, 13, 13, 1], dn: [1, 1, 1, 13] }, s = { ...uloz(['P2 P9 P3', 'P5 P11'], pelne), r: 3 }; assert.match(G.martwe(s), /Najlepiej <b>cofnij/); assert.equal(G.martwe({ ...s, r: 2 }), null); assert.equal(G.martwe(nowa(3)), null); }
+console.log('wiatrak: zasady OK');

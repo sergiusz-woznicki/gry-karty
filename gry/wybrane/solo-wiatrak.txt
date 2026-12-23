@@ -1,0 +1,62 @@
+WIATRAK
+Solo, ok. 30 min. Otwarty pasjans na dwie talie. Źródło: Lech Pijanowski, Księga pasjansów. Inne nazwy: Haldejski, Nad wszystkie pasjanse, Pająk, Wąż.
+Talia: 2x52k, bez jokerów, tasowane razem: najlepiej jednakowe koszulki, różne też ujdą.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: każdy kolor zbierasz z dwóch stron naraz, od asa w górę i od króla w dół. Karty rozkładasz trzy razy, za każdym razem w tej samej kolejności, więc porządek zrobiony teraz przyda się później.
+
+
+Stół
+
+ * Budynek: górą cztery stosy, dołem cztery, między nimi dwa rzędy po cztery miejsca na bazy. Skrzydła: po jednym stosie w każdym rogu.
+
+    11   10   9   8   7   6
+          K   K   K   K
+          A   A   A   A
+    12    1   2   3   4   5
+
+ * Baza od asa rośnie: A 2 3 ... K. Baza od króla maleje: K D W ... A. Zawsze w jednym kolorze.
+ * Obie bazy koloru leżą w jednej kolumnie. Kolor, który pojawi się pierwszy, zajmuje pierwszą, następny drugą i tak dalej. [P]
+
+
+Rozkładanie
+
+ * Kładź odkryte karty po kolei na stosy 1-12, po jednej, i znowu od 1. Tak całą talię.
+ * Po każdych dwunastu kartach przerwa:
+    Pierwszy as i pierwszy król każdego koloru idą do środka jako bazy. Luki nie zapełniasz.
+    Na bazy możesz położyć pasujące wierzchnie karty: ze skrzydeł każdą, z budynku tylko na bazy z tej samej kolumny (ze stosów 1 i 10 na pierwszą, 2 i 9 na drugą, 3 i 8 na trzecią, 4 i 7 na czwartą).
+    Między stosami jeszcze nic nie przekładasz.
+
+
+Porządkowanie (gdy wszystko leży)
+
+ * Ruszasz zawsze jedną kartę, wierzchnią ze stosu. Kładziesz ją:
+    na bazę, teraz już na każdą
+    na inny stos: ten sam kolor, o jeden wyżej albo niżej. As leży między królem a dwójką. Kierunek wolno zmieniać: 6 7 8 7 6.
+ * Na wolne miejsce po stosie: tylko as albo król.
+ * Gdy bazy jednego koloru się spotkają (na przykład 7 i 8), wolno przekładać karty z jednej na drugą. Karta, która bazę zaczyna, zostaje. [P]
+
+
+Następne rozłożenie
+
+ * Gdy nic już nie pomaga, zbierz stosy bez tasowania: na stos 1 połóż stos 2, na to 3 i tak do 12. Odwróć całość i rozłóż od nowa. Bazy zostają.
+ * Wolno to zrobić dwa razy, czyli rozkładasz najwyżej trzy razy.
+ * Wszystkie karty na bazach: wygrana.
+ * Trudniej: tylko dwa rozłożenia.
+
+
+Podpowiedzi
+
+ * Pierwsze rozłożenie rzadko wystarcza. Zanim zbierzesz karty, ułóż na stosach jak najdłuższe ciągi.
+ * Dwanaście kart ciągu z jednego stosu trafi potem na dwanaście różnych stosów, każda na wierzch. Długi ciąg zostaw więc raczej na wyższym numerze: rozłożysz go później i mniej kart go przykryje.
+ * Przenoszony ciąg się odwraca. Czasem trzeba go przenieść dwa razy, żeby pasował na bazę.
+ * Wolne miejsce przyjmuje tylko asa i króla, ale na nim możesz budować dalej, na przykład K D W albo A 2 3.
+ * Przekładanie między bazami bywa kluczem: 6 zdjęta z bazy od asa na bazę od króla wpuszcza drugą szóstkę.
+
+
+Skąd te liczby (Stolik)
+
+ * Podpowiedź Stolika wygrała 240 rozdań z 240: 4 w pierwszym rozłożeniu, 182 w drugim, 54 w trzecim. Potrzebowała średnio 147 ruchów, gdy cały ciąg przenosi się jednym.
+ * Przy dwóch rozłożeniach wygrała 47 z 60.
+ * Gracz, który bierze ruch wyglądający najlepiej i nic nie planuje, wygrał 9 z 200.
+ * Na Stoliku 200 ruchów bez nowej karty na bazie kończy grę (dopisane, żeby nie krążyć w kółko).

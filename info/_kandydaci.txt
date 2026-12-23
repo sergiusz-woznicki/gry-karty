@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 35, czeka 4, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
+ Dziś: zrobione 36, czeka 3, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -154,11 +154,11 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + ręka przez całą grę, rundy coraz droższe, przegrany wybiera pierwszy, więc prowadzenie nie przesądza. - dwa wybory naraz w rundzie; w większym gronie bez fulla rzadko się wygrywa.
 [ZROBIONE] Stary samotnik: pasjans (Pijanowski). Plik solo-stary-samotnik.
    + swobodniejszy niż Bisley, na Stoliku tylko rozdania, które wychodzą. - otwarty, więc plan i liczenie; bez planu psuje się w drugim ruchu.
+[ZROBIONE] Wiatrak: pasjans na dwie talie (Pijanowski). Plik solo-wiatrak.
+   + dobra gra wygrywa prawie zawsze, gra bez planu 9 razy na 200; porządek z jednego rozłożenia procentuje w następnym. - długi (ok. 150 ruchów), dużo kart na ekranie.
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
 (Niżej gry zaakceptowane przez usera 2026-12-23. Teksty zasad w _ref/zasady/.)
-[CZEKA] Wiatrak: pasjans, 104k, Pijanowski (_ref/pasj 2, s. 75). Claude: raczej nie.
-   12 stosów, 8 baz (cztery od asów, cztery od króli). Przekładasz w kolorze w górę albo w dół, także przez asa; na puste miejsce tylko as albo król; dwa ponowne rozłożenia bez tasowania. W książce „nad wszystkie pasjanse”. - dwie talie, długi, dużo kart na małym ekranie.
 [CZEKA] Shadow Market (Drew Grgich, konkurs 2025, 2. wieloosobowa, thread/3617857): 3-4 os jedną talią, 15-20 min. Zasady przeczytane w całości 2026-12-23: _ref/zasady/shadow-market.txt. Claude: raczej TAK, z dwoma botami.
    Zaczynający pasuje i dobiera, odrzuca 6-10 dla mocy koloru (filtr, dobranie, kradzież, wymiana) albo wystawia kartę rynku. Wszyscy naraz kładą stawkę: najwyższa suma bierze kartę i traci całą stawkę, reszta zabiera swoje karty. As to 0, blef. Na końcu jedna licytacja o wszystko.
    + ta sama karta to pieniądz albo moc, krótkie zasady, blisko Kamienic, które user ma na 4 [user: to zaleta, nie wada]. - stawki w ciemno, czyli trochę zgadywania; sumy liczy Stolik; nie na dwie osoby.
