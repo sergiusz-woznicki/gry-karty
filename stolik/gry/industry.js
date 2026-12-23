@@ -40,7 +40,7 @@ const G = {
   widok(s, ja, U) {
     const q = 1 - ja, w = razem(s), p = s.tura, daje = (c, x) => c === BANK ? `koszt ${koszt(s, x)}` : c === FAB ? `buduje do ${ma(s, x, FAB)}` : c === DOM ? `po ${s.v === 'szersza' ? 3 : 2} pkt` : `${kart(s.v === 'szersza' ? Math.min(4, ma(s, x, BIURO)) : ma(s, x, BIURO))} co turę`;
     const pole = (c, x) => { const n = ma(s, x, c), o = ma(s, 1 - x, c); return `<span class="pole${n > o ? ' wiecej' : ''}"><b>${n}</b><small>${daje(c, x)}</small></span>`; };
-    const tab = `<div class="miasta"><i></i>${KOLEJ.map(c => `<span class="nagl"><span class="k${c}">${ZNAK[c]}</span> ${WIELE[c]}</span>`).join('')}<i>bot</i>${KOLEJ.map(c => pole(c, q)).join('')}<i>ty</i>${KOLEJ.map(c => pole(c, ja)).join('')}</div>`;
+    const tab = `<div class="miasta"><i></i>${KOLEJ.map(c => `<span class="nagl"><span class="k${c}">${ZNAK[c]}</span>${U.mocKol(c)}<br>${WIELE[c]}</span>`).join('')}<i>bot</i>${KOLEJ.map(c => pole(c, q)).join('')}<i>ty</i>${KOLEJ.map(c => pole(c, ja)).join('')}</div>`;
     const pyt = !U.gram ? '' : s.faza === 'plac' ? `Do zapłaty jeszcze <b>${s.dlug}</b>. Wskaż kartę, którą płacisz (as 1, figura 10).` : G.ruchy(s).length === 1 ? (s.ile < ma(s, p, FAB) ? `Nie stać cię na budynek (koszt ${koszt(s, p)}).` : 'Więcej budynków w tej turze nie postawisz.') : `Wskaż kartę, którą budujesz za <b>${koszt(s, p)}</b>${s.kasa ? ` (zostało ci ${s.kasa} z poprzedniej zapłaty)` : ''}, albo skończ turę. Budynki w tej turze: ${s.ile} z ${ma(s, p, FAB)}.`;
     return { info: [], gracze: { [q]: { info: `teraz <b>${w[q]}</b> pkt · na ręce ${kart(s.rece[q].length)}` }, [ja]: { info: `teraz <b>${w[ja]}</b> pkt` } }, srodek: tab, reka: U.reka(s.rece[ja]), pytanie: pyt };
   },

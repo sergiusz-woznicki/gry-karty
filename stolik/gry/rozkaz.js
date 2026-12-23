@@ -91,7 +91,7 @@ const G = {
     const reka = s.reka[ja].slice().sort((x, y) => S(x) - S(y) || R(x) - R(y)).map(c => U.cel('k' + c, nazwaK(c), `karta k${S(c)}`)).join('') + (s.faza === 'gra' && s.tura === ja ? U.cel('kosz', 'Odrzuć', 'kosz') : '');
     const g = { [q]: { info: `${nazwaArmii(s, q)} · cele ${cele(s, q)}/4 · ręka ${s.reka[q].length}, talia ${s.talia[q].length}, zużyte ${s.zuz[q].length}` }, [ja]: { info: `${nazwaArmii(s, ja)} · cele ${cele(s, ja)}/4 · talia ${s.talia[ja].length}, zużyte ${s.zuz[ja].length}` } };
     const pyt = s.koniec ? '' : s.tura !== ja ? '' : s.faza === 'odparcie' ? `Bot atakuje kartą ${nazwaK(s.atak.c)} twój oddział ${KOLOR(s, s.b[s.atak.x].s)}: odpierasz?` : 'Zaznacz kartę, potem pola (oddział, dokąd, w kogo) albo kosz.';
-    return { info: [`tura ${Math.floor(s.ruchow / 2) + 1}`], gracze: g, srodek: `${siatka}<div class="opis"><small>${(s.skos ? [3, 1, 0, 2] : [3, 1, 0]).map(c => KOLOR(s, c)).join(' · ')}</small></div>`, reka: s.koniec ? '' : `<div class="karty">${reka}</div>`, pytanie: pyt };
+    return { info: [`tura ${Math.floor(s.ruchow / 2) + 1}`], gracze: g, srodek: `${siatka}<div class="opis"><small>${(s.skos ? [3, 1, 0, 2] : [3, 1, 0]).map(c => `<span class="nagl">${KOLOR(s, c)}${U.mocKol(c)}</span>`).join(' · ')}</small></div>`, reka: s.koniec ? '' : `<div class="karty">${reka}</div>`, pytanie: pyt };
   },
 };
 function opisRuchu(r) { const pole = k => `${'ABCD'[k & 3]}${(k >> 2) + 1}`; if (r.a === 'o') return `odrzuca ${nazwaK(r.c)}`; if (r.a === 'r') return `${nazwaK(r.c)}: nowy oddział na ${pole(r.k)}`; if (r.a === 'w') return `${nazwaK(r.c)}: wzmacnia ${pole(r.k)}`; return `${nazwaK(r.c)}: rozkaz ${pole(r.k)}${r.t !== r.k ? ` → ${pole(r.t)}` : ''}${r.x >= 0 ? `, atak na ${pole(r.x)}` : ''}`; }

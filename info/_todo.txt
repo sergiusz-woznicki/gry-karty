@@ -7,8 +7,7 @@ Każda ikonka na kolorowym tle ma własne tło: białe w trybie jasnym, czarne w
 Muminki i All In: odwrotnie. To gry tematyczne, nie ma tu abstraktów: nawet zwykłe LEW i PAS są o czymś. Przejrzeć porządnie WSZYSTKIE gry obu kolekcji, jedną po drugiej (ekran i zasady), nie tylko przykłady niżej.
 - Ikonki nie tylko na kartach: także postacie, rzeczy, zjawiska, obszary, zagrożenia, zasoby, liczniki. Gdzie dziś sam tekst objaśnia znaczenie koloru albo figury, ma być ikonka.
 - Ten sam znak = to samo w każdej grze (słownik na górze znaki.js). Tylko emoji sprzed 2019. Opis po dotknięciu i legenda w „?”.
- [ ] Gry główne, nazwy kolorów na stole (user 2026-12-23): Industry, nagłówki kolumn „♠ biura ♦ fabryki ♣ banki ♥ domy” uzupełnić ikonkami, i podobnie w podobnych miejscach, czyli tam, gdzie kolor ma na stole swoją nazwę. Te same znaki co pod kartami (znaki.js).
-     Do sprawdzenia (ze wstępnego szukania w kodzie, niepełne): Zaciąg (złoto, atak, leczenie, zaplecze), Regicide, Packs Kingdoms, Pogranicze, Łańcuch; w Muminkach Latarnie (spiżarnia, światło, ciepło, latarnia) i Melodia.
+ [x] ZROBIONE 2026-12-23: gry główne, nazwy kolorów na stole (U.mocKol w stol.js): Industry, Packs Kingdoms, Rozkaz, Regicide (odporność przekreślona), Zaciąg („Wyjdzie…”). Łańcuch miał wcześniej; Pogranicze nie ma nazw kolorów na stole. Latarnie i Melodia: przy Muminkach.
  [ ] Muminki, przykłady usera:
      Randki: MOC, a ikonek nie widać (wpis w znaki.js jest: sprawdzić, czy znaki są na ekranie).
      Buka: „kier = płomyk (−1), dama pik = lampa”, sam tekst.

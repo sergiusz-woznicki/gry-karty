@@ -60,7 +60,7 @@ const G = {
   widok(s, ja, U, m) {
     const N = G.nazwy(m || { n: s.n }), gr = {}; for (let p = 1; p < s.n; p++) gr[p] = { info: `${kart(s.rece[p].length)}${s.pasy[p] ? ', spasował' : ''}` };
     const w = s.wr;
-    const wr = w === null ? '' : `<div class="wynik"><span class="karta pole">${karta(w)}</span> życie <b>${zycie(s) - s.obr}</b>/${zycie(s)}, atak <b>${atak(s)}</b>${s.tarcza ? ` (tarcza ${s.tarcza})` : ''}<br><small>odporny na ${NAZ[S(w)]}${s.jokerAkt ? ' — zniesione jokerem' : ''}</small></div>`;
+    const wr = w === null ? '' : `<div class="wynik"><span class="karta pole">${karta(w)}</span> życie <b>${zycie(s) - s.obr}</b>/${zycie(s)}, atak <b>${atak(s)}</b>${s.tarcza ? ` (tarcza ${s.tarcza})` : ''}<br><small class="nagl">odporny na ${NAZ[S(w)]}${U.mocKol(S(w))}${s.jokerAkt ? ' — zniesione jokerem' : ''}</small></div>`;
     return { info: [`zamek <b>${s.zamek.length}</b>`, `karczma ${s.karczma.length}`, `odrzucone ${s.odrz.length}`, ...(s.n === 1 ? [`jokery ${s.jokery}`] : [])], gracze: gr,
       srodek: `${wr}`, reka: U.reka(s.rece[ja]),
       pytanie: s.koniec || s.tura !== ja ? '' : s.faza === 'oddaj' ? `Wróg oddaje: odrzuć karty warte razem co najmniej ${atak(s)} (już ${s.oddane}).` : s.faza === 'kto' ? 'Joker: kto gra następny?' : 'Zagraj kartę albo zestaw (zaznacz karty).' };

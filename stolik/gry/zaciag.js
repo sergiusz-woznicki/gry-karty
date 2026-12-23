@@ -27,10 +27,10 @@ export function plan(s, Z) {
 }
 function tekstTury(s, P) { // jasno, co zrobiła tura: żeby „mur stoi” nie wyglądał jak „mur spadł”
   const w = [P.z.length ? `W złoto: ${nazwy(P.z)}` : 'nic w złoto'], A = P.atak;
-  if (A) w.push(!A.v ? `atak ${A.a}: rani ${A.rana}${s.koop ? '' : ' (bez muru)'}` : A.burz ? `atak ${A.a}: mur ${s.koop ? A.v : nazwa(A.karta)} zburzony, rani ${A.rana}` : `atak ${A.a}: mur ${s.koop ? A.v : nazwa(A.karta)} stoi, nic nie przechodzi`);
-  if (P.sil[2]) w.push(`leczenie ${P.leczenie}${P.leczenie < P.sil[2] ? ` (z ${P.sil[2]}, życie pełne)` : ''}`);
-  if (P.bud.length) w.push(`mury +${nazwy(P.bud)}${P.zuz.length ? ` (zużyte ${nazwy(P.zuz)})` : ''}`); if (P.odrz.length) w.push(`${nazwy(P.odrz)} za niskie na mur: złoto`);
-  w.push(`złoto ${P.zloto}`); return w.join(', ');
+  if (A) w.push(!A.v ? `⚔ atak ${A.a}: rani ${A.rana}${s.koop ? '' : ' (bez muru)'}` : A.burz ? `⚔ atak ${A.a}: mur ${s.koop ? A.v : nazwa(A.karta)} zburzony, rani ${A.rana}` : `⚔ atak ${A.a}: mur ${s.koop ? A.v : nazwa(A.karta)} stoi, nic nie przechodzi`);
+  if (P.sil[2]) w.push(`❤ leczenie ${P.leczenie}${P.leczenie < P.sil[2] ? ` (z ${P.sil[2]}, życie pełne)` : ''}`);
+  if (P.bud.length) w.push(`🏰 mury +${nazwy(P.bud)}${P.zuz.length ? ` (zużyte ${nazwy(P.zuz)})` : ''}`); if (P.odrz.length) w.push(`${nazwy(P.odrz)} za niskie na mur: złoto`);
+  w.push(`💰 złoto ${P.zloto}`); return w.join(', ');
 }
 function dzialaj(s, Z) {
   const p = s.tura, g = s.g[p], P = plan(s, Z), A = P.atak; s.dzial = { p, tekst: tekstTury(s, P), z: P.z.slice() };
