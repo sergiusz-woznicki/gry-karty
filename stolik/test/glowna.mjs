@@ -19,6 +19,8 @@ for (const ciemny of [false, true]) for (const [w, h] of [[1000, 1400], [390, 16
   await pg.click('#filtry button[data-f=ocena][data-v="★4"]'); await pg.click('#filtry button[data-f=ocena][data-v="bez"]'); assert.equal((await widoczne(pg)).length, await pg.locator('main a').count(), 'filtr bez = wszystkie'); await pg.click('#filtry button[data-f="zero"]');
   // klik w resztę kafelka nadal prowadzi do gry
   if (w === 1000 && !ciemny) { const p2 = await br.newPage(); await p2.goto(adres); await Promise.all([p2.waitForURL(u => u.pathname !== '/'), p2.locator('main a').nth(1).locator('.nz b').click()]); await p2.close(); }
+  // autor: lista rozwijana, zapamiętana, „Wszystkie” ją czyści
+  await pg.selectOption('#autor', 'David Parlett'); { const v = await widoczne(pg); assert.ok(v.includes('ninety/') && v.includes('blackhole/') && !v.includes('olm/'), 'filtr autora: ' + v); } await szer(); await pg.screenshot({ path: `${K}/autor-${nazwa}.png` }); await pg.reload(); assert.equal(await pg.inputValue('#autor'), 'David Parlett', 'autor zapamiętany'); await pg.click('#filtry button[data-f="zero"]'); assert.equal(await pg.inputValue('#autor'), '');
   // legenda mechanik pod filtrem i title tagu
   await pg.click('#filtry button[data-v="TAL"]'); const leg = await pg.textContent('#legmech'); assert.ok(/TAL budowa talii/.test(leg) && await pg.isVisible('#legmech'), 'legenda TAL: ' + leg); assert.equal(await pg.getAttribute('#filtry button[data-v="TAL"]', 'title'), 'budowa talii'); assert.ok((await pg.locator('main a .tag[title]').count()) > 0); await szer(); await pg.screenshot({ path: `${K}/legenda-${nazwa}.png` });
   await pg.click('#filtry button[data-f="zero"]'); assert.ok(!(await pg.isVisible('#legmech')), 'legenda znika');

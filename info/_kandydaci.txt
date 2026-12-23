@@ -113,9 +113,9 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    - planowanie daje niewiele (67% z graczem chciwym), szukanie układów na siatce w stronę Kwadratu.
 [ZROBIONE] Alpine Solitaire: solo, konkurs 2022, 3. solo. Plik solo-alpine. Wygrane 42%.
    + sam wybierasz cenę zagrania kolorem ostatniej karty, 14 wypraw. - sporo zasad, dużo tras przy pełnej ręce.
-[ZROBIONE] Skyway: solo (isaludo, Wil Wu). Plik solo-skyway. Wygrane 94%, z celem po 6 kart 5%.
+[ZROBIONE] Skyway: solo (isaludo, Wil Su). Plik solo-skyway. Wygrane 94%, z celem po 6 kart 5%.
    + bardzo krótkie zasady. - 27 ustawień na turę; wypatrywanie dróg robi za ciebie Stolik.
-[ZROBIONE] Loot the Loop: solo (isaludo, Wil Wu). Plik solo-loot-the-loop. Wygrane 30%.
+[ZROBIONE] Loot the Loop: solo (isaludo, Wil Su). Plik solo-loot-the-loop. Wygrane 30%.
    + oryginalne, liczy się plan. - ok. 11% partii przegranych przed pierwszym marszem; liczenie kart robi Stolik.
 [ZROBIONE] River Rats: solo i koop 1-4 (na Stoliku do 2), konkurs 2024, 8. solo i 10. wieloosobowa. Plik tt-river-rats. Wygrane solo 38%, we dwoje 34%.
    + koop z niepełną wiedzą, moce postaci. - przydaje się karta pomocy (moce i zdolności).
@@ -245,8 +245,8 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [NIEZNANE] Bubble Gum: 2 os, geeklista 357483. Na rulespal jak Teutons.
 [NIEZNANE] Lepidoptery: 2 os, geeklista 357483. Na rulespal jak Teutons.
 [NIEZNANE] Klondike TrickTaker: solo, lewy, geeklista 357483.
-[NIEZNANE] Syndicate: isaludo (Wil Wu). _spis, sekcja S: „odpuszczone” z resztą Isaludo, ale Skyway i Loot the Loop z tej reszty wyszły dobrze.
-[NIEZNANE] Hide and Seek: isaludo (Wil Wu). Jak Syndicate.
+[NIEZNANE] Syndicate: isaludo (Wil Su). _spis, sekcja S: „odpuszczone” z resztą Isaludo, ale Skyway i Loot the Loop z tej reszty wyszły dobrze.
+[NIEZNANE] Hide and Seek: isaludo (Wil Su). Jak Syndicate.
 
 [ODRADZAM] Jackhammer (Femtitvå, user się zgadza, p12): z Hey, That's My Fish. Chodzenie po siatce 6x6, wszystko odkryte, samo liczenie; ważny najsłabszy kolor.
 [ODRADZAM] Time of Death (Femtitvå, user się zgadza, p13-14): z Sleuth. Zgadywanie dwóch kart rywala pytaniami tak/nie, z notatkami; sama dedukcja.

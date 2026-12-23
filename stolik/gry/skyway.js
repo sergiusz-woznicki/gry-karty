@@ -1,4 +1,4 @@
-// Skyway (Wil Wu), solo: siatka 3x3 ze stosów do trzech kart, w każdym kolorze rosnący ciąg po sąsiednich polach. Zasady: gry/wybrane/solo-skyway.txt, sim/skyway.mjs.
+// Skyway (Wil Su), solo: siatka 3x3 ze stosów do trzech kart, w każdym kolorze rosnący ciąg po sąsiednich polach. Zasady: gry/wybrane/solo-skyway.txt, sim/skyway.mjs.
 import { S, R, talia, karta, kolor, ranga } from '../wspolne/karty.js'; import { los, tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 // pola 0-8 rzędami po 3; g[i]: stos od spodu do wierzchu; rynek: trzy stosiki od spodu (2, 2, 1 karta)
 const TALIA = talia(1, 10), POLA = [0, 1, 2, 3, 4, 5, 6, 7, 8], SAS = POLA.map(i => POLA.map(j => Math.abs(i % 3 - j % 3) + Math.abs((i / 3 | 0) - (j / 3 | 0)) === 1)), poz = new Int8Array(64), dl = new Int8Array(64), po = new Int8Array(64);

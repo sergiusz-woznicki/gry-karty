@@ -1,4 +1,4 @@
-// Loot the Loop (Wil Wu), solo: talia to świątynia w kształcie pętli, chodzisz po niej, przekładając karty na spód. Zasady: gry/wybrane/solo-loot-the-loop.txt, sim/loot.mjs.
+// Loot the Loop (Wil Su), solo: talia to świątynia w kształcie pętli, chodzisz po niej, przekładając karty na spód. Zasady: gry/wybrane/solo-loot-the-loop.txt, sim/loot.mjs.
 import { K, S, R, talia, karta, ile_, kart } from '../wspolne/karty.js'; import { los, tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
 // d: talia od wierzchu (d[0] = tu stoisz), z: równolegle, czy karta zakryta; not: ścieżki (do 3 kart); lup: zdobyte
 const JOKER = K(4, 1), TALIA = [...talia(1, 13), JOKER], liczba = k => S(k) < 4 && R(k) > 1 && R(k) < 11, as = k => S(k) < 4 && R(k) === 1, figura = k => S(k) < 4 && R(k) > 10, asy = s => s.lup.filter(as).length, WYJSCIE = 'joker (wyjście)';

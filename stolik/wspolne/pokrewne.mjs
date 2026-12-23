@@ -2,7 +2,7 @@
 //  * Podobne: z innych grup strony głównej, jak dawniej w spisie papierowym (zbior.py, podobne_auto): wspólne mechaniki bez tej, która wyznacza grupę (Jaccard),
 //    plus 0,3 za wspólny tryb i 0,2 za wspólną liczbę graczy; tylko przy choć jednej wspólnej mechanice, do 3, nie więcej niż 0,3 poniżej najlepszej.
 //  * Wersja tematyczna: linia „Wersja tematyczna [gra] (...): Nazwa, coop-klimat-....txt” w nagłówku zasad; w drugą stronę (w kolekcji) „W stronę”.
-import { readFileSync, readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { KOLEKCJE } from '../spec/kolekcje.js'; import { dane, wpisGry } from './dane.mjs';
+import { readFileSync, readdirSync } from 'node:fs'; import { SPIS } from '../gry/spis.js'; import { KOLEKCJE } from '../spec/kolekcje.js'; import { dane, OSOBA, wpisGry } from './dane.mjs';
 const norm = x => x.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const zakres = t => { const z = new Set(); for (const c of t.split(/,\s*/)) { const [a, b] = c.split('-').map(Number); for (let i = a; i <= (b || a); i++) z.add(i); } return z; };
 const GLOWNE = [], KOL = [];
@@ -31,6 +31,7 @@ const adres = (z, y) => (z.kol ? '../../' : '../') + (y.kol ? `${y.kol}/` : '') 
 export function pokrewne(id, kol = null) {
   const out = [];
   if (!kol) { const x = GLOWNE.find(g => g.id === id); if (!x) return out; const p = podobne(x); if (p.length) out.push(['Podobne z innych grup', p.map(y => [y.nazwa, adres(x, y)])]);
+    for (const a of (x.d?.autor || []).filter(OSOBA)) { const y = GLOWNE.filter(g => g !== x && g.d?.autor.includes(a)); if (y.length) out.push([a, y.map(g => [g.nazwa, adres(x, g)])]); }
     const t = tematyczne(x).map(([f, n, z]) => { const y = KOL.find(k => k.plik.endsWith('/' + f)); return y ? [y.nazwa + z, adres(x, y)] : [`${n}${z} (jeszcze nie na Stoliku)`, null]; }); if (t.length) out.push(['Wersja tematyczna', t]); return out; }
   const x = KOL.find(k => k.id === id && k.kol === kol); if (!x) return out; const f = x.plik.split('/').pop(), baza = GLOWNE.filter(g => tematyczne(g).some(t => t[0] === f));
   if (baza.length) out.push(['W stronę', baza.map(y => [y.nazwa, adres(x, y)])]); return out;
