@@ -1,5 +1,6 @@
 358 (TRZY-PIĘĆ-OSIEM, Sergeant Major)
-3 os, talia 52, 9 rozdań, ok. 45 min. Lewowa z normami: każdy ma inną liczbę lew do zrobienia, a nadwyżka daje wymianę kart w następnym rozdaniu. Sprawdzona symulatorem.
+3 os, 9 rozdań, ok. 45 min. Lewowa z normami: każdy ma inną liczbę lew do zrobienia, a nadwyżka daje wymianę kart w następnym rozdaniu. Sprawdzona symulatorem.
+Talia: 52k, bez jokerów.
 
 W skrócie: rozdający musi wziąć 8 lew, następny 5, ostatni 3. Każda lewa ponad normę to punkt, każda brakująca to minus. Kto był na plusie, w następnym rozdaniu wyciąga od przegranego dobre karty.
 

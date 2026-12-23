@@ -1,5 +1,6 @@
 SAINT POKER
-2-5 os, talia 52, ok. 20 min. Osiem pokerów z jednej ręki. Autor: R. Rix (2018).
+2-5 os, ok. 20 min. Osiem pokerów z jednej ręki. Autor: R. Rix (2018).
+Talia: 52k, bez jokerów.
 
 W skrócie: na stole leży pięć wspólnych kart, każdy dokłada do nich dwie z ręki i najlepszy układ bierze punkty. Z każdą rundą jest ich więcej. Potem karty wracają na ręce, a pierwszy wybiera ten, kto miał najgorszy układ.
 

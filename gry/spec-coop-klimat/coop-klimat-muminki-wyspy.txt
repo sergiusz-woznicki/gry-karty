@@ -1,5 +1,6 @@
 WYSPY TATUSIA
 Muminki, obie talie. Koop 1-3 os, wieczór (8 wypraw). Lewowa, kampania. Na podst. 8 Zamków (tt-zamki.txt) z automą z półbrydża; dodane rośliny i jeden rodzaj pomocy zamiast czterech.
+Talia: Muminki z roślinami, 32k (7-A), 3 os 40k (5-A), i 2 jokery. Z fioletowej karty wysp (3-6, 3 os 2-4).
 
 W skrócie: Tatuś Muminka zabiera rodzinę na morze. Osiem wysp, każda z własną pogodą. Grają z wami fale: Morze wykłada karty samo.
 

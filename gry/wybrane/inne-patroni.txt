@@ -1,5 +1,6 @@
 PATRONI
-2 os, talia 52 (gra 21 kart), 7 zapałek albo monet, ok. 15 min. Większość i "dziel i wybieraj". Na podst. Hanamikoji (Kota Nakayama); na jednej talii, bez punktów: wygrywa czterech patronów. Sprawdzony symulatorem.
+2 os, 7 zapałek albo monet, ok. 15 min. Większość i "dziel i wybieraj". Na podst. Hanamikoji (Kota Nakayama); na jednej talii, bez punktów: wygrywa czterech patronów. Sprawdzony symulatorem.
+Talia: 21k z 52k: 2 i 3 po dwie, 4, 5 i 6 po trzy, 7 i 8 po cztery. Bez jokerów.
 
 W skrócie: siedmiu patronów, każdy przejdzie na stronę tego, kto pokaże mu więcej swoich kart. Każdy ma cztery akcje na rundę i każdej użyje raz: schowaj, odrzuć, daj wybrać z trzech, daj wybrać z dwóch par. Kto dzieli, ten nie wybiera.
 

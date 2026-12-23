@@ -1,5 +1,6 @@
 Card Capture
-Solo, talia 54 (52 + 2 jokery), 20-30 min. Budowanie talii: zbijasz karty wroga, wchodzą do twojej talii.
+Solo, 20-30 min. Budowanie talii: zbijasz karty wroga, wchodzą do twojej talii.
+Talia: 52k i 2 jokery.
 Wg https://rulespal.com/card-capture/rulebook
 
 W skrócie: zdobywasz karty wroga z rzędu czterech, płacąc kartami tego samego koloru o większej sumie; zdobyte wchodzą do twojej talii. Budowanie talii, groza przy figurach.

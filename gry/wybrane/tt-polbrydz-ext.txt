@@ -1,5 +1,6 @@
 PÓŁBRYDŻ: ROZSZERZENIA
 Do tt-polbrydz.txt. Wszystko, o czym tu nie mowa, bez zmian.
+Talia: jak w tt-polbrydz.txt: do gry 32k (7-A), bez jokerów. Odłożone 2-6 służą za szczeble i zapowiedzi, więc wystarczy jedna talia 52k.
 
 W skrócie: zamiast punktów drabina szczebli, zamiast licytacji tajne oferty, a do tego sposoby na mniej losu: połówki, draft, rewanż na tych samych kartach.
 

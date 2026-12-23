@@ -1,5 +1,6 @@
 POKER
-2-10 os (w aplikacji 2-5), talia 52, ok. 60 min. Gra klasyczna, tu o żetony (zapałki, monety), bez pieniędzy. Odmiany: Texas Hold'em, Omaha, pięciokartowy dobierany (five-card draw), siedmiokartowy stud.
+2-10 os (w aplikacji 2-5), ok. 60 min. Gra klasyczna, tu o żetony (zapałki, monety), bez pieniędzy. Odmiany: Texas Hold'em, Omaha, pięciokartowy dobierany (five-card draw), siedmiokartowy stud.
+Talia: 52k, bez jokerów.
 
 W skrócie: każdy ma karty, których inni nie widzą, i na kilku rundach licytujecie, ile warta jest wasza ręka. Pulę bierze albo ostatni, który nie spasował, albo ten, kto na końcu pokaże najlepszy układ. Wygrywa się nie tylko dobrymi kartami, ale też tym, ile przy nich zapłacisz i ile wyciągniesz od innych.
 

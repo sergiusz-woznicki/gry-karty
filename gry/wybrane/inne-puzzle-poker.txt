@@ -1,5 +1,6 @@
 PUZZLE POKER
-2 os, 42 karty: od asa do dziesiątki i dwa jokery, 10-15 min. Pojedynek na linie. Autor: Vincent Bugica (2024; konkurs BGG, wątek 3360704). [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+2 os, 10-15 min. Pojedynek na linie. Autor: Vincent Bugica (2024; konkurs BGG, wątek 3360704). [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+Talia: 40k (A-10, czyli 52k bez W D K) i 2 jokery.
 
 W skrócie: dokładacie karty do siatki, której środkowy rząd jest wspólny. Trzy karty w linii, które tworzą układ, dają punkty i następną kartę. Układ innego rodzaju daje kolejną, i tak dalej.
 

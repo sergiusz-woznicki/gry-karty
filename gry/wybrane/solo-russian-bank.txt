@@ -1,5 +1,6 @@
 Russian Bank (Crapette)
-2 os, dwie talie o różnych rewersach, ok. 30 min. Pasjans we dwoje, na wyścigi: wspólne bazy i kolumny, każdy ma swój zapas i swoją talię. Wersja uproszczona: bez obowiązkowej kolejności ruchów i bez "stop".
+2 os, ok. 30 min. Pasjans we dwoje, na wyścigi: wspólne bazy i kolumny, każdy ma swój zapas i swoją talię. Wersja uproszczona: bez obowiązkowej kolejności ruchów i bez "stop".
+Talia: 2x52k o różnych koszulkach, bez jokerów, każdy ma swoją.
 Wg https://www.pagat.com/patience/crapette.html i https://www.pagat.com/patience/russian_bank.html
 Wersja tematyczna (Muminki, koop 2 os, kampania): Powódź, coop-klimat-muminki-powodz.txt
 

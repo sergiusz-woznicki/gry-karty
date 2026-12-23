@@ -1,5 +1,6 @@
 FREECELL
-Solo, 52 karty, 10-20 min. Otwarty pasjans. Wg artykułu w Wikipedii.
+Solo, 10-20 min. Otwarty pasjans. Wg artykułu w Wikipedii.
+Talia: 52k, bez jokerów.
 
 W skrócie: wszystkie karty leżą odkryte. Przekładasz je między kolumnami i czterema wolnymi polami, aż cztery kolory zejdą na bazy od asa do króla. Cały los jest w tasowaniu, reszta to plan.
 

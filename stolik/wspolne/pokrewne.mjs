@@ -40,6 +40,8 @@ export function pokrewne(id, kol = null) {
 // (tt-polbrydz-ext.txt): wklejony pod zasadami swojej gry, link do niego #zasady:plik. Tekst .txt zostaje źródłem; powiązania czyta się z nazw plików.
 const GRY_DIR = new URL('../../gry/', import.meta.url), WSZYSTKIE = [...GLOWNE, ...KOL].filter(x => x.plik), nazwa = p => p.split('/').pop(), baza = p => nazwa(p).replace(/\.txt$/, '');
 const DODATKI = new Map(); for (const d of ['wybrane', 'spec-coop-klimat']) for (const f of readdirSync(new URL(d + '/', GRY_DIR))) { if (!f.endsWith('.txt') || WSZYSTKIE.some(x => nazwa(x.plik) === f)) continue; const w = WSZYSTKIE.filter(x => f.startsWith(baza(x.plik) + '-')).sort((a, b) => b.plik.length - a.plik.length)[0]; if (w) DODATKI.set(f, { plik: `${d}/${f}`, gra: w }); }
+// każde zasady mówią w nagłówku, jaką talią się gra (linia „Talia: 52k, bez jokerów.”): bez tego budowa staje
+for (const d of ['wybrane', 'spec-coop-klimat']) for (const f of readdirSync(new URL(d + '/', GRY_DIR))) if (f.endsWith('.txt') && f !== 'coop-klimat-karty.txt' && !/^Talia: \S/m.test(naglowek(`${d}/${f}`))) throw new Error(`gry/${d}/${f}: brak linii „Talia: ...” w nagłówku zasad`);
 /** { linki: { 'plik.txt': href }, dodatki: [[plik, tekst]] } dla zasad gry id (kol: id kolekcji albo brak) */
 export function zasadyGry(id, kol = null) {
   const x = kol ? KOL.find(k => k.id === id && k.kol === kol) : GLOWNE.find(g => g.id === id), out = { linki: {}, dodatki: [] }; if (!x || !x.plik) return out;

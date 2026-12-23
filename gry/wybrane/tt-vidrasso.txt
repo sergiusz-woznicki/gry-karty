@@ -1,5 +1,6 @@
 VIDRASSO
-2 os, 36 kart (A-9), ok. 10 min rozdanie, partia 4 rozdania. Lewowa z kartami na stole. Autor: Sean Ross (2021), w stronę Schnapsena.
+2 os, ok. 10 min rozdanie, partia 4 rozdania. Lewowa z kartami na stole. Autor: Sean Ross (2021), w stronę Schnapsena.
+Talia: 36k (A-9, czyli 52k bez 10, W, D, K), bez jokerów.
 [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
 
 W skrócie: karta jest warta tyle, ile na niej napisane, ale bije odwrotnie: as najmocniejszy, dziewiątka najsłabsza. Atutem jest cały kolor i jeszcze jedna wartość. Część kart leży odkryta na stole, a pod nimi zakryte.

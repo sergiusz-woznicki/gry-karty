@@ -1,5 +1,6 @@
 DELFY (Delphi)
-1-7 os, 52k, ok. 5-10 min na rozdanie. Wyrocznia ma tajną regułę, reszta odgaduje ją z kolejnych kart. Martin D. Kruskal, 1962, w stronę Eleusis.
+1-7 os, ok. 5-10 min na rozdanie. Wyrocznia ma tajną regułę, reszta odgaduje ją z kolejnych kart. Martin D. Kruskal, 1962, w stronę Eleusis.
+Talia: 52k, bez jokerów.
 Wg L. Pijanowskiego, Przewodnik gier, s. 374, i denexa.com.
 
 W skrócie: z talii wychodzi karta po karcie. Przed każdą odpowiedzią mówisz, czy pasuje do tajnej reguły. Trafienie to żeton, pomyłka go zabiera.

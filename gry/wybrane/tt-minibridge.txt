@@ -1,5 +1,6 @@
 MiniBridge (Minibrydż)
-4 os w parach (baza), też 1-3 os. Talia 52, 10 min na rozdanie. Brydż bez licytacji: most do brydża.
+4 os w parach (baza), też 1-3 os, 10 min na rozdanie. Brydż bez licytacji: most do brydża.
+Talia: 52k, bez jokerów. Krótko: 32k (7-A, czyli 52k bez 2-6).
 Wg https://en.wikipedia.org/wiki/Minibridge. Solo: mój pomysł, sprawdzony symulatorem.
 
 W skrócie: brydż bez licytacji. Punkty honorowe wyznaczają rozgrywającego; ten patrzy na dziadka i sam wybiera kontrakt. Most do brydża.

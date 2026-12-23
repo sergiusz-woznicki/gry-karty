@@ -1,5 +1,6 @@
 INDUSTRY
-2 os, talia 52, ok. 15 min. Budowanie miasta, które się rozpędza. Autor: Scott Huntington (Femtitvå 1.2, 2013), w stronę Race for the Galaxy. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+2 os, ok. 15 min. Budowanie miasta, które się rozpędza. Autor: Scott Huntington (Femtitvå 1.2, 2013), w stronę Race for the Galaxy. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+Talia: 52k, bez jokerów.
 
 W skrócie: każda karta to budynek albo pieniądze na inny budynek. Kolor mówi, co budynek ci daje: więcej kart, więcej budów, niższe ceny albo punkty. Liczy się miasto, gdy skończy się stos.
 

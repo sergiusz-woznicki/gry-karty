@@ -1,5 +1,6 @@
 PARY DO TAŃCA
 Muminki, talia fioletowa. Koop 2 os, ok. 10 min, trzy poziomy. Pasjans otwarty we dwoje: zdejmujecie pary tej samej rangi, każde ze swojej strony, na zmianę. Na podst. Mahjong pasjansu (solo-mahjong-pasjans.txt). Sprawdzone solverem i symulatorem.
+Talia: fioletowa Muminki, 52k i 2 jokery.
 
 W skrócie: na koniec lata w Dolinie jest bal i każdy szuka pary do tańca. Goście stoją w trzynastu kolejkach. Do tańca może wyjść tylko ten, kto stoi z brzegu kolejki i ma luz obok. Łączycie ich w pary tej samej rangi, na zmianę, każde ze swojej strony sali.
 

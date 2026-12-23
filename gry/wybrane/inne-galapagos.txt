@@ -1,5 +1,6 @@
 GALAPAGOS
-2 os, talia 52, ok. 25 min rozdanie. Trzy gry w jednej: licytacja o karty, lewy i zrzucanie kart. Autor: David Parlett (1995).
+2 os, ok. 25 min rozdanie. Trzy gry w jednej: licytacja o karty, lewy i zrzucanie kart. Autor: David Parlett (1995).
+Talia: 52k, bez jokerów.
 Wg https://www.parlettgames.uk/oricards/glapgos.html. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
 
 W skrócie: licytujesz kartami z ręki o nowe karty. Za układy w ulepszonej ręce są punkty, potem grasz nią 13 lew, każdy z własnym atutem. Karty, którymi licytowałeś, wracają na koniec: kto pierwszy je zrzuci, ten zarabia.

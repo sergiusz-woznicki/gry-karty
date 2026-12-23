@@ -1,5 +1,6 @@
 Ninety-Nine (David Parlett, 1967)
-3 os (baza), też 1-2 i 4. Talia 36 (6-A), 30-40 min. Lewowa: dokładna zapowiedź, którą składasz z własnych kart.
+3 os (baza), też 1-2 i 4, 30-40 min. Lewowa: dokładna zapowiedź, którą składasz z własnych kart.
+Talia: 36k (6-A, czyli 52k bez 2-5), bez jokerów. Na 2 i 4 osoby inaczej, w opisie trybów.
 Wg https://www.parlettgames.uk/oricards/ninety9.html. Solo i koop: mój pomysł, sprawdzony symulatorem.
 Wersja tematyczna (All In): Przepowiednie, coop-klimat-allin-przepowiednie.txt
 

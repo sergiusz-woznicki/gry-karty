@@ -1,5 +1,6 @@
 BASE OF SPADES
-Solo, 30 kart ze zwykłej talii, 15-20 min. Przestawianka z planowaniem. Autor: Gregg Jewell (2024; greggjewell.itch.io/base-of-spades), 2. miejsce solo w konkursie BGG na zwykłą talię.
+Solo, 15-20 min. Przestawianka z planowaniem. Autor: Gregg Jewell (2024; greggjewell.itch.io/base-of-spades), 2. miejsce solo w konkursie BGG na zwykłą talię.
+Talia: 30k z 52k: ♠ 2-7 oraz ♥ ♣ ♦ A 2 3 4 5 6 W K. Bez jokerów.
 [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
 
 W skrócie: masz rząd dziewięciu królestw, a pod nim dziewięciu bohaterów. Rozkazy mówią, o ile pól wolno przesunąć bohatera danego koloru. Gdy wszędzie zgodzą się kolory, atakujesz, a liczba par dających razem 7 mówi, która obrona pada. Zburz trzy, zanim skończą się rozkazy.

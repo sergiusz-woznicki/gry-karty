@@ -1,5 +1,6 @@
 Skat oficerski (Offiziersskat)
-2 os, talia 32 (7-A), 15 min. Lewowa na odkrytych kolumnach. Niżej też wersja bez oczek, na lewy.
+2 os, 15 min. Lewowa na odkrytych kolumnach. Niżej też wersja bez oczek, na lewy.
+Talia: 32k (7-A, czyli 52k bez 2-6), bez jokerów.
 Wg https://en.wikipedia.org/wiki/Officers%27_Skat
 
 W skrócie: skat we dwoje bez ręki: każdy gra z ośmiu stosików "odkryta na zakrytej" przed sobą, zagrana karta odsłania następną. Wygrywa 61 oczek.

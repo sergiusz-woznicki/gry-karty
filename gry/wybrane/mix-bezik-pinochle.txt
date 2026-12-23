@@ -1,5 +1,6 @@
 Bezik i Pinochle na dwoje
-2 os, dwie talie (bezik 64 karty, pinochle 48), 30 min. Lewy z dobieraniem, po każdej wziętej lewie wolno meldować układ.
+2 os, 30 min. Lewy z dobieraniem, po każdej wziętej lewie wolno meldować układ.
+Talia: bezik 2x32k (7-A, czyli 52k bez 2-6), pinochle 2x24k (9-A, czyli 52k bez 2-8). Bez jokerów, tasowane razem: najlepiej jednakowe koszulki, różne też ujdą.
 Bezik wg https://en.wikipedia.org/wiki/Bezique, Pinochle wg https://www.pagat.com/marriage/pin2hand.html
 
 W skrócie: lewy z dobieraniem; po każdej wziętej lewie wolno pokazać jeden meldunek (para, czwórka, bezik). Na koniec ścisła faza bez dobierania.

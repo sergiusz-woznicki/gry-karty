@@ -1,5 +1,6 @@
 LAMPART (Leopard)
-2 os, dwie talie 52, ok. 10 min na rozdanie, partia 4 rozdania. Każdy buduje swój kwadrat 3×3 i psuje cudzy. Robert Abbott, 1963.
+2 os, ok. 10 min na rozdanie, partia 4 rozdania. Każdy buduje swój kwadrat 3×3 i psuje cudzy. Robert Abbott, 1963.
+Talia: 2x52k, bez jokerów, tasowane razem: najlepiej jednakowe koszulki, różne też ujdą.
 Wg strony autora: logicmazes.com/games/leopard.html (kopia w web.archive.org) i L. Pijanowskiego, Przewodnik gier, s. 348.
 
 W skrócie: przed każdym kwadrat 3×3. Trzy karty w linii w jednym kolorze dają 3 punkty, w jednej barwie (czarne albo czerwone) 1 punkt. Dobierasz kartę i jedną kładziesz: u siebie, żeby zbudować linię, albo u przeciwnika, żeby mu ją popsuć.

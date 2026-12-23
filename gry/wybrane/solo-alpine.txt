@@ -1,5 +1,6 @@
 ALPINE SOLITAIRE
-Solo, talia 52, 15-20 min. Wspinaczka z ręki pełnej kart. Autor: Austin Palmer (v2.1). 3. miejsce solo w konkursie BGG na zwykłą talię 2022; zasady wg rulespal.com/alpine-solitaire/rulebook. [P] = dopowiedziane przeze mnie.
+Solo, 15-20 min. Wspinaczka z ręki pełnej kart. Autor: Austin Palmer (v2.1). 3. miejsce solo w konkursie BGG na zwykłą talię 2022; zasady wg rulespal.com/alpine-solitaire/rulebook. [P] = dopowiedziane przeze mnie.
+Talia: 52k, bez jokerów.
 
 W skrócie: zagrywasz z ręki coraz wyższe trasy, a po każdej dobierasz karty, zależnie od koloru, którym ją skończyłeś. Gdy uda ci się opróżnić rękę, masz obóz, a ostatnia trasa zostaje kamieniem milowym. Trzy coraz wyższe kamienie to szczyt.
 

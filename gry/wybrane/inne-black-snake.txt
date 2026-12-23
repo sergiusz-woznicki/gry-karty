@@ -1,5 +1,6 @@
 BLACK SNAKE
-2-4 os, talia 52, ok. 15 min. Układanie torów. Autor: Scott Huntington (Femtitvå 1.2), w stronę Wsiąść do pociągu.
+2-4 os, ok. 15 min. Układanie torów. Autor: Scott Huntington (Femtitvå 1.2), w stronę Wsiąść do pociągu.
+Talia: 52k, bez jokerów.
 [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
 
 W skrócie: w turze dobierasz dwie karty albo kładziesz ciąg na jeden ze wspólnych torów. Dłuższy ciąg daje dużo więcej, ale zanim go zbierzesz, ktoś może zmienić tor.

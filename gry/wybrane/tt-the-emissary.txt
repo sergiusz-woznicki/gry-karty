@@ -1,5 +1,6 @@
 The Emissary
-Koop 1-2 os, talia 54 (z jokerami), ok. 40 min. Lewowa z klimatem, osiem wizyt. Na podst. The Emissary i For Northwood! (Wil Su, 2021): osiem królestw, dokładna liczba debat, doradcy. Tu inaczej: kolejka widoczna naprzód, doradcy przychodzą po dwóch, dwie ręce. Sprawdzone symulatorem.
+Koop 1-2 os, ok. 40 min. Lewowa z klimatem, osiem wizyt. Na podst. The Emissary i For Northwood! (Wil Su, 2021): osiem królestw, dokładna liczba debat, doradcy. Tu inaczej: kolejka widoczna naprzód, doradcy przychodzą po dwóch, dwie ręce. Sprawdzone symulatorem.
+Talia: 52k i 2 jokery.
 Wersja tematyczna (Muminki): Zielnik Paszczaka, coop-klimat-muminki-zielnik.txt
 
 W skrócie: jesteście posłami. Odwiedzacie osiem królestw i w każdym musicie wygrać dokładnie tyle debat, ile pokazuje karta królestwa. Debata to lewa przeciw władcy, doradcy to moce.
