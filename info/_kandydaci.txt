@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 33, czeka 6, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
+ Dziś: zrobione 34, czeka 5, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -150,12 +150,11 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + karta mocna jest mało warta, a cenna słaba; myślenie dużo daje, zaczynanie wyrównane. - 17 lew w rozdaniu, oczka liczy Stolik.
 [ZROBIONE] Dilemma: 2 os, lewy z czterech kart (David Parlett). Plik tt-dilemma.
    + przebić i oddać ostatnią kartę czy odpuścić i ją zagrać; myślenie dużo daje, zaczynanie wyrównane. - w każdej lewie porównanie dwóch sum (na Stoliku są przy kartach).
+[ZROBIONE] Saint Poker: 2-5 os (R. Rix, 2018). Plik inne-saint-poker.
+   + ręka przez całą grę, rundy coraz droższe, przegrany wybiera pierwszy, więc prowadzenie nie przesądza. - dwa wybory naraz w rundzie; w większym gronie bez fulla rzadko się wygrywa.
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
 (Niżej gry zaakceptowane przez usera 2026-12-23. Teksty zasad w _ref/zasady/.)
-[CZEKA] Saint Poker (R. Rix, 2018, jest na Board Game Arena): 2-5 os, 52k, 8 rund. Zasady w całości: _ref/zasady/saint-poker.txt. Claude: może.
-   Każdy ma 10 kart. Na wspólny stół trafiają karty znane rundę wcześniej i po jednej od każdego gracza, potem każdy naraz pokazuje dwie z ręki; najlepszy poker bierze tyle punktów, który to numer rundy. Potem po dwie karty wracają na rękę, przegrany wybiera pierwszy.
-   + zarządzanie ręką przez całą grę, rundy coraz droższe. - wybór naraz i zgadywanie; blisko Puzzle Pokera i Pokera równoległego, które mamy.
 [CZEKA] Stary samotnik: pasjans, 52k, Pijanowski (_ref/pasj 1, s. 60). Claude: może, najlepszy z tej czwórki.
    10 rzędów po 5 kart i dwie osobno, wszystko odkryte. Skrajną kartę kładziesz na sąsiednią w tym samym kolorze, w górę albo w dół, także przez asa. Pusty rząd przyjmuje dowolną kartę. Cel: zebrać całe kolory, od dowolnej karty.
    + swobodniejszy niż Bisley, bez baz. - otwarty, więc plan i liczenie. Radzę poczekać, aż user zagra w FreeCell, Bisley, Beleaguered Castle i Black Hole.

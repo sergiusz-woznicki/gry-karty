@@ -171,6 +171,7 @@ L. POKEROWE (układy pokerowe)
  * Poker [inne-poker]: 2-10 os, 52k, długa, K. POK BLF. Okazje: NKD. Miary: 3·3·5 +4. Autor/źródło: gra tradycyjna. Klasyka: Texas Hold'em, Omaha, dobierany, stud.
  * Concerto [inne-concerto]: 4 os, 52k, średnia, K. POK. Okazje: NK. Miary: 3·2·4 +3. Autor/źródło: David Parlett (1977). Pary budują układ pokerowy kartę po karcie, bez rozmów.
  * Poker równoległy [inne-poker-rownolegly]: 2 os, 2×32k, szybka, K. POK CIE. Okazje: ND. Miary: 1·2·3 +3. Autor/źródło: Hubert Phillips (1953), Lech Pijanowski.
+ * Saint Poker [inne-saint-poker]: 2-5 os, 52k, średnia, K. POK CIE RYN. Okazje: NKD. Miary: 2·2·3 +2. Autor/źródło: R. Rix (2018). Osiem rund pokera z jednej ręki, coraz droższych; zagrane karty wracają, pierwszy bierze najsłabszy układ.
  * Trzy rzędy [inne-trzy-rzedy]: 2-4 os, 52k, szybka, K. POK ODK RYN. Okazje: NKD. Miary: 2·2·3 +2. Autor/źródło: pomysł własny. Nowa (Open-Face Chinese Poker z rynkiem). Rynek 6 domyślnie, 4 w opcji (od 2026-12-21).
  * Front [inne-front]: 1-2 os, 52k, średnia, K S C. POK BIT. Okazje: 8NDS. Miary: 2·2·4 +4. Autor/źródło: pomysł własny. Wariant: pięć kart na flagę (jak w pokerze), 5 flag.
 

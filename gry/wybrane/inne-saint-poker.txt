@@ -1,0 +1,53 @@
+SAINT POKER
+2-5 os, talia 52, ok. 20 min. Osiem pokerów z jednej ręki. Autor: R. Rix (2018).
+
+W skrócie: na stole leży pięć wspólnych kart, każdy dokłada do nich dwie z ręki i najlepszy układ bierze punkty. Z każdą rundą jest ich więcej. Potem karty wracają na ręce, a pierwszy wybiera ten, kto miał najgorszy układ.
+
+
+Przygotowanie
+
+ * Po 10 kart.
+ * Odkryjcie karty na pierwszą rundę: we dwoje 3, we troje 2, we czworo 1, w piątkę żadnej. Tyle samo obok, na NASTĘPNĄ RUNDĘ.
+ * Wylosujcie pierwszego gracza. Liczy się tylko przy remisach.
+
+
+Runda, razem osiem
+
+ 1. Każdy wybiera z ręki jedną kartę na stół. Odkryjcie naraz. Na stole jest teraz pięć kart, wspólnych dla wszystkich.
+ 2. Każdy wybiera z ręki dwie karty. Odkryjcie naraz.
+ 3. Układ to najlepsze pięć kart z siedmiu: pięciu ze stołu i twoich dwóch. Najlepszy bierze tyle punktów, która to runda: 1 w pierwszej, 8 w ostatniej. Równe układy dzielą się po równo, w górę.
+ 4. Każdy bierze na rękę jedną z leżących kart: ze stołu, swoją albo cudzą. Pierwszy najsłabszy układ, ostatni najlepszy. Potem drugi raz w tej samej kolejności.
+ 5. Pozostałe pięć kart wypada z gry. Karty z następnej rundy przechodzą na stół, obok odkryjcie nowe (w ósmej rundzie już nie).
+
+ * Przy równych układach pierwszy bierze ten, kto ma mniej punktów. Gdy i to równe: pierwszy gracz, potem następni zgodnie z ruchem zegara. [P]
+ * Ręka maleje co rundę o jedną kartę. W ósmej masz trzy i grasz wszystkie, a po niej już nikt nie bierze.
+
+
+Układy, od najsilniejszego
+
+ * Poker (strit w jednym kolorze), kareta, full, kolor, strit, trójka, dwie pary, para, wysoka karta.
+ * As jest najwyższy, w stricie także przed dwójką.
+ * Ten sam układ: wygrywają wyższe karty układu, potem wyższa z pozostałych.
+
+
+Koniec
+
+ * Po ósmej rundzie wygrywa najwięcej punktów.
+
+
+Podpowiedzi
+
+ * Pierwsze cztery rundy to razem 10 punktów, ostatnie cztery 26. Na początku zbieraj karty, dobre pary trzymaj na koniec.
+ * Przegrana też coś daje: bierzesz pierwszy. Gdy rundy nie wygrasz, pokaż słabe karty i weź najlepszą ze stołu.
+ * Następną rundę widać z góry. Bierz karty, które do niej pasują.
+ * Na stół dołóż taką kartę, która pomaga tobie, a innym nie. Układ liczysz z niej tak samo jak z ręki.
+ * Karty wzięte ze stołu wszyscy widzieli. Pamiętaj, kto co ma.
+ * Im więcej graczy, tym mocniejszy układ potrzebny. We dwoje trójka wygrywa częściej niż co drugi raz, w piątkę prawie nigdy.
+
+Skąd te liczby (bot Stolika, równi gracze po 200 prób, chyba że podano inaczej)
+
+ * Z prostym graczem wygrywa we dwoje 70% gier (355 gier, błąd ±3), we troje 52% (równo byłoby 33%), we czworo 44% (równo 25%), w piątkę 51% (równo 20%).
+ * Jak często wygrywa układ, we dwoje: trójka 54%, strit 79%, full 82%. W piątkę: trójka 1%, strit 27%, full 31%, kareta 87%.
+ * Kto prowadzi po piątej rundzie, wygrywa grę w 55% (we dwoje) i 44% (w piątkę), po siódmej w około 70%.
+ * Pierwszy gracz nic nie zyskuje (we dwoje 46-47%, w piątkę 19%). Remisem kończy się 5-9% gier.
+ * We dwoje co druga brana karta jest ze stołu, co czwarta to własna, reszta od rywala.
