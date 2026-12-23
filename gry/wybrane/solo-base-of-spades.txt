@@ -1,0 +1,59 @@
+BASE OF SPADES
+Solo, 30 kart ze zwykłej talii, 15-20 min. Przestawianka z planowaniem. Autor: Gregg Jewell (2024; greggjewell.itch.io/base-of-spades), 2. miejsce solo w konkursie BGG na zwykłą talię.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: masz rząd dziewięciu królestw, a pod nim dziewięciu bohaterów. Rozkazy mówią, o ile pól wolno przesunąć bohatera danego koloru. Gdy wszędzie zgodzą się kolory, atakujesz, a liczba par dających razem 7 mówi, która obrona pada. Zburz trzy, zanim skończą się rozkazy.
+
+
+Przygotowanie
+
+ * OBRONY: piki 2-7, potasowane, odkryte w piramidzie 1-2-3.
+ * KRÓLESTWA: 2, 4, 6 kier, trefl i karo, potasowane, w rzędzie.
+ * BOHATEROWIE: A, 3, 5 kier, trefl i karo, potasowani, w rzędzie pod królestwami. As to 1.
+ * ROZKAZY: K i W kier, trefl i karo. Potasuj, jeden odkryj.
+
+
+Tura
+
+ 1. Wybierz kolor z rozkazu i przesuń jednego bohatera tego koloru, w lewo albo w prawo, dokładnie o tyle pól. Za brzeg nie wolno. Bohaterowie, których minął, przesuwają się o jedno miejsce w drugą stronę.
+ 2. Gdy pod każdym królestwem stoi bohater w jego kolorze, następuje atak.
+ 3. Odkryj następny rozkaz. Talia pusta: potasuj odrzucone, wierzchni odłóż bez patrzenia z gry, odkryj następny. Rozkazów jest więc razem 6+5+4+3+2+1 = 21.
+
+  Rozkaz   ♥  ♣  ♦   po 1. obronie   po 2. dochodzi
+  K♥       3  1  2   piątki -1       trójki +1
+  K♣       2  3  1   trójki -1       asy +1
+  K♦       1  2  3   asy +1          trójki -1
+  W♥       3  2  1   asy -1          piątki +1
+  W♣       1  3  2   piątki +1       asy -1
+  W♦       2  1  3   trójki +1       piątki -1
+
+ * Zmiany z dwóch ostatnich kolumn działają, gdy zburzysz pierwszą i drugą obronę. Korzystać nie musisz. Ruch o 0 jest dozwolony: tak przeczekasz rozkaz.
+
+
+Atak
+
+ * Policz pary (królestwo i bohater pod nim), które dają razem 7: 6 i as, 4 i trójka, 2 i piątka. Pada obrona o tej wartości.
+ * Gdy takiej obrony nie ma albo już leży, atak przepada.
+ * Potem potasuj bohaterów i wyłóż na nowo. Królestwa zostają. Gdyby po tasowaniu kolory zgodziły się same, ataku nie ma, dopóki się nie ruszysz. [P]
+
+
+Koniec
+
+ * Trzy zburzone obrony: wygrana. Rozkazy się skończyły: przegrana.
+ * Trudniej: trzy obrony muszą mieć razem co najmniej 12. Gdy trzy pierwsze nie wystarczą, wolno burzyć dalej. [P]
+
+
+Podpowiedzi
+
+ * Królestwa nie zmieniają się przez całą grę. Na początku policz, ile siódemek daje każdy kolor przy każdym ustawieniu.
+ * W jednym kolorze siódemek jest 0, 1 albo 3, nigdy 2. Siła 5 to 3+1+1, a 7 to 3+3+1.
+ * Najpierw wybierz obronę, do której jest najbliżej, dopiero potem ruszaj. Kolory bez liczenia siódemek to najczęstszy błąd.
+ * Bohater, który idzie o 3 pola, przesuwa też trzech innych. Najlepszy ruch poprawia kilku naraz.
+ * Trzy obrony w 21 rozkazach to po 7 na atak.
+
+
+Skąd te liczby (symulator Stolika)
+
+ * Gracz, który układa tylko kolory z ruchu na ruch, wygrywa 1% partii (90 tys. partii). Taki, który idzie do najbliższego ustawienia burzącego obronę, 96% (1813), a gdy sprawdza jeszcze następny rozkaz, 99% (385). Prawie każdą partię da się więc wygrać.
+ * Cel „co najmniej 12”: 0%, 89% (1377) i 97% (271).
+ * Dobra partia to ok. 14 rozkazów, w każdym jest ok. 18 ruchów do wyboru.

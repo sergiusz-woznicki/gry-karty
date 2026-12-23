@@ -1,0 +1,46 @@
+// Court (Scott Huntington, Femtitvå): draft kart naraz, trzy rundy; pary figur, asy, sumy w kolorach, joker daje później dwie karty naraz. Zasady: gry/wybrane/inne-court.txt. (Plik dwor.js, bo court.js to Court & Crown.)
+// s.lezy[p]: wyłożone karty po kolei, s.rece[p]: ręka teraz trzymana, s.nrR[p]: numer tej ręki (ręce krążą), s.widz[p]: numery rąk, które p już miał, s.jawne[numer]: jokery wrzucone do ręki na oczach wszystkich, s.wyb[p]: wybór w tej kolejce
+import { S, R, K, karta, karty, ranga, usun, talia, ZNAK } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
+const ILE = { 2: 9, 3: 8, 4: 7 }, JOK = [K(4, 1), K(4, 2)], TALIA = [...talia(2, 14), ...JOK], RUND = 3, jok = k => S(k) === 4, fig = k => !jok(k) && R(k) > 10 && R(k) < 14, as = k => !jok(k) && R(k) === 14, licz = k => !jok(k) && R(k) < 11, N = { 2: ['Ty', 'Bot'], 3: ['Ty', 'Lewy', 'Prawy'], 4: ['Ty', 'Lewy', 'Górny', 'Prawy'] }, nazwa = k => jok(k) ? '★' : ranga(R(k)) + ZNAK[S(k)];
+const para = (a, b) => R(a) === R(b) ? 0 : R(a) + R(b) - 20; // K+D 5, K+W 4, D+W 3
+/** Figury w parach po kolei: { pary: [[a, b]], sama: k | null, pkt }. */
+export function figury(t) { const f = t.filter(fig), o = { pary: [], sama: f.length % 2 ? f[f.length - 1] : null, pkt: 0 }; for (let i = 0; i + 1 < f.length; i += 2) { o.pary.push([f[i], f[i + 1]]); o.pkt += para(f[i], f[i + 1]); } return o; }
+export const asy = t => [0, 5, 3, 1, 0][t.filter(as).length], sumy = t => { const x = [0, 0, 0, 0]; for (const k of t) if (licz(k)) x[S(k)] += R(k); return x; };
+/** Punkty wszystkich: [{ fig, asy, kol: [4], razem }]. Kolor: 5 za najwyższą sumę, przy remisie po równo w dół. */
+export function punkty(lezy) { const sm = lezy.map(sumy), o = lezy.map(t => ({ fig: figury(t).pkt, asy: asy(t), kol: [0, 0, 0, 0], razem: 0 })); for (let c = 0; c < 4; c++) { const naj = Math.max(...sm.map(x => x[c])); if (!naj) continue; const kto = sm.flatMap((x, p) => x[c] === naj ? [p] : []); for (const p of kto) o[p].kol[c] = Math.floor(5 / kto.length); } for (const x of o) x.razem = x.fig + x.asy + x.kol.reduce((a, b) => a + b, 0); return o; }
+// dwie karty z jokera: najpierw ta figura, która da więcej z leżącą samotnie
+const kolej = k => k.slice().sort((a, b) => (fig(b) - fig(a)) || R(b) - R(a) || a - b), ma = (s, p) => s.lezy[p].find(jok), karty_ = r => typeof r === 'number' ? [r] : r.k;
+function odkryj(s) {
+  const n = s.n, W = s.wyb.map(karty_); s.ost = []; W.forEach((w, p) => { let j = null; if (w.length > 1) { j = ma(s, p); usun(s.lezy[p], j); } for (const k of kolej(w)) { usun(s.rece[p], k); const a = s.jawne[s.nrR[p]], i = a.indexOf(k); if (i >= 0) a.splice(i, 1); s.lezy[p].push(k); } if (j !== null) { s.rece[p].push(j); s.jawne[s.nrR[p]].push(j); } s.ost.push({ p, k: kolej(w), j }); });
+  s.rece = s.rece.map((_, p) => s.rece[(p + n - 1) % n]); s.nrR = s.nrR.map((_, p) => s.nrR[(p + n - 1) % n]); s.nrR.forEach((x, p) => { if (!s.widz[p].includes(x)) s.widz[p].push(x); }); s.wyb = Array(n).fill(null); s.tura = 0; s.pauza++; if (!s.rece[0].length) s.koniec = true;
+}
+const wart = (s, p, k, zost) => { const t = s.lezy[p]; if (jok(k)) return zost > 4 ? 3.2 : zost > 2 ? 2 : .2; if (as(k)) return [5, -2, -2, -1][Math.min(3, t.filter(as).length)]; if (fig(k)) { const x = figury(t).sama; return x === null ? (zost > 2 ? 1.6 + (R(k) - 11) * .2 : .1) : para(x, k); }
+  const c = S(k), ja = sumy(t)[c]; let naj = 0; for (let q = 0; q < s.n; q++) if (q !== p) naj = Math.max(naj, sumy(s.lezy[q])[c]); const po = ja + R(k), d = po - naj; return (d > 0 ? (ja > naj ? .8 : 2.6) : d > -8 ? 1 : .3) + R(k) * .1; };
+const G = {
+  id: 'dwor', nazwa: 'Court', krotko: 'Szybki draft: wybierasz kartę, resztę ręki oddajesz dalej. Pary figur, jak najmniej asów, najwyższa suma w kolorze (w stronę 7 Cudów i Sushi Go)', plik: 'wybrane/inne-court.txt',
+  wersja: 'z botami, 2-4 osoby. Punkty liczy aplikacja.', jednostka: 'punkty',
+  opcje: [{ id: 'osob', nazwa: 'Graczy', lista: [['2', '2 osoby'], ['3', '3 osoby'], ['4', '4 osoby']] }],
+  mecz: o => ({ n: +o.osob }), nazwy: m => N[m.n],
+  rozdaj(m, l) { const n = m.n, t = tasuj(TALIA.slice(), l); return { n, rece: Array.from({ length: n }, () => t.splice(0, ILE[n])), nrR: Array.from({ length: n }, (_, i) => i), widz: Array.from({ length: n }, (_, i) => [i]), jawne: Array.from({ length: n }, () => []), bok: t, lezy: Array.from({ length: n }, () => []), wyb: Array(n).fill(null), ost: null, tura: 0, pauza: 0, koniec: false }; },
+  talia: () => TALIA.slice(), karty: s => [...s.rece.flat(), ...s.lezy.flat(), ...s.bok],
+  ruchy(s) { if (s.koniec) return []; const p = s.tura, h = s.rece[p], L = h.slice(); if (ma(s, p) !== undefined && h.length > 1) for (let i = 0; i < h.length; i++) for (let j = i + 1; j < h.length; j++) L.push({ k: [h[i], h[j]].sort((a, b) => a - b) }); return L; },
+  graj(s, r) { s.wyb[s.tura] = r; if (s.tura < s.n - 1) { s.tura++; return; } odkryj(s); },
+  wynik(s) { const P = punkty(s.lezy), w = P.map(x => x.razem), naj = Math.max(...w); return { punkty: w, opis: `<strong>${w.filter(x => x === naj).length > 1 && w[0] === naj ? 'Po równo' : w[0] === naj ? 'Runda dla ciebie' : `Rundę bierze ${N[s.n][w.indexOf(naj)]}`}: ${w.join(' : ')}</strong><br>${P.map((x, p) => `${N[s.n][p]}: figury ${x.fig}, asy ${x.asy}, kolory ${x.kol.reduce((a, b) => a + b, 0)}`).join('<br>')}` }; },
+  koniecMeczu(m) { if (m.nr < RUND) return null; const p = m.punkty, naj = Math.max(...p), ja = p[0] === naj, remis = ja && p.filter(x => x === naj).length > 1; return { wygrana: remis ? null : ja, tekst: `${remis ? 'Remis' : ja ? 'Wygrana' : 'Przegrana'} ${p.join(' : ')}` }; },
+  // znane: ręce, które już miałem (odtąd ubywało z nich na oczach wszystkich), i jokery wrzucone jawnie; reszta z kart odłożonych. Cudzy wybór w tej kolejce jest zakryty
+  losuj(s, ja, l) { const d = kopia(s), W = s.widz[ja], obce = [...Array(s.n).keys()].filter(p => p !== ja && !W.includes(s.nrR[p])), pula = tasuj([...s.bok, ...obce.flatMap(p => s.rece[p].filter(k => !s.jawne[s.nrR[p]].includes(k)))], l); for (const p of obce) { const j = s.jawne[s.nrR[p]]; d.rece[p] = [...j, ...pula.splice(0, s.rece[p].length - j.length)]; } d.bok = pula; for (let p = 0; p < s.n; p++) if (p !== ja && s.wyb[p] !== null) d.wyb[p] = G.szybki({ ...d, tura: p }, G.ruchy({ ...d, tura: p }), l); return d; },
+  naraz: () => true, ocena(s) { const w = punkty(s.lezy).map(x => x.razem), n = s.n, sm = w.reduce((a, b) => a + b, 0); return w.map(x => x - (sm - x) / (n - 1)); },
+  szybki(s, L, l) { const p = s.tura, zost = s.rece[p].length, o = new Map(s.rece[p].map(k => [k, wart(s, p, k, zost) + l() * .8])); let b = L[0], bv = -99; for (const r of L) { const v = typeof r === 'number' ? o.get(r) : o.get(r.k[0]) + o.get(r.k[1]) - (r.k.every(as) ? 6 : 0) - (zost > 4 ? 1.2 : .2); if (v > bv) { bv = v; b = r; } } return b; },
+  kandydaci(s, L) { if (L.length < 14) return L; const p = s.tura, z = s.rece[p].length, o = new Map(s.rece[p].map(k => [k, wart(s, p, k, z)])); return [...L.filter(r => typeof r === 'number'), ...L.filter(r => typeof r !== 'number').map(r => [r, o.get(r.k[0]) + o.get(r.k[1])]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0])]; },
+  tokeny: (s, r) => karty_(r).map(k => 'k' + k), etap: () => 'gra', tytul: m => `Runda ${m.nr + 1} z ${RUND}`,
+  etykieta: (s, r) => typeof r === 'number' ? nazwa(r) : `Joker: ${kolej(r.k).map(nazwa).join(' i ')}`, potwierdz: (s, r) => typeof r === 'number' ? `Wykładam ${nazwa(r)}` : G.etykieta(s, r),
+  zdarzenia: (s, r, przed) => !s.ost || s.ost === przed ? [] : s.ost.map(x => `${N[s.n][x.p]}: ${karty(x.k)}${x.j === null ? '' : ' (joker wraca do ręki i idzie dalej)'}`),
+  wyjasnij: s => ['Wszyscy naraz wybierają kartę, odkrywają ją przed sobą i oddają resztę ręki w lewo.', 'Figury łączą się w pary po kolei: K+D 5, K+W 4, D+W 3, dwie takie same 0. Figura bez pary: 0.', 'Asy: jeden 5, dwa 3, trzy 1, cztery 0.', 'W każdym kolorze najwyższa suma kart 2-10 bierze 5. Przy remisie dzielicie po równo, w dół.', 'Joker sam nic nie daje. Gdy leży przed tobą, możesz raz wyłożyć dwie karty zamiast jednej. Joker wraca wtedy na rękę, którą oddajesz.', 'Zaznacz dwie karty, żeby użyć jokera.'],
+  widok(s, ja, U) {
+    const P = punkty(s.lezy), W = s.widz[ja], sm = s.lezy.map(sumy), g = {};
+    for (let p = 0; p < s.n; p++) { const t = s.lezy[p], f = figury(t), wiersze = [f.pary.length || f.sama !== null ? [...f.pary.map(x => karty(x)), ...(f.sama === null ? [] : [karta(f.sama) + '?'])].join(' · ') : '', karty(t.filter(as)), [3, 2, 0, 1].filter(c => sm[p][c]).map(c => `<span class="k${c}">${ZNAK[c]}</span> <b>${sm[p][c]}</b>`).join(' '), t.some(jok) ? karty(t.filter(jok)) : ''].filter(x => x);
+      const zna = p !== ja && !s.koniec && (W.includes(s.nrR[p]) ? s.rece[p] : s.jawne[s.nrR[p]]); g[p] = { info: `teraz <b>${P[p].razem}</b>${wiersze.length ? '<br>' + wiersze.join(' · ') : ''}${zna && zna.length ? `<br><small>trzyma ${karty(zna.slice().sort((a, b) => S(a) - S(b) || R(a) - R(b)))}</small>` : ''}` }; }
+    return { info: [`zostało ${s.rece[ja].length}`], gracze: g, srodek: '', reka: s.koniec ? '' : U.reka(s.rece[ja]), pytanie: !U.gram ? '' : ma(s, ja) !== undefined && s.rece[ja].length > 1 ? 'Wybierz kartę albo, za jokera, dwie.' : 'Wybierz kartę.' };
+  },
+};
+export default G;

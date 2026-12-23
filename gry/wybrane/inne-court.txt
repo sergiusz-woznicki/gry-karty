@@ -1,0 +1,48 @@
+COURT
+2-4 os, talia 52 i dwa jokery, ok. 10 min. Szybki draft, trzy rundy. Autor: Scott Huntington (Femtitvå 1.2), w stronę 7 Cudów i Sushi Go.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy. (Court & Crown to inna gra: inne-court-crown.txt.)
+
+W skrócie: wybierasz kartę z ręki, a resztę oddajesz sąsiadowi. Zbierasz pary figur, najlepiej jednego asa i najwyższe sumy w kolorach. Joker pozwala później wziąć dwie karty naraz.
+
+
+Rozdanie
+
+ * We dwoje po 9 kart, we troje po 8, we czworo po 7. Reszta na bok, zakryta.
+
+
+Tura
+
+ * Wszyscy naraz wybierają kartę z ręki i odkrywają ją przed sobą. Resztę ręki oddają w lewo.
+ * Tak do ostatniej karty. Potem liczycie punkty, tasujecie wszystko i gracie następną rundę.
+
+ * JOKER sam nic nie daje. Gdy leży przed tobą, możesz w jednej z następnych tur wyłożyć dwie karty zamiast jednej. Joker wraca wtedy na rękę, którą zaraz oddajesz.
+ * W jednej turze najwyżej jeden joker. [P]
+
+ * FIGURY łączą się po kolei: druga tworzy parę z pierwszą, czwarta z trzecią. Pary nie da się potem rozłączyć.
+
+
+Punkty
+
+  Para figur: K+D 5, K+W 4, D+W 3, dwie takie same 0. Figura bez pary 0.
+  Asy: jeden 5, dwa 3, trzy 1, cztery 0 [P].
+  Każdy kolor: najwyższa suma kart 2-10 bierze 5. Remis: dzielicie po równo, w dół.
+
+ Przykład: masz K♠ D♥, asa, piki 9 i 7, przeciwnik pika 10. To 5 + 5 + 5 = 15.
+
+ * Po trzech rundach wygrywa najwyższa suma. Przy równej: remis. [P]
+
+
+Podpowiedzi
+
+ * Pierwszy as to 5 punktów, drugi zabiera 2. Weź jednego, a następne zostawiaj innym.
+ * Najwięcej punktów jest w kolorach. Nie bij się o każdy: dwa pewne są lepsze niż cztery przegrane o włos.
+ * Jokera bierz wcześnie. Oddasz go potem przeciwnikowi, więc użyj go, gdy na ręce leżą dwie dobre karty naraz.
+ * Króla bierz wcześnie, a od połowy rundy figur bez pary już nie zaczynaj.
+ * We dwoje od drugiej tury znasz obie ręce. Patrz, co oddajesz.
+
+
+Skąd te liczby (bot Stolika)
+
+ * Myślenie bardzo dużo daje: we dwoje 200 prób na ruch wygrywa z prostym graczem prawie zawsze (511 partii), a 800 przeciw 200 w 67% (115 partii, błąd ±5). We czworo myślący wygrywa 75% partii zamiast równych 25% (515, ±2).
+ * We dwoje na gracza i rundę: kolory 10 punktów, figury i asy po 2,5. We czworo kolory 5.
+ * Joker pada w prawie każdej rundzie, używany jest w co drugiej (we dwoje).

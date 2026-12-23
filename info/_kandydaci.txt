@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 27, czeka 12, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
+ Dziś: zrobione 29, czeka 10, do decyzji 0, nieznane 70, odradzam 31, odrzucone 9.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -137,13 +137,12 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + krótkie zasady, pukać czy iść po wszystko, dwie miotły na całą partię. - blisko Haggis i Crisps!, sporo zależy od kart.
 [ZROBIONE] Concerto: 4 os w parach (Parlett). Plik inne-concerto.
    + czytanie partnera z samych kart, resztki trzymają w napięciu do końca, przeciwnicy nie przeszkadzają. - partner bot czyta twoje karty tylko ogólnie, nie zna tabeli autora; najwięcej da z żywym partnerem.
+[ZROBIONE] Court: 2-4 os (Femtitvå, Scott Huntington). Plik inne-court (nie Court & Crown).
+   + najszybszy draft w kolekcji, krótkie zasady, myślenie bardzo dużo daje. - prostszy od Sąsiadów i Łańcucha, trochę sumowania (liczy Stolik); we dwoje od drugiej tury znacie obie ręce.
+[ZROBIONE] Base of Spades: solo (Gregg Jewell, 2024, 2. solo w konkursie). Plik solo-base-of-spades.
+   + prawie każdą partię da się wygrać (99%), ale bez planu tylko 1%; krótkie zasady. - ciągnie w liczenie ruchów naprzód; tabela rozkazów (na Stoliku na ekranie).
 [ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
 
-[CZEKA] Court (to nie Court & Crown, które jest zrobione) (Femtitvå; z 7 Wonders i Sushi Go): 2-4 os, 52k i jokery, draft, 3 rundy. - prostsze od Sąsiadów i Łańcucha, sumowanie.
-   Notatki z zasad: pary figur (KD 5, KW 4, DW 3), jeden as 5, dwa 3, trzy 1, najwyższa suma w kolorze 5. Joker: później dwie karty naraz. Niesparowana figura najwyżej jedna. Zasady w całości: _ref/zasady/court.txt.
-[CZEKA] Base of Spades: solo, konkurs 2024, 2. solo. 24 karty i 6 rozkazów (K i J bez pików), 15-20 min. Zasady w całości: _ref/zasady/base-of-spades/ (greggjewell.itch.io/base-of-spades); wątek: thread/3372614.
-   Przesuwasz bohaterów w rzędzie dziewięciu, aż kolory zgodzą się z królestwami nad nimi. Wtedy atak: ile par daje razem 7, taką obronę (2-7) burzysz. Trzy obrony = wygrana.
-   + krótkie zasady, 3 kolory do wyboru na ruch, każda zburzona obrona daje swobodę ruchu. - rozkazów jest najwyżej 21 na całą grę, więc może ciągnąć w liczenie ruchów naprzód; tabela rozkazów (wystarczy karta pomocy).
 [CZEKA] Black Snake (Femtitvå; z Ticket to Ride): od 2 os, 52k, do 30 albo 40 punktów, zasady _ref/zasady/femtitva/strony/p10.png, p11.png
    W turze dobierasz dwie karty (trzy odkryte albo stos) albo kładziesz ciąg w górę lub w dół na wspólny tor: 1, 2, 3, 4+ kart to 1, 3, 5, 7 pkt. Figury zastępują liczby.
    + proste, czekać na dłuższy ciąg czy brać teraz; rywal może zmienić tor. - blisko remika, a remiki user ocenia nisko; dobieranie.
