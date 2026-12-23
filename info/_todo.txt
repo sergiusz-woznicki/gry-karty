@@ -9,7 +9,17 @@ Muminki i All In: odwrotnie. To gry tematyczne, nie ma tu abstraktów: nawet zwy
 - Ten sam znak = to samo w każdej grze (słownik na górze znaki.js). Tylko emoji sprzed 2019. Opis po dotknięciu i legenda w „?”.
  [x] ZROBIONE 2026-12-23: gry główne, nazwy kolorów na stole (U.mocKol w stol.js): Industry, Packs Kingdoms, Rozkaz, Regicide (odporność przekreślona), Zaciąg („Wyjdzie…”). Łańcuch miał wcześniej; Pogranicze nie ma nazw kolorów na stole. Latarnie i Melodia: przy Muminkach.
  [x] ZROBIONE 2026-12-23, ekran wszystkich 20 gier (wspolne/klimat.js: stałe znaki postaci, rzeczy, zagrożenia, liczniki; postać także na figurach w ręce).
- [ ] Zostaje: same teksty zasad Muminków i All In (gry/spec-coop-klimat), czy i jakie znaki tam dać.
+ [-] Znaki w tekstach zasad Muminków i All In: user powiedział NIE (2026-12-23).
+ [ ] Muminki, postacie do poprawki (user 2026-12-23; POST w wspolne/klimat.js, słownik na górze tego pliku):
+     Muminek 🦛: wygląda jak świnka, dać coś innego.
+     Panna Migotka 🎀: raczej lusterko albo bransoletka.
+     Mała Mi 😠: ok, złośnica, ale czy nie ma czerwonej?
+     Tatuś 🎩: ok, kapelusz pasuje.
+     Włóczykij 🎣: lepsze zielony kapelusz, fajka albo harmonijka.
+     Ryjek 🐽: to nie ryj świnki. Wygląda jak kangurek, długie uszka i ryjek. Znaleźć w necie, jak wygląda, i poszukać lepszej.
+     Hatifnatowie 👻: ok, biały duszek, ale czy nie ma chudszego: chudy i długi.
+     Bobek 🐹: bardziej czarny, rozczochrany, nastroszony, niemal jak gruby jeż (włosy jak igły).
+     Buka 🥶: ok, zostaje.
      Muminki, przykłady usera (wszystkie zrobione na ekranie):
      Randki: MOC, a ikonek nie widać (wpis w znaki.js jest: sprawdzić, czy znaki są na ekranie).
      Buka: „kier = płomyk (−1), dama pik = lampa”, sam tekst.
@@ -21,6 +31,9 @@ Muminki i All In: odwrotnie. To gry tematyczne, nie ma tu abstraktów: nawet zwy
      Przykład usera, Miasto Wyroczni (wyrocznia, bez wpisu w znaki.js): „Karta w siatce: ród i ranga; M moneta (po znalezieniu żeton), O oko (po znalezieniu odkryj trzy zakryte karty), S wydma (tylko sezon 4)”.
      Na prawdziwych kartach All In są symbole graficzne, nie litery (sprostowanie usera 2026-12-23). Litery to tylko nasz zapis w aplikacji i zasadach. Ikonki mają być jak najbliższe symbolom z kart, żeby pasowały do prawdziwej talii; liter w legendzie nie trzymać. Co jest na kartach (OPIS_SYMBOLI w talie.js): fioletowa karta (F), biała karta (B), biała karta ze strzałkami (W), ręka z liczbą (cyfra), moneta (M), spirala (S), oko (O).
  [x] ZROBIONE 2026-12-23 (wspolne/klimat.js, U.zk; opis po dotknięciu, legenda w „?”): All In, krok 2: warstwa klimatyczna osobna dla każdej gry, jak w Muminkach: gabinet, maszyna, przepowiednie, sen, wyrocznia.
+
+INDUSTRY (user 2026-12-23: „gra jest bardzo fajna i warta dopracowania”)
+ [ ] Za szybko się kończy. User z botem szli łeb w łeb i tylko 1 ruch zadecydował, że bot doszedł wcześniej. Obejrzeć zapis tej partii usera w jego repo (storage). Pomysł usera: może dwie talie? Dostroić.
 
 MIARY
 - Historia i decyzje: info/_miary.txt (przegląd zrobiony 2026-12-21).
