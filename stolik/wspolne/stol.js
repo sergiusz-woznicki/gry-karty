@@ -18,6 +18,7 @@
 //   wyjasnij(s, ja) -> ['html', ...]                          okno „?”: co znaczy to, co teraz na ekranie (zadania, przyciski, pojęcia)
 //   uklady(s) -> [[nazwa, przykład, uwaga], ...]             okno „?”: ściąga układów na górze (wspolne/uklady.js; przykład np. '7♥ 7♣', figury J Q K A)
 //   zaznacz(s, karty) -> ruch | null                            zamiast tokenów: gracz zaznacza dowolne karty z ręki, gra składa z nich ruch (null: nie da się)
+//   martwe(s) -> 'html' | null                                 zamiast podpowiedzi, gdy na pewno nie da się już wygrać (solver, szybko); tekst zaczyna się od „Najlepiej”
 //   sam(s): ruch gracza jest wymuszony i oczywisty (jedyny), gra go aplikacja
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
 //   widok(s, ja, U, m) -> { info: [], gracze: { p: { nazwa, rola, info, karty } }, srodek, reka, pytanie }
@@ -188,6 +189,7 @@ export function stolik(G) {
   function zapiszWynik(k) { const a = czytaj(WYN, []); T.zapis = stempel(); if (czytaj(USU, []).includes(T.zapis)) pisz(USU, czytaj(USU, []).filter(x => x !== T.zapis)); a.push({ d: T.zapis, o: T.o, w: k.wygrana, t: k.tekst, p: T.m2.punkty, m: T.id }); pisz(WYN, a.slice(-300)); }
 
   async function podpowiedz() {
+    const zle = G.martwe && G.martwe(s); if (zle) { podp = null; info = zle; rysuj(); return; }
     const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(1500, T.ms * 2)); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
     podp = new Map(); const naj = w.r, t = tokeny(G, s, naj); if (t) for (const x of t) podp.set(x, { naj: true, tekst: '' }); else podp.set('r' + klucz(naj), { naj: true, tekst: '' });
     const f = typeof G.jednostka === 'function' ? G.jednostka(s) : G.jednostka || 'punkty', wart = w.oceny.filter(x => x.n > 3); if (!G.bezOcen) for (const x of wart) { const t = tokeny(G, s, x.r), k = t ? (t.length === 1 ? t[0] : null) : 'r' + klucz(x.r); if (k) podp.set(k, { naj: klucz(x.r) === klucz(naj), tekst: wart.some(y => Math.abs(y.sr) >= 30) ? String(Math.round(x.sr)) : x.sr.toFixed(1).replace('.', ',').replace('-0,0', '0,0') }); }

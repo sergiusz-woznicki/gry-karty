@@ -1,0 +1,43 @@
+STARY SAMOTNIK
+Solo, 52 karty, ok. 15 min. Otwarty pasjans. Źródło: Lech Pijanowski, Księga pasjansów.
+
+W skrócie: wszystkie karty leżą odkryte. Przekładasz je w kolorze, w górę albo w dół, i zbierasz całe kolory. Baz nie ma. Najważniejsze jest pierwsze wolne miejsce.
+
+
+Przygotowanie
+
+ * Rozłóż odkryte: 10 rzędów po 5 kart. Pod nimi osobno dwie ostatnie karty, POMOCNICZE.
+ * Każdy rząd ma jeden wolny koniec, zawsze ten sam. Bierzesz tylko z wolnego końca i tylko tam dokładasz.
+
+
+Ruch: zawsze jedna karta, z wolnego końca
+
+ * Na wolny koniec innego rzędu albo na kartę pomocniczą: ten sam kolor, o jeden wyżej albo o jeden niżej.
+ * Kolory łączą się na okrągło: as leży między królem a dwójką.
+ * Gdy rząd się opróżni, na wolne miejsce kładziesz dowolną kartę z wolnego końca.
+ * Miejsce po karcie pomocniczej zostaje puste.
+
+ Przykład: 7♠ możesz położyć na 6♠ albo na 8♠, na 8♣ nie. K♥ na D♥ albo na A♥.
+
+
+Zbieranie kolorów
+
+ * Gdy na końcu rzędu leży 13 kart jednego koloru po kolei, zdejmij je. Zacząć mogą od dowolnej karty, na przykład od 5 w górę do 4.
+ * Wygrywasz, gdy zejdą wszystkie cztery kolory.
+
+
+Podpowiedzi
+
+ * Zanim ruszysz pierwszą kartę, poszukaj rzędu, który da się opróżnić. Bez wolnego miejsca pasjans szybko staje.
+ * Pary, które pasują od razu, kuszą, ale po dwóch pochopnych ruchach często jest już po wszystkim.
+ * Ciąg przekładany po jednej karcie odwraca się. Na wolnym miejscu możesz więc obrócić go tak, żeby pasował gdzie indziej.
+ * Kartę pomocniczą też można zabrać albo dokładać na nią, ale jej miejsce potem przepada.
+ * Przy prawdziwym stole wychodzi mniej więcej co czwarte rozdanie. Na Stoliku domyślnie dostajesz tylko takie, które wychodzą.
+
+
+Skąd te liczby (solver ze Stolika)
+
+ * Wychodzi 275 rozdań na 1000. O każdym innym wiadomo na pewno, że się nie da.
+ * Droga ma średnio 56 ruchów, gdy cały ciąg przenosisz jednym ruchem.
+ * Gracz bez planu nie wygrał ani razu na 200 rozdań, które wychodzą, i psuł je średnio w drugim ruchu.
+ * Na Stoliku 200 ruchów bez zebranego koloru kończy rozdanie (dopisane, żeby nie krążyć w kółko).

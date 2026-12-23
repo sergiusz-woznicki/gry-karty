@@ -250,6 +250,7 @@ Q. PASJANSE (solo, we dwoje, koop)
  * Bisley [solo-bisley]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 2·1·3 +3. Autor/źródło: gra tradycyjna.
  * Beleaguered Castle [solo-beleaguered-castle]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6. Autor/źródło: gra tradycyjna.
  * Black Hole [solo-black-hole]: 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4. Autor/źródło: David Parlett.
+ * Stary samotnik [solo-stary-samotnik]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6. Autor/źródło: Lech Pijanowski. Bez baz: kolory w górę albo w dół, na okrągło, aż leży 13 kart po kolei.
  * Jacks' Dream [solo-jacks-dream]: 1 os, 36k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4. Autor/źródło: Ákos Plesznivy (2025). Czwórki na poduszki, cztery walety jako schowki.
  * Feast Regale [solo-feast-regale]: 1 os, 36k, średnia, S. PAS SIA ODK. Okazje: S. Miary: 1·3·4 +4. Autor/źródło: Ákos Plesznivy. Sadzanie figur przy stole, każda ma swoje wymagania.
  * Club♣Fight [solo-club-fight]: 1 os, 53k, szybka, S. PAS SIA OCZ. Okazje: 8S. Miary: 2·2·3 +2. Autor/źródło: Teuber (2023). Trzynaście trefli przeciw reszcie talii, kolory blokują akcje.
