@@ -13,8 +13,7 @@ Kopia na GitHubie (wspolne/synchro.js, Menu strony głównej, wspólna z brydże
 Historia (wspolne/historia.js, IndexedDB stolik-historia; brydż ma własną): Menu -> Historia (mecze, także niedokończone) -> Mecz (zapis i lista rozdań) -> Rozdanie (przebieg). Gdy mecz to jedno rozdanie, strony Mecz i jej przycisku nie ma. Oglądanie nie zmienia gry na stole.
      Pełny opis: info/_hist.txt; synchronizacja: info/_synch.txt. Zmiana działania = poprawić też te opisy.
 Aplikacja (PWA): jedna na cały Stolik, manifest.webmanifest + ikony/ (ikona.svg; PNG 192 i 512 z niej przez Chrome), start ze spisu; bez internetu: sw.js.
-Testy:   npm test                             każda gra: zasady, karty się zgadzają, bot i ekran nie znają cudzych kart, mecz się kończy, bot lepszy od losowego
-         node test/rownolegle.mjs             to samo, ale każda gra w osobnym procesie, 6 naraz: ok. 8 min, zbiera wszystkie błędy zamiast stanąć na pierwszym
+Testy:   npm test                             każda gra: zasady, karty się zgadzają, bot i ekran nie znają cudzych kart, mecz się kończy, bot lepszy od losowego (test/rownolegle.mjs: każda gra osobno, do 6 naraz, zbiera wszystkie błędy)
          node test/ekran.mjs [id...]          Chrome: klikanie całych rozdań, rozmiary ekranów, kontrast; KAT=katalog zrzutów, N=rozdań, ADRES=https://...
          node test/synchro.mjs                kopia na GitHubie (atrapa test/atrapa-github.mjs): dwa urządzenia, rozjazd, usuwanie, wygasły token, brydż
          node test/historia.mjs               wstecz i ×: podstrona Menu -> Menu, Menu na wejściu -> spis (nie przez stół), Menu przy stole -> stół; linki w zasadach

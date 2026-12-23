@@ -123,6 +123,8 @@ H. INNE LEWOWE (bez licytacji i zapowiedzi)
 
  * German Whist [tt-german-whist]: 1-2 os, 52k, szybka, K S*. LEW DOB. Okazje: 8DS. Miary: 2·1·4 +5. Autor/źródło: gra tradycyjna.
  * Duck Soup [tt-duck-soup]: 2 os, 52k, średnia, K. LEW DOB. Okazje: ND. Miary: 2·2·4 +4. Autor/źródło: David Parlett. Najpierw bije najniższa, potem najwyższa, punkty z obu części się mnoży.
+ * Vidrasso [tt-vidrasso]: 2 os, 36k, średnia, K. LEW. Okazje: ND. Miary: 2·2·4 +4. Autor/źródło: Sean Ross (2021). W stronę Schnapsena; bije najniższa, punktuje najwyższa, atutem kolor i wartość, część kart odkryta na stole.
+ * Dilemma [tt-dilemma]: 2 os, 52k, średnia, K. LEW DOB. Okazje: ND. Miary: 2·2·4 +4. Autor/źródło: David Parlett. Lewa z czterech kart, po jednej z każdego koloru; bierze wyższa suma, a punktuje tylko ostatnia karta.
  * Open Whist [tt-open-whist]: 1-4 os, 52k, średnia, K S* C*. LEW ODK DZI. Okazje: Ż8DS. Miary: 1·2·4 +5. Autor/źródło: Sid Sackson.
  * Open Bridge [tt-open-whist]: 1-4 os, 52k, średnia, K. LEW LIC ODK. Okazje: Ż8DS. Miary: 1·3·4 +4. Autor/źródło: Sid Sackson.
  * Turnover Bridge [tt-turnover-bridge]: 1-2 os, 52k, szybka, K S*. LEW ODK. Okazje: 8DS. Miary: 2·2·3 +2. Autor/źródło: gra tradycyjna.

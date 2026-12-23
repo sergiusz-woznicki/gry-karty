@@ -1,0 +1,53 @@
+VIDRASSO
+2 os, 36 kart (A-9), ok. 10 min rozdanie, partia 4 rozdania. Lewowa z kartami na stole. Autor: Sean Ross (2021), w stronę Schnapsena.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: karta jest warta tyle, ile na niej napisane, ale bije odwrotnie: as najmocniejszy, dziewiątka najsłabsza. Atutem jest cały kolor i jeszcze jedna wartość. Część kart leży odkryta na stole, a pod nimi zakryte.
+
+
+Rozdanie
+
+ * Każdy dostaje 5 kart zakrytych w rzędzie, na każdą po jednej odkrytej, i 8 na rękę. Zakrytych nie oglądacie, także swoich.
+ * Rozdajecie na zmianę.
+
+
+Atu
+
+ * Kto ma mniej punktów, wybiera pierwszy: KOLOR atutowy albo WARTOŚĆ atutową. Drugi wybiera to, co zostało. Przy równych punktach pierwszy jest nierozdający.
+ * Potem każdy oddaje przeciwnikowi jedną kartę z ręki, na jego zdobyte. Odkrywacie naraz. [P]
+
+
+Gra (17 lew)
+
+ * Wychodzi nierozdający, potem zwycięzca lewy. Grasz z ręki albo z odkrytych na stole.
+ * Drugi dokłada do koloru ALBO atut, nawet gdy ma kolor. Bez koloru: cokolwiek.
+ * Karta wartości atutowej należy też do swojego koloru, więc wolno nią do niego dołożyć.
+ * Bije: karta wartości atutowej, potem najmocniejsza w kolorze atutowym, potem najmocniejsza w kolorze wyjścia. Z dwóch kart wartości atutowej bierze druga.
+ * Zagrana ze stołu: po lewie odkryj kartę pod spodem.
+
+ Przykład: atu ♥ i 7. Wyjście 9♠. Masz 4♠, 9♥ i 7♣. Każda bierze: 4♠ za 13 punktów, 9♥ za 18, 7♣ za 16.
+
+
+Punkty
+
+ * Zdobyte karty liczą tyle, ile na nich napisane (as 1). W rozdaniu jest 180.
+ * Gracie 4 rozdania i wygrywa suma. Inaczej: 2 rozdania [Z] albo do 300. Remis zostaje remisem. [P]
+
+
+Podpowiedzi
+
+ * Wartość atutową wybieraj wysoką, zwykle 8 albo 9. Najsłabsze karty talii stają się najmocniejsze i przestają być łupem.
+ * Wybierasz pierwszy? Zwykle bierz kolor.
+ * Oddać asa to 1 punkt, ale tracisz broń. Często lepiej oddać kartę średnią albo wysoką, która i tak by przepadła.
+ * Wysokie karty atutowego koloru to dobre przebitki: 9♥ bierze cudzą dziewiątkę i ratuje siebie.
+ * Zanim wyjdziesz, spójrz, czym przeciwnik może bić ze stołu.
+ * Karta zagrana ze stołu odsłania nową, której nikt nie zna. Czasem to pomoc, czasem podarunek.
+
+
+Skąd te liczby (bot Stolika, pojedyncze rozdania)
+
+ * 200 prób na ruch wygrywa z prostym graczem 82% rozdań (577, błąd ±2), a 800 przeciw 200 61% (266, ±3). Myślenie daje dużo.
+ * Równi gracze (200 prób, 288 rozdań, ±3): wychodzący wygrywa 51%, średnia różnica 32 punkty.
+ * Pierwszy bierze kolor w 80% rozdań. Wartością atutową jest 7, 8 albo 9 w 71%.
+ * Gdy można dołożyć do koloru albo przebić, przebijają w 36%.
+ * W 7% rozdań wygrywa ten, kto wziął mniej lew.

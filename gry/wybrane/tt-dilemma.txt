@@ -1,0 +1,55 @@
+DILEMMA
+2 os, talia 52, ok. 15 min rozdanie, partia to zwykle 2-3 rozdania. Lewowa. Autor: David Parlett.
+Wg parlettgames.uk (Original Card Games). [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: lewa to cztery karty, po jednej z każdego koloru, po dwie od gracza. Bierze ją wyższa suma, ale punkty daje tylko ostatnia karta. Grając drugą, decydujesz, kto zagra ostatnią.
+
+
+Rozdanie
+
+ * Po 12 kart, reszta to zakryty stos. As najwyższy.
+ * Rozdajecie na zmianę, wychodzi nierozdający. Potem wychodzi zwycięzca lewy.
+
+
+Lewa
+
+ 1. Wychodzący gra dowolną kartę.
+ 2. Drugi gra kartę innego koloru.
+    WYŻSZA od pierwszej: gra od razu także trzecią, a wychodzący czwartą.
+    NIŻSZA albo RÓWNA: trzecią gra wychodzący, a on czwartą.
+ 3. Trzecia i czwarta są w kolorach, których w lewie jeszcze nie ma.
+
+ * Lewę bierze wyższa suma dwóch swoich kart: 2-10 jak na karcie, W 11, D 12, K 13, A 14.
+ * Równe sumy: wyższy iloczyn, czyli karty bliższe sobie (8 i 7 bije 10 i 5). Dalej równo: kto pierwszy zagrał najwyższą kartę lewy.
+ * Zwycięzca dostaje tyle punktów, ile warta jest CZWARTA karta. Reszta nic nie daje.
+ * Dopóki jest stos, każdy dobiera dwie karty, zwycięzca pierwszy [P]. Lew jest 13.
+
+ Przykład: wyjście 9♠. Drugi gra 10♥, wyżej, więc od razu trzecią, 4♦. Ma 14. Wychodzącemu został trefl: A♣ daje mu 23, lewę i 14 punktów, a 2♣ oddaje lewę za 2 punkty.
+
+
+Brak koloru
+
+ * Nie masz żadnej karty w potrzebnym kolorze: prosisz o niego przeciwnika. Gdy pasują dwa kolory albo więcej, wybierasz, o który.
+ * Daje ci jedną kartę tego koloru, którą chce, i mówi, w jakim innym kolorze chce kartę w zamian. Którą, wybierasz ty.
+ * [P] Nie masz koloru, którego żąda: żąda innego. On nie ma tego, o który prosisz: prosisz o inny, a gdy nie ma żadnego, grasz cokolwiek.
+
+
+Koniec
+
+ * Gracie, aż ktoś ma 100. Wygrywa wyższy wynik. Równo: jeszcze jedno rozdanie [P].
+
+
+Podpowiedzi
+
+ * Ostatnia karta to wybór: wysoka, żeby wziąć i dużo dostać, albo najniższa, żeby oddać lewę prawie za darmo.
+ * Przebijasz? Ostatnią kartę oddajesz przeciwnikowi. Rób to, gdy masz dobrą trzecią albo gdy sam nie masz czym kończyć.
+ * Wyjście średnią kartą stawia najtrudniejsze pytanie. Asa nikt nie przebije.
+ * Trzymaj po karcie w każdym kolorze, zwłaszcza gdy stos się skończy. Kto prosi, dostaje najgorszą.
+
+
+Skąd te liczby (bot Stolika, pojedyncze rozdania)
+
+ * 200 prób na ruch wygrywa z prostym graczem 80% rozdań (261, błąd ±3), a 800 przeciw 200 68% (166, ±4). Myślenie daje dużo.
+ * Równi gracze (200 prób, 265 rozdań, ±3): wychodzący wygrywa 51%, w rozdaniu pada razem 91 punktów, średnia różnica 19.
+ * Drugi przebija w co trzeciej lewie. Kto gra ostatnią kartę, bierze tylko co piątą lewę: zwykle oddaje ją tanio.
+ * W 18% rozdań wygrywa ten, kto wziął mniej lew. Prośba o kolor zdarza się w co drugim rozdaniu.

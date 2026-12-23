@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs && node spec/build.mjs",
-    "test": "node test/wszystko.mjs"
+    "test": "node test/rownolegle.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
