@@ -4,8 +4,8 @@ const SPIS_TXT = new URL('../../info/_spis.txt', import.meta.url);
 export const SEK = [], WPISY = []; { let sek = null; for (const w of readFileSync(SPIS_TXT, 'utf8').split(/\r?\n/)) { let m = w.match(/^([B-Q])\. (.+?)(?: \((.+)\))?$/); if (m) { sek = { lit: m[1], nazwa: m[2][0] + m[2].slice(1).toLowerCase(), opis: m[3] || '' }; SEK.push(sek); continue; } m = w.match(/^\s*\* (.+?) \[([^\]]+)\]: (.+)$/); if (m && sek) WPISY.push({ nazwa: m[1], plik: m[2], sek: sek.lit, dane: m[3] }); } }
 // objaśnienia skrótów mechanik z linii „ * Mechaniki:” (skrót = 2-3 wielkie litery; przecinki bywają w objaśnieniach)
 export const MECH = {}; for (const w of readFileSync(SPIS_TXT, 'utf8').split(/\r?\n/)) { const m = w.match(/^\s*\* Mechaniki: (.+)$/); if (m) for (const c of m[1].replace(/\.$/, '').split(/, (?=[A-ZĄĆĘŁŃÓŚŹŻ]{2,3} )/)) { const k = c.match(/^([A-ZĄĆĘŁŃÓŚŹŻ]{2,3}) (.+)$/); if (k) MECH[k[1]] = k[2]; } }
-// „Autor/źródło: X (rok), Y.” -> ['X', 'Y']
-export const autorzy = t => { const m = (t || '').match(/Autor\/źródło: (.+?)\.(?: |$)/); return m ? m[1].replace(/ \([^)]*\)/g, '').split(', ') : []; }, OSOBA = x => !/^(gra tradycyjna|pomysł własny|autor nieznany)$/.test(x);
+// „Autor/źródło: X (rok), Y.” -> ['X', 'Y']; kropka po inicjale (R. Rix) nie kończy pola
+export const autorzy = t => { const m = (t || '').match(/Autor\/źródło: (.+?)(?<! \p{Lu})\.(?: |$)/u); return m ? m[1].replace(/ \([^)]*\)/g, '').split(', ').map(x => x === 'autor nieznany' ? '- (nieznany)' : x) : []; }, OSOBA = x => !/^(gra tradycyjna|pomysł własny|- \(nieznany\))$/.test(x);
 const CZAS = { szybka: '◔', średnia: '◑', długa: '●' };
 export function dane(t) { const m = (t || '').match(/^(.+?) os(?: \(.+?\))?, (.+?), (szybka|średnia|długa), ([^.]+)\.(?: ([A-ZĄĆĘŁŃÓŚŹŻ ]+)\.)?(?: Okazje: (\S+)\.)?(?: Miary: ([\d·]+) ([+−-]?\d+))?/); if (!m) return null; return { os: m[1], talia: m[2], czas: CZAS[m[3]], tryby: m[4].trim(), mech: (m[5] || '').trim(), miary: m[7] ? `${m[7]} ${m[8]}` : '', autor: autorzy(t) }; }
 // to, co pokazuje Menu gry (window.DANE): czas, osoby, tryby, mechaniki z objaśnieniami; linki: pliki zasad w tekście -> adres (pokrewne.mjs, zasadyGry)
