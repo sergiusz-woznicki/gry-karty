@@ -121,6 +121,7 @@ Przykłady (gracze: X mocny, Y średni; w comp.js: X mocny, o odważny, m średn
  node court.mjs 100 '[{"lo":6}]' 400,100           Court & Crown; "cel":1 do jednej twierdzy, "ban":"ulepsz" itp.
   node stolik.mjs olm 60 200,50 '{}' 'atakuje|totem'   dowolna gra ze Stolika jej własnym botem: siła, zaczynający, długość, częstość wyrazów w opisach ruchów (Olm, Quarters, Crisps!)
  node solo-mocni.mjs spies 100                     Deck of Spies botem Stolika (z katalogu głównego: node sim/solo-mocni.mjs)
+node slabszy.mjs 60 schnapsen hex                słabszy przeciwnik Stolika: wygrane ze słabszym i ze zwykłym (z katalogu głównego: node sim/slabszy.mjs; LIMIT sekund, PROB)
  node cardello.mjs 80 150 zakryta                  Cardello: gracz bez jednego mechanizmu (zakryta|oddzial|podkradnij|pas|brak) przeciw pełnemu
  node soluna.mjs 60 100 normalny 1                 Soluna: partii, prób, tryb (latwy|normalny|trudny), ziarno
  node szpiedzy.mjs 40 40 1                         Deck of Spies: gier mocnego, prób, ziarno

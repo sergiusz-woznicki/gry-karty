@@ -53,8 +53,8 @@ Kolejność, gdyby kiedyś: Czwarty, mechanizm + zwykłe gry z ich zasadami, REA
 ROZBUDOWA KOLEKCJI
 Wszystko w info/_kandydaci.txt: stan i kolejność na górze, źródła na końcu.
 
-SIŁA PRZECIWNIKA (odłożone przez usera 2026-12-22, nie musi być)
-- Zakres (przyjęty przez usera): „słabszy” dla wszystkich gier z przeciwnikiem, jedno ustawienie w Menu; „mocniejszy” tylko tam, gdzie user ciągle wygrywa, zaczynając od półbrydża. Po co: osłodzić naukę, gdy bot stale wygrywa.
-- Zmierzone (sim/mocni.mjs SOLO=1 ZAMKNIJ=1, mecze po 6 rozdań): półbrydż 1000 prób przeciw 15: 75% (96 meczów); 4000 przeciw 1000: 48% (48); Schnapsen 4000 przeciw 1000: 54% (48). Bot robi w 0,8 s zwykle tysiące prób, więc Namysł bota prawie nie zmienia siły (wyjątek może być Haggis, ok. 380 prób).
-- Słabszy: jedna zmiana we wspólnym bocie (czasem gorszy ruch) i pomiar gra po grze, ok. 1-1,5 h. Osobno brydż i boty grające z reguł.
-- Mocniejszy: każda gra osobno (lepsze szybki, kandydaci, ocena), drogo. Najpierw półbrydż, bo user stale wygrywa.
+SIŁA PRZECIWNIKA (zrobione 2026-12-24)
+- Słabszy: ustawienie w Menu strony głównej, domyślnie zwykły (decyzja usera: opcjonalne, jedno globalne). Bot-rywal z szansą 35% gra drugi albo trzeci ruch ze swojej listy; partner i podpowiedź bez zmian. Opis: stolik/README.txt.
+- Zmierzone (sim/slabszy.mjs, 40 prób na ruch, po ok. 56 rozdań, błąd ok. 7 punktów proc.): wygrane rozdania zwykle z 40-55% na 60-80%. Największa różnica: Quarters 99%, Russian Bank 96%, Packs Kingdoms 88%. Mała albo w granicach błędu: Półbrydż, Ninety-Nine, Duel 52, Bezik, Paparazzi, Kierki.
+- Nie działa: brydż (decyzja usera: bez zmian), rywale grający z reguł albo automy (Brydż z automą, MiniBridge i Open Whist solo, Machiavelli, Machiavelli z lewami), Kanasta, Poker równoległy i Shadow Market (pomyłki nic nie dają), Kwadrat, Delfy i Eleusis (mają własny wybór siły).
+- [ODRZUCONE przez usera 2026-12-24] Mocniejszy przeciwnik: nie robić.

@@ -17,6 +17,7 @@ const G = {
   wynik(s) { const w = s.wygral, p = 1 - w, pusta = !s.rece[w].length, pk = [0, 0]; pk[w] = pusta ? 8 : 4; pk[p] = -suma(s.rece[p]); return { punkty: pk, opis: `<strong>${w ? 'Bot wygrywa' : 'Wygrywasz'} rozdanie</strong><br>${pusta ? `${w ? 'Bot wyłożył' : 'Wyłożyłeś'} wszystkie karty: +8` : `${p ? 'Bot nie może' : 'Nie możesz'} nic dołożyć. Ostatnia karta ${w ? 'bota' : 'twoja'}: +4`}<br>${p ? 'Botowi' : 'Tobie'} zostało: ${lista(s.rece[p])} = ${pk[p]}` }; },
   koniecMeczu(m) { if (!m.nr || m.nr % 2) return null; return m.o.partia === '16' ? (m.punkty.some(x => Math.abs(x) >= 16) ? wynikPartii(m) : null) : m.nr >= +m.o.partia ? wynikPartii(m) : null; },
   losuj: s => kopia(s), jawna: true, jawny: () => true,
+  bezSlabszego: true, // ma własny wybór siły bota
   rada(s, l) { return ruch(Q.wybierz(poz(s), s.tura ? s.bot : 'mocny', l)); }, szybki: (s, L, l) => ruch(Q.wybierz(poz(s), 'slaby', l)),
   tokeny: (s, x) => s.stol.length ? ['k' + x.k, 'p' + x.i] : ['k' + x.k], etykieta: (s, x) => `${karta(x.k)} ${gdzie(s, x.i)}`, opis: (s, x) => `${karta(x.k)} ${gdzie(s, x.i)}`,
   potwierdz: () => 'Połóż', bezDziennika: true, bezOcen: true, etap: () => 'gra', jednostka: 'punkty', testM: 16,

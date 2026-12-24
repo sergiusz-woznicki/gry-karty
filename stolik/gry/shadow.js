@@ -71,6 +71,7 @@ const G = {
     for (let q = 0; q < s.n; q++) if (q !== ja) { const z = s.rece[q].filter(k => s.znane[q].includes(k)); d.rece[q] = [...z, ...u.splice(0, s.rece[q].length - z.length)]; if (s.faza === 'stawka') d.st[q] = q < s.tura ? d.rece[q].filter(() => l() < .3) : []; }
     if (dob) d.dobr = u.splice(0, s.dobr.length); d.talia = u; d.ziarno = Math.floor(l() * 1e9); return d;
   },
+  bezSlabszego: true, // pomyłki tego bota nie osłabiają (sim/slabszy.mjs)
   rada: s => rusz(s, 300), szybki: s => rusz(s, 24),
   tokeny: (s, r) => typeof r === 'string' ? null : r.z !== undefined ? ['k' + r.z] : r.a === 'lic' ? ['r' + r.k] : r.a === 'moc' ? ['k' + r.k, r.q === undefined ? 'moc' : 'g' + r.q] : ['k' + r.k],
   etap: s => s.final ? 'final' : s.faza, jednostka: 'punkty', testM: 30, bezPunktow: true, tytul: (m, s) => s.final ? 'ostatnia licytacja' : `runda ${s.runda}`,

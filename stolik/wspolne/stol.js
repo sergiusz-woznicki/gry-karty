@@ -14,6 +14,7 @@
 //   steruje(s, p) -> gracz decydujący za miejsce p              (dziadek); domyślnie p
 //   szybki(s, L, los), kandydaci(s, L), ocena(s), horyzont, miesza(s), automat(s, los)   dla bota (bot.js); automat: ruch miejsca, które gra według reguł
 //   bot: ta sama gra z krótszą listą ruchów dla bota i podpowiedzi (Seven Waters)
+//   bezSlabszego: true                                         „słabszy przeciwnik” nie zmienia rady tej gry (pomyłki nic nie dają albo gra ma własny wybór siły)
 //   automatWTle: automat liczy się w wątku bota (ciężki, np. przebudowa stołu), a ekran pokazuje, że bot myśli
 //   wyjasnij(s, ja) -> ['html', ...]                          okno „?”: co znaczy to, co teraz na ekranie (zadania, przyciski, pojęcia)
 //   uklady(s) -> [[nazwa, przykład, uwaga], ...]             okno „?”: ściąga układów na górze (wspolne/uklady.js; przykład np. '7♥ 7♣', figury J Q K A)
@@ -32,9 +33,9 @@
 // stół staje (Dalej / Cofnij), także gdy teraz twoja kolej: nic, co zrobił bot, nie znika bez obejrzenia.
 // Moce kart: wspolne/znaki.js (znak pod kartą, opis po dotknięciu, legenda w „?”); na stole: U.moc(karta), przy nazwie koloru: U.mocKol(kolor) w elemencie .nagl albo .zad
 import { tabelaUkladow } from './uklady.js'; import { legenda, moc, mocHTML } from './znaki.js'; import { klimatHTML, opisKlimatu, legendaKlimatu } from './klimat.js';
-import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stempel, ustawPref, naPoprzednia, zamknijOkno, zmienMotyw, znaczniki, pokrewne } from './ekran.js';
+import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, slabszy, stempel, ustawPref, naPoprzednia, zamknijOkno, zmienMotyw, znaczniki, pokrewne } from './ekran.js';
 import { polaczenie, synchro } from './synchro.js'; import * as H from './historia.js';
-import { los, noweZiarno } from './los.js'; import { klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
+import { los, noweZiarno } from './los.js'; import { POMYLKI, klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
 
 export const MIEJSCA = { 1: [], 2: ['N'], 3: ['W', 'E'], 4: ['W', 'N', 'E'], 5: ['W', 'N', 'N2', 'E'] };
 export const NAZWY = { 1: ['Ty'], 2: ['Ty', 'Bot'], 3: ['Ty', 'Lewy', 'Prawy'], 4: ['Ty', 'Lewy', 'Górny', 'Prawy'], 5: ['Ty', 'Lewy', 'Górny 1', 'Górny 2', 'Prawy'] };
@@ -136,16 +137,16 @@ export function doReki(przed, s, ja, juz = '') {
   return 'do ręki ' + (nowe.length > 8 ? `${nowe.length} kart` : C.karty(C.sortuj(nowe)));
 }
 // --- wątek bota: ten sam skrypt, uruchomiony bez strony ---
-function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms, auto } = e.data; try { const d = odtworz(G, m, ziarno, ruchy); self.postMessage({ id, w: auto !== undefined ? { r: G.automat(d, los(auto)) } : mysl(G, d, { ms }) }); } catch (x) { self.postMessage({ id, blad: x.message }); } }; }
+function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms, auto, sl } = e.data; try { const d = odtworz(G, m, ziarno, ruchy); self.postMessage({ id, w: auto !== undefined ? { r: G.automat(d, los(auto)) } : mysl(G, d, { ms, slabszy: sl }) }); } catch (x) { self.postMessage({ id, blad: x.message }); } }; }
 
 export function stolik(G) {
   if (typeof document === 'undefined') return watek(G);
   C.ustawFigury(figury()); const PAM = 'stolik-' + G.id, KOP = 'kopia-' + PAM, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
   let T = null, s = null, gen = 0, poziom = null, zazn = [], podp = null, info = '', dotk = '', mysli = false, blad = '', pauza = 0, log = [], numer = 0, wynik = null;
   let W = null; const czeka = new Map();
-  const bot = (ms, auto) => new Promise((ok, zle) => {
+  const bot = (ms, auto, sl = 0) => new Promise((ok, zle) => {
     if (!W) { W = new Worker(URL.createObjectURL(new Blob([$('kod').textContent], { type: 'text/javascript' }))); W.onmessage = e => { const c = czeka.get(e.data.id); czeka.delete(e.data.id); if (c) e.data.blad ? c[1](new Error(e.data.blad)) : c[0](e.data.w); }; W.onerror = e => { for (const c of czeka.values()) c[1](new Error(e.message || 'wątek nie wystartował')); czeka.clear(); W = null; }; }
-    const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms, auto });
+    const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms, auto, sl });
   });
   const przerwij = () => { if (!W || !czeka.size) return; W.terminate(); W = null; czeka.clear(); }; // Cofnij w trakcie myślenia: stare liczenie nie blokuje następnego
   // Kopia do ćwiczenia (z historii, od wybranego ruchu): T.kopia = { d: data meczu, nr: rozdanie albo 0 }; gra właściwa czeka w odl. Kopia jest jedna, tylko na tym urządzeniu, poza historią i wynikami.
@@ -167,7 +168,7 @@ export function stolik(G) {
         zapamietaj(); rysuj(); if (stoje()) return; // np. lewa albo tura bota czeka na obejrzenie
         if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0], true); continue; } return; }
         const z = (T.ziarno + T.ruchy.length * 7919) >>> 0; let r = null; if (G.automat && G.automatWTle) { mysli = true; rysuj(); const w = await bot(T.ms, z); if (g !== gen) return; mysli = false; r = w.r; } else if (G.automat) r = G.automat(s, los(z));
-        if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(T.ms); if (g !== gen) return; mysli = false; r = w.r; }
+        if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(T.ms, undefined, slabszy() ? POMYLKI : 0); if (g !== gen) return; mysli = false; r = w.r; }
         zagraj(r);
       }
     } catch (x) { if (g === gen) { mysli = false; blad = x.message; console.warn(x.stack || x.message); rysuj(); } }

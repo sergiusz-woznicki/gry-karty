@@ -19,6 +19,7 @@ const G = {
   koniecMeczu(m) { if (!m.nr) return null; if (m.n > 1) return wynikPartii(m); const c = CEL[m.o.talia], x = m.punkty[0]; return { wygrana: x >= c, tekst: `${x >= c ? 'Wygrana' : 'Przegrana'}: ${zet(x)}, cel ${c}` }; }, bezPunktow: true,
   losuj(s, kto, l) { const d = kopia(s); if (s.koniec) return d; const t = tasuj([...d.talia, ...d.reszta], l); d.talia = t.splice(0, d.talia.length); d.reszta = t; d.reg = losujRegule(s.poz, true, l, historia(s.linia)); return d; },
   // bot i podpowiedź: wnioskowanie z wyłożonych kart (jak człowiek), tajnej reguły nie czytają
+  bezSlabszego: true, // ma własny wybór siły bota
   rada(s, l) { const p = s.tura, x = szansa(wnioski(historia(s.linia), { poz: s.poz, stale: true, sila: p ? s.bot : 'mocny', ziarno: s.zb[p] }), s.linia.at(-1).k, s.k); return (Math.abs(x - .5) < 1e-9 ? l() < .5 : x > .5) ? 'tak' : 'nie'; },
   etykieta: (s, r) => `${s.k ? karta(s.k) + ' ' : ''}${r === 'tak' ? 'pasuje' : 'nie pasuje'}`, opis: () => '', etap: () => 'gra', tytul: () => 'tajna reguła', jednostka: 'żetony', testM: 16,
   karty: s => [...s.talia, ...s.reszta, ...(s.k ? [s.k] : []), ...s.linia.flatMap(x => [x.k, ...x.zle])], talia: talia(),

@@ -23,6 +23,7 @@ const G = {
   koniecMeczu: m => m.nr >= m.n ? wynikPartii(m) : null,
   losuj(s, kto, l) { const d = kopia(s); if (s.koniec) return d; const t = tasuj([...d.reszta, ...d.rece.flatMap((x, p) => p === kto ? [] : x)], l); d.rece = d.rece.map((x, p) => p === kto ? x : t.splice(0, x.length)); d.reszta = t; d.reg = losujRegule(s.poz, false, l, historia(s.linia)); return d; },
   // bot i podpowiedź: wnioskowanie z wyłożonych kart, tajnej reguły nie czytają
+  bezSlabszego: true, // ma własny wybór siły bota
   rada(s) { const p = s.tura, t = doGry(s, p); return wybierzKarte(wnioski(historia(s.linia), { poz: s.poz, stale: false, sila: p ? s.bot : 'mocny', ziarno: s.zb[p] }), t, top(s).k); },
   jawny: () => true, bezOcen: true, bezDziennika: true, etap: s => s.faza, jednostka: 'punkty', testM: 16, potwierdz: (s, k) => `Połóż ${karta(k).replace(/<[^>]*>/g, '')}`,
   karty: s => [...s.reszta, ...s.rece.flat(), ...s.om.flat(), ...s.linia.map(x => x.k)], talia: talia(),

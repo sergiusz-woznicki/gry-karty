@@ -55,6 +55,9 @@ export const figury = () => pref('figury') === 'ang' ? 'JQKA' : 'WDKA';
 export const pref = k => { try { const v = localStorage.getItem('stolik-' + k); if (PREF[k][1].some(x => x[0] === v)) return v; } catch { /* brak */ } return PREF[k][1][0][0]; };
 export const ustawPref = (k, v) => { try { localStorage.setItem('stolik-' + k, v); } catch { /* do odświeżenia */ } };
 export const prefHTML = () => Object.entries(PREF).map(([k, [n, l]]) => `<label>${n}: <select data-pref="${k}">${l.map(([v, t]) => `<option value="${v}" ${pref(k) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('');
+// siła przeciwnika: tylko w Menu strony głównej, wspólna dla gier Stolika (brydż jej nie używa); działanie: bot.js, POMYLKI
+export const slabszy = () => { try { return localStorage.getItem('stolik-przeciwnik') === 'slabszy'; } catch { return false; } };
+export const przeciwnikHTML = () => `<label>Przeciwnik: <select data-pref="przeciwnik">${[['zwykly', 'zwykły'], ['slabszy', 'słabszy: czasem gra gorszy ruch']].map(([v, t]) => `<option value="${v}" ${slabszy() === (v === 'slabszy') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
 export const dwaKolory = (tak) => document.documentElement.classList.toggle('talia2', tak === undefined ? pref('talia') === '2' : tak);
 
 // Największy rozmiar (--u), przy którym wszystko mieści się na ekranie. W obrębie etapu (klucz) tylko maleje, żeby nic nie skakało.

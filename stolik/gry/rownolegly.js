@@ -64,6 +64,7 @@ const G = {
   losuj(s, kto, los) { const d = kopia(s); if (kto === 1 && !s.koniec) { const t = tasuj(s.t.slice(), los); d.uk[0] = [0, 1, 2, 3, 4].map(i => t.slice(i * 5, i * 5 + 5)); d.reka = []; d.akt = 0; } return d; },
   ocena(s) { const d = suma(s, 1) - suma(s, -1); return [d, -d]; },
   szybki(s, L, los) { if (s.tura === 1 || los() < .06) return L[Math.floor(los() * L.length)]; if (L.includes('gotowe')) return 'gotowe'; const D = L.filter(x => x.k !== undefined); return D[Math.floor(los() * D.length)]; },
+  bezSlabszego: true, // pomyłki tego bota nie osłabiają (sim/slabszy.mjs)
   rada(s, los) {
     const M = mieszanka(s); if (s.tura === 1) { let x = los(); for (const y of M) if ((x -= y.p) <= 0) return { u: y.x }; return { u: M[0].x }; }
     // podpowiedź: układ z mieszanki najbliższy temu, co już leży; po kolei doprowadza do niego

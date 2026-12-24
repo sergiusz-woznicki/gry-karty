@@ -136,6 +136,7 @@ const G = {
     tasuj(pula, los); for (const [p, ile] of M) { const t = []; for (let i = 0; i < pula.length && t.length < ile; i++) if (!czerwona3(s, pula[i])) t.push(...pula.splice(i--, 1)); d.rece[p] = [...d.zn[p].filter(k => d.rece[p].includes(k)), ...t]; } d.stos = pula; return d;
   },
   ocena(s) { const p = G.wynik(s).punkty, sr = p.reduce((a, b) => a + b, 0) / p.length, sk = kl(s) ? .005 : 1; return p.map(x => (x - sr) * sk); },
+  bezSlabszego: true, // pomyłki tego bota nie osłabiają (sim/slabszy.mjs)
   rada: s => s.koniec ? null : rada(s),
   szybki: s => rada(s),
   tokeny: (s, x) => (x.d !== undefined ? [x.d] : x.o ? x.o.flat() : x.m).map(k => 'k' + k),
