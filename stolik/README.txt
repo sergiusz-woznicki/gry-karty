@@ -14,7 +14,7 @@ Historia (wspolne/historia.js, IndexedDB stolik-historia; brydż ma własną): M
      Pełny opis: info/_hist.txt; synchronizacja: info/_synch.txt. Zmiana działania = poprawić też te opisy.
 Aplikacja (PWA): jedna na cały Stolik, manifest.webmanifest + ikony/ (ikona.svg; PNG 192 i 512 z niej przez Chrome), start ze spisu; bez internetu: sw.js.
 Testy:   npm test                             każda gra: zasady, karty się zgadzają, bot i ekran nie znają cudzych kart, mecz się kończy, bot lepszy od losowego (test/rownolegle.mjs: każda gra osobno, do 6 naraz, zbiera wszystkie błędy)
-         node test/ekran.mjs [id...]          Chrome: klikanie całych rozdań, rozmiary ekranów, kontrast; KAT=katalog zrzutów, N=rozdań, ADRES=https://...
+         node test/ekran.mjs [id...]          Chrome: klikanie całych rozdań, rozmiary ekranów, kontrast; KAT=katalog zrzutów, N=rozdań, Z=ziarno (rozdania i klikanie stałe), POSTEP=1, ADRES=https://...
          node test/synchro.mjs                kopia na GitHubie (atrapa test/atrapa-github.mjs): dwa urządzenia, rozjazd, usuwanie, wygasły token, brydż
          node test/historia.mjs               wstecz i ×: podstrona Menu -> Menu, Menu na wejściu -> spis (nie przez stół), Menu przy stole -> stół; linki w zasadach
          node test/mecze.mjs                  historia meczów: strony, graj dalej, kopia od ruchu, Cofnij, usuwanie, dwa urządzenia; STARY=dist starszej wersji: zgodność danych

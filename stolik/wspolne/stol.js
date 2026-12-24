@@ -192,9 +192,9 @@ export function stolik(G) {
 
   async function podpowiedz() {
     const zle = G.martwe && G.martwe(s); if (zle) { podp = null; info = zle; rysuj(); return; }
-    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(1500, T.ms * 2)); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
+    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(gra.msPodp, T.ms * 2)); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
     podp = new Map(); const naj = w.r, t = tokeny(G, s, naj); if (t) for (const x of t) podp.set(x, { naj: true, tekst: '' }); else podp.set('r' + klucz(naj), { naj: true, tekst: '' });
-    const f = typeof G.jednostka === 'function' ? G.jednostka(s) : G.jednostka || 'punkty', wart = w.oceny.filter(x => x.n > 3); if (!G.bezOcen) for (const x of wart) { const t = tokeny(G, s, x.r), k = t ? (t.length === 1 ? t[0] : null) : 'r' + klucz(x.r); if (k) podp.set(k, { naj: klucz(x.r) === klucz(naj), tekst: wart.some(y => Math.abs(y.sr) >= 30) ? String(Math.round(x.sr)) : x.sr.toFixed(1).replace('.', ',').replace('-0,0', '0,0') }); }
+    const f = typeof G.jednostka === 'function' ? G.jednostka(s) : G.jednostka || 'punkty', wart = w.oceny.filter(x => x.n > 3); if (!G.bezOcen) for (const x of wart) { const t = tokeny(G, s, x.r), k = t ? (t.length === 1 ? t[0] : null) : 'r' + klucz(x.r); if (k && (klucz(x.r) === klucz(naj) || !podp.get(k)?.naj)) /* karta polecanego układu zostaje podświetlona, choć da się ją zagrać i samą */ podp.set(k, { naj: klucz(x.r) === klucz(naj), tekst: wart.some(y => Math.abs(y.sr) >= 30) ? String(Math.round(x.sr)) : x.sr.toFixed(1).replace('.', ',').replace('-0,0', '0,0') }); }
     info = `Najlepiej: <b>${nazwaRuchu(naj)}</b>.${w.n && !G.bezOcen && wart.length > 1 ? ` Liczby: przewaga na koniec rozdania (${f}), średnio z ${w.n} prób bez podglądania.` : ''}`; rysuj();
   }
   const nazwaRuchu = r => typeof r === 'number' ? C.karta(r) : etykieta(G, s, r);
@@ -311,6 +311,6 @@ export function stolik(G) {
   try { if (!T || T.v !== (G.v || 1)) throw 0; if (!T.id) T.id = H.idStarego(T); start(); } catch { T = { ms: (T && T.ms) || 800 }; nowa(domyslne(G)); }
   if (G.opcje && G.opcje.length) { const brak = G.opcje.filter(o => !(o.id in T.o)); for (const o of brak) T.o[o.id] = domyslne({ opcje: [o] })[o.id]; }
   { const k = czytaj(KOP, null); if (k && k.v === (G.v || 1)) { odl = T; T = k; try { start(); } catch { odlozKopie(); start(); } } } // kopia do ćwiczenia zostaje na stole po odświeżeniu
-  window.gra = { G, stan: () => T, s: () => s, ziarno(z, o) { odlozKopie(); if (o) T = { ...T, id: H.noweId(), o, m: nowyMecz(G, o, z) }; delete T.m2; T.gotowe = false; T.ziarno = z; T.ruchy = []; zamknijOkno(); start(); dalej(); }, spokoj: () => !mysli }; // do testów
+  window.gra = { G, stan: () => T, s: () => s, ziarno(z, o) { odlozKopie(); if (o) T = { ...T, id: H.noweId(), o, m: nowyMecz(G, o, z) }; delete T.m2; T.gotowe = false; T.ziarno = z; T.ruchy = []; zamknijOkno(); start(); dalej(); }, spokoj: () => !mysli, msPodp: 1500 }; // do testów
   dalej(); wejscie(); okna.menu(true); { const h = decodeURIComponent(location.hash); if (h.startsWith('#zasady')) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch { /* bez historii */ } okna.zasady(h.split(':')[1]); } } document.addEventListener('visibilitychange', doKopii); document.addEventListener('ocena', doKopii); doKopii(); bezInternetu(G.id); // #zasady[:dodatek]: wejście z linku w cudzych zasadach // wejście zawsze przez Menu
 }

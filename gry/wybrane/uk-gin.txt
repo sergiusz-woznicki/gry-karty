@@ -27,3 +27,4 @@ Inne tryby
 Podpowiedzi: we wczesnej grze odrzucaj wysokie, środek kart zbieraj (5-9 łączy się najłatwiej); patrz, czego przeciwnik nie bierze; pukaj wcześnie, nie czekaj na gina; odrzucone karty przeciwnika mówią, jakich rang nie zbiera.
 
 Skąd te liczby (sim/pom-inne.js gin): bez oczek mocny (czeka na gina, nie karmi przeciwnika) wygrywa 92%, partia ok. 5 rozdań. Na oczka moje heurystyki nie umiały być wyraźnie lepsze od prostego gracza (48%).
+Bot Stolika po poprawce (2026-12-24, sim/gin-stolik.mjs, całe mecze z prostym graczem): bez oczek 95% (było 90%), na oczka 63% (było 45%). Liczy średnią po każdej nieznanej karcie zamiast po 12 losowych; na oczka odkrytą bierze tylko, gdy daje pukanie albo zysk ponad 3.

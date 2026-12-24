@@ -1,5 +1,5 @@
 // Gin: remik we dwoje, układy tylko na ręce, pukanie. Domyślnie bez oczek (liczba luźnych kart), do wyboru na oczka. Zasady: gry/wybrane/uk-gin.txt.
-import { S, R, talia, karta, ZNAK } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { podzial, pasuje } from '../wspolne/remik.js';
+import { S, R, talia, karta, ZNAK } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js'; import { podzial, pasuje, uklady } from '../wspolne/remik.js';
 import { REMIK, AS_NISKO } from '../wspolne/uklady.js';
 
 const oczko = k => Math.min(10, R(k)), kara = s => s.o.punkty === 'oczka' ? oczko : () => 1, prog = s => s.o.punkty === 'oczka' ? 10 : 2, DO = o => o.punkty === 'oczka' ? 100 : 15;
@@ -12,18 +12,24 @@ function rozlicz(s) { // pukanie: obrońca wykłada i dokłada luźne do układ�
   if (gin) pts[p] = kB + (oc ? 20 : 3); else if (kB > kA) pts[p] = kB - kA; else pts[q] = kA - kB + (oc ? 10 : 2);
   s.rozl = { a, b: { uklady: b.uklady, luzne: luzB, dolozone: b.luzne.filter(k => !luzB.includes(k)) }, gin, kA, kB, pts };
 }
-// mocny gracz z symulatora (sim/pom-inne.js): odrzuca z myślą o następnym dobraniu i nie karmi przeciwnika; bez oczek czeka na gina, póki stos duży
+// sama kara luźnych, szybko (układy jako maski bitowe): bot liczy ją tysiące razy na ruch
+function kar(t, W) {
+  const U = uklady(t); let suma = 0; for (const k of t) suma += W(k); if (!U.length) return suma;
+  const M = U.map(u => { let m = 0, w = 0; for (const k of u) { m |= 1 << t.indexOf(k); w += W(k); } return [m, w]; }); let naj = 0;
+  const rek = (i, m, w) => { if (w > naj) naj = w; for (; i < M.length; i++) if (!(M[i][0] & m)) rek(i + 1, m | M[i][0], w + M[i][1]); }; rek(0, 0, 0); return suma - naj;
+}
+// mocny gracz: odrzuca tak, żeby średnio po następnym dobraniu (każda nieznana karta) zostało najmniej luźnych, i nie karmi przeciwnika; bez oczek czeka na gina, póki stos duży.
+// Na oczka bierze odkrytą, gdy daje pukanie albo zysk ponad 3: wzięta zdradza rękę, a ze stosu może przyjść lepsza. Pomiar: sim/gin-stolik.mjs.
 function rada(s) {
-  const p = s.tura, o = 1 - p, h = s.rece[p], W = kara(s), lic = s.o.punkty !== 'oczka', d = t => luz(s, t).kara, opp = s.zn[p].filter(k => s.rece[o].includes(k));
-  let z = (s.stos.length * 7919 + h.reduce((a, k) => a * 31 + k, 7)) >>> 0; const los = () => (z = (z * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const widac = new Set([...h, ...s.odrz, ...opp]), unseen = talia(1, 13).filter(k => !widac.has(k));
-  const danger = c => { let x = 0; for (const q of opp) { if (R(q) === R(c)) x += 2; if (S(q) === S(c) && Math.abs(R(q) - R(c)) <= 2) x += 2; } for (const q of s.rzucil[o]) if (R(q) === R(c) || (S(q) === S(c) && Math.abs(R(q) - R(c)) === 1)) x -= 1; return x; };
-  const choose = (t, mocno) => { let best = null, bv = 1e9; for (const c of t) { if (c === s.wzial) continue; const t2 = t.filter(x => x !== c), b = d(t2); let val = b * (lic ? 5 : 1) - W(c) * .01;
-    if (mocno) { const u = unseen.filter(x => !t.includes(x)), smp = tasuj(u.slice(), los).slice(0, 12); let e = 0; for (const x of smp) { const t3 = t2.concat([x]); let m = 1e9; for (const y of t3) { const dd = d(t3.filter(q => q !== y)); if (dd < m) m = dd; } e += Math.min(m, b); } val = (b * .4 + .6 * e / smp.length) * (lic ? 5 : 1) + danger(c) * (lic ? .5 : 1); }
-    if (val < bv) { bv = val; best = c; } } return best; };
-  if (s.faza === 'oferta' || s.faza === 'dobierz') { const L = G.ruchy(s); if (L.length === 1) return L[0]; const top = s.odrz.at(-1), cur = d(h), t = h.concat([top]), wt = d(t.filter(x => x !== choose(t, false))); return wt < cur && (wt <= cur - 1 || lic) ? 'odrzut' : s.faza === 'oferta' ? 'pas' : 'stos'; }
-  const c = choose(h, true), b = d(h.filter(x => x !== c)); let puk = b <= prog(s); if (puk && b > 0 && lic) puk = b <= (s.stos.length > 18 ? 1 : 2);
-  return puk ? { k: c, puk: 1 } : c;
+  const p = s.tura, o = 1 - p, h = s.rece[p], W = kara(s), lic = s.o.punkty !== 'oczka', d = t => kar(t, W), bez = (t, k) => t.filter(x => x !== k), opp = s.zn[p].filter(k => s.rece[o].includes(k)), L = G.ruchy(s); if (L.length === 1) return L[0];
+  if (s.faza !== 'odrzuc') { const top = s.odrz.at(-1), t = [...h, top], cur = d(h), po = Math.min(...h.map(k => d(bez(t, k)))); return po < cur && (lic || po <= prog(s) || po < cur - 3) ? 'odrzut' : s.faza === 'oferta' ? 'pas' : 'stos'; }
+  let puk = null, pd = Infinity; for (const x of L) if (x.puk) { const v = d(bez(h, x.k)); if (v < pd) { pd = v; puk = x; } } if (puk && (!pd || !lic || pd <= (s.stos.length > 18 ? 1 : 2))) return puk;
+  const widac = new Set([...h, ...s.odrz, ...opp]), nie = talia(1, 13).filter(k => !widac.has(k));
+  const grozi = c => { let x = 0; for (const q of opp) { if (R(q) === R(c)) x += 2; if (S(q) === S(c) && Math.abs(R(q) - R(c)) <= 2) x += 2; } for (const q of s.rzucil[o]) if (R(q) === R(c) || (S(q) === S(c) && Math.abs(R(q) - R(c)) === 1)) x -= 1; return x; };
+  let naj = null, nv = Infinity; for (const c of L) { if (typeof c !== 'number') continue; const r = bez(h, c), b = d(r); let e = 0;
+    for (const x of nie) { const t = [...r, x], nic = d(t) >= b + W(x); let m = b; for (const y of r) { if (nic && W(y) <= W(x)) continue; const v = d(bez(t, y)); if (v < m) m = v; } e += m; } // nic: karta x niczego nie układa, więc opłaca się tylko zamiana na tańszą
+    const v = .1 * b + .9 * e / nie.length + (lic ? .1 : .6) * grozi(c) - W(c) * .01; if (v < nv) { nv = v; naj = c; } }
+  return naj;
 }
 const G = {
   id: 'gin', nazwa: 'Gin', krotko: 'Remik we dwoje: dobierasz, odrzucasz, pukasz, gdy zostało mało luźnych kart', plik: 'wybrane/uk-gin.txt',

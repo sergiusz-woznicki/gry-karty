@@ -4,7 +4,7 @@
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import os from 'node:os';
 const PROB = +process.env.PROB || 200, SLABY = +process.env.SLABY || 15, SOLO = !!process.env.SOLO, ZAMKNIJ = !!process.env.ZAMKNIJ;
 if (isMainThread) {
-  const gra = process.argv[2], N = +(process.argv[3] || 64), K = +(process.argv[4] || 8), WAR = JSON.parse(process.argv[5] || '[{}]'), W = os.cpus().length, t0 = Date.now();
+  const gra = process.argv[2], N = +(process.argv[3] || 64), K = +(process.argv[4] || 8), WAR = JSON.parse(process.argv[5] || '[{}]'), W = os.cpus().length, t0 = Date.now(); if ((await import(`../stolik/gry/${gra}.js`)).default.rada) console.log('UWAGA: gra ma radę (gotową regułę); gdzie rada odpowiada, obie strony grają tak samo bez względu na liczbę prób. Wzór pomiaru z innym graczem: sim/gin-stolik.mjs');
   for (const O of WAR) {
     const S = (await Promise.all(Array.from({ length: W }, (_, i) => new Promise((ok, zle) => { const w = new Worker(new URL(import.meta.url), { workerData: { gra, O, K, od: i * 1000 + 1, ile: Math.ceil(N / W) } }); w.on('message', ok); w.on('error', zle); })))).flat();
     const d = S.flatMap(x => SOLO ? x.d : x), sr = d.reduce((a, b) => a + b, 0) / d.length, sd = Math.sqrt(d.reduce((a, b) => a + (b - sr) ** 2, 0) / d.length), mecz = S.map(x => SOLO ? x.w : x.reduce((a, b) => a + b, 0));

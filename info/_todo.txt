@@ -38,10 +38,10 @@ RÓWNA LICZBA TUR (user 2026-12-24, przy Industry)
 
 MIARY
 - Historia i decyzje: info/_miary.txt (przegląd zrobiony 2026-12-21).
-- Gin na Stoliku: bot nie lepszy od słabego (sim/mocni.mjs 45%), a zasady mówią 92% (sim/pom-inne.js). Sprawdzić bota Stolika.
+- [x] ZROBIONE 2026-12-24: Gin na Stoliku. 45% było błędem pomiaru (mocni.mjs nie odróżnia sił botów z radą; teraz ostrzega). Bot i tak poprawiony: z prostym graczem 95% (było 90%), na oczka 63% (było 45%), sim/gin-stolik.mjs.
 
 TESTY
-- test/ekran.mjs bywa niestabilny: „rozdanie się nie kończy” (limit 900 kliknięć na rozdanie, część kliknięć na oślep) w pełnym przebiegu 2026-12-21 na pasjansie „zamek”, Russian Bank i Tichu; osobno wszystkie OK (zamek 310 s). Rozważyć: stałe ziarno klikania albo po N kliknięciach tylko podpowiedzi.
+- [x] ZROBIONE 2026-12-24: test/ekran.mjs niestabilny („rozdanie się nie kończy”). Klikanie miało stałe ziarno, ale karty były co przebieg inne. Teraz rozdania też z ziarna (Z=, domyślnie 7), a błędem jest 150 kroków bez ruchu, nie samo długie rozdanie. Losowe cofanie kasowało serie ruchów wymuszonych (zamek nie mógł się skończyć): tylko do 300. kroku. Krótszy czas bota i podpowiedzi w teście: zamek 28 s (było 310), Tichu 36 s (było 504). Przy okazji błąd aplikacji: podpowiedź układu (Big Two, Tichu, Haggis...) nie podświetlała kart, które da się zagrać także pojedynczo.
 
 MOŻE KIEDYŚ
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
