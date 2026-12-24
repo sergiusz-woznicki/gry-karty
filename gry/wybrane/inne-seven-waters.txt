@@ -65,6 +65,8 @@ Podpowiedzi
 Skąd te liczby (sim/stolik.mjs seven, sim/seven.mjs, bot Stolika)
 
  * 400 prób na ruch przeciw 100: 62% do 30%; 200 przeciw prostemu graczowi 94% (po 100 partii, błąd ok. ±5).
- * Zaczynający wygrywa 48-49%. Średnio po 29 punktów, ok. 21 tur na gracza.
+ * Zaczynający wygrywa 56% (220 partii po 160 prób na ruch, błąd ±3; sim/tury.mjs), przy krótszym namyśle 60% (580, ±2). Gdy to on bierze ostatnią kartę, ma o turę więcej.
+ * Sprawdzone i odrzucone: równa liczba tur. Zaczynający wygrywa wtedy tylko 38% (220, ±3), a dodatkowej karty dać się nie da, bo cała talia jest w grze. Drugi i tak zawsze ma ostatnią turę.
+ * Średnio po 29 punktów, ok. 21 tur na gracza.
  * Na partię razem 6,6 zjeżdżalni, więc limit siedmiu zwykle działa. Rzeka, basen i motyw są w prawie każdej partii, odrzucanie w 2%.
  * Solo, bot 500 prób, 90 partii: przy 20 punktach automy wygrywa 37%, przy 17 68%, przy 14 91%. Prosty gracz przy 20: 1%. Najwięcej dają zjeżdżalnie (ok. 23 punkty) i motyw (9), basen automa ma prawie zawsze większy.

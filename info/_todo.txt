@@ -27,7 +27,12 @@ INDUSTRY (user 2026-12-23: „gra jest bardzo fajna i warta dopracowania”)
  [x] ZROBIONE 2026-12-24: wersja duża (dłuższa, biura słabsze, różne miasta). Czeka na wrażenia usera.
 
 RÓWNA LICZBA TUR (user 2026-12-24, przy Industry)
- [ ] Większy przegląd: znaleźć gry, w których ktoś kończy grę swoim ruchem, a druga osoba nie ma już tury, choć POWINNA ją mieć, i poprawić. W Industry zrobione we wszystkich wersjach.
+ [x] ZROBIONE 2026-12-24. Przejrzane wszystkie gry we dwoje i więcej (zasady i kod Stolika), pomiar sim/tury.mjs:
+     Poprawione: Puzzle Poker (zaczynający 47%, było 46%; oryginał w opcji). Wcześniej: Industry, Black Snake.
+     Zostaje: Seven Waters. Druga osoba zawsze ma ostatnią turę, a przy równych turach zaczynający spada z 56 na 38%.
+     Wyścigi i eliminacje, nie ruszane (zmiana tylko, gdy user poprosi): Packs Kingdoms, Cuttle, Front, Court & Crown, Olm, Hex, Cardello, Duel 52, Zaciąg, Pogranicze, remiki, Kanasta, Machiavelli, Mahjong, wspinaczkowe, Eleusis, Russian Bank, Konstrukcja.
+     Reszta w porządku: lewy, drafty i rundy mają stałą liczbę tur; Zaciąg i Pogranicze przy pustym rynku kończą kolejkę, w Remiku z rynkiem po zamknięciu każdy ma jeszcze turę, w Mgle i Rozkazie cele liczą się na początku własnej tury.
+     Zlecenie: znaleźć gry, w których ktoś kończy grę swoim ruchem, a druga osoba nie ma już tury, choć POWINNA ją mieć, i poprawić. W Industry zrobione we wszystkich wersjach.
      Przy każdej grze zmierzyć, ile wygrywa zaczynający przed zmianą i po: równe tury mogą przechylić grę na drugą osobę (w Industry trzeba było dać zaczynającemu kartę więcej). Bez odrzuconych.
      Tam, gdzie koniec jest celem wyścigu (kto pierwszy pozbędzie się kart, kto pierwszy dojdzie), nie ruszać bez pytania. Stare zapisy muszą się odtwarzać.
 
@@ -53,7 +58,7 @@ Kolejność, gdyby kiedyś: Czwarty, mechanizm + zwykłe gry z ich zasadami, REA
 ROZBUDOWA KOLEKCJI
 Wszystko w info/_kandydaci.txt: stan i kolejność na górze, źródła na końcu.
 
-SIŁA PRZECIWNIKA (zrobione 2026-12-24)
+[ZROBIONE] SIŁA PRZECIWNIKA (zrobione 2026-12-24)
 - Słabszy: ustawienie w Menu strony głównej, domyślnie zwykły (decyzja usera: opcjonalne, jedno globalne). Bot-rywal z szansą 35% gra drugi albo trzeci ruch ze swojej listy; partner i podpowiedź bez zmian. Opis: stolik/README.txt.
 - Zmierzone (sim/slabszy.mjs, 40 prób na ruch, po ok. 56 rozdań, błąd ok. 7 punktów proc.): wygrane rozdania zwykle z 40-55% na 60-80%. Największa różnica: Quarters 99%, Russian Bank 96%, Packs Kingdoms 88%. Mała albo w granicach błędu: Półbrydż, Ninety-Nine, Duel 52, Bezik, Paparazzi, Kierki.
 - Nie działa: brydż (decyzja usera: bez zmian), rywale grający z reguł albo automy (Brydż z automą, MiniBridge i Open Whist solo, Machiavelli, Machiavelli z lewami), Kanasta, Poker równoległy i Shadow Market (pomyłki nic nie dają), Kwadrat, Delfy i Eleusis (mają własny wybór siły).

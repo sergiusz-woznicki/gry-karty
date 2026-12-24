@@ -193,7 +193,7 @@ M. ZDOBYWANIE KART (ze stołu, z licytacji, z draftu)
  * Court [inne-court]: 2-4 os, 54k, szybka, K. DRA TAB CIE. Okazje: 8NKD. Miary: 2·2·3 +2. Autor/źródło: Scott Huntington (2013). W stronę 7 Cudów i Sushi Go; pary figur, jeden as, sumy w kolorach, joker daje dwie karty naraz.
  * Melders High [inne-melders-high]: 1-4 os, 52k, szybka, K S. DOB RYN TAB CIE. Okazje: 8NKD. Miary: 2·2·3 +2. Autor/źródło: Ákos Plesznivy. W stronę Indian Chief; cztery grupy w czterech rundach, każda punktuje inaczej, mniejsza grupa bierze pierwsza z wymiany. Na Stoliku bez solo.
  * Quarters [inne-quarters]: 2, 4 os, 52k, średnia, K. DRA SIL TAB CIE. Okazje: NKD. Miary: 2·3·4 +3. Autor/źródło: Ákos Plesznivy. W stronę 7 Cudów. Na Stoliku we dwoje.
- * Puzzle Poker [inne-puzzle-poker]: 2 os, 42k, szybka, K. SIA POK. Okazje: 8ND. Miary: 3·3·3 +0. Autor/źródło: Vincent Bugica (2024). Linie po trzy, układ daje następną kartę, środkowy rząd wspólny.
+ * Puzzle Poker [inne-puzzle-poker]: 2 os, 42k, szybka, K. SIA POK. Okazje: 8ND. Miary: 3·3·3 +0. Autor/źródło: Vincent Bugica (2024). Linie po trzy, układ daje następną kartę, środkowy rząd wspólny. Równa liczba tur domyślnie [Z], oryginał w opcji.
  * Seven Waters [inne-seven-waters]: 1-2 os, 54k, średnia, K S. SIA RYN TAB. Okazje: DS. Miary: 2·3·4 +3. Autor/źródło: Kevin Privalle (2021). W stronę 7 Cudów Świata: Pojedynek; solo z automą, trzy poziomy [P].
 
 

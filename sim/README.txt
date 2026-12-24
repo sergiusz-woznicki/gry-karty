@@ -130,6 +130,7 @@ node slabszy.mjs 60 schnapsen hex                słabszy przeciwnik Stolika: wy
  node uczta.mjs 100 500                            Feast Regale solo: rozdań, szerokość szukania
  TYLKO=mocny node trefl.mjs 25 40 1 7              Club♣Fight: partii mocnego, prób, jokery, ziarno (bez TYLKO wszyscy gracze); dzielić na części z różnym ziarnem
  TYLKO=mocny node bagno.mjs 25 25 7                Swamp: partii mocnego, prób, ziarno
+ node tury.mjs puzzlepoker 500 60 '{"koniec":"org"}'   dowolna gra Stolika we dwoje: ile tur ma zaczynający, kto kończy i kto wtedy wygrywa (partii, prób, opcje)
  node puzzle.mjs 24 150 1                          Puzzle Poker: bot Stolika przeciw chciwemu (partii, prób, ziarno)
  TYLKO=mocny node alpy.mjs 25 8 zwykly 11           Alpine Solitaire: partii, prób, tryb (lagodny|zwykly|ostry), ziarno
  TYLKO=mocny node skyway.mjs 40 10 21              Skyway: partii, prób, ziarno
