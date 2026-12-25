@@ -123,6 +123,7 @@ G. LEWOWE Z MELDUNKAMI (układy z ręki dają punkty)
 H. INNE LEWOWE (bez licytacji i zapowiedzi)
 ==============================================
 
+ * Finesse [tt-finesse]: 4 os, 64k, średnia, K. LEW ODK. Okazje: NK. Miary: 2·2·4 +4. Autor/źródło: Miles Edward Allen (1990). Bez licytacji; wychodzisz z ręki albo jedną z trzech odkrytych kart przed partnerem, atu to kolor pierwszej karty, najwięcej punktów za równo 10 lew.
  * German Whist [tt-german-whist]: 1-2 os, 52k, szybka, K S*. LEW DOB. Okazje: 8DS. Miary: 2·1·4 +5. Autor/źródło: gra tradycyjna.
  * Duck Soup [tt-duck-soup]: 2 os, 52k, średnia, K. LEW DOB. Okazje: ND. Miary: 2·2·4 +4. Autor/źródło: David Parlett. Najpierw bije najniższa, potem najwyższa, punkty z obu części się mnoży.
  * Vidrasso [tt-vidrasso]: 2 os, 36k, średnia, K. LEW. Okazje: ND. Miary: 2·2·4 +4. Autor/źródło: Sean Ross (2021). W stronę Schnapsena; bije najniższa, punktuje najwyższa, atutem kolor i wartość, część kart odkryta na stole.

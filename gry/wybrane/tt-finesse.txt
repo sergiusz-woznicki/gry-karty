@@ -1,0 +1,76 @@
+FINESSE
+4 os w parach, rozdanie ok. 5 min, mecz ok. 6 rozdań (albo krótszy, do 25: 3-4). Lewowa bez licytacji. Autor: Miles Edward Allen (1990).
+Talia: 64k z dwóch talii 52k: jedna cała, z drugiej tylko W D K. Bez jokerów. Najlepiej jednakowe koszulki.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: przed każdym leżą trzy odkryte karty, którymi wychodzi jego partner. Pierwsza zagrana karta ustala atu. Większość lew daje punkty, najwięcej równo dziesięć.
+
+
+Rozdanie
+
+ * Partnerzy siedzą naprzeciw siebie. Rozdajecie na zmianę.
+ * Każdy dostaje 13 kart na rękę i 3 odkryte na stół przed siebie.
+ * Kartami przed tobą gra partner, a ty jego. Swoich nie wolno ci zagrać.
+ * W każdym kolorze są po dwa walety, dwie damy i dwa króle.
+
+
+Wyjście
+
+ * Pierwszy wychodzi gracz po rozdającym, potem zwycięzca lewy.
+ * Wychodzisz kartą z ręki albo jedną z trzech leżących przed partnerem.
+ * Kolor pierwszej karty w rozdaniu to atu.
+ * Kto zaczyna rozdanie asem, może zapowiedzieć: bez atu.
+
+
+Lewa po wyjściu z ręki
+
+ * Zwyczajnie: każdy dokłada po karcie z ręki.
+
+
+Lewa po wyjściu ze stołu
+
+ * Karta liczy się jako zagrana z miejsca partnera, więc następny gra przeciwnik siedzący po nim.
+ * Ty też dokładasz do tej lewy, z ręki. Partner nie gra.
+ * Po lewie, przed następnym wyjściem, partner uzupełnia puste miejsce kartą z ręki, odkrytą.
+ * Jeśli wygrała karta ze stołu, lewę bierze i wychodzi partner, bo leżała przed nim.
+
+ Przykład: przed partnerem leży A♥. Wychodzisz nim, prawy daje 6♥, ty 3♥, lewy 9♥. Bierze partner. Kładzie na stół 5♠ i wychodzi: z ręki albo kartą leżącą przed tobą.
+
+
+Co wolno dołożyć
+
+ * Do koloru. Nie masz go: dowolna karta. Nie musisz bić ani dawać atu.
+ * Bierze najwyższe atu, a bez niego najwyższa karta koloru wyjścia. As najwyższy.
+ * Z dwóch równych wygrywa zagrana wcześniej.
+
+
+Zapis (po 13 lewach)
+
+ * Para z większością lew: 7 lew 2 punkty, 8 lew 5, 9 lew 10, 10 LEW 20, 11 lew 10, 12 lew 5, 13 lew 2.
+ * Ostatnia lewa: 4 punkty dla pary, która ją wzięła, także tej z mniejszością.
+ * Minus: para z większością traci po 3 za każdy atut, który został na stole przed nią. Bez atu: za każdego asa, króla, damę i waleta.
+ * Minus zabiera najwyżej to, co para zdobyła w tym rozdaniu, razem z ostatnią lewą. [P]
+ * Mecz do 42 z przewagą co najmniej 5. Mniejsza przewaga: gracie dalej, aż będzie 5 albo ktoś dojdzie do 60, wtedy wygrywa wyższy wynik.
+ * Krócej: do 25, też z przewagą 5, najdalej do 43. [Z]
+
+ Przykład: atu ♥, macie 9 lew i ostatnią, a przed partnerem został 4♥. Wy 10 + 4 - 3 = 11, oni 0.
+
+
+Podpowiedzi
+
+ * Wyjście ze stołu przenosi grę do partnera, gdy karta wygra, i przy okazji zmienia mu wybór na stole.
+ * Uzupełniasz: połóż kolor, którego na stole brakuje, żeby partner miał z czego wybierać. Pod koniec nie kładź atu, bo możecie nie zdążyć nim wyjść.
+ * Partner dokłada kolor, który już na stole leży? Pewnie się go pozbywa.
+ * Macie dziesięć lew: resztę oddaj, ale najlepiej nie ostatnią. Przeciwnicy mają dziesięć: wciśnij im jedenastą, stracą połowę.
+ * Słabe karty w parze: zachowaj coś na ostatnią lewę.
+
+
+Skąd te liczby (sim/finesse.mjs i sim/mocni.mjs, bot Stolika)
+
+ * 2000 rozdań, 100 prób na ruch: para z większością ma 7, 8, 9 albo 10 lew prawie równie często (22-25%), 11 lub więcej w 5%. Dlatego dziesiąta lewa jest warta walki, a jedenasta zdarza się rzadko.
+ * Ostatnią lewę bierze para z mniejszością w 23% rozdań. Minus za karty na stole pada w 14%.
+ * Ze stołu wychodzi się w 6 lewach z 13. Para, która tego nie robi, wygrywa 28% rozdań (1600 rozdań).
+ * Bez atu 4% rozdań; zakaz tej zapowiedzi nic nie zmienia (50% wygranych).
+ * Para zaczynająca rozdanie ma średnio 3 punkty przewagi, stąd rozdawanie na zmianę.
+ * Mocna para (200 prób) przeciw prostej (15): 69% rozdań, 91% meczów po 6 rozdań (192 mecze).
+ * Mecz do 42: średnio 5,6 rozdania, od 2 do 12. Do 25: 3,5, od 2 do 8 (po 200 meczów).
