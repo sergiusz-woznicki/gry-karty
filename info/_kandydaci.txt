@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 38, czeka 0, do decyzji 21, nieznane 10, odradzam 46, odrzucone 34.
+ Dziś: zrobione 38, czeka 14, do decyzji 9, nieznane 8, odradzam 46, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -171,43 +171,51 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Gauntlet: The Twenty Trials: solo, dwa tryby (Lee Stemkoski, 2025). Plik solo-gauntlet.
    + krótka, dobra gra wygrywa prawie zawsze, losowa rzadko; drugi tryb: ty układasz próby. - ciągłe dodawanie i odejmowanie, na Stoliku pasujące karty są podświetlone. Pojedynek dla dwojga z oryginału niezrobiony.
 
-(Zasady przeczytane 2026-12-25, najciekawsze na górze. Teksty: _ref/zasady/nieznane/, PDF-y w podfolderze pdf.)
-[DO DECYZJI] Kni54ts: solo, konkurs 2022, 1. solo (thread/2946002), 30-50 min.
+(KOLEJKA, zgoda usera 2026-12-25: robić po kolei, od góry. Teksty zasad: _ref/zasady/nieznane/, PDF-y w podfolderze pdf.)
+[CZEKA] Kni54ts: solo, konkurs 2022, 1. solo (thread/2946002), 30-50 min.
    Mały Mage Knight na 54 kartach: wędrujesz po odkrywanym świecie, bijesz wrogów, pokonanych bierzesz do talii, każda karta bokiem działa jako 1, rany zapychają rękę, awans daje mocniejsze zagrania, na końcu dwa miasta. Czas ucieka: wróg co dzień zabiera kartę.
    + dokładnie twoja inspiracja, wszystko z samych kart, talia rośnie. - dużo zasad, dodawanie wartości (policzy Stolik), dużo miejsca na stole.
-[DO DECYZJI] Hi MiLo!: koop 3-5, także solo i we dwoje z odkrytym dziadkiem, lewy, 54, 2022 (thread/2798410).
+[CZEKA] Hi MiLo!: koop 3-5, także solo i we dwoje z odkrytym dziadkiem, lewy, 54, 2022 (thread/2798410).
    Każda lewa ma własną regułę, z góry widoczną: który kolor i czy bierze najwyższa, środkowa czy najniższa karta. Umawiacie się, kto weźmie najwięcej, kto najmniej, a kto pośrodku, i wszystkim musi się udać.
    + blisko The Crew (ocena 5), regułę każdej lewy da się planować. - zapowiedź ogólna, nie dokładna; partner bot musi się domyślać.
-[DO DECYZJI] Equilibriscola: 4 os w parach albo 2 os, lewy z licytacją, konkurs 2022, 5. wieloosobowa (thread/2970461).
+[CZEKA] Dibble: 2 os, wspinaczka (Bryce Carter, 2026), 39 kart + 5 punktowych + 2 jokery, 10 min. Zasady: play.jamesdamore.com/dibble/rules, tekst w _ref/zasady/nieznane/dibble.txt.
+   Pięć zakrytych kart punktowych, każda przypisana do rodzaju układu. Kto spasuje, oddaje kartę o krok rywalowi, ale może jedną podejrzeć albo dwie zamienić w ciemno. Kto pierwszy skończy karty, może zgadywać, co ma w rzędzie: wszystko trafione liczy się podwójnie, jeden błąd daje zero.
+   + krewna Haggis i Crisps!, pas też coś daje, podwajać czy nie, spór o te same karty. - trzeba pamiętać, co się widziało (Stolik pamięta za ciebie).
+[CZEKA] Equilibriscola: 4 os w parach albo 2 os, lewy z licytacją, konkurs 2022, 5. wieloosobowa (thread/2970461).
    Licytujesz kolor, bez atu albo wszystkie atu i liczbę punktów. W atu kolejność jest odwrócona: figury są warte najwięcej, a najłatwiej je zabrać. We dwoje przez pierwsze osiem lew dobiera się z talii.
    + licytacja i kontrakt jak w brydżu, trzy różne rodzaje gry. - oczka i sporo premii, liczy Stolik.
-[DO DECYZJI] Deprived: 2-4 os, 54, 2020, 2. miejsce (thread/2335608), 15-30 min.
+[CZEKA] Deprived: 2-4 os, 54, 2020, 2. miejsce (thread/2335608), 15-30 min.
    Cztery rzędy: dobieranie, leczenie, atak, punkty. Ulepszenie rzędu kosztuje tyle kart z ręki, o ile skaczesz. W turze dwie akcje. Wygrywa się punktami albo wybijając rywali.
    + zakup boli, silnik rośnie, dwie drogi do wygranej. - może się okazać, że dobieranie jest zawsze pierwsze, jak biura w Industry; moce bohaterów są tylko na obrazkach kart.
-[DO DECYZJI] Finesse: pagat, lewy, 4 os w parach, bez licytacji (Miles Edward Allen, 1990).
+[CZEKA] Finesse: pagat, lewy, 4 os w parach, bez licytacji (Miles Edward Allen, 1990).
    Każdy ma przed sobą trzy odkryte karty, którymi wychodzi jego partner; wyłożoną uzupełnia się z ręki. Pierwsza wyłożona karta ustala atu. Najwięcej punktów za 10 lew, za komplet mało, minus za atuty zostawione na stole.
    + blisko brydża, uzupełniana karta mówi coś partnerowi. - 64 karty (dwa komplety figur), na papierze trzeba dwóch talii.
-[DO DECYZJI] Sacrifice: 2 os, 54, 2021, 2. miejsce (thread/2633925), 20-30 min.
+[CZEKA] Sacrifice: 2 os, 54, 2021, 2. miejsce (thread/2633925), 20-30 min.
    Lewy z budową talii: płacisz dwiema kartami o sumie równej kupowanej, potem bijesz się o figurę. Zwycięzca bierze słabą figurę do talii i poświęca swoje karty na punkty.
    + zakup boli, wygrana osłabia talię, atut zmienia się co rozdanie. - 14 rozdań; sprawdzić w symulacji, czy nie jedna droga, jak w Zaciągu.
-[DO DECYZJI] Skyline 54: 2-4 os, 54, 2018, 1. miejsce (thread/1895663), 15-30 min.
+[CZEKA] Skyline 54: 2-4 os, 54, 2018, 1. miejsce (thread/1895663), 15-30 min.
    Trzy rosnące stosy do wyboru: im bliższy bierzesz, tym więcej kart dokładasz do reszty dla rywali. Karty budują wieżowce, sąsiednie różnią się o jeden. Premie za pierwszą wysoką wieżę i długą podstawę.
    + draft i budowanie w stronę Sąsiadów i Łańcucha, sam decydujesz, kiedy skończyć. - wypatrywanie miejsc (podświetli Stolik).
-[DO DECYZJI] Across the Night: 2 os, konkurs 2022, 4. wieloosobowa (thread/2940422), 30 min.
+[CZEKA] Spandauer: 2 os, wspinaczka (Niko Lepka, 2026), 40 kart (bez 2, 8 i 9), 15-30 min. Zasady: _ref/Spandauer-3.pdf, tekst w _ref/zasady/nieznane/spandauer.txt.
+   Ręki nie wolno przekładać, a układ musi leżeć obok siebie. Zagraniem zbliżasz do siebie inne karty, pasem bierzesz kartę ze stołu albo przestawiasz własną. Kostka podwajania jak w tryktraku.
+   + układanie ręki, podwoić czy oddać rozdanie. - prawie pełna wiedza o ręce rywala, więc może ciągnąć w liczenie; sprawdzić w symulacji. Do rozstrzygnięcia przy pisaniu: kiedy dokładnie zabiera się pobity układ.
+[CZEKA] Across the Night: 2 os, konkurs 2022, 4. wieloosobowa (thread/2940422), 30 min.
    Zbieg porusza się w ukryciu po mapie z 26 kart i podkłada bomby, detektyw pyta o odległość i przeszukuje. Każda strona gra inaczej.
    + czegoś takiego nie mamy, a na Stoliku ukrywanie jest proste. - dwie talie; autor uważa, że zbieg ma lżej; Mgła ma u ciebie 1, choć tu jest z czego wnioskować.
-[DO DECYZJI] Sandcastle Solitaire: solo, konkurs 2023, 2. solo (thread/3148542), 5 min.
+[CZEKA] Sandcastle Solitaire: solo, konkurs 2023, 2. solo (thread/3148542), 5 min.
    Dobierasz od 1 do 7 kart i musisz położyć wszystkie po kolei, kolumna po kolumnie w jedną stronę. Zła karta przewraca kolumnę. Po turze przypływ zabiera karty za każdą stojącą.
    + ryzyko sam wybierasz, prawie bez zasad. - lekkie, sporo zależy od kart.
-[DO DECYZJI] The Farmer and the Deal: solo, 54, 2022, 1. miejsce (thread/2840783), 10-30 min.
+[CZEKA] The Farmer and the Deal: solo, 54, 2022, 1. miejsce (thread/2840783), 10-30 min.
    Z dwóch kart używasz jednej, a druga przepada, albo obie wracają na spód. Kopiesz (♠), siejesz (♣), pielęgnujesz (♥), sprzedajesz (♦), każda karta nie wyższa od poprzedniej, zanim działka dojdzie na wierzch talii.
    + krótkie decyzje, każda kosztuje; kampania na pięć lat. - z czasem warto pamiętać, co wróciło na spód.
-[DO DECYZJI] Android Whist: 2 os, pagat (Tuomas Korppi, 2014).
+[CZEKA] Android Whist: 2 os, pagat (Tuomas Korppi, 2014).
    Wist, w którym twoim partnerem jest robot. Nie widzisz jego kart, ale wydajesz mu polecenia: przepuść, przebij, wyjdź w najdłuższy. Widzisz karty robota przeciwnika.
    + krótkie zasady, wnioskowanie o ręce partnera, dobre na Stolik. - zwykły wist bez licytacji, atu z przypadku.
-[DO DECYZJI] Chapel: solo, konkurs 2024, 7. solo (thread/3360803), 20-30 min.
+[CZEKA] Chapel: solo, konkurs 2024, 7. solo (thread/3360803), 20-30 min.
    Goście wchodzą w trzy przejścia i przepychają stojących: kto kogo ruszy, zależy od koloru i wartości. Zapełniasz pary ławek, figura doprowadzona na przód je punktuje.
    + mało wyborów na turę, ale skutki się ciągną; pomysł, jakiego nie mamy. - tabela „kto kogo przepycha”.
+
+(Słabsze, bez decyzji usera; wrócić po kolejce.)
 [DO DECYZJI] The Franciscan Diamond: 2-4 os, 18 kart, lewy, konkurs 2022, 2. wieloosobowa (thread/2970982), 20-40 min.
    Tajna rola: jeden kolor daje ci punkty, inny odbiera. Przed lewami podajecie sobie karty trzy razy. Lewę bierze najniższa karta, a kolor wrogi bije.
    + podawanie i ukryte cele. - osiem rozdań tą samą rolą, we dwoje szybko widać, kim kto jest.
@@ -243,8 +251,6 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [NIEZNANE] Dragonscale: 54, 2020. Dokumenty z zasadami niedostępne (sprawdzone 2026-12-25).
 [NIEZNANE] Fold 'em: 54, 2024. Wątku z zasadami nie znalazłem (2026-12-25).
 [NIEZNANE] Captain Jack: 54, 2024. Wątku z zasadami nie znalazłem (2026-12-25).
-[NIEZNANE] Dibble: 2 os, geeklista 357483. Z opisu: wspinaczka jak w Haggis, wygrane układy przyciągają zakryte karty punktowe, blef przy zgadywaniu. Zasad w sieci nie znalazłem (2026-12-25).
-[NIEZNANE] Spandauer: 2 os, geeklista 357483. Z opisu: 18 kart, których nie wolno przekładać, dokładasz do układu rywala albo z niego zabierasz. Zasad w sieci nie znalazłem (2026-12-25).
 [NIEZNANE] Klondike TrickTaker: solo, lewy, geeklista 357483. Zasad w sieci nie znalazłem (2026-12-25).
 
 [ODRADZAM] Shadow Solitaire: konkurs 2025, 2. solo (thread/3581665). Dobierasz po jednej i dopasowujesz do zagrożeń; decyduje, co przyjdzie.
