@@ -66,6 +66,7 @@ Kolejność, gdyby kiedyś: Czwarty, mechanizm + zwykłe gry z ich zasadami, REA
 
 ROZBUDOWA KOLEKCJI
 Wszystko w info/_kandydaci.txt: stan i kolejność na górze, źródła na końcu.
+ [ ] NASTĘPNE (user 2026-12-25): wziąć gry [NIEZNANE] (70): przeczytać zasady, każdej dać stan [DO DECYZJI] albo [ODRADZAM] z powodem, potem lista do decyzji usera.
 
 [ZROBIONE] SIŁA PRZECIWNIKA (zrobione 2026-12-24)
 - Słabszy: ustawienie w Menu strony głównej, domyślnie zwykły (decyzja usera: opcjonalne, jedno globalne). Bot-rywal z szansą 35% gra drugi albo trzeci ruch ze swojej listy; partner i podpowiedź bez zmian. Opis: stolik/README.txt.
