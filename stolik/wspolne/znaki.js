@@ -4,13 +4,13 @@
 //   🎴 dobierz   ♻ z odrzuconych   🗑 odrzuć   💥 usuń z gry   ↩ wraca   🔄 zamień   👁 podejrzyj   💰 pieniądze   ⚔ atak   🛡 ochrona   ❤ leczenie
 //   👣 ruch   ➡ przenieś   💤 uśpij   ❄ zamroź   ⏩ dodatkowa akcja   ★ dowolna karta   ⇅ u obu   ↓ tylko u siebie
 //   All In, symbole z kart (talie.js): ▮ fioletowa karta   ▯ biała   ⇄ biała ze strzałkami   ✋n ręka z liczbą   ◎ moneta   🌀 spirala   👁 oko
-//   🙃 na odwrót   ⭐ punkty   🎒 schowek   🎴⬅ do twojej talii   🌲 las   👤 ludzie albo pionek   💎 klejnot   💀 pułapka   🚪 wyjście
+//   🙃 na odwrót   ⭐ punkty   RYS.plecak schowek (własny rysunek)   🎴⬅ do twojej talii   🌲 las   👤 ludzie albo pionek   💎 klejnot   💀 pułapka   🚪 wyjście
 import { S, R, DRUGA, ZNAK, ranga } from './karty.js'; import { postac } from './klimat.js'; import { RYS } from './postacie.js'; import { ROSLINY, symbole, ikona, ikony } from '../spec/talie.js';
 const as = k => R(k) === 1 || R(k) === 14, fig = k => S(k) < 4 && R(k) > 10 && R(k) < 14, jok = k => S(k) === 4, ros = k => !!ROSLINY[k & 127];
 // moc zależna od koloru: tablica ♣ ♦ ♥ ♠
 const kolory = t => (s, k) => jok(k) ? null : t[S(k)];
 // doradcy: jeden na rangę, bez koloru; n: [nazwa, opis] asa, króla, damy, waleta
-const doradcy = n => (s, k, ja, stol) => { const i = !stol || jok(k) ? -1 : as(k) ? 0 : fig(k) ? 14 - R(k) : -1; return i < 0 ? null : [['🙃', '🔄', '👁', '🔄🎒'][i], n[i][1], true, n[i][0]]; };
+const doradcy = n => (s, k, ja, stol) => { const i = !stol || jok(k) ? -1 : as(k) ? 0 : fig(k) ? 14 - R(k) : -1; return i < 0 ? null : [['🙃', '🔄', '👁', '🔄' + RYS.plecak][i], n[i][1], true, n[i][0]]; };
 // All In: ikony symboli z karty (talie.js), opisy zależą od gry
 const symb = O => (s, k) => { const y = [...symbole(k)].map(x => /\d/.test(x) ? ['n', x] : [x, x]).filter(([x]) => O[x]); return y.length ? [ikony(y.map(x => x[1]).join('')), y.map(([x, n]) => `${ikona(n)} ${O[x].replace('#', n)}`).join('; ')] : null; };
 
