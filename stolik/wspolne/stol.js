@@ -19,6 +19,7 @@
 //   wyjasnij(s, ja) -> ['html', ...]                          okno „?”: co znaczy to, co teraz na ekranie (zadania, przyciski, pojęcia)
 //   uklady(s) -> [[nazwa, przykład, uwaga], ...]             okno „?”: ściąga układów na górze (wspolne/uklady.js; przykład np. '7♥ 7♣', figury J Q K A)
 //   zaznacz(s, karty) -> ruch | null                            zamiast tokenów: gracz zaznacza dowolne karty z ręki, gra składa z nich ruch (null: nie da się)
+//   zaznaczalne(s) -> [karta], pola(s) -> bool                 do zaznacz: co wolno zaznaczyć, gdy nie tylko rękę (Dibble: joker i karty stołu); pola: w tej fazie jednak tokeny (dotyka się pól)
 //   martwe(s) -> 'html' | null                                 zamiast podpowiedzi, gdy na pewno nie da się już wygrać (solver, szybko); tekst zaczyna się od „Najlepiej”
 //   sam(s): ruch gracza jest wymuszony i oczywisty (jedyny), gra go aplikacja
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
@@ -33,7 +34,7 @@
 // stół staje (Dalej / Cofnij), także gdy teraz twoja kolej: nic, co zrobił bot, nie znika bez obejrzenia.
 // Moce kart: wspolne/znaki.js (znak pod kartą, opis po dotknięciu, legenda w „?”); na stole: U.moc(karta), przy nazwie koloru: U.mocKol(kolor) w elemencie .nagl albo .zad
 import { tabelaUkladow } from './uklady.js'; import { legenda, moc, mocHTML } from './znaki.js'; import { klimatHTML, opisKlimatu, legendaKlimatu } from './klimat.js';
-import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, slabszy, stempel, ustawPref, naPoprzednia, zamknijOkno, zmienMotyw, znaczniki, pokrewne } from './ekran.js';
+import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, namysl, prefHTML, prz, slabszy, stempel, ustawPref, naPoprzednia, zamknijOkno, zmienMotyw, znaczniki, pokrewne } from './ekran.js';
 import { polaczenie, synchro } from './synchro.js'; import * as H from './historia.js';
 import { los, noweZiarno } from './los.js'; import { POMYLKI, klucz, kopia, kto, mysl, pewnosc } from './bot.js'; import * as C from './karty.js';
 
@@ -52,8 +53,8 @@ export const etykieta = (G, s, r) => G.etykieta ? G.etykieta(s, r) : String(r);
 // --- obraz stanu jako tekst: bez dostępu do ekranu, żeby test mógł sprawdzić, czy nie widać cudzych kart ---
 // ruchy podzielone na klikane w karty i pola (tokeny) oraz na przyciski; zaznaczone: dotknięte dotąd tokeny
 export function podziel(G, s, L, zazn) {
-  if (G.zaznacz) { // gry, w których zaznacza się dowolne karty z ręki (wspinaczkowe): ruch składa G.zaznacz z zaznaczonych kart
-    const przyciski = L.filter(r => typeof r === 'string'), m = zazn.length ? G.zaznacz(s, zazn.map(t => +t.slice(1))) : null; return { przyciski, pasuje: [], mozna: new Set(L.some(r => typeof r !== 'string') ? s.rece[s.tura].map(k => 'k' + k) : []), gotowy: m ? { r: m } : null }; }
+  if (G.zaznacz && !(G.pola && G.pola(s))) { // gry, w których zaznacza się dowolne karty z ręki (wspinaczkowe): ruch składa G.zaznacz z zaznaczonych kart
+    const przyciski = L.filter(r => typeof r === 'string'), m = zazn.length ? G.zaznacz(s, zazn.map(t => +t.slice(1))) : null; return { przyciski, pasuje: [], mozna: new Set(L.some(r => typeof r !== 'string') ? (G.zaznaczalne ? G.zaznaczalne(s) : s.rece[s.tura]).map(k => 'k' + k) : []), gotowy: m ? { r: m } : null }; }
   const zTokenem = [], przyciski = []; for (const r of L) { const t = tokeny(G, s, r); t ? zTokenem.push({ r, t }) : przyciski.push(r); }
   const zawiera = t => { const a = t.slice(); for (const z of zazn) { const i = a.indexOf(z); if (i < 0) return null; a.splice(i, 1); } return a; };
   const pasuje = zTokenem.map(x => ({ ...x, reszta: zawiera(x.t) })).filter(x => x.reszta), mozna = new Set(pasuje.flatMap(x => x.reszta)), gotowy = pasuje.find(x => !x.reszta.length);
@@ -161,7 +162,7 @@ export function stolik(G) {
   let odl = null; const glowna = () => odl || T, zapamietaj = () => pisz(T.kopia ? KOP : PAM, T), odlozKopie = () => { if (!odl) return; T = odl; odl = null; try { localStorage.removeItem(KOP); } catch { /* bez pamięci */ } };
   const zapisStolu = t => { const k = koniecMeczu(t); return H.zeStolu(G.id, t, k ? { d: t.zapis || stempel(), w: k.wygrana, t: k.tekst, p: t.m2.punkty } : null); };
   const zapiszMecz = () => H.zapisz(zapisStolu(glowna())).catch(x => console.warn('historia: ' + (x && x.message)));
-  function nowa(o) { odlozKopie(); if (T && T.m && szkoda()) zapiszMecz(); const m = kolejnyMecz(G, o, T && T.m, !!(T && T.m) && (T.gotowe || szkoda())); T = { v: G.v || 1, id: H.noweId(), o, m, ziarno: noweZiarno(), ruchy: [], ms: T ? T.ms : 800, gotowe: false, d: T && T.m ? Date.now() : 0 }; start(); } // d: ostatni ruch gracza (0 = świeży stół), dla kopii
+  function nowa(o) { odlozKopie(); if (T && T.m && szkoda()) zapiszMecz(); const m = kolejnyMecz(G, o, T && T.m, !!(T && T.m) && (T.gotowe || szkoda())); T = { v: G.v || 1, id: H.noweId(), o, m, ziarno: noweZiarno(), ruchy: [], gotowe: false, d: T && T.m ? Date.now() : 0 }; start(); } // d: ostatni ruch gracza (0 = świeży stół), dla kopii
   function start() { czysc(); log = []; wynik = null; s = odtworz(G, T.m, T.ziarno, T.ruchy); pauza = s.pauza || 0; if (T.gotowe) wynik = G.wynik(s); }
   function czysc() { poziom = null; zazn = []; podp = null; info = ''; dotk = ''; blad = ''; mysli = false; }
   let czekaNowa = null, zMenu = false; const trwa = (t = glowna()) => !!(t.ruchy.length || t.m.nr) && !koniecMeczu(t); // rozpoczęta gra (może być tylko z ruchami botów za oknem opcji)
@@ -175,8 +176,8 @@ export function stolik(G) {
         if (s.koniec) { if (!T.gotowe) { T.m2 = kopia(T.m); wynik = zamknij(G, T.m2, s); T.gotowe = true; const k = koniecMeczu(); if (!T.kopia) { if (k) zapiszWynik(k); zapamietaj(); zapiszMecz().then(doKopii); } } zapamietaj(); rysuj(); return; }
         zapamietaj(); rysuj(); if (stoje()) return; // np. lewa albo tura bota czeka na obejrzenie
         if (kto(G, s) === 0) { if (G.sam && G.sam(s)) { zagraj(G.ruchy(s)[0], true); continue; } return; }
-        const z = (T.ziarno + T.ruchy.length * 7919) >>> 0; let r = null; if (G.automat && G.automatWTle) { mysli = true; rysuj(); const w = await bot(T.ms, z); if (g !== gen) return; mysli = false; r = w.r; } else if (G.automat) r = G.automat(s, los(z));
-        if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(T.ms, undefined, slabszy() ? POMYLKI : 0); if (g !== gen) return; mysli = false; r = w.r; }
+        const z = (T.ziarno + T.ruchy.length * 7919) >>> 0; let r = null; if (G.automat && G.automatWTle) { mysli = true; rysuj(); const w = await bot(namysl(), z); if (g !== gen) return; mysli = false; r = w.r; } else if (G.automat) r = G.automat(s, los(z));
+        if (r === null || r === undefined || r === false) { mysli = true; rysuj(); const w = await bot(namysl(), undefined, slabszy() ? POMYLKI : 0); if (g !== gen) return; mysli = false; r = w.r; }
         zagraj(r);
       }
     } catch (x) { if (g === gen) { mysli = false; blad = x.message; console.warn(x.stack || x.message); rysuj(); } }
@@ -200,7 +201,7 @@ export function stolik(G) {
 
   async function podpowiedz() {
     const zle = G.martwe && G.martwe(s); if (zle) { podp = null; info = zle; rysuj(); return; }
-    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(gra.msPodp, T.ms * 2), undefined, 0, G.bezOcen ? null : figury()); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
+    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(gra.msPodp, namysl() * 2), undefined, 0, G.bezOcen ? null : figury()); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
     podp = new Map(); const naj = w.r, t = tokeny(G, s, naj); if (t) for (const x of t) podp.set(x, { naj: true, tekst: '' }); else podp.set('r' + klucz(naj), { naj: true, tekst: '' });
     const wart = w.oceny.filter(x => x.n > 3); if (!G.bezOcen) for (const x of wart) { const t = tokeny(G, s, x.r), k = t ? (t.length === 1 ? t[0] : null) : 'r' + klucz(x.r); if (k && (klucz(x.r) === klucz(naj) || !podp.get(k)?.naj)) /* karta polecanego układu zostaje podświetlona, choć da się ją zagrać i samą */ podp.set(k, { naj: klucz(x.r) === klucz(naj), tekst: wart.some(y => Math.abs(y.sr) >= 30) ? String(Math.round(x.sr)) : x.sr.toFixed(1).replace('.', ',').replace('-0,0', '0,0') }); }
     info = `Najlepiej: <b>${nazwaRuchu(naj)}</b>${w.n && !G.bezOcen && wart.length > 1 ? ` (${w.n} ${w.n % 10 > 1 && w.n % 10 < 5 && (w.n % 100 < 12 || w.n % 100 > 14) ? 'próby' : 'prób'})${uzasadnienie(w, r => pelnaNazwa(G, s, r))}` : ''}`; rysuj(); // co znaczą liczby: Menu, pod namysłem bota
@@ -260,7 +261,7 @@ export function stolik(G) {
     const html = w && esc(w.gora) + w.w.map(l => l.map(y => Array.isArray(y) ? `<button class="ruch" data-a="kopiaOd" data-i="${y[1]}">${esc(y[0]) || 'ruch'}</button>` : esc(y)).join('')).join('\n'), klik = w && w.w.some(l => l.some(Array.isArray));
     okno('rozdanie', `<h2>${tyt}${biez ? '' : ` <small>${dzien(x)}</small>`}</h2>${x.k && jednoRozdanie(x) ? `<p><b>${x.k.t}</b><br>${wartosci(x.o)}</p>` : ''}${zle ? '<p>Tego rozdania nie da się odtworzyć: gra zmieniła się od tego czasu.</p>' : `<div class="rzad lewo">${!biez && !x.k && ost ? prz('grajDalej', 'Graj dalej', 1) : ''}${w ? prz('kopiujPrzebieg', 'Kopiuj') : ''}</div><p id="kopia"></p>${klik ? '<p>Dotknij swojego ruchu, żeby zagrać od tego miejsca. To będzie kopia: ta gra i wyniki się nie zmienią.</p>' : ''}${w ? `<div class="zasady">${html}</div>` : '<p>Jeszcze nic się nie wydarzyło.</p>'}`}`, { poprzednia });
   }
-  const naStol = t => { T = { v: G.v || 1, ms: glowna().ms, ...t }; start(); pauza = s.pauza || 0; zapamietaj(); zMenu = false; zamknijOkno(); dalej(); };
+  const naStol = t => { T = { v: G.v || 1, ...t }; start(); pauza = s.pauza || 0; zapamietaj(); zMenu = false; zamknijOkno(); dalej(); };
   const usunZHistorii = async a => { const d = a.filter(x => x.k).map(x => x.k.d); if (d.length) { skresl(a.filter(x => x.k).map(x => x.k)); pisz(WYN, czytaj(WYN, []).filter(x => !d.includes(x.d))); } if (a.some(naStole)) { glowna().id = H.noweId(); pisz(PAM, glowna()); } await H.skasuj(a).catch(() => {}); if (!naPoprzednia()) okna.historia(); doKopii(); };
   // usuwanie zawsze pyta; Nie, ×, Esc i wstecz wracają do listy w to samo miejsce
   let doUsuniecia = []; const zapytajUsun = (a, tyt, co, dop = '') => { doUsuniecia = a; okno('usun', `<h2>${tyt}</h2><p>${co} Tego nie da się cofnąć${polaczenie() ? ' (zniknie też z kopii na GitHubie)' : ''}.${dop}</p><div class="rzad lewo">${prz('usunTak', 'Tak, usuń')}${prz('zamknij', 'Nie, wróć')}</div>`, { poprzednia: () => okna.historia() }); };
@@ -271,12 +272,12 @@ export function stolik(G) {
     otworzRozdanie(b) { const { x } = otwarte; stronaRozdania(x, +b.dataset.i, { poprzednia: () => stronaMeczu(x) }); },
     grajDalej() { const { x, i } = otwarte, r = x.roz[i]; if (naStole(x)) { if (odl) return A.wrocDoGry(); zMenu = false; zamknijOkno(); return rysuj(); } const m2 = r.p && poRozdaniu(r); odlozKopie(); if (szkoda()) zapiszMecz(); naStol(kopia({ id: x.id, o: { ...domyslne(G), ...x.o }, m: r.m, ziarno: r.z, ruchy: r.r, gotowe: !!r.p, ...(r.p ? { m2 } : {}), d: Date.now() })); },
     kopiaOd(b) { const { x, i, zKopii } = otwarte, r = x.roz[i], op = { d: zKopii ? zKopii.d : dzien(x), nr: jednoRozdanie(x) ? 0 : r.m.nr + 1 }; if (!odl) odl = T; naStol(kopia({ o: { ...domyslne(G), ...x.o }, m: r.m, ziarno: r.z, ruchy: r.r.slice(0, +b.dataset.i), gotowe: false, d: Date.now(), kopia: op })); },
-    wrocDoGry() { odlozKopie(); gen++; try { start(); } catch { T = { ms: T.ms }; nowa(domyslne(G)); } zMenu = false; zamknijOkno(); dalej(); },
+    wrocDoGry() { odlozKopie(); gen++; try { start(); } catch { T = {}; nowa(domyslne(G)); } zMenu = false; zamknijOkno(); dalej(); },
     kopiujPrzebieg() { const { x, i } = otwarte, r = x.roz[i], t = przebieg(G, r.m, r.z, r.r, 0); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('kopia').textContent = 'Skopiowane do schowka.'; }, () => { $('kopia').textContent = 'Nie udało się skopiować.'; }); },
   };
   const okna = {
     // Menu = strona główna gry: tu się wchodzi ze spisu, tu wracają podstrony (rozdanie, mecz, historia, zasady); opcje i Nowa gra tutaj
-    menu(x) { const O = glowna().o; zMenu = true; okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci(O) ? `<br>Teraz: ${wartosci(O)}.` : ''}</p>${znaczniki()}${pokrewne()}${T.kopia ? `<p>Na stole ${opisKopii().replace('K', 'k')}</p><div class="rzad lewo">${prz('wznow', 'Wznów kopię', 1)}${prz('wrocDoGry', 'Wróć do gry')}</div>` : trwa() ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(O[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Nowa gra', !trwa() && !T.kopia)}</div><div class="rzad lewo">${prz('rozdanie', 'Rozdanie')}${maMecz(T) ? prz('mecz', 'Mecz') : ''}${prz('historia', 'Historia')}${prz('zasady', 'Zasady')}</div>${prefHTML()}<label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${G.bezOcen ? '' : `<p><small>Podpowiedź: bot rozgrywa z tego miejsca wiele prób, bez podglądania zakrytych kart. Liczba przy ruchu to średnia przewaga na koniec rozdania (${typeof G.jednostka === 'function' ? G.jednostka(s) : G.jednostka || 'punkty'}). „Prawie to samo” i „wszystko jedno”: próby nie widzą różnicy, która by coś znaczyła. „Potem zwykle”: twoje następne ruchy, które w większości prób wychodzą najlepiej; to kierunek, a nie zobowiązanie. Dłuższy namysł daje więcej prób.</small></p>`}<p><small>Wersja ${window.WERSJA}.</small></p>`, { wpis: x === true ? 0 : 1 }); }, // x === true: bez wpisu w historii (wejście, powrót z podstrony)
+    menu(x) { const O = glowna().o; zMenu = true; okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci(O) ? `<br>Teraz: ${wartosci(O)}.` : ''}</p>${znaczniki()}${pokrewne()}${T.kopia ? `<p>Na stole ${opisKopii().replace('K', 'k')}</p><div class="rzad lewo">${prz('wznow', 'Wznów kopię', 1)}${prz('wrocDoGry', 'Wróć do gry')}</div>` : trwa() ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(O[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Nowa gra', !trwa() && !T.kopia)}</div><div class="rzad lewo">${prz('rozdanie', 'Rozdanie')}${maMecz(T) ? prz('mecz', 'Mecz') : ''}${prz('historia', 'Historia')}${prz('zasady', 'Zasady')}</div>${prefHTML()}${G.bezOcen ? '' : `<p><small>Podpowiedź: bot rozgrywa z tego miejsca wiele prób, bez podglądania zakrytych kart. Liczba przy ruchu to średnia przewaga na koniec rozdania (${typeof G.jednostka === 'function' ? G.jednostka(s) : G.jednostka || 'punkty'}). „Prawie to samo” i „wszystko jedno”: próby nie widzą różnicy, która by coś znaczyła. „Potem zwykle”: twoje następne ruchy, które w większości prób wychodzą najlepiej; to kierunek, a nie zobowiązanie. Dłuższy namysł daje więcej prób.</small></p>`}<p><small>Wersja ${window.WERSJA}.</small></p>`, { wpis: x === true ? 0 : 1 }); }, // x === true: bez wpisu w historii (wejście, powrót z podstrony)
     nowa() { okna.menu(); }, // „Nowa gra” po końcu meczu: Menu z opcjami
     // Historia (mecze) -> Mecz (zapis i rozdania) -> Rozdanie (przebieg). Oglądanie nie zmienia gry na stole.
     async historia() { const co = widac(), a = await mecze().catch(() => null); if (widac() !== co) return; pokazane = a || []; const S = pokazane.filter(x => x.k), w = S.filter(x => x.k.w === true).length, r = S.filter(x => x.k.w === null).length;
@@ -313,10 +314,10 @@ export function stolik(G) {
     const d = podziel(G, s, L, zazn);
     if (i < 0 && d.gotowy && d.pasuje.length === 1) return mojRuch(d.gotowy.r); info = ''; if (i < 0 && om) dotk = om; rysuj();
   });
-  document.addEventListener('change', e => { if (e.target.id === 'ms') { T.ms = +e.target.value; zapamietaj(); if (odl) { odl.ms = T.ms; pisz(PAM, odl); } } if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); poziom = null; C.ustawFigury(figury()); } });
+  document.addEventListener('change', e => { if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); poziom = null; C.ustawFigury(figury()); } });
   poWstecz((co, doMenu) => { if (doMenu) okna.menu(true); else { zMenu = false; rysuj(); } }); // wstecz z podstrony Menu: z powrotem do Menu
   pilnujRozmiaru(); T = czytaj(PAM, null);
-  try { if (!T || T.v !== (G.v || 1)) throw 0; if (!T.id) T.id = H.idStarego(T); start(); } catch { T = { ms: (T && T.ms) || 800 }; nowa(domyslne(G)); }
+  try { if (!T || T.v !== (G.v || 1)) throw 0; if (!T.id) T.id = H.idStarego(T); start(); } catch { T = {}; nowa(domyslne(G)); }
   if (G.opcje && G.opcje.length) { const brak = G.opcje.filter(o => !(o.id in T.o)); for (const o of brak) T.o[o.id] = domyslne({ opcje: [o] })[o.id]; }
   { const k = czytaj(KOP, null); if (k && k.v === (G.v || 1)) { odl = T; T = k; try { start(); } catch { odlozKopie(); start(); } } } // kopia do ćwiczenia zostaje na stole po odświeżeniu
   window.gra = { G, stan: () => T, s: () => s, ziarno(z, o) { odlozKopie(); if (o) T = { ...T, id: H.noweId(), o, m: nowyMecz(G, o, z) }; delete T.m2; T.gotowe = false; T.ziarno = z; T.ruchy = []; zamknijOkno(); start(); dalej(); }, spokoj: () => !mysli, msPodp: 1500 }; // do testów

@@ -1,0 +1,20 @@
+// Dibble na bocie i zasadach Stolika: jak często zachodzi każda reguła i ile daje. node sim/dibble.mjs [rozdań] [próby A,B] [bez dla A: zgad|pod|zam|joker] [ziarno]
+// A siedzi na zmianę na obu miejscach, każde rozdanie grane dwa razy z zamianą miejsc; „bez”: A nie używa tej możliwości (bez pod: tylko zamienia, bez zam: tylko podgląda). WATKI=ile procesów
+import { spawn } from 'node:child_process'; import { availableParallelism } from 'node:os'; import G from '../stolik/gry/dibble.js'; import { los } from '../stolik/wspolne/los.js'; import { mysl } from '../stolik/wspolne/bot.js'; import { nowyMecz } from '../stolik/wspolne/stol.js';
+const [, , N_ = 400, pr = '200,200', bez = '', Z_ = 1] = process.argv, N = +N_, P = pr.split(',').map(Number), ZERO = () => ({ n: 0, dA: 0, kw: 0, wA: 0, wB: 0, zacz: 0, zaczR: 0, out: 0, outR: 0, ruchow: 0, pas: 0, pasDarmo: 0, pod: 0, zam: 0, joker: 0, jokD: 0, zgad: 0, pewne: 0, pytany: 0, zgaduje: 0, traf: 0, drugi: 0, zero: 0, pkt: 0, t0: 0, t1: 0, t2: 0, t3: 0, t4: 0 });
+if (!process.env.CZ) {
+  const W = +process.env.WATKI || Math.max(1, availableParallelism() - 2), t0 = Date.now(), S = ZERO();
+  await Promise.all(Array.from({ length: W }, (_, i) => new Promise(r => { const x = spawn(process.execPath, process.argv.slice(1), { env: { ...process.env, CZ: `${i}/${W}` } }); let o = ''; x.stdout.on('data', d => { o += d; }); x.stderr.on('data', d => process.stderr.write(d)); x.on('close', () => { const y = JSON.parse(o); for (const k in S) S[k] += y[k]; r(); }); })));
+  const f = k => (S[k] / S.n).toFixed(2), sr = S.dA / S.n, od = Math.sqrt(S.kw / S.n - sr * sr);
+  console.log(`próby ${pr}${bez ? `, A bez: ${bez}` : ''}: A ${(100 * S.wA / S.n).toFixed(1)}%, B ${(100 * S.wB / S.n).toFixed(1)}% rozdań; przewaga A ${sr.toFixed(2)} ± ${(od / Math.sqrt(S.n)).toFixed(2)} pkt (${(sr / od).toFixed(2)} odch.); ${S.n} rozdań, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`zaczynający wygrywa ${(100 * S.zacz / S.zaczR).toFixed(0)}%, kończący karty ${(100 * S.out / S.outR).toFixed(0)}% rozstrzygniętych; ruchów ${f('ruchow')}, pasów ${f('pas')} (bez przesunięcia ${f('pasDarmo')}), podglądów ${f('pod')}, zamian ${f('zam')}, jokerów ${f('joker')} (dokłada ${f('jokD')}); punktów na gracza ${(S.pkt / S.n / 2).toFixed(2)}`);
+  console.log(`rząd znany w całości (podwójnie bez ryzyka) ${f('pewne')}, pytanych ${f('pytany')}, zgaduje ${f('zgaduje')}, trafia ${(100 * S.traf / Math.max(1, S.zgaduje)).toFixed(0)}%, zgaduje drugi ${f('drugi')}; układy: jedna ${f('t0')}, para ${f('t1')}, trójka ${f('t2')}, ciąg 2 ${f('t3')}, ciąg 3 ${f('t4')}`);
+} else {
+  const [cz, W] = process.env.CZ.split('/').map(Number), S = ZERO();
+  for (let i = cz; i < N; i += W) { const z = +Z_ * 100000 + (i >> 1), A = i & 1, m = nowyMecz(G, { dl: '4' }, z), s = G.rozdaj(m, los(z)), l = los(z * 3 + i), zac = s.tura; let zg = 0;
+    while (!s.koniec) { const p = s.tura; let g = G; if (p === A && bez) g = { ...G, kandydaci: (d, L) => { L = G.kandydaci(d, L); if (d.tura !== A) return L; const X = L.filter(r => bez === 'zgad' ? r !== 'zgaduj' : bez === 'joker' ? !r.j : r.a !== bez); return X.length ? X : L; } };
+      const L = G.ruchy(s), K = g.kandydaci(s, L), n = P[p === A ? 0 : 1], r = K.length === 1 ? K[0] : n ? mysl(g, s, { prob: n, ms: 1e9, los: l }).r : G.szybki(s, K, l);
+      if (r === 'pas') { S.pas++; if (s.poz[s.top.t] === s.kto) S.pasDarmo++; } else if (r.a) S[r.a]++; else if (r.j) { S.joker++; if (r.j === 'd') S.jokD++; S['t' + r.t]++; } else if (r.t !== undefined) S['t' + r.t]++; if (s.faza === 'czy') { S.pytany++; if (r === 'zgaduj') { S.zgaduje++; zg = 1; } } G.graj(s, r); S.ruchow++; }
+    const w = G.wynik(s).punkty, d = w[A] - w[1 - A]; S.n++; S.dA += d; S.kw += d * d; if (d > 0) S.wA++; if (d < 0) S.wB++; S.pkt += w[0] + w[1]; if (d) { S.zaczR++; S.outR++; if (w[zac] > w[1 - zac]) S.zacz++; if (w[s.out] > w[1 - s.out]) S.out++; } if (zg && s.mn[s.zgaduje] === 2) S.traf++; if (s.zgaduje >= 0 && s.zgaduje !== s.out) S.drugi++; if (!zg && s.zgaduje >= 0) S.pewne++; }
+  console.log(JSON.stringify(S));
+}

@@ -49,15 +49,14 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') addEventLi
   wpisy = 0; zamknijOkno(); poZamknieciu(co, false); });
 
 // preferencje wspólne dla całego Stolika (każda strona czyta to samo)
-export const PREF = { talia: ['Talia', [['4', 'czterokolorowa'], ['2', 'dwukolorowa: czarne i czerwone']]], licytacja: ['Licytacja', [['pelna', 'pełna tabela'], ['kompakt', 'kompaktowa: wysokość i miano']]], figury: ['Figury', [['pl', 'polskie: A K D W'], ['ang', 'angielskie: A K Q J']]] };
+export const PREF = { talia: ['Talia', [['4', 'czterokolorowa'], ['2', 'dwukolorowa: czarne i czerwone']]], licytacja: ['Licytacja', [['pelna', 'pełna tabela'], ['kompakt', 'kompaktowa: wysokość i miano']]], figury: ['Figury', [['pl', 'polskie: A K D W'], ['ang', 'angielskie: A K Q J']]], namysl: ['Namysł bota', [['zwykly', 'zwykły (ok. 1 s)'], ['krotki', 'krótki (poniżej 0,5 s)'], ['dlugi', 'długi (ok. 3 s)']]], przeciwnik: ['Przeciwnik', [['zwykly', 'zwykły'], ['slabszy', 'słabszy: czasem gra gorszy ruch']]] };
 // litery figur W D K A albo J Q K A: z preferencji (domyślnie polskie; dawne „jak w grze” też daje polskie)
 export const figury = () => pref('figury') === 'ang' ? 'JQKA' : 'WDKA';
 export const pref = k => { try { const v = localStorage.getItem('stolik-' + k); if (PREF[k][1].some(x => x[0] === v)) return v; } catch { /* brak */ } return PREF[k][1][0][0]; };
 export const ustawPref = (k, v) => { try { localStorage.setItem('stolik-' + k, v); } catch { /* do odświeżenia */ } };
 export const prefHTML = () => Object.entries(PREF).map(([k, [n, l]]) => `<label>${n}: <select data-pref="${k}">${l.map(([v, t]) => `<option value="${v}" ${pref(k) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('');
-// siła przeciwnika: tylko w Menu strony głównej, wspólna dla gier Stolika (brydż jej nie używa); działanie: bot.js, POMYLKI
-export const slabszy = () => { try { return localStorage.getItem('stolik-przeciwnik') === 'slabszy'; } catch { return false; } };
-export const przeciwnikHTML = () => `<label>Przeciwnik: <select data-pref="przeciwnik">${[['zwykly', 'zwykły'], ['slabszy', 'słabszy: czasem gra gorszy ruch']].map(([v, t]) => `<option value="${v}" ${slabszy() === (v === 'slabszy') ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
+// siła przeciwnika działa w grach Stolika (bot.js, POMYLKI), w brydżu nie; namysł w ms: gry [300, 800, 2500], brydż ma własne
+export const slabszy = () => pref('przeciwnik') === 'slabszy', namysl = ([krotki, zwykly, dlugi] = [300, 800, 2500]) => { let test = 0; try { test = +sessionStorage.getItem('test-ms'); } catch { /* brak */ } return test || { krotki, zwykly, dlugi }[pref('namysl')]; }; // test-ms: tylko testy w Chrome
 export const dwaKolory = (tak) => document.documentElement.classList.toggle('talia2', tak === undefined ? pref('talia') === '2' : tak);
 
 // Największy rozmiar (--u), przy którym wszystko mieści się na ekranie. W obrębie etapu (klucz) tylko maleje, żeby nic nie skakało.

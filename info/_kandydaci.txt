@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 40, czeka 12, do decyzji 9, nieznane 8, odradzam 46, odrzucone 34.
+ Dziś: zrobione 41, czeka 11, do decyzji 9, nieznane 8, odradzam 46, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -177,9 +177,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + dokładnie twoja inspiracja, wszystko z samych kart, talia rośnie. - dużo zasad, dodawanie wartości (policzy Stolik), dużo miejsca na stole.
    Zmierzone 2026-12-25: prosty gracz wygrywa 46% na łatwym, 25% na zwykłym; bez awansów 6%, zbroja prawie bez znaczenia.
 [ZROBIONE] Hi MiLo!: koop 3-5 i solo, 2022. Plik tt-hi-milo. Wygrane rozdania: 5 os 71%, 4 os 93%, 3 os i solo 99% (pierwsza symulacja dawała 47% na 5 os, bo zapowiedzi były w niej prawie losowe).
-[CZEKA] Dibble: 2 os, wspinaczka (Bryce Carter, 2026), 39 kart + 5 punktowych + 2 jokery, 10 min. Zasady: play.jamesdamore.com/dibble/rules, tekst w _ref/zasady/nieznane/dibble.txt.
-   Pięć zakrytych kart punktowych, każda przypisana do rodzaju układu. Kto spasuje, oddaje kartę o krok rywalowi, ale może jedną podejrzeć albo dwie zamienić w ciemno. Kto pierwszy skończy karty, może zgadywać, co ma w rzędzie: wszystko trafione liczy się podwójnie, jeden błąd daje zero.
-   + krewna Haggis i Crisps!, pas też coś daje, podwajać czy nie, spór o te same karty. - trzeba pamiętać, co się widziało (Stolik pamięta za ciebie).
+[ZROBIONE] Dibble: 2 os, 2026. Plik wsp-dibble. Mocny wygrywa 95% meczów; joker i podgląd dają najwięcej, zgadywanie w ciemno prawie nic.
 [CZEKA] Equilibriscola: 4 os w parach albo 2 os, lewy z licytacją, konkurs 2022, 5. wieloosobowa (thread/2970461).
    Licytujesz kolor, bez atu albo wszystkie atu i liczbę punktów. W atu kolejność jest odwrócona: figury są warte najwięcej, a najłatwiej je zabrać. We dwoje przez pierwsze osiem lew dobiera się z talii.
    + licytacja i kontrakt jak w brydżu, trzy różne rodzaje gry. - oczka i sporo premii, liczy Stolik.

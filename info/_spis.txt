@@ -160,6 +160,7 @@ K. WSPINACZKOWE (pozbądź się kart kombinacjami)
  * Big Two [wsp-big-two]: 2-4 os, 52k, szybka, K. WSP POK. Okazje: NK. Miary: 2·2·3 +2. Autor/źródło: gra tradycyjna. Z podawaniem 3 kart (od 2026-12-20).
  * Haggis [wsp-haggis]: 2-3 os, 52k, średnia, K. WSP. Okazje: KD. Miary: 2·3·4 +3. Autor/źródło: Sean Ross (2010).
  * Crisps! [wsp-crisps]: 2 os, 40k, szybka, K. WSP DOB. Okazje: 8ND. Miary: 3·1·3 +2. Autor/źródło: Shreesh Bhat (2025). Równe też bije, po pasie obaj dobierają.
+ * Dibble [wsp-dibble]: 2 os, 46k, średnia, K. WSP. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: Bryce Carter (2026). Pięć zakrytych kart punktowych, każdy rodzaj układu ciągnie inną; pas daje podgląd albo zamianę, na koniec zgadywanie za podwójne punkty.
  * Less Than Three [wsp-less-than-three]: 2 os, 40k, średnia, K. WSP. Okazje: 8ND. Miary: 3·1·3 +2. Autor/źródło: Matthew LaBrake (2025). Pukanie z jedną albo dwiema kartami, dwie miotły na sześć rozdań.
  * Tichu [wsp-tichu]: 3-4 os, 56k, długa, K. WSP POK MOC. Okazje: NK. Miary: 3·4·4 +1. Autor/źródło: Urs Hostettler.
  * Skitgubbe [mix-skitgubbe]: 2-4 os, 52k, szybka, K. LEW WSP. Okazje: 8NK. Miary: 3·2·3 +1. Autor/źródło: gra tradycyjna.

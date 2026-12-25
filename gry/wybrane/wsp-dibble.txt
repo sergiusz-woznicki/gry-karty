@@ -1,0 +1,77 @@
+DIBBLE
+2 os, ok. 25 min (cztery rozdania). Wspinaczka z podglądaniem i zgadywaniem. Autor: Bryce Carter (2026).
+Talia: 39k: ♣ ♥ ♠ od A do K, do tego A 2 3 4 5 ♦ jako karty punktowe i po jokerze dla każdego.
+Wg play.jamesdamore.com/dibble/rules.
+
+W skrócie: na środku leży pięć zakrytych kart punktowych, każda dla innego rodzaju układu. Kto przebije ostatni, przyciąga kartę tego rodzaju. Kto spasuje, coś podejrzy albo zamieni. Kto pozbędzie się kart, może zgadywać, co ma w rzędzie: podwójnie albo nic.
+
+
+Rozdanie
+
+ * Potasuj A 2 3 4 5 ♦ (warte 1-5 punktów) i połóż zakryte w rzędzie na środku. Każda ma swój tor: jedna, para, trójka, ciąg 2, ciąg 3.
+ * Każdy kładzie przed sobą odkrytego jokera i dostaje 16 kart. Siedem zostaje na boku, nikt ich nie ogląda.
+ * Kolory nie mają znaczenia. Od najniższej: A 2 3 ... W D K.
+ * Zaczyna rozdający, rozdajecie na zmianę.
+
+
+Układy
+
+ * JEDNA karta. PARA: 7 7. TRÓJKA: 7 7 7.
+ * CIĄG 2: dwie kolejne, 4 5. CIĄG 3: trzy kolejne, 4 5 6. A 2 3 to ciąg, D K A nie.
+ * Większych układów nie ma.
+
+
+Kolejka
+
+ * Zaczynający kładzie dowolny układ. Potem na zmianę: ten sam rodzaj, ale wyżej, joker albo pas. Ciąg liczy się od najwyższej karty.
+ * JOKER, raz na rozdanie, zamiast przebijać: zakryj go i przejmij ostatni układ przeciwnika. Dołóż do niego jedną kartę z ręki albo zdejmij z niego jedną (odpada z gry). Musi powstać układ innego rodzaju. Liczy się jako twój i przeciwnik ma przebić właśnie jego.
+   Do trzech kart nie dołożysz, z jednej nie zdejmiesz.
+
+ Przykład: na 7 dokładasz jokerem 8. Jest ciąg 7 8, przeciwnik musi dać wyższy ciąg 2.
+
+
+Pas
+
+ * Karta punktowa z toru ostatniego układu przesuwa się o krok do tego, kto nie spasował: ze środka do jego rzędu, z rzędu przeciwnika na środek. Gdy już jest u niego, zostaje.
+ * Potem ten, kto spasował, robi jedno z dwojga:
+   PODGLĄDA jedną dowolną kartę punktową, tylko dla siebie;
+   ZAMIENIA miejscami dwie dowolne, bez patrzenia. Tory zostają, wędrują same karty.
+ * Zagrane karty na bok. Zaczyna ten, kto nie spasował.
+
+
+Koniec rozdania
+
+ * Kto położy ostatnią kartę, kończy rozdanie od razu. Za to zagranie nikt niczego nie przesuwa ani nie podgląda.
+ * Kończący może zgadywać karty w swoim rzędzie: mówi wartość jednej, odkrywa ją, mówi następną. Wszystkie trafione: rząd liczy się podwójnie. Jedna pomyłka: zero.
+ * Gdy nie chce, może zgadywać swój rząd drugi gracz. Zgaduje tylko jeden z was.
+ * Kto nie zgaduje, liczy swoje karty zwyczajnie. Karty na środku nie liczą się nikomu.
+ * Kończący z pustym rzędem też zajmuje zgadywanie, więc drugi już nie może. [P]
+ * Po czterech rozdaniach wygrywa większa suma. Równo: remis. [P]
+
+ [P]: w opisie zasad jest to tylko przy wersji na stronie albo wcale.
+
+
+Na Stoliku
+
+ * Stolik pamięta, co kto podejrzał: twoje karty pokazuje ci do końca, przy podejrzanych przez bota pisze „bot wie”. Znasz cztery, pokazuje i piątą.
+ * Przy zgadywaniu znane karty odkrywa sam, a rząd znany w całości od razu liczy podwójnie.
+ * Po pasie trzeba coś podejrzeć albo zamienić, chyba że znasz już wszystkie.
+
+
+Podpowiedzi
+
+ * Pas nie jest porażką. Gdy karta z tego toru i tak leży u przeciwnika, pasujesz za darmo i jeszcze coś podglądasz.
+ * Podglądaj swój rząd. Znany w całości to pewne podwojenie, jeśli skończysz karty pierwszy.
+ * Patrz, co wie przeciwnik. Rząd, który zna w całości, zepsujesz mu, zamieniając jedną kartę na taką, której nie widział.
+ * Znasz wysoką kartę u niego i niską u siebie: zamień je.
+ * Joker zmienia tor, o który gracie. Użyj go, gdy obecny tor nic ci nie daje, a nowy tak.
+ * Zgadywanie na oślep się nie opłaca. Dwie możliwości to dokładnie zero zysku, trzy to strata.
+
+
+Skąd te liczby (sim/dibble.mjs i sim/mocni.mjs, bot Stolika, 2000 rozdań, błąd ok. 1 punktu procentowego i 0,2 punktu gry)
+
+ * Rozdanie to 33 ruchy, w tym 7 pasów, 5 podglądów, 2 zamiany; obaj prawie zawsze używają jokera. Średnio po 4,4 punktu na gracza.
+ * Zaczynający wygrywa 50% rozstrzygniętych rozdań, kończący karty 68%.
+ * Rząd znany w całości, czyli podwojenie bez ryzyka: w co trzecim rozdaniu. Prawdziwe zgadywanie: w co piątym.
+ * Ile traci na rozdanie gracz, który z czegoś nie korzysta: joker 3,5 punktu, podgląd 2,8, zamiana 1,2, zgadywanie w ciemno 0,3.
+ * Decyzje: 200 prób na ruch przeciw prostemu graczowi 65 do 29% rozdań, 800 przeciw 200: 60 do 37%. Mecz z czterech rozdań wygrywa mocny (200 prób przeciw 15) w 95%.

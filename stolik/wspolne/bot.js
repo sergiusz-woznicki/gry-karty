@@ -8,7 +8,7 @@ export function ocena(G, s) { if (G.ocena) return G.ocena(s); const p = G.wynik(
 const losowy = (L, los) => L[Math.floor(los() * L.length)];
 function dograj(G, d, los) { let h = G.horyzont || 1e5; while (!d.koniec && h-- > 0) { const r = G.automat && G.automat(d, los); if (r !== undefined && r !== null && r !== false) { G.graj(d, r); continue; } const L = G.ruchy(d); G.graj(d, L.length === 1 ? L[0] : G.szybki ? G.szybki(d, L, los) : losowy(L, los)); } }
 
-// „Słabszy przeciwnik” (ustawienie na stronie głównej): z tą szansą bot bierze drugi albo trzeci ruch ze swojej listy; bot z radą (reguły) zamiast niej najlepszy inny ruch z kilkunastu prób.
+// „Słabszy przeciwnik” (ustawienie Przeciwnik): z tą szansą bot bierze drugi albo trzeci ruch ze swojej listy; bot z radą (reguły) zamiast niej najlepszy inny ruch z kilkunastu prób.
 // Tylko przeciwnik: kto w każdej próbie kończy z tym samym wynikiem co gracz 0 (partner, kooperacja), gra jak zwykle. Pomiar: sim/slabszy.mjs.
 export const POMYLKI = .35, PROB_RADY = 12;
 

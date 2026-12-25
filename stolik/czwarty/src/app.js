@@ -1,13 +1,13 @@
 import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
 import { PLIKI_WATKOW, watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak, ustawFigury } from './napisy.js';
-import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, stanOkien, stempel, ustawPref, znaczniki, pokrewne, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js'; import * as Kopia from '../../wspolne/synchro.js';
+import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, namysl, pref, prefHTML, prz, stanOkien, stempel, ustawPref, znaczniki, pokrewne, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js'; import * as Kopia from '../../wspolne/synchro.js';
 ustawFigury(figury()); // preferencja Figury (W D K A albo J Q K A)
 
 const licyt = watek('licytacja'), gra = watek('gra'), tlo = watek('gra'); // tlo: analiza po rozdaniu i boczne stoły, równolegle z grą
 
 // --- stan ---
 // T.gra: trwająca gra (rober...), T.rozdania: jej skończone rozdania w skrócie; dalej bieżące rozdanie: ziarno + odzywki + zagrania, reszta jest z tego liczona
-const PAMIEC = 'czwarty-2';
+const PAMIEC = 'czwarty-2', MS = [500, 1200, 3000]; // MS: namysł w rozgrywce, krótki, zwykły, długi
 let T = null, gen = 0, wybrana = -1, info = '', podp = null, zakresy = null, pauza = false, sam = false, optimum = null, blad = '', mysli = false;
 let P = null; // przegląd: { r: rozdanie z historii, n: ile zagrań pokazać, z: zagrania, skad }
 const pomiar = { odzywka: [], zagranie: [], losowan: [] };
@@ -17,9 +17,9 @@ function nowaGra(rodzaj) { T.gra = { id: stempel(), rodzaj, dealer0: 0 }; T.rozd
 const zapis = () => stanZapisu(T.gra.rodzaj, T.rozdania, T.gra.dealer0);
 function wczytaj() { // true: pierwsze uruchomienie
   try { T = JSON.parse(localStorage.getItem(PAMIEC)); } catch { T = null; }
-  if (T && T.gra && !T.ust) T.ust = { ms: 1200, system: 'sayc' }; // gra z kopii na nowym urządzeniu
+  if (T && T.gra && !T.ust) T.ust = { system: 'sayc' }; // gra z kopii na nowym urządzeniu
   if (T && T.gra && T.ust && Array.isArray(T.odzywki) && T.zal) return false;
-  T = { d: 0, ust: (T && T.ust) || { ms: 1200, system: 'sayc' }, gra: null, rozdania: [], cw: null, odlozone: null }; nowaGra('rober');
+  T = { d: 0, ust: (T && T.ust) || { system: 'sayc' }, gra: null, rozdania: [], cw: null, odlozone: null }; nowaGra('rober');
   try { // poprzednia wersja: przenieś wyniki do historii
     const s = JSON.parse(localStorage.getItem('czwarty-1') || 'null');
     if (s && Array.isArray(s.wyniki) && s.wyniki.length) B.zapisz(...s.wyniki.map((x, i) => ({ v: 1, id: `${T.gra.id}-s${String(i).padStart(3, '0')}`, gra: T.gra.id + '-s', rodzaj: 'pojedyncze', data: new Date().toISOString(), nr: i + 1, ziarno: x.ziarno, dealer: G.rozdajacy(x.nr), zal: G.zalozenia(x.nr), system: 'sayc', o: x.o, z: x.z, samOd: null, wynik: { lew: x.lew, w: x.w }, analiza: null }))).then(() => localStorage.removeItem('czwarty-1'));
@@ -64,7 +64,7 @@ async function dalej() {
       if (!T.zagrania.length) {
         const { w } = await licyt('wist', sys, G.zapisReki(rece()[s.tura], [3, 2, 1, 0]), T.odzywki, KTO[T.dealer], zal(), KTO[s.tura], l.kontrakt[1]);
         k = U.zKodu(w.karta);
-      } else { const { w } = await gra('zagraj', dane(l, zakresy), { ms: T.ust.ms }); k = w.k; if (w.n) { pomiar.zagranie.push(w.ms); pomiar.losowan.push(w.n); } }
+      } else { const { w } = await gra('zagraj', dane(l, zakresy), { ms: namysl(MS) }); k = w.k; if (w.n) { pomiar.zagranie.push(w.ms); pomiar.losowan.push(w.n); } }
       if (g !== gen) return; mysli = false; dodaj(k);
     }
   } catch (x) { if (g === gen) { mysli = false; blad = x.message; rysuj(); } }
@@ -162,7 +162,7 @@ async function podpowiedz() {
       podp = { o: w.o }; info = `System: ${odz(w.o)}` + (w.awaryjna ? ' (z bilansu, system nie ma tu reguły)' : z ? `: ${poPolsku(z.wiedza)}.${regula(z.regula)}` : '');
     } else {
       const z = P ? (P.zakresy ||= (await licyt('zakresy', P.r.system, P.r.o, KTO[P.r.dealer], zal())).w.zakresy) : zakresy; if (g !== gen) return;
-      const { w } = await gra('podpowiedz', dane(l, z), P ? { ms: 1500, ziarno: P.r.ziarno + P.n } : { ms: T.ust.ms * 2 }); if (g !== gen) return;
+      const { w } = await gra('podpowiedz', dane(l, z), P ? { ms: 1500, ziarno: P.r.ziarno + P.n } : { ms: namysl(MS) * 2 }); if (g !== gen) return;
       podp = { karty: w.karty }; info = (P ? uwaga() + '<br>' : '') + `Pod kartą: ile lew weźmie średnio twoja strona, gdy nie znasz rąk (losowań: ${w.n}); w nawiasie: w otwarte karty.`;
     }
   } catch (x) { if (g !== gen) return; info = 'Nie udało się policzyć: ' + esc(x.message); }
@@ -317,7 +317,7 @@ const okna = {
     okno('menu', `<h2>Brydż</h2>${znaczniki()}${pokrewne()}${trwa ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}<h3>Nowa gra</h3>${trwa && n ? `<p>Trwa ${RODZAJE[T.gra.rodzaj].toLowerCase()} (${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')}). Nowa gra kończy ją w tym miejscu; rozegrane rozdania zostają w historii.</p>` : ''}
 <div class="wybor"><button data-a="graj" data-r="rober"><b>Rober</b><br>do dwóch partii, zwykle 4-8 rozdań</button><button data-a="graj" data-r="chicago"><b>Chicago</b><br>zawsze 4 rozdania, założenia z góry</button><button data-a="graj" data-r="porownawczy"><b>Porównawczy</b><br>${ROZDAN} rozdań; te same karty grają ${STOLOW} stoły samych botów, liczy się różnica (IMP)</button><button data-a="graj" data-r="pojedyncze"><b>Rozdania pojedyncze</b><br>bez końca, każde liczone osobno (zapis turniejowy)</button></div>
 <div class="rzad lewo">${prz('zapis', 'Mecz')}${prz('historia', 'Historia')}</div>
-${prefHTML()}<label>System licytacji (wszyscy przy stole): <select id="system">${SYSTEMY_LISTA.map(([v, t]) => `<option value="${v}" ${v === T.ust.system ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label>Namysł bota w rozgrywce: <select id="ms">${[[500, 'krótki (0,5 s)'], [1200, 'zwykły (1,2 s)'], [3000, 'długi (3 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ust.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+${prefHTML()}<p><small>Namysł dotyczy rozgrywki. Słabszy przeciwnik działa w innych grach, w brydżu nie.</small></p><label>System licytacji (wszyscy przy stole): <select id="system">${SYSTEMY_LISTA.map(([v, t]) => `<option value="${v}" ${v === T.ust.system ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <p>Ty grasz na S, partner na N. Gdy rozgrywacie wy, prowadzisz obie ręce. A as, K król, D dama, W walet, BA bez atu, PH punkty honorowe.</p>
 <p><small>Na tym urządzeniu: ${m[0] === null ? 'jeszcze bez pomiaru' : `odzywka ${m[0]} ms${m[1] === null ? '' : `, zagranie ${m[1]} ms, losowań ${m[2]}`}`}. Wersja ${window.WERSJA}.</small></p>`, { wpis: x === true ? 0 : 1 });
   },
@@ -402,7 +402,6 @@ document.addEventListener('click', e => {
   if (d.k) { const l = L(); if (!l.koniec || l.pas || mysli || sam) return; const s = S(), [c, r] = d.k.split(',').map(Number), k = { s: c, r }, p = KTO.indexOf(b.closest('section').id); if (s.koniec || p !== s.tura || !moj(p, l) || !G.dozwolone(s.zostalo[p], s.lewa).some(x => G.taSama(x, k))) return; dodaj(k); dalej(); }
 });
 document.addEventListener('change', e => {
-  if (e.target.id === 'ms') { T.ust.ms = +e.target.value; zapamietaj(); }
   if (e.target.id === 'system') { T.ust.system = e.target.value; zapamietaj(); }
   if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); dwaKolory(); poziom = null; ustawFigury(figury()); }
 });
