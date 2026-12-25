@@ -2,7 +2,7 @@
 // s.lid[p]: do 3 werbowanych (figura albo 10), s.zes[p]: 3 zestawy liczb, s.zal[p]: [{ l: lider, t: karty zestawu }], s.asy[p]: zdobyte asy, s.spal[p]: spalone, s.tyl[p]: odłożone na czwarty kwartał, s.dlon[p]: ręka.
 // Fazy: wybor (naraz; bot wybiera pierwszy, żeby wybór gracza od razu odkrywał obie karty), uloz (gdzie kładę odkrytą kartę), werbuj. s.odk[p]: karta odkryta w tej turze, s.t: tura w kwartale (0-5), s.e: kwartał (0-3). Od drugiej tury kwartału obaj znają obie ręce.
 import { S, R, K, karta, ranga, usun, talia, ZNAK } from '../wspolne/karty.js'; import { tasuj } from '../wspolne/los.js'; import { kopia } from '../wspolne/bot.js';
-const N = ['Ty', 'Bot'], nazwa = k => ranga(R(k)) + ZNAK[S(k)], czer = k => S(k) === 1 || S(k) === 2, WART = { 10: 3, 11: 1, 12: 2, 13: 3, 14: 4 }, NAZWA_L = { 10: 'suma 10', 11: 'para', 12: 'ciąg', 13: 'jeden kolor' };
+const N = ['Ty', 'Bot'], nazwa = k => ranga(R(k)) + ZNAK[S(k)], czer = k => S(k) === 1 || S(k) === 2, WART = { 10: 3, 11: 1, 12: 2, 13: 3, 14: 4 }, NAZWA_L = { 10: 'suma 10', 11: 'para', 12: 'ciąg', 13: 'jego barwa' };
 const mow = (s, f) => { if (s.op) s.op.push(f()); }, ma = (s, p, r, k) => s.zal[p].some(x => R(x.l) === r && czer(x.l) === czer(k));
 // ile kart potrzeba na damę i króla (zwerbowani walet i dama tej samej barwy: po jednej mniej)
 export const ileKart = (s, p, l) => R(l) === 12 ? 3 - (ma(s, p, 11, l) ? 1 : 0) : R(l) === 13 ? 5 - (ma(s, p, 11, l) ? 1 : 0) - (ma(s, p, 12, l) ? 1 : 0) : 2;
