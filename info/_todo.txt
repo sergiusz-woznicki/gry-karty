@@ -43,6 +43,10 @@ MIARY
 TESTY
 - [x] ZROBIONE 2026-12-24: test/ekran.mjs niestabilny („rozdanie się nie kończy”). Klikanie miało stałe ziarno, ale karty były co przebieg inne. Teraz rozdania też z ziarna (Z=, domyślnie 7), a błędem jest 150 kroków bez ruchu, nie samo długie rozdanie. Losowe cofanie kasowało serie ruchów wymuszonych (zamek nie mógł się skończyć): tylko do 300. kroku. Krótszy czas bota i podpowiedzi w teście: zamek 28 s (było 310), Tichu 36 s (było 504). Przy okazji błąd aplikacji: podpowiedź układu (Big Two, Tichu, Haggis...) nie podświetlała kart, które da się zagrać także pojedynczo.
 
+PODPOWIEDZI Z UZASADNIENIEM (user 2026-12-25: pomyśleć o wskazówce taktycznej zamiast samych liczb; CZEKA NA DECYZJĘ)
+- Propozycja, wszystko z prób bota, bez AI: 1. pewność („wyraźnie najlepszy”, „prawie to samo co 4♠”, „wszystko jedno”); 2. plan, czyli najczęstszy dalszy ciąg z prób; 3. powód, osobno w każdej grze (co się w próbach zmienia, np. as kwartału 70% zamiast 45%). Doradzone: 1 i 2 wszędzie, 3 w grach ocenionych na 4 i wyżej.
+- Quarters: podpowiedź za mało liczy się z tym, że bot zabierze potrzebną kartę. Próba poprawy (przeciwnik w próbach blokuje, mniejsza wartość zaczętych rzeczy pod koniec): 54% z obecnym botem w 480 partiach, błąd ±2, ok. 1 punkt na partię. Za mało, nie wdrożone.
+
 MOŻE KIEDYŚ
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 - Bukiety Mamusi na Stoliku: ręczne przesadzanie stołu (w Machiavellim zrobione 2026-12-21: Przekładaj sam; mechanizm do przeniesienia), jeśli po zagraniu wyjdzie za łatwo albo nudno (teraz aplikacja sama rozcina ścieżki, a to główna łamigłówka gry).

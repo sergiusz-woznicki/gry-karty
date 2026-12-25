@@ -74,7 +74,7 @@ export const bezInternetu = (id, pliki = []) => { if (location.protocol !== 'fil
 
 // moja ocena gry: 1-5 gwiazdek (brak = 0); wspólna dla strony głównej i Menu gry
 export const oceny = () => { try { return JSON.parse(localStorage.getItem('stolik-oceny')) || {}; } catch { return {}; } };
-export const gwiazdki = id => { const o = oceny()[id] || 0; return `<span class="oc" role="group" aria-label="Moja ocena" data-gra="${id}">${[1, 2, 3, 4, 5].map(n => `<button class="${o >= n ? 'jest' : ''}" data-gw="${n}" aria-label="Ocena ${n}">${o >= n ? '★' : '☆'}</button>`).join('')}</span>`; };
+export const gwiazdki = id => { const o = oceny()[id] || 0; return `<span class="oc" role="group" aria-label="Moja ocena" data-gra="${id}">${[1, 2, 3, 4, 5, 6].map(n => `<button class="${o >= n ? 'jest' : ''}" data-gw="${n}" aria-label="Ocena ${n}">${o >= n ? '★' : '☆'}</button>`).join('')}</span>`; };
 if (typeof document !== 'undefined') document.addEventListener('click', e => {
   const s = e.target.closest('.oc'), b = s && e.target.closest('button'); if (!s || (!b && !s.classList.contains('pyta'))) return; e.preventDefault(); e.stopPropagation(); if (!b) return;
   const id = s.dataset.gra, O = oceny(); for (const x of document.querySelectorAll('.oc.pyta')) if (x !== s) x.outerHTML = gwiazdki(x.dataset.gra);

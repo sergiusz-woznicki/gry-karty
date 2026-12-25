@@ -47,13 +47,18 @@ Werbowanie
 
 As kwartału
 
- * Po szóstej turze każdy liczy karty w kolorze asa u wszystkich swoich zwerbowanych: liczby z zestawów (także dziesiątka) po wartości, figury W 1, D 2, K 3. Zwerbowana dziesiątka nie daje nic.
+ * Po szóstej turze każdy liczy karty w kolorze asa u wszystkich swoich zwerbowanych, także z poprzednich kwartałów:
+   liczby, którymi zapłacił: po wartości, 2-10,
+   figury: W 1, D 2, K 3,
+   zwerbowana dziesiątka: 0. Dziesiątka, którą zapłacił: 10.
+ * Nie liczy się nic, co jeszcze leży w strefie: ani figury czekające na werbunek, ani niedokończone zestawy. Spalone i zdobyte asy też nie.
+ * Przykład, stawka A♦: 10♦ zwerbowana za 6♦ 4♦ daje 6 + 4 = 10, a nie 20. D♦ za 6♣ 5♦ 4♥ daje 2 + 5 = 7.
  * Więcej bierze asa. Remis, także 0 do 0: as zostaje i za kwartał rozstrzyga się osobno, obok nowego. Po czwartym kwartale przepada.
 
 
 Punkty na koniec
 
- * Zwerbowani: W 1, D 2, K 3, 10 3. As 4. Karty z zestawów nic.
+ * Zwerbowani: W 1, D 2, K 3, 10 3 (tu dziesiątka się liczy). As 4. Karty z zestawów nic, figury niezwerbowane też nic.
  * Ten sam kolor (zwerbowani i asy): 3 karty 3, 4 karty 6, 5 kart 10.
  * Ta sama wartość: 3 karty 7, 4 karty 12.
  * Remis: wygrywa, kto ma mniej kart spalonych i niedokończonych razem.
