@@ -14,7 +14,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 38, czeka 14, do decyzji 9, nieznane 8, odradzam 46, odrzucone 34.
+ Dziś: zrobione 39, czeka 13, do decyzji 9, nieznane 8, odradzam 46, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -49,10 +49,10 @@ WZORY (gry, które user lubi; środki tarczy, nie granice)
 
 OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 34, ostatnia zmiana 2026-12-25)
  3 znaczy „mocny środek”, a nie „miernota”.
- 6: -
- 5: Brydż, Brydż z automą, Patroni, The Crew
- 4: Cuttle, Front, Industry, Kamienice, Ninety-Nine, Pogranicze, Półbrydż, Quarters, Rozkaz, Slim Tricks
- 3: Court, Cross Purposes, Feast Regale, Haggis, Jacks' Dream, Łańcuch, Optrita, Sąsiedzi, Skyway
+ 6: Brydż, Patroni, The Crew
+ 5: Brydż z automą, Cuttle, Industry, Półbrydż, Quarters
+ 4: Feast Regale, Front, Jacks' Dream, Kamienice, Ninety-Nine, Pogranicze, Rozkaz, Skyway, Slim Tricks
+ 3: Court, Cross Purposes, Haggis, Łańcuch, Optrita, Sąsiedzi
  2: Delfy, German Whist, Machiavelli, Oh Hell, Remik z rynkiem, Scopa i Scopone
  1: GOPS, Kwadrat, Mgła, Regicide, Zaciąg
  * Zaciąg, dlaczego nie (słowa usera): rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf. Miał być jak Star Realms; może na 54 kartach nie da się oddać różnorodności jego talii. Czy da się go uratować, nikt nie badał.
@@ -172,12 +172,14 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + krótka, dobra gra wygrywa prawie zawsze, losowa rzadko; drugi tryb: ty układasz próby. - ciągłe dodawanie i odejmowanie, na Stoliku pasujące karty są podświetlone. Pojedynek dla dwojga z oryginału niezrobiony.
 
 (KOLEJKA, zgoda usera 2026-12-25: robić po kolei, od góry. Teksty zasad: _ref/zasady/nieznane/, PDF-y w podfolderze pdf.)
-[CZEKA] Kni54ts: solo, konkurs 2022, 1. solo (thread/2946002), 30-50 min.
+[ZROBIONE] Kni54ts: solo, konkurs 2022, 1. solo (thread/2946002), 30-50 min. Plik solo-kni54ts.
    Mały Mage Knight na 54 kartach: wędrujesz po odkrywanym świecie, bijesz wrogów, pokonanych bierzesz do talii, każda karta bokiem działa jako 1, rany zapychają rękę, awans daje mocniejsze zagrania, na końcu dwa miasta. Czas ucieka: wróg co dzień zabiera kartę.
    + dokładnie twoja inspiracja, wszystko z samych kart, talia rośnie. - dużo zasad, dodawanie wartości (policzy Stolik), dużo miejsca na stole.
+   Zmierzone 2026-12-25: prosty gracz wygrywa 46% na łatwym, 25% na zwykłym; bez awansów 6%, zbroja prawie bez znaczenia.
 [CZEKA] Hi MiLo!: koop 3-5, także solo i we dwoje z odkrytym dziadkiem, lewy, 54, 2022 (thread/2798410).
    Każda lewa ma własną regułę, z góry widoczną: który kolor i czy bierze najwyższa, środkowa czy najniższa karta. Umawiacie się, kto weźmie najwięcej, kto najmniej, a kto pośrodku, i wszystkim musi się udać.
    + blisko The Crew (ocena 5), regułę każdej lewy da się planować. - zapowiedź ogólna, nie dokładna; partner bot musi się domyślać.
+   Zmierzone 2026-12-25 (sim/himilo.mjs, sama symulacja, bez Stolika): myślący gracze wygrywają we troje 96%, w czworo 88%, w pięcioro 47%, solo ok. 90% także w trudniejszym układzie; losowi 2-12%. Decyzje dużo dają, ale wyzwaniem jest dopiero 5 osób (ty i cztery boty).
 [CZEKA] Dibble: 2 os, wspinaczka (Bryce Carter, 2026), 39 kart + 5 punktowych + 2 jokery, 10 min. Zasady: play.jamesdamore.com/dibble/rules, tekst w _ref/zasady/nieznane/dibble.txt.
    Pięć zakrytych kart punktowych, każda przypisana do rodzaju układu. Kto spasuje, oddaje kartę o krok rywalowi, ale może jedną podejrzeć albo dwie zamienić w ciemno. Kto pierwszy skończy karty, może zgadywać, co ma w rzędzie: wszystko trafione liczy się podwójnie, jeden błąd daje zero.
    + krewna Haggis i Crisps!, pas też coś daje, podwajać czy nie, spór o te same karty. - trzeba pamiętać, co się widziało (Stolik pamięta za ciebie).
@@ -186,7 +188,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
    + licytacja i kontrakt jak w brydżu, trzy różne rodzaje gry. - oczka i sporo premii, liczy Stolik.
 [CZEKA] Deprived: 2-4 os, 54, 2020, 2. miejsce (thread/2335608), 15-30 min.
    Cztery rzędy: dobieranie, leczenie, atak, punkty. Ulepszenie rzędu kosztuje tyle kart z ręki, o ile skaczesz. W turze dwie akcje. Wygrywa się punktami albo wybijając rywali.
-   + zakup boli, silnik rośnie, dwie drogi do wygranej. - może się okazać, że dobieranie jest zawsze pierwsze, jak biura w Industry; moce bohaterów są tylko na obrazkach kart.
+   + zakup boli, silnik rośnie, dwie drogi do wygranej. - może się okazać, że dobieranie jest zawsze pierwsze, jak biura w Industry; moce bohaterów odczytane (_ref/zasady/nieznane/pdf/deprived.txt); gracz z wątku: książki za mocne.
 [CZEKA] Finesse: pagat, lewy, 4 os w parach, bez licytacji (Miles Edward Allen, 1990).
    Każdy ma przed sobą trzy odkryte karty, którymi wychodzi jego partner; wyłożoną uzupełnia się z ręki. Pierwsza wyłożona karta ustala atu. Najwięcej punktów za 10 lew, za komplet mało, minus za atuty zostawione na stole.
    + blisko brydża, uzupełniana karta mówi coś partnerowi. - 64 karty (dwa komplety figur), na papierze trzeba dwóch talii.

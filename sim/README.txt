@@ -142,6 +142,10 @@ node gin-stolik.mjs 1200 bez rada prosty       Gin: bot Stolika z prostym gracze
  node rats-stolik.mjs 2 16 zwykly 1               River Rats: podpowiedź Stolika; graczy, prób, poziom, ziarno
  node industry.mjs [partie] [d|n] [r|k] [limit ręki] [warianty]   Industry: czy jest kilka dróg (najlepsze wagi kolorów i najlepszy gracz stawiający na dany kolor), ile daje przewaga po 3 turach; opis wariantów w pliku
  MS=45000 node hex.mjs 150 1                     Hex: równi gracze Stolika; prób, ziarno: czy jakaś klasa albo karta życia rozstrzyga, zaczynający, rodzaje ciosów (JSON)
+ node kni54ts.mjs 1000 3 prosty latwy 1              Kni54ts: partii, szerokość planu, gracz (los|prosty|mocny; M=prób ILE=ruchów H=tur), poziom, ziarno
+ node kni54ts-akcje.mjs 400 latwy [w]              Kni54ts: jak często zachodzi każda reguła; w = bez awansów; W='{"zbroja":10}' zmienia wagi gracza
+ node himilo.mjs 5 400 25 1                       Hi MiLo!: tryb (solo|solo4|3|4|5), partii, prób, ziarno, [podaj] = bez podawania kart
+ node kni54ts-strojenie.mjs 1 55 40 zwykly         Kni54ts: strojenie wag na wszystkich wątkach (ziarno, sekund, partii na zestaw, poziom, wagi JSON, rozrzut)
  node front.js 200 Xg; node front.js 200 XA '{"all":1}'   Front; solo do konca
  node mahjong.js 600 8 Xhhh                       Mahjong 4 os; XWW '{"wall":40}' solo, XWXW '{"wall":32}' koop
  node mj-pasjans.js 1000 4,4,4,4,4,4,4,4,4,4,4,4,4 1   Mahjong pasjans, 1 schowek
