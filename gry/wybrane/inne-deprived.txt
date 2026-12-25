@@ -1,0 +1,86 @@
+DEPRIVED!
+2-4 os, 15-30 min. Cztery rzędy kart, które się rozpędzają. Wygrywa prestiż albo ostatni żywy. Autorzy: Giang Hoang, Quan Tran (2020).
+Talia: we dwoje 35 kart: 2-6, as, po trzy walety, damy i króle, 2 jokery. Na 3-4 os 50 kart: 2-9, figury, asy, 2 jokery. Dziesiątki to bohaterowie.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: masz dwie akcje. Budujesz rząd, uruchamiasz go albo dobierasz karty. Im większy skok w rzędzie, tym więcej kart za niego oddajesz.
+
+
+Rzędy
+
+ * ♣ książki: dobierasz karty.
+ * ♦ medale: dostajesz prestiż.
+ * ♥ serca: leczysz się, nie ponad swoje maksimum.
+ * ♠ miecze: zabierasz rywalowi życie. Na 3-4 os każdemu rywalowi naraz. [Z] W oryginale (opcja na Stoliku) jednemu wybranemu.
+ * Ile, mówi siła rzędu, czyli jego najwyższa karta. Mniej wziąć nie można.
+
+
+Bohaterowie
+
+Losujecie po jednym. Życie na start 15, najwyżej 20.
+ * 10♣ Uczony: zaczyna grę i ma na start 2 karty więcej.
+ * 10♦ Spryciarz: zaczyna z 3 punktami prestiżu.
+ * 10♠ Zwinny: na początku wymienia dowolne karty zamiast całej ręki, a rzędy może uruchamiać już w pierwszej turze.
+ * 10♥ Poczciwy: życie 20, najwyżej 30.
+
+
+Przygotowanie
+
+ * Po 5 kart, reszta to talia. Zaczyna Uczony, a gdy go nie ma, losowa osoba.
+ * Po kolei każdy może raz wymienić całą rękę. Oddane karty wtasujcie. Potem Uczony dobiera swoje 2.
+ * Życie i prestiż zapisujcie.
+
+
+Tura: dokładnie dwie akcje, mogą być takie same
+
+ 1. Dobierz kartę. Druga taka akcja w turze daje dwie karty, razem trzy.
+ 2. Wyłóż kartę liczbową na swój rząd jej koloru, wyższą niż siła rzędu.
+    Płacisz tyle kart z ręki, o ile jest wyższa. Wyższa o 1: za darmo.
+    Nowy rząd: liczba minus 1, dwójka za darmo.
+    Albo wyłóż asa na dowolny swój rząd, który już stoi: siła o 1 większa, bez płacenia.
+ 3. Uruchom rząd. Każdy raz na turę, w pierwszej turze jeszcze żadnego.
+
+ Nie da się zrobić żadnej akcji: kończysz turę. Limitu ręki nie ma.
+
+ Przykład: książki mają siłę 3. Piątka kosztuje 2 karty, czwórka nic. As na piątkę robi z niej 6.
+
+
+Figury: bez akcji, ile chcesz, także po dwóch akcjach
+
+ * Walet: weź na rękę dwie karty liczbowe z odrzuconych.
+ * Król: odrzuć najwyższą kartę wybranego rzędu rywala. Wraca siła karty pod spodem. [P]
+ * Dama: tylko w cudzej turze, gdy ktoś uruchamia rząd. Rząd nie działa, a akcja przepada.
+ * Joker: wtasuj wszystkie odrzucone do talii. Joker znika z gry. [P]
+
+
+Koniec
+
+ * Życie spadło do zera: odpadasz, twoje karty idą na odrzucone. [P] Ostatni żywy wygrywa.
+ * Skończyła się talia: dogrywacie rundę, żeby każdy miał tyle samo tur. Wygrywa prestiż, przy równym życie.
+ * Runda, w której nikt nie wziął karty z talii: odrzućcie z niej wierzchnią kartę. [Z] Bez tego gra może się nie skończyć.
+
+
+Podpowiedzi
+
+ * Bez książek albo bez medali wygrywa się rzadko. Miecze pilnują, żeby rywal nie zbierał prestiżu spokojnie.
+ * Rząd budowany po jednym nic nie kosztuje, ale zjada akcje. Skok o 2 albo 3 zwykle się opłaca.
+ * Zbędne karty to pieniądze. Najniższe z rzędów, które już wyrosły, oddawaj pierwsze.
+ * Damę trzymaj na duży rząd albo na cios, który cię kończy.
+ * Króla szkoda na rząd zbudowany po jednym: spadnie tylko o 1. Bij w ten, w którym był duży skok.
+ * Prowadzisz w prestiżu: dobieraj i kończ talię. Przegrywasz: joker przedłuża grę.
+ * We dwoje serca są najsłabsze, ich karty dobrze oddawać jako zapłatę. Na 3-4 os leczenie się przydaje.
+
+
+Na Stoliku
+
+ * Gdy odpadniesz, gra się kończy.
+
+
+Skąd te liczby (sim/deprived.mjs, bot Stolika)
+
+ * We dwoje, 250 partii, 60 prób na ruch, błąd ±3: gracz bez książek wygrywa 26%, bez medali 32%, bez mieczy 40%, bez serc 54% (serca można pominąć).
+ * Partia we dwoje (800): 9 rund, nokaut 39%, zaczynający wygrywa 49%. Bohaterowie 47-53%.
+ * Mocny (200 prób) przeciw prostemu (15), we dwoje: 82% (160 partii). Mocny (150) przeciw prostym na 3 os 58% (równo byłoby 33%), na 4 os 45% (równo 25%), po 90 i 60 partii.
+ * Miecze na 3-4 os: w oryginale na 4 os nokautem kończy się 3% partii, a kto najczęściej uruchamiał medale, wygrywa 57%. Gdy miecze biją wszystkich: nokaut 41%, medale 27%, książki 42%, miecze 35%, serca 28% (120-160 partii, oryginał jeszcze z kartą odpadającą co rundę).
+ * Bez odpadającej karty partia botów potrafiła trwać ponad 3000 ruchów. Karta odpadająca co rundę za bardzo osłabia miecze (nokaut 28%).
+ * Odrzucone: życie na start o 5 niższe (serca nadal słabe, Zwinny 40%, Poczciwy 61%) i dwójka koloru bohatera na start (Uczony 66%, Poczciwy 31%, zaczynający 60%).
