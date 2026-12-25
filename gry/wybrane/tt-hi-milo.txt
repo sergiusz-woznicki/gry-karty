@@ -1,0 +1,74 @@
+HI MILO!
+Koop 1-5 os, 10-15 min za rozdanie. Lewowa. Autor: John Burton (2022).
+Talia: 54k. Do gry A-10 (as najniższy), figury i jokery to reguły lew. Przy 3 os i mniej bez asów i jokerów, przy 5 os bez dam i jokerów, przy 4 os bez dam.
+
+W skrócie: każda lewa ma własną regułę, z góry widoczną: jaki kolor i czy bierze najwyższa, najniższa czy środkowa karta. Umawiacie się, kto weźmie najwięcej lew, a kto najmniej. Musi się udać wszystkim naraz.
+
+
+Przygotowanie
+
+ * Potasuj reguły i rozłóż w rząd, odkryte: tak pójdą kolejne lewy.
+ * Król: bierze najwyższa karta. Walet: najniższa. Dama: środkowa. Kolor figury to kolor lewy.
+ * Joker (tylko 4 os): lewa bez koloru. Jeden znaczy najwyższa, drugi najniższa. [P]
+ * Rozdaj wszystkie karty A-10, zakryte.
+   5 os: 8 kart, 8 lew. 4 os: 10 kart, 10 lew. 3 os: 12 kart, 12 lew.
+
+
+Zapowiedzi
+
+ * Każdy mówi ogólnie, ile lew się spodziewa: dużo, średnio, mało. O kartach nie wolno mówić.
+ * Ustalcie: jedna osoba weźmie najwięcej, jedna najmniej, reszta pośrodku.
+
+
+Podawanie
+
+ * Zaczyna ten, kto ma wziąć najwięcej, potem dalej w lewo. Każdy podaje trzy karty osobie po lewej, zakryte.
+ * Najpierw oglądasz to, co dostałeś, potem podajesz. Wolno podać dalej te same karty.
+
+
+Lewy
+
+ * Pierwszą zaczyna osoba na lewo od rozdającego, następne ten, kto wziął.
+ * Dokładasz do koloru reguły, nie do koloru wyjścia. Nie masz: dowolna karta. Lewa bez koloru: zawsze dowolna.
+ * Karta w kolorze reguły jest wyższa od każdej innej.
+ * W innych kolorach liczy się tylko wartość. Z równych wyższa jest ta zagrana wcześniej.
+ * Przykład: reguła W♥ (najniższa), padły 5♥ 2♥ 9♥. Bierze 2♥. Gdyby ktoś nie miał kiera i dał 10♣, wziąłby on: każdy kier jest wyższy od 10♣.
+
+
+Koniec
+
+ * Wygrywacie, gdy każdy trafił. Najwięcej i najmniej musi mieć dokładnie jedna osoba, remis przegrywa. Osoby pośrodku mogą mieć po tyle samo.
+ * Mecz: do trzech wygranych albo trzech przegranych rozdań.
+
+
+Solo i we dwoje
+
+ * Jak na 3 osoby, brakujących zastępują dziadkowie. Po 12 kart.
+ * Karty dziadka: sześć zakrytych w rzędzie, na nich sześć odkrytych. Gra się tylko odkrytymi. Zakryta odsłania się od razu, gdy zejdzie z niej karta.
+ * Solo sam wybierasz role i grasz za wszystkich. We dwoje bierzecie po roli, trzecia zostaje dziadkowi, a jego karty wybieracie razem.
+ * Bez podawania. [P]
+ * Trudniej: cztery stosy po trzy karty zamiast sześciu po dwie.
+
+
+Trudniej [P]
+
+ * Bez podawania kart.
+ * Bez podawania, a role losujecie przed obejrzeniem kart.
+
+ [P]: tego oryginał nie mówi, dopowiedziane tutaj.
+
+
+Podpowiedzi
+
+ * Lewy biorą karty skrajne: dziesiątka na „najwyższą”, as na „najniższą”. Szóstki i piątki nie biorą prawie nic, trzymaj je, gdy masz wziąć najmniej.
+ * Brak koloru jest siłą, gdy bierze najniższa: twoja karta leży pod całym kolorem.
+ * Kto ma wziąć najwięcej, podaje pierwszy. Oddaje średnie, a na końcu dostaje karty od sąsiada, który wie, komu je daje.
+ * Najmniejszy nie musi mieć zera. Wystarczy, że każdy inny ma więcej, więc osoby pośrodku muszą coś wziąć.
+
+
+Skąd te liczby (sim/himilo-stolik.mjs, zasady i bot Stolika, 200 prób na ruch; błąd ok. 2 punktów)
+
+ * Wygrane rozdania: 5 os 71%, 4 os 93%, 3 os 99%, solo 99% w obu układach. Prawdziwym wyzwaniem jest 5 osób.
+ * Decyzje: na 5 os losowi wygrywają 2%, prości 16-19%.
+ * Bez podawania: 5 os 60%, 4 os 93%. Bez podawania i z losowanymi rolami: 5 os 35%, 4 os 88%, 3 os 96%, solo 96%, a z czterema stosami 89%.
+ * Zapowiedzi się opłacają: role według nich 74%, losowe 64% (5 os, z podawaniem).
