@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict'; import G, { M, T48, WA, BA } from '../gry/equi.js'; import { K, S } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz, zamknij } from '../wspolne/stol.js';
+const [C, D, H, P] = [0, 1, 2, 3], nowe = (sklad = '4', lic = 'rowna') => { const m = nowyMecz(G, { sklad, lic, do: '500' }, 1); m.start = 0; return [m, G.rozdaj(m, los(2))]; }, graj = (s, ...r) => { for (const x of r) { assert.ok(G.ruchy(s).includes(x), `${x} niedozwolone`); G.graj(s, x); } return s; }, ma = (s, ...o) => o.map(x => G.ruchy(s).includes(x));
+assert.equal(T48.length, 48);
+// rozdanie: 8 kart i 4 po licytacji; wychodzi gracz po rozdającym, nie licytujący; pas nie jest ostateczny
+{ const [, s] = nowe(); assert.deepEqual([s.rece.map(r => r.length), s.talon.length], [[8, 8, 8, 8], 16]); graj(s, 'pas', '38C'); assert.deepEqual(ma(s, '38H', '38N', '38A', '39H', '37A'), [false, true, true, true, false]); graj(s, '38N', 'pas', '39C', 'pas', 'pas', 'pas'); assert.deepEqual([s.faza, s.gracz, s.K, s.atu, s.tura, s.talon.length, s.rece[3].length], ['gra', 0, 39, C, 0, 0, 12]); }
+// licytacja oryginalna: wyższy rodzaj kasuje stawkę, niższy już nie wraca
+{ const [, s] = nowe('4', 'oryg'); graj(s, '39H'); assert.deepEqual(ma(s, '39C', '40C', '37N', '37A'), [false, true, true, true]); graj(s, '37A'); assert.deepEqual(ma(s, '72C', '72N', '37A', '38A'), [false, false, false, true]); }
+{ const [m, s] = nowe(); graj(s, 'pas', 'pas', 'pas', 'pas'); assert.ok(s.koniec && s.pasy); zamknij(G, m, s); assert.deepEqual([m.nr, m.start, m.historia.length], [0, 1, 0]); }
+// siła kart i obowiązek atu bez obowiązku bicia
+const lewa = (atu, ...k) => { const [, s] = nowe(); Object.assign(s, { faza: 'gra', gracz: 0, K: 37, atu, tura: 0, talon: [], rece: k.map((x, i) => [x, K(C, 3 + i)]) }); for (const x of k) G.graj(s, x); return [s.ost.bierze, s.pkt[s.ost.bierze]]; };
+assert.deepEqual(lewa(H, K(P, 12), K(P, 11), K(P, 9), K(P, 14)), [1, 7]); assert.deepEqual(lewa(H, K(P, 13), K(H, 13), K(H, 2), K(P, 14)), [2, 10]); assert.deepEqual(lewa(BA, K(P, 9), K(H, 13), K(P, 13), K(P, 14)), [2, 10]); assert.deepEqual(lewa(WA, K(P, 13), K(P, 2), K(P, 14), K(H, 14)), [2, 7]);
+{ const [, s] = nowe(); Object.assign(s, { faza: 'gra', gracz: 0, K: 37, atu: H, tura: 1, talon: [], lewa: [{ p: 0, k: K(P, 5) }] }); s.rece[1] = [K(H, 13), K(H, 2), K(C, 4)]; assert.deepEqual(G.ruchy(s), [K(H, 13), K(H, 2)]); s.atu = BA; assert.equal(G.ruchy(s).length, 3); s.atu = H; s.rece[1] = [K(D, 13), K(C, 4)]; assert.equal(G.ruchy(s).length, 2); }
+// we dwoje: 16 kart, pas kończy, osiem lew z dobieraniem, 24 lewy; losowanie szanuje brak koloru
+{ const [, s] = nowe('2'); assert.deepEqual([s.rece[0].length, s.talon.length], [16, 16]); graj(s, '37A', 'pas'); let n = 0; while (!s.koniec) { G.graj(s, G.szybki(s, G.ruchy(s), los(n++))); for (const p of [0, 1]) for (let c = 0; c < 4; c++) assert.ok(s.rece[p].filter(k => S(k) === c).length <= s.mx[p][c], 'mx'); if (!s.koniec) { const d = G.losuj(s, 0, los(n)); for (let c = 0; c < 4; c++) assert.ok(d.rece[1].filter(k => S(k) === c).length <= s.mx[1][c], 'losuj: mx'); } } assert.equal(s.lewy[0] + s.lewy[1], 24); assert.equal(s.pkt[0] + s.pkt[1], 72); }
+// zapis: przykłady z zasad i premie
+const zapis = (KK, x) => { const [, s] = nowe(); Object.assign(s, { koniec: true, gracz: 0, K: KK, atu: H, pkt: [x, 72 - x, 0, 0] }); return G.wynik(s).punkty.slice(0, 2); };
+assert.deepEqual([[45, 48], [45, 43], [37, 55], [55, 58], [60, 58], [40, 72], [72, 72], [37, 17], [37, 18]].map(([a, b]) => zapis(a, b)), [[84, 24], [0, 29], [127, 17], [166, 14], [0, 14], [200, 0], [250, 0], [0, 165], [0, 54]]);
+// mecz: oba za progiem wygrywa atakujący; komplet obrońców wygrywa od razu
+const mecz = (punkty, atak, komplet = null) => G.koniecMeczu({ n: 4, o: { do: '500' }, punkty, atak, komplet }); assert.equal(mecz([499, 300], 0), null); assert.equal(mecz([510, 530], 0).wygrana, true); assert.equal(mecz([510, 530], 1).wygrana, false); assert.equal(mecz([100, 400], 1, 0).wygrana, true);
+{ const [m, s] = nowe(); Object.assign(s, { koniec: true, gracz: 1, K: 37, atu: H, pkt: [40, 0, 32, 0] }); zamknij(G, m, s); assert.equal(G.koniecMeczu(m).wygrana, true); }
+console.log('equi: zasady OK');

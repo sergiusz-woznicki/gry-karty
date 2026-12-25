@@ -1,0 +1,81 @@
+EQUILIBRISCOLA
+4 os w parach albo 2 os, rozdanie ok. 5 min, mecz 9-11 rozdań (albo krótszy, do 250). Lewowa z licytacją o rodzaj gry. Autor: Samuele Pasi (2022).
+Talia: 48k (52k bez dziesiątek), bez jokerów.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: licytujesz rodzaj gry i ile punktów zbierzesz. W atu wszystko stoi na głowie: as i dwójka biją króla, a to król jest wart najwięcej.
+
+
+Karty
+
+ * Punkty w lewach: K 4, D 3, W 2, każda inna 1. Razem 72.
+ * Siła zwykła, od góry: K W D 9 8 7 6 5 4 3 2 A. Walet bije damę!
+ * Siła w atu, od góry: A 2 3 4 5 6 7 8 9 W D K.
+
+
+Rozdanie i licytacja (4 os)
+
+ * Po 8 kart. Licytacja, a po niej jeszcze po 4 karty każdemu.
+ * Zaczyna gracz po rozdającym, rozdajecie na zmianę.
+ * Odzywka to rodzaj gry i liczba punktów, które zbierze twoja strona, od 37 do 72. [P]: w oryginale punkty dochodzą dopiero, gdy dwie odzywki się zderzą.
+ * Rodzaje od najniższego:
+   KOLOR: jest atu, siła odwrócona tylko w nim. Kolory są sobie równe.
+   BA: bez atu, wszędzie siła zwykła.
+   WA: wszystkie atu, wszędzie siła odwrócona. Kolory nie biją się nawzajem.
+ * Przebijasz większą liczbą punktów albo tą samą w wyższym rodzaju. [Z]
+   W oryginale (opcja na Stoliku) wyższy rodzaj przebija każdą stawkę niższego i zaczyna znowu od 37. Wtedy prawie zawsze kończy się na WA.
+ * Pas nie jest ostateczny. Trzy pasy po kolei kończą licytację. Same pasy: rozdaje następny. [P]
+
+ Przykład: 38 ♣ przebijesz 38 BA, 38 WA albo 39 ♥, ale nie 38 ♥.
+
+
+Gra (12 lew)
+
+ * Wychodzi gracz po rozdającym, niezależnie od tego, kto wygrał licytację. Potem zwycięzca lewy.
+ * Do koloru. Nie masz go: musisz dać atu. Nie masz i atu: cokolwiek.
+ * Nie musisz bić, także atutem.
+
+
+We dwoje
+
+ * Po 16 kart, reszta to talon. Pas od razu kończy licytację.
+ * Przez pierwsze osiem lew po każdej dobieracie po karcie, najpierw zwycięzca. Dobranych nie pokazujecie.
+ * Potem gracie do końca bez dobierania, razem 24 lewy.
+
+
+Zapis
+
+ * Kontrakt wykonany: licytujący 36 i punkty z lew, obrońcy swoje punkty z lew.
+ * Wpadka: tylko obrońcy, swoje punkty z lew.
+ * Premie licytujących zamiast 36:
+   zebrane 55 lub więcej: 72;
+   zebrane i zapowiedziane 55 lub więcej: 108;
+   wszystkie 72: razem 200, a gdy zapowiedziane, 250.
+ * Premie obrońców przy wpadce: 55 lub więcej liczy się potrójnie, wszystkie 72 od razu wygrywają mecz.
+ * Mecz do 500. Obie strony doszły w tym samym rozdaniu: wygrywają licytujący. Krócej: do 250. [Z]
+
+ Przykład: gracie 45 ♥ i zbieracie 48. Wy 36 + 48 = 84, oni 24.
+ Zbieracie 43: wy nic, oni 29.
+
+
+Na Stoliku
+
+ * Do wyboru są trzy najbliższe stawki oraz 55 i 72.
+
+
+Podpowiedzi
+
+ * Na atu bierz kolor z asem i dwójką. Król atutowy to 4 punkty, które trzeba dowieźć za plecami partnera.
+ * Król z boku jest i najsilniejszy, i najcenniejszy. Dwa albo trzy króle to dobre BA.
+ * WA lubi asy i dwójki w różnych kolorach.
+ * Bez koloru musisz dać atu, więc wychodząc w kolor, którego przeciwnik nie ma, wyciągasz mu atuty albo figury atutowe.
+ * Średnia ręka z partnerem zbiera 36. Rozdania rozstrzyga kilka punktów, 55 nie licytuj na nadzieję.
+
+
+Skąd te liczby (sim/equi.mjs i sim/mocni.mjs, bot Stolika, 1200 rozdań na 4 os, 800 we dwoje, 100 prób na ruch)
+
+ * Licytację wygrywa kolor 69%, BA 12%, WA 20% (we dwoje 72, 11 i 17%). W oryginalnej licytacji WA bierze 91% rozdań (400 rozdań), we dwoje 82% (120): stąd zmiana.
+ * Kontrakt to przeciętnie 44 punkty (we dwoje 42). Wykonanych jest 55%.
+ * Licytujący zbierają 55 lub więcej w 20% rozdań na 4 os, we dwoje w 4%. Zapowiedziane 55 prawie się nie zdarza.
+ * Mocny (200 prób) przeciw prostemu (15), mecz z 9 rozdań, 96 meczów: we dwoje wygrywa 98%, w parach 82%. Na 4 os więcej zależy od czterech kart dobranych po licytacji i od partnera.
+ * Mecz do 500: 9 rozdań, we dwoje 11. Do 250: 5 i 6 (16 meczów).

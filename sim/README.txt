@@ -145,6 +145,7 @@ node gin-stolik.mjs 1200 bez rada prosty       Gin: bot Stolika z prostym gracze
  node kni54ts.mjs 1000 3 prosty latwy 1              Kni54ts: partii, szerokość planu, gracz (los|prosty|mocny; M=prób ILE=ruchów H=tur), poziom, ziarno
  node kni54ts-akcje.mjs 400 latwy [w]              Kni54ts: jak często zachodzi każda reguła; w = bez awansów; W='{"zbroja":10}' zmienia wagi gracza
  node dibble.mjs 2000 200,200 [zgad|pod|zam|joker] 1   Dibble: rozdań, próby A,B, czego A nie używa, ziarno: siła, jak często zachodzi każda reguła
+ node equi.mjs 1200 100 4 1                       Equilibriscola: rozdań, prób, osoby (4|2), ziarno: co wygrywa licytację, ile wykonanych (LIC=oryg: oryginalna); „wagi 1500”: wycena ręki
  node himilo-stolik.mjs gra 5 400 200 1 mysli mysli n   Hi MiLo! na bocie Stolika: osoby (5|4|3|s6|s4), rozdań, prób, ziarno, gracze, role, trudność; „wagi 5 6000”: wycena ręki
  node himilo.mjs 5 400 25 1                       Hi MiLo!, pierwsza wersja, zastąpiona (zapowiedzi były w niej prawie losowe): tryb (solo|solo4|3|4|5), partii, prób, ziarno, [podaj] = bez podawania kart
  node kni54ts-strojenie.mjs 1 55 40 zwykly         Kni54ts: strojenie wag na wszystkich wątkach (ziarno, sekund, partii na zestaw, poziom, wagi JSON, rozrzut)
