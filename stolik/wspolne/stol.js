@@ -35,7 +35,7 @@
 import { tabelaUkladow } from './uklady.js'; import { legenda, moc, mocHTML } from './znaki.js'; import { klimatHTML, opisKlimatu, legendaKlimatu } from './klimat.js';
 import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, naglowek, okno, pilnujRozmiaru, poWstecz, pref, prefHTML, prz, slabszy, stempel, ustawPref, naPoprzednia, zamknijOkno, zmienMotyw, znaczniki, pokrewne } from './ekran.js';
 import { polaczenie, synchro } from './synchro.js'; import * as H from './historia.js';
-import { los, noweZiarno } from './los.js'; import { POMYLKI, klucz, kopia, kto, mysl } from './bot.js'; import * as C from './karty.js';
+import { los, noweZiarno } from './los.js'; import { POMYLKI, klucz, kopia, kto, mysl, pewnosc } from './bot.js'; import * as C from './karty.js';
 
 export const MIEJSCA = { 1: [], 2: ['N'], 3: ['W', 'E'], 4: ['W', 'N', 'E'], 5: ['W', 'N', 'N2', 'E'] };
 export const NAZWY = { 1: ['Ty'], 2: ['Ty', 'Bot'], 3: ['Ty', 'Lewy', 'Prawy'], 4: ['Ty', 'Lewy', 'Górny', 'Prawy'], 5: ['Ty', 'Lewy', 'Górny 1', 'Górny 2', 'Prawy'] };
@@ -136,17 +136,25 @@ export function doReki(przed, s, ja, juz = '') {
   if (!nowe.length || nowe.every(k => tekstHTML(juz).includes(tekstHTML(C.karta(k))))) return null;
   return 'do ręki ' + (nowe.length > 8 ? `${nowe.length} kart` : C.karty(C.sortuj(nowe)));
 }
+// podpowiedź: jak pewny jest polecany ruch i co po nim (bot.js: pewnosc, plan)
+// nazwa ruchu zrozumiała bez patrzenia na podświetlenie: do samego „Ruch” albo „Atakuję” dochodzą karty z tokenów; '' = nadal nie wiadomo, o który ruch chodzi
+export function pelnaNazwa(G, s, r) { if (typeof r === 'number') return C.karta(r); const e = etykieta(G, s, r), t = tokeny(G, s, r); if (!t || /[♣♦♥♠★\d]/.test(tekstHTML(e))) return e; const k = t.filter(x => /^k\d+$/.test(x)).map(x => +x.slice(1)); return k.length ? `${e} ${C.karty(k)}` : ''; }
+export function uzasadnienie(w, nazwa) {
+  const { typ, inne } = pewnosc(w.oceny, w.r), n = inne.length, moj = nazwa(w.r), znane = [...new Set(inne.map(nazwa))].filter(x => x && x !== moj).slice(0, 2), reszta = n - znane.length, plan = (w.plan || []).filter((x, i, a) => x !== a[i - 1]);
+  const p = { jeden: '', wyrazny: ', wyraźnie', lekko: ', trochę lepsze od reszty', jedno: ', ale wszystko jedno', prawie: `; prawie to samo: ${znane.join(', ')}${znane.length && reszta ? ' i ' : ''}${reszta ? `inne (${reszta})` : ''}` }[typ];
+  return `${p}.${plan.length ? ` Potem zwykle: ${plan.join(', ')}.` : ''}`;
+}
 // --- wątek bota: ten sam skrypt, uruchomiony bez strony ---
-function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms, auto, sl } = e.data; try { const d = odtworz(G, m, ziarno, ruchy); self.postMessage({ id, w: auto !== undefined ? { r: G.automat(d, los(auto)) } : mysl(G, d, { ms, slabszy: sl }) }); } catch (x) { self.postMessage({ id, blad: x.message }); } }; }
+function watek(G) { self.onmessage = e => { const { id, m, ziarno, ruchy, ms, auto, sl, plan } = e.data; try { if (plan) C.ustawFigury(plan); const d = odtworz(G, m, ziarno, ruchy); self.postMessage({ id, w: auto !== undefined ? { r: G.automat(d, los(auto)) } : mysl(G, d, { ms, slabszy: sl, plan: plan ? (x, r) => pelnaNazwa(G, x, r) : null }) }); } catch (x) { self.postMessage({ id, blad: x.message }); } }; }
 
 export function stolik(G) {
   if (typeof document === 'undefined') return watek(G);
   C.ustawFigury(figury()); const PAM = 'stolik-' + G.id, KOP = 'kopia-' + PAM, WYN = PAM + '-wyniki', czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } }, pisz = (k, x) => { try { localStorage.setItem(k, JSON.stringify(x)); } catch { /* bez pamięci też da się grać */ } };
   let T = null, s = null, gen = 0, poziom = null, zazn = [], podp = null, info = '', dotk = '', mysli = false, blad = '', pauza = 0, log = [], numer = 0, wynik = null;
   let W = null; const czeka = new Map();
-  const bot = (ms, auto, sl = 0) => new Promise((ok, zle) => {
+  const bot = (ms, auto, sl = 0, plan = null) => /* plan: figury, gdy to podpowiedź i ma oddać dalszy ciąg z nazwami ruchów */ new Promise((ok, zle) => {
     if (!W) { W = new Worker(URL.createObjectURL(new Blob([$('kod').textContent], { type: 'text/javascript' }))); W.onmessage = e => { const c = czeka.get(e.data.id); czeka.delete(e.data.id); if (c) e.data.blad ? c[1](new Error(e.data.blad)) : c[0](e.data.w); }; W.onerror = e => { for (const c of czeka.values()) c[1](new Error(e.message || 'wątek nie wystartował')); czeka.clear(); W = null; }; }
-    const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms, auto, sl });
+    const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms, auto, sl, plan });
   });
   const przerwij = () => { if (!W || !czeka.size) return; W.terminate(); W = null; czeka.clear(); }; // Cofnij w trakcie myślenia: stare liczenie nie blokuje następnego
   // Kopia do ćwiczenia (z historii, od wybranego ruchu): T.kopia = { d: data meczu, nr: rozdanie albo 0 }; gra właściwa czeka w odl. Kopia jest jedna, tylko na tym urządzeniu, poza historią i wynikami.
@@ -192,10 +200,10 @@ export function stolik(G) {
 
   async function podpowiedz() {
     const zle = G.martwe && G.martwe(s); if (zle) { podp = null; info = zle; rysuj(); return; }
-    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(gra.msPodp, T.ms * 2)); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
+    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(gra.msPodp, T.ms * 2), undefined, 0, G.bezOcen ? null : figury()); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
     podp = new Map(); const naj = w.r, t = tokeny(G, s, naj); if (t) for (const x of t) podp.set(x, { naj: true, tekst: '' }); else podp.set('r' + klucz(naj), { naj: true, tekst: '' });
     const wart = w.oceny.filter(x => x.n > 3); if (!G.bezOcen) for (const x of wart) { const t = tokeny(G, s, x.r), k = t ? (t.length === 1 ? t[0] : null) : 'r' + klucz(x.r); if (k && (klucz(x.r) === klucz(naj) || !podp.get(k)?.naj)) /* karta polecanego układu zostaje podświetlona, choć da się ją zagrać i samą */ podp.set(k, { naj: klucz(x.r) === klucz(naj), tekst: wart.some(y => Math.abs(y.sr) >= 30) ? String(Math.round(x.sr)) : x.sr.toFixed(1).replace('.', ',').replace('-0,0', '0,0') }); }
-    info = `Najlepiej: <b>${nazwaRuchu(naj)}</b>${w.n && !G.bezOcen && wart.length > 1 ? ` (${w.n} ${w.n % 10 > 1 && w.n % 10 < 5 && (w.n % 100 < 12 || w.n % 100 > 14) ? 'próby' : 'prób'})` : ''}`; rysuj(); // co znaczą liczby: Menu, pod namysłem bota
+    info = `Najlepiej: <b>${nazwaRuchu(naj)}</b>${w.n && !G.bezOcen && wart.length > 1 ? ` (${w.n} ${w.n % 10 > 1 && w.n % 10 < 5 && (w.n % 100 < 12 || w.n % 100 > 14) ? 'próby' : 'prób'})${uzasadnienie(w, r => pelnaNazwa(G, s, r))}` : ''}`; rysuj(); // co znaczą liczby: Menu, pod namysłem bota
   }
   const nazwaRuchu = r => typeof r === 'number' ? C.karta(r) : etykieta(G, s, r);
 
@@ -268,7 +276,7 @@ export function stolik(G) {
   };
   const okna = {
     // Menu = strona główna gry: tu się wchodzi ze spisu, tu wracają podstrony (rozdanie, mecz, historia, zasady); opcje i Nowa gra tutaj
-    menu(x) { const O = glowna().o; zMenu = true; okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci(O) ? `<br>Teraz: ${wartosci(O)}.` : ''}</p>${znaczniki()}${pokrewne()}${T.kopia ? `<p>Na stole ${opisKopii().replace('K', 'k')}</p><div class="rzad lewo">${prz('wznow', 'Wznów kopię', 1)}${prz('wrocDoGry', 'Wróć do gry')}</div>` : trwa() ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(O[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Nowa gra', !trwa() && !T.kopia)}</div><div class="rzad lewo">${prz('rozdanie', 'Rozdanie')}${maMecz(T) ? prz('mecz', 'Mecz') : ''}${prz('historia', 'Historia')}${prz('zasady', 'Zasady')}</div>${prefHTML()}<label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${G.bezOcen ? '' : `<p><small>Podpowiedź: bot rozgrywa z tego miejsca wiele prób, bez podglądania zakrytych kart. Liczba przy ruchu to średnia przewaga na koniec rozdania (${typeof G.jednostka === 'function' ? G.jednostka(s) : G.jednostka || 'punkty'}). Dłuższy namysł daje więcej prób.</small></p>`}<p><small>Wersja ${window.WERSJA}.</small></p>`, { wpis: x === true ? 0 : 1 }); }, // x === true: bez wpisu w historii (wejście, powrót z podstrony)
+    menu(x) { const O = glowna().o; zMenu = true; okno('menu', `<h2>${G.nazwa}</h2><p>${G.krotko}${wartosci(O) ? `<br>Teraz: ${wartosci(O)}.` : ''}</p>${znaczniki()}${pokrewne()}${T.kopia ? `<p>Na stole ${opisKopii().replace('K', 'k')}</p><div class="rzad lewo">${prz('wznow', 'Wznów kopię', 1)}${prz('wrocDoGry', 'Wróć do gry')}</div>` : trwa() ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}${(G.opcje || []).map(o => `<label>${o.nazwa}: <select data-op="${o.id}">${o.lista.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(O[o.id]) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}<div class="rzad lewo">${prz('graj', 'Nowa gra', !trwa() && !T.kopia)}</div><div class="rzad lewo">${prz('rozdanie', 'Rozdanie')}${maMecz(T) ? prz('mecz', 'Mecz') : ''}${prz('historia', 'Historia')}${prz('zasady', 'Zasady')}</div>${prefHTML()}<label>Namysł bota: <select id="ms">${[[300, 'krótki (0,3 s)'], [800, 'zwykły (0,8 s)'], [2500, 'długi (2,5 s)']].map(([v, t]) => `<option value="${v}" ${v === T.ms ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${G.bezOcen ? '' : `<p><small>Podpowiedź: bot rozgrywa z tego miejsca wiele prób, bez podglądania zakrytych kart. Liczba przy ruchu to średnia przewaga na koniec rozdania (${typeof G.jednostka === 'function' ? G.jednostka(s) : G.jednostka || 'punkty'}). „Prawie to samo” i „wszystko jedno”: próby nie widzą różnicy, która by coś znaczyła. „Potem zwykle”: twoje następne ruchy, które w większości prób wychodzą najlepiej; to kierunek, a nie zobowiązanie. Dłuższy namysł daje więcej prób.</small></p>`}<p><small>Wersja ${window.WERSJA}.</small></p>`, { wpis: x === true ? 0 : 1 }); }, // x === true: bez wpisu w historii (wejście, powrót z podstrony)
     nowa() { okna.menu(); }, // „Nowa gra” po końcu meczu: Menu z opcjami
     // Historia (mecze) -> Mecz (zapis i rozdania) -> Rozdanie (przebieg). Oglądanie nie zmienia gry na stole.
     async historia() { const co = widac(), a = await mecze().catch(() => null); if (widac() !== co) return; pokazane = a || []; const S = pokazane.filter(x => x.k), w = S.filter(x => x.k.w === true).length, r = S.filter(x => x.k.w === null).length;

@@ -43,12 +43,12 @@ MIARY
 TESTY
 - [x] ZROBIONE 2026-12-24: test/ekran.mjs niestabilny („rozdanie się nie kończy”). Klikanie miało stałe ziarno, ale karty były co przebieg inne. Teraz rozdania też z ziarna (Z=, domyślnie 7), a błędem jest 150 kroków bez ruchu, nie samo długie rozdanie. Losowe cofanie kasowało serie ruchów wymuszonych (zamek nie mógł się skończyć): tylko do 300. kroku. Krótszy czas bota i podpowiedzi w teście: zamek 28 s (było 310), Tichu 36 s (było 504). Przy okazji błąd aplikacji: podpowiedź układu (Big Two, Tichu, Haggis...) nie podświetlała kart, które da się zagrać także pojedynczo.
 
-PODPOWIEDZI Z UZASADNIENIEM (user 2026-12-25: ZGODA na 1 i 2, NASTĘPNE DO ZROBIENIA)
+PODPOWIEDZI Z UZASADNIENIEM (user 2026-12-25: zgoda na 1 i 2; ZROBIONE 2026-12-25, czeka na wrażenia usera)
 - Wszystko z prób bota, bez AI, wspólnie dla wszystkich gier, w których podpowiedź pokazuje liczby (bez G.bezOcen i bez G.rada):
-  [ ] 1. Pewność: „wyraźnie najlepszy”, „prawie to samo co 4♠”, „wszystko jedno”. Z w.oceny (n, sr); próg względem rozrzutu wyników, bo jednostki gier są różne.
-  [ ] 2. Plan: najczęstszy dalszy ciąg z prób, np. „8♠, potem 3♠, werbunek K♠”. Drzewo jest w mysl() (bot.js, korzen.dzieci), trzeba je oddać z wątku; pokazywać tylko własne ruchy i tylko, gdy ciąg jest dość częsty.
+  [x] 1. Pewność: „wyraźnie najlepszy”, „prawie to samo co 4♠”, „wszystko jedno”. Z w.oceny (n, sr); próg względem rozrzutu wyników, bo jednostki gier są różne.
+  [x] 2. Plan: najczęstszy dalszy ciąg z prób, np. „8♠, potem 3♠, werbunek K♠”. Drzewo jest w mysl() (bot.js, korzen.dzieci), trzeba je oddać z wątku; pokazywać tylko własne ruchy i tylko, gdy ciąg jest dość częsty.
 - Tekst krótki: teraz „Najlepiej: W♠ (27450 prób)”, podpowiedz() w stolik/wspolne/stol.js. Przeciwnika nie zmieniać.
-- Przypadek do sprawdzenia: partia usera w Quarters (historia/quarters/2026-12.json w jego repo), kwartał 4: tura 1 8♠ i 4♠ prawie równe, tury 5-6 wszystko jedno.
+- Sprawdzone (sim/podpowiedzi.mjs: wszystkie gry): partia usera w Quarters (historia/quarters/2026-12.json w jego repo), kwartał 4: tura 1 „prawie to samo”, końcówka „wszystko jedno”. Plan milczy tam, gdzie próby się rozchodzą (Front, Rozkaz, Łańcuch, Paparazzi, Mgła).
 - Quarters: podpowiedź za mało liczy się z tym, że bot zabierze potrzebną kartę. Próba poprawy (przeciwnik w próbach blokuje, mniejsza wartość zaczętych rzeczy pod koniec): 54% z obecnym botem w 480 partiach, błąd ±2, ok. 1 punkt na partię. Za mało, nie wdrożone.
 
 MOŻE KIEDYŚ
