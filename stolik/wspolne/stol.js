@@ -29,6 +29,8 @@
 //   opis '' = ruch bez wpisu (całość podają zdarzenia), null = wpis domyślny; w grach „naraz” wybory po odkryciu muszą być w zdarzenia
 //   cichy(s, r) -> ruch gracza, który nie czyści dziennika (samo zaznaczenie karty); tak samo działa ruch wymuszony (sam)
 //   jawny(s, r, p) -> czy cudzy ruch wolno opisać etykietą (domyślnie: tekst tak, karta i obiekt, gdy ich karty widać na ekranie; naraz: nigdy)
+//   wraca: true                                                zagrane karty wracają do ręki (budowa talii): test nie uznaje ich nazw w przebiegu za zdradę
+//   s.ost.bierze -1: remis, lewa dla obu
 //   poLewie(s, ja, kon) -> html: dopisek do „lewę bierze” w dzienniku i do lewy w przebiegu (np. dobranie z talonu); s po lewie, kon = koniec rozdania (wolno pokazać wszystko)
 // Dziennik: każdy ruch bota (opis, etykieta albo „ruch zakryty”) i „lewę bierze”, do twojego następnego ruchu. Gdy s.pauza wzrosła od twojego ruchu,
 // stół staje (Dalej / Cofnij), także gdy teraz twoja kolej: nic, co zrobił bot, nie znika bez obejrzenia.
@@ -89,7 +91,7 @@ export function przebiegW(G, m, ziarno, ruchy, ja = 0, klik = false) {
     const nrR = klik && moj && G.ruchy(s).length > 1 ? i : undefined; if (typeof r === 'number') { if (nrR === undefined) nry.delete(p + '|' + r); else nry.set(p + '|' + r, nrR); }
     const r0 = reka(s, ja); G.graj(s, r); const dr = doReki(r0, s, ja);
     const ma = l => Array.isArray(l) && l.some(x => x && x.k === r), lewa = typeof r !== 'number' ? '' : s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa) ? 'koniec' : ma(s.lewa) ? 'w' : ''; // rdzeń gier lewowych (lewy.js)
-    if (lewa === 'koniec') { domknij(); w.push([`Lewa ${++nr}: `, ...lewaW(s.ost.lewa), `; bierze ${imie(s.ost.bierze)}${G.poLewie ? (d => d ? '; ' + tekstHTML(d) : '')(G.poLewie(s, ja, kon)) : ''}`]); if (dr && !caly(w.at(-1)).includes(tekstHTML(dr).slice(8))) w.push([`${imie(ja)}: ${tekstHTML(dr)}`]); continue; }
+    if (lewa === 'koniec') { domknij(); w.push([`Lewa ${++nr}: `, ...lewaW(s.ost.lewa), `; ${s.ost.bierze < 0 ? 'remis, lewa dla obu' : `bierze ${imie(s.ost.bierze)}`}${G.poLewie ? (d => d ? '; ' + tekstHTML(d) : '')(G.poLewie(s, ja, kon)) : ''}`]); if (dr && !caly(w.at(-1)).includes(tekstHTML(dr).slice(8))) w.push([`${imie(ja)}: ${tekstHTML(dr)}`]); continue; }
     if (lewa === 'w') { if (nrR !== undefined) wLewie.push([w.length, [`${imie(p)}: `, [tekstHTML(e), nrR]]]); continue; }
     if (kon || moj || o || (!naraz && G.jawny && G.jawny(s, r, p))) { domknij(); const x = tekstHTML(o || e); w.push([`${imie(p)}: `, nrR === undefined ? x : [x, nrR]]); } else zakryte++;
     if (dr) { domknij(); w.push([`${imie(ja)}: ${tekstHTML(dr)}`]); }
@@ -108,7 +110,7 @@ export function przebiegW(G, m, ziarno, ruchy, ja = 0, klik = false) {
 export const przedRuchem = (G, s, r) => { const naraz = !!(G.naraz && G.naraz(s)); try { return { e: typeof r === 'number' ? C.karta(r) : etykieta(G, s, r), t: tokeny(G, s, r) || [], naraz }; } catch { return { e: 'ruch', t: [], naraz }; } };
 function wpisR(G, s, m, r, p, przed, o, moj, pre, ja = 0) {
   const N = nazwy(G, m), ma = l => Array.isArray(l) && l.some(x => x && x.k === r), w = [];
-  if (typeof r === 'number' && s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa)) { if (!moj || o) w.push('@' + C.karta(r) + (o ? ', ' + o : '')); w.push(`lewę bierze ${N[s.ost.bierze] || 'gracz ' + s.ost.bierze}${G.poLewie ? (d => d ? '; ' + d : '')(G.poLewie(s, ja, !!s.koniec)) : ''}`); return w; }
+  if (typeof r === 'number' && s.ost && s.ost !== przed && Array.isArray(s.lewa) && !s.lewa.length && ma(s.ost.lewa)) { if (!moj || o) w.push('@' + C.karta(r) + (o ? ', ' + o : '')); w.push(`${s.ost.bierze < 0 ? 'remis, lewa dla obu' : `lewę bierze ${N[s.ost.bierze] || 'gracz ' + s.ost.bierze}`}${G.poLewie ? (d => d ? '; ' + d : '')(G.poLewie(s, ja, !!s.koniec)) : ''}`); return w; }
   if (typeof r === 'number' && ma(s.lewa)) return moj && !o ? null : ['@' + C.karta(r) + (o ? ', ' + o : '')];
   if (moj) return o ? ['@' + o] : null;
   if (pre.naraz || o === '') return null; // naraz (GOPS, Łańcuch): wybory wszystkich podaje G.zdarzenia po odkryciu; '' = ruch bez własnego wpisu

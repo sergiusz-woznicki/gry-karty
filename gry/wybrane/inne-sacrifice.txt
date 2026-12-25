@@ -1,0 +1,102 @@
+SACRIFICE
+2 os, ok. 30 min, krótsza ok. 15 min. Lewy z budową talii. Autor: Dan Burkey (2021).
+Talia: 54k: 52 karty i 2 jokery.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: każdy ma własną talię. Płacisz dwiema kartami za jedną lepszą, potem w lewach bijesz się o figurę. Wygrana daje 10 punktów, ale figura jest słabą kartą w talii, a swoje dobre karty musisz oddawać na ołtarz.
+
+
+Przygotowanie
+
+ * Każdy dostaje 10 kart: po dwa asy, 2, 3, 4 i 5, z każdej pary jedną czarną i jedną czerwoną. [P] Tasuje je na swoją zakrytą talię.
+ * Rynek: wszystkie 6, 7, 8, 9 i 10, odkryte, każda do wzięcia.
+ * Trofea: figury i jokery, 14 kart, potasowane i zakryte.
+ * Krótsza gra: 8 trofeów, czyli figury ♥ i ♠ oraz dwa jokery. [Z] Pozostałe figury odłóżcie.
+
+
+Runda
+
+ 1. Odkryjcie trofeum. Jego barwa (czarna albo czerwona) to atu.
+ 2. Każdy dobiera 5 kart ze swojej talii.
+ 3. Zakupy.
+ 4. Każdy dobiera do 5 kart, a gdy trofeum to król, do 7.
+ 5. Lewy.
+ 6. Zwycięzca bierze trofeum i składa ofiarę. Wszystkie pozostałe karty z tej rundy idą na odrzucone, każdy na swoje.
+
+ Zabrakło kart do dobrania? Przetasuj swoje odrzucone na nową talię.
+
+
+Zakupy
+
+ * Płacisz dokładnie dwiema kartami z ręki. Ich suma to wartość kupowanej karty, as liczy się za 1.
+ * Kolory przy płaceniu nie mają znaczenia.
+ * Obie zapłacone i kupiona idą na twoje odrzucone, więc wrócą do ciebie później.
+ * Najwyżej dwa zakupy na rundę. Można nie kupować.
+ * Kupuje najpierw przegrany ostatniej lewy, potem drugi gracz. Gdy ostatnia lewa była remisowa, liczy się ta przed nią. [P]
+ * W pierwszej rundzie też po kolei, zaczyna wylosowany. [Z] W oryginale naraz; to, kto kupuje pierwszy, prawie nic nie zmienia.
+
+ Przykład: płacisz 4♣ i 5♦, bierzesz 9♠.
+
+
+Ile lew i co bije
+
+ * Król: 7 lew. Dama: 5. Walet: 3. Joker: jedna.
+ * Karta barwy atu bije każdą kartę drugiej barwy.
+ * W tej samej barwie wyższa bije niższą: as najwyższy, potem 10, 9 i tak do 2.
+ * Zdobyte trofea są niżej niż dwójka: król, pod nim dama, walet i joker. Figura barwy atu też jest atutem. [P] Joker nie ma barwy.
+ * ♣ i ♠ są sobie równe, tak samo ♦ i ♥.
+
+ Przykład: atu czarne. 2♣ bije A♥, K♠ też bije A♥, ale przegrywa z 2♣.
+
+ O jokera gra się na odwrót: bez atu, jedna lewa, bierze najniższa liczba (as jest wysoki). Każda liczba bije figurę, a z figur najlepszy jest joker, potem walet, dama, król.
+
+
+Lewy
+
+ * Pierwszą kartę wybieracie zakrytą i odkrywacie naraz.
+ * Dalej wychodzi zwycięzca poprzedniej lewy, odkrytą kartą, a drugi dokłada.
+ * Można dołożyć dowolną kartę. Nie ma obowiązku koloru ani barwy.
+ * Równe karty: lewę dostają obaj, a następną znowu gracie naraz, także po wyjściu. [P]
+
+
+Remis w lewach: dogrywka
+
+ * Gracie dalej kartami, które zostały na ręce, po jednej naraz. Kto pierwszy weźmie lewę sam, wygrywa rundę.
+ * Pusta ręka: dobierz 5 nowych kart.
+ * Kto nie ma już czym grać, przegrywa całą grę. [P]
+
+
+Trofeum i ofiara
+
+ * Zwycięzca rundy kładzie trofeum na swoje odrzucone. Zostaje ono w jego talii jako słaba karta.
+ * Potem musi poświęcić co najmniej jedną kartę, a najwyżej tyle, o ile lew wygrał. Przy 3 : 2 jedną, przy 4 : 1 do trzech.
+ * Wybiera ze wszystkich swoich kart tej rundy: zagranych i tych, które zostały na ręce, także z dogrywki. Bez zapłaconych na zakupach i bez zdobytego właśnie trofeum. [P]
+ * Poświęcone karty leżą zakryte na ołtarzu do końca gry. Rywal wie tylko, ile ich jest.
+ * Wolno oglądać swój ołtarz i swoje odrzucone.
+
+
+Koniec
+
+ * Po ostatnim trofeum. Każde zdobyte trofeum: 10 punktów, także poświęcone.
+ * Każda karta na ołtarzu: tyle, ile pokazuje, as 15, figura i joker 0.
+ * Kto przed kolejną rundą ma razem mniej niż 7 kart (talia, odrzucone, ręka), przegrywa od razu.
+
+
+Podpowiedzi
+
+ * Kupuj od pierwszej rundy. Rynek zwykle wyprzedaje się prawie cały, a kto nie kupuje, przegrywa.
+ * Ofiara to punkty teraz, a mocna karta w talii to następne trofea. Im bliżej końca, tym śmielej oddawaj wysokie.
+ * Wygrywasz kilkoma lewami? Zwykle warto oddać więcej niż jedną kartę.
+ * Figura na ołtarzu nic nie daje, ale znika z talii, a jej 10 punktów zostaje.
+ * Niskie liczby przydają się na jokera. Na zakupach idą w parach, więc zostaw sobie jedną.
+
+
+Skąd te liczby (sim/sacrifice.mjs, bot Stolika)
+
+ * Mocny bot (60 prób na ruch) ze słabym (8): 81% partii, w krótszej 83% (po 200 partii, błąd ok. 4 punktów proc.). 150 prób z 60: 61%.
+ * Bot, który czegoś nie robi, z takim samym bez ograniczeń (po 160 partii): bez zakupów 1% wygranych, w krótszej 14%. Zawsze jedna ofiara: 35%, w krótszej 36%. Zawsze tylko najwyższa karta: 36%, w krótszej 48%. Bez poświęcania asów 43% i 42%, bez poświęcania trofeów 44% i 46% (blisko błędu).
+ * Partia o 14 trofeów (300 partii): ok. 74 decyzje na osobę, 20 zakupów obu razem, 2,6 remisu w lewach, jedna dogrywka. Zwycięzca ma średnio 159 punktów i 8 trofeów, przegrany 119 punktów.
+ * O 8 trofeów (200 partii): 43 decyzje, 17 zakupów, wynik ok. 100 : 65.
+ * Kto prowadzi po połowie trofeów, wygrywa 62%, w krótszej 56%.
+ * Kto zaczyna zakupy w pierwszej rundzie, wygrywa 52% z 300 partii.
+ * Koniec przez brak 7 kart: tylko u bota, który nie kupuje.
