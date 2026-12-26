@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 53, czeka 4, może 0, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
+ Dziś: zrobione 54, czeka 3, może 0, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -196,11 +196,9 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 
 [ZROBIONE] Clearing: solo, 2021. Plik solo-clearing. Oryginał za łatwy (mocny 98%, prosty 90%); z trzema wrogami po dobraniu mocny 47%, prosty 24%. Oryginał i trudniejsze starty w opcji.
 
-[CZEKA] Lepidoptery: 2 os, geeklista 357483.
-   Wspinaczka jak w Haggis, ale każdy układ kładzie żeton w swojej kolumnie. Wygrywa cztery w rzędzie albo pozbycie się całej talii.
-   + dwie drogi do wygranej, nie wolno powtórzyć układu. - dwie talie i plansza, na papierze niewygodne; łatwo przeoczyć czwórkę.
-   Zmierzone 2026-12-26 (prototyp sim/lepidoptery.mjs, plansza 5 kolumn x 6 rzędów): mocny (400 prób) bije prostego w 97% (60 partii). Mocni między sobą: zaczynający 56% (50 partii, błąd 7), 92% partii kończy czwórka, 34 ruchy, 16 do wyboru. Kto nie patrzy na czwórki: 3%, kto pasuje tylko z musu: 37%, kto nie używa jokera: 30% (po 30 partii, błąd do 9).
+[ZROBIONE] Lepidoptery: 2 os. Plik wsp-lepidoptery. Mocny wygrywa z prostym 93%, pięć razy dłuższy namysł 83%. Kto nie patrzy na czwórki: 4%, kto nie używa jokera: 34%. Zaczynający wygrywał 62%, stąd na starcie ma zużytego jokera (53%).
 [CZEKA] Alice's Nightmares: solo, konkurs 2024, 5. solo (thread/3379753), 20-30 min.
+   Zmierzone 2026-12-26 (prototyp sim/alice.mjs, zasady z [P] na górze pliku): przypadkowy 0%, prosty 7% (200 partii), 100 prób 18% (90), 400 prób 54% (48, błąd 7). Ok. 23 tury, 22 zabite, 7 kupionych, 2 wygnania. Namysł dużo daje, oryginał działa bez zmian. Mocny 200 prób 27%: bez kupowania 0%, bez zabijania 0%, bez wygnania 21%, bez REM 19%, bez osłon 27% (po 48 partii, błąd 6, trzy ostatnie bez wyraźnej różnicy).
    Budowa talii: karty z ręki kupują mocniejsze albo zabijają koszmary, a te, których nie zabijesz, zabierają życie.
    + kupić czy zabić. - blisko Card Capture i Deck of Spies, które mamy; dodawanie.
 [CZEKA] Ranicide: solo (także 1-2 os), 54, 2025 (thread/3549419), teraz pod nazwą The Sixth Crypt, 20 min.

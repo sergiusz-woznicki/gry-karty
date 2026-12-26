@@ -1,0 +1,80 @@
+LEPIDOPTERY
+2 os, ok. 20 min. Wspinaczka z czwórkami w linii. Autorzy: David Karesh, Srinivas Vasudevan.
+Talia: 2 × 52k z różnymi koszulkami + 2 jokery. Każdy bierze ze swojej 38 kart: 2-9 wszystkie, asy i dziesiątki bez trefli.
+Do tego plansza na kartce i po 15 żetonów (monety, pionki).
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: zagrywasz układy, coraz wyższe. Każdy rodzaj układu ma swoją kolumnę i wrzuca do niej twój żeton. Wygrywa, kto pierwszy ma cztery żetony w linii albo zagra całą swoją talię.
+
+
+Przygotowanie
+
+ * Narysujcie planszę: 5 kolumn po 6 pól. Kolumny od lewej: ciąg 3, ciąg 2, jedna, para, trójka. [P] kolejność z listy w instrukcji
+ * Każdy tasuje swoje 38 kart i bierze 12 na rękę. Jokera kładzie przed sobą, odkrytego.
+ * Zaczyna dowolny gracz, w następnej partii drugi. Zaczynający odwraca swojego jokera, jakby już go użył. [Z] W oryginale ma go od razu i wygrywa 62% partii.
+
+
+Układy
+
+ * CIĄG 3: 4 5 6
+ * CIĄG 2: 4 5
+ * JEDNA: 7
+ * PARA: 6 6
+ * TRÓJKA: 8 8 8
+
+ Kolory nie mają znaczenia. As to 1, najniższa karta.
+
+
+Tura: zagraj albo spasuj
+
+ZAGRAJ układ z ręki. Musi spełnić trzy warunki:
+ * Przebija układ na stole. Liczy się najniższa karta: jest wyższa niż najniższa karta tamtego układu, albo równa, ale kładziesz więcej kart. Rodzaj może być inny.
+ * To inny rodzaj niż twój poprzedni układ. Po pasie wolno zagrać każdy. Rodzaj po rywalu wolno powtórzyć.
+ * W kolumnie tego rodzaju jest wolne pole.
+
+ Potem połóż żeton na najniższym wolnym polu tej kolumny.
+
+ Przykład: na stole 5 6. Przebija je 6, 7 7 albo 5 5 5, ale nie 5 5: najniższa karta jest równa, a kart tyle samo.
+
+SPASUJ. Zaczynając, możesz spasować tylko wtedy, gdy nie masz co zagrać.
+ * Karty ze stołu idą na bok.
+ * Twój joker wraca odkryty i możesz znów zagrać każdy rodzaj.
+ * Obaj dobieracie do 12 kart. Kto ma 12 albo więcej, dobiera jedną.
+ * Zaczyna rywal.
+
+
+Joker
+
+ * Zastępuje dowolną kartę od 1 do 10 w układzie z co najmniej jedną zwykłą kartą. Nie zagrasz go samego.
+ * Po użyciu odwróć go. Wraca dopiero, gdy spasujesz.
+ * Nie należy do talii: nie musisz się go pozbyć, żeby wygrać.
+
+
+Pełna kolumna
+
+ * Do pełnej kolumny nikt nic nie dołoży, więc tego rodzaju nie da się zagrać.
+ * Gdy zapełni się druga kolumna, z pierwszej zdejmijcie wszystkie żetony.
+
+
+Koniec
+
+Wygrywasz od razu, gdy:
+ * masz cztery żetony obok siebie w pionie, poziomie albo na skos,
+ * albo zagrałeś ostatnią kartę, a twoja talia jest pusta.
+
+
+Podpowiedzi
+
+ * Przed każdym ruchem sprawdź, gdzie rywal ma trzy w linii i czy może tam teraz wrzucić.
+ * Rywal nie zagra dwa razy z rzędu tego samego rodzaju. Jeśli właśnie użył kolumny, której potrzebuje, masz turę spokoju.
+ * Pas nie jest porażką: wraca joker i wolno ci zagrać każdy rodzaj. Ale zaczyna rywal i wrzuca żeton, gdzie chce.
+ * Nie zaczynaj wysoko. Niski układ zostawia ci czym przebijać później.
+ * Jokera trzymaj na kolumnę, której naprawdę potrzebujesz.
+
+
+Skąd te liczby (sim/lepidoptery.mjs, bot Stolika)
+
+ * Te same karty z obu stron. Mocny (400 prób na ruch) przeciw prostemu: 93% (120 partii, błąd 2), przeciw przypadkowemu 99%. Pięć razy dłuższy namysł: 83% (80 partii, błąd 4), więc jest nad czym myśleć.
+ * Kto nie patrzy na czwórki: 4%. Kto nie używa jokera: 34%. Kto pasuje tylko z musu: 45%, kto nie liczy na zagranie całej talii: 46%, w obu różnica w granicach błędu (po 100 partii, błąd 5).
+ * Zaczynający w oryginale: 62% (740 partii, błąd 2). Ze zużytym jokerem na starcie: 53% (500 partii, błąd 2). Sam nakaz zaczynania od jednej karty: 55% (200 partii, błąd 4). Pozostałe pomiary są bez tej zmiany.
+ * Partia mocnych: ok. 34 ruchy razem, 8 pasów, zwykle 17 ruchów do wyboru. Cztery na pięć partii kończy czwórka, resztę cała zagrana talia. Kolumna opróżnia się 1-2 razy.
