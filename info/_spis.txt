@@ -194,19 +194,15 @@ M. ZDOBYWANIE KART (ze stołu, z licytacji, z draftu)
  * Kamienice [inne-kamienice]: 2-5 os, 52k, średnia, K. AUK CIE. Okazje: 8NKD. Miary: 2·2·4 +4. Autor/źródło: pomysł własny. Nowa (w stronę For Sale). Po kupnie zostaje najwyżej 6 zapałek, żeby ciągłe pasowanie nie dawało środka stawki.
  * Shadow Market [inne-shadow-market]: 3-4 os, 52k, średnia, K. AUK CIE RYN MOC. Okazje: NK. Miary: 3·2·3 +1. Autor/źródło: Drew Grgich (2025). Licytacja w ciemno kartami z ręki; stawkę traci tylko zwycięzca, karty 6-10 mają moce.
  * Packs Kingdoms [inne-packs-kingdoms]: 1-4 os, 52k, średnia, K S. RYN TAB MOC. Okazje: NKDS. Miary: 2·3·4 +3. Autor/źródło: Ben Hazard (2024). W stronę Pax Pamir; z poprawką testera i jedną akcją na start [P].
- * Deprived! [inne-deprived]: 2-4 os, 35k albo 50k z 2 jokerami, średnia, K. SIL TAB DOB MOC. Okazje: NKD. Miary: 3·3·4 +2. Autor/źródło: Giang Hoang, Quan Tran (2020). Dobieranie, prestiż, leczenie i atak; większy skok w rzędzie kosztuje więcej kart. Wygrywa prestiż albo nokaut. Na 3-4 os miecze biją wszystkich [Z], jednego w opcji.
  * Teutons [inne-teutons]: 2-4 os, 32k, szybka, K. RYN DOB MOC. Okazje: NKD. Miary: 3·2·3 +1. Autor/źródło: Marek Kolcun (2023). Bierzesz i odkładasz po jednej karcie, każda figura działa; punkty to suma liczb razy liczba figur w kolorze. Szósta karta w puli kończy rozdanie.
  * Realms & Royals [inne-realms]: 2-4 os, 54k, średnia, K. RYN DOB SIL. Okazje: NKD. Miary: 2·3·4 +3. Autor/źródło: Marek Kolcun (2021). Płacisz kartami za mocniejsze i za figury, a wydane wracają dopiero za całą turę; na końcu punkty za figury i przewagi w kolorach. We dwoje zaczynający dostaje kartę z rynku [Z].
- * Industry [inne-industry]: 2 os, 52k, szybka, K. SIL TAB DOB MOC. Okazje: ND. Miary: 3·1·3 +2. Autor/źródło: Scott Huntington (2013). W stronę Race for the Galaxy; karta to budynek albo pieniądze. Duża [Z], domyślna: do 18, 20 albo z dwiema taliami 24 lub 30 kart w mieście, figury działają podwójnie, dobierasz 3 i za biura, najwyżej 5. Krótka wyrównana [Z]: 2 biura na start, dobierasz do 4, dom za 3.
  * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4. Autor/źródło: pomysł własny.
  * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 2·3·4 +3. Autor/źródło: pomysł własny.
- * Skyline 54 [inne-skyline-54]: 2-4 os, 54k, średnia, K. DRA RYN TAB. Okazje: NKD. Miary: 2·3·4 +3. Autor/źródło: Nick Shaw (2018). Trzy rosnące stosy do wyboru, podstawa i wieże z kart różniących się o jeden, dwie premie dla pierwszego. Krótsza [Z]: bez tasowania odrzuconych.
  * Black Snake [inne-black-snake]: 2-4 os, 52k, średnia, K. DOB RYN. Okazje: 8NKD. Miary: 3·1·3 +2. Autor/źródło: Scott Huntington (2013). W stronę Wsiąść do pociągu; ciągi w górę albo w dół na wspólne tory, dłuższy daje dużo więcej. Równa liczba tur domyślnie [Z], oryginał w opcji.
  * Court [inne-court]: 2-4 os, 54k, szybka, K. DRA TAB CIE. Okazje: 8NKD. Miary: 2·2·3 +2. Autor/źródło: Scott Huntington (2013). W stronę 7 Cudów i Sushi Go; pary figur, jeden as, sumy w kolorach, joker daje dwie karty naraz.
  * Melders High [inne-melders-high]: 1-4 os, 52k, szybka, K S. DOB RYN TAB CIE. Okazje: 8NKD. Miary: 2·2·3 +2. Autor/źródło: Ákos Plesznivy. W stronę Indian Chief; cztery grupy w czterech rundach, każda punktuje inaczej, mniejsza grupa bierze pierwsza z wymiany. Na Stoliku bez solo.
  * Quarters [inne-quarters]: 2, 4 os, 52k, średnia, K. DRA SIL TAB CIE. Okazje: NKD. Miary: 2·3·4 +3. Autor/źródło: Ákos Plesznivy. W stronę 7 Cudów. Na Stoliku we dwoje.
  * Puzzle Poker [inne-puzzle-poker]: 2 os, 42k, szybka, K. SIA POK. Okazje: 8ND. Miary: 3·3·3 +0. Autor/źródło: Vincent Bugica (2024). Linie po trzy, układ daje następną kartę, środkowy rząd wspólny. Równa liczba tur domyślnie [Z], oryginał w opcji.
- * Seven Waters [inne-seven-waters]: 1-2 os, 54k, średnia, K S. SIA RYN TAB. Okazje: DS. Miary: 2·3·4 +3. Autor/źródło: Kevin Privalle (2021). W stronę 7 Cudów Świata: Pojedynek; solo z automą, trzy poziomy [P].
 
 
 ==============================================
@@ -214,7 +210,6 @@ N. POJEDYNKI (głównie we dwoje: blef, większość, moce kart)
 ==============================================
 
  * Patroni [inne-patroni]: 2 os, 21 z 52k, szybka, K. WIĘ CIE. Okazje: D. Miary: 2·2·4 +4. Autor/źródło: pomysł własny. Nowa (w stronę Hanamikoji).
- * Paparazzi [inne-paparazzi]: 2-4 os, 52k, szybka, K. WIĘ SIA. Okazje: 8NKD. Miary: 2·1·3 +3. Autor/źródło: Scott Huntington. W stronę Samurai; karta między dwiema gwiazdami działa na obie, gwiazdę bierze wyższa suma.
  * Galapagos [inne-galapagos]: 2 os, 52k, średnia, K. LEW MEL WSP CIE. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: David Parlett (1995). Licytacja kartami o karty, lewy z własnym atutem, na koniec zrzut kart z licytacji.
  * GOPS [inne-gops]: 2-3 os, 52k, szybka, K. CIE BLF. Okazje: 8D. Miary: 1·1·3 +4. Autor/źródło: gra tradycyjna.
  * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 2·3·3 +1. Autor/źródło: gra tradycyjna. Ręce jawne domyślnie, zakryte w opcji (od 2026-12-21).
@@ -238,6 +233,7 @@ P. KLIMATYCZNE (klimat jest trzonem gry)
  * 8 Zamków [tt-zamki]: 1-3 os, 52k, długa, S* C*. LEW CEL DZI MOC KAM. Okazje: Ż8S. Miary: 2·3·4 +3. Autor/źródło: pomysł własny.
  * The Emissary [tt-the-emissary]: 1-2 os, 54k, średnia, C* S*. LEW CEL MOC KAM. Okazje: ŻS. Miary: 2·3·4 +3. Autor/źródło: Wil Su.
  * Regicide [tt-regicide]: 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3. Autor/źródło: Paul Abrahams, Luke Badger, Andy Richdale.
+ * River Rats [tt-river-rats]: 1-4 os, 54k, średnia, C S. PAS POK RYN MOC. Okazje: ŻNS. Miary: 3·4·4 +1. Autor/źródło: Stokkel (2024). Razem układacie rękę pokerową lepszą niż szczur, część jego kart jest zakryta.
  * Across the Night [inne-across]: 2 os, 2×52k, średnia, K. MAP CIE MOC. Okazje: ND. Miary: 2·4·4 +2. Autor/źródło: Gus Riva (2022). Zbieg w ukryciu podkłada bomby na mapie z 26 kart, detektyw pyta o odległość i przeszukuje; u mnie pytanie kosztuje kartę, oryginał w opcji.
  * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2. Autor/źródło: pomysł własny.
  * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP MOC. Okazje: ND. Miary: 1·3·5 +6. Autor/źródło: pomysł własny.
@@ -249,6 +245,11 @@ P. KLIMATYCZNE (klimat jest trzonem gry)
  * Olm [inne-olm]: 2 os, 54k, średnia, K. BIT RYN TAB MOC. Okazje: ND. Miary: 2·4·4 +2. Autor/źródło: Ákos Plesznivy. Pojedynek na sześć trafień, atak układem, kartę oddajesz rywalowi.
  * Hex [inne-hex]: 2 os, 54k, średnia, K. BIT TAB MOC. Okazje: ND. Miary: 2·4·4 +2. Autor/źródło: Ákos Plesznivy. Trzy postacie naprzeciw trzech, cztery klasy, karta to życie, cios, czar albo odłożona akcja.
  * Cardello [inne-cardello]: 2 os, 52k, średnia, K. BIT TAB CIE MOC. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: Marek Kolcun (2025). W stronę Mindbug: linia atakuje i broni wodzów, zakryte, oddziały, podkradanie.
+ * Deprived! [inne-deprived]: 2-4 os, 35k albo 50k z 2 jokerami, średnia, K. SIL TAB DOB MOC. Okazje: NKD. Miary: 3·3·4 +2. Autor/źródło: Giang Hoang, Quan Tran (2020). Dobieranie, prestiż, leczenie i atak; większy skok w rzędzie kosztuje więcej kart. Wygrywa prestiż albo nokaut. Na 3-4 os miecze biją wszystkich [Z], jednego w opcji.
+ * Industry [inne-industry]: 2 os, 52k, szybka, K. SIL TAB DOB MOC. Okazje: ND. Miary: 3·1·3 +2. Autor/źródło: Scott Huntington (2013). W stronę Race for the Galaxy; karta to budynek albo pieniądze. Duża [Z], domyślna: do 18, 20 albo z dwiema taliami 24 lub 30 kart w mieście, figury działają podwójnie, dobierasz 3 i za biura, najwyżej 5. Krótka wyrównana [Z]: 2 biura na start, dobierasz do 4, dom za 3.
+ * Skyline 54 [inne-skyline-54]: 2-4 os, 54k, średnia, K. DRA RYN TAB. Okazje: NKD. Miary: 2·3·4 +3. Autor/źródło: Nick Shaw (2018). Trzy rosnące stosy do wyboru, podstawa i wieże z kart różniących się o jeden, dwie premie dla pierwszego. Krótsza [Z]: bez tasowania odrzuconych.
+ * Seven Waters [inne-seven-waters]: 1-2 os, 54k, średnia, K S. SIA RYN TAB. Okazje: DS. Miary: 2·3·4 +3. Autor/źródło: Kevin Privalle (2021). W stronę 7 Cudów Świata: Pojedynek; solo z automą, trzy poziomy [P].
+ * Paparazzi [inne-paparazzi]: 2-4 os, 52k, szybka, K. WIĘ SIA. Okazje: 8NKD. Miary: 2·1·3 +3. Autor/źródło: Scott Huntington. W stronę Samurai; karta między dwiema gwiazdami działa na obie, gwiazdę bierze wyższa suma.
  * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·2·3 +2. Autor/źródło: Lucas Gentry (2018).
  * Deck of Spies [solo-deck-of-spies]: 1 os, 52k, średnia, S. TAL. Okazje: NS. Miary: 2·2·3 +2. Autor/źródło: James Newman (2021). Werbujesz szpiegów, na końcu większość figur.
  * Alice's Nightmares [solo-alice]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·3·4 +3. Autor/źródło: Ighalen, Musella (2024). Czerwoni strażnicy kupują mocniejszych albo zabijają czarne koszmary, niezabite zabierają życie.
@@ -259,6 +260,12 @@ P. KLIMATYCZNE (klimat jest trzonem gry)
  * Scoundrel [solo-scoundrel]: 1 os, 44k, szybka, S. MOC. Okazje: Ż8S. Miary: 3·1·3 +2. Autor/źródło: Zach Gage, Kurt Bieg (2011). Z plecakiem [P]. Opcja: plecak na 2 karty (od 2026-12-21).
  * Gauntlet [solo-gauntlet]: 1 os, 54k, szybka, S. DOB MOC. Okazje: 8S. Miary: 2·2·3 +2. Autor/źródło: Lee Stemkoski (2025). Dwadzieścia prób, każdą zbijasz parą kart z ręki; drugi tryb: ty układasz próby śmiałkowi.
  * Kni54ts [solo-kni54ts]: 1 os, 54k, długa, S. TAL MAP SIL MOC. Okazje: S. Miary: 3·4·4 +1. Autor/źródło: Aaron Zvonek (2022). Mały Mage Knight: świat z kart, pobici wrogowie do talii, dwa miasta na końcu.
+ * The Farmer and the Deal [solo-farmer]: 1 os, 52k, szybka, S. PAS CEL. Okazje: S. Miary: 2·2·3 +2. Autor/źródło: Matt Hanna (2022). Z dwóch kart używasz jednej, a druga przepada, albo obie wracają w drugim sezonie. Trzy działki, sprzedaż i kompost, czynsz do zapłacenia; także pięć lat z rzędu.
+ * Chapel [solo-chapel]: 1 os, 54k, średnia, S. PAS SIA. Okazje: S. Miary: 2·3·4 +3. Autor/źródło: Playlines Games (2024). Goście przepychają się w przejściach kaplicy: zapełniasz pary ławek i prowadzisz figury na przód, żeby je zapunktować. Od 20 punktów [P].
+ * Swamp [solo-swamp]: 1 os, 52k, szybka, S. PAS SIA. Okazje: 8S. Miary: 2·2·3 +2. Autor/źródło: Playlines Games (2025). Zwierzęta na mokradle zjadają się nawzajem.
+ * Loot the Loop [solo-loot-the-loop]: 1 os, 53k, szybka, S. PAS MAP ODK. Okazje: S. Miary: 3·2·3 +1. Autor/źródło: Wil Su. Talia jako okrągła świątynia, liczba na karcie to długość marszu, figury to pułapki.
+ * Sandcastle Solitaire [solo-sandcastle]: 1 os, 52k, szybka, S. PAS TAB. Okazje: S. Miary: 2·2·3 +2. Autor/źródło: Austin Palmer (2023). Dobierasz 1-7 kart i kładziesz wszystkie na sąsiednie kolumny, zła zawala kolumnę, przypływ zabiera karty. Trudniej z ozdobami.
+ * Feast Regale [solo-feast-regale]: 1 os, 36k, średnia, S. PAS SIA ODK. Okazje: S. Miary: 1·3·4 +4. Autor/źródło: Ákos Plesznivy. Sadzanie figur przy stole, każda ma swoje wymagania.
 
 
 ==============================================
@@ -272,18 +279,11 @@ Q. PASJANSE (solo, we dwoje, koop)
  * Stary samotnik [solo-stary-samotnik]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6. Autor/źródło: Lech Pijanowski. Bez baz: kolory w górę albo w dół, na okrągło, aż leży 13 kart po kolei.
  * Wiatrak [solo-wiatrak]: 1 os, 2x52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·2·4 +5. Autor/źródło: Lech Pijanowski. Dwie talie, osiem baz (od asów i od królów), trzy rozłożenia w tej samej kolejności.
  * Jacks' Dream [solo-jacks-dream]: 1 os, 36k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4. Autor/źródło: Ákos Plesznivy (2025). Czwórki na poduszki, cztery walety jako schowki.
- * Feast Regale [solo-feast-regale]: 1 os, 36k, średnia, S. PAS SIA ODK. Okazje: S. Miary: 1·3·4 +4. Autor/źródło: Ákos Plesznivy. Sadzanie figur przy stole, każda ma swoje wymagania.
  * Club♣Fight [solo-club-fight]: 1 os, 53k, szybka, S. PAS SIA OCZ. Okazje: 8S. Miary: 2·2·3 +2. Autor/źródło: Teuber (2023). Trzynaście trefli przeciw reszcie talii, kolory blokują akcje.
- * Swamp [solo-swamp]: 1 os, 52k, szybka, S. PAS SIA. Okazje: 8S. Miary: 2·2·3 +2. Autor/źródło: Playlines Games (2025). Zwierzęta na mokradle zjadają się nawzajem.
  * Alpine Solitaire [solo-alpine]: 1 os, 52k, średnia, S. PAS WSP DOB MOC. Okazje: S. Miary: 2·3·4 +3. Autor/źródło: Austin Palmer (2022). Coraz wyższe trasy, kolor ostatniej karty mówi, ile dobierasz; 14 wypraw.
  * Skyway [solo-skyway]: 1 os, 40k, szybka, S. PAS RYN SIA. Okazje: 8S. Miary: 1·1·3 +4. Autor/źródło: Wil Su. Drogi z rosnących kart na siatce 3 x 3, trzy przejścia przez talię.
- * Loot the Loop [solo-loot-the-loop]: 1 os, 53k, szybka, S. PAS MAP ODK. Okazje: S. Miary: 3·2·3 +1. Autor/źródło: Wil Su. Talia jako okrągła świątynia, liczba na karcie to długość marszu, figury to pułapki.
- * Sandcastle Solitaire [solo-sandcastle]: 1 os, 52k, szybka, S. PAS TAB. Okazje: S. Miary: 2·2·3 +2. Autor/źródło: Austin Palmer (2023). Dobierasz 1-7 kart i kładziesz wszystkie na sąsiednie kolumny, zła zawala kolumnę, przypływ zabiera karty. Trudniej z ozdobami.
- * The Farmer and the Deal [solo-farmer]: 1 os, 52k, szybka, S. PAS CEL. Okazje: S. Miary: 2·2·3 +2. Autor/źródło: Matt Hanna (2022). Z dwóch kart używasz jednej, a druga przepada, albo obie wracają w drugim sezonie. Trzy działki, sprzedaż i kompost, czynsz do zapłacenia; także pięć lat z rzędu.
- * Chapel [solo-chapel]: 1 os, 54k, średnia, S. PAS SIA. Okazje: S. Miary: 2·3·4 +3. Autor/źródło: Playlines Games (2024). Goście przepychają się w przejściach kaplicy: zapełniasz pary ławek i prowadzisz figury na przód, żeby je zapunktować. Od 20 punktów [P].
  * Clearing [solo-clearing]: 1 os, 54k, szybka, S. PAS SIA. Okazje: 8S. Miary: 3·2·3 +1. Autor/źródło: Adam Boyd (2021). Grupa figur rośnie na stole, karty wroga ją otaczają, trochę jak Go; liczby je zbijają. Po dobraniu trzech wrogów zamiast dwóch [P], oryginał w opcji.
  * Base of Spades [solo-base-of-spades]: 1 os, 30k, średnia, S. PAS CEL ODK. Okazje: S. Miary: 1·2·4 +5. Autor/źródło: Gregg Jewell (2024). Bohaterowie pod królestwa swojego koloru, liczba siódemek mówi, która obrona pada; 21 rozkazów.
- * River Rats [tt-river-rats]: 1-4 os, 54k, średnia, C S. PAS POK RYN MOC. Okazje: ŻNS. Miary: 3·4·4 +1. Autor/źródło: Stokkel (2024). Razem układacie rękę pokerową lepszą niż szczur, część jego kart jest zakryta.
  * Cztery stosy [solo-cztery-stosy]: 1-4 os, 52k, szybka, C S. PAS. Okazje: Ż8NKS. Miary: 3·1·3 +2. Autor/źródło: pomysł własny. Nowa (w stronę The Game).
  * Russian Bank (Crapette) [solo-russian-bank]: 2 os, 2×52k, średnia, K. PAS ODK. Okazje: D. Miary: 3·2·3 +1. Autor/źródło: gra tradycyjna.
  * Mahjong pasjans [solo-mahjong-pasjans]: 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S. Miary: 2·1·3 +3. Autor/źródło: pomysł własny.
