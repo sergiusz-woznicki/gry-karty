@@ -153,6 +153,7 @@ node gin-stolik.mjs 1200 bez rada prosty       Gin: bot Stolika z prostym gracze
  node across.mjs 60 mocny mocny 1 6                Across the Night, boty Stolika: partii, zbieg (mocny|prosty|losowy), detektyw (mocny|bezpytan|bezskoku|losowy), ziarno, wątków; PYT=oryg: pytania za darmo, MAPA=park|centrum, ILE=dogrywek zbiega na ruch
  node kamienice-pas.mjs 4 20000 '{}' '{"cap":6}'          Kamienice: które miejsce zajmuje gracz pasujący przez całe kupno; osób, partii, zasady (cap limit po kupnie, pol połowa przepada, fee0 płatny pas, ref, pays); boty stroją się pod każde zasady
  node farmer.mjs 300 120 - 20 rok 1 4              The Farmer and the Deal, rada Stolika: partii, prób, czego nie robi (spod|gleba|losowy|-), czynsz 20|15, rok|lata, ziarno, wątków
+ node android.mjs 200 600,600 - 1 4               Android Whist, bot Stolika: par rozdań (te same karty z obu stron), próby A,B, czego A nie robi (bij|kolor|zawszebij|slepy|losowy|prosty|-), ziarno, wątków; MECZ=5: całe mecze
  node sandcastle.mjs 200 100 zwykly - 1 6          Sandcastle Solitaire, rada Stolika: partii, prób, zwykly|ozdoby, czego nie robi (odwraca|ile|kolumna|losowy|-), ziarno, wątków
  node equi.mjs 1200 100 4 1                       Equilibriscola: rozdań, prób, osoby (4|2), ziarno: co wygrywa licytację, ile wykonanych (LIC=oryg: oryginalna); „wagi 1500”: wycena ręki
  node himilo-stolik.mjs gra 5 400 200 1 mysli mysli n   Hi MiLo! na bocie Stolika: osoby (5|4|3|s6|s4), rozdań, prób, ziarno, gracze, role, trudność; „wagi 5 6000”: wycena ręki

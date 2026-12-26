@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 48, czeka 5, może 3, do decyzji 3, nieznane 8, odradzam 46, odrzucone 34.
+ Dziś: zrobione 49, czeka 4, może 3, do decyzji 3, nieznane 8, odradzam 46, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -188,11 +188,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Across the Night: 2 os, 2022. Plik inne-across. W oryginale dobry detektyw wygrywa 100%; z pytaniem za kartę i 5 kartami na start zbieg wygrywa 66%. Ruchy zbiega i bomby ukryte, Stolik zaznacza możliwe miejsca.
 [ZROBIONE] Sandcastle Solitaire: solo, 2023. Plik solo-sandcastle. Mocny wygrywa 90%, z ozdobami 75%; przypadkowe układanie 4%, zawsze 4 karty 28%, bez odwracania 70%.
 [ZROBIONE] The Farmer and the Deal: solo, 2022. Plik solo-farmer. Mocny wygrywa 84%, pięć lat z rzędu 62%; bez odkładania pary 11%, bez przekopania gleby 37%. Stolik pokazuje odłożone karty, drugi sezon rada liczy dokładnie.
-[CZEKA] Android Whist: 2 os, pagat (Tuomas Korppi, 2014).
-   Wist, w którym twoim partnerem jest robot. Nie widzisz jego kart, ale wydajesz mu polecenia: przepuść, przebij, wyjdź w najdłuższy. Widzisz karty robota przeciwnika.
-   + krótkie zasady, wnioskowanie o ręce partnera, dobre na Stolik. - zwykły wist bez licytacji, atu z przypadku.
-   Zmierzone 2026-12-26 (prototyp sim/android.mjs, te same karty z obu stron, 200 par rozdań, wynik w lewach na rozdanie, błąd 0,05): 5 razy więcej namysłu daje +0,26; prosty gracz -1,1, losowy -2,0. Same karty znaczą więcej: rozrzut 2,3 lewy.
-   Polecenia: bez „przebij” 0,00, bez nazywania koloru -0,04, zawsze „przebij” -0,18. Pojedyncze polecenie da się więc zastąpić innym. Błędów androida ok. 2,6 na rozdanie.
+[ZROBIONE] Android Whist: 2 os, 2014. Plik tt-android-whist. Mocny wygrywa 80% meczów do 5, 93% do 7; w jednym rozdaniu karty znaczą więcej niż gra. Stolik pokazuje, jakie karty może mieć twój android.
 [CZEKA] Chapel: solo, konkurs 2024, 7. solo (thread/3360803), 20-30 min.
    Goście wchodzą w trzy przejścia i przepychają stojących: kto kogo ruszy, zależy od koloru i wartości. Zapełniasz pary ławek, figura doprowadzona na przód je punktuje.
    + mało wyborów na turę, ale skutki się ciągną; pomysł, jakiego nie mamy. - tabela „kto kogo przepycha”.

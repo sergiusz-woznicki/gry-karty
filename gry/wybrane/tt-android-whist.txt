@@ -1,0 +1,70 @@
+ANDROID WHIST
+2 os, rozdanie ok. 5 min, mecz do 5 to kilka rozdań. Lewowa bez licytacji. Autor: Tuomas Korppi (2014).
+Talia: 52k, bez jokerów. Na papierze: dwa stojaki na 13 kart, zasłonięte z jednej strony.
+Wg https://www.pagat.com/invented/android_whist.html. [P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: wist w parach, ale partnerem każdego jest android. Kart swojego androida nie widzisz, wydajesz mu tylko polecenia. Widzisz za to karty androida rywala.
+
+
+Rozdanie
+
+ * Po 13 kart: ty, rywal i dwa androidy. Rozdajecie na zmianę.
+ * Ostatnia karta rozdającego jest odkryta: jej kolor to atu. Potem bierze ją na rękę.
+ * Ręka androida stoi w stojaku przodem do przeciwnika. On wykłada z niej karty, gdy ty wydasz polecenie.
+ * Kolejność w lewie: android rywala rozdającego, android rozdającego, nierozdający, rozdający.
+ * Do pierwszej lewy wychodzi android rywala rozdającego, potem zwycięzca lewy, człowiek albo android.
+
+
+Lewa
+
+ * Do koloru. Nie masz go: dowolna karta. Bicie nie jest obowiązkowe.
+ * Bierze najwyższe atu, a bez niego najwyższa karta koloru wyjścia. As najwyższy.
+
+
+Polecenia, gdy android dokłada
+
+ * NISKO: najniższa karta w kolorze wyjścia. Nie ma koloru: błąd.
+ * PRZEBIJ: najniższa karta, która bije lewę.
+ * WYSOKO: najwyższa karta, która bije lewę.
+ * Przebij i wysoko: gdy android nie ma koloru wyjścia, bije atutem. Gdy nie może pobić, daje najniższą do koloru. Gdy nie ma ani koloru, ani czym bić: błąd.
+
+ Przykład: leży 8♥, atu ♠. Android ma 3♥ 9♥ K♥. Nisko: 3♥, przebij: 9♥, wysoko: K♥. Gdyby leżał A♥, każde polecenie daje 3♥.
+
+
+Polecenia, gdy android wychodzi, i zaraz po błędzie
+
+ * Nazwa koloru: najniższa karta w tym kolorze. Nie ma go: błąd.
+ * NAJKRÓTSZY: najniższa karta z najkrótszego koloru poza atu. Dwa równie krótkie: błąd.
+ * NAJDŁUŻSZY: najniższa karta z najdłuższego koloru, także atu. Dwa równie długie: błąd.
+ * Do każdego z nich możesz dodać „wysoka”: wtedy android daje najwyższą.
+
+
+Błąd
+
+ * Android nie gra karty, tylko zgłasza błąd. Słyszą go obaj gracze. Wydajesz następne polecenie, aż któreś wyjdzie.
+ * Wszyscy wiedzą już, że android nie ma koloru wyjścia? Możesz od razu wskazać mu inny kolor, bez błędu. [P]
+
+
+Zapis
+
+ * Para, która wzięła więcej niż 6 lew: 1 punkt za każdą ponad 6.
+ * Mecz do 5 punktów, dłużej: do 7. [P]
+
+
+Podpowiedzi
+
+ * Każde polecenie coś mówi o ręce androida. „Przebij” i zagrał 9♥ na 8♥? Nic pewnego. Zagrał waleta? Nie ma 9 ani 10.
+ * Android dał przy „przebij” najniższą do koloru: nie ma w nim nic wyższego od lewy.
+ * Karty, których nie widzisz, ma twój android albo rywal. Czego nie ma jeden, ma drugi.
+ * Błąd mówi rywalowi tyle samo co tobie, a nawet mniej: on te karty i tak widzi.
+ * Grasz po androidzie rywala i znasz jego karty: sprawdź, czy ma czym bić, zanim dasz wysoką.
+
+
+Skąd te liczby (sim/android.mjs, bot Stolika)
+
+ * Mocny gracz (300 prób na ruch) przeciw prostemu: 80% meczów do 5 (100 meczów, ok. 3 rozdania), 93% do 7 (60 meczów, ok. 4 rozdania).
+ * Te same karty z obu stron, wynik w lewach na rozdanie, błąd 0,05-0,09: prosty -1,2, przypadkowy -1,9.
+ * W jednym rozdaniu karty znaczą więcej niż gra: zmieniają wynik zwykle o 2 lewy. Dlatego mecz, a nie jedno rozdanie.
+ * Kto nie wyciąga wniosków z tego, co android zagrał: -0,10. Kto nie nazywa kolorów, tylko najkrótszy i najdłuższy: -0,18.
+ * Bez „przebij”: bez różnicy, zastępuje je „wysoko”. Zawsze „przebij”: -0,18 (wcześniejszy prototyp).
+ * Błędów androidów ok. 3 na rozdanie, decyzji gracza ok. 24.
