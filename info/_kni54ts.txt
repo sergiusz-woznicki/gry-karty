@@ -7,6 +7,9 @@ Gra: gry/wybrane/solo-kni54ts.txt, stolik/gry/kni54ts.js, sim/kni54ts*.mjs.
 DECYZJE USERA (2026-12-26)
  * Najważniejsze są scenariusze, bo dają różne cele: eksploracja jaskiń, wyzwolenie kopalń, zamiast sztampowego podboju dwóch miast.
  * Nie naruszyć balansu i zwartości obecnej wersji. Gra jest mała, a złożoność ma już 4. Dlatego wyraźne, opcjonalne warianty albo wręcz osobne pozycje na bazie podstawy, a nie rozpychanie bazy.
+ * WAŻNA JEST RÓŻNORODNOŚĆ: bohaterowie i scenariusze mają dawać realnie inne doświadczenie gry, a nie kosmetyczne różnice. Scenariuszom łatwiej to osiągnąć, bohaterom trudniej, ale warto.
+ * Własna ścieżka awansu bohatera (jak w MK, gdzie każdy ma swój zestaw umiejętności): user wątpi, czy zmieści się w 54 kartach bez rozpychania reguł.
+ * Mana: fajna mechanika w oryginale, ale bez przeciążania, a do tego to więcej losu. Raczej do sprawdzenia niż od razu do robienia.
  * Pobity wróg jako pomocnik oraz dzień i noc: tak, najchętniej. Ulepszanie posiadanej karty, droga na stałe i para w kolorze: też tak.
  * Taktykę dnia najmniej cenił w Mage Knight; może w małej formie będzie lepsza. Bez pośpiechu.
 
@@ -20,9 +23,24 @@ ZAŁOŻENIA
  * Oryginał zostaje domyślny. Najpierw scenariusze; bohaterowie później, jako osobny wybór przed grą, i nigdy obowiązkowo.
  * Jeden bohater = jedna własna reguła, najwyżej jeszcze inna talia startowa. Jeden scenariusz = inny cel, zegar albo układ świata. Wszystko ma się zmieścić w dwóch, trzech zdaniach.
  * Ma być inaczej, a nie tylko łatwiej. Najważniejszy brak dzisiaj: partia trwa 30-50 minut.
+ * Próba różnorodności: nowy bohater albo scenariusz wchodzi tylko wtedy, gdy dobry gracz gra nim inaczej (inne karty w talii, inne akcje, inna droga po mapie). Sam bonus „+2 do czegoś” odpada, nawet gdy balans jest dobry.
 
 
 BOHATEROWIE
+
+ Cel: każdy ma własny sposób na wygraną, a nie tylko premię. Pytanie kontrolne: jakiej karty ten bohater chce, której inni nie chcą?
+   Zwiadowca: chce dużo ruchu, omija wrogów i bije tylko potrzebnych.
+   Berserker: chce ran, których inni unikają, i płaci za to krótszym dniem.
+   Dyplomata: chce ♦, buduje talię kupowaniem, prawie bez walki, ale wolniej awansuje.
+   Płatnerz: chce wysokich ♠ na zbroję i może stać przy silnym wrogu.
+   Uparty: chce małej, czystej talii, w której każda karta się przyda.
+ Pozostali poniżej (Łowca, Strzelec, Nocny) są na razie bliżej premii niż stylu: wymyślić im coś mocniejszego albo pominąć.
+
+ Ścieżka awansu (do sprawdzenia, user wątpi, czy się zmieści)
+ * Bez dokładania: własna tabela bohatera zastępuje wspólną tabelę awansu. Dalej cztery poziomy i te same koszty, ale zamiast „ręka” albo „jeszcze raz” na poziomach 2-4 bohater dostaje coś swojego. Gracz czyta tylko tabelę swojego bohatera, więc reguł w partii jest tyle samo.
+     Przykład, Berserker: 2 rany na ręce dodają po 2 do ataku; 3 ręka 5; 4 rany możesz usuwać za darmo po wygranej walce.
+ * Wybór między dwiema umiejętnościami na poziom byłby ciekawszy, ale to już sześć zdań na bohatera. Dopiero, gdy prosta tabela się sprawdzi.
+ * Na zwykłej talii potrzebna ściąga (user się na nią zgadza), na Stoliku wystarczy opis przy postaci.
 
 Pierwsi do sprawdzenia
  * Zwiadowca: wejście na puste pole nie daje mu rany.
@@ -78,7 +96,11 @@ Z ML
  * Wróg zależny od karty na ręce. Nie brać: wróg zmienia się co turę i nie da się planować.
 
 Z MK
- * Mana: karta zagrana razem z drugą tego samego koloru działa mocniej. W Kni54ts: para w kolorze daje na przykład +3. Daje powód, by trzymać karty, i więcej niż jedną drogę budowania talii.
+ * Mana (tylko do sprawdzenia, w osobnym wariancie). W MK kości w kolorach wzmacniają karty tego koloru. Trzy sposoby bez nowych elementów:
+     a) Źródło z zegara: co turę i tak odkrywasz trzy karty z talii ran. Ich kolory to mana tej tury: jedną zagraną kartę w takim kolorze możesz wzmocnić, na przykład o 3. Nic nie dokładasz na stół, a los już tam jest, tylko zaczyna coś znaczyć. Mój typ.
+     b) Para w kolorze: dorzucasz drugą kartę tego samego koloru, żeby wzmocnić pierwszą. Bez nowego losu, za to kosztuje kartę.
+     c) Kryształ: niewykorzystaną manę odkładasz, najwyżej jedną, i używasz później. Łagodzi los z a), ale to kolejna reguła. Tylko jeśli a) okaże się za losowe.
+     Sprawdzić: czy mana zmienia decyzje, czy tylko dodaje punkty, i o ile rośnie rozrzut wyników.
  * Dzień i noc na przemian: w dzień tańszy ruch, w nocy mocniejszy ♠. Zmienia plan co rundę.
  * Taktyka dnia: rano wybierasz jedną z kilku premii (karta więcej, wymiana ręki, dłuższy zegar), każdą raz na grę. Niski priorytet: user najmniej cenił to w MK. Ewentualnie w Wyprawie.
  * Jednostki: pobity wróg zostaje przed tobą jako pomocnik, działa raz dziennie i może przyjąć ranę za ciebie. Dziś pobity to tylko awans albo karta do talii.
@@ -91,13 +113,14 @@ KOLEJNOŚĆ (propozycja Claude'a po uwagach usera)
  2. Jaskinie: inny rodzaj napięcia (ryzyko i powrót). Opcja, jeśli zmieści się bez nowego przygotowania świata.
  3. Jeńcy: pomocnicy. Opcja albo osobna pozycja, zależnie od liczby reguł.
  4. Nocna straż: dzień i noc. Osobna pozycja.
- 5. Bohaterowie (Zwiadowca, Berserker), gdy scenariusze działają.
+ 5. Bohaterowie (Zwiadowca, Berserker), gdy scenariusze działają. Najpierw jedna reguła na bohatera, potem próba z własną tabelą awansu.
+    Mana: osobny pomiar w symulatorze (sposób a), zanim trafi do jakiegokolwiek wariantu.
  6. Wyprawa i dwa życia kart: osobne próby na końcu.
 
 
 CO ZMIERZYĆ PRZED ZASADAMI
  * Punkt odniesienia: prosty gracz wygrywa na łatwym 46%, na zwykłym 25%, około 20 tur i 9 dni.
- * Bohaterowie mają wygrywać podobnie często, ale grać inaczej: porównać, jakie akcje robią i co trafia do talii.
+ * Bohaterowie mają wygrywać podobnie często, ale grać inaczej: porównać, jakie akcje robią, co trafia do talii i którędy chodzą. Test: gracz nastrojony na jednego bohatera ma drugim grać wyraźnie gorzej; jeśli gra tak samo dobrze, różnica jest kosmetyczna.
  * Każda nowa reguła ma zachodzić (sim/kni54ts-akcje.mjs) i coś zmieniać: porównać z graczem, który jej nie używa.
  * Podstawa po zmianach w kodzie ma dawać dokładnie te same wyniki co przedtem (te same ziarna).
  * Scenariusz osobno: wygrane, długość partii i czy cel naprawdę zmienia grę, czyli czy gracz robi inne rzeczy niż przy dwóch miastach.
