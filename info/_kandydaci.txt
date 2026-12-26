@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 50, czeka 3, może 3, do decyzji 3, nieznane 8, odradzam 46, odrzucone 34.
+ Dziś: zrobione 51, czeka 2, może 4, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -191,14 +191,12 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Android Whist: 2 os, 2014. Plik tt-android-whist. Mocny wygrywa 80% meczów do 5, 93% do 7; w jednym rozdaniu karty znaczą więcej niż gra. Stolik pokazuje, jakie karty może mieć twój android.
 [ZROBIONE] Chapel: solo, 2024. Plik solo-chapel. Do wygranej 20 punktów (oryginalne „więcej niż 0” mocny osiąga w 99%): mocny 81%, bez namysłu 1%; z oboma trudniejszymi wariantami próg 15 i 66%.
 
-[CZEKA] Teutons: 2-4 os, konkurs 2023, 3. wieloosobowa (thread/3194731), 32 karty, 20 min.
-   Dobierasz kartę i jedną odkładasz; każda figura wzięta albo odłożona działa. Punkty: suma liczb razy liczba figur w kolorze. Kończy szósta karta w puli.
-   + krótkie zasady, iloczyn jak w Duck Soup, sam przyspieszasz koniec. - blisko remika, który oceniasz nisko.
-   Zmierzone 2026-12-26 (prototyp sim/teutons.mjs, 2 os, po 200-240 rozdań na te same karty z obu stron, błąd 3): 5 razy więcej namysłu wygrywa 65%, ale prosty gracz z botem przy 100 próbach ma 53%, a przypadkowy 7%. Kto nie oddaje figur, wygrywa 25%.
-   Branie z puli nic nie daje (kto zawsze ciągnie z talii: 49%, a rozdanie trwa 7 tur zamiast 14). Ok. 12-15 tur, 18 decyzji; 3 os: mocny 49% zamiast 33%. Przy 400 próbach (po 120 rozdań, błąd 4) to samo: prosty 49%, bez puli 47%. Albo gra jest płytka, albo wspólny bot słabo ją gra; rozstrzygnąć przed pisaniem zasad.
+[ZROBIONE] Teutons: 2-4 os, 2023. Plik inne-teutons. Mocny wygrywa z prostym 65% rozdań, bez brania z puli 34%, bez oddawania figur 22%. W oryginale rozdanie może się nie skończyć, stąd karta z talii do puli po okrążeniu bez dobierania.
 [CZEKA] Realms & Royals: 2-4 os, 54, 2021, 3. miejsce (thread/2574867), 25 min.
    Płacisz kartami z ręki za nowe karty (każdy kolor kupuje się innymi) i za figury; wydane wracają dopiero, gdy poświęcisz na to turę. Na końcu punkty za figury i za przewagę w kolorach.
    + zakup boli, dwie drogi do punktów. - sumy, może wyjść wyścig obok siebie, jak w Zaciągu.
+   Zmierzone 2026-12-26 (prototyp sim/realms.mjs, te same karty z każdego miejsca, 40-80 partii, błąd 3-6): mocny (400 prób) z prostym 88%, z pięć razy krótszym namysłem 64%; na 3 os 74% zamiast 33%, na 4 os 57% zamiast 25%.
+   Kto nie kupuje figur: 19%, nie kupuje z rynku: 38%, nie dobiera z talii: 16%, przypadkowy: 6%. Partia we dwoje ok. 25-30 tur razem, 7 ruchów do wyboru, koniec prawie zawsze przez 40 punktów figur. Zaczynający 31-53%: sprawdzić na większej próbie.
 [CZEKA] Clearing: solo, 54, 2021, 1. miejsce (thread/2577984), 5-15 min.
    Figury to twoja grupa na stole, a wrogie karty ją otaczają. Zbijasz je kartami tak, żeby zawsze zostało wolne miejsce.
    + trochę jak Go na lekko. - wrogowie wchodzą z góry talii, mała ręka; przewiduję sporo losu.
@@ -212,6 +210,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [MOŻE] Ranicide: solo (także 1-2 os), 54, 2025 (thread/3549419), teraz pod nazwą The Sixth Crypt, 20 min.
    Sześć krypt z coraz liczniejszymi wrogami. Karta bije wartością albo działa kolorem (blok, leczenie, podwojenie, dobranie). Trafienie dokładnie w punkt bierze wroga do talii.
    + talia rośnie, dokładny cios kusi. - następca Regicide, a Regicide ma u ciebie 1; dodawanie.
+[MOŻE] Mancarda Rummy: konkurs 2022, 3. wieloosobowa. - remik, a remiki user ocenia nisko. Zasady przeczytane: 108 kart, meldunki zbierane ruchami z mankali; odliczanie pól.
 
 (Słabsze, bez decyzji usera; wrócić po kolejce.)
 [DO DECYZJI] The Franciscan Diamond: 2-4 os, 18 kart, lewy, konkurs 2022, 2. wieloosobowa (thread/2970982), 20-40 min.
@@ -257,7 +256,6 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ODRADZAM] Triangulations: konkurs 2022, 2. solo. Odliczanie kroków pionków na siatce 5x5, żeby zebrać grupy i sekwensy; w stronę Kwadratu i remika.
 [ODRADZAM] Bread: konkurs 2021, 3. w kat. 2 os i 3+ os. Obecna wersja jest dla 3-6 osób na własnej talii 108 kart.
 [ODRADZAM] Angler Solitaire: konkurs 2022, 5. solo. Składanie kart w jednakowe sumy do 13 na wiele sposobów; samo liczenie.
-[ODRADZAM] Mancarda Rummy: konkurs 2022, 3. wieloosobowa. - remik, a remiki user ocenia nisko. Zasady przeczytane: 108 kart, meldunki zbierane ruchami z mankali; odliczanie pól.
 [ODRADZAM] Black Diamond: konkurs 2024, 4. solo. Karta musi być sumą, różnicą, iloczynem albo ilorazem sąsiadów; arytmetyka.
 [ODRADZAM] Troll Forest: konkurs 2024, 9. solo. Trzymasz karty o sumie 13 na trolle; decyduje, kiedy przyjdą.
 [ODRADZAM] QUINT: konkurs 2024, 7. wieloosobowa. Tylko 3-5 os; pozbywanie się kart z wyborem, za co punkty. Zasad nie czytałem, tylko opis.
