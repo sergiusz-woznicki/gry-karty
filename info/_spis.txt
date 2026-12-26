@@ -1,12 +1,12 @@
 SPIS GIER
-Ułożony wg rodzin (istota gry: dominująca mechanika albo pochodzenie). Klimat to osobna cecha, nie rodzina: patrz Typ. Pliki gier w katalogu gry, druk w pdf. Plik w nawiasie kwadratowym. Gry opisane razem (np. Kasyno i Scopa) mają osobne pozycje.
+Ułożony wg rodzin (istota gry: dominująca mechanika albo pochodzenie). Klimat to osobna cecha, nie rodzina: patrz pole Klimat. Pliki gier w katalogu gry, druk w pdf. Plik w nawiasie kwadratowym. Gry opisane razem (np. Kasyno i Scopa) mają osobne pozycje.
 
 Skróty
  * os: ilu graczy. 32k: talia. Czas: szybka (do 15 min), średnia (15-40), długa.
  * K kompetytywnie, S solo, C koop. Gwiazdka (S*): tryb dopisany przeze mnie i sprawdzony symulatorem. Bez znaku: z oryginału albo z gry własnej. Tryby niesprawdzone usunięte.
  * Mechaniki: LEW lewy, LIC licytacja o kontrakt (przebijanie), ZAP zapowiedź, ile lew wezmę, CEL cel z góry dany, CIE w ciemno, naraz, MEL meldunki (układy z ręki, pokazane), UKŁ układy wykładane na stół (remik), PRZ przebudowa stołu, TAB tableau: własny obszar kart przed sobą, DOB dobieranie w trakcie, RYN rynek: odkryte karty do wyboru, WSP wspinaczka (pozbywanie się kombinacji), POK układy pokerowe (strit, kolor, full...), ZBI zbieranie ze stołu, DRA draft (wybierasz i podajesz dalej), SIL silnik (karty napędzają następne), TAL budowa talii, BIT bitwa na polach albo torach, MAP mapa: oddziały albo pionki chodzą po polach, SIA siatka, piramida, MOC moce kart, DZI dziadek, talon albo automa, ODK wszystko (prawie) odkryte, KAM kampania (wynik przechodzi na następne rozdania), OCZ oczka (liczenie), PAS pasjans, BLF blef (opłaca się udawać, wróg zgaduje), AUK licytacja jawna (aukcja o karty), WIĘ większość (kto ma więcej przy celu), DED dedukcja (odgadywanie tajnej reguły).
  * Miary 1-5: los · zasady · strategia, potem miód = 2 × strategia - los - zasady (od -8 do +10). Strategia ma jeszcze stopień 6: gra na lata, z literaturą i turniejami, gdzie mistrz jest daleko przed dobrym amatorem (brydż); 5 to najgłębsze z pozostałych. Szacunek wg symulacji i długości zasad; los z najkorzystniejszej opcji. Np. 2·3·5 +5.
- * Typ: klimatyczna, gdy krótki opis mówi, kim jesteś i co robisz, a karty są konkretnymi rzeczami; klimat tylko w nazwie nie wystarcza. Bez tego pola: mechaniczna. Daje filtr „Typ” na stronie głównej.
+ * Klimat: mocny, gdy jest i w słowach, i w mechanice (jesteś kimś, karty są konkretnymi rzeczami, a zasady robią to, co te rzeczy). Lekki, gdy tylko w słowach: w opisie albo zasadach są pojęcia spoza kart i mechaniki (balon, flagi, patroni), ale bez nich grałoby się tak samo. Bez tego pola: brak; sama nazwa gry się nie liczy. Daje filtr „Klimat” na stronie głównej.
  * Autor/źródło: autorzy po przecinku, rok w nawiasie; bez kropek w nazwiskach. Gdy grę znamy ze zbioru, także jego autor (Lech Pijanowski). Bez autora: gra tradycyjna albo pomysł własny. Każda gra musi je mieć (pilnuje build.mjs Stolika).
  * Okazje: Ż z żoną (koop, klimat), 8 z ośmiolatkiem, N ze starszymi dziećmi (14, 18), K z kolegami (3 i więcej), D pojedynek we dwoje, S sam.
 
@@ -101,13 +101,13 @@ E. LEWOWE Z ZAPOWIEDZIĄ (każdy mówi, ile weźmie)
 F. LEWOWE Z NARZUCONYM CELEM (cel daje rozdanie albo zadanie)
 ==============================================
 
- * The Crew [tt-crew]: 1-5 os, 2×52k, szybka, C S*. LEW CEL. Okazje: Ż8NK. Miary: 2·2·4 +4. Autor/źródło: Thomas Sing (2019).
+ * The Crew [tt-crew]: 1-5 os, 2×52k, szybka, C S*. LEW CEL. Okazje: Ż8NK. Miary: 2·2·4 +4. Klimat: lekki. Autor/źródło: Thomas Sing (2019).
  * Hi MiLo! [tt-hi-milo]: 1-5 os, 54k, średnia, C S. LEW CEL ZAP. Okazje: NKS. Miary: 2·2·3 +2. Autor/źródło: John Burton (2022). Każda lewa ma własną regułę; jedna osoba ma wziąć najwięcej lew, jedna najmniej. Najlepiej na 5 osób.
  * Kierki [tt-kierki]: 2-4 os, 52k, długa, K. LEW CEL OCZ. Okazje: NKD. Miary: 2·2·3 +2. Autor/źródło: gra tradycyjna. Z podawaniem 3 kart (od 2026-12-20).
  * 358 [tt-358]: 3 os, 52k, średnia, K. LEW CEL DZI. Okazje: K. Miary: 2·3·3 +1. Autor/źródło: gra tradycyjna. Opcja wyrównania PH (od 2026-12-21).
  * Lonely Hearts [tt-lonely-hearts]: 1-2 os, 52k, średnia, S C* K*. LEW CEL SIA. Okazje: Ż8DS. Miary: 2·3·4 +3. Autor/źródło: Patrick Rael (2022).
- * 8 Zamków [tt-zamki]: 1-3 os, 52k, długa, S* C*. LEW CEL DZI MOC KAM. Okazje: Ż8S. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: pomysł własny.
- * The Emissary [tt-the-emissary]: 1-2 os, 54k, średnia, C* S*. LEW CEL MOC KAM. Okazje: ŻS. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Wil Su.
+ * 8 Zamków [tt-zamki]: 1-3 os, 52k, długa, S* C*. LEW CEL DZI MOC KAM. Okazje: Ż8S. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: pomysł własny.
+ * The Emissary [tt-the-emissary]: 1-2 os, 54k, średnia, C* S*. LEW CEL MOC KAM. Okazje: ŻS. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Wil Su.
 
 
 ==============================================
@@ -128,18 +128,18 @@ H. INNE LEWOWE (bez licytacji i zapowiedzi)
 
  * Finesse [tt-finesse]: 4 os, 64k, średnia, K. LEW ODK. Okazje: NK. Miary: 2·2·4 +4. Autor/źródło: Miles Edward Allen (1990). Bez licytacji; wychodzisz z ręki albo jedną z trzech odkrytych kart przed partnerem, atu to kolor pierwszej karty, najwięcej punktów za równo 10 lew.
  * German Whist [tt-german-whist]: 1-2 os, 52k, szybka, K S*. LEW DOB. Okazje: 8DS. Miary: 2·1·4 +5. Autor/źródło: gra tradycyjna.
- * Android Whist [tt-android-whist]: 2 os, 52k, szybka, K. LEW. Okazje: ND. Miary: 2·2·3 +2. Autor/źródło: Tuomas Korppi (2014). Wist w parach dla dwojga: partnerem jest android, którego kart nie widzisz i któremu wydajesz polecenia; widzisz androida rywala.
+ * Android Whist [tt-android-whist]: 2 os, 52k, szybka, K. LEW. Okazje: ND. Miary: 2·2·3 +2. Klimat: lekki. Autor/źródło: Tuomas Korppi (2014). Wist w parach dla dwojga: partnerem jest android, którego kart nie widzisz i któremu wydajesz polecenia; widzisz androida rywala.
  * Duck Soup [tt-duck-soup]: 2 os, 52k, średnia, K. LEW DOB. Okazje: ND. Miary: 2·2·4 +4. Autor/źródło: David Parlett. Najpierw bije najniższa, potem najwyższa, punkty z obu części się mnoży.
- * Vidrasso [tt-vidrasso]: 2 os, 36k, średnia, K. LEW. Okazje: ND. Miary: 2·2·4 +4. Autor/źródło: Sean Ross (2021). W stronę Schnapsena; bije najniższa, punktuje najwyższa, atutem kolor i wartość, część kart odkryta na stole.
+ * Vidrasso [tt-vidrasso]: 2 os, 36k, średnia, K. LEW. Okazje: ND. Miary: 2·2·4 +4. Klimat: lekki. Autor/źródło: Sean Ross (2021). W stronę Schnapsena; bije najniższa, punktuje najwyższa, atutem kolor i wartość, część kart odkryta na stole.
  * Dilemma [tt-dilemma]: 2 os, 52k, średnia, K. LEW DOB. Okazje: ND. Miary: 2·2·4 +4. Autor/źródło: David Parlett. Lewa z czterech kart, po jednej z każdego koloru; bierze wyższa suma, a punktuje tylko ostatnia karta.
  * Open Whist [tt-open-whist]: 1-4 os, 52k, średnia, K S* C*. LEW ODK DZI. Okazje: Ż8DS. Miary: 1·2·4 +5. Autor/źródło: Sid Sackson.
  * Open Bridge [tt-open-whist]: 1-4 os, 52k, średnia, K. LEW LIC ODK. Okazje: Ż8DS. Miary: 1·3·4 +4. Autor/źródło: Sid Sackson.
- * Bubble Gum [tt-bubble-gum]: 2 os, 24k, szybka, K. LEW DOB. Okazje: 8ND. Miary: 2·1·3 +3. Autor/źródło: kota konno (2024). Wygrane lewy nadmuchują balon, ale przy 15 pęka; przegrany bierze na rękę kartę, która go pobiła.
+ * Bubble Gum [tt-bubble-gum]: 2 os, 24k, szybka, K. LEW DOB. Okazje: 8ND. Miary: 2·1·3 +3. Klimat: lekki. Autor/źródło: kota konno (2024). Wygrane lewy nadmuchują balon, ale przy 15 pęka; przegrany bierze na rękę kartę, która go pobiła.
  * Turnover Bridge [tt-turnover-bridge]: 1-2 os, 52k, szybka, K S*. LEW ODK. Okazje: 8DS. Miary: 2·2·3 +2. Autor/źródło: gra tradycyjna.
  * Skat oficerski [tt-skat-oficerski]: 1-2 os, 32k, szybka, K S*. LEW ODK OCZ. Okazje: 8DS. Miary: 2·3·3 +1. Autor/źródło: gra tradycyjna.
  * Cross Purposes [tt-cross-purposes]: 2, 4 os, 52k, szybka, K. LEW. Okazje: KD. Miary: 1·2·4 +5. Autor/źródło: David Parlett.
  * Optrita: Lines [tt-optrita]: 1-2 os, 54k, średnia, S C* K*. LEW SIA. Okazje: ŻDS. Miary: 1·3·4 +4. Autor/źródło: Haymire (2021).
- * The Franciscan Diamond [tt-franciscan-diamond]: 2-4 os, 18k, średnia, K. LEW BLF DED. Okazje: NKD. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Ken Shogren (2022). Tajna rola na całą partię: zbierasz jej kolor, unikasz wrogiego i zgadujesz, kim są inni.
+ * The Franciscan Diamond [tt-franciscan-diamond]: 2-4 os, 18k, średnia, K. LEW BLF DED. Okazje: NKD. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Ken Shogren (2022). Tajna rola na całą partię: zbierasz jej kolor, unikasz wrogiego i zgadujesz, kim są inni.
 
 
 ==============================================
@@ -172,8 +172,8 @@ K. WSPINACZKOWE (pozbądź się kart kombinacjami)
  * Spandauer [wsp-spandauer]: 2 os, 40k, średnia, K. WSP ODK. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: Niko Lepka (2026). Ręki nie wolno układać, układ musi leżeć obok siebie; pas bierze kartę ze stołu albo przestawia własną. Kostka podwajania, w opcji bez.
  * Dibble [wsp-dibble]: 2 os, 46k, średnia, K. WSP. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: Bryce Carter (2026). Pięć zakrytych kart punktowych, każdy rodzaj układu ciągnie inną; pas daje podgląd albo zamianę, na koniec zgadywanie za podwójne punkty.
  * Lepidoptery [wsp-lepidoptery]: 2 os, 76k, średnia, K. WSP. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: David Karesh, Srinivas Vasudevan. Każdy układ wrzuca żeton do swojej kolumny; cztery w linii albo cała talia zagrana. Nie wolno dwa razy z rzędu tego samego rodzaju.
- * Less Than Three [wsp-less-than-three]: 2 os, 40k, średnia, K. WSP. Okazje: 8ND. Miary: 3·1·3 +2. Autor/źródło: Matthew LaBrake (2025). Pukanie z jedną albo dwiema kartami, dwie miotły na sześć rozdań.
- * Tichu [wsp-tichu]: 3-4 os, 56k, długa, K. WSP POK MOC. Okazje: NK. Miary: 3·4·4 +1. Autor/źródło: Urs Hostettler.
+ * Less Than Three [wsp-less-than-three]: 2 os, 40k, średnia, K. WSP. Okazje: 8ND. Miary: 3·1·3 +2. Klimat: lekki. Autor/źródło: Matthew LaBrake (2025). Pukanie z jedną albo dwiema kartami, dwie miotły na sześć rozdań.
+ * Tichu [wsp-tichu]: 3-4 os, 56k, długa, K. WSP POK MOC. Okazje: NK. Miary: 3·4·4 +1. Klimat: lekki. Autor/źródło: Urs Hostettler.
  * Skitgubbe [mix-skitgubbe]: 2-4 os, 52k, szybka, K. LEW WSP. Okazje: 8NK. Miary: 3·2·3 +1. Autor/źródło: gra tradycyjna.
 
 
@@ -186,8 +186,8 @@ L. POKEROWE (układy pokerowe)
  * Poker równoległy [inne-poker-rownolegly]: 2 os, 2×32k, szybka, K. POK CIE. Okazje: ND. Miary: 1·2·3 +3. Autor/źródło: Hubert Phillips (1953), Lech Pijanowski.
  * Saint Poker [inne-saint-poker]: 2-5 os, 52k, średnia, K. POK CIE RYN. Okazje: NKD. Miary: 2·2·3 +2. Autor/źródło: R. Rix (2018). Osiem rund pokera z jednej ręki, coraz droższych; zagrane karty wracają, pierwszy bierze najsłabszy układ.
  * Trzy rzędy [inne-trzy-rzedy]: 2-4 os, 52k, szybka, K. POK ODK RYN. Okazje: NKD. Miary: 2·2·3 +2. Autor/źródło: pomysł własny. Nowa (Open-Face Chinese Poker z rynkiem). Rynek 6 domyślnie, 4 w opcji (od 2026-12-21).
- * Front [inne-front]: 1-2 os, 52k, średnia, K S C. POK BIT. Okazje: 8NDS. Miary: 2·2·4 +4. Autor/źródło: pomysł własny. Wariant: pięć kart na flagę (jak w pokerze), 5 flag.
- * River Rats [tt-river-rats]: 1-4 os, 54k, średnia, C S. PAS POK RYN MOC. Okazje: ŻNS. Miary: 3·4·4 +1. Typ: klimatyczna. Autor/źródło: Stokkel (2024). Razem układacie rękę pokerową lepszą niż szczur, część jego kart jest zakryta.
+ * Front [inne-front]: 1-2 os, 52k, średnia, K S C. POK BIT. Okazje: 8NDS. Miary: 2·2·4 +4. Klimat: lekki. Autor/źródło: pomysł własny. Wariant: pięć kart na flagę (jak w pokerze), 5 flag.
+ * River Rats [tt-river-rats]: 1-4 os, 54k, średnia, C S. PAS POK RYN MOC. Okazje: ŻNS. Miary: 3·4·4 +1. Klimat: lekki. Autor/źródło: Stokkel (2024). Razem układacie rękę pokerową lepszą niż szczur, część jego kart jest zakryta.
 
 
 ==============================================
@@ -197,67 +197,67 @@ M. ZDOBYWANIE KART (ze stołu, z licytacji, z draftu)
  * Kasyno [mix-kasyno-scopa]: 2-4 os, 52k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·3·3 +1. Autor/źródło: gra tradycyjna. Opcja Royal: figury jak liczby (od 2026-12-21).
  * Scopa [mix-kasyno-scopa]: 2-3 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 1·2·4 +5. Autor/źródło: gra tradycyjna. Cała talia od razu (od 2026-12-21; klasycznie po 3 w opcji).
  * Scopone [mix-kasyno-scopa]: 4 os, 40k, szybka, K. ZBI. Okazje: 8KD. Miary: 2·2·4 +4. Autor/źródło: gra tradycyjna.
- * Kamienice [inne-kamienice]: 2-5 os, 52k, średnia, K. AUK CIE. Okazje: 8NKD. Miary: 2·2·4 +4. Typ: klimatyczna. Autor/źródło: pomysł własny. Nowa (w stronę For Sale). Po kupnie zostaje najwyżej 6 zapałek, żeby ciągłe pasowanie nie dawało środka stawki.
+ * Kamienice [inne-kamienice]: 2-5 os, 52k, średnia, K. AUK CIE. Okazje: 8NKD. Miary: 2·2·4 +4. Klimat: mocny. Autor/źródło: pomysł własny. Nowa (w stronę For Sale). Po kupnie zostaje najwyżej 6 zapałek, żeby ciągłe pasowanie nie dawało środka stawki.
  * Shadow Market [inne-shadow-market]: 3-4 os, 52k, średnia, K. AUK CIE RYN MOC. Okazje: NK. Miary: 3·2·3 +1. Autor/źródło: Drew Grgich (2025). Licytacja w ciemno kartami z ręki; stawkę traci tylko zwycięzca, karty 6-10 mają moce.
- * Packs Kingdoms [inne-packs-kingdoms]: 1-4 os, 52k, średnia, K S. RYN TAB MOC. Okazje: NKDS. Miary: 2·3·4 +3. Autor/źródło: Ben Hazard (2024). W stronę Pax Pamir; z poprawką testera i jedną akcją na start [P].
+ * Packs Kingdoms [inne-packs-kingdoms]: 1-4 os, 52k, średnia, K S. RYN TAB MOC. Okazje: NKDS. Miary: 2·3·4 +3. Klimat: lekki. Autor/źródło: Ben Hazard (2024). W stronę Pax Pamir; z poprawką testera i jedną akcją na start [P].
  * Teutons [inne-teutons]: 2-4 os, 32k, szybka, K. RYN DOB MOC. Okazje: NKD. Miary: 3·2·3 +1. Autor/źródło: Marek Kolcun (2023). Bierzesz i odkładasz po jednej karcie, każda figura działa; punkty to suma liczb razy liczba figur w kolorze. Szósta karta w puli kończy rozdanie.
  * Realms & Royals [inne-realms]: 2-4 os, 54k, średnia, K. RYN DOB SIL. Okazje: NKD. Miary: 2·3·4 +3. Autor/źródło: Marek Kolcun (2021). Płacisz kartami za mocniejsze i za figury, a wydane wracają dopiero za całą turę; na końcu punkty za figury i przewagi w kolorach. We dwoje zaczynający dostaje kartę z rynku [Z].
- * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4. Autor/źródło: pomysł własny.
- * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 2·3·4 +3. Autor/źródło: pomysł własny.
- * Black Snake [inne-black-snake]: 2-4 os, 52k, średnia, K. DOB RYN. Okazje: 8NKD. Miary: 3·1·3 +2. Autor/źródło: Scott Huntington (2013). W stronę Wsiąść do pociągu; ciągi w górę albo w dół na wspólne tory, dłuższy daje dużo więcej. Równa liczba tur domyślnie [Z], oryginał w opcji.
+ * Łańcuch [inne-lancuch]: 2-4 os, 80k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 1·3·4 +4. Klimat: lekki. Autor/źródło: pomysł własny.
+ * Sąsiedzi [inne-sasiedzi]: 2-4 os, 52k, średnia, K. DRA SIL TAB. Okazje: NK. Miary: 2·3·4 +3. Klimat: lekki. Autor/źródło: pomysł własny.
+ * Black Snake [inne-black-snake]: 2-4 os, 52k, średnia, K. DOB RYN. Okazje: 8NKD. Miary: 3·1·3 +2. Klimat: lekki. Autor/źródło: Scott Huntington (2013). W stronę Wsiąść do pociągu; ciągi w górę albo w dół na wspólne tory, dłuższy daje dużo więcej. Równa liczba tur domyślnie [Z], oryginał w opcji.
  * Court [inne-court]: 2-4 os, 54k, szybka, K. DRA TAB CIE. Okazje: 8NKD. Miary: 2·2·3 +2. Autor/źródło: Scott Huntington (2013). W stronę 7 Cudów i Sushi Go; pary figur, jeden as, sumy w kolorach, joker daje dwie karty naraz.
- * Melders High [inne-melders-high]: 1-4 os, 52k, szybka, K S. DOB RYN TAB CIE. Okazje: 8NKD. Miary: 2·2·3 +2. Autor/źródło: Ákos Plesznivy. W stronę Indian Chief; cztery grupy w czterech rundach, każda punktuje inaczej, mniejsza grupa bierze pierwsza z wymiany. Na Stoliku bez solo.
- * Quarters [inne-quarters]: 2, 4 os, 52k, średnia, K. DRA SIL TAB CIE. Okazje: NKD. Miary: 2·3·4 +3. Autor/źródło: Ákos Plesznivy. W stronę 7 Cudów. Na Stoliku we dwoje.
+ * Melders High [inne-melders-high]: 1-4 os, 52k, szybka, K S. DOB RYN TAB CIE. Okazje: 8NKD. Miary: 2·2·3 +2. Klimat: lekki. Autor/źródło: Ákos Plesznivy. W stronę Indian Chief; cztery grupy w czterech rundach, każda punktuje inaczej, mniejsza grupa bierze pierwsza z wymiany. Na Stoliku bez solo.
+ * Quarters [inne-quarters]: 2, 4 os, 52k, średnia, K. DRA SIL TAB CIE. Okazje: NKD. Miary: 2·3·4 +3. Klimat: lekki. Autor/źródło: Ákos Plesznivy. W stronę 7 Cudów. Na Stoliku we dwoje.
  * Puzzle Poker [inne-puzzle-poker]: 2 os, 42k, szybka, K. SIA POK. Okazje: 8ND. Miary: 3·3·3 +0. Autor/źródło: Vincent Bugica (2024). Linie po trzy, układ daje następną kartę, środkowy rząd wspólny. Równa liczba tur domyślnie [Z], oryginał w opcji.
- * Deprived! [inne-deprived]: 2-4 os, 35k albo 50k z 2 jokerami, średnia, K. SIL TAB DOB MOC. Okazje: NKD. Miary: 3·3·4 +2. Typ: klimatyczna. Autor/źródło: Giang Hoang, Quan Tran (2020). Dobieranie, prestiż, leczenie i atak; większy skok w rzędzie kosztuje więcej kart. Wygrywa prestiż albo nokaut. Na 3-4 os miecze biją wszystkich [Z], jednego w opcji.
- * Industry [inne-industry]: 2 os, 52k, szybka, K. SIL TAB DOB MOC. Okazje: ND. Miary: 3·1·3 +2. Typ: klimatyczna. Autor/źródło: Scott Huntington (2013). W stronę Race for the Galaxy; karta to budynek albo pieniądze. Duża [Z], domyślna: do 18, 20 albo z dwiema taliami 24 lub 30 kart w mieście, figury działają podwójnie, dobierasz 3 i za biura, najwyżej 5. Krótka wyrównana [Z]: 2 biura na start, dobierasz do 4, dom za 3.
- * Skyline 54 [inne-skyline-54]: 2-4 os, 54k, średnia, K. DRA RYN TAB. Okazje: NKD. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Nick Shaw (2018). Trzy rosnące stosy do wyboru, podstawa i wieże z kart różniących się o jeden, dwie premie dla pierwszego. Krótsza [Z]: bez tasowania odrzuconych.
- * Seven Waters [inne-seven-waters]: 1-2 os, 54k, średnia, K S. SIA RYN TAB. Okazje: DS. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Kevin Privalle (2021). W stronę 7 Cudów Świata: Pojedynek; solo z automą, trzy poziomy [P].
- * Paparazzi [inne-paparazzi]: 2-4 os, 52k, szybka, K. WIĘ SIA. Okazje: 8NKD. Miary: 2·1·3 +3. Typ: klimatyczna. Autor/źródło: Scott Huntington. W stronę Samurai; karta między dwiema gwiazdami działa na obie, gwiazdę bierze wyższa suma.
+ * Deprived! [inne-deprived]: 2-4 os, 35k albo 50k z 2 jokerami, średnia, K. SIL TAB DOB MOC. Okazje: NKD. Miary: 3·3·4 +2. Klimat: lekki. Autor/źródło: Giang Hoang, Quan Tran (2020). Dobieranie, prestiż, leczenie i atak; większy skok w rzędzie kosztuje więcej kart. Wygrywa prestiż albo nokaut. Na 3-4 os miecze biją wszystkich [Z], jednego w opcji.
+ * Industry [inne-industry]: 2 os, 52k, szybka, K. SIL TAB DOB MOC. Okazje: ND. Miary: 3·1·3 +2. Klimat: mocny. Autor/źródło: Scott Huntington (2013). W stronę Race for the Galaxy; karta to budynek albo pieniądze. Duża [Z], domyślna: do 18, 20 albo z dwiema taliami 24 lub 30 kart w mieście, figury działają podwójnie, dobierasz 3 i za biura, najwyżej 5. Krótka wyrównana [Z]: 2 biura na start, dobierasz do 4, dom za 3.
+ * Skyline 54 [inne-skyline-54]: 2-4 os, 54k, średnia, K. DRA RYN TAB. Okazje: NKD. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Nick Shaw (2018). Trzy rosnące stosy do wyboru, podstawa i wieże z kart różniących się o jeden, dwie premie dla pierwszego. Krótsza [Z]: bez tasowania odrzuconych.
+ * Seven Waters [inne-seven-waters]: 1-2 os, 54k, średnia, K S. SIA RYN TAB. Okazje: DS. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Kevin Privalle (2021). W stronę 7 Cudów Świata: Pojedynek; solo z automą, trzy poziomy [P].
+ * Paparazzi [inne-paparazzi]: 2-4 os, 52k, szybka, K. WIĘ SIA. Okazje: 8NKD. Miary: 2·1·3 +3. Klimat: lekki. Autor/źródło: Scott Huntington. W stronę Samurai; karta między dwiema gwiazdami działa na obie, gwiazdę bierze wyższa suma.
 
 
 ==============================================
 N. POJEDYNKI (głównie we dwoje: blef, większość, moce kart)
 ==============================================
 
- * Patroni [inne-patroni]: 2 os, 21 z 52k, szybka, K. WIĘ CIE. Okazje: D. Miary: 2·2·4 +4. Autor/źródło: pomysł własny. Nowa (w stronę Hanamikoji).
+ * Patroni [inne-patroni]: 2 os, 21 z 52k, szybka, K. WIĘ CIE. Okazje: D. Miary: 2·2·4 +4. Klimat: lekki. Autor/źródło: pomysł własny. Nowa (w stronę Hanamikoji).
  * Galapagos [inne-galapagos]: 2 os, 52k, średnia, K. LEW MEL WSP CIE. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: David Parlett (1995). Licytacja kartami o karty, lewy z własnym atutem, na koniec zrzut kart z licytacji.
  * GOPS [inne-gops]: 2-3 os, 52k, szybka, K. CIE BLF. Okazje: 8D. Miary: 1·1·3 +4. Autor/źródło: gra tradycyjna.
  * Cuttle [inne-cuttle]: 2, 4 os, 52k, szybka, K. MOC TAB. Okazje: ND. Miary: 2·3·3 +1. Autor/źródło: gra tradycyjna. Ręce jawne domyślnie, zakryte w opcji (od 2026-12-21).
  * Lampart [inne-lampart]: 2 os, 2×52k, średnia, K. TAB DOB MOC. Okazje: 8ND. Miary: 1·2·3 +3. Autor/źródło: Robert Abbott (1963), Lech Pijanowski. Domyślnie wolno brać wierzch odrzuconych [P], oryginał w opcji (od 2026-12-21).
  * Kwadrat [inne-kwadrat]: 2 os, 16k, szybka, K. SIA ODK. Okazje: 8ND. Miary: 1·1·4 +6. Autor/źródło: Lech Pijanowski. Dwa rozdania na tych samych kartach, zamiana rąk. Opisany wariant na 4 os.
  * Konstrukcja [inne-konstrukcja]: 2 os, 3×52k, średnia, K. MAP SIA ODK. Okazje: ND. Miary: 2·3·3 +1. Autor/źródło: Robert Abbott (1963), Lech Pijanowski. Polecana wersja krótka; pełna jest długa. Poza Stolikiem.
- * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2. Typ: klimatyczna. Autor/źródło: pomysł własny.
- * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP MOC. Okazje: ND. Miary: 1·3·5 +6. Typ: klimatyczna. Autor/źródło: pomysł własny.
- * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 1·4·3 +1. Typ: klimatyczna. Autor/źródło: Judd Madden (2019).
- * Court & Crown [inne-court-crown]: 2 os, 52k, średnia, K. BIT MAP TAL CIE. Okazje: ND. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Dustin Gray (2025). Krótka do jednej twierdzy [P], oryginał do dwóch.
- * Olm [inne-olm]: 2 os, 54k, średnia, K. BIT RYN TAB MOC. Okazje: ND. Miary: 2·4·4 +2. Typ: klimatyczna. Autor/źródło: Ákos Plesznivy. Pojedynek na sześć trafień, atak układem, kartę oddajesz rywalowi.
- * Hex [inne-hex]: 2 os, 54k, średnia, K. BIT TAB MOC. Okazje: ND. Miary: 2·4·4 +2. Typ: klimatyczna. Autor/źródło: Ákos Plesznivy. Trzy postacie naprzeciw trzech, cztery klasy, karta to życie, cios, czar albo odłożona akcja.
- * Cardello [inne-cardello]: 2 os, 52k, średnia, K. BIT TAB CIE MOC. Okazje: ND. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Marek Kolcun (2025). W stronę Mindbug: linia atakuje i broni wodzów, zakryte, oddziały, podkradanie.
+ * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2. Klimat: mocny. Autor/źródło: pomysł własny.
+ * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP MOC. Okazje: ND. Miary: 1·3·5 +6. Klimat: mocny. Autor/źródło: pomysł własny.
+ * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 1·4·3 +1. Klimat: lekki. Autor/źródło: Judd Madden (2019).
+ * Court & Crown [inne-court-crown]: 2 os, 52k, średnia, K. BIT MAP TAL CIE. Okazje: ND. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Dustin Gray (2025). Krótka do jednej twierdzy [P], oryginał do dwóch.
+ * Olm [inne-olm]: 2 os, 54k, średnia, K. BIT RYN TAB MOC. Okazje: ND. Miary: 2·4·4 +2. Klimat: lekki. Autor/źródło: Ákos Plesznivy. Pojedynek na sześć trafień, atak układem, kartę oddajesz rywalowi.
+ * Hex [inne-hex]: 2 os, 54k, średnia, K. BIT TAB MOC. Okazje: ND. Miary: 2·4·4 +2. Klimat: mocny. Autor/źródło: Ákos Plesznivy. Trzy postacie naprzeciw trzech, cztery klasy, karta to życie, cios, czar albo odłożona akcja.
+ * Cardello [inne-cardello]: 2 os, 52k, średnia, K. BIT TAB CIE MOC. Okazje: ND. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Marek Kolcun (2025). W stronę Mindbug: linia atakuje i broni wodzów, zakryte, oddziały, podkradanie.
 
 
 ==============================================
 O. DEDUKCJA (odgadnij tajną regułę albo kryjówkę)
 ==============================================
 
- * Delfy [inne-delfy]: 1-7 os, 52k, szybka, K S. DED CIE. Okazje: 8NKS. Miary: 2·1·3 +3. Autor/źródło: Martin Kruskal (1962), Lech Pijanowski. Regułę może wymyślać aplikacja.
+ * Delfy [inne-delfy]: 1-7 os, 52k, szybka, K S. DED CIE. Okazje: 8NKS. Miary: 2·1·3 +3. Klimat: lekki. Autor/źródło: Martin Kruskal (1962), Lech Pijanowski. Regułę może wymyślać aplikacja.
  * Eleusis [inne-eleusis]: 2-8 os, 52k, średnia, K. DED. Okazje: NK. Miary: 2·2·4 +4. Autor/źródło: Robert Abbott (1956), Lech Pijanowski. Express i Nowe Eleusis opisane.
- * Across the Night [inne-across]: 2 os, 2×52k, średnia, K. MAP CIE MOC. Okazje: ND. Miary: 2·4·4 +2. Typ: klimatyczna. Autor/źródło: Gus Riva (2022). Zbieg w ukryciu podkłada bomby na mapie z 26 kart, detektyw pyta o odległość i przeszukuje; u mnie pytanie kosztuje kartę, oryginał w opcji.
+ * Across the Night [inne-across]: 2 os, 2×52k, średnia, K. MAP CIE MOC. Okazje: ND. Miary: 2·4·4 +2. Klimat: mocny. Autor/źródło: Gus Riva (2022). Zbieg w ukryciu podkłada bomby na mapie z 26 kart, detektyw pyta o odległość i przeszukuje; u mnie pytanie kosztuje kartę, oryginał w opcji.
 
 
 ==============================================
 P. BUDOWANIE TALII (zaczynasz ze słabą, zdobyte karty wchodzą do gry)
 ==============================================
 
- * Zaciąg [inne-zaciag]: 1-3 os, 2×52k, średnia, K S* C*. TAL RYN TAB SIL MOC. Okazje: ŻND. Miary: 2·2·4 +4. Typ: klimatyczna. Autor/źródło: pomysł własny. Od 2026-12-15 z zapleczem, rynek losowy (5-10 kart).
- * Pogranicze [inne-pogranicze]: 2 os, 2×52k, średnia, K. TAL RYN MAP MOC. Okazje: ND. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: pomysł własny.
- * Sacrifice [inne-sacrifice]: 2 os, 54k, średnia, K. LEW TAL RYN CIE. Okazje: ND. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Dan Burkey (2021). Płacisz dwiema kartami za lepszą, bijesz się w lewach o figurę, a za wygraną poświęcasz swoje karty na punkty. Krótsza [Z]: 8 trofeów zamiast 14.
- * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·2·3 +2. Typ: klimatyczna. Autor/źródło: Lucas Gentry (2018).
- * Deck of Spies [solo-deck-of-spies]: 1 os, 52k, średnia, S. TAL. Okazje: NS. Miary: 2·2·3 +2. Typ: klimatyczna. Autor/źródło: James Newman (2021). Werbujesz szpiegów, na końcu większość figur.
- * Alice's Nightmares [solo-alice]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Ighalen, Musella (2024). Czerwoni strażnicy kupują mocniejszych albo zabijają czarne koszmary, niezabite zabierają życie.
- * The Sixth Crypt [solo-sixth-crypt]: 1 os, 54k, szybka, S. TAL MOC. Okazje: NS. Miary: 3·3·4 +2. Typ: klimatyczna. Autor/źródło: autor nieznany (BGG, 2025). Dawniej Ranicide. Karta walczy wartością albo działa kolorem, wróg trafiony w punkt przechodzi do ciebie.
- * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0. Typ: klimatyczna. Autor/źródło: autor nieznany (BGG, 2020).
- * Kni54ts [solo-kni54ts]: 1 os, 54k, długa, S. TAL MAP SIL MOC. Okazje: S. Miary: 3·4·4 +1. Typ: klimatyczna. Autor/źródło: Aaron Zvonek (2022). Mały Mage Knight: świat z kart, pobici wrogowie do talii, dwa miasta na końcu.
+ * Zaciąg [inne-zaciag]: 1-3 os, 2×52k, średnia, K S* C*. TAL RYN TAB SIL MOC. Okazje: ŻND. Miary: 2·2·4 +4. Klimat: mocny. Autor/źródło: pomysł własny. Od 2026-12-15 z zapleczem, rynek losowy (5-10 kart).
+ * Pogranicze [inne-pogranicze]: 2 os, 2×52k, średnia, K. TAL RYN MAP MOC. Okazje: ND. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: pomysł własny.
+ * Sacrifice [inne-sacrifice]: 2 os, 54k, średnia, K. LEW TAL RYN CIE. Okazje: ND. Miary: 2·3·4 +3. Klimat: lekki. Autor/źródło: Dan Burkey (2021). Płacisz dwiema kartami za lepszą, bijesz się w lewach o figurę, a za wygraną poświęcasz swoje karty na punkty. Krótsza [Z]: 8 trofeów zamiast 14.
+ * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·2·3 +2. Klimat: lekki. Autor/źródło: Lucas Gentry (2018).
+ * Deck of Spies [solo-deck-of-spies]: 1 os, 52k, średnia, S. TAL. Okazje: NS. Miary: 2·2·3 +2. Klimat: lekki. Autor/źródło: James Newman (2021). Werbujesz szpiegów, na końcu większość figur.
+ * Alice's Nightmares [solo-alice]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Ighalen, Musella (2024). Czerwoni strażnicy kupują mocniejszych albo zabijają czarne koszmary, niezabite zabierają życie.
+ * The Sixth Crypt [solo-sixth-crypt]: 1 os, 54k, szybka, S. TAL MOC. Okazje: NS. Miary: 3·3·4 +2. Klimat: mocny. Autor/źródło: autor nieznany (BGG, 2025). Dawniej Ranicide. Karta walczy wartością albo działa kolorem, wróg trafiony w punkt przechodzi do ciebie.
+ * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0. Klimat: mocny. Autor/źródło: autor nieznany (BGG, 2020).
+ * Kni54ts [solo-kni54ts]: 1 os, 54k, długa, S. TAL MAP SIL MOC. Okazje: S. Miary: 3·4·4 +1. Klimat: mocny. Autor/źródło: Aaron Zvonek (2022). Mały Mage Knight: świat z kart, pobici wrogowie do talii, dwa miasta na końcu.
 
 
 ==============================================
@@ -270,27 +270,27 @@ Q. PASJANSE (solo, we dwoje, koop)
  * Black Hole [solo-black-hole]: 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4. Autor/źródło: David Parlett.
  * Stary samotnik [solo-stary-samotnik]: 1 os, 52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·1·4 +6. Autor/źródło: Lech Pijanowski. Bez baz: kolory w górę albo w dół, na okrągło, aż leży 13 kart po kolei.
  * Wiatrak [solo-wiatrak]: 1 os, 2x52k, średnia, S. PAS ODK. Okazje: S. Miary: 1·2·4 +5. Autor/źródło: Lech Pijanowski. Dwie talie, osiem baz (od asów i od królów), trzy rozłożenia w tej samej kolejności.
- * Jacks' Dream [solo-jacks-dream]: 1 os, 36k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4. Typ: klimatyczna. Autor/źródło: Ákos Plesznivy (2025). Czwórki na poduszki, cztery walety jako schowki.
+ * Jacks' Dream [solo-jacks-dream]: 1 os, 36k, szybka, S. PAS ODK. Okazje: 8S. Miary: 1·1·3 +4. Klimat: lekki. Autor/źródło: Ákos Plesznivy (2025). Czwórki na poduszki, cztery walety jako schowki.
  * Club♣Fight [solo-club-fight]: 1 os, 53k, szybka, S. PAS SIA OCZ. Okazje: 8S. Miary: 2·2·3 +2. Autor/źródło: Teuber (2023). Trzynaście trefli przeciw reszcie talii, kolory blokują akcje.
- * Alpine Solitaire [solo-alpine]: 1 os, 52k, średnia, S. PAS WSP DOB MOC. Okazje: S. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Austin Palmer (2022). Coraz wyższe trasy, kolor ostatniej karty mówi, ile dobierasz; 14 wypraw.
- * Skyway [solo-skyway]: 1 os, 40k, szybka, S. PAS RYN SIA. Okazje: 8S. Miary: 1·1·3 +4. Typ: klimatyczna. Autor/źródło: Wil Su. Drogi z rosnących kart na siatce 3 x 3, trzy przejścia przez talię.
- * Clearing [solo-clearing]: 1 os, 54k, szybka, S. PAS SIA. Okazje: 8S. Miary: 3·2·3 +1. Autor/źródło: Adam Boyd (2021). Grupa figur rośnie na stole, karty wroga ją otaczają, trochę jak Go; liczby je zbijają. Po dobraniu trzech wrogów zamiast dwóch [P], oryginał w opcji.
- * Base of Spades [solo-base-of-spades]: 1 os, 30k, średnia, S. PAS CEL ODK. Okazje: S. Miary: 1·2·4 +5. Typ: klimatyczna. Autor/źródło: Gregg Jewell (2024). Bohaterowie pod królestwa swojego koloru, liczba siódemek mówi, która obrona pada; 21 rozkazów.
+ * Alpine Solitaire [solo-alpine]: 1 os, 52k, średnia, S. PAS WSP DOB MOC. Okazje: S. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Austin Palmer (2022). Coraz wyższe trasy, kolor ostatniej karty mówi, ile dobierasz; 14 wypraw.
+ * Skyway [solo-skyway]: 1 os, 40k, szybka, S. PAS RYN SIA. Okazje: 8S. Miary: 1·1·3 +4. Klimat: lekki. Autor/źródło: Wil Su. Drogi z rosnących kart na siatce 3 x 3, trzy przejścia przez talię.
+ * Clearing [solo-clearing]: 1 os, 54k, szybka, S. PAS SIA. Okazje: 8S. Miary: 3·2·3 +1. Klimat: lekki. Autor/źródło: Adam Boyd (2021). Grupa figur rośnie na stole, karty wroga ją otaczają, trochę jak Go; liczby je zbijają. Po dobraniu trzech wrogów zamiast dwóch [P], oryginał w opcji.
+ * Base of Spades [solo-base-of-spades]: 1 os, 30k, średnia, S. PAS CEL ODK. Okazje: S. Miary: 1·2·4 +5. Klimat: lekki. Autor/źródło: Gregg Jewell (2024). Bohaterowie pod królestwa swojego koloru, liczba siódemek mówi, która obrona pada; 21 rozkazów.
  * Cztery stosy [solo-cztery-stosy]: 1-4 os, 52k, szybka, C S. PAS. Okazje: Ż8NKS. Miary: 3·1·3 +2. Autor/źródło: pomysł własny. Nowa (w stronę The Game).
  * Russian Bank (Crapette) [solo-russian-bank]: 2 os, 2×52k, średnia, K. PAS ODK. Okazje: D. Miary: 3·2·3 +1. Autor/źródło: gra tradycyjna.
  * Mahjong pasjans [solo-mahjong-pasjans]: 1 os, 52k, szybka, S. PAS ODK. Okazje: 8S. Miary: 2·1·3 +3. Autor/źródło: pomysł własny.
- * Regicide [tt-regicide]: 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3. Typ: klimatyczna. Autor/źródło: Paul Abrahams, Luke Badger, Andy Richdale.
- * Gridcannon [solo-gridcannon]: 1 os, 54k, szybka, S. SIA. Okazje: S. Miary: 4·3·2 -3. Typ: klimatyczna. Autor/źródło: Tom Francis (2019).
- * Area 52 [solo-area-52]: 1 os, 52k, szybka, S. BIT. Okazje: S. Miary: 3·2·3 +1. Typ: klimatyczna. Autor/źródło: Wil Su. Kolejność obcych do wyboru [P].
- * Scoundrel [solo-scoundrel]: 1 os, 44k, szybka, S. MOC. Okazje: Ż8S. Miary: 3·1·3 +2. Typ: klimatyczna. Autor/źródło: Zach Gage, Kurt Bieg (2011). Z plecakiem [P]. Opcja: plecak na 2 karty (od 2026-12-21).
- * Gauntlet [solo-gauntlet]: 1 os, 54k, szybka, S. DOB MOC. Okazje: 8S. Miary: 2·2·3 +2. Typ: klimatyczna. Autor/źródło: Lee Stemkoski (2025). Dwadzieścia prób, każdą zbijasz parą kart z ręki; drugi tryb: ty układasz próby śmiałkowi.
- * The Farmer and the Deal [solo-farmer]: 1 os, 52k, szybka, S. PAS CEL. Okazje: S. Miary: 2·2·3 +2. Typ: klimatyczna. Autor/źródło: Matt Hanna (2022). Z dwóch kart używasz jednej, a druga przepada, albo obie wracają w drugim sezonie. Trzy działki, sprzedaż i kompost, czynsz do zapłacenia; także pięć lat z rzędu.
- * Chapel [solo-chapel]: 1 os, 54k, średnia, S. PAS SIA. Okazje: S. Miary: 2·3·4 +3. Typ: klimatyczna. Autor/źródło: Playlines Games (2024). Goście przepychają się w przejściach kaplicy: zapełniasz pary ławek i prowadzisz figury na przód, żeby je zapunktować. Od 20 punktów [P].
- * Cardbury [solo-cardbury]: 1 os, 52k, szybka, S. PAS SIA. Okazje: S. Miary: 3·2·3 +1. Typ: klimatyczna. Autor/źródło: Iffix Y Santaph (2024). Cztery wieżowce w czterech kolorach, a karty na ręce grożą smogiem i przeludnieniem.
- * Swamp [solo-swamp]: 1 os, 52k, szybka, S. PAS SIA. Okazje: 8S. Miary: 2·2·3 +2. Typ: klimatyczna. Autor/źródło: Playlines Games (2025). Zwierzęta na mokradle zjadają się nawzajem.
- * Loot the Loop [solo-loot-the-loop]: 1 os, 53k, szybka, S. PAS MAP ODK. Okazje: S. Miary: 3·2·3 +1. Typ: klimatyczna. Autor/źródło: Wil Su. Talia jako okrągła świątynia, liczba na karcie to długość marszu, figury to pułapki.
- * Sandcastle Solitaire [solo-sandcastle]: 1 os, 52k, szybka, S. PAS TAB. Okazje: S. Miary: 2·2·3 +2. Typ: klimatyczna. Autor/źródło: Austin Palmer (2023). Dobierasz 1-7 kart i kładziesz wszystkie na sąsiednie kolumny, zła zawala kolumnę, przypływ zabiera karty. Trudniej z ozdobami.
- * Feast Regale [solo-feast-regale]: 1 os, 36k, średnia, S. PAS SIA ODK. Okazje: S. Miary: 1·3·4 +4. Typ: klimatyczna. Autor/źródło: Ákos Plesznivy. Sadzanie figur przy stole, każda ma swoje wymagania.
+ * Regicide [tt-regicide]: 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3. Klimat: mocny. Autor/źródło: Paul Abrahams, Luke Badger, Andy Richdale.
+ * Gridcannon [solo-gridcannon]: 1 os, 54k, szybka, S. SIA. Okazje: S. Miary: 4·3·2 -3. Klimat: lekki. Autor/źródło: Tom Francis (2019).
+ * Area 52 [solo-area-52]: 1 os, 52k, szybka, S. BIT. Okazje: S. Miary: 3·2·3 +1. Klimat: lekki. Autor/źródło: Wil Su. Kolejność obcych do wyboru [P].
+ * Scoundrel [solo-scoundrel]: 1 os, 44k, szybka, S. MOC. Okazje: Ż8S. Miary: 3·1·3 +2. Klimat: mocny. Autor/źródło: Zach Gage, Kurt Bieg (2011). Z plecakiem [P]. Opcja: plecak na 2 karty (od 2026-12-21).
+ * Gauntlet [solo-gauntlet]: 1 os, 54k, szybka, S. DOB MOC. Okazje: 8S. Miary: 2·2·3 +2. Klimat: lekki. Autor/źródło: Lee Stemkoski (2025). Dwadzieścia prób, każdą zbijasz parą kart z ręki; drugi tryb: ty układasz próby śmiałkowi.
+ * The Farmer and the Deal [solo-farmer]: 1 os, 52k, szybka, S. PAS CEL. Okazje: S. Miary: 2·2·3 +2. Klimat: mocny. Autor/źródło: Matt Hanna (2022). Z dwóch kart używasz jednej, a druga przepada, albo obie wracają w drugim sezonie. Trzy działki, sprzedaż i kompost, czynsz do zapłacenia; także pięć lat z rzędu.
+ * Chapel [solo-chapel]: 1 os, 54k, średnia, S. PAS SIA. Okazje: S. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Playlines Games (2024). Goście przepychają się w przejściach kaplicy: zapełniasz pary ławek i prowadzisz figury na przód, żeby je zapunktować. Od 20 punktów [P].
+ * Cardbury [solo-cardbury]: 1 os, 52k, szybka, S. PAS SIA. Okazje: S. Miary: 3·2·3 +1. Klimat: mocny. Autor/źródło: Iffix Y Santaph (2024). Cztery wieżowce w czterech kolorach, a karty na ręce grożą smogiem i przeludnieniem.
+ * Swamp [solo-swamp]: 1 os, 52k, szybka, S. PAS SIA. Okazje: 8S. Miary: 2·2·3 +2. Klimat: mocny. Autor/źródło: Playlines Games (2025). Zwierzęta na mokradle zjadają się nawzajem.
+ * Loot the Loop [solo-loot-the-loop]: 1 os, 53k, szybka, S. PAS MAP ODK. Okazje: S. Miary: 3·2·3 +1. Klimat: mocny. Autor/źródło: Wil Su. Talia jako okrągła świątynia, liczba na karcie to długość marszu, figury to pułapki.
+ * Sandcastle Solitaire [solo-sandcastle]: 1 os, 52k, szybka, S. PAS TAB. Okazje: S. Miary: 2·2·3 +2. Klimat: mocny. Autor/źródło: Austin Palmer (2023). Dobierasz 1-7 kart i kładziesz wszystkie na sąsiednie kolumny, zła zawala kolumnę, przypływ zabiera karty. Trudniej z ozdobami.
+ * Feast Regale [solo-feast-regale]: 1 os, 36k, średnia, S. PAS SIA ODK. Okazje: S. Miary: 1·3·4 +4. Klimat: mocny. Autor/źródło: Ákos Plesznivy. Sadzanie figur przy stole, każda ma swoje wymagania.
 
 
 ==============================================
