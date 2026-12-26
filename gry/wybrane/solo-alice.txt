@@ -1,0 +1,84 @@
+ALICE'S NIGHTMARES
+Solo, ok. 20-30 min. Budowa talii. Autorzy: Ighalen, Musella (2024).
+Talia: 52k + 2 jokery (czerwony i czarny).
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: Alicja śpi. Czerwone karty to strażnicy, czarne to koszmary. Tymi samymi kartami kupujesz lepszych strażników albo zabijasz koszmary, a niezabite zabierają Alicji życie. Zabij wszystkie.
+
+
+Przygotowanie
+
+ * Życie: 40.
+ * Twoja talia: czerwone 2, 3, 4, 5 i jeden czerwony as, razem 9 kart. Potasuj i weź 4 na rękę.
+ * Talia snu: z reszty odłóż na bok asy, figury i jokery. Potasuj, połóż 3 karty w rzędzie. Potem dołóż odłożone i potasuj jeszcze raz.
+ * Zostaw miejsce na odrzucone obu talii i na dwa stosy usuniętych: czerwony i czarny.
+
+Wartości: 2-10 jak na karcie, W 11, D 12, K 13. As i joker: niżej.
+
+
+Tura
+
+1. ZAGRYWASZ. Kładziesz karty z ręki pod kartami stołu, ile chcesz:
+ * KUPUJESZ strażnika: suma co najmniej równa jego wartości, dowolnie wiele kart.
+ * ZABIJASZ koszmar: suma większa od jego wartości, najwyżej dwie karty (as może być trzecią).
+ * OSŁANIASZ się: pod koszmarem najwyżej dwie karty (as może być trzecią), a suma nie wystarcza. Tracisz tylko różnicę.
+ * Nic nie zagrałeś? Możesz odrzucić jedną kartę z ręki. To kończy zagrywanie.
+
+2. ROZLICZASZ, od prawej do lewej:
+ * Zabity koszmar idzie na czarny stos usuniętych. Zabita figura daje 3 życia, najwyżej do 40.
+ * Niezabity koszmar zabiera tyle życia, ile ma, minus twoja suma pod nim.
+ * Kupiony strażnik idzie na twoje odrzucone.
+ * Na koniec wszystkie zagrane karty idą na twoje odrzucone.
+ * Siły i wartości liczysz według stołu sprzed rozliczenia. [P]
+
+3. STÓŁ się przesuwa:
+ * Skrajna prawa karta odchodzi. Koszmar idzie na odrzucone talii snu i wróci. Strażnik idzie na czerwony stos usuniętych, na zawsze.
+ * Pozostałe przesuń o jedno miejsce w prawo, a puste miejsca uzupełnij z talii snu. Gdy się skończy, potasuj jej odrzucone.
+
+4. DOBIERASZ do 4 kart. Z pustą ręką tylko 3. Gdy twoja talia się skończy, potasuj swoje odrzucone.
+
+
+Asy i jokery
+
+ * CZERWONY AS sam ma 0, ale podwaja sumę kart, z którymi leży. Najwyżej jeden as w miejscu.
+ * CZARNY AS ma 0. Póki leży na stole, każda twoja suma jest o połowę mniejsza (w dół [P]). Czerwony as położony z kartami znosi tę połowę, ale wtedy nie podwaja.
+ * Asa ze stołu, czarnego i czerwonego, zdobywasz tylko jedną czerwoną figurą albo jednym czerwonym asem.
+ * CZERWONY JOKER ma wartość karty z wierzchu czerwonego stosu usuniętych. Gdy go kupisz, dostajesz tę kartę, a joker wypada z gry. Pusty stos: nie da się go kupić. [P]
+ * CZARNY JOKER ma wartość karty z wierzchu czarnego stosu, ale nie jej moc. As albo pusty stos [P] to 0: zabija go każda karta. Zabity wypada z gry i nie daje życia.
+
+ Przykład: na stole leży czarny as. 5♥ i 4♦ mają razem 4. Te same karty z asem mają 9 i zabijają ósemkę.
+
+
+Dwa ratunki
+
+ * WYGNANIE, raz na turę [P], gdy masz co najmniej 6 życia: odrzuć kartę z ręki i zapłać 5 życia. Wybrany koszmar idzie na odrzucone talii snu i wróci później.
+ * FAZA REM, raz w grze, gdy masz 10 życia albo mniej, zanim coś zagrasz: potasuj talię snu z odrzuconymi i stołem i połóż nowe 3 karty. Potasuj swoją talię z odrzuconymi i ręką i weź 4 karty. Graj dalej.
+
+
+Koniec
+
+ * WYGRYWASZ, gdy zabite są wszystkie czarne od 2 do K. Czarne asy i joker mogą zostać.
+ * PRZEGRYWASZ, gdy życie spadnie do 0 albo gdy wszystkich sześć czerwonych figur leży na stosie usuniętych.
+
+
+Wariant
+
+ * Łatwiej: 50 życia.
+
+
+Podpowiedzi
+
+ * Kupuj od początku. Samymi dwójkami i piątkami koszmarów nie zabijesz.
+ * Skrajny prawy strażnik zaraz przepadnie, a lewy poczeka jeszcze dwie tury.
+ * Osłona też jest coś warta: karta pod koszmarem zabiera mu tyle siły, ile ma.
+ * Zostaw kartę na ręce, jeśli możesz: dobierzesz do czterech, a nie do trzech.
+ * Wygnanie opłaca się przy wysokich koszmarach i czarnym asie, nie przy małych.
+
+
+Skąd te liczby (sim/alice.mjs, bot Stolika)
+
+ * Mocny (400 prób na ruch, 200 partii, błąd 4) wygrywa 55%, z dwa razy krótszym namysłem 30% (100 partii, błąd 5). Prosty gracz 9%, przypadkowy 0% (po 300 partii).
+ * Bez jednej z decyzji (200 prób, po 100 partii, błąd do 5, do porównania z 30%): bez kupowania 0%, bez zabijania 0%, bez osłon 14%, bez wygnania 18%, bez fazy REM 25% (to w granicach błędu).
+ * Z 50 życia: mocny 77% (100 partii, błąd 4), prosty 17%.
+ * Partia: ok. 24 tury, 21 zabitych koszmarów, 7 kupionych strażników, 9 osłon, 4 wygnania. Po wygranej zostaje średnio 7 życia.
+ * Przegrywa się przez życie. Przez szóstą usuniętą figurę mocny nie przegrał ani razu.

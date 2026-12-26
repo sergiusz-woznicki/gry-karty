@@ -250,6 +250,7 @@ P. KLIMATYCZNE (klimat jest trzonem gry)
  * Cardello [inne-cardello]: 2 os, 52k, średnia, K. BIT TAB CIE MOC. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: Marek Kolcun (2025). W stronę Mindbug: linia atakuje i broni wodzów, zakryte, oddziały, podkradanie.
  * Card Capture [solo-card-capture]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·2·3 +2. Autor/źródło: Lucas Gentry (2018).
  * Deck of Spies [solo-deck-of-spies]: 1 os, 52k, średnia, S. TAL. Okazje: NS. Miary: 2·2·3 +2. Autor/źródło: James Newman (2021). Werbujesz szpiegów, na końcu większość figur.
+ * Alice's Nightmares [solo-alice]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·3·4 +3. Autor/źródło: Ighalen, Musella (2024). Czerwoni strażnicy kupują mocniejszych albo zabijają czarne koszmary, niezabite zabierają życie.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0. Autor/źródło: autor nieznany (BGG, 2020).
  * Gridcannon [solo-gridcannon]: 1 os, 54k, szybka, S. SIA. Okazje: S. Miary: 4·3·2 -3. Autor/źródło: Tom Francis (2019).
  * Area 52 [solo-area-52]: 1 os, 52k, szybka, S. BIT. Okazje: S. Miary: 3·2·3 +1. Autor/źródło: Wil Su. Kolejność obcych do wyboru [P].
