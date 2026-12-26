@@ -132,6 +132,7 @@ H. INNE LEWOWE (bez licytacji i zapowiedzi)
  * Open Whist [tt-open-whist]: 1-4 os, 52k, średnia, K S* C*. LEW ODK DZI. Okazje: Ż8DS. Miary: 1·2·4 +5. Autor/źródło: Sid Sackson.
  * Open Bridge [tt-open-whist]: 1-4 os, 52k, średnia, K. LEW LIC ODK. Okazje: Ż8DS. Miary: 1·3·4 +4. Autor/źródło: Sid Sackson.
  * Bubble Gum [tt-bubble-gum]: 2 os, 24k, szybka, K. LEW DOB. Okazje: 8ND. Miary: 2·1·3 +3. Autor/źródło: kota konno (2024). Wygrane lewy nadmuchują balon, ale przy 15 pęka; przegrany bierze na rękę kartę, która go pobiła.
+ * The Franciscan Diamond [tt-franciscan-diamond]: 2-4 os, 18k, średnia, K. LEW BLF DED. Okazje: NKD. Miary: 2·3·4 +3. Autor/źródło: Ken Shogren (2022). Tajna rola na całą partię: zbierasz jej kolor, unikasz wrogiego i zgadujesz, kim są inni.
  * Turnover Bridge [tt-turnover-bridge]: 1-2 os, 52k, szybka, K S*. LEW ODK. Okazje: 8DS. Miary: 2·2·3 +2. Autor/źródło: gra tradycyjna.
  * Skat oficerski [tt-skat-oficerski]: 1-2 os, 32k, szybka, K S*. LEW ODK OCZ. Okazje: 8DS. Miary: 2·3·3 +1. Autor/źródło: gra tradycyjna.
  * Cross Purposes [tt-cross-purposes]: 2, 4 os, 52k, szybka, K. LEW. Okazje: KD. Miary: 1·2·4 +5. Autor/źródło: David Parlett.

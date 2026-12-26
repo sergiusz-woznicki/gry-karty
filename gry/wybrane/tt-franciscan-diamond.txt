@@ -1,0 +1,69 @@
+THE FRANCISCAN DIAMOND
+2-4 os, 20-40 min. Lewowa z tajną rolą na całą partię: zbierasz swój kolor i zgadujesz, kim są inni. Autor: Ken Shogren (2022).
+Talia: 18 kart z 52k: ♦ A-3, ♠ A-4, ♥ A-5, ♣ A-6. As to 1. Do tego 4 karty ról: D♦, W♠, D♥, K♣.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: tajna rola mówi, który kolor daje ci punkty, a który je odbiera. Przed lewami podajecie sobie karty trzy razy. Lewę bierze najniższa karta. Role odkrywacie dopiero na końcu partii.
+
+
+Role
+
+ Potasujcie 4 karty ról i dajcie każdemu po jednej, zakrytej. Rola zostaje na całą partię. Niewykorzystanych nie oglądajcie.
+
+  Rola                  zbiera     unika      mnożnik
+  Złodziejka D♦         ♦ +4       ♠ −3       ×5
+  Detektyw W♠           ♠ +5       ♥ −4       ×3
+  Femme fatale D♥       ♥ +6       ♣ −5       ×2
+  Policja K♣            ♣ +2       ♦ −4       ×5
+
+ * [Z] Na 3 osoby Złodziejka ma ×4. Na 4 osoby Złodziejka i Detektyw mają po ×4. Z oryginalnymi mnożnikami Złodziejka wygrywa ponad połowę partii.
+
+
+Rozdanie
+
+ * 2 osoby: po 7 kart, partia ma 4 rozdania.
+ * 3 osoby: po 5 kart, 6 rozdań.
+ * 4 osoby: po 4 karty, 8 rozdań.
+ * Reszta kart leży zakryta i nie gra. Rozdają kolejno wszyscy.
+
+
+Podania
+
+ Trzy razy każdy wybiera karty, a potem wszyscy naraz podają. Dostane karty możesz podać dalej.
+ 1. Trzy karty w lewo.
+ 2. Dwie karty naprzeciw. Na 3 osoby: po jednej karcie do każdego. [P] Najpierw w lewo, potem w prawo.
+ 3. Jedna karta w prawo.
+ We dwoje wszystko idzie do drugiego gracza.
+
+
+Lewy
+
+ * Wychodzi rozdający, potem ten, kto wziął lewę.
+ * Każdy kolor ma wroga, który go bije: ♠ bije ♦, ♥ bije ♠, ♣ bije ♥, ♦ bije ♣.
+ * Masz kolor wyjścia? Dołóż go albo zagraj kolor wrogi. Nie masz: graj, co chcesz.
+ * Bierze NAJNIŻSZA karta wrogiego koloru. Jeśli nikt go nie zagrał, najniższa w kolorze wyjścia.
+ * Po rozdaniu zapiszcie jawnie, ile kart którego koloru każdy zdobył.
+
+
+Koniec
+
+ Po ostatnim rozdaniu odkryjcie role. Każdy liczy: karty swojego koloru razy plus, odejmuje karty wrogie razy minus, całość razy mnożnik. Wygrywa najwięcej punktów.
+ Przykład: Złodziejka zdobyła 10♦ i 7♠: (10 × 4 − 7 × 3) × 5 = 95.
+ * [P] Remis wygrywa rola wyżej w tabeli.
+
+
+Podpowiedzi
+
+ * Patrz, kto czego nie chce. Karty, które ktoś zdobył, mówią o jego roli więcej niż to, co podał.
+ * Gdy wiesz, kim ktoś jest, wciskaj mu kolor, którego unika, i zabieraj ten, który zbiera.
+ * W pierwszym rozdaniu możesz udawać kogoś innego. Kosztuje to niewiele, a myli rywali.
+ * Niskie karty biorą, wysokie pozwalają się wymigać. Podawaj niskie w kolorze, którego rywal unika.
+
+
+Skąd te liczby (sim/franciscan.mjs, bot Stolika, 200 prób na ruch)
+
+ * We dwoje mocny (400 prób) wygrywa z osiem razy krótszym namysłem 78% partii (200 partii, błąd 3), z losowym 98%.
+ * Zgadywanie ról rozstrzyga. Kto nie wyciąga wniosków ze zdobytych kart, wygrywa we dwoje 16%, we troje 19% (równo byłoby 33%), we czworo 19% (równo 25%).
+ * Rola nie jest od razu jasna. Ze zdobytych kart zgadnie się ją po 1. rozdaniu w ok. 70%, po 2. w ok. 80%, po 4. w ok. 90%. Pewna jest po 1. rozdaniu w 23-30%.
+ * Udawanie: kto we dwoje całe 1. rozdanie gra jak inna rola, wygrywa 49% (200 partii, błąd 4), czyli nic nie traci. We czworo 19% (100 partii, błąd 4), tam się raczej nie opłaca.
+ * Siła ról (Złodziejka, Detektyw, Femme fatale, Policja). We dwoje, oryginał: 54, 49, 41, 57%. We troje po zmianie: 33, 28, 32, 40%. We czworo po zmianie: 24, 26, 21, 29%; z oryginalnymi mnożnikami Złodziejka wygrywała tam ok. 50%, a Femme fatale ok. 10%.

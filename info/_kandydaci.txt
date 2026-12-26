@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 59, czeka 1, może 0, do decyzji 0, nieznane 8, odradzam 45, odrzucone 34.
+ Dziś: zrobione 60, czeka 0, może 0, do decyzji 0, nieznane 8, odradzam 45, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -202,10 +202,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Mancarda Rummy: 2 os, 2022. Plik uk-mancarda. Mocny z graczem dwuruchowym 90%; bez mankali 24%, bez mocy figur 30%, bez ręki 4%; ruch jedną kartą i joker nic nie zmieniają. Krócej w opcji: do 7 meldunków. Zostaje: remik, a remiki user ocenia nisko.
 
 (Słabsze, bez decyzji usera; wrócić po kolejce.)
-[CZEKA] The Franciscan Diamond: 2-4 os, 18 kart, lewy, konkurs 2022, 2. wieloosobowa (thread/2970982), 20-40 min. Zgoda usera 2026-12-26: robić, jeśli obawa się nie potwierdzi.
-   Tajna rola: jeden kolor daje ci punkty, inny odbiera. Przed lewami podajecie sobie karty trzy razy. Lewę bierze najniższa karta, a kolor wrogi bije.
-   Obawa „we dwoje szybko widać, kim kto jest” NIE potwierdzona (sim/franciscan.mjs, 400 partii): po 1. rozdaniu rolę zgadnie się w 77%, pewna jest w 11%; po 2. 87 i 40%. Ta wiedza rozstrzyga: czyją rolę rywal zna od 2. rozdania, ten wygrywa 9%, a kto udaje inną rolę w 1. rozdaniu i rywal w nią uwierzy, 60%.
-   Do poprawy: role nierówne na 3-4 os (Złodziejka wygrywa 57-59%, Detektyw 11-15%); we dwoje 61, 54, 46, 38%.
+[ZROBIONE] The Franciscan Diamond: 2-4 os, 2022. Plik tt-franciscan-diamond. Obawa „we dwoje szybko widać, kim kto jest” nie potwierdzona: po 1. rozdaniu trafnie ok. 70%, pewnie ok. 30%. Kto nie zgaduje ról, wygrywa 16% (2 os), 19% (3 i 4 os). Mocny ze słabszym 78%. Role na 3-4 os wyrównane mnożnikami (Złodziejka ×4, we czworo też Detektyw ×4), oryginalne w opcji.
 [ZROBIONE] Bubble Gum: 2 os, 2024. Plik tt-bubble-gum. Mocny z losowym 86%, z prostą regułą 91%; kto zawsze bierze, 45%; kto zawsze odrzuca wziętą kartę, 42%.
 [ZROBIONE] Cardbury: solo, 2024. Plik solo-cardbury. Oryginał bardzo trudny (mocny 15%, prosty 4%), domyślnie małe miasto 4, 3, 2, 1: mocny 70%, prosty 30%, przypadkowy 5%. Wybór mały: 3-4 ruchy, w ponad ćwierci tur jeden.
 
