@@ -18,6 +18,7 @@ Faza 1: kupno (tyle rund, ile wyżej)
    PODBIJASZ: twoja stawka musi być wyższa od najwyższej na stole, o jedną zapałkę albo więcej. To, co już przed tobą leży, wlicza się: dokładasz tylko różnicę.
    PASUJESZ: bierzesz najniższą odkrytą kamienicę i w tej rundzie już nie grasz. Jedna zapałka z twojej stawki idzie do banku, reszta wraca do ciebie. Nic nie postawiłeś: nic nie płacisz.
  * Kto zostanie ostatni, wygrywa rundę: bierze najwyższą kamienicę i płaci do banku całą swoją stawkę (gdy wszyscy przed nim spasowali bez stawki, bierze ją za darmo). On zaczyna następną rundę.
+ * Limit 6: po ostatniej rundzie kupna każdy może zachować najwyżej 6 zapałek. Kto ma więcej, oddaje nadwyżkę do banku. Bez limitu ten, kto cały czas pasuje, kończy w środku stawki.
  * Przykład: najwyższa stawka to 3, przed tobą leży 1. Żeby podbić, dokładasz co najmniej 3 (razem 4). Jeśli potem spasujesz przy stawce 4, trzy zapałki wracają, jedna przepada. Jeśli wygrasz, płacisz 4.
  * Swoje kamienice trzymasz odkryte przed sobą: wszyscy widzą, kto co ma.
 
@@ -33,6 +34,7 @@ Koniec
 
 Warianty
 
+ * Bez limitu: po kupnie nic nie oddajecie. Tak było wcześniej.
  * Łagodniej: przy pasie cała stawka wraca. Mniej boli podbijanie, mniej znaczy plan (mocny gracz 46% zamiast 60%).
  * Ostrzej: przy pasie stawka przepada cała. Prawie bez zmiany (62%).
  * Z 8-latkiem: 3 os, bez wariantów; sprzedaż to czysta wojna kartami, licytacja uczy liczyć "ile mi się opłaca".
@@ -45,7 +47,7 @@ Podpowiedzi
 
  * Różnica między najwyższą a najniższą kamienicą w rundzie mówi, ile warto dać. Bliskie karty: pasuj od razu, za darmo.
  * Podbić i potem spasować kosztuje jedną zapałkę, obojętnie jak wysoko doszedłeś; spasować od razu nie kosztuje nic. Pełną stawkę płaci tylko zwycięzca, więc nie podbijaj wyżej, niż naprawdę chcesz zapłacić.
- * Zapałka z licytacji to zapałka z wyniku. Wydanie wszystkiego na asy rzadko się zwraca.
+ * Zapałki powyżej 6 i tak przepadną, więc wydaj je na kupno. Pierwsze 6 to już zapałki z wyniku: wydanie wszystkiego na asy rzadko się zwraca.
  * W sprzedaży widzisz, co komu zostało. Najwyższą kamienicę kładź, gdy ktoś inny ma jeszcze coś niewiele niższego; najniższe pozbywaj się w rundzie, w której i tak przegrasz.
 
 
@@ -53,3 +55,7 @@ Skąd te liczby (sim/kamienice.js; mocny ocenia różnicę kamienic i w sprzeda�
 
  * Mocny z prostymi wygrywa: 5 os 52% (losowo 20), 4 os 60% (25), 3 os 77% (33), 2 os 90%. Remisy (przed rozstrzygnięciem) 10-16%.
  * Przy pasie: zwrot bez jednej zapałki 60%, zwrot całości 46%, bez zwrotu 62%.
+ * Te dwa pomiary są bez limitu 6.
+ * Limit 6 (sim/kamienice-pas.mjs, 4 os). Mierzone miejsce gracza, który pasuje przez całe kupno. Gdy reszta przepłaca średnio o jedną zapałkę: bez limitu średnio 2,5. miejsce, z limitem 8 3,5., z limitem 6 3,8. (ostatni w 83% partii), z limitem 4 3,9. Gdy reszta liczy dobrze: bez limitu 3,6., z limitem 6 4,0.
+ * Limit 6 w innym składzie, reszta przepłaca tak samo: 3 os z 1,5. na 2,6. miejsce, 5 os z 4,1. na 4,8., 2 os z 88% wygranych na 6%.
+ * Zbadane i niewybrane: połowa zapałek przepada (3,7.; więcej liczenia), pas bez stawki za jedną zapałkę (3,9.; znika darmowy pas), limit 0 (4,0.; oszczędzanie traci sens).
