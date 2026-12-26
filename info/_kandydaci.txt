@@ -188,6 +188,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [CZEKA] Sandcastle Solitaire: solo, konkurs 2023, 2. solo (thread/3148542), 5 min.
    Dobierasz od 1 do 7 kart i musisz położyć wszystkie po kolei, kolumna po kolumnie w jedną stronę. Zła karta przewraca kolumnę. Po turze przypływ zabiera karty za każdą stojącą.
    + ryzyko sam wybierasz, prawie bez zasad. - lekkie, sporo zależy od kart.
+   Zmierzone 2026-12-26 (prototyp sim/sandcastle.mjs, bez jokerów i dekoracji): bot wygrywa 51% przy 150 próbach na ruch (100 partii, błąd ok. 5), 36% przy 30; losowy 0%, stałe 4 karty 15%, losowe układanie 0%. Partia 6-7 tur, ok. 22 sposoby ułożenia na turę.
 [CZEKA] The Farmer and the Deal: solo, 54, 2022, 1. miejsce (thread/2840783), 10-30 min.
    Z dwóch kart używasz jednej, a druga przepada, albo obie wracają na spód. Kopiesz (♠), siejesz (♣), pielęgnujesz (♥), sprzedajesz (♦), każda karta nie wyższa od poprzedniej, zanim działka dojdzie na wierzch talii.
    + krótkie decyzje, każda kosztuje; kampania na pięć lat. - z czasem warto pamiętać, co wróciło na spód.
