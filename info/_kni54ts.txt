@@ -138,3 +138,25 @@ PYTANIA DO USERA PO GRANIU
  * Co nudzi, a co wciąga: chodzenie, walka czy budowanie talii?
  * Czy za długo trwa cała partia, czy pojedyncza tura?
  * Czy brakuje różnorodności między partiami, czy wyborów w środku partii?
+
+
+PRZYMIARKA (2026-12-26, sim/kni54ts-szkic.mjs; silnik Stolika nietknięty, łatki idą na kopię)
+Prosty gracz z wagami podstawy, poprawione reguły, 300 partii na wiersz, błąd 3. Kontrola: podstawa na kopii daje to samo co w repo (100 partii: 47,0%).
+
+ Podstawa: 49%, 17,7 tury. Bez awansu 13%.
+
+ KOPALNIE: pasują, polecane jako pierwsza opcja.
+ * Zasady próby: królów nie ma. Damy to kopalnie, wróg ich nie zabiera. Pobita dama wyzwala swój kolor: raz dziennie +5 do karty tego koloru użytej zgodnie z kolorem (♥ ruch i usuwanie, ♦ ruch i zdobycie, ♠ atak i obrona, ♣ atak). Cztery damy: wygrana. Przegrywasz przy siedmiu kartach wroga.
+ * 59%, 14,3 tury. Limit 6 to 26%, limit 8 to 83% (100 partii).
+ * Wszystko żyje: bez premii 46%, bez awansu 33%, bez zdobywania 43%. Premia +10 daje 64%, więc +5 wystarczy.
+ * Inny przebieg: cele padają przez całą partię (średnio dzień 3, 5, 6, 7), a nie na końcu.
+ * Słaby punkt: kolejność kopalń. Premia tylko w jednym kolorze daje 46-51%, czyli różnic między kolorami nie widać. Pomiar nie potwierdza, że kolejność jest ważną decyzją.
+
+ JASKINIE: działają, ale obietnica „walki w ciemno” się nie potwierdziła.
+ * Zasady próby: królów nie ma. Dziesiątki to jaskinie, na każdej leży zakryta karta. Wejście 10, odkrywasz i walczysz. Po czterech wracasz na start.
+ * Losowe karty i darmowy łup (jak w szkicu), limit 5: 41%, 10,9 tury. Awans martwy: bez niego 40%.
+ * Lepiej: w jaskiniach same figury (W, D), a łup idzie do pobitych jak zwykle. Limit 6: 45%, 12,2 tury; bez awansu 27%, bez zdobywania 39%.
+ * Gracz, który zna zakryte karty, wygrywa tak samo (45%). Niewiadoma na razie nic nie zmienia, przynajmniej dla prostego gracza.
+ * Pomysł do sprawdzenia: karty w jaskiniach o różnej sile (na przykład dwie słabe i dwie figury) i możliwość zajrzenia za ruch.
+
+ Niezbadane: wagi gracza strojone pod scenariusz, mocny gracz, Jeńcy, Nocna straż, bohaterowie.
