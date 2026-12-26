@@ -184,10 +184,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Sacrifice: 2 os, 2021. Plik inne-sacrifice. Mocny wygrywa 81% partii; bez kupowania 1%, zawsze jedna ofiara 35%, inne ograniczenia 36-44%. Krótsza o 8 trofeów: 43 decyzje zamiast 74.
 [ZROBIONE] Skyline 54: 2-4 os, 2018. Plik inne-skyline-54. Mocny wygrywa we dwoje 91%; bez dużych stosów 8%, bez wysokich wież 16%, bez premii 22%, ulice i talia bez znaczenia. Krótsza: 36 decyzji zamiast 61.
 [ZROBIONE] Spandauer: 2 os, 2026. Plik wsp-spandauer. Mocny wygrywa 81% rozdań i 95% meczów; tylko pojedyncze karty 12%, bez dokładania 18%, bez przestawiania 41%. Kostka działa: oddane co piąte rozdanie.
-[CZEKA] Across the Night: 2 os, konkurs 2022, 4. wieloosobowa (thread/2940422), 30 min.
-   Zbieg porusza się w ukryciu po mapie z 26 kart i podkłada bomby, detektyw pyta o odległość i przeszukuje. Każda strona gra inaczej.
-   + czegoś takiego nie mamy, a na Stoliku ukrywanie jest proste. - dwie talie; autor uważa, że zbieg ma lżej; Mgła ma u ciebie 1, choć tu jest z czego wnioskować.
-   Zmierzone 2026-12-26 (prototyp sim/across.mjs, własne boty, po 300 partii): detektyw, który dokładnie śledzi możliwe trasy, wygrywa 100%; bez pytań 51%, bez przeskakiwania kartą 72%, szukający na oślep 2%. Partia 10-15 tur. Pytania i wnioskowanie rządzą, ale bot-detektyw musi być osłabiony, a zbieg poprawiony. Zasady: _ref/zasady/nieznane/pdf/across.txt.
+[ZROBIONE] Across the Night: 2 os, 2022. Plik inne-across. W oryginale dobry detektyw wygrywa 100%; z pytaniem za kartę i 5 kartami na start zbieg wygrywa 66%. Ruchy zbiega i bomby ukryte, Stolik zaznacza możliwe miejsca.
 [CZEKA] Sandcastle Solitaire: solo, konkurs 2023, 2. solo (thread/3148542), 5 min.
    Dobierasz od 1 do 7 kart i musisz położyć wszystkie po kolei, kolumna po kolumnie w jedną stronę. Zła karta przewraca kolumnę. Po turze przypływ zabiera karty za każdą stojącą.
    + ryzyko sam wybierasz, prawie bez zasad. - lekkie, sporo zależy od kart.

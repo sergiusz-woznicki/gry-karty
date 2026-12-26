@@ -233,6 +233,7 @@ P. KLIMATYCZNE (klimat jest trzonem gry)
  * 8 Zamków [tt-zamki]: 1-3 os, 52k, długa, S* C*. LEW CEL DZI MOC KAM. Okazje: Ż8S. Miary: 2·3·4 +3. Autor/źródło: pomysł własny.
  * The Emissary [tt-the-emissary]: 1-2 os, 54k, średnia, C* S*. LEW CEL MOC KAM. Okazje: ŻS. Miary: 2·3·4 +3. Autor/źródło: Wil Su.
  * Regicide [tt-regicide]: 1-4 os, 54k, średnia, S C. MOC. Okazje: ŻNS. Miary: 3·2·4 +3. Autor/źródło: Paul Abrahams, Luke Badger, Andy Richdale.
+ * Across the Night [inne-across]: 2 os, 2×52k, średnia, K. MAP CIE MOC. Okazje: ND. Miary: 2·4·4 +2. Autor/źródło: Gus Riva (2022). Zbieg w ukryciu podkłada bomby na mapie z 26 kart, detektyw pyta o odległość i przeszukuje; u mnie pytanie kosztuje kartę, oryginał w opcji.
  * Mgła [inne-mgla]: 2 os, 2×13k, szybka, K. BIT MAP CIE BLF. Okazje: 8ND. Miary: 2·2·3 +2. Autor/źródło: pomysł własny.
  * Rozkaz [inne-rozkaz]: 2, 4 os, 2×13k, średnia, K. BIT MAP MOC. Okazje: ND. Miary: 1·3·5 +6. Autor/źródło: pomysł własny.
  * Duel 52 [inne-duel-52]: 1-4 os, 52k, średnia, K S. BIT MOC BLF. Okazje: ND. Miary: 1·4·3 +1. Autor/źródło: Judd Madden (2019).

@@ -1,0 +1,98 @@
+ACROSS THE NIGHT
+2 os, partia ok. 30 min, dwie z zamianą ról ok. 1 h. Ukryty ruch i dedukcja. Autor: Gus Riva (2022).
+Talia: 2 x 52k, bez jokerów. Najlepiej z różnymi koszulkami. Do tego pionek.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: zbieg krąży w ukryciu po mapie z kart i podkłada bomby. Detektyw pyta, jak blisko coś jest, i przeszukuje pola. Trzy wybuchy: ucieka. Trzy rozbrojone albo zbieg złapany: wygrywa detektyw.
+
+
+Przygotowanie
+
+ * Mapa: 26 czarnych kart pierwszej talii, odkryte, losowo w układzie z końca zasad. Każda karta to pole. Sąsiadują pola obok siebie, nie po skosie.
+ * Czerwone karty pierwszej talii to talia detektywa.
+ * Czarne karty drugiej talii bierze zbieg. Nimi zaznacza swoje ruchy.
+ * Czerwone karty drugiej talii to bomby: 6 zakrytych na zegar, reszta na stos bomb.
+ * Detektyw bierze 5 kart [Z: w oryginale 3], zbieg 6 bomb. Każdy może raz wymienić dowolne swoje karty, odłożone wracają do talii.
+ * Detektyw stawia pionek na dowolnym polu. Potem zbieg wybiera swoje: kładzie przed sobą zakrytą taką samą kartę. Może od razu podłożyć bombę.
+ * Pierwszą turę ma zbieg.
+ * A = 1, W = 11, D = 12, K = 13.
+
+
+Tura zbiega: ruch albo dobranie
+
+RUCH
+ 1. Idziesz na sąsiednie pole albo na drugie pole z tą samą liczbą. Kładziesz jego kartę zakrytą na swój ślad.
+ 2. Ślad ma cztery kolumny, układasz go rzędami od lewej. Leży na nim 8 ostatnich kart: gdy kładziesz kartę w trzecim rzędzie, z tej samej kolumny pierwszego rzędu karta wraca na rękę ruchów.
+ 3. Jeśli nad nową kartą leży bomba, wybucha. Odkryj ją i jej pole.
+ 4. Po ostatniej karcie rzędu weź dwie karty z zegara: jedną zostaw na ręce, drugą połóż z powrotem na wierzch. Została jedna: bierzesz ją. Nie ma żadnej: przegrywasz.
+ 5. Możesz podłożyć na nowym polu bombę z tą samą liczbą. Od poprzedniej bomby musisz zrobić co najmniej trzy ruchy. Bomba leży zakryta na karcie śladu, więc detektyw widzi, kiedy ją podłożyłeś.
+
+ * Nie możesz wejść na pole, którego karta leży na śladzie. Nie masz dokąd pójść: przegrywasz.
+ * Na pole z detektywem wejść możesz. Nic nie mówisz.
+
+DOBRANIE
+ * Zostajesz na miejscu i bierzesz 2 karty ze stosu bomb. Wolno, gdy masz najwyżej 3 karty, a twoje pole nie jest odkryte.
+
+ Przykład: bombę podłożyłeś w drugiej kolumnie. Wybuchnie po czterech ruchach, gdy znowu położysz kartę w drugiej kolumnie.
+
+
+Tura detektywa: każda z trzech rzeczy najwyżej raz, w dowolnej kolejności
+
+RUCH, jedno z trzech:
+ * idziesz o jedno albo dwa pola,
+ * odrzucasz kartę i skaczesz na pole z tą samą liczbą (as: na dowolne), potem dobierasz jedną,
+ * zostajesz i dobierasz jedną.
+
+PYTANIE
+ * Odrzuć jedną kartę [Z: w oryginale za darmo] i zapytaj: "czy jesteś do X pól ode mnie?" albo "czy jest bomba do X pól ode mnie?". X wybierasz. Zbieg odpowiada zgodnie z prawdą: tak albo nie.
+ * Odległość liczy się po sąsiednich polach.
+
+SZUKANIE
+ * Wskaż swoje pole albo sąsiednie. Jeśli leży na śladzie, zbieg odkrywa tę kartę i bombę, jeśli tam jest.
+ * Bomba: rozbrajasz ją kartami, które razem dają co najmniej jej liczbę. Nie możesz albo nie chcesz: koniec twojej tury. Możesz wrócić i szukać tam znowu.
+ * Zbieg: próbujesz go złapać. Zagrywa bombę z ręki, a ty karty o sumie co najmniej takiej samej. Tak do skutku. Nie przebijasz: uciekł i twoja tura się kończy. On nie ma już czym się bronić: złapany.
+ * Zagrane karty są odrzucone.
+
+ * Na koniec tury możesz mieć najwyżej 5 kart.
+ * Gdy skończy się twoja talia, potasuj odrzucone.
+
+
+Koniec
+
+ * Zbieg wygrywa od razu po trzecim wybuchu.
+ * Detektyw wygrywa, gdy rozbroi trzy bomby, złapie zbiega, zbiegowi skończy się zegar albo zbieg nie ma dokąd pójść.
+ * Dwie partie z zamianą ról: wygrywa ten, kto jako zbieg wysadził więcej bomb. [Z]
+
+
+Mapy
+
+ Podstawowa:        Park:            Centrum:
+ . . X X X . . .    . . X X X . .    . X X X X .
+ X X X X X X X .    . . X X X . .    X X X X X X
+ X X . X X . X X    X X X . X X X    X X X X X X
+ . X X X X X X X    X X X . X X X    X X X X X X
+ . . . X X X . .    . X X X X X .    . X X X X .
+                    . . X X X . .
+
+ * Przez puste miejsca się nie chodzi.
+
+
+Podpowiedzi
+
+ * Detektyw: pytaj tak, żeby odpowiedź dzieliła możliwe miejsca mniej więcej na pół.
+ * Detektyw: pytasz tymi samymi kartami, którymi rozbrajasz. Zostaw sobie coś na bombę.
+ * Detektyw: gdy nie musisz iść, zostań i dobierz.
+ * Zbieg: przeskok na drugie pole z tą samą liczbą najbardziej myli.
+ * Zbieg: wysoką bombę trudniej rozbroić.
+ * Zbieg: nie zostawaj bez kart, bo pierwsze trafienie cię złapie.
+
+
+Skąd te liczby (sim/across.mjs, boty Stolika)
+
+ * Według oryginału (pytania za darmo, 3 karty na start) dobry zbieg z dobrym detektywem nie wygrał ani razu na 60 partii. Jedno pytanie na turę dzieli możliwości na pół, a bomba tyka cztery tury, więc detektyw ją po prostu wylicza. Stąd moja zmiana.
+ * Z pytaniem za kartę i 5 kartami na start: zbieg wygrywa 66% na podstawowej mapie (200 partii, błąd ok. 3 punktów proc.), 60% w parku i 80% w centrum (po 60, błąd ok. 6).
+ * Sprawdzone i gorsze: pytanie zamiast szukania i pytanie zamiast ruchu (zbieg wygrywa 87-100%), pytanie za kartę przy 3 kartach na start (63-90%).
+ * Detektyw, który nie skacze kartami: zbieg wygrywa 85% zamiast 66%.
+ * Pytania: słabszy zbieg wygrywa 21% z detektywem, który pyta, i 41% z takim, który nie pyta (po 600 partii). Z mocnym zbiegiem różnicy nie widać (66 i 50%, ale mocny bot spodziewa się pytań i bez nich gra gorzej).
+ * Mocny detektyw wygrywa z losowym zbiegiem 92%, mocny zbieg z losowym detektywem 100% (po 40 partii).
+ * Partia: 18 tur, zbieg podkłada 4-5 bomb, detektyw zadaje 7 pytań i trafia w ślad 4-5 razy.

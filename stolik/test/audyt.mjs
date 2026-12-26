@@ -7,7 +7,7 @@ const WOLNO = {
   dwoje: [ZAKRYTE], slim: [ZAKRYTE], ninety: [ZAKRYTE], trzy58: [ZAKRYTE], skat: [ZAKRYTE], piecset: [ZAKRYTE], zamki: [ZAKRYTE], hex: [ZAKRYTE], // hex: czar wiedźmy leży zakryty
   openwhist: [STAN], cross: [STAN], crew: [STAN], himilo: [/^bez wpisu podaj/], poker: [STAN], tichu: [STAN], crisps: [STAN], dibble: [STAN], less3: [STAN], concerto: [STAN], kanasta: [STAN, /^bez wpisu wyklad/], gin: [STAN], melodia: [STAN], maszyna: [STAN], sen: [STAN], wyrocznia: [STAN], przepowiednie: [STAN],
   emissary: [STAN], zielnik: [STAN], buka: [STAN], perly: [STAN], // wynik poprzedniej lewy stoi tylko w środku, dziennik go nie powtarza
-  duel52: [/^bez wpisu/], deprived: [/^bez wpisu dama/], machiavelli: [/^bez wpisu/], machlewy: [/^bez wpisu/], mahjongk: [/^bez wpisu porwanie/], // himilo: dwa pierwsze zakryte wybory, trzeci daje wpis „podaje 3 karty”; „koniec” po opisanych ruchach; bot nie zdradza, że mógł porwać (tak samo dama w Deprived)
+  duel52: [/^bez wpisu/], deprived: [/^bez wpisu dama/], machiavelli: [/^bez wpisu/], machlewy: [/^bez wpisu/], mahjongk: [/^bez wpisu porwanie/], across: [/^bez wpisu bomba/], // himilo: dwa pierwsze zakryte wybory, trzeci daje wpis „podaje 3 karty”; „koniec” po opisanych ruchach; bot nie zdradza, że mógł porwać (tak samo dama w Deprived i niepodłożona bomba w Across)
 };
 let zle = 0; const tylko = process.argv.slice(2), N = +process.env.N || 2, t = h => String(h).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const warianty = G => { const W = (G.opcje || []).reduce((a, o) => a.flatMap(x => (o.dom !== undefined ? [[o.dom]] : o.lista).map(([v]) => ({ ...x, [o.id]: v }))), [{}]); return W.length > 12 ? W.filter((_, i) => i % Math.ceil(W.length / 12) === 0) : W; };
