@@ -192,3 +192,13 @@ Prosty gracz z wagami podstawy, 200-300 partii na wiersz, błąd 3-3,5. Reguły 
 
  Kopalnie: przeniesione do silnika jako opcja „Cel”, z testami i ekranem, z zasadami w pliku gry. Limity 8/7/7/6, zaawansowany bez premii: 81, 62, 47, 29% (300 partii). Wejście 20, reszta ruchu zostaje. Trzon domyślny się nie zmienił, więc pomiary są ważne.
  sim/kni54ts-szkic.mjs nie pasuje do silnika z Kopalniami (łatki kop są już w środku); do Jaskiń trzeba go dostosować.
+
+JASKINIE PRZEROBIONE (2026-12-26, sim/kni54ts-trzon.mjs; opcja „Cel” na Stoliku)
+ * Dlaczego niewiadoma była martwa: trzeba było zaliczyć wszystkie jaskinie, więc wiedza nie zmieniała planu. Teraz wystarczą trzy z czterech.
+ * Zasady: strażnicy to walet, dama i dwóch króli, wejście 10, powrót na start. Limity jak w podstawie.
+ * 49% i 11,7 tury (280 partii). Bez awansu 29%, bez zdobywania 24%. Z pełną wiedzą 59%.
+ * Próby słabsze: strażnicy 8 W D K bez powrotu 89% (z wiedzą 95%, bez awansu 81%), wszystkie cztery 56% (z wiedzą 60%), limit 5 bez powrotu 67%.
+ * Odpadły: zaglądanie (600 partii: 48 i 46%), utrata ruchu przy wejściu.
+ * Gracz przy nieznanej jaskini układa plany na czterech losowaniach i każdy sprawdza na wszystkich.
+ * Zaawansowany (wszystkie cztery) to 16%, trudniej niż w miastach (27%).
+ Następne: Jeńcy, Nocna straż, potem przymiarka bohaterów.

@@ -1,3 +1,4 @@
+// NIEAKTUALNE od 2026-12-26: Kopalnie i Jaskinie są w silniku, łatki do niego nie pasują; mierzy je sim/kni54ts-trzon.mjs.
 // Kni54ts, przymiarka scenariuszy z info/_kni54ts.txt. Silnik Stolika zostaje nietknięty: łatki idą na kopię w katalogu tymczasowym.
 // node sim/kni54ts-szkic.mjs partii 'JSON: [{"n":"nazwa","o":{"sc":"kop|jas","lim":8,"prem":5},"w":{wagi},"z":{zakazy}}]' [od ziarna]
 // kop: cztery damy to kopalnie, wróg ich nie zabiera; pobita dama raz dziennie dodaje prem do karty jej koloru użytej zgodnie z kolorem.

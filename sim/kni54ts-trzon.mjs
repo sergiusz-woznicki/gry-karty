@@ -1,8 +1,10 @@
 // Kni54ts, trzon: jak często gracz robi co i czy reguła jest potrzebna. Dodatki (pomoc, lup, mana, pora, dlugosc) są w silniku; odrzucone pomysły i zakazy to łatki na kopii.
 // node sim/kni54ts-trzon.mjs partii 'JSON: [{"n":"nazwa","o":{opcje},"w":{wagi},"z":{zakazy}}]' [od ziarna]
-// łatki: droga (reka|wzm: własna tabela awansu), sen (noc zabiera ranę), pusta (koszt pustego pola), hurt (usuwanie sumuje się), lim (limit kart wroga). Zakazy: aw awans, u zdobywanie, zbroja wymiana, z uderzenie, o obrona, h usuwanie, hk usuwanie kart innych niż rany, pomoc
+// łatki: droga (reka|wzm: własna tabela awansu), sen (noc zabiera ranę), pusta (koszt pustego pola), hurt (usuwanie sumuje się), lim (limit kart wroga), jawne (jaskinie: gracz zna strażników). Zakazy: aw awans, u zdobywanie, zbroja wymiana, z uderzenie, o obrona, h usuwanie, hk usuwanie kart innych niż rany, pomoc
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import os from 'node:os'; import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 const LATKI = [
+  ["tasuj(war, l); war.forEach", "if (!s.o.jawne) tasuj(war, l); if (!s.o.jawne) war.forEach"],
+  ["got = ciemna(s, p) ? sr :", "got = ciemna(s, p) ? (s.o.jawne ? g(wart(s.J[S(c.k[0])])) : sr) :"],
   ["const REKA = [0, 4, 4, 5, 5], WZM = [0, 1, 2, 2, 3], AWANS", "let REKA = [0, 4, 4, 5, 5], WZM = [0, 1, 2, 2, 3]; const AWANS"],
   ["s.T = tasuj([...s.T, ...s.D, ...s.reka].sort((a, b) => a - b), rnd(s));", "{ const T = [...s.T, ...s.D, ...s.reka].sort((a, b) => a - b); for (let i = 0; i < (s.o.sen || 0); i++) { const x = T.filter(rana).sort((a, b) => wart(a) - wart(b))[0]; if (x !== undefined) s.wo.push(usun(T, x)); } s.T = tasuj(T, rnd(s)); }"],
   ["return !c.k.length ? 1 :", "return !c.k.length ? s.o.pusta ?? 1 :"],

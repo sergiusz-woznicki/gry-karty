@@ -257,7 +257,7 @@ P. BUDOWANIE TALII (zaczynasz ze słabą, zdobyte karty wchodzą do gry)
  * Alice's Nightmares [solo-alice]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Ighalen, Musella (2024). Czerwoni strażnicy kupują mocniejszych albo zabijają czarne koszmary, niezabite zabierają życie.
  * The Sixth Crypt [solo-sixth-crypt]: 1 os, 54k, szybka, S. TAL MOC. Okazje: NS. Miary: 3·3·4 +2. Klimat: mocny. Autor/źródło: autor nieznany (BGG, 2025). Dawniej Ranicide. Karta walczy wartością albo działa kolorem, wróg trafiony w punkt przechodzi do ciebie.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0. Klimat: mocny. Autor/źródło: autor nieznany (BGG, 2020).
- * Kni54ts [solo-kni54ts]: 1 os, 54k, długa, S. TAL MAP SIL MOC. Okazje: S. Miary: 3·4·4 +1. Klimat: mocny. Autor/źródło: Aaron Zvonek (2022). Mały Mage Knight: świat z kart, pobici wrogowie do talii, dwa miasta na końcu albo cztery kopalnie.
+ * Kni54ts [solo-kni54ts]: 1 os, 54k, długa, S. TAL MAP SIL MOC. Okazje: S. Miary: 3·4·4 +1. Klimat: mocny. Autor/źródło: Aaron Zvonek (2022). Mały Mage Knight: świat z kart, pobici wrogowie do talii, dwa miasta na końcu, cztery kopalnie albo jaskinie.
 
 
 ==============================================
