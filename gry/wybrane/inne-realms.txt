@@ -1,0 +1,81 @@
+REALMS & ROYALS
+2-4 os, ok. 25 min. Płacisz kartami z ręki za mocniejsze karty i za figury. Autor: Marek J. Kolcun (2021).
+Talia: 54k: 52 karty i 2 jokery.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: karty, którymi zapłaciłeś, leżą przed tobą i wracają na rękę dopiero, gdy poświęcisz na to całą turę. Punkty dają figury i przewaga w kolorach.
+
+
+Przygotowanie
+
+ * Figury ułóż w trzy odkryte stosy: walety, damy, króle. Każdy potasuj, widać tylko wierzch. [P]
+ * Z liczb (as to 1) każdy dostaje 2 odkryte karty. Kto ma w sumie mniej niż 15, dobiera po jednej, aż będzie miał 15 albo więcej.
+ * Trzy odkryte karty obok to rynek. Do reszty wtasuj jokery: to talia.
+ * Zaczyna najniższa suma na ręce. Remis: kto ma najtańszą kartę, a przy równych słabszy kolor (♠, ♣, ♦, ♥).
+ * We dwoje: zaczynający bierze od razu na rękę najtańszą kartę z rynku, a w jej miejsce odkrywa nową. [Z] Bez tego słabsza ręka przegrywała 62% partii. Jokery wtasujcie dopiero potem.
+
+
+Tura: jedno z czterech
+
+ * Karta z rynku: zapłać co najmniej tyle, ile jest warta, i weź ją na rękę. Rynek uzupełnij z talii.
+ * Karta z talii: zapłać co najmniej 5 dowolnymi kartami i weź wierzchnią na rękę. Rywale jej nie widzą, póki nią nie zapłacisz. [P]
+ * Figura: zapłać kartami jej koloru. Walet kosztuje 10, dama 15, król 20. Połóż ją przed sobą.
+ * Zbierz wydane: wszystkie karty, którymi zapłaciłeś, wracają na rękę.
+
+ Reszty się nie wydaje. Zapłacone karty leżą przed tobą, odkryte.
+
+
+Czym płacisz na rynku
+
+ * za ♥: tylko ♠
+ * za ♦: ♥ i ♣
+ * za ♣: ♦ i ♠
+ * za ♠: ♥ i ♦, do tego możesz dołożyć ♣. Same ♣ nie wystarczą.
+ * za jokera: 5 w jednym kolorze
+
+ Gdzie są dwa kolory, wolno je mieszać. [P] Joker na ręce to as dowolnego koloru.
+
+ Przykład: za 9♠ płacisz 6♦ i 3♣. Za 9♥ możesz dać 10♠ albo 7♠ i 2♠.
+
+
+Co daje figura
+
+ * Następne figury tej samej rangi kosztują cię o 1 mniej za każdą, którą już masz.
+ * Płacisz choć jedną kartą w kolorze swojej figury? Zapłata jest warta o 1 więcej, za każdą taką figurę. Działa przy każdej zapłacie. [P]
+
+ Przykład: masz K♦ i J♥. Król ♥ kosztuje cię 19, a płacąc kierami, masz 1 gratis: wystarczy 10♥ i 8♥.
+
+
+Koniec
+
+ * Ktoś ma 40 punktów za figury: dokończcie kolejkę, tak żeby każdy miał tyle samo tur.
+ * Skończyła się talia: koniec od razu.
+
+
+Punkty
+
+ * Figury: walet 10, dama 15, król 20.
+ * Przewagi: w każdym kolorze zsumuj swoje liczby, z ręki i wydane razem. Punkty dostaje tylko najwyższa suma: ♥ 25, ♦ 20, ♣ 15, ♠ 10. Równe sumy: kto ma w tym kolorze najniższą kartę.
+ * Joker dodaje 5 do wybranego koloru. Wybieracie po kolei, zaczynający ostatni. [P]
+ * Remis: kto ma więcej kart ♥, potem ♦, ♣, ♠, na końcu jokerów.
+
+ Przykład: Adam ma 3♥ 4♥ 7♥, razem 14. Beata ma A♥ 5♥ 9♥, razem 15, i dostaje 25 punktów.
+
+
+Podpowiedzi
+
+ * Zbieranie kosztuje turę. Zbieraj, gdy wydałeś prawie wszystko, a nie po każdym zakupie.
+ * Karta z talii za 5 to najtańszy sposób na większą rękę. Płać asami, dwójkami i trójkami.
+ * Figury są naraz punktami, zniżką i zegarem. We dwoje partię prawie zawsze kończy 40 punktów, na 4 osoby częściej pusta talia, więc tam więcej ważą przewagi.
+ * ♥ dają najwięcej punktów, a kupisz je tylko pikami. Trzymaj choć jednego wysokiego ♠.
+ * Przed ostatnią figurą sprawdź przewagi: dwa kolory są warte więcej niż król.
+
+
+Skąd te liczby (sim/realms.mjs, bot Stolika)
+
+ * Te same karty na każdym miejscu. Mocny (400 prób na ruch) przeciw prostemu, we dwoje: wygrywa 86% (120 partii, błąd 3). Pięć razy dłuższy namysł: 70% (błąd 4). Na 3 os 76% zamiast 33%, na 4 os 57% zamiast 25% (120 i 100 partii, błąd 4-5, 200 prób).
+ * Kto nie zdobywa figur, póki może inaczej: 19%. Kto nie dobiera z talii: 31%. Kto nie kupuje z rynku: 41% (po 140 partii, błąd 3-4). Przypadkowy: 3%.
+ * Partia: ok. 30 tur razem we dwoje, 37 na 3 os, 34 na 4 os. Każdy zbiera wydane co 6-7 tur.
+ * Koniec przez 40 punktów figur: we dwoje 97%, na 3 os 53%, na 4 os 11%.
+ * Zwycięzca ma we dwoje ok. 83 punkty, z tego połowę z figur, drugi ok. 56.
+ * Zaczynający we dwoje bez karty z rynku: 38% (500 partii, błąd 2). Gdy zaczyna losowa osoba: 48%, więc traci słabsza ręka, a nie samo zaczynanie. Z kartą z rynku: 55% i 48% w dwóch próbach (400 i 300 partii, błąd 3). Na 3 os 30%, na 4 os 24% bez poprawki (po 300 partii, błąd 3).

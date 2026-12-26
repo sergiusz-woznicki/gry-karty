@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 51, czeka 2, może 4, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
+ Dziś: zrobione 52, czeka 1, może 4, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -192,11 +192,8 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Chapel: solo, 2024. Plik solo-chapel. Do wygranej 20 punktów (oryginalne „więcej niż 0” mocny osiąga w 99%): mocny 81%, bez namysłu 1%; z oboma trudniejszymi wariantami próg 15 i 66%.
 
 [ZROBIONE] Teutons: 2-4 os, 2023. Plik inne-teutons. Mocny wygrywa z prostym 65% rozdań, bez brania z puli 34%, bez oddawania figur 22%. W oryginale rozdanie może się nie skończyć, stąd karta z talii do puli po okrążeniu bez dobierania.
-[CZEKA] Realms & Royals: 2-4 os, 54, 2021, 3. miejsce (thread/2574867), 25 min.
-   Płacisz kartami z ręki za nowe karty (każdy kolor kupuje się innymi) i za figury; wydane wracają dopiero, gdy poświęcisz na to turę. Na końcu punkty za figury i za przewagę w kolorach.
-   + zakup boli, dwie drogi do punktów. - sumy, może wyjść wyścig obok siebie, jak w Zaciągu.
-   Zmierzone 2026-12-26 (prototyp sim/realms.mjs, te same karty z każdego miejsca, 40-80 partii, błąd 3-6): mocny (400 prób) z prostym 88%, z pięć razy krótszym namysłem 64%; na 3 os 74% zamiast 33%, na 4 os 57% zamiast 25%.
-   Kto nie kupuje figur: 19%, nie kupuje z rynku: 38%, nie dobiera z talii: 16%, przypadkowy: 6%. Partia we dwoje ok. 25-30 tur razem, 7 ruchów do wyboru, koniec prawie zawsze przez 40 punktów figur. Zaczynający 31-53%: sprawdzić na większej próbie.
+[ZROBIONE] Realms & Royals: 2-4 os, 2021. Plik inne-realms. Mocny wygrywa z prostym 86%, bez figur 19%, bez talii 31%. We dwoje słabsza ręka, która zaczyna, wygrywała 38%, stąd karta z rynku na start.
+
 [CZEKA] Clearing: solo, 54, 2021, 1. miejsce (thread/2577984), 5-15 min.
    Figury to twoja grupa na stole, a wrogie karty ją otaczają. Zbijasz je kartami tak, żeby zawsze zostało wolne miejsce.
    + trochę jak Go na lekko. - wrogowie wchodzą z góry talii, mała ręka; przewiduję sporo losu.

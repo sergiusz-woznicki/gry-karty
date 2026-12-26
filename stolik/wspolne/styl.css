@@ -230,6 +230,8 @@ header button[data-a=wyjasnij] { padding: 0 calc(10px * var(--u)); font-weight: 
 .plaza .wieza b { font-weight: 700; } .plaza .wieza i { font-style: normal; font-size: calc(13px * var(--u)); color: var(--tusz); white-space: nowrap; } .plaza .ruina { border-style: dashed; } .plaza .gotowa { border: 3px double var(--tusz); } .plaza .tu { border: 2px solid var(--tusz); } .plaza.gesto { gap: 1px; } .plaza.gesto .wieza { font-size: calc(15px * var(--u)); } .plaza.gesto .wieza i { font-size: calc(11px * var(--u)); }
 /* Teutons: pula stosami, zakryte karty pod wierzchnią */
 .pula-t { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: calc(8px * var(--u)); } .pula-t .stosik { display: flex; flex-direction: column; align-items: center; } .pula-t small { font-size: calc(14px * var(--u)); }
+/* Realms & Royals: figury i rynek obok siebie, pod nimi tabela przewag */
+.krolestwo { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(2px * var(--u)) calc(18px * var(--u)); text-align: center; }
 /* Android Whist: polecenia w czterech równych kolumnach także obok stołu */
 .gra-android .odzywki { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } .gra-android .odzywki button { min-width: 0; padding: calc(4px * var(--u)) 0; font-size: calc(15px * var(--u)); line-height: 1.15; }
 /* Chapel: kaplica 3 rzędy po 7 pól i przód; przejścia grubszą ramką, gotowa para ławek podwójną */
