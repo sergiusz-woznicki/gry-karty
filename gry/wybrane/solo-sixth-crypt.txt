@@ -1,0 +1,94 @@
+THE SIXTH CRYPT (dawniej RANICIDE)
+Solo, ok. 20 min. Budowa talii, walka. Autor nieznany (BGG, 2025).
+Talia: 52k + 2 jokery (jokery leżą obok).
+[P] = dopowiedziane albo zmienione przeze mnie.
+
+W skrócie: schodzisz przez sześć krypt. Każda twoja karta albo walczy wartością, albo działa kolorem. Wroga pokonanego dokładnie w punkt bierzesz do swojej talii.
+
+
+Przygotowanie
+
+ * Twoja talia: A, 2 i 3 wszystkich kolorów, 12 kart. Potasuj i weź 5 na rękę.
+ * Najemnicy: 4-10. Potasuj, 6 kart odłóż zakryte jako nagrody.
+ * Władcy: W, D, K. Potasuj i jedną kartę usuń z gry.
+ * Życie: 8, nigdy więcej. [P]
+
+Wartości: A 1, W 11, D 12, K 13.
+
+
+Krypta
+
+Wyłóż odkryte trzy grupy, od lewej: dwie grupy najemników i jedną władców. Pierwsza karta władców to PRZYWÓDCA.
+
+ Krypta       1      2      3      4      5      6
+ najemnicy    1+1    1+2    1+2    2+2    2+3    2+3
+ władcy       1      1      2      2      2      3
+
+Grupy pokonujesz po kolei od lewej, każdą w całości.
+
+
+Runda
+
+1. GRASZ karty z ręki, w dowolnej kolejności:
+
+ * WALKA, jedna karta na rundę: połóż ją pod pierwszą niepokonaną grupą. Liczy się jej wartość. Wojownicy leżą tam między rundami, aż ich suma dorówna sile całej grupy.
+ * MOC, do trzech kart na rundę: liczy się tylko kolor.
+   ♣ podwaja jednego wojownika zagranego w tej rundzie po niej. Jednego wojownika tylko raz. [P]
+   ♦ dobierz kartę i masz jeszcze jedną walkę.
+   ♥ leczy. Pierwsze w rundzie 1, drugie 2, trzecie 3.
+   ♠ blok. Pierwszy w rundzie 1, drugi 2, trzeci 3.
+   Moc w kolorze przywódcy nie działa, póki on żyje.
+ * JOKER, dwa razy w grze: odrzuć dowolnie wiele kart z ręki i dobierz tyle samo.
+
+2. WROGOWIE BIJĄ: tracisz 1 życie za każdą żywą kartę wroga, minus blok. Blok przepada.
+
+3. PORZĄDKI:
+ * Karty zagrane na moc idą na odrzucone. Wojownicy zostają.
+ * Dobierz do 5 kart, licząc zakryte. Gdy talia się skończy, potasuj odrzucone.
+ * W tej rundzie nie pokonałeś żadnej grupy? Zakryj jedną kartę z ręki: nie zagrasz jej do końca krypty. Ostatniej odkrytej nie zakrywasz. [P: w oryginale zakrywasz po każdej rundzie]
+
+
+Pokonana grupa
+
+ * Suma DOKŁADNIE równa: wrogowie idą na twoje odrzucone i grają odtąd dla ciebie.
+ * Suma większa: wrogowie znikają z gry.
+ * Wojownicy idą na odrzucone, ale twoja figura znika z gry: walczy tylko raz.
+ * Za grupę najemników dobierasz kartę i masz jeszcze jedną walkę. Za władców nie.
+
+ Przykład: grupa to 5♠ i 4♦, siła 9. Leży pod nią 3♣. Zagrywasz ♣ na moc i 3♥ do walki podwójnie: 3 + 6 = 9, dokładnie. Obie karty są twoje.
+
+
+Po krypcie
+
+Gdy na koniec rundy wszyscy wrogowie są pokonani:
+ * Odkryj wierzchnią nagrodę: weź ją na odrzucone albo usuń z gry.
+ * Odzyskaj 2 życia. [P: w oryginale nic]
+ * Odkryj zakryte karty na ręce i wyłóż następną kryptę.
+
+
+Koniec
+
+ * WYGRYWASZ, gdy pokonasz wszystkich w szóstej krypcie.
+ * PRZEGRYWASZ, gdy życie spadnie do 0.
+
+
+Wariant
+
+ * Oryginał, bardzo trudny: zakrywasz kartę po każdej rundzie, w której zostali wrogowie, i nie odzyskujesz życia po krypcie.
+
+
+Podpowiedzi
+
+ * Celuj w punkt, zwłaszcza na początku: talia z samych trójek nie pokona władców.
+ * ♦ graj na początku rundy, zanim zdecydujesz o reszcie.
+ * Trzy ♥ albo trzy ♠ naraz dają 6, po jednym w trzech rundach tylko 3.
+ * Zabij przywódcę, a potem jeszcze użyj mocy, którą wyciszał.
+ * Nie trzymaj kart: i tak dobierasz do pięciu. Nawet moc, która nie działa, robi miejsce na nową kartę.
+
+
+Skąd te liczby (sim/crypt.mjs, bot Stolika)
+
+ * Mocny (1000 prób na ruch, 60 partii, błąd 6) wygrywa 52%, z 200 próbami 31% (48 partii, błąd 7). Prosty gracz 26%, przypadkowy 0% (po 2000 partii).
+ * Oryginał: mocny z 200 próbami 0 z 24, prosty 0%. Najbardziej szkodzi zakrywanie karty co rundę, samo dodatkowe życie pomaga mało.
+ * Bez jednej z decyzji (200 prób, po 24 partie, błąd do 10, do porównania z 31%): bez trafiania w punkt 0%, bez ♣ 0%, bez ♦ 8%, bez ♥ 8%, bez ♠ 17%. Bez jokera 42%: różnica w granicach błędu, bot nie umie z niego skorzystać.
+ * Partia: ok. 24 rundy, połowa grup pokonana dokładnie w punkt, 9 zakrytych kart. Po wygranej zostają 2 życia.
