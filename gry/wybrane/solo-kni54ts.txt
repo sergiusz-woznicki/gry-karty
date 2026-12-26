@@ -145,10 +145,23 @@ Jaskinie zamiast miast [Z]
  * Wiesz, kto siedzi w jaskiniach, ale nie wiesz gdzie. Jedną możesz odpuścić, najlepiej króla. Zostaw siły na powrót: puste pola kosztują rany.
 
 
+Jeńcy zamiast miast [Z]
+
+ Inny cel, reszta zasad ta sama. Reguł miast nie ma.
+ * Przygotowanie: odłóż na bok cztery damy. Połóż trzy pierwsze karty świata, a potem wtasuj do reszty wszystkich czterech królów. To zwykli wrogowie: wejście 25, wartość 25.
+ * Walety to jeńcy. Gdy odkryjesz waleta, połóż na nim damę jego koloru. Ona go pilnuje.
+ * Bijesz damę jak zwykłego wroga (wejście 20, wartość 20) i idzie do pobitych. Walet rusza z tobą: połóż go przed sobą.
+ * Raz dziennie jeden z jeńców, którzy z tobą idą, działa jak karta z ręki, do czego chcesz. Zostaje przy tobie. „Jeszcze raz” go nie dotyczy.
+ * W nocy wróg jak zwykle zabiera najwyższą odkrytą kartę, także damę. Jej jeniec wtedy przepada i wypada z gry. Dopóki leży odkryty król, wróg bierze jego, więc nie zawsze warto króla bić.
+ * Nic nie leży odkryte: wróg bierze pierwszą kartę talii świata, która nie jest waletem.
+ * Wróć na pole startu z trzema jeńcami: wygrywasz. Przepadło dwóch: przegrywasz.
+ * Przegrywasz też jak w podstawie, przy sześciu kartach wroga (łatwy siedmiu, szybki pięciu). Zaawansowany: sześciu, a jeńcy nie pomagają.
+
+
 Dodatki [Z]
 
- Każdy osobno, można je łączyć dowolnie, także z kopalniami i jaskiniami. Każdy oprócz krótszej partii ułatwia grę.
- * KRÓTSZA PARTIA: przy przygotowaniu odłóż bez patrzenia osiem kart świata (nie z siedmiu spodnich, a przy kopalniach i jaskiniach odłóż je, zanim wtasujesz damy albo dziesiątki). Wróg potrzebuje o jedną kartę mniej.
+ Każdy osobno, można je łączyć dowolnie, także z każdym celem. Każdy oprócz krótszej partii ułatwia grę.
+ * KRÓTSZA PARTIA: przy przygotowaniu odłóż bez patrzenia osiem kart świata (nie z siedmiu spodnich, a przy innych celach odłóż je, zanim wtasujesz damy, dziesiątki albo walety). Wróg potrzebuje o jedną kartę mniej.
  * POMOCNIK: przy zdobyciu pobity w dowolnym kolorze może zamiast do talii pójść na pomocnika. Wystarczy połowa jego wartości, w górę. Raz dziennie użyj go jak karty z ręki, do czego chcesz, i obróć. Zostaje przy tobie, ale „jeszcze raz” go nie dotyczy. Możesz mieć jednego: nowy od razu jest gotowy, a stary wypada z gry.
  * AWANS Z ŁUPEM: przy awansie jeden z oddanych idzie na wierzch twojej talii, reszta wypada z gry.
  * MANA: spójrz na kolory kart, które zegar zrzucił na początku tury. Raz na turę dodaj 3 do karty w jednym z tych kolorów, użytej zgodnie z kolorem (jak w kopalniach). Do jednej karty najwyżej jedna premia: z many albo z kopalni.
@@ -181,7 +194,9 @@ Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układ
  * Jaskinie: łatwy 72%, zwykły 49%, szybki 25%, zaawansowany 16% (280 partii, błąd 3), około 12 tur. Bez zdobywania 24%, bez awansu 29% (300 partii).
  * Niewiadoma w jaskiniach się liczy: gracz, który zna strażników, wygrywa 59% zamiast 49%. Gdy trzeba było zbadać wszystkie cztery, a strażnicy byli słabsi, wiedza dawała mało.
  * W jaskiniach odpadły: zaglądanie z sąsiedniego pola za 3 ruchu (48% wobec 46% bez niego, 600 partii, błąd 2) i utrata reszty ruchu przy wejściu (bez zmian).
+ * Jeńcy: łatwy 68%, zwykły 55%, szybki 28%, zaawansowany 22% (280 partii, błąd 3), około 12 tur. Bez zdobywania 42%, bez awansu 32%. Przepada średnio jeden jeniec na partię.
+ * Jeńcy bez dam i królów to 92% i gra bez budowania talii. Damy bez królów: 2%, bo wróg co noc brał jeńca. Gdy pomagał każdy jeniec, a nie jeden dziennie, zdobywanie było niepotrzebne (55% bez niego, 52% z nim).
  * Dodatki w pełnej partii (200 partii, błąd 3,5; bez nich 51%): mana 74%, pomocnik 69%, awans z łupem 64%, jasne i ciemne dni 63%.
  * Krótsza partia to 85 zagrań zamiast 100 i 15 tur zamiast 18. Sama 27%, z pomocnikiem 42%, z łupem 47%, z maną 50%, z jasnymi i ciemnymi dniami 42%, z pomocnikiem i łupem 61%, z pomocnikiem i maną 69%, ze wszystkim 78% (300 partii, błąd 3). Ze wszystkim na szybkim: 54%.
- * Krótsza partia w kopalniach: 32%, z pomocnikiem 58%. W jaskiniach: 24%, z pomocnikiem 49%. Pełne jaskinie z pomocnikiem: 71%.
+ * Krótsza partia w kopalniach: 32%, z pomocnikiem 58%. W jaskiniach: 24%, z pomocnikiem 49%. Pełne jaskinie z pomocnikiem: 71%. Jeńcy: krótsza partia 27%, z pomocnikiem 39%, pełna z pomocnikiem 66%.
  * Odpadły: usuwanie kilku kart naraz i darmowe puste pola (gra nie jest przez to krótsza), stała droga awansu (sama ręka 28%, samo „jeszcze raz” 52%, więc nie ma wyboru).

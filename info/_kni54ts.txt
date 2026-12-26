@@ -201,4 +201,12 @@ JASKINIE PRZEROBIONE (2026-12-26, sim/kni54ts-trzon.mjs; opcja „Cel” na Stol
  * Odpadły: zaglądanie (600 partii: 48 i 46%), utrata ruchu przy wejściu.
  * Gracz przy nieznanej jaskini układa plany na czterech losowaniach i każdy sprawdza na wszystkich.
  * Zaawansowany (wszystkie cztery) to 16%, trudniej niż w miastach (27%).
- Następne: Jeńcy, Nocna straż, potem przymiarka bohaterów.
+
+JEŃCY (2026-12-26, sim/kni54ts-trzon.mjs; opcja „Cel” na Stoliku)
+ * Zasady: walet to jeniec, pilnuje go dama jego koloru, królowie są zwykłymi wrogami i przynętą. Trzech z czterech na start, dwóch straconych to przegrana. Raz dziennie jeden jeniec działa jak karta.
+ * 55% i 11,8 tury (280 partii, błąd 3). Bez awansu 32%, bez zdobywania 42%.
+ * Własna decyzja tego celu: czy bić króla (awans, mocna karta), czy zostawić go wrogowi zamiast damy z jeńcem. Pomiar pośredni: gracz, który nie widzi groźby utraty jeńca, 49% wobec 62% (inny wariant pomocy, te same ziarna); w wariancie bez zasłaniania na innych ziarnach różnicy nie było (54 i 52%).
+ * Odpadły: sam walet bez damy 92%, damy bez królów 2%, wróg nie zabiera jeńców 89%, pomoc wszystkich jeńców naraz (zdobywanie martwe), pomoc za połowę 46%.
+ * Zasłanianie (jeniec przyjmuje ciosy i przepada): prosty gracz nie użył ani razu. Odpadło.
+ * Zaawansowany z całą czwórką to 8%, dlatego zamiast tego jeńcy nie pomagają (22%).
+ Następne: Nocna straż, potem przymiarka bohaterów.
