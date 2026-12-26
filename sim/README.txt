@@ -148,7 +148,7 @@ node gin-stolik.mjs 1200 bez rada prosty       Gin: bot Stolika z prostym gracze
  node deprived.mjs 250 60,60 miecze 2 33            Deprived! na bocie Stolika: partii, próby A,B, czego A nie robi (- = nic), osoby (2-4), ziarno; MIECZE=jeden: oryginał na 3-4 os; ZEGAR=0, ZYCIE=-5, DAMA=1, PROG=1: warianty
  node finesse.mjs 400 100,100 - 1                   Finesse: rozdań, próby pary A,B, czego A nie robi (stol|ba|-), ziarno, wątków; „mecz 40 50 42 1”: długość meczu
  node sacrifice.mjs 160 60,60 wiele 14 5 6            Sacrifice: partii, próby A,B, czego A nie robi (kup|asy|wiele|trofea|male|-), długość 14|8, ziarno, wątków (160 partii na 6 wątkach ok. pół minuty)
- node skyline54.mjs 60 60,60 - 2 1 6                   Skyline 54, prototyp: partii, próby A,B, czego A nie robi (ulica|joker|talia|odklada|-), graczy 2-4, ziarno, wątków; H=horyzont
+ node skyline54.mjs 200 60,60 joker 2 pelna 1 6        Skyline 54: partii, próby A,B, czego A nie robi (ulica|joker|talia|duzo|odklada|wysoko|-), graczy 2-4, pelna|krotka, ziarno, wątków
  node equi.mjs 1200 100 4 1                       Equilibriscola: rozdań, prób, osoby (4|2), ziarno: co wygrywa licytację, ile wykonanych (LIC=oryg: oryginalna); „wagi 1500”: wycena ręki
  node himilo-stolik.mjs gra 5 400 200 1 mysli mysli n   Hi MiLo! na bocie Stolika: osoby (5|4|3|s6|s4), rozdań, prób, ziarno, gracze, role, trudność; „wagi 5 6000”: wycena ręki
  node himilo.mjs 5 400 25 1                       Hi MiLo!, pierwsza wersja, zastąpiona (zapowiedzi były w niej prawie losowe): tryb (solo|solo4|3|4|5), partii, prób, ziarno, [podaj] = bez podawania kart

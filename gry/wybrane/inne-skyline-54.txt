@@ -1,0 +1,94 @@
+SKYLINE 54
+2-4 os, ok. 30 min, krótsza ok. 15 min. Draft i budowanie wieżowców. Autor: Nick Shaw (2018).
+Talia: 54k: 52 karty i 2 jokery (jokery tylko jako znaczniki premii).
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: bierzesz karty z trzech rosnących stosów i budujesz z nich panoramę miasta: podstawę w bok i wieże w górę. Karty, które się stykają, muszą różnić się o jeden. Im lepszy stos bierzesz, tym więcej dostają pozostałe.
+
+
+Przygotowanie
+
+ * Jokery odłóżcie na bok, to dwie premie.
+ * Zaczynający dostaje 5 kart, następny 6, trzeci 7, czwarty 8.
+ * Obok talii odkryjcie trzy stosy: bliski z 3 kart, środkowy z 2, daleki z 1. Wszystkie karty mają być widoczne.
+ * Każdy wybiera kartę z ręki i kładzie przed sobą. Odkrywacie naraz.
+
+
+Tura: jedno z czterech
+
+ 1. Bierzesz karty na rękę.
+ 2. Budujesz: ile chcesz kart, w dowolnych miejscach.
+ 3. Kładziesz jedną ulicę.
+ 4. Pasujesz: do końca gry nie masz już tur.
+
+
+Branie kart
+
+ * Bierzesz cały stos albo 2 karty z zakrytej talii.
+ * Na miejsce wziętego stosu odkryj nową kartę. Potem dołóż po karcie z talii:
+   stos daleki: nigdzie;
+   środkowy: na daleki;
+   bliski: na środkowy i daleki;
+   karty z talii: na wszystkie trzy.
+ * Na ręce może zostać 5 kart. Nadmiar odrzucasz od razu, odkryty. [P]
+ * Talia pusta? Przetasuj odrzucone. Nie ma czego tasować: stosów się nie uzupełnia, ale można je brać.
+
+
+Budowanie
+
+ * W bok: karta obok skrajnej karty podstawy. W górę: karta na wierzchu wieży.
+ * Nowa karta musi różnić się o jeden od każdej, z którą styka się bokiem albo spodem. Po królu jest as, po asie dwójka. Kolory nie mają znaczenia.
+ * Wyjątek: wieża z samych równych kart, np. 8 8 8. Musi być taka od samego dołu i do końca. Z boku nadal obowiązuje różnica o jeden.
+
+ Przykład: podstawa 5 6 7, na piątce leży 4. Na szóstkę połóż 5: różni się o jeden od 6 pod spodem i od 4 obok. Siódemka na szóstce odpada, bo nie pasuje do 4.
+
+
+Ulica
+
+ * Zakryta karta z ręki, położona na końcu podstawy. To jedyna karta w tej turze.
+ * Za ulicą możesz zacząć od dowolnej karty.
+ * Na ulicy nic nie stanie, a dwie ulice nie mogą leżeć obok siebie.
+
+
+Premie: dwa jokery
+
+ * Wieża: dla pierwszego, kto ma wieżę z 7 kart (3 os: 6, 4 os: 5).
+ * Podstawa: dla pierwszego, kto ma tyle samo odkrytych kart podstawy w jednym ciągu, bez ulicy w środku.
+ * Premię bierzesz w swojej turze. Możesz poczekać i budować dalej, ale ktoś może cię ubiec.
+ * Joker leży na wierzchu tej wieży albo na wybranym końcu podstawy i zamyka to miejsce. Żadna karta nie może się z nim stykać.
+ * Joker nie liczy się do wysokości ani do długości.
+
+
+Koniec i punkty
+
+ * Gra się kończy, gdy wszyscy spasują albo gdy przez 10 pełnych kolejek nikt niczego nie zbuduje. [P]
+ * 1 punkt za każdą kartę w twoich dwóch najwyższych wieżach.
+ * 1 punkt za każdą odkrytą kartę podstawy.
+ * 2 punkty za każdą wieżę z co najmniej 2 kart.
+ * 5 punktów za każdą premię.
+ * Minus 1 za każdą kartę na ręce i za każdą ulicę.
+ * Karta podstawy liczy się też do wysokości swojej wieży.
+ * Remis: więcej wież z co najmniej 2 kart, potem dłuższa podstawa, potem wyższa wieża, potem ten, kto siedzi dalej od zaczynającego.
+
+
+Krótsza gra [Z]
+
+ * Odrzuconych się nie tasuje, a progi obu premii są o jeden niższe: 2 os 6, 3 os 5, 4 os 4.
+
+
+Podpowiedzi
+
+ * Nie gardź stosami z trzech i więcej kart, nawet gdy część odrzucisz. Kto ich unika, prawie zawsze przegrywa.
+ * Pilnuj obu premii i patrz, ile brakuje rywalom.
+ * Dwie wysokie wieże punktują za każdą kartę, pozostałym wystarczą dwie karty.
+ * Ulice zostaw na koniec, gdy na ręce leżą karty, które nigdzie nie pasują.
+
+
+Skąd te liczby (sim/skyline54.mjs, bot Stolika)
+
+ * Mocny bot (60 prób na ruch) ze słabym (8), po 120 partii, błąd ok. 5 punktów proc.: we dwoje 91%, na 3 osoby 80% (równo byłoby 33%), na 4 osoby 64% (równo 25%). Krótsza we dwoje 85%. 150 prób z 60: 75%.
+ * Bot, który czegoś nie robi, z takim samym bez ograniczeń (we dwoje, po 200 partii, błąd ok. 4): nie bierze stosów większych niż 2 karty 8% wygranych, nie buduje wyżej niż 2 karty 16%, nie bierze premii 22%.
+ * Bez różnicy w granicach błędu: bez ulic 52%, bez dobierania z talii 51%, dokładanie zawsze od razu 46%.
+ * We dwoje: ok. 27 tur i 61 decyzji na osobę, wynik ok. 43 : 34. Krótsza: 16 tur, 36 decyzji, ok. 29 : 18.
+ * Kto prowadzi po połowie tur, wygrywa we dwoje 81%, na 4 osoby 65%.
+ * Koniec przez 10 kolejek bez budowania: 1-3% partii. Próg 3 kolejek był zły: prowadzący celowo nic nie budował i 93% partii kończyło się po 7 turach.
