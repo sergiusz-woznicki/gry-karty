@@ -1,0 +1,90 @@
+THE FARMER AND THE DEAL
+Solo, ok. 10-15 min (pięć lat: do godziny). Pasjans o odkładaniu na później. Autor: Matt Hanna (2022).
+Talia: 52k + 2 jokery (jokery tylko oddzielają sezony; na Stoliku ich nie ma).
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: dzierżawisz trzy działki. Kopiesz (♠), siejesz (♣), pielęgnujesz (♥) i sprzedajesz (♦), a każda następna karta musi być równa albo niższa. Z każdych dwóch kart używasz jednej, a druga przepada, albo obie odkładasz na drugi sezon. Trzeba zarobić na czynsz.
+
+
+Cel
+
+Wygrywasz, gdy na koniec spełnione są wszystkie trzy warunki:
+ 1. w pierwszym sezonie była co najmniej jedna sprzedaż;
+ 2. w drugim sezonie był co najmniej jeden kompost;
+ 3. masz razem co najmniej 20 diamentów na czynsz.
+
+
+Przygotowanie
+
+ * Potasuj talię bez jokerów. Trzymaj ją zakrytą w ręce, dłuższym bokiem do siebie.
+ * Na sam spód daj oba jokery odkryte.
+ * As to 1, walet 11, dama 12, król 13.
+
+
+Tura
+
+Odkryj dwie karty z góry talii i wybierz:
+ * ŻADNA: obie wracają zakryte na sam spód talii, razem.
+ * JEDNA: użyj jej, a drugą odrzuć zakrytą. Odrzuconych nie wolno przeglądać.
+
+
+Działki
+
+Działka to jedna odkryta karta wsunięta w talię tak, żeby wystawała. Naraz możesz mieć najwyżej trzy.
+ * ♠ KOPIE nową działkę: wsuń go na sam spód talii.
+ * ♣ SIEJE: zastępuje ♠ równego albo wyższego.
+ * ♥ PIELĘGNUJE: zastępuje ♣ równego albo wyższego.
+ * ♦ SPRZEDAJE: połóż go na stole jako zapłatę, wart tyle, ile ma na sobie. Musi być równy albo niższy niż ♥ na działce. Działka znika i zwalnia miejsce.
+
+Nowa karta wchodzi dokładnie w miejsce starej, a stara idzie na odrzucone.
+
+ Przykład: na 9♠ nie posiejesz 10♣, ale 5♣ tak. Na Q♣ nie położysz K♥, ale 8♥ tak. Plon z 4♥ sprzedasz najwyżej za 4♦.
+
+
+Działka dochodzi na wierzch talii
+
+ * ♠ albo ♣: działka przepada, odrzuć kartę.
+ * ♥: robi się z niej KOMPOST. Połóż kartę na stole przy zapłatach, warta jest 1 diament.
+
+
+Po pierwszym sezonie (na wierzchu są jokery)
+
+ 1. Nie było żadnej sprzedaży: przegrywasz.
+ 2. Jeden joker połóż przy zapłatach, żeby oddzielić sezony.
+ 3. PRZEKOP GLEBĘ: obejrzyj 6 ostatnio odrzuconych kart. Możesz od razu użyć najwyżej dwóch, w dowolnej kolejności, także na tej samej działce. Reszta wraca na odrzucone.
+ 4. Drugiego jokera daj odkrytego na spód talii.
+
+
+Drugi sezon
+
+ * Grasz tak samo, kartami odłożonymi w pierwszym. Wychodzą w tej samej kolejności, parami.
+ * Karty odłożone teraz trafiają za jokera, więc już nie wrócą.
+ * Tak samo działki wykopane teraz: kompostu z nich nie będzie, można tylko sprzedać.
+ * Gdy na wierzch dojdzie joker, gra się kończy.
+
+
+Warianty
+
+ * Łatwiej: czynsz 15.
+ * Pięć lat z rzędu: wygraj pięć razy po kolei, każda gra to jeden rok.
+   Zarobek ponad czynsz przechodzi na następny rok: połóż na stole ♦ o tej wartości (najwyżej króla [P]) i nie wtasowuj go do talii. Liczy się do czynszu, ale nie jako sprzedaż.
+   Talia ma wtedy nieparzystą liczbę kart, więc na końcu pierwszego sezonu odkrywasz jedną: używasz jej, nic nie odrzucając, albo odkładasz.
+ * Odłożone odkryte (tak jest na Stoliku, można wyłączyć): zamiast pamiętać, wolno sprawdzać, co i w jakiej kolejności wróciło na spód. [P]
+
+
+Podpowiedzi
+
+ * Pierwszy sezon to głównie wybieranie, co zobaczysz jeszcze raz. Dobrą parę, która teraz nie pasuje, odłóż.
+ * Z reguły wystarczy jedna sprzedaż w pierwszym sezonie, większe zarobki są w drugim.
+ * Wysoki ♠ zostawia miejsce na wysokie karty później. Niska karta zamyka działkę na drobne.
+ * Zanim skończy się pierwszy sezon, miej działkę na kompost, najlepiej wykopaną późno: w drugim sezonie dłużej poczeka na ♣ i ♥.
+ * Ostatnie odrzucone jeszcze wracają przy przekopywaniu. Pod koniec sezonu odrzucaj to, co może się przydać.
+
+
+Skąd te liczby (sim/farmer.mjs, rada Stolika, 120 prób na decyzję, po 300 partii, błąd ok. 3)
+
+ * Mocny wygrywa 84%, przy czynszu 15 92%. Przypadkowe ruchy: 0%.
+ * Bez jednej z decyzji: nigdy nie odkłada pary (gdy może czegoś użyć) 11%, nie przekopuje gleby 37%.
+ * Pięć lat z rzędu (po 200 gier, błąd ok. 4): 62%, z czynszem 15 72%.
+ * Rok: ok. 30 decyzji, 1 sprzedaż w pierwszym sezonie i 2 w drugim, 1 kompost, średnio 23 diamenty.
+ * Liczone z pamięcią odłożonych kart. Od przekopania gleby rada liczy dokładnie, bo wszystkie karty są już znane.

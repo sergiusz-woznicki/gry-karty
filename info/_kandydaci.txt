@@ -10,11 +10,12 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ZROBIONE]     zasady w gry/ i gra na Stoliku. Pomiary są w pliku zasad, „Skąd te liczby”.
   [CZEKA]        zaakceptowane przez usera, jeszcze niezrobione.
   [DO DECYZJI]   coś o grze wiadomo, ale user nie powiedział ani tak, ani nie.
+  [MOŻE]         user odłożył na później: po kolejce, bez obietnicy.
   [NIEZNANE]     sama nazwa albo jedno zdanie opisu. Najpierw trzeba przeczytać zasady.
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 45, czeka 7, do decyzji 9, nieznane 8, odradzam 46, odrzucone 34.
+ Dziś: zrobione 48, czeka 5, może 3, do decyzji 3, nieznane 8, odradzam 46, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -186,45 +187,46 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Spandauer: 2 os, 2026. Plik wsp-spandauer. Mocny wygrywa 81% rozdań i 95% meczów; tylko pojedyncze karty 12%, bez dokładania 18%, bez przestawiania 41%. Kostka działa: oddane co piąte rozdanie.
 [ZROBIONE] Across the Night: 2 os, 2022. Plik inne-across. W oryginale dobry detektyw wygrywa 100%; z pytaniem za kartę i 5 kartami na start zbieg wygrywa 66%. Ruchy zbiega i bomby ukryte, Stolik zaznacza możliwe miejsca.
 [ZROBIONE] Sandcastle Solitaire: solo, 2023. Plik solo-sandcastle. Mocny wygrywa 90%, z ozdobami 75%; przypadkowe układanie 4%, zawsze 4 karty 28%, bez odwracania 70%.
-[CZEKA] The Farmer and the Deal: solo, 54, 2022, 1. miejsce (thread/2840783), 10-30 min.
-   Z dwóch kart używasz jednej, a druga przepada, albo obie wracają na spód. Kopiesz (♠), siejesz (♣), pielęgnujesz (♥), sprzedajesz (♦), każda karta nie wyższa od poprzedniej, zanim działka dojdzie na wierzch talii.
-   + krótkie decyzje, każda kosztuje; kampania na pięć lat. - z czasem warto pamiętać, co wróciło na spód.
-   Zmierzone 2026-12-26 (prototyp sim/farmer.mjs, bez kampanii): bot wygrywa 73% przy 60 próbach na ruch (300 partii, błąd ok. 3), 78% przy 250; losowy 0%, bez odkładania pary na spód 5%, bez przekopania gleby 36%, z czynszem 15 88%. Ok. 30 decyzji.
+[ZROBIONE] The Farmer and the Deal: solo, 2022. Plik solo-farmer. Mocny wygrywa 84%, pięć lat z rzędu 62%; bez odkładania pary 11%, bez przekopania gleby 37%. Stolik pokazuje odłożone karty, drugi sezon rada liczy dokładnie.
 [CZEKA] Android Whist: 2 os, pagat (Tuomas Korppi, 2014).
    Wist, w którym twoim partnerem jest robot. Nie widzisz jego kart, ale wydajesz mu polecenia: przepuść, przebij, wyjdź w najdłuższy. Widzisz karty robota przeciwnika.
    + krótkie zasady, wnioskowanie o ręce partnera, dobre na Stolik. - zwykły wist bez licytacji, atu z przypadku.
+   Zmierzone 2026-12-26 (prototyp sim/android.mjs, te same karty z obu stron, 200 par rozdań, wynik w lewach na rozdanie, błąd 0,05): 5 razy więcej namysłu daje +0,26; prosty gracz -1,1, losowy -2,0. Same karty znaczą więcej: rozrzut 2,3 lewy.
+   Polecenia: bez „przebij” 0,00, bez nazywania koloru -0,04, zawsze „przebij” -0,18. Pojedyncze polecenie da się więc zastąpić innym. Błędów androida ok. 2,6 na rozdanie.
 [CZEKA] Chapel: solo, konkurs 2024, 7. solo (thread/3360803), 20-30 min.
    Goście wchodzą w trzy przejścia i przepychają stojących: kto kogo ruszy, zależy od koloru i wartości. Zapełniasz pary ławek, figura doprowadzona na przód je punktuje.
    + mało wyborów na turę, ale skutki się ciągną; pomysł, jakiego nie mamy. - tabela „kto kogo przepycha”.
+
+[CZEKA] Teutons: 2-4 os, konkurs 2023, 3. wieloosobowa (thread/3194731), 32 karty, 20 min.
+   Dobierasz kartę i jedną odkładasz; każda figura wzięta albo odłożona działa. Punkty: suma liczb razy liczba figur w kolorze. Kończy szósta karta w puli.
+   + krótkie zasady, iloczyn jak w Duck Soup, sam przyspieszasz koniec. - blisko remika, który oceniasz nisko.
+[CZEKA] Realms & Royals: 2-4 os, 54, 2021, 3. miejsce (thread/2574867), 25 min.
+   Płacisz kartami z ręki za nowe karty (każdy kolor kupuje się innymi) i za figury; wydane wracają dopiero, gdy poświęcisz na to turę. Na końcu punkty za figury i za przewagę w kolorach.
+   + zakup boli, dwie drogi do punktów. - sumy, może wyjść wyścig obok siebie, jak w Zaciągu.
+[CZEKA] Clearing: solo, 54, 2021, 1. miejsce (thread/2577984), 5-15 min.
+   Figury to twoja grupa na stole, a wrogie karty ją otaczają. Zbijasz je kartami tak, żeby zawsze zostało wolne miejsce.
+   + trochę jak Go na lekko. - wrogowie wchodzą z góry talii, mała ręka; przewiduję sporo losu.
+
+[MOŻE] Lepidoptery: 2 os, geeklista 357483.
+   Wspinaczka jak w Haggis, ale każdy układ kładzie żeton w swojej kolumnie. Wygrywa cztery w rzędzie albo pozbycie się całej talii.
+   + dwie drogi do wygranej, nie wolno powtórzyć układu. - dwie talie i plansza, na papierze niewygodne; łatwo przeoczyć czwórkę.
+[MOŻE] Alice's Nightmares: solo, konkurs 2024, 5. solo (thread/3379753), 20-30 min.
+   Budowa talii: karty z ręki kupują mocniejsze albo zabijają koszmary, a te, których nie zabijesz, zabierają życie.
+   + kupić czy zabić. - blisko Card Capture i Deck of Spies, które mamy; dodawanie.
+[MOŻE] Ranicide: solo (także 1-2 os), 54, 2025 (thread/3549419), teraz pod nazwą The Sixth Crypt, 20 min.
+   Sześć krypt z coraz liczniejszymi wrogami. Karta bije wartością albo działa kolorem (blok, leczenie, podwojenie, dobranie). Trafienie dokładnie w punkt bierze wroga do talii.
+   + talia rośnie, dokładny cios kusi. - następca Regicide, a Regicide ma u ciebie 1; dodawanie.
 
 (Słabsze, bez decyzji usera; wrócić po kolejce.)
 [DO DECYZJI] The Franciscan Diamond: 2-4 os, 18 kart, lewy, konkurs 2022, 2. wieloosobowa (thread/2970982), 20-40 min.
    Tajna rola: jeden kolor daje ci punkty, inny odbiera. Przed lewami podajecie sobie karty trzy razy. Lewę bierze najniższa karta, a kolor wrogi bije.
    + podawanie i ukryte cele. - osiem rozdań tą samą rolą, we dwoje szybko widać, kim kto jest.
-[DO DECYZJI] Ranicide: solo (także 1-2 os), 54, 2025 (thread/3549419), teraz pod nazwą The Sixth Crypt, 20 min.
-   Sześć krypt z coraz liczniejszymi wrogami. Karta bije wartością albo działa kolorem (blok, leczenie, podwojenie, dobranie). Trafienie dokładnie w punkt bierze wroga do talii.
-   + talia rośnie, dokładny cios kusi. - następca Regicide, a Regicide ma u ciebie 1; dodawanie.
-[DO DECYZJI] Realms & Royals: 2-4 os, 54, 2021, 3. miejsce (thread/2574867), 25 min.
-   Płacisz kartami z ręki za nowe karty (każdy kolor kupuje się innymi) i za figury; wydane wracają dopiero, gdy poświęcisz na to turę. Na końcu punkty za figury i za przewagę w kolorach.
-   + zakup boli, dwie drogi do punktów. - sumy, może wyjść wyścig obok siebie, jak w Zaciągu.
 [DO DECYZJI] Bubble Gum: 2 os, lewy, 24 karty, 15 min (geeklista 357483).
    Wygrany bierze kartę rywala na punkty, ale powyżej 14 wszystko przepada. Przegrany bierze kartę wygranego do ręki i jedną odrzuca.
    + bardzo krótkie zasady, czasem chcesz przegrać. - drobiazg, 10 lew.
-[DO DECYZJI] Alice's Nightmares: solo, konkurs 2024, 5. solo (thread/3379753), 20-30 min.
-   Budowa talii: karty z ręki kupują mocniejsze albo zabijają koszmary, a te, których nie zabijesz, zabierają życie.
-   + kupić czy zabić. - blisko Card Capture i Deck of Spies, które mamy; dodawanie.
-[DO DECYZJI] Clearing: solo, 54, 2021, 1. miejsce (thread/2577984), 5-15 min.
-   Figury to twoja grupa na stole, a wrogie karty ją otaczają. Zbijasz je kartami tak, żeby zawsze zostało wolne miejsce.
-   + trochę jak Go na lekko. - wrogowie wchodzą z góry talii, mała ręka; przewiduję sporo losu.
-[DO DECYZJI] Teutons: 2-4 os, konkurs 2023, 3. wieloosobowa (thread/3194731), 32 karty, 20 min.
-   Dobierasz kartę i jedną odkładasz; każda figura wzięta albo odłożona działa. Punkty: suma liczb razy liczba figur w kolorze. Kończy szósta karta w puli.
-   + krótkie zasady, iloczyn jak w Duck Soup, sam przyspieszasz koniec. - blisko remika, który oceniasz nisko.
 [DO DECYZJI] Cardbury: solo, konkurs 2024, 3. solo (thread/3387202).
    Cztery kolumny kolorów rosną w górę. Trzy karty jednego koloru w ręce to zanieczyszczenie, za dużo kolorów to przeludnienie; oba w nadmiarze przegrywają.
    + krótkie, trzeba pilnować składu ręki. - jedna karta na turę, mało do wyboru.
-[DO DECYZJI] Lepidoptery: 2 os, geeklista 357483.
-   Wspinaczka jak w Haggis, ale każdy układ kładzie żeton w swojej kolumnie. Wygrywa cztery w rzędzie albo pozbycie się całej talii.
-   + dwie drogi do wygranej, nie wolno powtórzyć układu. - dwie talie i plansza, na papierze niewygodne; łatwo przeoczyć czwórkę.
 
 [NIEZNANE] Augmented: konkurs 2021, 3. ogólnie, 2. w kat. 3+ os. Plik z zasadami usunięty (sprawdzone 2026-12-25). Lewy bez koloru: nie wolno powtórzyć wartości.
 [NIEZNANE] Jack's Nightmare: konkurs 2024, 6. solo. Zasad w pliku nie ma, jest tylko stół do playingcards.io (thread/3393631).
