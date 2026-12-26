@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 49, czeka 4, może 3, do decyzji 3, nieznane 8, odradzam 46, odrzucone 34.
+ Dziś: zrobione 50, czeka 3, może 3, do decyzji 3, nieznane 8, odradzam 46, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -189,13 +189,13 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Sandcastle Solitaire: solo, 2023. Plik solo-sandcastle. Mocny wygrywa 90%, z ozdobami 75%; przypadkowe układanie 4%, zawsze 4 karty 28%, bez odwracania 70%.
 [ZROBIONE] The Farmer and the Deal: solo, 2022. Plik solo-farmer. Mocny wygrywa 84%, pięć lat z rzędu 62%; bez odkładania pary 11%, bez przekopania gleby 37%. Stolik pokazuje odłożone karty, drugi sezon rada liczy dokładnie.
 [ZROBIONE] Android Whist: 2 os, 2014. Plik tt-android-whist. Mocny wygrywa 80% meczów do 5, 93% do 7; w jednym rozdaniu karty znaczą więcej niż gra. Stolik pokazuje, jakie karty może mieć twój android.
-[CZEKA] Chapel: solo, konkurs 2024, 7. solo (thread/3360803), 20-30 min.
-   Goście wchodzą w trzy przejścia i przepychają stojących: kto kogo ruszy, zależy od koloru i wartości. Zapełniasz pary ławek, figura doprowadzona na przód je punktuje.
-   + mało wyborów na turę, ale skutki się ciągną; pomysł, jakiego nie mamy. - tabela „kto kogo przepycha”.
+[ZROBIONE] Chapel: solo, 2024. Plik solo-chapel. Do wygranej 20 punktów (oryginalne „więcej niż 0” mocny osiąga w 99%): mocny 81%, bez namysłu 1%; z oboma trudniejszymi wariantami próg 15 i 66%.
 
 [CZEKA] Teutons: 2-4 os, konkurs 2023, 3. wieloosobowa (thread/3194731), 32 karty, 20 min.
    Dobierasz kartę i jedną odkładasz; każda figura wzięta albo odłożona działa. Punkty: suma liczb razy liczba figur w kolorze. Kończy szósta karta w puli.
    + krótkie zasady, iloczyn jak w Duck Soup, sam przyspieszasz koniec. - blisko remika, który oceniasz nisko.
+   Zmierzone 2026-12-26 (prototyp sim/teutons.mjs, 2 os, po 200-240 rozdań na te same karty z obu stron, błąd 3): 5 razy więcej namysłu wygrywa 65%, ale prosty gracz z botem przy 100 próbach ma 53%, a przypadkowy 7%. Kto nie oddaje figur, wygrywa 25%.
+   Branie z puli nic nie daje (kto zawsze ciągnie z talii: 49%, a rozdanie trwa 7 tur zamiast 14). Ok. 12-15 tur, 18 decyzji; 3 os: mocny 49% zamiast 33%. Przy 400 próbach (po 120 rozdań, błąd 4) to samo: prosty 49%, bez puli 47%. Albo gra jest płytka, albo wspólny bot słabo ją gra; rozstrzygnąć przed pisaniem zasad.
 [CZEKA] Realms & Royals: 2-4 os, 54, 2021, 3. miejsce (thread/2574867), 25 min.
    Płacisz kartami z ręki za nowe karty (każdy kolor kupuje się innymi) i za figury; wydane wracają dopiero, gdy poświęcisz na to turę. Na końcu punkty za figury i za przewagę w kolorach.
    + zakup boli, dwie drogi do punktów. - sumy, może wyjść wyścig obok siebie, jak w Zaciągu.
