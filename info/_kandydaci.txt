@@ -186,6 +186,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [CZEKA] Spandauer: 2 os, wspinaczka (Niko Lepka, 2026), 40 kart (bez 2, 8 i 9), 15-30 min. Zasady: _ref/Spandauer-3.pdf, tekst w _ref/zasady/nieznane/spandauer.txt.
    Ręki nie wolno przekładać, a układ musi leżeć obok siebie. Zagraniem zbliżasz do siebie inne karty, pasem bierzesz kartę ze stołu albo przestawiasz własną. Kostka podwajania jak w tryktraku.
    + układanie ręki, podwoić czy oddać rozdanie. - prawie pełna wiedza o ręce rywala, więc może ciągnąć w liczenie; sprawdzić w symulacji. Do rozstrzygnięcia przy pisaniu: kiedy dokładnie zabiera się pobity układ.
+   Zmierzone 2026-12-26 (prototyp sim/spandauer.mjs, bez kostki, po 60 rozdań, błąd ok. 6): mocny wygrywa 82% rozdań, bez dodawania karty 18%, bez przestawiania 45%, bez brania karty 57%. 28 decyzji na rozdanie, 80% zagrań to pojedyncze karty. Kostka: bot oddaje 83% rozdań, najpierw poprawić jego ocenę.
 [CZEKA] Across the Night: 2 os, konkurs 2022, 4. wieloosobowa (thread/2940422), 30 min.
    Zbieg porusza się w ukryciu po mapie z 26 kart i podkłada bomby, detektyw pyta o odległość i przeszukuje. Każda strona gra inaczej.
    + czegoś takiego nie mamy, a na Stoliku ukrywanie jest proste. - dwie talie; autor uważa, że zbieg ma lżej; Mgła ma u ciebie 1, choć tu jest z czego wnioskować.
