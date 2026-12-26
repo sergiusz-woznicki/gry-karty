@@ -160,3 +160,35 @@ Prosty gracz z wagami podstawy, poprawione reguły, 300 partii na wiersz, błąd
  * Pomysł do sprawdzenia: karty w jaskiniach o różnej sile (na przykład dwie słabe i dwie figury) i możliwość zajrzenia za ruch.
 
  Niezbadane: wagi gracza strojone pod scenariusz, mocny gracz, Jeńcy, Nocna straż, bohaterowie.
+
+
+DECYZJA USERA 2026-12-26: na Stoliku jako osobne opcje, dowolnie łączone: krótsza partia, pomocnik, awans z łupem, mana, jasne i ciemne dni. Para w kolorze ODRZUCONA. ZROBIONE, domyślnie wyłączone; kombinacje zmierzone na końcu zasad. Pomocnik nie przyjmuje ran (nie mierzone).
+
+TRZON (2026-12-26, sim/kni54ts-trzon.mjs; user: najpierw dopracować trzon, scenariusze i bohaterowie czekają)
+Prosty gracz z wagami podstawy, 200-300 partii na wiersz, błąd 3-3,5. Reguły z poprawkami, zwykły poziom. „Zagrań” to wszystkie akcje w partii.
+
+ Podstawa: 50-51%, 17,7 tury, 100 zagrań (ruch 28, wejścia 22, atak 21, usuwanie 13).
+
+ Czy reguły są potrzebne (zakaz dla gracza)
+ * Obrona: tak. Bez niej 39% zamiast 50% (przy innych ziarnach 44 zamiast 51).
+ * Uderzenie zbroją: tak. Bez niego 36%.
+ * Wymiana zbroi: słabo. Bez niej 45% zamiast 50%, używana 0,7 raza na partię.
+ * Usuwanie: bez niego 6%, ale 12 z 13 usunięć to rany. Zakaz usuwania innych kart nic nie psuje (54%). To konieczna rutyna, nie wybór.
+
+ Mechanizmy z sekcji DO PODPATRZENIA, każdy osobno (pełna partia)
+ * Mana z zegara, +3 raz na turę: 74%, 97 zagrań, używana w co drugiej turze.
+ * Pomocnik (pobity za połowę wartości, najwyżej jeden, raz dziennie działa jak zagrana karta; bez przyjmowania ran): 69%, 101 zagrań, 1,8 pomocnika i 7,5 użycia na partię.
+ * Awans z łupem (jeden z oddanych idzie do talii): 64%, 96 zagrań, mocniejsza talia.
+ * Dzień i noc na przemian (+2 do ruchu ♦♥ albo do ataku ♠): 63%, 97 zagrań.
+ * Para w kolorze, +3 raz na turę: 61%, 100 zagrań.
+ * Droga na stałe (własna tabela awansu): sama ręka 28%, samo „jeszcze raz” 52%. Nierówne, więc nie ma wyboru. Odpada w tej postaci.
+ * Dwa życia kart: nie mierzone (osobny tryb).
+
+ Skracanie
+ * Żaden mechanizm sam nie zmniejsza liczby zagrań o więcej niż 4%.
+ * KRÓTKA (świat o 8 kart mniejszy, koniec przy pięciu kartach wroga): 85 zagrań i 15,3 tury, czyli o 15% mniej, ale 27% wygranych.
+ * Krótka z mechanizmem: mana 56%, awans z łupem 46%, pomocnik 42% (bez awansu 19%), dzień i noc 41%, noc usuwa jedną ranę 39%.
+ * Odpadły: usuwanie kilku kart naraz (100,6 zagrań), puste pole za 0 ruchu (40%, zagrań tyle samo).
+
+ Kopalnie: przeniesione do silnika jako opcja „Cel”, z testami i ekranem, z zasadami w pliku gry. Limity 8/7/7/6, zaawansowany bez premii: 81, 62, 47, 29% (300 partii). Wejście 20, reszta ruchu zostaje. Trzon domyślny się nie zmienił, więc pomiary są ważne.
+ sim/kni54ts-szkic.mjs nie pasuje do silnika z Kopalniami (łatki kop są już w środku); do Jaskiń trzeba go dostosować.

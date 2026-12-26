@@ -56,7 +56,7 @@ MOŻE KIEDYŚ
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 - Bukiety Mamusi na Stoliku: ręczne przesadzanie stołu (w Machiavellim zrobione 2026-12-21: Przekładaj sam; mechanizm do przeniesienia), jeśli po zagraniu wyjdzie za łatwo albo nudno (teraz aplikacja sama rozcina ścieżki, a to główna łamigłówka gry).
 - Konstrukcja na Stoliku (zaparkowana 2026-12-17, miód +1): wersja krótka, 6 kart w górę, użyty król odpada. Zasady: gry/wybrane/inne-konstrukcja.txt, bot do wzięcia z sim/konstrukcja.mjs. Do rozwiązania: duża plansza na ekranie, partie zakleszczone blokadami (rzadkie).
-- Rozbudowa Kni54ts o bohaterów i scenariusze: szkic w info/_kni54ts.txt. User zagrał (4) i podstawa jest poprawiona 2026-12-26; scenariusze czekają na jego zgodę.
+- Rozbudowa Kni54ts o bohaterów i scenariusze: szkic w info/_kni54ts.txt. User zagrał (4) i podstawa jest poprawiona 2026-12-26; najpierw trzon (decyzja usera 2026-12-26): dodatki i Kopalnie zrobione jako opcje, czekają na wrażenia; następne Jaskinie, Jeńcy, Nocna straż i przymiarka bohaterów (zlecone).
 
 ANGIELSKI (bardzo niski priorytet; decyzja 2026-12-18: kod nigdy, reszta opcjonalnie i dopiero po ustabilizowaniu kolekcji)
 Wycena 2026-12-18 (sesja = ok. jedna gra Muminków dziś). Poziomy 1 i 2 idą w parze: zasady w aplikacji, spis, filtry i prompt "Zapytaj" biorą tekst z gry/*.txt i info/_spis.txt.

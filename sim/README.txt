@@ -169,6 +169,7 @@ node gin-stolik.mjs 1200 bez rada prosty       Gin: bot Stolika z prostym gracze
  node equi.mjs 1200 100 4 1                       Equilibriscola: rozdań, prób, osoby (4|2), ziarno: co wygrywa licytację, ile wykonanych (LIC=oryg: oryginalna); „wagi 1500”: wycena ręki
  node himilo-stolik.mjs gra 5 400 200 1 mysli mysli n   Hi MiLo! na bocie Stolika: osoby (5|4|3|s6|s4), rozdań, prób, ziarno, gracze, role, trudność; „wagi 5 6000”: wycena ręki
  node himilo.mjs 5 400 25 1                       Hi MiLo!, pierwsza wersja, zastąpiona (zapowiedzi były w niej prawie losowe): tryb (solo|solo4|3|4|5), partii, prób, ziarno, [podaj] = bez podawania kart
+ node kni54ts-trzon.mjs 200 '[{"n":"mana","o":{"mana":"tak"}}]'   Kni54ts: ile razy co się robi, z dodatkami i zakazami (opis w pliku)
  node kni54ts-strojenie.mjs 1 55 40 zwykly         Kni54ts: strojenie wag na wszystkich wątkach (ziarno, sekund, partii na zestaw, poziom, wagi JSON, rozrzut)
  node front.js 200 Xg; node front.js 200 XA '{"all":1}'   Front; solo do konca
  node mahjong.js 600 8 Xhhh                       Mahjong 4 os; XWW '{"wall":40}' solo, XWXW '{"wall":32}' koop
