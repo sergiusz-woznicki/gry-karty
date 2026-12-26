@@ -67,7 +67,8 @@ Kolejność, gdyby kiedyś: Czwarty, mechanizm + zwykłe gry z ich zasadami, REA
 ROZBUDOWA KOLEKCJI
 Wszystko w info/_kandydaci.txt: stan i kolejność na górze, źródła na końcu.
  [x] Gry [NIEZNANE] przeczytane 2026-12-25: 14 w kolejce, 9 do decyzji, reszta odradzana, 8 bez dostępnych zasad.
- [ ] NASTĘPNE (zgoda usera 2026-12-25, trzy ostatnie dodał 2026-12-26): 1 gra [CZEKA] z info/_kandydaci.txt po kolei od góry (Kni54ts, Hi MiLo!, Dibble, Equilibriscola, Deprived, Finesse, Sacrifice, Skyline 54, Spandauer, Across the Night, Sandcastle Solitaire, The Farmer and the Deal, Android Whist, Chapel, Teutons, Realms & Royals, Clearing, Lepidoptery, Alice's Nightmares i The Sixth Crypt (Ranicide) zrobione), została Mancarda Rummy (prototyp sim/mancarda.mjs): symulacja, zasady, Stolik.
+ [ ] NASTĘPNE (zgoda usera 2026-12-25, trzy ostatnie dodał 2026-12-26): gry [CZEKA] z info/_kandydaci.txt po kolei od góry (Kni54ts, Hi MiLo!, Dibble, Equilibriscola, Deprived, Finesse, Sacrifice, Skyline 54, Spandauer, Across the Night, Sandcastle Solitaire, The Farmer and the Deal, Android Whist, Chapel, Teutons, Realms & Royals, Clearing, Lepidoptery, Alice's Nightmares i The Sixth Crypt (Ranicide) i Mancarda Rummy zrobione). Kolejka pusta.
+ [ ] Porządki: przejrzyj dodane i zobacz czy nie przesunąć do Klimatyczne, zwlaszcza z Zdobywanie kart (np. Industry, Skyline, 7 waters: opisy na str głównej opisują je w terminach klimatycznych a nie (tylko) mechanicznych) - do sprawdzenia.
 
 [ZROBIONE] SIŁA PRZECIWNIKA (zrobione 2026-12-24)
 - Słabszy: ustawienie w Menu strony głównej, domyślnie zwykły (decyzja usera: opcjonalne, jedno globalne). Bot-rywal z szansą 35% gra drugi albo trzeci ruch ze swojej listy; partner i podpowiedź bez zmian. Opis: stolik/README.txt.

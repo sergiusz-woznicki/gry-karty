@@ -1,0 +1,88 @@
+MANCARDA RUMMY
+2 os, ok. 30 min. Remik na odkrytych stosach, karty chodzą po nich jak w mankali. Autor: John Burton (2022).
+Talia: 2 × 52k + 4 jokery, razem 108 kart.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: na stole leży 12 stosów, po 6 przed każdym. Przesuwasz karty ze swoich stosów albo dokładasz z ręki. Trzy pasujące karty na wierzchu twojego stosu zbierasz. Wygrywa, kto zbierze więcej kart.
+
+
+Przygotowanie
+
+ * Potasujcie wszystko razem. Połóżcie między sobą dwa rzędy po 6 odkrytych kart. Rząd bliżej ciebie jest twój.
+ * Każdy dostaje 6 kart na rękę. Reszta to zakryta talia.
+ * Zaczyna dowolny gracz, w następnej partii drugi.
+
+
+Meldunek
+
+ Trzy karty:
+ * tej samej wartości: 7♥ 7♣ 7♦ (kolory mogą się powtarzać),
+ * albo kolejne w jednym kolorze: 5♥ 6♥ 7♥. W stosie mogą leżeć w dowolnej kolejności. [P] As jest niski albo wysoki: A 2 3 albo D K A, ale nie K A 2.
+
+
+Tura: jeden ruch
+
+Ruszasz tylko karty ze swojego rzędu, ale mogą dojść do rzędu rywala: dwanaście pól tworzy koło. W stosach widać wszystkie karty.
+
+JEDNA KARTA. Weź wierzchnią kartę stosu i przesuń w lewo albo w prawo. Liczbę pól mówi kolor:
+ * ♠ 1, ♥ 2, ♣ 3, ♦ 4
+
+KILKA KART. Weź 2, 3 albo 4 karty z wierzchu stosu i kładź po jednej na kolejne stosy w wybraną stronę.
+ * Kolejność kart wybierasz sam. Żadnego stosu nie pomijasz.
+ * Kolory nie mają tu znaczenia.
+ * [Z] W oryginale kart może być więcej niż 4.
+
+Z RĘKI. Połóż kartę z ręki na dowolny swój stos.
+
+
+Po ruchu
+
+ 1. Figura może zadziałać (niżej).
+ 2. Zbierz meldunki: trzy karty z wierzchu stosu w swoim rzędzie. [P] Możesz zebrać kilka naraz.
+ 3. Puste pola w obu rzędach uzupełnij kartami z talii. Potem dobierz do 6 kart na ręce.
+
+
+Figury
+
+Działają, jeśli chcesz, gdy figura idzie sama, z ręki albo jako ostatnia z kilku kart.
+ * WALET: może przeskoczyć na stos dokładnie naprzeciw.
+ * DAMA: może wziąć na siebie wierzchnią kartę stosu naprzeciw.
+ * KRÓL: chroni. Ze stosu, w którym leży król, dama nic nie weźmie. Działa zawsze.
+
+Damy i króle nie psują meldunku: gdy leżą na jego kartach albo między nimi, wsuń je pod spód i zbieraj. Inne karty przeszkadzają.
+
+
+Joker
+
+ * Zastępuje dowolną kartę. W meldunku może być jeden, albo same trzy jokery.
+ * Leżąc na wierzchu, nie idzie sam. Zamiast tego możesz zamienić go z wierzchnią kartą dowolnego innego stosu w obu rzędach. Może też iść w grupie kart.
+
+
+Nie wolno odsyłać
+
+ Rywal przesunął do twojego rzędu jedną kartę? W następnym ruchu nie możesz jej przesunąć pojedynczo z powrotem tam, skąd przyszła.
+
+
+Koniec
+
+ * Gdy ktoś weźmie ostatnią kartę z talii, partia od razu się kończy. Wygrywa, kto zebrał więcej kart. Przy remisie ten, kto wziął ostatnią kartę z talii.
+ * [P] Partia kończy się też po 20 ruchach z rzędu, w których nikt nie dobrał.
+ * Krócej (z propozycji autora): wygrywa, kto pierwszy zbierze 7 meldunków.
+ * [Z] W oryginale raz na partię wolno wymienić całą rękę: 6 kart pod talię, 6 nowych. Pomijam, na Stoliku tego nie ma.
+
+
+Podpowiedzi
+
+ * Po każdym ruchu sprawdź, czy rywal nie zbierze czegoś z tego, co leży.
+ * Dwie pasujące karty na twoim stosie to groźba: trzecią możesz mieć w ręce, a rywal jej nie widzi.
+ * Rywal ma parę? Połóż na niej coś z innej bajki. Nie damę ani króla, bo te nie przeszkadzają.
+ * Ważną parę przykryj królem: meldunek i tak zbierzesz, a dama rywala nic nie zabierze.
+
+
+Skąd te liczby (sim/mancarda.mjs, bot Stolika)
+
+ * Te same karty z obu stron. „Dwa ruchy naprzód” = gracz, który patrzy na zebrane teraz, odpowiedź rywala i swój następny ruch. Z prostym, który widzi tylko swój ruch, wygrywa 100% (40 partii). Mocny (200 prób na ruch) wygrywa z nim 90% (48 partii, błąd 4), więc jest nad czym myśleć.
+ * Czego nie robi gracz „dwa ruchy naprzód”, grając z takim samym (po 200 partii, błąd 1-4): bez kart z ręki 4%, bez ruchu kilkoma kartami 24%, bez mocy waletów i dam 30%, bez ruchu jedną kartą 51%, bez zamiany jokera 53%. Dwa ostatnie nic nie zmieniają.
+ * Zaczynający wygrywa 52-56% w całej partii. Do 7 meldunków 56% (600 partii, błąd 2).
+ * Partia mocnego: ok. 77 ruchów razem, ponad 90 ruchów do wyboru, zebrane ok. 41 do 34 kart. Najwyższy stos ma ok. 6 kart. Do 7 meldunków: ok. 40 ruchów.
+ * Partia bez dobierania przez 20 ruchów nie zdarzyła się ani razu.

@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 56, czeka 1, może 0, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
+ Dziś: zrobione 57, czeka 0, może 0, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -199,8 +199,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Lepidoptery: 2 os. Plik wsp-lepidoptery. Mocny wygrywa z prostym 93%, pięć razy dłuższy namysł 83%. Kto nie patrzy na czwórki: 4%, kto nie używa jokera: 34%. Zaczynający wygrywał 62%, stąd na starcie ma zużytego jokera (53%).
 [ZROBIONE] Alice's Nightmares: solo, 2024. Plik solo-alice. Oryginał bez zmian: mocny 55%, prosty 9%, przypadkowy 0%; bez kupowania i bez zabijania 0%, bez osłon 14% i bez wygnania 18% (przy 30% z tym samym namysłem). 50 życia w opcji: mocny 77%.
 [ZROBIONE] The Sixth Crypt (dawniej Ranicide): solo, 2025 (thread/3549419). Plik solo-sixth-crypt. Oryginał za trudny (0%): winne zakrywanie karty co rundę. Złagodzony: bez zakrywania w rundzie z pokonaną grupą i 2 życia po krypcie: mocny 52% (60 partii), prosty 26%. Oryginał w opcji. Zostaje: następca Regicide, a Regicide ma u ciebie 1.
-[CZEKA] Mancarda Rummy: konkurs 2022, 3. wieloosobowa. - remik, a remiki user ocenia nisko. Zasady przeczytane: 108 kart, meldunki zbierane ruchami z mankali; odliczanie pól.
-   Zmierzone 2026-12-26 (prototyp sim/mancarda.mjs, dopowiedzenia [P] na górze): przypadkowy z prostym 0%, 60 prób z prostym 95% (20 partii), 200 prób z 50: 50% (8, za mało). Ok. 90 tur na partię, 120 ruchów do wyboru, zebrane ok. 35 kart na gracza. Bez grania z ręki 6%, bez pojedynczych 38%, bez mankali 56%, bez mocy figur 56% (po 16 partii, błąd 12): mankala i figury na razie nic nie wnoszą. Zaczynający bez przewagi.
+[ZROBIONE] Mancarda Rummy: 2 os, 2022. Plik uk-mancarda. Mocny z graczem dwuruchowym 90%; bez mankali 24%, bez mocy figur 30%, bez ręki 4%; ruch jedną kartą i joker nic nie zmieniają. Krócej w opcji: do 7 meldunków. Zostaje: remik, a remiki user ocenia nisko.
 
 (Słabsze, bez decyzji usera; wrócić po kolejce.)
 [DO DECYZJI] The Franciscan Diamond: 2-4 os, 18 kart, lewy, konkurs 2022, 2. wieloosobowa (thread/2970982), 20-40 min.

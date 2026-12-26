@@ -144,6 +144,7 @@ I. UKŁADOWE (remiki: układy na stół)
  * Machiavelli [uk-machiavelli]: 1-5 os, 52-104k, średnia, K S* C*. UKŁ PRZ DOB. Okazje: Ż8NKS. Miary: 2·1·5 +7. Autor/źródło: gra tradycyjna.
  * Remik z rynkiem [uk-remik-rynek]: 2-5 os, 52-104k, średnia, K. UKŁ RYN. Okazje: 8NKD. Miary: 2·2·3 +2. Autor/źródło: pomysł własny.
  * Gin [uk-gin]: 2 os, 52k, średnia, K. UKŁ DOB. Okazje: D. Miary: 2·2·3 +2. Autor/źródło: gra tradycyjna.
+ * Mancarda Rummy [uk-mancarda]: 2 os, 108k, średnia, K. UKŁ DOB ODK MOC. Okazje: ND. Miary: 2·3·4 +3. Autor/źródło: John Burton (2022). Dwanaście odkrytych stosów w kole, karty wędrują po nich jak w mankali; trójki zbierasz ze swojego rzędu.
  * Conquian [uk-conquian]: 2-3 os, 40k, szybka, K. UKŁ DOB. Okazje: D. Miary: 2·2·3 +2. Autor/źródło: gra tradycyjna.
  * Kanasta [uk-kanasta]: 2-4 os, 108k, średnia, K. UKŁ DOB RYN. Okazje: NK. Miary: 2·4·3 +0. Autor/źródło: gra tradycyjna.
  * Mahjong karciany [uk-mahjong]: 1-4 os, 2×52k, średnia, K S C. UKŁ DOB. Okazje: NKDS. Miary: 3·3·3 +0. Autor/źródło: pomysł własny.
