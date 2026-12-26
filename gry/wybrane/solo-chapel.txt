@@ -1,0 +1,105 @@
+CHAPEL
+Solo, ok. 20-30 min. Pasjans o przepychaniu gości. Autor: Playlines Games (2024).
+Talia: 52k + 2 jokery (heretycy).
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, albo zmienione.
+
+W skrócie: wpuszczasz gości do kaplicy jednym z trzech przejść. Kto wchodzi, wypycha stojącego, ten następnego i tak dalej, a ty wybierasz, dokąd kto idzie. Zapełniasz ławki, a potem doprowadzasz figurę na przód, żeby je zapunktować. Źle wpuszczony gość ściąga heretyka, a trzeci heretyk kończy grę.
+
+
+Goście
+
+ * Wierni: ♦ i ♥ od asa do 10.
+ * Prorocy: ♠ od asa do 10.
+ * Łotrzy: ♣ od asa do 10.
+ * Dobroczyńcy: wszystkie W, D i K.
+ * Heretycy: jokery.
+ As to 1.
+
+
+Kaplica
+
+    przód          przód          przód
+      |              |              |
+  przejście  ł ł  przejście  ł ł  przejście     rząd 3
+  przejście  ł ł  przejście  ł ł  przejście     rząd 2
+  przejście  ł ł  przejście  ł ł  przejście     rząd 1, tu się wchodzi
+
+ Trzy rzędy po 7 pól, na polu jedna karta. „ł ł” to para ławek. Na początku kaplica jest pusta.
+ Odłóż jokery na bok, resztę potasuj.
+
+
+Tura
+
+Odkryj kartę z talii i wprowadź ją na dolne pole jednego z trzech przejść.
+ * Pole jest puste: gość staje i koniec tury.
+ * Ktoś tam stoi: nowy musi go ruszyć (tabela niżej). Ruszył: zajmuje pole, a wypchnięty idzie dalej. Nie ruszył: herezja.
+
+
+Kto kogo rusza przy wejściu
+
+ * Dobroczyńca i heretyk ruszają każdego. Ich też rusza każdy.
+ * Swój swojego: tylko niższego. Przy równych nie rusza.
+ * Wierny rusza proroka, ale nie łotra.
+ * Prorok rusza łotra, ale nie wiernego.
+ * Łotr rusza wiernego, ale nie proroka.
+
+
+Przepychanie
+
+ * Wypchnięty z przejścia idzie o jedno pole: w górę albo w bok, na ławkę obok. Z najwyższego rzędu w górę to na przód.
+ * Wypchnięty z ławki idzie w bok: na drugą ławkę albo do przejścia. Nigdy w górę.
+ * Jeśli tam też ktoś stoi, zostaje wypchnięty tak samo, i tak aż do pustego pola albo przodu. Kolor i wartość nie mają już znaczenia.
+ * Nikt nie wchodzi na pole, z którego w tej kaskadzie kogoś już wypchnięto, także na pole wejścia [P].
+
+ Przykład: A♣ wchodzi środkiem, gdzie stoi 10♦. Łotr rusza wiernego. 10♦ idzie w górę i wypycha 4♠, a 4♠ siada na pustej ławce obok.
+
+
+Gość dochodzi na przód
+
+ * Dobroczyńca PUNKTUJE: zdejmij wszystkie pary ławek, w których siedzą dwie karty o sumie co najmniej 10. Dobroczyńca i heretyk na ławce liczą się jako 0. Zdjęte karty odłóż na stos punktów, a dobroczyńcę osobno. Kosztuje 1 punkt, nawet gdy żadna para nie była gotowa [P].
+ * Wierny: odrzuć go.
+ * Prorok albo łotr: herezja.
+ * Heretyk: przegrywasz od razu.
+
+
+Herezja
+
+ 1. Odrzuć gościa, który ją wywołał, i wszystkich stojących w tym przejściu (trzy pola). Ławki zostają.
+ 2. Weź jokera. Gdy to już trzeci raz i jokerów nie ma, przegrywasz.
+ 3. Heretyk od razu wchodzi do kaplicy dowolnym przejściem i przepycha jak zwykły gość.
+
+
+Koniec
+
+Gra kończy się po wprowadzeniu ostatniej karty z talii. Punkty:
+ * +1 za każdą kartę zdjętą z ławek
+ * -1 za każdego dobroczyńcę, który doszedł na przód
+ * -1 za każdą odrzuconą kartę
+ * -1 za każdego heretyka w kaplicy
+
+Wygrywasz od 20 punktów [P]. W oryginale wystarcza więcej niż 0, ale to za łatwe.
+
+
+Warianty
+
+ * Schizma: dobroczyńca z bocznego przodu punktuje tylko ławki po swojej stronie, ze środkowego wszystkie.
+ * Gorliwość: dobroczyńca na przodzie i heretyk w kaplicy kosztują po 2. Wygrywasz od 15 punktów [P].
+ * Trudniej albo łatwiej: próg o 5 wyższy albo niższy. [P]
+
+
+Podpowiedzi
+
+ * Zanim wpuścisz dobroczyńcę na przód, zapełnij jak najwięcej par. Najlepiej 4-6 kart naraz.
+ * Łącz niską kartę z wysoką. Dwie dziesiątki na jednej parze to marnotrawstwo, ale para poniżej 10 blokuje ławki.
+ * Na dole przejścia zostawiaj gości, których łatwo ruszyć: niskich, a najlepiej figury.
+ * Heretyka wypchnij na ławkę, daleko od przodu. Traci się jedno miejsce, ale nie grozi przegraną.
+ * Proroków i łotrów nie prowadź na górę przejść, bo na przodzie robią herezję.
+
+
+Skąd te liczby (sim/chapel.mjs, rada Stolika, 20 prób na decyzję, po 100 partii, błąd ok. 5)
+
+ * Mocny dochodzi do 20 punktów w 81% partii, do 15 w 95%, do 25 w 42%. Średnio ma 23 punkty.
+ * Przy oryginalnym progu „więcej niż 0” wygrywa 99%, dlatego próg jest wyższy.
+ * Schizma, próg 20: 75%. Gorliwość, próg 15: 81%. Oba naraz, próg 15: 66%.
+ * Bez jednej z decyzji: bez zaglądania w przyszłość 1% (a 45% partii kończy trzeci heretyk albo heretyk na przodzie), wypchnięci zawsze prosto w górę 0%, przypadkowe ruchy 0%.
+ * Partia: ok. 160 krótkich decyzji, 5-6 dobroczyńców na przodzie, 32 karty z ławek, 3 odrzucone, 1 herezja.
