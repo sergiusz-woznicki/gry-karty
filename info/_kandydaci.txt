@@ -183,13 +183,11 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Finesse: 4 os w parach, 1990. Plik tt-finesse. Mocna para wygrywa 69% rozdań i 91% meczów; bez wychodzenia ze stołu 28% rozdań. Bez atu prawie nic nie zmienia.
 [ZROBIONE] Sacrifice: 2 os, 2021. Plik inne-sacrifice. Mocny wygrywa 81% partii; bez kupowania 1%, zawsze jedna ofiara 35%, inne ograniczenia 36-44%. Krótsza o 8 trofeów: 43 decyzje zamiast 74.
 [ZROBIONE] Skyline 54: 2-4 os, 2018. Plik inne-skyline-54. Mocny wygrywa we dwoje 91%; bez dużych stosów 8%, bez wysokich wież 16%, bez premii 22%, ulice i talia bez znaczenia. Krótsza: 36 decyzji zamiast 61.
-[CZEKA] Spandauer: 2 os, wspinaczka (Niko Lepka, 2026), 40 kart (bez 2, 8 i 9), 15-30 min. Zasady: _ref/Spandauer-3.pdf, tekst w _ref/zasady/nieznane/spandauer.txt.
-   Ręki nie wolno przekładać, a układ musi leżeć obok siebie. Zagraniem zbliżasz do siebie inne karty, pasem bierzesz kartę ze stołu albo przestawiasz własną. Kostka podwajania jak w tryktraku.
-   + układanie ręki, podwoić czy oddać rozdanie. - prawie pełna wiedza o ręce rywala, więc może ciągnąć w liczenie; sprawdzić w symulacji. Do rozstrzygnięcia przy pisaniu: kiedy dokładnie zabiera się pobity układ.
-   Zmierzone 2026-12-26 (prototyp sim/spandauer.mjs, bez kostki, po 60 rozdań, błąd ok. 6): mocny wygrywa 82% rozdań, bez dodawania karty 18%, bez przestawiania 45%, bez brania karty 57%. 28 decyzji na rozdanie, 80% zagrań to pojedyncze karty. Kostka: bot oddaje 83% rozdań, najpierw poprawić jego ocenę.
+[ZROBIONE] Spandauer: 2 os, 2026. Plik wsp-spandauer. Mocny wygrywa 81% rozdań i 95% meczów; tylko pojedyncze karty 12%, bez dokładania 18%, bez przestawiania 41%. Kostka działa: oddane co piąte rozdanie.
 [CZEKA] Across the Night: 2 os, konkurs 2022, 4. wieloosobowa (thread/2940422), 30 min.
    Zbieg porusza się w ukryciu po mapie z 26 kart i podkłada bomby, detektyw pyta o odległość i przeszukuje. Każda strona gra inaczej.
    + czegoś takiego nie mamy, a na Stoliku ukrywanie jest proste. - dwie talie; autor uważa, że zbieg ma lżej; Mgła ma u ciebie 1, choć tu jest z czego wnioskować.
+   Zmierzone 2026-12-26 (prototyp sim/across.mjs, własne boty, po 300 partii): detektyw, który dokładnie śledzi możliwe trasy, wygrywa 100%; bez pytań 51%, bez przeskakiwania kartą 72%, szukający na oślep 2%. Partia 10-15 tur. Pytania i wnioskowanie rządzą, ale bot-detektyw musi być osłabiony, a zbieg poprawiony. Zasady: _ref/zasady/nieznane/pdf/across.txt.
 [CZEKA] Sandcastle Solitaire: solo, konkurs 2023, 2. solo (thread/3148542), 5 min.
    Dobierasz od 1 do 7 kart i musisz położyć wszystkie po kolei, kolumna po kolumnie w jedną stronę. Zła karta przewraca kolumnę. Po turze przypływ zabiera karty za każdą stojącą.
    + ryzyko sam wybierasz, prawie bez zasad. - lekkie, sporo zależy od kart.

@@ -1,0 +1,75 @@
+SPANDAUER
+2 os, rozdanie ok. 10 min, mecz ok. 40 min (do 3 krócej). Wspinaczka. Autor: Niko Lepka (2026).
+Talia: 40k: 52k bez 2, 8 i 9, bez jokerów.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: pozbywasz się kart, ale nie wolno ci ich układać na ręce. Układ to karty, które leżą obok siebie. Zagraniem zbliżasz do siebie pozostałe, a gdy pasujesz, możesz przestawić jedną.
+
+
+Rozdanie
+
+ * Po 18 kart, cztery zakryte na bok. Od najniższej: 3 4 5 6 7 10 W D K A.
+ * Weź karty tak, jak przyszły. Nie zmieniaj ich kolejności.
+ * Obejrzyjcie ręce i naraz oddajcie sobie po jednej zakrytej karcie. Otrzymaną wstaw, gdzie chcesz.
+ * Zaczyna ten, kto ma mniej punktów. Remis: ten, kto przegrał poprzednie rozdanie. Pierwsze: losowo.
+
+
+Układy
+
+ * JEDNA karta.
+ * CIĄG: od 2 do 5 kolejnych w jednym kolorze. Na ręce mogą leżeć rosnąco albo malejąco. 7 i 10 nie są kolejne. [P]
+ * RÓWNE: od 2 do 4 kart tej samej wartości.
+ * Karty układu muszą leżeć na ręce obok siebie.
+
+ Przykład: ręka 5♣ 6♣ K♦ 7♣. Ciąg 5♣ 6♣ możesz zagrać. Gdy pozbędziesz się K♦, będzie 5♣ 6♣ 7♣.
+
+
+Kolejka
+
+Wychodzący kładzie dowolny układ. Potem na zmianę, jedno z czterech:
+
+ 1. Przebijasz: ten sam rodzaj i tyle samo kart, z wyższą najwyższą kartą. Przebity układ od razu zbierasz.
+ 2. Dokładasz jedną kartę, z dowolnego miejsca ręki, jeśli razem z leżącymi tworzy ciąg albo równe. Teraz układ jest twój.
+ 3. Pasujesz i bierzesz jedną kartę ze stołu. Wstawiasz ją, gdzie chcesz.
+ 4. Pasujesz i przestawiasz jedną swoją kartę. Możesz też nic nie zmienić.
+
+ * Pas kończy kolejkę. Kto grał ostatni, zbiera to, co leży na stole, i wychodzi. [P: on wychodzi]
+ * Zebrane karty odkładasz na swój stos. Na rękę nie wracają.
+
+ Przykład: leży 6♥. Dokładasz 7♥ i jest ciąg 6♥ 7♥. Przeciwnik może go przebić ciągiem z dwóch, dołożyć 5♥ albo spasować.
+
+
+Koniec rozdania
+
+ * Rozdanie wygrywa ten, kto pierwszy nie ma kart, także po dołożeniu ostatniej.
+ * Zbiera jeszcze układ ze stołu i cztery karty z boku.
+ * Punkty tylko dla niego: 1 za wyjście, 2, gdy zebrał co najmniej 25 kart, 3 od 30.
+ * Mecz do 5 punktów. Krócej: do 3.
+
+
+Podwajanie stawki (można grać bez)
+
+ * Na początku rozdania stawka to 1. Przed swoim wyjściem możesz zaproponować dwa razy większą.
+ * Przeciwnik przyjmuje albo oddaje rozdanie. Oddał: dostajesz dotychczasową stawkę, bez liczenia kart.
+ * Kto przyjął, ma kostkę: tylko on może podwoić następnym razem.
+ * Punkty z rozdania mnożycie przez stawkę. Najwyższa to 8. [P]
+
+
+Podpowiedzi
+
+ * Zagrywaj najpierw to, co rozdziela pasujące do siebie karty.
+ * Pojedynczą kartę na stole często lepiej wydłużyć niż przebić: pozbywasz się karty z dowolnego miejsca ręki.
+ * Pas to nie strata. Przestawiona karta potrafi skrócić rękę o całe zagranie.
+ * Pamiętaj, gdzie przeciwnik wstawił kartę: obok pewnie leży coś, co do niej pasuje.
+ * Podwojenie przyjmuj, gdy wygrałbyś choć co czwarte takie rozdanie.
+
+
+Skąd te liczby (sim/spandauer.mjs, bot Stolika)
+
+ * Mocny bot (60 prób na ruch) ze słabym (8): 81% rozdań bez kostki (160, błąd ok. 4 punktów proc.), 95% meczów do 5 z kostką (64, błąd ok. 6).
+ * Bot, który czegoś nie robi, z takim samym bez ograniczeń (po 160 rozdań bez kostki): zagrywa tylko pojedyncze karty 12% wygranych, nie dokłada 18%, nie przestawia 41%.
+ * Nie bierze kart ze stołu: 62% wygranych rozdań, ale średnio 0,1 punktu w plecy, czyli bez różnicy. Rywal częściej dochodzi wtedy do 25 kart.
+ * Rozdanie: 27 decyzji na osobę, 28 zagrań, 4 na 5 to pojedyncze karty. Przegranemu zostaje ok. 5 kart. Kto wychodzi pierwszy, wygrywa 52%.
+ * 25 kart zbiera wychodzący w mniej więcej co ósmym rozdaniu, 30 prawie nigdy.
+ * Z kostką: 1,5 podwojenia na rozdanie, oddane co piąte. Kto przyjął, wygrywa 41%. Oddane rozdania dograne na próbę oddający wygrałby w 22%, więc oddawał słusznie.
+ * Równi gracze: mecz do 5 to ok. 4 rozdania, do 3 ok. 2.

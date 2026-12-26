@@ -67,7 +67,7 @@ Kolejność, gdyby kiedyś: Czwarty, mechanizm + zwykłe gry z ich zasadami, REA
 ROZBUDOWA KOLEKCJI
 Wszystko w info/_kandydaci.txt: stan i kolejność na górze, źródła na końcu.
  [x] Gry [NIEZNANE] przeczytane 2026-12-25: 14 w kolejce, 9 do decyzji, reszta odradzana, 8 bez dostępnych zasad.
- [ ] NASTĘPNE (zgoda usera 2026-12-25): 6 gier [CZEKA] z info/_kandydaci.txt po kolei od góry (Kni54ts, Hi MiLo!, Dibble, Equilibriscola, Deprived, Finesse, Sacrifice i Skyline 54 zrobione), zacząć od Spandauera: symulacja, zasady, Stolik.
+ [ ] NASTĘPNE (zgoda usera 2026-12-25): 5 gier [CZEKA] z info/_kandydaci.txt po kolei od góry (Kni54ts, Hi MiLo!, Dibble, Equilibriscola, Deprived, Finesse, Sacrifice, Skyline 54 i Spandauer zrobione), zacząć od Across the Night: symulacja, zasady, Stolik.
 
 [ZROBIONE] SIŁA PRZECIWNIKA (zrobione 2026-12-24)
 - Słabszy: ustawienie w Menu strony głównej, domyślnie zwykły (decyzja usera: opcjonalne, jedno globalne). Bot-rywal z szansą 35% gra drugi albo trzeci ruch ze swojej listy; partner i podpowiedź bez zmian. Opis: stolik/README.txt.
