@@ -1,0 +1,84 @@
+KNI54TS: SZKIC ROZBUDOWY
+
+Stan 2026-12-26: tylko pomysły, nic nie zmierzone i nic nie zaczęte. User najpierw dogra to, co jest; bez jego zgody nie ruszać.
+Pomysł usera: Kni54ts jako baza, do tego różnorodność z Mage Knight: bohaterowie i scenariusze.
+Gra: gry/wybrane/solo-kni54ts.txt, stolik/gry/kni54ts.js, sim/kni54ts*.mjs.
+
+ZAŁOŻENIA
+ * Zwykła talia, własne nazwy i teksty. Z Mage Knight (MK) i Mage Lite (ML) bierzemy mechanizmy, nie treść: ML jest tylko do użytku osobistego, a Stolik jest publiczny.
+ * Oryginał zostaje domyślny. Bohater i scenariusz to dwa osobne wybory przed grą.
+ * Jeden bohater = jedna własna reguła, najwyżej jeszcze inna talia startowa. Jeden scenariusz = inny cel, zegar albo układ świata. Wszystko ma się zmieścić w dwóch, trzech zdaniach.
+ * Ma być inaczej, a nie tylko łatwiej. Najważniejszy brak dzisiaj: partia trwa 30-50 minut.
+
+
+BOHATEROWIE
+
+Pierwsi do sprawdzenia
+ * Zwiadowca: wejście na puste pole nie daje mu rany.
+ * Berserker: każda rana na ręce dodaje 2 do ataku. Uwaga: może się opłacać zbierać rany bez końca, a rany są zegarem.
+
+Dalsi
+ * Dyplomata: kartami ♦ może przekupić wroga za jego wartość, zamiast go bić. Wróg od razu idzie do talii, ale nie liczy się do awansu.
+ * Płatnerz: nosi dwie zbroje. Dziś zbroja mało zmienia, więc to także próba jej ożywienia.
+
+Z MK
+ * Uparty: raz na turę karta bokiem działa jak 2, nie jak 1.
+ * Łowca: raz na dzień pomija właściwość jednego wroga (kolor nic nie robi).
+ * Strzelec: raz na turę może zaatakować wroga na sąsiednim polu, bez wchodzenia. Bije tylko ♣.
+ * Nocny: raz na noc zostawia sobie na następny dzień jedną kartę z ręki.
+
+
+SCENARIUSZE
+
+Pierwszy do sprawdzenia
+ * Wypad: jedno miasto i mniejszy świat. Cel: 15-20 minut.
+
+Dalsze
+ * Pościg: jeden wróg ucieka po mapie, co noc o pole. Trzeba go dogonić i pobić.
+ * Oblężenie: bronisz pola startu przez kilka nocy. Co noc podchodzi najwyższa odkryta karta.
+ * Wyprawa: kilka krótkich partii z rzędu. Talia, zbroja i poziom przechodzą dalej, rany nie.
+
+Z MK
+ * Rekonesans: wystarczy znaleźć oba miasta, bez zdobywania. Krótki, dobry na naukę.
+ * Lochy: część kart świata leży zakryta. Kto wejdzie, walczy w ciemno, ale zdobycz bierze za darmo.
+ * Wyzwolenie: na mapie są cztery damy, każda strzeże swojego miejsca. Pobij wszystkie przed ostatnią nocą.
+ * Wódz: jeden król chodzi i zbiera po drodze karty. Im później go dopadniesz, tym jest silniejszy.
+
+
+MECHANIZMY DO PODPATRZENIA
+
+Z ML
+ * Karta ma dwa życia. Po pierwszym zagraniu wraca pod talię osłabiona, po drugim odpada do końca rundy. Rana osłabia kartę, a leczenie ją odnawia.
+     W Kni54ts: na start 8 kart, a ręka to 4, więc talia szybko się kończy; dwa życia by ją wydłużyły. Rany z osobnej talii są jednak zegarem dnia, więc przy ranach „w kartach” zegar trzeba wymyślić na nowo. To największa zmiana ze wszystkich: raczej osobny tryb niż dodatek. Na stole osłabiona karta mogłaby leżeć w talii przodem do góry.
+ * Awans ulepsza kartę, którą już masz: wybierasz jedną z trzech na ręce. W Kni54ts awans mógłby oprócz poziomu wymienić jedną kartę w talii na o 2 wyższą w tym samym kolorze.
+ * Wybór na stałe: czary albo artefakty, nigdy jedno i drugie. W Kni54ts: przy pierwszym awansie wybierasz jedną z dwóch dróg, na przykład większą rękę albo dodatkowe „jeszcze raz”.
+ * Kolejność kart na ręce ma znaczenie (z niej bierze się mana). Nie brać: pilnowanie układu ręki to praca, nie decyzja.
+ * Wróg zależny od karty na ręce. Nie brać: wróg zmienia się co turę i nie da się planować.
+
+Z MK
+ * Mana: karta zagrana razem z drugą tego samego koloru działa mocniej. W Kni54ts: para w kolorze daje na przykład +3. Daje powód, by trzymać karty, i więcej niż jedną drogę budowania talii.
+ * Dzień i noc na przemian: w dzień tańszy ruch, w nocy mocniejszy ♠. Zmienia plan co rundę.
+ * Taktyka dnia: rano wybierasz jedną z kilku premii (karta więcej, wymiana ręki, dłuższy zegar), każdą raz na grę. Mała reguła, prawdziwa decyzja.
+ * Jednostki: pobity wróg zostaje przed tobą jako pomocnik, działa raz dziennie i może przyjąć ranę za ciebie. Dziś pobity to tylko awans albo karta do talii.
+ * Reputacja: za bicie słabszych od siebie jest gorsza, za silniejszych lepsza, a od niej zależy cena zdobycia. Raczej nie: kolejny licznik.
+ * Walka w fazach (dystans, blok, obrażenia, atak) i żywioły. Nie brać: dużo zasad i liczenia, a kolory już teraz dają wrogom właściwości.
+
+
+MOJE TYPY (Claude)
+ 1. Wypad, Zwiadowca, Berserker. Małe i od razu dają krótszą partię.
+ 2. Taktyka dnia i jednostki. Najwięcej nowych decyzji za najmniej zasad.
+ 3. Wyprawa, gdy krótka partia się sprawdzi: kampania z klocków.
+ 4. Dwa życia kart: osobna próba na końcu, bo rusza zegar i rany.
+
+
+CO ZMIERZYĆ PRZED ZASADAMI
+ * Punkt odniesienia: prosty gracz wygrywa na łatwym 46%, na zwykłym 25%, około 20 tur i 9 dni.
+ * Bohaterowie mają wygrywać podobnie często, ale grać inaczej: porównać, jakie akcje robią i co trafia do talii.
+ * Każda nowa reguła ma zachodzić (sim/kni54ts-akcje.mjs) i coś zmieniać: porównać z graczem, który jej nie używa.
+ * Dla Wypadu: ile tur trwa partia. Bez awansu wygranych powinno być wyraźnie mniej, inaczej gra jest za krótka, żeby talia rosła.
+
+
+PYTANIA DO USERA PO GRANIU
+ * Co nudzi, a co wciąga: chodzenie, walka czy budowanie talii?
+ * Czy za długo trwa cała partia, czy pojedyncza tura?
+ * Czy brakuje różnorodności między partiami, czy wyborów w środku partii?
