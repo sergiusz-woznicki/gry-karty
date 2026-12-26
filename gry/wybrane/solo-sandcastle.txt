@@ -1,0 +1,63 @@
+SANDCASTLE SOLITAIRE
+Solo, ok. 5-10 min. Pasjans z ryzykiem, które sam wybierasz. Autor: Austin Palmer (2023).
+Talia: 52k, bez jokerów (z jokerami: wariant).
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy.
+
+W skrócie: budujesz zamek z piasku. Sam decydujesz, ile kart dobrać, ale musisz położyć wszystkie, po kolei, na sąsiednie kolumny. Zła karta zawala całą kolumnę, a po każdej turze przypływ zabiera karty. Na koniec odkrytych kart w zamku musi być więcej niż odrzuconych.
+
+
+Przygotowanie
+
+ * Potasuj talię. As jest najniższy (1), król najwyższy (13).
+ * Zostaw miejsce na rząd kolumn i na odrzucone.
+
+
+Tura
+
+ 1. DOBIERZ od 1 do 7 kart, nie więcej, niż jest w talii. Trzymaj je w kolejności dobrania.
+ 2. ODWRÓĆ, jeśli chcesz, kolejność wszystkich dobranych kart. Tylko przed położeniem pierwszej. Inaczej przestawiać nie wolno.
+ 3. POŁÓŻ wszystkie karty po kolei:
+    pierwszą na dowolną kolumnę, w której leżą jakieś karty (w pierwszej turze: gdziekolwiek);
+    każdą następną na sąsiednią kolumnę, cały czas w tę samą stronę. Kolumn nie przeskakujesz. Za ostatnią zaczynasz nowe.
+ 4. PRZYPŁYW: policz stojące kolumny i odrzuć z talii połowę tylu kart, zaokrągloną w górę. Gdy w talii jest za mało, resztę odrzuć z odkrytych kart zamku (wybierasz, które).
+
+
+Kolumna stoi albo się zawala
+
+ * Kładziesz na odkrytą kartę: nowa musi być wyższa albo w tym samym kolorze. Wtedy kolumna stoi dalej.
+ * Inaczej kolumna się zawala: zakryj wszystkie jej karty, razem z tą nową.
+ * Na zawaloną kolumnę można położyć każdą kartę. Kolumna znowu stoi, ale zakryte karty pod spodem już się nie liczą.
+
+ Przykład: kolumny kończą się na 3♠, zawalona, 4♦, 7♥. Dobierasz 4♣ 2♥ A♣ K♥ i odwracasz kolejność: K♥ A♣ 2♥ 4♣. Król idzie na zawaloną. As trefl w prawo, na 4♦: niższy i w innym kolorze, kolumna się zawala. 2♥ na 7♥: niższa, ale ten sam kolor, stoi. 4♣ zaczyna nową kolumnę. Stoją cztery kolumny, więc z talii odpadają dwie karty.
+
+
+Koniec
+
+ * Gra kończy się po turze, w której skończyła się talia.
+ * Wygrywasz, gdy odkrytych kart w zamku jest więcej niż odrzuconych. Przy równej liczbie przegrywasz.
+
+
+Warianty
+
+ * Z ozdobami (trudniej). Po tasowaniu odkryj obok talii 4 karty: to ozdoby.
+   Przed każdym przypływem możesz położyć jedną ozdobę na stojącą kolumnę. Musi pasować jak zwykła karta, zawalić kolumny nią nie wolno. Potem ją zakryj.
+   Taka kolumna jest gotowa: nie dokłada się do niej kart, tylko się ją przeskakuje. Do przypływu nadal się liczy.
+   Gdy wszystkie kolumny są gotowe, pierwszą kartę kładziesz na nową, z lewej albo z prawej. [P]
+   Na koniec przegrywasz, jeśli nie położyłeś wszystkich 4 ozdób albo w ozdobionych kolumnach jest razem mniej niż 16 odkrytych kart (bez ozdób). Jeśli warunki są spełnione, odkryj ozdoby, dolicz je do zamku i porównaj z odrzuconymi jak zwykle.
+ * Z jokerami: 54 karty. Joker ma kolor i wartość najwyższej odkrytej karty swojej kolumny (przy równych: ostatnio położonej). Położony jako pierwsza odkryta karta od razu się zawala. Na Stoliku tego nie ma.
+
+
+Podpowiedzi
+
+ * Kolumna z niską kartą na wierzchu przyjmie prawie wszystko, z królem już tylko swój kolor.
+ * Każda stojąca kolumna kosztuje przy każdym przypływie. Kilka wyższych kolumn jest lepszych niż wiele niskich.
+ * Dużo kart naraz to mniej przypływów, ale mniejszy wpływ na to, gdzie która trafi.
+ * Zawalenie jednej niskiej kolumny często się opłaca, jeśli reszta kart trafia dobrze.
+
+
+Skąd te liczby (sim/sandcastle.mjs, rada Stolika, 100 prób na decyzję, po 200 partii, błąd ok. 4)
+
+ * Mocny wygrywa 90%, z ozdobami 75%. Przypadkowe ruchy: 0%.
+ * Bez jednej z decyzji: przypadkowe układanie 4%, zawsze 4 karty 28%, bez odwracania 70%.
+ * Z ozdobami liczba dobieranych kart znaczy mniej: zawsze po 4 daje 66%.
+ * Partia: ok. 7 tur i 20 decyzji (z ozdobami 8 i 30), zawalają się średnio 2 kolumny, wynik ok. 25 : 22.

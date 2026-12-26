@@ -151,8 +151,9 @@ node gin-stolik.mjs 1200 bez rada prosty       Gin: bot Stolika z prostym gracze
  node skyline54.mjs 200 60,60 joker 2 pelna 1 6        Skyline 54: partii, próby A,B, czego A nie robi (ulica|joker|talia|duzo|odklada|wysoko|-), graczy 2-4, pelna|krotka, ziarno, wątków
  node spandauer.mjs 160 60,60 dodaj nie 1 6            Spandauer: rozdań, próby A,B, czego A nie robi (dodaj|wez|przestaw|uklady|kostka|-), kostka tak|nie, ziarno, wątków; MECZ=5 całe mecze, KAL=1 trafność oceny rąk, ODD=1 oddane rozdania dograne na próbę
  node across.mjs 60 mocny mocny 1 6                Across the Night, boty Stolika: partii, zbieg (mocny|prosty|losowy), detektyw (mocny|bezpytan|bezskoku|losowy), ziarno, wątków; PYT=oryg: pytania za darmo, MAPA=park|centrum, ILE=dogrywek zbiega na ruch
-node kamienice-pas.mjs 4 20000 '{}' '{"cap":6}'          Kamienice: które miejsce zajmuje gracz pasujący przez całe kupno; osób, partii, zasady (cap limit po kupnie, pol połowa przepada, fee0 płatny pas, ref, pays); boty stroją się pod każde zasady
- node sandcastle.mjs 100 150 - 1                 Sandcastle Solitaire, prototyp: partii, prób na ruch, czego nie robi (odwraca|ile|kolumna|losowy|-), ziarno
+ node kamienice-pas.mjs 4 20000 '{}' '{"cap":6}'          Kamienice: które miejsce zajmuje gracz pasujący przez całe kupno; osób, partii, zasady (cap limit po kupnie, pol połowa przepada, fee0 płatny pas, ref, pays); boty stroją się pod każde zasady
+ node farmer.mjs 300 60 - 1 6                      The Farmer and the Deal, prototyp: partii, prób na ruch, czego nie robi (skup|gleba|losowy|-), ziarno, wątków; CZYNSZ=15
+ node sandcastle.mjs 200 100 zwykly - 1 6          Sandcastle Solitaire, rada Stolika: partii, prób, zwykly|ozdoby, czego nie robi (odwraca|ile|kolumna|losowy|-), ziarno, wątków
  node equi.mjs 1200 100 4 1                       Equilibriscola: rozdań, prób, osoby (4|2), ziarno: co wygrywa licytację, ile wykonanych (LIC=oryg: oryginalna); „wagi 1500”: wycena ręki
  node himilo-stolik.mjs gra 5 400 200 1 mysli mysli n   Hi MiLo! na bocie Stolika: osoby (5|4|3|s6|s4), rozdań, prób, ziarno, gracze, role, trudność; „wagi 5 6000”: wycena ręki
  node himilo.mjs 5 400 25 1                       Hi MiLo!, pierwsza wersja, zastąpiona (zapowiedzi były w niej prawie losowe): tryb (solo|solo4|3|4|5), partii, prób, ziarno, [podaj] = bez podawania kart
