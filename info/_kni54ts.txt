@@ -224,4 +224,14 @@ NOCNA STRAŻ GOTOWA (2026-12-27, opcja „Cel” na Stoliku; 280 partii, błąd 
  * Mniejszy świat sam nie zmienia nic (54%), dlatego krótsza partia skraca też noce.
  * Gracz odchodzi od startu najwyżej na 4-5 pól (podstawa 9), pól odkrywa 19 zamiast 34. To gra o obronie, nie o wędrówce.
  * Waga powrotu na start 25-120 i kary za wroga na starcie 15-80 dają to samo (47-50%).
- Następne: przymiarka bohaterów.
+
+BOHATEROWIE, PRZYMIARKA (2026-12-27, tylko symulator: opcja boh w sim/kni54ts-trzon.mjs; cel miasta, zwykły poziom, 120-240 partii na wiersz, błąd 3-4,5; podstawa 44-49%)
+ * Pytanie: czy bohater każe grać inaczej, czy tylko pomaga. Porównanie: skład talii, akcje, droga i sześć ręcznie ułożonych stylów gracza na każdym bohaterze.
+ * Uparty, wersja „przy talii do ośmiu kart (z ranami) jedno »jeszcze raz« więcej”: 53-60%. JEDYNY WYRAŹNIE INNY: talia 10,4 karty zamiast 13,7, zdobyć 3,2 zamiast 5, po pustych polach chodzi 3,8 raza zamiast 8,7. Próg siedmiu kart 38%, dziesięciu 79%.
+ * Dyplomata (♦ przekupuje wroga na polu, poza miastem: od razu do talii, bez awansu): 61-62%. Trzy przekupstwa na partię, zdobyć 2,7 zamiast 5, talia podobna. Pośrodku: inna droga do tej samej talii.
+ * Zwiadowca (puste pole bez rany): 60-64%. Premia: po pustych polach chodzi tyle samo, tylko rzadziej usuwa rany.
+ * Płatnerz (dwie zbroje, każda chroni i raz dziennie bije): 64%. Premia: 10 uderzeń zbroją zamiast 7, reszta bez zmian.
+ * Berserker (as albo dwójka w ataku o 2 mocniejsze): 54-58%. Premia: gracz, który celowo zbiera rany, wygrywa rzadziej (24%), bo rany skracają dzień.
+ * Style: żaden bohater nie potrzebuje własnego stylu. Różnice z pierwszego przebiegu (Uparty „ruch”, Zwiadowca „rany”) na nowych ziarnach zniknęły.
+ * Zastrzeżenie: gracz jest prosty, a wagi pod bohaterów nie były strojone, więc „tylko premia” znaczy: nic innego nie było widać.
+ Wniosek: na Stolik proponowany Uparty, ewentualnie Dyplomata. Pozostali trzej w tej postaci nie przechodzą próby różnorodności. Czeka na decyzję usera.
