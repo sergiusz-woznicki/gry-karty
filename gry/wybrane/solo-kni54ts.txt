@@ -158,6 +158,19 @@ Jeńcy zamiast miast [Z]
  * Przegrywasz też jak w podstawie, przy sześciu kartach wroga (łatwy siedmiu, szybki pięciu). Zaawansowany: sześciu, a jeńcy nie pomagają.
 
 
+Nocna straż zamiast miast [Z]
+
+ Inny cel, reszta zasad ta sama. Reguł miast nie ma, wróg nie zbiera kart.
+ * Przygotowanie: potasuj 5-10, W, D i wszystkich czterech królów w jedną talię. Król to zwykły wróg: wejście 25, wartość 25.
+ * W nocy najwyższa odkryta karta świata staje na polu startu (remis: ta bliżej startu; nic odkrytego: wierzch talii świata). Od siódmej nocy podchodzą dwie. Tych, którzy już stoją na starcie, nie liczysz.
+ * Wejście na pole startu kosztuje zawsze 1, choćby ktoś tam stał. Pustego dotyczy zwykła rana.
+ * Na starcie wybierasz, kogo bijesz, a nadwyżka ataku przechodzi na następnego. Uderzają wszyscy, którzy zostali.
+ * Po nocy stoi tam trzech: przegrywasz. Po ósmej nocy jest ich mniej: wygrywasz.
+ * Łatwy: dwie karty podchodzą dopiero ósmej nocy. Zaawansowany: od szóstej. Szybki: siedem nocy, dwie od piątej.
+ * Krótsza partia: noc mniej, a dwie karty podchodzą noc wcześniej.
+ * Podejdzie najsilniejszy z odkrytych, więc widzisz go od rana. Możesz go wcześniej pobić, a nowych pól lepiej nie odkrywać wieczorem.
+
+
 Dodatki [Z]
 
  Każdy osobno, można je łączyć dowolnie, także z każdym celem. Każdy oprócz krótszej partii ułatwia grę.
@@ -199,4 +212,6 @@ Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układ
  * Dodatki w pełnej partii (200 partii, błąd 3,5; bez nich 51%): mana 74%, pomocnik 69%, awans z łupem 64%, jasne i ciemne dni 63%.
  * Krótsza partia to 85 zagrań zamiast 100 i 15 tur zamiast 18. Sama 27%, z pomocnikiem 42%, z łupem 47%, z maną 50%, z jasnymi i ciemnymi dniami 42%, z pomocnikiem i łupem 61%, z pomocnikiem i maną 69%, ze wszystkim 78% (300 partii, błąd 3). Ze wszystkim na szybkim: 54%.
  * Krótsza partia w kopalniach: 32%, z pomocnikiem 58%. W jaskiniach: 24%, z pomocnikiem 49%. Pełne jaskinie z pomocnikiem: 71%. Jeńcy: krótsza partia 27%, z pomocnikiem 39%, pełna z pomocnikiem 66%.
+ * Nocna straż: łatwy 67%, zwykły 48%, zaawansowany 32%, szybki 26% (280 partii, błąd 3), około 14 tur. Bez zdobywania 8%, bez awansu 31%. Krótsza partia 47%, z pomocnikiem 56%, pełna z pomocnikiem 59%.
+ * W straży gracz odchodzi od startu najwyżej na 4-5 pól, w podstawie na 9. Przy jednym wrogu na noc do końca było 77% i kto przeżył siódmą noc, już nie przegrywał, stąd dwóch pod koniec.
  * Odpadły: usuwanie kilku kart naraz i darmowe puste pola (gra nie jest przez to krótsza), stała droga awansu (sama ręka 28%, samo „jeszcze raz” 52%, więc nie ma wyboru).

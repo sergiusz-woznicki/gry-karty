@@ -210,10 +210,18 @@ JEŃCY (2026-12-26, sim/kni54ts-trzon.mjs; opcja „Cel” na Stoliku)
  * Zasłanianie (jeniec przyjmuje ciosy i przepada): prosty gracz nie użył ani razu. Odpadło.
  * Zaawansowany z całą czwórką to 8%, dlatego zamiast tego jeńcy nie pomagają (22%).
 
-NOCNA STRAŻ, PRZYMIARKA (2026-12-26, tylko symulator: opcje straz, ilu, dwoch w sim/kni54ts-trzon.mjs; 280 partii, błąd 3)
+NOCNA STRAŻ, PRZYMIARKA (2026-12-26; 280 partii, błąd 3)
  * Zasady próby: miast nie ma, królowie to zwykli wrogowie. W nocy najwyższa odkryta karta staje na polu startu. Trzech na starcie: przegrana. Przetrwane noce: wygrana. Wejście na start zawsze za 1.
  * Jeden wróg na noc: 7, 8 i 10 nocy dają tyle samo, 77%. Kto przeżył siódmą noc, już nie przegrywa, więc końcówka jest bez napięcia. Bez awansu 72%, bez zdobywania 61%.
  * Dwóch na noc od szóstej nocy, 8 nocy: 42%. Od piątej: 25%. To lepszy kierunek.
  * Gracz musi pilnować startu: waga wroc 25-150 daje 77%, waga 6 daje 66%. Do pomiarów brać 60.
  * Do sprawdzenia: awans i zdobywanie przy dwóch od szóstej nocy, 7 nocy, czy gracz wychodzi dalej niż kilka pól od startu, łatwy i szybki.
- Następne: dokończyć Nocną straż, potem przymiarka bohaterów.
+
+NOCNA STRAŻ GOTOWA (2026-12-27, opcja „Cel” na Stoliku; 280 partii, błąd 3)
+ * Osiem nocy, dwóch od siódmej: 48%, 13,8 tury. Bez awansu 31%, bez zdobywania 8%, bez obrony 44%.
+ * Inne liczby [noce, od której dwóch]: 8/8 67%, 8/6 32%, 8/5 19%, 9/7 43%, 7/6 42%, 7/5 26%. Wczorajsze 42% dla 8/6 się nie potwierdziło, jest 32-33%.
+ * Przegrana dopiero przy czterech na starcie: 73% (8/6) i 65% (8/5). Trzech wystarcza.
+ * Mniejszy świat sam nie zmienia nic (54%), dlatego krótsza partia skraca też noce.
+ * Gracz odchodzi od startu najwyżej na 4-5 pól (podstawa 9), pól odkrywa 19 zamiast 34. To gra o obronie, nie o wędrówce.
+ * Waga powrotu na start 25-120 i kary za wroga na starcie 15-80 dają to samo (47-50%).
+ Następne: przymiarka bohaterów.
