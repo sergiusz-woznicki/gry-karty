@@ -4,9 +4,20 @@ Stan 2026-12-26: tylko pomysły, nic nie zmierzone i nic nie zaczęte. User najp
 Pomysł usera: Kni54ts jako baza, do tego różnorodność z Mage Knight: bohaterowie i scenariusze.
 Gra: gry/wybrane/solo-kni54ts.txt, stolik/gry/kni54ts.js, sim/kni54ts*.mjs.
 
+DECYZJE USERA (2026-12-26)
+ * Najważniejsze są scenariusze, bo dają różne cele: eksploracja jaskiń, wyzwolenie kopalń, zamiast sztampowego podboju dwóch miast.
+ * Nie naruszyć balansu i zwartości obecnej wersji. Gra jest mała, a złożoność ma już 4. Dlatego wyraźne, opcjonalne warianty albo wręcz osobne pozycje na bazie podstawy, a nie rozpychanie bazy.
+ * Pobity wróg jako pomocnik oraz dzień i noc: tak, najchętniej. Ulepszanie posiadanej karty, droga na stałe i para w kolorze: też tak.
+ * Taktykę dnia najmniej cenił w Mage Knight; może w małej formie będzie lepsza. Bez pośpiechu.
+
+
 ZAŁOŻENIA
+ * Podstawa zostaje bez zmian: te same zasady, plik i wyniki pomiarów. Nic z tego szkicu do niej nie wchodzi.
+ * Scenariusz podmienia, nie dokłada: nowy cel zamiast dwóch miast, a nie obok nich. Reguły miast wtedy znikają, więc złożoność zostaje przy 4.
+ * W jednym scenariuszu najwyżej jeden nowy mechanizm (pomocnik, dzień i noc...), ten, który pasuje do celu. Nie ma trybu „wszystko naraz”.
+ * Mały scenariusz (inny cel, reszta ta sama) to opcja w Kni54ts. Gdy zmienia zegar, rany albo talię, to osobna pozycja z własnym plikiem zasad, który da się przeczytać bez podstawy.
  * Zwykła talia, własne nazwy i teksty. Z Mage Knight (MK) i Mage Lite (ML) bierzemy mechanizmy, nie treść: ML jest tylko do użytku osobistego, a Stolik jest publiczny.
- * Oryginał zostaje domyślny. Bohater i scenariusz to dwa osobne wybory przed grą.
+ * Oryginał zostaje domyślny. Najpierw scenariusze; bohaterowie później, jako osobny wybór przed grą, i nigdy obowiązkowo.
  * Jeden bohater = jedna własna reguła, najwyżej jeszcze inna talia startowa. Jeden scenariusz = inny cel, zegar albo układ świata. Wszystko ma się zmieścić w dwóch, trzech zdaniach.
  * Ma być inaczej, a nie tylko łatwiej. Najważniejszy brak dzisiaj: partia trwa 30-50 minut.
 
@@ -28,21 +39,32 @@ Z MK
  * Nocny: raz na noc zostawia sobie na następny dzień jedną kartę z ręki.
 
 
-SCENARIUSZE
+SCENARIUSZE (najważniejsze)
 
-Pierwszy do sprawdzenia
- * Wypad: jedno miasto i mniejszy świat. Cel: 15-20 minut.
+Nowe cele, pierwsze do sprawdzenia
+ * Jaskinie. Cel: zbadać cztery jaskinie i wrócić na start.
+     Jaskinia to pole z zakrytą kartą, oznaczone przy odkryciu świata (na przykład każda dziesiątka przykrywa następną kartę). Wchodzisz w ciemno i walczysz z tym, co wyjdzie. Pobity idzie do talii bez płacenia za zdobycie.
+     Decyzja: wejść teraz czy najpierw się wzmocnić, i czy starczy sił na powrót. Miast nie ma.
+     Nowy mechanizm: walka w ciemno.
+ * Kopalnie. Cel: wyzwolić cztery kopalnie, po jednej w każdym kolorze.
+     Kopalni pilnuje dama; kto ją pobije, wyzwala kopalnię. Od tej chwili kolor kopalni raz dziennie daje premię, na przykład +5 do zagrania w tym kolorze.
+     Decyzja: kolejność. Pierwsza kopalnia pomaga zdobyć następne, więc każda partia idzie inną drogą.
+     Nowy mechanizm: premia koloru.
 
-Dalsze
- * Pościg: jeden wróg ucieka po mapie, co noc o pole. Trzeba go dogonić i pobić.
- * Oblężenie: bronisz pola startu przez kilka nocy. Co noc podchodzi najwyższa odkryta karta.
- * Wyprawa: kilka krótkich partii z rzędu. Talia, zbroja i poziom przechodzą dalej, rany nie.
+Dalsze cele
+ * Jeńcy. Cel: odbić czterech waletów i doprowadzić ich na start. Pobity walet idzie z tobą jako pomocnik: działa raz dziennie i może przyjąć za ciebie ranę, ale wtedy przepada.
+     Nowy mechanizm: pomocnik. Tu pasuje najlepiej, bo jest jednocześnie siłą i celem.
+ * Nocna straż. Cel: przetrwać na polu startu ustaloną liczbę nocy. W dzień chodzisz taniej i zbierasz siły, w nocy podchodzą najwyższe odkryte karty.
+     Nowy mechanizm: dzień i noc. Zegar inny niż w podstawie, więc raczej osobna pozycja.
+ * Pościg. Cel: dogonić jednego króla. Co noc idzie o pole i zabiera kartę, na której stanie, więc im później, tym silniejszy.
+     Nowy mechanizm: ruchomy wróg.
 
-Z MK
- * Rekonesans: wystarczy znaleźć oba miasta, bez zdobywania. Krótki, dobry na naukę.
- * Lochy: część kart świata leży zakryta. Kto wejdzie, walczy w ciemno, ale zdobycz bierze za darmo.
- * Wyzwolenie: na mapie są cztery damy, każda strzeże swojego miejsca. Pobij wszystkie przed ostatnią nocą.
- * Wódz: jeden król chodzi i zbiera po drodze karty. Im później go dopadniesz, tym jest silniejszy.
+Krótsze wersje podstawy
+ * Wypad: jedno miasto i mniejszy świat, 15-20 minut.
+ * Rekonesans: wystarczy znaleźć oba miasta. Dobry na naukę.
+
+Na koniec
+ * Wyprawa: kilka krótkich scenariuszy z rzędu. Talia, zbroja i poziom przechodzą dalej, rany nie. Osobna pozycja, dopiero gdy są co najmniej trzy sprawdzone scenariusze.
 
 
 MECHANIZMY DO PODPATRZENIA
@@ -58,23 +80,28 @@ Z ML
 Z MK
  * Mana: karta zagrana razem z drugą tego samego koloru działa mocniej. W Kni54ts: para w kolorze daje na przykład +3. Daje powód, by trzymać karty, i więcej niż jedną drogę budowania talii.
  * Dzień i noc na przemian: w dzień tańszy ruch, w nocy mocniejszy ♠. Zmienia plan co rundę.
- * Taktyka dnia: rano wybierasz jedną z kilku premii (karta więcej, wymiana ręki, dłuższy zegar), każdą raz na grę. Mała reguła, prawdziwa decyzja.
+ * Taktyka dnia: rano wybierasz jedną z kilku premii (karta więcej, wymiana ręki, dłuższy zegar), każdą raz na grę. Niski priorytet: user najmniej cenił to w MK. Ewentualnie w Wyprawie.
  * Jednostki: pobity wróg zostaje przed tobą jako pomocnik, działa raz dziennie i może przyjąć ranę za ciebie. Dziś pobity to tylko awans albo karta do talii.
  * Reputacja: za bicie słabszych od siebie jest gorsza, za silniejszych lepsza, a od niej zależy cena zdobycia. Raczej nie: kolejny licznik.
  * Walka w fazach (dystans, blok, obrażenia, atak) i żywioły. Nie brać: dużo zasad i liczenia, a kolory już teraz dają wrogom właściwości.
 
 
-MOJE TYPY (Claude)
- 1. Wypad, Zwiadowca, Berserker. Małe i od razu dają krótszą partię.
- 2. Taktyka dnia i jednostki. Najwięcej nowych decyzji za najmniej zasad.
- 3. Wyprawa, gdy krótka partia się sprawdzi: kampania z klocków.
- 4. Dwa życia kart: osobna próba na końcu, bo rusza zegar i rany.
+KOLEJNOŚĆ (propozycja Claude'a po uwagach usera)
+ 1. Kopalnie: najmniej nowych reguł, damy już są na mapie, a kolejność kopalń daje różne drogi. Jako opcja w Kni54ts.
+ 2. Jaskinie: inny rodzaj napięcia (ryzyko i powrót). Opcja, jeśli zmieści się bez nowego przygotowania świata.
+ 3. Jeńcy: pomocnicy. Opcja albo osobna pozycja, zależnie od liczby reguł.
+ 4. Nocna straż: dzień i noc. Osobna pozycja.
+ 5. Bohaterowie (Zwiadowca, Berserker), gdy scenariusze działają.
+ 6. Wyprawa i dwa życia kart: osobne próby na końcu.
 
 
 CO ZMIERZYĆ PRZED ZASADAMI
  * Punkt odniesienia: prosty gracz wygrywa na łatwym 46%, na zwykłym 25%, około 20 tur i 9 dni.
  * Bohaterowie mają wygrywać podobnie często, ale grać inaczej: porównać, jakie akcje robią i co trafia do talii.
  * Każda nowa reguła ma zachodzić (sim/kni54ts-akcje.mjs) i coś zmieniać: porównać z graczem, który jej nie używa.
+ * Podstawa po zmianach w kodzie ma dawać dokładnie te same wyniki co przedtem (te same ziarna).
+ * Scenariusz osobno: wygrane, długość partii i czy cel naprawdę zmienia grę, czyli czy gracz robi inne rzeczy niż przy dwóch miastach.
+ * Złożoność scenariusza najwyżej 4, z odjętymi regułami miast.
  * Dla Wypadu: ile tur trwa partia. Bez awansu wygranych powinno być wyraźnie mniej, inaczej gra jest za krótka, żeby talia rosła.
 
 
