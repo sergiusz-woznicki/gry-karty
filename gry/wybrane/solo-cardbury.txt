@@ -1,0 +1,66 @@
+CARDBURY
+Solo, ok. 10 min. Budujesz cztery wieżowce, a karty na ręce grożą smogiem i tłokiem. Autor: Iffix Y Santaph (2024).
+Talia: 52k, bez jokerów. As to 1, walet 11, dama 12, król 13.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: w każdej turze dokładasz jedną kartę do wieżowca w jej kolorze i dobierasz dwie. Trzy karty jednego koloru na ręce to smog, a pary w kilku kolorach to coraz większy tłok. Postaw całe miasto, zanim skończy się talia.
+
+
+Miasto
+
+ * Cztery wieżowce obok siebie: 4, 3, 2 i 1 karta. Każdy w innym kolorze.
+ * Karty w wieżowcu rosną ku górze. Mogą być dziury: 2 5 6 10.
+ * Kolory i kolejność budowy wybierasz sam. Wyższego niż w planie postawić nie wolno.
+ * [Z] Duże miasto, 5, 4, 3 i 2 karty, to oryginał. Jest bardzo trudne.
+
+
+Przygotowanie
+
+ * Połóż w rzędzie 4 zakryte karty, po jednej na miejsce pod wieżowiec. Nie podglądaj.
+ * Weź 3 karty na rękę. Wszystkie w jednym kolorze? Wtasuj je i weź nowe.
+
+
+Tura
+
+ 1. SMOG. Masz na ręce 3 lub więcej kart jednego koloru? Wszystkie karty tego koloru odłóż na zakryty stos smogu. Każdy taki raz to osobny stos.
+ 2. LUDNOŚĆ. Za każdy z tych punktów połóż zakrytą kartę z talii na stos ludności:
+    * za każdy komplet czterech kolorów na ręce,
+    * za każdy kolor ponad pierwszy, w którym masz co najmniej 2 karty.
+ 3. BUDOWA. Musisz dołożyć jedną kartę z ręki:
+    * na wieżowiec w jej kolorze, wyższą niż jego szczyt: przejdź do 4,
+    * albo na wolne miejsce, jeśli tego koloru jeszcze nie ma: weź na rękę zakrytą kartę spod spodu i od razu zacznij nową turę.
+ 4. DOBIERANIE. Weź 2 karty z talii.
+
+Przykład do ludności: na ręce 2♣ 2♥ 1♦ 1♠. Jest jeden komplet i pary w dwóch kolorach, więc 1 + 1 = 2 karty.
+
+
+Burzenie
+
+ Nic nie pasuje? Wybierz wieżowiec i zdejmuj z niego karty od góry, aż będziesz mógł coś dołożyć. Zdjęte karty wypadają z gry.
+ * [P] Zburzyłeś cały i nadal nic nie pasuje: burz następny.
+ * [P] Na miejscu, z którego karta spod spodu już zniknęła, nowy wieżowiec to zwykła budowa: dobierasz 2 karty.
+
+
+Koniec
+
+ Wygrywasz, gdy stoją wszystkie cztery wieżowce. Przegrywasz od razu, gdy:
+ * masz szósty stos smogu,
+ * smog zabrał ci całą rękę,
+ * kart ludności jest więcej niż wynosi najwyższa karta na szczycie któregoś wieżowca,
+ * skończyła się talia.
+
+
+Podpowiedzi
+
+ * Wysoka karta na szczycie to miejsce dla ludzi. Dobrze szybko postawić króla na wieżowcu z jednej karty.
+ * Trzymaj na ręce mało par. Jedna para nic nie kosztuje, dwie już tak.
+ * Zakryte karty pod wieżowcami to darmowe tury bez dobierania z talii. Zostaw je na chwilę, gdy ręka robi się groźna.
+
+
+Skąd te liczby (sim/cardbury.mjs, bot Stolika)
+
+ * Małe miasto: mocny (1000 prób na ruch) wygrywa 70% (600 partii, błąd 2), z dziesięć razy krótszym namysłem 48%, prosta reguła 30%, przypadkowy 5%.
+ * Duże miasto, z oryginału: mocny 15% (300 partii, błąd 2), prosta reguła 4%, przypadkowy 0%. Dlatego domyślne jest małe.
+ * W turze średnio 3-4 ruchy do wyboru, w ponad jednej czwartej tur tylko jeden. Wieżowiec burzysz ok. 5 razy na partię.
+ * Najczęstsze przegrane mocnego w małym mieście: smog zabrał całą rękę 13%, szósty stos smogu 7%, ludność 5%, talia 5%.
+ * Przegrana dopiero przy ósmym stosie smogu nic nie zmienia, dlatego takiej opcji nie ma.

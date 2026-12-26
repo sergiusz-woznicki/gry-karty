@@ -1,0 +1,53 @@
+BUBBLE GUM
+2 os, ok. 15 min. Lewowa, w której wygrane lewy nadmuchują balon, a za duży balon pęka. Autor: kota konno (2024).
+Talia: 24 karty, czyli A-6 w czterech kolorach (52k bez 7-K). As to 1.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: za wygraną lewę kładziesz kartę rywala do swojego balonu. Kto przegra, bierze na rękę kartę, która go pobiła. Po 10 lewach wygrywa pełniejszy balon, ale przy 15 balon pęka i przepada wszystko, co w nim było.
+
+
+Przygotowanie
+
+ * Każdy dostaje 10 kart. Wierzchnią kartę z pozostałych czterech odkryjcie: jej kolor to atu. Ta karta nie gra.
+ * Zaczyna dowolny gracz, w następnym rozdaniu drugi.
+
+
+Lewa
+
+ 1. Wychodzący zagrywa dowolną kartę. Drugi musi dołożyć do koloru; jeśli go nie ma, zagrywa, co chce.
+ 2. Kto bierze:
+    * ten sam kolor: wyższa karta,
+    * różne kolory: atu,
+    * różne kolory bez atu: wychodzący.
+ 3. Wygrany kładzie kartę RYWALA odkrytą w swoim balonie.
+ 4. Przegrany bierze na rękę kartę, która go pobiła. Potem odrzuca zakrytą jedną kartę z ręki, może tę samą.
+ 5. Wygrany wychodzi do następnej lewy.
+
+
+Trzask!
+
+ Gdy w balonie jest razem 15 albo więcej, balon pęka. Odrzuć z niego wszystkie karty i dmuchaj od zera.
+
+
+Koniec
+
+ * Po 10 lewach rozdanie wygrywa większa suma w balonie. Przy równych: więcej kart w balonie. Dalej równo: rozdanie liczy się obu.
+ * Kto pierwszy wygra 2 rozdania, wygrywa. Jeśli obaj naraz, grajcie dalej, aż ktoś prowadzi.
+ * [Z] Mniej losu: grajcie do 4 wygranych rozdań.
+
+
+Podpowiedzi
+
+ * Zaglądaj do obu balonów. Rywal ma 11? Daj mu wygrać lewę z twoją czwórką albo wyższą kartą, a balon pęknie.
+ * Czasem warto przegrać lewę: dostajesz na rękę mocną kartę, a rywal bierze twoją słabą.
+ * Liczy się balon po ostatniej lewie, więc wcześniejszy trzask da się odrobić, a późny nie.
+ * Pamiętaj, jaką kartą pobiłeś rywala: mógł ją zatrzymać.
+
+
+Skąd te liczby (sim/bubble.mjs, bot Stolika)
+
+ * Te same karty z obu stron, jedno rozdanie. Mocny (1000 prób na ruch) wygrywa z losowym 86% (800 rozdań, błąd 1), a z pięć razy krótszym namysłem 56% (1200 rozdań, błąd 1).
+ * Prosta reguła „bierz, póki nie pękniesz” nie wystarcza: z losowym graczem 46%, bot (300 prób) wygrywa z nią 91%. Czekanie z braniem na drugą połowę rozdania daje tyle samo co ona: 46%.
+ * Karta do wyboru jest w 7-8 z 10 lew, średnio 4 karty. Mocny może i wziąć lewę, i ją oddać ok. 1,4 raza na rozdanie, z czego 1 raz oddaje. Kto bierze zawsze, gdy może bez trzasku, wygrywa 45%.
+ * Odrzut jest zakryty nie bez powodu. Kto zawsze odrzuca wziętą kartę, wygrywa 42%. Z rywalem, który na to nie zważa, wygrywał 64%, a z takim, który o tym wie, 50%.
+ * Zaczynający wygrywa 49-53%. Trzask zdarza się średnio raz na rozdanie, licząc obu graczy.
