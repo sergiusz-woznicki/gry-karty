@@ -209,4 +209,11 @@ JEŃCY (2026-12-26, sim/kni54ts-trzon.mjs; opcja „Cel” na Stoliku)
  * Odpadły: sam walet bez damy 92%, damy bez królów 2%, wróg nie zabiera jeńców 89%, pomoc wszystkich jeńców naraz (zdobywanie martwe), pomoc za połowę 46%.
  * Zasłanianie (jeniec przyjmuje ciosy i przepada): prosty gracz nie użył ani razu. Odpadło.
  * Zaawansowany z całą czwórką to 8%, dlatego zamiast tego jeńcy nie pomagają (22%).
- Następne: Nocna straż, potem przymiarka bohaterów.
+
+NOCNA STRAŻ, PRZYMIARKA (2026-12-26, tylko symulator: opcje straz, ilu, dwoch w sim/kni54ts-trzon.mjs; 280 partii, błąd 3)
+ * Zasady próby: miast nie ma, królowie to zwykli wrogowie. W nocy najwyższa odkryta karta staje na polu startu. Trzech na starcie: przegrana. Przetrwane noce: wygrana. Wejście na start zawsze za 1.
+ * Jeden wróg na noc: 7, 8 i 10 nocy dają tyle samo, 77%. Kto przeżył siódmą noc, już nie przegrywa, więc końcówka jest bez napięcia. Bez awansu 72%, bez zdobywania 61%.
+ * Dwóch na noc od szóstej nocy, 8 nocy: 42%. Od piątej: 25%. To lepszy kierunek.
+ * Gracz musi pilnować startu: waga wroc 25-150 daje 77%, waga 6 daje 66%. Do pomiarów brać 60.
+ * Do sprawdzenia: awans i zdobywanie przy dwóch od szóstej nocy, 7 nocy, czy gracz wychodzi dalej niż kilka pól od startu, łatwy i szybki.
+ Następne: dokończyć Nocną straż, potem przymiarka bohaterów.
