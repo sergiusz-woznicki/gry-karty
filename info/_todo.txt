@@ -56,7 +56,7 @@ MOŻE KIEDYŚ
 - Do decyzji po zagraniu: Przyjęcie (mocny bot 90 / 80 / 63%, zasady 67 / 51 / 44); próg w Zielniku (6 -> 7 roślin) i cel we Wspólnym śnie (9), bo mocny bot wygrywa ok. 90% i więcej.
 - Bukiety Mamusi na Stoliku: ręczne przesadzanie stołu (w Machiavellim zrobione 2026-12-21: Przekładaj sam; mechanizm do przeniesienia), jeśli po zagraniu wyjdzie za łatwo albo nudno (teraz aplikacja sama rozcina ścieżki, a to główna łamigłówka gry).
 - Konstrukcja na Stoliku (zaparkowana 2026-12-17, miód +1): wersja krótka, 6 kart w górę, użyty król odpada. Zasady: gry/wybrane/inne-konstrukcja.txt, bot do wzięcia z sim/konstrukcja.mjs. Do rozwiązania: duża plansza na ekranie, partie zakleszczone blokadami (rzadkie).
-- Rozbudowa Kni54ts o bohaterów i scenariusze: szkic w info/_kni54ts.txt. Dopiero gdy user dogra to, co jest (2026-12-26).
+- Rozbudowa Kni54ts o bohaterów i scenariusze: szkic w info/_kni54ts.txt. User zagrał (4) i podstawa jest poprawiona 2026-12-26; scenariusze czekają na jego zgodę.
 
 ANGIELSKI (bardzo niski priorytet; decyzja 2026-12-18: kod nigdy, reszta opcjonalnie i dopiero po ustabilizowaniu kolekcji)
 Wycena 2026-12-18 (sesja = ok. jedna gra Muminków dziś). Poziomy 1 i 2 idą w parze: zasady w aplikacji, spis, filtry i prompt "Zapytaj" biorą tekst z gry/*.txt i info/_spis.txt.
@@ -69,6 +69,7 @@ ROZBUDOWA KOLEKCJI
 Wszystko w info/_kandydaci.txt: stan i kolejność na górze, źródła na końcu.
  [x] Gry [NIEZNANE] przeczytane 2026-12-25: 14 w kolejce, 9 do decyzji, reszta odradzana, 8 bez dostępnych zasad.
  [x] NASTĘPNE (zgoda usera 2026-12-25, trzy ostatnie dodał 2026-12-26): gry [CZEKA] z info/_kandydaci.txt po kolei od góry (Kni54ts, Hi MiLo!, Dibble, Equilibriscola, Deprived, Finesse, Sacrifice, Skyline 54, Spandauer, Across the Night, Sandcastle Solitaire, The Farmer and the Deal, Android Whist, Chapel, Teutons, Realms & Royals, Clearing, Lepidoptery, Alice's Nightmares i The Sixth Crypt (Ranicide) i Mancarda Rummy, Bubble Gum, Cardbury i The Franciscan Diamond zrobione). Kolejka pusta.
+ [x] Grupa Klimatyczne zlikwidowana 2026-12-26 (user): gry w grupach wg mechaniki, nowa grupa Budowanie talii, klimat jako pole „Typ” w _spis.txt i filtr na stronie głównej.
  [x] Porządki: przejrzyj dodane i zobacz czy nie przesunąć do Klimatyczne, zwlaszcza z Zdobywanie kart (np. Industry, Skyline, 7 waters: opisy na str głównej opisują je w terminach klimatycznych a nie (tylko) mechanicznych). Zrobione 2026-12-26: przeniesione Industry, Skyline 54, Seven Waters, Deprived!, Paparazzi, River Rats, The Farmer and the Deal, Chapel, Swamp, Loot the Loop, Sandcastle, Feast Regale. Zasada: krótki opis mówi, kim jesteś i co robisz, a karty są konkretnymi rzeczami; klimat tylko w nazwie (Packs Kingdoms, Teutons, Kamienice, Melders High, Black Snake) nie wystarcza.
 
 [ZROBIONE] SIŁA PRZECIWNIKA (zrobione 2026-12-24)

@@ -5,6 +5,16 @@ Talia: 52k + 2 jokery. Do tego znacznik poziomu (kostka albo moneta).
 W skrócie: rycerz chodzi po świecie z kart. Bijesz wrogów, najlepszych bierzesz do swojej talii, zbierasz siły na dwa miasta. Co noc wróg zabiera jedną kartę świata. Gdy ma sześć, przegrywasz.
 
 Wartości: as 1, 2-10 jak na karcie, W 15, D 20, K 25. Joker nic.
+[P] = dopowiedziane tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+
+Trzy zegary
+
+ * TURA to jedna ręka. Zagrywasz, co chcesz, i dobierasz nową.
+ * DZIEŃ to talia ran, a nie twoja talia. Każda tura zabiera z niej trzy karty, czasem cztery, a każda rana jeszcze jedną. Gdy kart zabraknie, trwa ostatnia tura dnia. Zwykle dzień ma dwie albo trzy tury. Kończy się wcześniej, gdy nie masz kart w ręce i w talii albo gdy sam tak zdecydujesz.
+ * GRA to karty wroga. Co noc dostaje jedną. Szósta kończy grę.
+
+ Czyli: im mniej ran, tym dłuższy dzień, a im dłuższe dni, tym więcej zdążysz przed szóstą nocą. Miasta oddalają koniec, bo każde zabiera wrogowi kartę albo dwie.
 
 
 Przygotowanie
@@ -21,11 +31,13 @@ Przygotowanie
 Tura
 
  1. ZEGAR. Zrzuć trzy karty z talii ran. Trzecia to joker albo kolor karty, którą wróg zabrał ostatnio: zrzuć jeszcze jedną. Zabrakło kart: to ostatnia tura dnia.
- 2. AKCJE. Zagrywaj karty z ręki, ile chcesz i w dowolnej kolejności.
- 3. RANY. Wróg na twoim polu uderza.
+ 2. AKCJE. Zagrywaj karty z ręki, ile chcesz i w dowolnej kolejności. Możesz przeplatać: ruch, walka, znowu ruch.
+ 3. CIOS. Każdy wróg, który stoi na twoim polu, uderza (patrz Rany).
  4. AWANS, jeśli cię stać.
- 5. Możesz odrzucić jedną kartę. Dobierz do pełnej ręki. Talia pusta: grasz tym, co masz.
- 6. Ostatnia tura dnia, pusta ręka i talia albo masz dość: NOC.
+ 5. Możesz odrzucić jedną kartę. Reszta ręki zostaje. Dobierz do pełnej ręki. Twoja talia jest pusta: grasz tym, co masz, odrzuconych nie tasujesz aż do nocy.
+ 6. Ostatnia tura dnia, pusta ręka i talia albo masz dość: NOC. Inaczej następna tura.
+
+ PRZEGRUPOWANIE [Z]: raz na turę, w dowolnej chwili kroku 2, odrzuć całą resztę ręki, dobierz tyle samo kart i weź ranę. Nie można, gdy twoja talia albo talia ran jest pusta. To ratunek, gdy masz same ataki, a chcesz iść, albo odwrotnie.
 
 
 Do czego jest karta
@@ -37,6 +49,7 @@ Do czego jest karta
  * ZDOBYCIE: ♦ wartość.
  * Karta bokiem: każda oprócz jokera działa jak 1 dowolnego koloru. Czyli zawsze 2 ruchu albo 1 mocnego ataku.
  * Kart do jednej akcji możesz zagrać kilka, wartości się dodają.
+ * Przykład: 4♥ to 8 ruchu, usunięcie karty do 4 albo bokiem 1 ataku.
  * JESZCZE RAZ: zagranej karty możesz użyć drugi raz, tak samo albo inaczej. Ile kart na turę, mówi poziom.
 
  Ruch
@@ -58,12 +71,16 @@ Do czego jest karta
 
  Zdobycie
  * Jeden pobity o tej wartości albo niższej idzie na wierzch twojej talii.
- * ♠ może zamiast tego zostać zbroją. Stara zbroja wypada z gry albo idzie na wierzch talii.
+ * ♠ może zamiast tego zostać zbroją. Wystarczy wtedy połowa jego wartości, w górę: W♠ kosztuje 8 [Z]. Stara zbroja wypada z gry albo idzie na wierzch talii.
+
+ Uderzenie zbroją [Z]
+ * Raz dziennie dodaj do ataku całą wartość zbroi i obróć ją. To atak ♠, więc na wroga ♣ potrzebna jest jeszcze ♣.
+ * Obrócona zbroja do nocy nie chroni: każdy wróg, który wtedy uderzy, zadaje trzy rany, chyba że się bronisz. Nowa zbroja od razu jest gotowa.
 
 
 Rany
 
- * Porównaj wroga ze zbroją i obroną razem. Nie większy: nic. Większy: jedna rana. Co najmniej dwa razy większy: dwie. Trzy razy: trzy.
+ * Porównaj wroga ze zbroją i obroną razem, każdego osobno. Nie większy: nic. Większy: jedna rana. Co najmniej dwa razy większy: dwie. Trzy razy: trzy. Przykład: zbroja 5, D (20) zadaje trzy, a po obronie za 6 już tylko jedną.
  * Rana to wierzch talii ran, prosto na rękę. Asami i dwójkami grasz jak zwykłymi kartami, jokerem nie można.
  * Talia ran pusta: nie bierzesz już ran, a ta tura jest ostatnia tego dnia.
  * Karty, którymi się broniłeś, wracają na rękę, jeśli ktoś cię atakował.
@@ -100,6 +117,7 @@ Warianty
  * Łatwy: przegrywasz przy siedmiu kartach wroga. Szybki: przy pięciu.
  * Zaawansowany: niepobite karty wroga w miastach dalej się liczą.
  * Trzy karty w drugim mieście: dostaje najwyższą i najniższą kartę wroga.
+ * Oryginał: bez przegrupowania i uderzenia zbroją, a zbroja kosztuje pełną wartość. Wyraźnie trudniej.
  * Mało miejsca: w nocy, po zabraniu karty, wszystkie karty świata zsuń w dół, potem w lewo, aż znikną puste pola. Rycerz jedzie ze swoją kartą. Potem uzupełnij pola wokół niego. [P: uzupełnienie]
 
  [P]: tego oryginał nie mówi, dopowiedziane tutaj.
@@ -108,16 +126,20 @@ Warianty
 Podpowiedzi
 
  * Pierwszego dnia bij małe karty i od razu bierz je do talii. ♦ są najlepsze, bo pomagają zdobyć następne.
+ * Zbroją uderzaj, gdy to pobije ostatniego wroga na polu albo gdy talia ran jest pusta: wtedy brak ochrony nic nie kosztuje.
  * Rany skracają dzień, bo talia ran jest zegarem. Usuwaj je, najlepiej asem albo dwójką.
  * W ostatniej turze dnia, gdy talia ran jest pusta, chodzenie po pustych polach i stanie przy silnym wrogu nic nie kosztuje. To dobra chwila, żeby wejść do miasta i bić od rana.
  * Dwa pola po 1 ruchu i dwie rany bywają tańsze niż przejście przez damę.
  * Atak nie przechodzi na następną turę, a król kosztuje 25. Zanim pójdziesz do miasta, miej w talii tyle ♠ i ♣, żeby zebrać 25 w jednej turze.
 
 
-Skąd te liczby (sim/kni54ts.mjs, sim/kni54ts-akcje.mjs; prosty gracz po 1000 partii)
+Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układa całą turę naraz, ale nie wybiega dalej)
 
- * Prosty układa całą turę naraz, ale nie wybiega dalej. Wygrywa: łatwy 46%, zwykły 25%, zaawansowany 12%, szybki 8%. Losowy na łatwym nie wygrał ani razu na 300.
- * Mocny (sprawdza ruch dogrywkami) wygrywa na łatwym tyle samo co prosty, po 56 partii, błąd około 7 punktów. Ile wygrałby bardzo dobry człowiek, nie wiadomo.
- * Partia to około 20 tur i 9 dni.
- * Awans jest konieczny: bez niego na łatwym 6% wygranych. Wygrane partie kończą się zwykle na poziomie 3 albo 4.
- * Zbroja mało zmienia. Wymiana raz na kilka partii nie szkodzi, wymieniana za wszelką cenę obniża wygrane z 47% do 32%: mocny ♠ jest więcej wart jako atak.
+ * Z poprawkami wygrywa: łatwy 73%, zwykły 49%, zaawansowany 27%, szybki 20% (700 partii, błąd 2).
+ * Oryginał: łatwy 46%, zwykły 25%, zaawansowany 12%, szybki 8% (1000 partii). Ile wygrałby bardzo dobry człowiek, nie wiadomo.
+ * Partia to około 18 tur i 8 dni.
+ * Zdobywanie jest konieczne: bez niego w oryginale 0% z 400 partii. Prosty gracz zdobywa średnio 5 kart na partię.
+ * Awans też: bez niego w oryginale na łatwym 6%. Wygrane partie kończą się zwykle na poziomie 3 albo 4.
+ * Zbroja w oryginale była martwa: wymiana nic nie dawała. Teraz gracz uderza nią 7 razy na partię, a bez wymiany wygrywa 45% zamiast 49%. Przy pełnej cenie wymiana nadal nic nie dawała, stąd połowa.
+ * Każdy kolor na zbroję odpadł: zbroja wypierała wtedy zdobywanie do talii.
+ * Przegrupowanie zdarza się raz na partię, a bez niego wygranych jest 43% zamiast 49%.

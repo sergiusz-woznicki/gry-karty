@@ -4,6 +4,12 @@ Stan 2026-12-26: tylko pomysły, nic nie zmierzone i nic nie zaczęte. User najp
 Pomysł usera: Kni54ts jako baza, do tego różnorodność z Mage Knight: bohaterowie i scenariusze.
 Gra: gry/wybrane/solo-kni54ts.txt, stolik/gry/kni54ts.js, sim/kni54ts*.mjs.
 
+PO PIERWSZEJ PARTII USERA (2026-12-26, łatwy, wygrana w 16 turach, ocena 4)
+ * Ciekawa adaptacja, warta dopracowania. Żmudna jak oryginał, to cena warta zapłaty. Gubił się: kiedy kończy się tura, dzień, gra; mapa za mała; zdobywanie i zbroja prawie nieużywane; irytowała ręka z samą walką, gdy chciał iść.
+ * Zrobione tego dnia, domyślnie włączone (opcja Reguły, oryginał zostaje): uderzenie zbroją raz dziennie, zbroja za połowę wartości, przegrupowanie za ranę. Pomiary na końcu zasad; punkt odniesienia dla scenariuszy to teraz 49% na zwykłym, 73% na łatwym.
+ * Ekran: opisy obok mapy, mapa przewijana, trzy zegary, kogo wróg zabierze w nocy, skład talii, postój po nocy.
+ * Zdobywanie nie było martwe: bez niego 0% wygranych.
+
 DECYZJE USERA (2026-12-26)
  * Najważniejsze są scenariusze, bo dają różne cele: eksploracja jaskiń, wyzwolenie kopalń, zamiast sztampowego podboju dwóch miast.
  * Nie naruszyć balansu i zwartości obecnej wersji. Gra jest mała, a złożoność ma już 4. Dlatego wyraźne, opcjonalne warianty albo wręcz osobne pozycje na bazie podstawy, a nie rozpychanie bazy.

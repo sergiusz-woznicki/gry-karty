@@ -62,7 +62,7 @@ WSPINACZKOWE
  * Tichu -> Cuttle (MOC), Trzy rzędy (POK)
  * Skitgubbe -> The Emissary (LEW), 8 Zamków (LEW)
 
-KLIMATYCZNE
+KLIMATYCZNE (dawna grupa, od 2026-12-26 cecha „Typ” w _spis.txt)
  * 8 Zamków -> The Crew (CEL), Półbrydż: solo i koop (DZI), 358 (CEL DZI)
  * The Emissary -> Lonely Hearts (CEL), The Crew (CEL), Skitgubbe (LEW)
  * Regicide -> ręcznie: Cztery stosy, The Crew

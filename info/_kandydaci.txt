@@ -48,11 +48,11 @@ WZORY (gry, które user lubi; środki tarczy, nie granice)
  * Brydż, drugi biegun: więcej zasad i złożoności, ale gra na lata, z technikami, strategią i teorią do szlifowania. Nawet pamiętanie, co zeszło, nie odstraszyło.
  * Mage Knight (inspiracja, „może być kulą w płot”): karty robią wszystko i można je grać na różne sposoby (słaba zawsze jako 1), napięcie, trochę losu, świat, przygoda. Nie: godziny grania, mapa, kości. Z małych partii da się złożyć kampanię, ale bez 15 minut rozkładania i zapisu.
 
-OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 34, ostatnia zmiana 2026-12-25)
+OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 35, ostatnia zmiana 2026-12-26)
  3 znaczy „mocny środek”, a nie „miernota”.
  6: Brydż, Patroni, The Crew
  5: Brydż z automą, Cuttle, Industry, Półbrydż
- 4: Feast Regale, Front, Jacks' Dream, Kamienice, Ninety-Nine, Pogranicze, Quarters, Rozkaz, Skyway, Slim Tricks
+ 4: Feast Regale, Front, Jacks' Dream, Kamienice, Kni54ts, Ninety-Nine, Pogranicze, Quarters, Rozkaz, Skyway, Slim Tricks
  3: Court, Cross Purposes, Haggis, Łańcuch, Optrita, Sąsiedzi
  2: Delfy, German Whist, Machiavelli, Oh Hell, Remik z rynkiem, Scopa i Scopone
  1: GOPS, Kwadrat, Mgła, Regicide, Zaciąg
