@@ -1,0 +1,64 @@
+TEUTONS
+2-4 os, ok. 20 min, rozdanie 3-5 min. Zbierasz na ręce liczby i figury w tym samym kolorze. Autor: Marek J. Kolcun (2023).
+Talia: 32k, od 7 do asa, bez jokerów.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, [Z] = moja zmiana.
+
+W skrócie: bierzesz kartę, odkładasz kartę. Każda figura coś robi, i gdy ją bierzesz, i gdy ją odkładasz. Szósta karta w puli kończy rozdanie.
+
+
+Rozdanie
+
+ * Po 6 kart. Jedna karta odkryta na stół: to pula. Reszta to zakryta talia.
+ * Zaczyna losowa osoba, potem zwycięzca poprzedniego rozdania.
+
+
+Tura
+
+ 1. Weź kartę: wierzchnią z talii albo z puli. Z puli tylko taką, na której nic nie leży.
+ 2. Odłóż kartę z ręki do puli, osobno. Nie może to być ta, którą przed chwilą wziąłeś z puli.
+
+
+Figury
+
+Działają od razu, gdy je bierzesz i gdy je odkładasz, ale tylko w turze tego, kto to robi. Figurę dobraną z talii pokazujesz.
+
+ * Walet: wybierz kartę z puli, także przykrytą, i włóż ją pod spód talii. W jej miejsce odkryj nową, osobno.
+ * Dama: każdy wybiera kartę z ręki i wszyscy naraz podają ją osobie po lewej.
+ * Król: wylosuj kartę z ręki wybranego rywala. Połóż ją w puli: obok, na innej karcie albo tuż pod wierzchnią. [P]
+   Rywal bierze w zamian wolną kartę z puli, ale nie tę i nie z tego samego stosu. Nie ma takiej: dobiera z talii. Jego karta nie działa.
+ * As: po tej turze masz jeszcze jedną. Drugi as w turze i as w dodatkowej turze nic już nie dodają. [P]
+
+
+Koniec rozdania
+
+ * Na koniec czyjejś tury w puli jest 6 kart albo więcej. Przykryte też się liczą.
+ * Skończyła się talia: koniec po tej turze. [P]
+ * Tyle tur z rzędu, ilu jest graczy, nikt nie wziął z talii: jej wierzchnia karta idzie do puli i nie działa. [Z] Bez tego rozdanie może się nie skończyć.
+
+
+Punkty
+
+ * W każdym kolorze: suma liczb razy liczba figur. As to też figura.
+ * Najwięcej punktów: wygrane rozdanie. Remis: nikt. [P]
+ * Kto pierwszy wygra 3 rozdania, wygrywa grę.
+
+ Przykład: 7♠ 10♠ A♠ J♠ 9♥ K♥ to 17 × 2 + 9 × 1 = 43.
+
+
+Podpowiedzi
+
+ * Figur nie oddawaj lekko: trzy karty koloru bez figury to zero.
+ * Celuj w jeden albo dwa kolory. Dwie figury i dwie wysokie liczby jednego koloru zwykle wystarczą.
+ * Pula nie rośnie, gdy z niej bierzesz. Prowadzisz: dobieraj z talii i kończ. Przegrywasz: bierz z puli.
+ * Rywal widzi, co bierzesz z puli. Ty patrz, jaki kolor zbiera on, i tego koloru mu nie odkładaj.
+ * Królem przykryj kartę, której rywal potrzebuje.
+ * Damę odkładaj, gdy masz na ręce zbędną kartę.
+
+
+Skąd te liczby (sim/teutons.mjs, bot Stolika)
+
+ * Te same karty na każdym miejscu. Mocny (1000 prób na ruch) przeciw prostemu, we dwoje: wygrywa 65% rozdań (400 rozdań, błąd 2). Na 3 os 44% zamiast 33%, na 4 os 40% zamiast 25% (120 i 96 rozdań, błąd 4).
+ * Mocny, który nigdy nie bierze z puli: 34% (błąd 3). Który nie oddaje figur, póki może: 22%. Przypadkowy: 4%.
+ * Rozdanie: ok. 8 tur we dwoje (najwyżej 10), 11 na 3 os, 13 na 4 os. Zaczynający we dwoje wygrywa 45-48%.
+ * Wynik zwycięzcy ok. 45-50, drugiego 30-35.
+ * Karta z talii po okrążeniu bez dobierania: w oryginale co dziesiąte rozdanie dwóch prostych graczy trwało ponad 1400 tur. Po dwóch okrążeniach zamiast jednego rozdanie jest dłuższe (11 tur), a mocny wygrywa 63% (100 rozdań, błąd 4).
