@@ -197,6 +197,8 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [CZEKA] Clearing: solo, 54, 2021, 1. miejsce (thread/2577984), 5-15 min.
    Figury to twoja grupa na stole, a wrogie karty ją otaczają. Zbijasz je kartami tak, żeby zawsze zostało wolne miejsce.
    + trochę jak Go na lekko. - wrogowie wchodzą z góry talii, mała ręka; przewiduję sporo losu.
+   Zmierzone 2026-12-26 (prototyp sim/clearing.mjs): oryginał za łatwy, prosty gracz wygrywa 93% (400 partii), z dwiema figurami na start 80%, przypadkowy 5%.
+   Trudniej [Z]: karta wroga także po zagraniu ostatniej karty z ręki (WZ=1) albo trzy zamiast dwóch po dobraniu (WD=3). Prosty 27% i 26%, mocny (300 prób) 44% i 42% (36 partii, błąd 8), więc namysł pomaga. Kto nie dokłada figur: 0%, kto nie używa premii za kolor: 2%. Ok. 22 ruchy, 8-9 do wyboru.
 
 [MOŻE] Lepidoptery: 2 os, geeklista 357483.
    Wspinaczka jak w Haggis, ale każdy układ kładzie żeton w swojej kolumnie. Wygrywa cztery w rzędzie albo pozbycie się całej talii.
