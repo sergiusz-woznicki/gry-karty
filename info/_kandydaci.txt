@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 52, czeka 1, może 4, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
+ Dziś: zrobione 53, czeka 4, może 0, do decyzji 3, nieznane 8, odradzam 45, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -194,22 +194,19 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Teutons: 2-4 os, 2023. Plik inne-teutons. Mocny wygrywa z prostym 65% rozdań, bez brania z puli 34%, bez oddawania figur 22%. W oryginale rozdanie może się nie skończyć, stąd karta z talii do puli po okrążeniu bez dobierania.
 [ZROBIONE] Realms & Royals: 2-4 os, 2021. Plik inne-realms. Mocny wygrywa z prostym 86%, bez figur 19%, bez talii 31%. We dwoje słabsza ręka, która zaczyna, wygrywała 38%, stąd karta z rynku na start.
 
-[CZEKA] Clearing: solo, 54, 2021, 1. miejsce (thread/2577984), 5-15 min.
-   Figury to twoja grupa na stole, a wrogie karty ją otaczają. Zbijasz je kartami tak, żeby zawsze zostało wolne miejsce.
-   + trochę jak Go na lekko. - wrogowie wchodzą z góry talii, mała ręka; przewiduję sporo losu.
-   Zmierzone 2026-12-26 (prototyp sim/clearing.mjs): oryginał za łatwy, prosty gracz wygrywa 93% (400 partii), z dwiema figurami na start 80%, przypadkowy 5%.
-   Trudniej [Z]: karta wroga także po zagraniu ostatniej karty z ręki (WZ=1) albo trzy zamiast dwóch po dobraniu (WD=3). Prosty 27% i 26%, mocny (300 prób) 44% i 42% (36 partii, błąd 8), więc namysł pomaga. Kto nie dokłada figur: 0%, kto nie używa premii za kolor: 2%. Ok. 22 ruchy, 8-9 do wyboru.
+[ZROBIONE] Clearing: solo, 2021. Plik solo-clearing. Oryginał za łatwy (mocny 98%, prosty 90%); z trzema wrogami po dobraniu mocny 47%, prosty 24%. Oryginał i trudniejsze starty w opcji.
 
-[MOŻE] Lepidoptery: 2 os, geeklista 357483.
+[CZEKA] Lepidoptery: 2 os, geeklista 357483.
    Wspinaczka jak w Haggis, ale każdy układ kładzie żeton w swojej kolumnie. Wygrywa cztery w rzędzie albo pozbycie się całej talii.
    + dwie drogi do wygranej, nie wolno powtórzyć układu. - dwie talie i plansza, na papierze niewygodne; łatwo przeoczyć czwórkę.
-[MOŻE] Alice's Nightmares: solo, konkurs 2024, 5. solo (thread/3379753), 20-30 min.
+   Zmierzone 2026-12-26 (prototyp sim/lepidoptery.mjs, plansza 5 kolumn x 6 rzędów): mocny (400 prób) bije prostego w 97% (60 partii). Mocni między sobą: zaczynający 56% (50 partii, błąd 7), 92% partii kończy czwórka, 34 ruchy, 16 do wyboru. Kto nie patrzy na czwórki: 3%, kto pasuje tylko z musu: 37%, kto nie używa jokera: 30% (po 30 partii, błąd do 9).
+[CZEKA] Alice's Nightmares: solo, konkurs 2024, 5. solo (thread/3379753), 20-30 min.
    Budowa talii: karty z ręki kupują mocniejsze albo zabijają koszmary, a te, których nie zabijesz, zabierają życie.
    + kupić czy zabić. - blisko Card Capture i Deck of Spies, które mamy; dodawanie.
-[MOŻE] Ranicide: solo (także 1-2 os), 54, 2025 (thread/3549419), teraz pod nazwą The Sixth Crypt, 20 min.
+[CZEKA] Ranicide: solo (także 1-2 os), 54, 2025 (thread/3549419), teraz pod nazwą The Sixth Crypt, 20 min.
    Sześć krypt z coraz liczniejszymi wrogami. Karta bije wartością albo działa kolorem (blok, leczenie, podwojenie, dobranie). Trafienie dokładnie w punkt bierze wroga do talii.
    + talia rośnie, dokładny cios kusi. - następca Regicide, a Regicide ma u ciebie 1; dodawanie.
-[MOŻE] Mancarda Rummy: konkurs 2022, 3. wieloosobowa. - remik, a remiki user ocenia nisko. Zasady przeczytane: 108 kart, meldunki zbierane ruchami z mankali; odliczanie pól.
+[CZEKA] Mancarda Rummy: konkurs 2022, 3. wieloosobowa. - remik, a remiki user ocenia nisko. Zasady przeczytane: 108 kart, meldunki zbierane ruchami z mankali; odliczanie pól.
 
 (Słabsze, bez decyzji usera; wrócić po kolejce.)
 [DO DECYZJI] The Franciscan Diamond: 2-4 os, 18 kart, lewy, konkurs 2022, 2. wieloosobowa (thread/2970982), 20-40 min.

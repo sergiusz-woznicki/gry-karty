@@ -1,0 +1,85 @@
+CLEARING
+Solo, ok. 10-15 min. Pasjans o otaczaniu, trochę jak Go. Autor: Adam Boyd (2021).
+Talia: 52k + 2 jokery.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy, albo zmienione.
+
+W skrócie: twoja grupa figur leży na środku stołu, a karty wroga ją otaczają. Zbijasz je liczbami i dokładasz nowe figury, żeby zawsze zostało wolne miejsce. Wytrzymaj do końca talii.
+
+
+Przygotowanie
+
+        4
+    F   F   F
+        8
+
+ * Trzy losowe figury (W, D, K) połóż w rzędzie. To twoja grupa.
+ * Nad środkową połóż dowolną czwórkę, pod nią dowolną ósemkę. To pierwsze karty wroga.
+ * Resztę potasuj i weź 3 karty na rękę.
+
+
+Tura
+
+Zrób jedno z dwóch:
+ * ZAGRAJ kartę z ręki. Jeśli została ci potem dokładnie jedna karta, wchodzi 1 wróg.
+ * DOBIERZ do trzech kart, a gdy masz już trzy lub więcej, dobierz jedną. Potem wchodzi 3 wrogów [P] (w oryginale 2).
+
+
+Wchodzi wróg
+
+ * Odkryj kartę z talii i połóż ją na wolnym polu stykającym się bokiem z twoją figurą.
+ * Z takich pól wybierz najbliższe ostatnio położonej karcie, także karcie wroga. Odległość licz krokami w pionie i poziomie. Przy równych: najpierw to po prawej, potem zgodnie z ruchem wskazówek zegara. [P]
+ * Liczba albo joker to PRZESZKODA. As ma 1, joker 10.
+ * Figura to BARIERA. Połóż ją w poprzek. [P] W oryginale leży zakryta.
+ * Dziura zamknięta ze wszystkich stron twoimi figurami nie liczy się jako wolne pole.
+
+
+Zagrywasz figurę
+
+ * Kładziesz ją na wolnym polu, bokiem do swojej figury.
+ * Nie wolno przedłużyć linii, w której leżą już trzy twoje figury bez przerwy.
+
+
+Zagrywasz liczbę
+
+ * Kładziesz ją na karcie wroga. As i joker dają 11, reszta tyle, ile na karcie.
+ * Gdy suma twoich kart na przeszkodzie jest WIĘKSZA od jej wartości, przeszkoda i te karty idą na bok, a pole jest wolne.
+ * Gdy brakuje, karty zostają i następnym razem dokładasz do nich.
+
+ PREMIA: jeśli bokiem do tego pola leży twoja figura w kolorze zagranej liczby, dostajesz +1 za każdą twoją kartę leżącą bokiem do pola. Liczą się figury i przeszkody, na których leżą już twoje liczby. Joker ma premię zawsze.
+
+ BARIERĘ bijesz tylko kartami z premią, suma musi być większa od 11. Zbita bariera zostaje na miejscu i staje się twoją figurą, nawet jeśli powstanie dłuższa linia.
+
+ Przykład: na 8♦ kładziesz 7♠. Obok leżą K♠ i D♥, więc 7 + 2 = 9 i ósemka jest zbita. Gdyby zamiast K♠ leżał K♦, byłoby samo 7.
+
+
+Koniec
+
+ * PRZEGRYWASZ, gdy wokół grupy nie ma już wolnego pola po wejściu wroga albo gdy wróg nie ma gdzie wejść.
+ * WYGRYWASZ, gdy skończy się talia, a jest jeszcze wolne pole. Jeśli ostatnią kartę dobrałeś, wrogowie już nie wchodzą.
+
+
+Warianty
+
+ * Oryginał (łatwo): po dobraniu wchodzi 2 wrogów.
+ * Po ostatniej karcie [P]: po dobraniu 2 wrogów, ale jeden wchodzi także wtedy, gdy zagrasz ostatnią kartę z ręki.
+ * Figury w kącie, trochę trudniej: jedną ze skrajnych figur zamień miejscami z ósemką albo czwórką.
+ * Dwie figury, najtrudniej: na start tylko dwie obok siebie, a 4 i 8 po obu końcach.
+
+
+Podpowiedzi
+
+ * Figurę kładź tam, gdzie otwiera najwięcej nowych pól, czyli na końcu grupy, nie w kącie.
+ * Bariera to szansa: as z premią albo joker zbija ją jedną kartą i masz nową figurę.
+ * Różne kolory figur na brzegu to więcej premii.
+ * Dobieraj z pustą ręką. Wrogów wchodzi tyle samo, a kart masz więcej.
+ * Zanim dobierzesz, policz wolne pola: potrzebujesz co najmniej czterech.
+
+
+Skąd te liczby (sim/clearing.mjs, bot Stolika)
+
+ * Mocny (300 prób na ruch, 200 partii, błąd 4) wygrywa 47%, z namysłem dziesięć razy dłuższym 52%. Prosty gracz 24%, przypadkowy 0%.
+ * Oryginał z dwoma wrogami: mocny 98%, prosty 90%. Dlatego domyślnie jest trudniej.
+ * Jeden wróg po ostatniej karcie: mocny 54%, prosty 29%.
+ * Figury w kącie: 43%. Dwie figury: 16%.
+ * Mocny bez jednej z decyzji (100 partii, błąd do 5): bez dokładania figur 0%, bez liczb z premią 1%. Kto dobiera tylko z pustą ręką, nic nie traci (52%).
+ * Partia: ok. 23 ruchy, z tego 6 dobrań, 3 figury i 14 liczb. Do wyboru zwykle 8-9 ruchów. Na końcu wygranej zostają średnio 2 wolne miejsca.

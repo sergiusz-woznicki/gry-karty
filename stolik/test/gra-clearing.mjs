@@ -1,0 +1,27 @@
+// Clearing: gdzie wchodzą wrogowie, premia, bariery, linie, dziury, koniec
+import assert from 'node:assert/strict'; import G, { SR, obrzeze, najblizsze, wejda, moc } from '../gry/clearing.js'; import { K } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const [C, D, H, P] = [0, 1, 2, 3], B = 64, J = K(4, 1), nowe = (o = {}, z = 3) => G.rozdaj(nowyMecz(G, { trud: 'trzy', start: '32', ...o }, 1), los(z)), o = (k, v = 0, m = []) => ({ k, v, m }), sort = t => t.slice().sort((a, b) => a - b);
+const uloz = (f, ob, reka, x = {}) => { const s = nowe(x); s.f = {}; s.o = {}; for (const [q, k] of f) s.f[SR + q] = k; for (const [q, k, v = 0, m = []] of ob) s.o[SR + q] = o(k, v, m); s.reka = reka; return s; }, na = (s, k) => G.ruchy(s).filter(r => r.k === k).map(r => r.p - SR);
+// ustawienia: 3 figury i dwie przeszkody, wolne tylko pola stykające się bokiem
+{ const s = nowe(); assert.equal(s.reka.length, 3); assert.equal(s.t.length, 46); assert.deepEqual(sort(obrzeze(s)), sort([-2, 2, -1 - B, 1 - B, -1 + B, 1 + B].map(d => SR + d))); assert.equal(obrzeze(nowe({ start: '22' })).length, 4); assert.equal(obrzeze(nowe({ start: '32a' })).length, 5); }
+// najbliższe: od prawej zgodnie z zegarem (prawo, dół, lewo, góra), bliższe zawsze pierwsze
+{ const q = [SR + 1, SR + B, SR - 1, SR - B]; for (let i = 0; i < 4; i++) assert.equal(najblizsze(SR, q.slice(i).reverse()), q[i]); assert.equal(najblizsze(SR, [SR + 2, SR - B]), SR - B); assert.equal(najblizsze(SR, [SR + 1 - B, SR + 1 + B, SR - 1 - B]), SR + 1 + B); }
+// wróg liczy odległość od poprzedniego wroga; zapowiedziane miejsca się zgadzają
+{ const s = nowe(), w = wejda(s, 3); G.graj(s, 'd'); assert.deepEqual(s.nowe, w); assert.equal(s.reka.length, 4); const a = nowe({ trud: 'oryg' }); a.reka.length = 1; a.t.length = 30; G.graj(a, 'd'); assert.deepEqual([a.reka.length, a.nowe.length, a.t.length], [3, 2, 26]); }
+// przykład z zasad: 7♠ na 8♦ obok K♠ i D♥ = 9; bez pika obok samo 7 i karta zostaje
+{ const s = uloz([[0, K(P, 13)], [B + 1, K(H, 12)]], [[1, K(D, 8)]], [K(P, 7), K(C, 2), K(C, 3)]); assert.deepEqual(moc(s, SR + 1, K(P, 7)), { v: 9, premia: true }); G.graj(s, { k: K(P, 7), p: SR + 1 }); assert.equal(s.o[SR + 1], undefined); assert.equal(s.odrz.length, 2); assert.equal(s.nowe.length, 0);
+  const t = uloz([[0, K(D, 13)], [B + 1, K(H, 12)]], [[1, K(D, 8)]], [K(P, 7), K(C, 2)]); G.graj(t, { k: K(P, 7), p: SR + 1 }); assert.equal(t.o[SR + 1].v, 7); assert.equal(t.nowe.length, 1); G.graj(t, { k: K(C, 2), p: SR + 1 }); assert.equal(t.o[SR + 1], undefined); assert.equal(t.nowe.length, 0); }
+// równa wartość nie wystarcza; przeszkoda z moją kartą liczy się do premii obok; joker ma premię zawsze; as wroga 1, joker wroga 10
+{ const s = uloz([[0, K(D, 13)]], [[1, K(C, 7)], [-1, J], [B, K(P, 1)], [B + 1, K(C, 9), 3, [K(H, 3)]]], [K(P, 7), K(D, 5), K(4, 2)]); G.graj(s, { k: K(P, 7), p: SR + 1 }); assert.equal(s.o[SR + 1].v, 7); assert.equal(moc(s, SR + 1, K(D, 5)).v, 7); assert.equal(moc(s, SR + 1, K(4, 2)).v, 13); assert.match(G.etykieta(s, { k: K(D, 5), p: SR - 1 }), /\+6\)$/); G.graj(s, { k: K(D, 5), p: SR + B }); assert.ok(s.odrz.includes(K(P, 1))); assert.deepEqual(s.nowe, [SR + B]); /* została jedna karta: wróg wchodzi od razu na zwolnione pole */ }
+// bariera: tylko z premią, as z premią wystarcza i figura zmienia stronę, nawet w linii czterech
+{ const s = uloz([[0, K(D, 13)], [-1, K(C, 11)], [-2, K(C, 12)]], [[1, K(H, 12)]], [K(H, 1), K(D, 1), K(C, 10)]); assert.deepEqual(na(s, K(H, 1)), []); assert.deepEqual(na(s, K(C, 10)), []); assert.deepEqual(na(s, K(D, 1)), [1]); G.graj(s, { k: K(D, 1), p: SR + 1 }); assert.equal(s.f[SR + 1], K(H, 12)); }
+// figura: nie przedłuża linii trzech, także pod kątem prostym wolno; dwie z przerwą po obu stronach wolno połączyć
+{ const s = uloz([[0, K(D, 13)], [-1, K(C, 11)], [-2, K(C, 12)]], [], [K(H, 13)]); const L = na(s, K(H, 13)); assert.ok(!L.includes(1) && !L.includes(-3)); assert.equal(L.length, 6); assert.ok(na(uloz([[0, K(D, 13)], [2, K(C, 11)], [B, K(C, 12)], [B + 1, K(C, 13)], [B + 2, K(D, 11)]], [], [K(H, 13)]), K(H, 13)).includes(1)); }
+// dziura zamknięta figurami: wróg nie wejdzie, figurę dołożyć wolno
+{ const s = uloz([[1, K(D, 13)], [-1, K(C, 11)], [B, K(C, 12)], [-B, K(C, 13)], [1 + B, K(D, 11)], [1 - B, K(D, 12)], [-1 + B, K(H, 11)], [-1 - B, K(H, 12)]], [], [K(H, 13)]); assert.ok(!obrzeze(s).includes(SR)); assert.ok(na(s, K(H, 13)).includes(0)); }
+// koniec: otoczenie przegrywa, także gdy to ostatnia karta; dobranie ostatniej wygrywa bez wrogów
+{ const ob = [[1, K(C, 2)], [B, K(C, 3)], [-1, K(C, 4)]], s = uloz([[0, K(D, 13)]], ob, []); s.t.length = 10; G.graj(s, 'd'); assert.ok(s.koniec && !s.wygrana); assert.equal(s.nowe.length, 1); const t = uloz([[0, K(D, 13)]], ob, []); t.t.length = 3; G.graj(t, 'd'); assert.ok(t.koniec && t.wygrana); const u = uloz([[0, K(D, 13)]], ob, []); u.t.length = 4; G.graj(u, 'd'); assert.ok(u.koniec && !u.wygrana); const v = uloz([[0, K(D, 13)]], ob.slice(1), []); v.t.length = 4; G.graj(v, 'd'); assert.ok(v.koniec && v.wygrana);
+  const x = uloz([[0, K(D, 13)]], [...ob, [-B, K(C, 5)]], []); x.t.length = 9; G.graj(x, 'd'); assert.ok(x.koniec && !x.wygrana && !x.nowe.length); }
+// wariant: wróg także po ostatniej karcie z ręki
+for (const [trud, n] of [['trzy', 0], ['ostatnia', 1]]) { const s = uloz([[0, K(D, 13)]], [[1, K(C, 2)]], [K(D, 9)], { trud }); G.graj(s, { k: K(D, 9), p: SR + 1 }); assert.equal(s.nowe.length, n); }
+console.log('clearing: zasady OK');
