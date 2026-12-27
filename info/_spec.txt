@@ -18,6 +18,7 @@ MAPOWANIE: gra z kolekcji głównej -> wersja Muminki / All In (1 linia na grę 
  * tt-lonely-hearts (Lonely Hearts) -> Buka [coop-klimat-muminki-buka]
  * tt-ninety-nine (Ninety-Nine) -> Przepowiednie [coop-klimat-allin-przepowiednie]
  * tt-optrita (Optrita: Lines, adaptacja z ekipą, monetami i kampanią) -> Miasto Wyroczni [coop-klimat-allin-wyrocznia]
+ * solo-kni54ts (Kni54ts, ten sam silnik) -> Kni54ts: Podziemia [coop-klimat-allin-podziemia]
  * brak (nowa) -> Randki w Dolinie [coop-klimat-muminki-randki]
  * brak (nowa) -> Kapelusz Czarodzieja [coop-klimat-muminki-kapelusz]
  * brak (nowa) -> Kometa [coop-klimat-muminki-kometa]

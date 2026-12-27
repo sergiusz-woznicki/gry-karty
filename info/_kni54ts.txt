@@ -332,3 +332,15 @@ ALL IN: PIERWSZY PROTOTYP (2026-12-27, opcja ai w sim/kni54ts-trzon.mjs; miasta,
  * Artefakt na trzecim piętrze: 71%, trzecie piętro 1,3 raza na partię. Gracz czasem zawraca, więc głębokość jest decyzją.
  * Bez artefaktów 66%: różnica 6 przy błędzie 5, więc nie wiadomo, czy są tu dość ważne.
  * Do zrobienia: trudniej (72% to za dużo), mocniejsze albo częstsze artefakty, 👁, handlarz i biblioteka z wyborem gracza, a nie z automatu. Potem zasady i osobna pozycja w kolekcji All In.
+
+
+PODZIEMIA GOTOWE (2026-12-27, kolekcja All In, stolik/spec/allin/podziemia.js; silnik wspólny z Kni54ts, opcja ai; liczby w zasadach)
+ * Z prototypu zmienione: wróg wygrywa przy czterech kartach, trzy piętra, artefakt na drugim i na trzecim, biblioteka i handlarz z wyborem gracza, a karty niewzięte z biblioteki wypadają z gry (świat się kurczy, partia krótsza).
+ * Artefakty wreszcie ważą: jeden na drugim piętrze 41% wobec 33% bez artefaktów, dwa (drugie i trzecie piętro) 50% wobec 33% (400 partii, błąd 2,5, jeszcze prototyp).
+ * Odpadły: jedno piętro (45%, bez decyzji, jak głęboko zejść), piętro za 4 ruchu (35%), 👁 (jest na jednej karcie świata, 5♦).
+ * Bez zmian od szkicu: dziewiątki dalej są artefaktami, karty run dalej ranami. Lochy pod miastami odpadły, bo po drugim mieście gra się kończy.
+
+BŁĄD W RUINACH (2026-12-27, naprawiony): gracz komputerowy po pobiciu potwora planował dalej tak, jakby znał zakryty artefakt, i czasem robił niedozwolony ruch. Podpowiedź mogła doradzić to samo. Liczby dla ruin zmierzone od nowa. sim/kni54ts-trzon.mjs sprawdza teraz każdy ruch.
+ * Przy okazji drugi błąd tego samego gracza: zbędny atak, gdy wróg już padł (też niedozwolony). Naprawiony.
+
+PRZEWODNIK PO DODATKACH (2026-12-27, prośba usera): w obu zasadach, 130 zestawów po 300 partii (sim/kni54ts-trzon.mjs, ziarna od 20001). Zaskoczenia: krótsza partia z ruinami 17%, Goniec w Podziemiach 39% (bez niego 48%), ruiny z Berserkerem 85%.

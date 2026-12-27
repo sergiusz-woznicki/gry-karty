@@ -1,0 +1,8 @@
+// Kni54ts: Podziemia (All In: Predictions, solo): Kni54ts, w którym symbole pobitego wroga mówią, co zostaje na polu. Silnik i gracz: gry/kni54ts.js (opcja ai), zasady: gry/spec-coop-klimat/coop-klimat-allin-podziemia.txt, pomiary: sim/kni54ts-trzon.mjs.
+// Bez G.talia: symbole pokazuje sama gra i tylko tam, gdzie coś znaczą (na mapie i przy wrogu).
+import K54 from '../../gry/kni54ts.js';
+const STALE = { ai: 'tak', scen: 'miasta', miasto: 'zwykle', reguly: 'nowe', swiat: 'staly', dlugosc: 'pelna' }, WSPOLNE = ['boh', 'kon', 'pomoc', 'lup', 'mana', 'pora'].map(id => K54.opcje.find(x => x.id === id)), DOD = ['kon', 'pomoc', 'lup', 'mana', 'pora'];
+export default { ...K54, id: 'podziemia', nazwa: 'Kni54ts: Podziemia', krotko: 'Solo: rycerz bije wrogów na odkrywanym świecie, a symbole na ich kartach mówią, co tam jest: zejście do podziemi po artefakt, moneta, biblioteka albo handlarz. Cel: dwa miasta, zanim wróg zbierze cztery karty', plik: 'spec-coop-klimat/coop-klimat-allin-podziemia.txt',
+  wersja: 'Kni54ts z poprawkami [Z] na talii All In: miejsca po pobitych, podziemia z trzema piętrami i artefakty. Celem są zawsze dwa miasta; do wyboru poziom, bohaterowie i dodatki z Kni54ts.',
+  opcje: [{ id: 'trud', nazwa: 'Poziom', lista: [['latwy', 'łatwy: przegrywasz, gdy wróg ma pięć kart'], ['zwykly', 'zwykły: cztery karty'], ['zaaw', 'zaawansowany: cztery karty, liczą się też te w miastach']] }, ...WSPOLNE],
+  rozdaj: (m, l) => K54.rozdaj({ ...m, o: { ...m.o, ...STALE } }, l), testOpcje: o => { const n = DOD.filter(x => o[x] === 'tak').length; return o.trud === 'zwykly' ? o.boh === 'nikt' ? n < 2 || n === DOD.length : n === 0 : o.boh === 'nikt' && n === 0; } };

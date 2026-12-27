@@ -1,0 +1,196 @@
+KNI54TS: PODZIEMIA
+Talia All In: Predictions. Solo, 30-45 min. Na podst. Kni54ts Aarona Zvonka (solo-kni54ts.txt), w stronę Mage Knight. Sprawdzone symulatorem.
+Talia: All In: Predictions, 54k (52 karty i dwie karty run). Do tego znacznik poziomu i kilka żetonów na monety.
+
+W skrócie: rycerz chodzi po świecie z kart i bije wrogów. Symbole na pobitym mówią, co jest na jego polu: zejście do podziemi, moneta, biblioteka albo handlarz. W podziemiach leżą artefakty, z nimi łatwiej zdobyć dwa miasta. Co noc wróg zabiera jedną kartę świata. Gdy ma cztery, przegrywasz.
+
+Kto zna Kni54ts: podstawa z poprawkami [Z] się nie zmienia. Nowe są rozdziały Miejsca, Podziemia i Artefakty, a wróg potrzebuje czterech kart zamiast sześciu.
+
+Kolory: ♣ drzewo, ♦ skarabeusz, ♥ maska, ♠ zegar.
+Wartości: as 1, 2-10 jak na karcie, W 15, D 20, K 25. Karta run nic.
+
+
+Trzy zegary
+
+ * TURA to jedna ręka. Zagrywasz, co chcesz, i dobierasz nową.
+ * DZIEŃ to talia ran. Każda tura zabiera z niej trzy karty, czasem cztery, a każda rana jeszcze jedną. Gdy kart zabraknie, trwa ostatnia tura dnia.
+ * GRA to karty wroga. Co noc dostaje jedną. Czwarta kończy grę. Miasta oddalają koniec, bo każde zabiera wrogowi kartę.
+
+
+Przygotowanie
+
+ 1. Talia ran: obie karty run, asy i dwójki (10 kart). Zakryta.
+ 2. Twoja talia: trójki i czwórki (8 kart). Zakryta. Dobierz cztery.
+ 3. Zbroja: 5♠, odkryta przed tobą.
+ 4. Artefakty: cztery dziewiątki, potasowane i zakryte, na bok.
+ 5. Świat: potasuj 5-8, 10, W i D. Odłóż trzy karty. Pod spód talii włóż dwóch losowych królów potasowanych z pięcioma kartami z wierzchu; nie patrz, którzy to. Dwaj pozostali wypadają z gry.
+ 6. Talia świata leży w lewym dolnym rogu. To pole startu. Trzy odłożone karty połóż odkryte: na prawo, w górę i po skosie. Są wśród nich dwie albo trzy od 10 w górę: weź inne trzy.
+
+ Świat rośnie w prawo i w górę. Poniżej pierwszego rzędu i na lewo od pierwszej kolumny nic nie ma.
+
+
+Tura
+
+ 1. ZEGAR. Zrzuć trzy karty z talii ran. Trzecia to karta run albo kolor karty, którą wróg zabrał ostatnio: zrzuć jeszcze jedną. Zabrakło kart: to ostatnia tura dnia.
+ 2. AKCJE. Zagrywaj karty z ręki, ile chcesz i w dowolnej kolejności: ruch, walka, zejście, znowu ruch.
+ 3. CIOS. Każdy wróg, który stoi na twoim polu, uderza (patrz Rany).
+ 4. AWANS, jeśli cię stać.
+ 5. Możesz odrzucić jedną kartę. Reszta ręki zostaje. Dobierz do pełnej ręki. Twoja talia jest pusta: grasz tym, co masz.
+ 6. Ostatnia tura dnia, pusta ręka i talia albo masz dość: NOC. Inaczej następna tura.
+
+ PRZEGRUPOWANIE: raz na turę, w kroku 2, odrzuć całą resztę ręki, dobierz tyle samo kart i weź ranę. Nie można, gdy twoja talia albo talia ran jest pusta.
+
+
+Do czego jest karta
+
+ * RUCH: ♥ podwójna wartość, ♦ wartość.
+ * ATAK: ♠ i ♣ wartość. Atak, w którym jest choć jedna ♣, jest mocny.
+ * OBRONA: ♠ wartość.
+ * USUWANIE: ♥ wartość.
+ * ZDOBYCIE: ♦ wartość.
+ * Karta bokiem: każda oprócz karty run działa jak 1 dowolnego koloru. Czyli zawsze 2 ruchu albo 1 mocnego ataku.
+ * Kart do jednej akcji możesz zagrać kilka, wartości się dodają.
+ * JESZCZE RAZ: zagranej karty możesz użyć drugi raz, tak samo albo inaczej. Ile kart na turę, mówi poziom.
+ * Symbole na kartach w twojej talii nic nie robią.
+
+ Ruch
+ * Na sąsiednie pole, nie po skosie. Kosztuje tyle, ile wróg, który tam stoi. Miasto kosztuje 25 i zabiera resztę ruchu.
+ * Pole bez wroga i start kosztują 1, ale za każde wejście bierzesz ranę.
+ * Niewykorzystany ruch zostaje do końca tury, także po walce.
+ * Po wejściu dołóż karty świata na wszystkie wolne pola dookoła, także po skosie. Pole, na którym wróg już był, zostaje puste.
+
+ Atak
+ * Suma co najmniej równa wartości wroga: pobity, odłóż go do pobitych.
+ * Wróg ♣: tylko mocny atak.
+ * Wróg ♠: nie w turze, w której wszedłeś na jego pole.
+ * Wróg ♥: gdy padnie, odrzuć wierzch swojej talii.
+ * Wróg ♦: karty ♦ też biją go pełną wartością.
+
+ Usuwanie
+ * Jedna karta o tej wartości albo niższej wypada z twojej talii: z ręki, z odrzuconych albo zagrana w tej turze, byle nie ta, którą płacisz. Karta run: wystarczy 1.
+ * Rana wraca do zużytych ran, inna karta wypada z gry.
+
+ Zdobycie
+ * Jeden pobity o tej wartości albo niższej idzie na wierzch twojej talii.
+ * ♠ może zamiast tego zostać zbroją, za połowę wartości, w górę. Stara zbroja wypada z gry albo idzie na wierzch talii.
+
+ Uderzenie zbroją
+ * Raz dziennie dodaj do ataku całą wartość zbroi i obróć ją. To atak ♠, więc na wroga ♣ potrzebna jest jeszcze ♣.
+ * Obrócona zbroja do nocy nie chroni. Nowa zbroja od razu jest gotowa.
+
+
+Miejsca
+
+ Gdy pobijesz wroga poza miastem, spójrz na symbole jego karty. Działają raz i od razu, od góry:
+ * 🌀 ZEJŚCIE: na polu zostaje zejście do podziemi. Połóż tam żeton. Możesz zejść od razu albo wrócić później.
+ * ◎ MONETA: weź żeton. Wydajesz go w dowolnej turze, żeby użyć zagranej karty „jeszcze raz” ponad limit.
+ * ✋ z liczbą, BIBLIOTEKA: odkryj tyle kart świata. Jedną weź do pobitych, reszta wypada z gry.
+ * ⇄ HANDLARZ: możesz odrzucić z gry jedną swoją kartę z ręki albo z odrzuconych, nie ranę, i wziąć na wierzch talii jednego pobitego, choćby tego, który właśnie padł. Wartości nie grają roli.
+ * ▮, ▯ i 👁 nic tu nie robią.
+ * W bibliotece i w podziemiach królów pomijasz: bierz pierwsze inne karty, a król zostaje na swoim miejscu.
+
+
+Podziemia
+
+ * Trzy piętra. Zejście o jedno piętro kosztuje 2 ruchu. Stoisz dalej na tym samym polu.
+ * Odkryj wierzch talii świata. Karta z ▮ to potwór: staje na polu i bijesz go jak każdego wroga, ♠ dopiero w następnej turze. Karta bez ▮ to znalezisko: od razu idzie do pobitych.
+ * Po potworze i po znalezisku nie ma miejsc: ich symbole już nie działają.
+ * Znalezisko albo pobity potwór: piętro jest czyste. Pierwsze nie daje nic więcej, drugie i trzecie po artefakcie.
+ * Głębiej możesz zejść, gdy piętro jest czyste. Możesz też wyjść i wrócić później, podziemia czekają.
+ * W talii świata nie ma już nic oprócz królów: dalej zejść się nie da. Dlatego nie odkładaj podziemi na koniec.
+ * Potwora, którego zostawisz, wróg może w nocy zabrać. Artefakt z tego piętra wtedy przepada, ale głębiej dalej można zejść.
+
+
+Artefakty
+
+ Weź wierzchni. Leży przed tobą do końca gry i działa cały czas:
+   9♣ MŁOT: każdy twój atak jest mocny, a wroga ♠ możesz bić od razu po wejściu.
+   9♦ BUTY: wejście na wroga kosztuje 1, do miasta dalej 25.
+   9♥ ZIOŁA: na początku nocy wypadają dwie twoje najsłabsze rany.
+   9♠ PŁASZCZ: za wejście na puste pole nie bierzesz rany.
+
+
+Rany
+
+ * Porównaj wroga ze zbroją i obroną razem, każdego osobno. Nie większy: nic. Większy: jedna rana. Co najmniej dwa razy większy: dwie. Trzy razy: trzy.
+ * Rana to wierzch talii ran, prosto na rękę. Asami i dwójkami grasz jak zwykłymi kartami, kartą run nie można.
+ * Talia ran pusta: nie bierzesz już ran, a ta tura jest ostatnia tego dnia.
+ * Karty, którymi się broniłeś, wracają na rękę, jeśli ktoś cię atakował.
+
+
+Awans
+
+ Oddaj pobitych za co najmniej tyle:
+  poziom 1                ręka 4, jeszcze raz: 1 karta
+  poziom 2, za 20         ręka 4, jeszcze raz: 2 karty
+  poziom 3, za 30         ręka 5, jeszcze raz: 2 karty
+  poziom 4, za 40         ręka 5, jeszcze raz: 3 karty
+ Najwyżej jeden poziom na turę.
+
+
+Noc
+
+ 1. Ręka, odrzucone i reszta talii razem, potasuj, dobierz nową rękę. Potasuj wszystkie rany, także zużyte.
+ 2. Wróg zabiera najwyższą odkrytą kartę spoza miast. Remis: tę bliżej startu. Nic nie leży odkryte: wierzch talii świata, ale nie króla.
+ 3. Wróg ma cztery karty: przegrywasz.
+
+
+Miasta
+
+ * Odkryty król to miasto. Do pierwszego dołóż najniższą kartę wroga w innym kolorze niż król, do drugiego najwyższą. Wróg już ich nie ma, więc zyskujesz czas.
+ * W mieście wybierasz, kogo bijesz. Nadwyżka ataku przechodzi na drugiego. Symbole w mieście nie działają.
+ * Wszyscy, którzy zostali, uderzają. Obrona działa na każdego z nich.
+ * Oba miasta puste: wygrywasz.
+
+
+Warianty
+
+ * Łatwy: przegrywasz przy pięciu kartach wroga.
+ * Zaawansowany: cztery karty, a niepobite karty wroga w miastach dalej się liczą.
+ * Dodatki i bohaterowie jak w Kni54ts (solo-kni54ts.txt): koń, pomocnik, awans z łupem, mana, jasne i ciemne dni, Uparty, Dyplomata, Berserker, Goniec. Można je łączyć.
+ * Goniec: z artefaktów odłóż 9♦, bo butów już nie potrzebuje.
+ * Dyplomata: po przekupionym nie ma miejsca. U handlarza i w bibliotece bierze jak każdy.
+
+
+Przewodnik po dodatkach
+
+ Procent wygranych prostego gracza komputerowego: zwykły / zaawansowany poziom (300 partii na liczbę, te same rozdania, błąd 3). Dobry gracz wygra częściej, ważne są różnice. Gdy na zwykłym robi się 65% i więcej, weź zaawansowany.
+
+                      zwykły  zaaw.   tur
+  bez dodatków          48      25     12   zwykły
+  Uparty                52      28     12   zwykły
+  Dyplomata             59      35     11   zwykły
+  Berserker             61      39     10   zwykły albo zaawansowany
+  koń                   64      40     11   zwykły albo zaawansowany
+  awans z łupem         66      42     11   zaawansowany
+  mana                  66      42     11   zaawansowany
+  jasne i ciemne dni    66      41     11   zaawansowany
+  pomocnik              68      46     10   zaawansowany
+  Goniec                39      34      9   trudniej, patrz niżej
+  łup + Uparty          72      51     11   zaawansowany; dla budowania talii
+  koń + pomocnik        72      53     10   zaawansowany; mało chodzenia
+  koń + Berserker       73      54      9   zaawansowany; najkrótsza
+  mana + Dyplomata      74      47     11   zaawansowany
+
+ * Tu dodatki pomagają podobnie, każdy o 15-20, więc wybieraj według tego, co lubisz. Dwa naraz na zaawansowanym to dalej wyrównana gra, a w Kni54ts dwa potrafią dać 70%.
+ * Goniec w Kni54ts pomaga, tu przeszkadza prostemu graczowi: schodzi o połowę rzadziej i zbiera 0,4 artefaktu na partię zamiast 1,7.
+ * Dyplomata pomaga słabiej niż w Kni54ts: po przekupionym nie ma miejsca.
+ * Pierwsza partia: bez dodatków, łatwy (78%) albo zwykły.
+
+
+Podpowiedzi
+
+ * Zanim wejdziesz na pole, spójrz na symbole. Słaby wróg z 🌀 albo ⇄ bywa więcej wart niż mocny bez niczego.
+ * Na zejście weź zapas ataku albo obrony: potwór zostaje na noc i może ci przepaść artefakt.
+ * U handlarza wymieniaj trójkę na najmocniejszego pobitego. To jedyny sposób, żeby wziąć damę bez wielkiej ♦.
+ * Monetę trzymaj na turę, w której bijesz miasto.
+ * Pierwszego dnia bij małe karty i od razu bierz je do talii. Rany usuwaj asem albo dwójką.
+
+
+Skąd te liczby (sim/kni54ts-trzon.mjs, opcja ai; prosty gracz: układa całą turę naraz, ale nie wybiega dalej)
+
+ * Wygrywa: łatwy 78%, zwykły 49%, zaawansowany 29% (300 partii, błąd 3), około 12 tur i 6 dni, 77 zagrań. Kni54ts bez dodatków: 18 tur i 99 zagrań.
+ * Na partię: 1,6 razy pierwsze piętro, 1,1 drugie, 0,8 trzecie, 1,6 artefaktu, po jednej bibliotece i handlarzu.
+ * Wszystko jest potrzebne: bez artefaktów 34%, bez schodzenia 23%, bez monet, bibliotek i handlarzy 31%.
+ * W prototypie (400 partii, błąd 2,5): jeden artefakt na drugim piętrze 41%, na drugim i trzecim 50%, bez artefaktów 33%. Piętro za 4 ruchu zamiast 2: 35%.
+ * Limit pięciu kart wroga na zwykłym dawał w prototypie 78%, stąd cztery.

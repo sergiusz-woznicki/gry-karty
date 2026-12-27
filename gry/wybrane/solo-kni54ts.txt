@@ -1,6 +1,7 @@
 KNI54TS
 Solo, 30-50 min. Autor: Aaron Zvonek (2022), wersja 1.2. W stronę Mage Knight.
 Talia: 52k + 2 jokery. Do tego znacznik poziomu (kostka albo moneta).
+Wersja tematyczna (All In: Predictions, podziemia, miejsca po pobitych): Kni54ts: Podziemia, coop-klimat-allin-podziemia.txt
 
 W skrócie: rycerz chodzi po świecie z kart. Bijesz wrogów, najlepszych bierzesz do swojej talii, zbierasz siły na dwa miasta. Co noc wróg zabiera jedną kartę świata. Gdy ma sześć, przegrywasz.
 
@@ -197,7 +198,7 @@ Dodatki [Z]
  * AWANS Z ŁUPEM: przy awansie jeden z oddanych idzie na wierzch twojej talii, reszta wypada z gry.
  * MANA: spójrz na kolory kart, które zegar zrzucił na początku tury. Raz na turę dodaj 3 do karty w jednym z tych kolorów, użytej zgodnie z kolorem (jak w kopalniach). Do jednej karty najwyżej jedna premia: z many albo z kopalni.
  * JASNE I CIEMNE DNI: dni nieparzyste są jasne, parzyste ciemne. W jasne każda ♦ i ♥ daje 2 ruchu więcej, w ciemne każda ♠ daje 2 ataku więcej.
- * Dobry początek: krótsza partia z pomocnikiem. Mniej chodzenia: koń, ruiny i poziom zaawansowany.
+ * Co z czym łączyć i na jakim poziomie: Przewodnik po dodatkach.
 
 
 Bohaterowie [Z]
@@ -207,6 +208,61 @@ Bohaterowie [Z]
  * DYPLOMATA: zdobyciem przekupujesz wroga ze swojego albo sąsiedniego pola, za pełną wartość. Idzie na wierzch twojej talii, ale nie do pobitych, więc nie liczy się do awansu. Nie przekupisz nikogo w mieście, kopalni, jaskini ani damy z jeńcem. Pobitych nie bierzesz do talii; na zbroję i na pomocnika możesz.
  * BERSERKER: w walce, ile razy chcesz, weź ranę i dodaj 3 do ataku. To atak ♠, więc na wroga ♣ potrzebna jest jeszcze ♣. Nie można, gdy talia ran jest pusta. Każda taka rana skraca dzień i trzeba ją potem usunąć.
  * GONIEC: wejście na wroga kosztuje 1, na cel gry (miasto, kopalnia, jaskinia, dama z jeńcem) dalej pełną cenę. W ruinach odłóż 9♦, bo butów już nie potrzebujesz. Do nocnej straży się nie nadaje.
+
+
+Przewodnik po dodatkach
+
+ Procent wygranych prostego gracza komputerowego: zwykły / zaawansowany poziom (300 partii na liczbę, wszędzie te same rozdania, błąd 3). Dobry gracz wygra częściej, ale różnice między dodatkami mówią, co ile daje. Miarą jest gra bez dodatków, 55%: gdy na zwykłym robi się 65% i więcej, weź zaawansowany.
+
+ Jeden dodatek albo bohater (cel: miasta)
+                      zwykły  zaaw.   tur
+  bez dodatków          55      32     18
+  jasne i ciemne dni    66      41     17   zaawansowany
+  mana                  66      49     17   zaawansowany
+  awans z łupem         63      49     17   zwykły albo zaawansowany
+  pomocnik              70      47     16   zaawansowany
+  koń                   74      60     16   zaawansowany
+  ruiny                 55      40     13   zwykły
+  krótsza partia        32      15     15   tylko z czymś, co pomaga
+  Uparty                58      34     17   zwykły
+  Berserker             67      42     15   zaawansowany
+  Goniec                68      66     13   zaawansowany, prawie nie robi mu różnicy
+  Dyplomata             77      60     17   zaawansowany
+
+ Co z czym
+  krótsza + łup           53    30     15   zwykły; najlepsze na krótki wieczór
+  krótsza + pomocnik      52    27     14   zwykły; tak samo dobre
+  krótsza + koń           45    27     14   zwykły, trochę trudniej
+  krótsza + Goniec        36    35     11   najszybsza i trudna
+  ruiny + Uparty          61    48     13   dobrze wyważone: mała talia i artefakty
+  ruiny + pomocnik        75    59     12   zaawansowany
+  ruiny + koń             71    59     13   zaawansowany; mało chodzenia, dużo szukania
+  ruiny + Goniec          69    66     11   zaawansowany; najmniej zagrań (67 zamiast 99)
+  ruiny + Dyplomata       81    65     13   zaawansowany, dalej łatwo
+  ruiny + Berserker       85    72     10   zaawansowany, dalej łatwo
+  łup + Uparty            81    58     16   zaawansowany; dla budowania talii
+  mana + Dyplomata        81    64     16   szybki poziom: 61
+  koń + Berserker         86    72     14   zaawansowany, dalej łatwo
+  koń + pomocnik          86    70     15   szybki poziom: 65
+
+ Nie łączyć
+ * Krótsza partia z ruinami: 17%, z koniem 23%. Oba skracają drogę wroga o kartę, zostają tylko cztery.
+ * Goniec w nocnej straży: 18%, odchodzi za daleko od startu.
+ * Goniec z koniem: obaj oszczędzają to samo, chodzenie. Niezmierzone.
+ * Trzy pomoce naraz (koń, pomocnik, łup, mana, mocny bohater): już dwie dają ponad 80%. Trzecią wyrównuj krótszą partią.
+
+ Inne cele (zwykły / zaawansowany)
+                   sam cel     ruiny     koń       pomocnik   krótsza
+  kopalnie         60 / 47    74 / 62   87 / 75   82 / 70    38 / 25
+  jaskinie         52 / 20    56 / 26   66 / 36   75 / 44    26 / 6
+  jeńcy            47 / 25    73 / 48   82 / 59   66 / 51    28 / 7
+  nocna straż      50 / 40    50 / 38   62 / 50   64 / 53    46 / 31
+ * Kopalnie są najłatwiejsze: z każdym dodatkiem bierz zaawansowany.
+ * W jaskiniach zaawansowany jest naprawdę trudny (wszystkie cztery): dopiero z pomocnikiem robi się wyrównany.
+ * Jeńcom najbardziej pomagają koń i ruiny.
+ * W straży ruiny nie zmieniają wyniku, choć gracz zbiera po dwa artefakty na partię. Pomocnik i koń pomagają.
+
+ Od czego zacząć: same ruiny na zwykłym, potem ruiny z Upartym. Mało czasu: krótsza partia z łupem. Nie lubisz chodzić: ruiny z koniem na zaawansowanym.
 
 
 Podpowiedzi
@@ -221,7 +277,7 @@ Podpowiedzi
 
 Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układa całą turę naraz, ale nie wybiega dalej)
 
- * Z poprawkami wygrywa: łatwy 73%, zwykły 49%, zaawansowany 27%, szybki 20% (700 partii, błąd 2).
+ * Z poprawkami wygrywa: łatwy 73%, zwykły 49%, zaawansowany 27%, szybki 20% (700 partii, błąd 2). W przewodniku jest 55 i 32%, bo tamte 300 rozdań wypadło trochę łatwiejszych; porównuj liczby z przewodnika tylko ze sobą.
  * Oryginał: łatwy 46%, zwykły 25%, zaawansowany 12%, szybki 8% (1000 partii). Ile wygrałby bardzo dobry człowiek, nie wiadomo.
  * Partia to około 18 tur i 8 dni.
  * Zdobywanie jest konieczne: bez niego w oryginale 0% z 400 partii. Prosty gracz zdobywa średnio 5 kart na partię.
@@ -236,19 +292,16 @@ Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układ
  * W jaskiniach odpadły: zaglądanie z sąsiedniego pola za 3 ruchu (48% wobec 46% bez niego, 600 partii, błąd 2) i utrata reszty ruchu przy wejściu (bez zmian).
  * Jeńcy: łatwy 68%, zwykły 55%, szybki 28%, zaawansowany 22% (280 partii, błąd 3), około 12 tur. Bez zdobywania 42%, bez awansu 32%. Przepada średnio jeden jeniec na partię.
  * Jeńcy bez dam i królów to 92% i gra bez budowania talii. Damy bez królów: 2%, bo wróg co noc brał jeńca. Gdy pomagał każdy jeniec, a nie jeden dziennie, zdobywanie było niepotrzebne (55% bez niego, 52% z nim).
- * Dodatki w pełnej partii (200 partii, błąd 3,5; bez nich 51%): mana 74%, pomocnik 69%, awans z łupem 64%, jasne i ciemne dni 63%.
- * Krótsza partia to 85 zagrań zamiast 100 i 15 tur zamiast 18. Sama 27%, z pomocnikiem 42%, z łupem 47%, z maną 50%, z jasnymi i ciemnymi dniami 42%, z pomocnikiem i łupem 61%, z pomocnikiem i maną 69%, ze wszystkim 78% (300 partii, błąd 3). Ze wszystkim na szybkim: 54%.
- * Krótsza partia w kopalniach: 32%, z pomocnikiem 58%. W jaskiniach: 24%, z pomocnikiem 49%. Pełne jaskinie z pomocnikiem: 71%. Jeńcy: krótsza partia 27%, z pomocnikiem 39%, pełna z pomocnikiem 66%.
+ * Krótsza partia to 85 zagrań zamiast 99 i 15 tur zamiast 18. Z pomocnikiem i łupem 61%, z pomocnikiem i maną 69%, ze wszystkimi dodatkami bez ruin i konia 78% (300 partii, błąd 3), a na szybkim 54%.
+ * Krótsza partia z pomocnikiem: kopalnie 58%, jaskinie 49%, jeńcy 39%.
  * Nocna straż: łatwy 67%, zwykły 48%, zaawansowany 32%, szybki 26% (280 partii, błąd 3), około 14 tur. Bez zdobywania 8%, bez awansu 31%. Krótsza partia 47%, z pomocnikiem 56%, pełna z pomocnikiem 59%.
  * W straży gracz odchodzi od startu najwyżej na 4-5 pól, w podstawie na 9. Przy jednym wrogu na noc do końca było 77% i kto przeżył siódmą noc, już nie przegrywał, stąd dwóch pod koniec.
- * Ruiny (miasta, 240 partii, błąd 3): łatwy 83%, zwykły 60%, zaawansowany 47%, szybki 31%, 13 tur zamiast 18. Ruiny bez artefaktów 41-43%, więc to one są nagrodą, a nie same znaleziska.
- * Ruiny przy innych celach (200 partii, błąd 3; w nawiasie bez ruin): kopalnie 78% (64), jaskinie 63% (53), jeńcy 73% (50), straż 54% (53).
+ * Ruiny (miasta, 300 partii, błąd 3): łatwy 74%, zwykły 55%, zaawansowany 40%, szybki 23%, 13 tur zamiast 18. Bez artefaktów 39% na zwykłym, więc to one są nagrodą, a nie same znaleziska.
  * W ruinach odpadły: artefakt jako karta w talii do spalenia (gracz prawie nie spalał), artefakt dopiero na drugim piętrze (za rzadko i za późno), waga (zdobycie za połowę, nie pomagała), sakwa (ręka o kartę większa: działa, ale to tylko premia).
  * Buty: w ruinach pomagają dopiero przy wejściu za 1 (53%, bez artefaktów 41%). Za 3 i za 5 różnicy nie widać (40 i 47%, 200 partii, błąd 3,5).
- * Koń (miasta, 200 partii, błąd 3,5): 70%, a gdy stoi nieużywany 52%. Zagrań 88 zamiast 101, ruchu 19 zamiast 28. Zaawansowany 49%. Z ruinami 72% i 71 zagrań, na zaawansowanym 62%.
- * Koń przy innych celach: kopalnie 92%, jaskinie 70%, jeńcy 82%, straż 57%. Gdy mógł wskoczyć na cel, było 84-98%, stąd zakaz.
- * Goniec: miasta 64%, zaawansowany 60%, 13 tur zamiast 18, 19 wejść na wroga zamiast 14, talia 12 kart zamiast 13. Kopalnie 83%, jaskinie 68%, jeńcy 82%, ruiny 69%, straż tylko 18%: prosty gracz odchodzi za daleko od startu.
- * Bohaterowie (miasta, 300 partii, błąd 3; zwykły rycerz 52%): Uparty 61%, Dyplomata 74%, Berserker 61%. Na zaawansowanym 37%, 56% i 40%.
+ * Koń: zagrań 87 zamiast 99. Gdy stoi nieużywany, wygranych jest tyle, co bez niego.
+ * Koń, który mógł wskoczyć na cel gry, dawał 84-98% (kopalnie, jaskinie, jeńcy, straż), stąd zakaz.
+ * Goniec: 13 tur zamiast 18, 19 wejść na wroga zamiast 14, talia 12 kart zamiast 13. Kopalnie 83%, jaskinie 68%, jeńcy 82%, straż tylko 18%: prosty gracz odchodzi za daleko od startu.
  * Grają inaczej: Uparty kończy z 10 kartami zamiast 13 i zdobywa 3 zamiast 5. Dyplomata przekupuje 8 wrogów na partię, atakuje o jedną trzecią rzadziej i ma 16 kart. Berserker wpada w szał 10 razy, kończy o dwie tury szybciej i częściej usuwa rany.
  * Bohaterowie przy innych celach (kopalnie, jaskinie, jeńcy, straż; 140-200 partii, błąd 3-4): Uparty 72, 57, 65, 60%, Dyplomata 85, 82, 71, 60%, Berserker 76, 74, 67, 64%.
  * Odpadły: Berserker, którego zbroja bije co turę, ale nie chroni (48-53%, gra bez zmian), i Dyplomata płacący połowę (34%, talia puchnie od słabych kart).

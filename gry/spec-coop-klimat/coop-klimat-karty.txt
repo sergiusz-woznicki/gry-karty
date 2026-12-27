@@ -45,6 +45,7 @@ All In: Predictions
  * Wspólny sen [allin-sen]: 1-4 os, 15 min. Lewowa, krótka.
  * Przepowiednie [allin-przepowiednie] (z Ninety-Nine): 2-3 os, 40 min. Lewowa, dokładna zapowiedź z odłożonych kart, monety ratują pudło.
  * Miasto Wyroczni [allin-wyrocznia] (z Optrity: Lines): 1-2 os, 7 sezonów po 30 min. Wykopaliska: lewa w linii zakrytego stanowiska, ekipa specjalistów, kampania lat 1926-1932.
+ * Kni54ts: Podziemia [allin-podziemia] (z Kni54ts): 1 os, 45 min. Mały Mage Knight: symbole pobitych to miejsca, w podziemiach artefakty, na końcu dwa miasta.
 
 Wszystkie przeszły przez symulator, żadna nie była na stole. Imiona jak w książkach.
 

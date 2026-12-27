@@ -99,6 +99,7 @@ export const MOCE = {
   gabinet: (s, k) => { const y = GAB(s, k); return !as(k) ? y : ['⚡' + (y ? y[0] : ''), `as, przełom: od razu wyjaśnia sen waleta albo damy swojego klanu${y ? `; albo symbole: ${y[1]}` : ''}`]; },
   maszyna: symb({ F: 'dobierz z talii', B: 'weź z ekspozycji', W: 'wymień z ekspozycją', n: 'odkryj # z talii, weź jedną', M: 'żeton runy', S: 'partner mówi najwyższy układ (solo: podejrzyj dwie z talii)', O: 'partner pokazuje cztery karty (solo: podejrzyj dwie z talii)' }),
   sen: symb({ M: 'wspólny żeton runy', S: 'widoczna scena idzie na spód', n: 'obejrzyj # następnych scen i ułóż', O: 'ręce odkryte do końca następnej lewy' }),
+  podziemia: (s, k, ja, stol) => MOCE.kni54ts(s, k, ja, stol),
   przepowiednie: (s, k) => s.faza !== 'odloz' || jok(k) ? null : ['=' + [3, 0, 2, 1][S(k)], `odłożona dodaje do zapowiedzi ${[3, 0, 2, 1][S(k)]}`],
 };
 export const moc = (G, s, k, ja, stol = false) => { const m = (MOCE[G.id] && MOCE[G.id](s, k, ja, stol)) || null, p = m && !jok(k) && postac(G.id, R(k), k >= DRUGA); return p && !m[0].startsWith(p[0]) ? [p[0] + m[0], m[1].startsWith(p[1]) ? m[1] : `${p[1]}: ${m[1]}`, m[2], m[3]] : m; };
