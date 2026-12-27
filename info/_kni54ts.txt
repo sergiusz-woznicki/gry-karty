@@ -242,3 +242,76 @@ BOHATEROWIE GOTOWI (2026-12-27, opcja „Bohater” na Stoliku; liczby w zasadac
  * Berserker przerobiony: rana jest walutą, 3 do ataku za ranę. Szał za 4: 70%, za 5: 78% (120 partii, błąd 4).
  * Zwiadowca i Płatnerz: tylko łatki w sim/kni54ts-trzon.mjs, nie robić.
  * Przy okazji naprawiony gracz komputerowy: zagrywał ♠ bokiem jako 1♣, gdy mocny atak już był, i podpowiedź radziła niedozwolony ruch.
+
+
+PRZEGLĄD 2026-12-27 (po uwagach usera: ekran i podpowiedzi dobre, gra wciąga, BRAKUJE EKSPLORACJI: jaskiń, podziemi, ruin i przydatnych artefaktów)
+
+ Zrobione: cele Kopalnie, Jaskinie, Jeńcy, Nocna straż; dodatki krótsza partia, pomocnik, awans z łupem, mana, jasne i ciemne dni; bohaterowie Uparty, Dyplomata, Berserker.
+ Odrzucone: para w kolorze, Zwiadowca, Płatnerz, stała droga awansu, oraz wszystko z „nie brać”.
+ Dlaczego Jaskinie nie wystarczą: to cel, a nie wyprawa po drodze. W środku jest tylko wróg, nagrody nie ma, więc nikt nie schodzi, żeby się wzmocnić.
+
+ Co zostało, pod kątem eksploracji
+ * Ruiny z artefaktami (nowe, niżej): najwyżej. Dodatek, więc łączy się z celami.
+ * Wyprawa (kampania): pasuje drugie w kolejności. Artefakty są tym, co warto przenosić między scenariuszami; bez nich przechodziłyby same liczby.
+ * Pościg: daje ruch, ale nie odkrywanie. Potem, ewentualnie król ucieka do ruin.
+ * Ulepszanie posiadanej karty: nie jako osobna reguła, tylko jako znalezisko w ruinach (kuźnia). Na All In.
+ * Rekonesans (znaleźć oba miasta): sam nie daje nagrody za zejście z drogi. Nisko.
+ * Wypad: krótsza partia już to robi. Zamknąć.
+ * Dwa życia kart, Łowca, Strzelec, Nocny: nic do eksploracji. Nisko.
+
+
+RUINY NA ZWYKŁEJ TALII, PRZYMIARKA (2026-12-27, opcja ruiny w sim/kni54ts-trzon.mjs; tylko symulator, cel miasta, zwykły poziom, 240-360 partii na wiersz, błąd 2,6-3; podstawa 46-49%)
+
+ Polecana wersja
+ * Dziewiątki to artefakty: odłóż je zakryte, potasowane. Siódemki to ruiny. Jedna siódemka leży wśród trzech pierwszych kart.
+ * Wejście do ruin kosztuje 7. Siódemkę odłóż i odkryj wierzch talii świata. Czerwona: znalezisko, idzie do pobitych bez walki. Czarna: potwór, staje przed tobą.
+ * Ruina czysta (znalezisko albo pobity potwór): weź artefakt. Zostaje przy tobie do końca gry i zmienia jedną regułę:
+     ♣ młot: każdy twój atak jest mocny, a ♠ możesz bić od razu po wejściu.
+     ♦ buty: wejście na wroga kosztuje najwyżej 10 (nie miasto).
+     ♥ zioła: co noc wypadają dwie twoje najsłabsze rany.
+     ♠ płaszcz: puste pola nie ranią.
+ * Gdy w talii świata jest siedem kart albo mniej, w ruinach nic nie ma (tam są królowie).
+ * Wróg wygrywa przy pięciu kartach zamiast sześciu.
+
+ Wyniki
+ * 46% (jeden artefakt z wierzchu) i 43% (dwa do wyboru, wybór gracza ustawiony na sztywno). 15 tur zamiast 18, 86 zagrań zamiast 101. 2,8 ruiny i 1,7 artefaktu na partię.
+ * Artefakty coś znaczą: bez nich 36%.
+ * Same ruiny bez artefaktów też: przy pięciu kartach wroga i bez ruin 23%, z ruinami w wersji z dwoma piętrami 39%.
+ * Siła artefaktu, gdy ma się go od początku (bez ruin 51%, sześć kart wroga): zioła 68%, płaszcz 64%, młot 63%, buty 55%. Buty najsłabsze, do poprawienia.
+ * Bez zdobywania 4%, bez awansu 9% (wersja z dwoma piętrami): reszta gry dalej potrzebna.
+
+ Odpadło
+ * Artefakt jako dziewiątka w talii, którą można spalić na mocny efekt: gracz prawie nie spalał, zakaz spalania nic nie zmieniał (65,0 i 65,4%).
+ * Artefakt dopiero na drugim piętrze, ruina gdziekolwiek: 41%, a bez artefaktów 39%. Za rzadko (1 na partię) i za późno. Z ruiną przy starcie 43 i 39%.
+ * Waga (zdobycie za połowę): 47%, nie pomaga prostemu graczowi.
+ * Siódemkę trzeba najpierw pobić: tylko dwa zejścia na partię.
+
+ Nie wiadomo
+ * Czy decyzja „schodzić głębiej czy wyjść” jest ciekawa. Gracz, któremu wagą kazano schodzić, wygrywa 27% zamiast 45%, ale te wagi psują też resztę jego gry.
+ * Inne cele: niemierzone. W kopalniach i u jeńców trzeba ustalić, co znaczy dama albo walet odkryty w ruinach, a w jaskiniach dziesiątki są już zajęte.
+ * Drugie piętro za 2 ruchu, tylko dla chętnych, przy artefakcie na pierwszym.
+ * Bohaterowie i dodatki z ruinami.
+
+
+KNI54TS NA ALL IN: SZKIC (2026-12-27, NIC NIE ZMIERZONE)
+
+ Osobna pozycja w kolekcji All In, własny plik zasad. Wartości, kolory i walka jak w podstawie. Nowe: symbole mówią, CO JEST NA POLU. Ta sama karta to najpierw wróg, a po pobiciu miejsce. Na zwykłej talii pobity zostawia lukę, tu zostawia coś do zbadania. Dlatego nie trzeba już umowy „siódemka to ruina”: widać to na karcie.
+
+ Symbole na 5-10, W i D (32 karty; policzone z stolik/spec/talie.js)
+ * 🌀 zejście do podziemi: 14 kart (5♣ 6♥ 6♠ 7♣ 7♦ 8♣ 8♦ 9♥ 9♠ 10♦ W♣ W♠ D♦ D♥). Wszyscy czterej królowie też: pod miastem są lochy.
+ * ◎ skarbiec: 7, razem z 5♠, która jest zbroją (5♥ 5♠ 6♣ 6♦ 7♥ 7♠ 8♥). Weź monetę; płacisz nią handlarzowi albo zamiast rany.
+ * ✋ z liczbą, biblioteka: 6 (5♣ 6♥ 6♠ 8♠ W♦ D♠). Odkryj tyle kart świata, jedną weź do pobitych, resztę pod spód.
+ * ⇄ handlarz: 3 (8♣ 8♦ 10♣). Wymień kartę z talii na pobitego; tu mieści się ulepszanie karty.
+ * 👁 wieża: 1 (5♦) i karty run. Obejrzyj wierzch świata i ułóż go po swojemu.
+ * ▮ i ▯ są po 19 (bez królów 17), za często na miejsce. W podziemiach: ▮ ciemno, potwór uderza od razu; ▯ światło, możesz zajrzeć, co jest piętro niżej.
+
+ Podziemia
+ * 🌀 to korytarz do trzech pięter. Każde piętro to karta świata: jej symbole są zagadką, wartość potworem. Po każdym piętrze: głębiej czy na górę.
+ * Nagroda rośnie z głębokością: moneta, znalezisko, artefakt. Zostawiony korytarz czeka, można wrócić silniejszym.
+ * Dziewiątki jako artefakty odpadają, bo mają potrzebne symbole. Kandydaci: karty run i dwaj królowie, którzy wypadają z gry; to tylko cztery, więc moc każdego musi być duża.
+
+ Do sprawdzenia najpierw
+ * Czy pole z symbolem nie robi z każdego pobicia trzech decyzji. Limit na start: jedno miejsce na turę i tylko cztery rodzaje (🌀 ◎ ✋ ⇄).
+ * Czternaście zejść to dużo: może 🌀 działa tylko na liczbach (10 kart).
+ * Czy schodzi się różnie zależnie od sytuacji, czy zawsze albo nigdy.
+ * Złożoność może tu być 5, bo to osobna pozycja. Bohaterowie i dodatki wchodzą dopiero później.
