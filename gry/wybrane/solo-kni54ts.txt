@@ -171,15 +171,33 @@ Nocna straż zamiast miast [Z]
  * Podejdzie najsilniejszy z odkrytych, więc widzisz go od rana. Możesz go wcześniej pobić, a nowych pól lepiej nie odkrywać wieczorem.
 
 
+Ruiny z artefaktami [Z]
+
+ Dodatek do każdego celu: schodzisz z drogi, żeby się wzmocnić.
+ * Przygotowanie: odłóż dziewiątki, potasowane i zakryte. To artefakty. Losową siódemkę połóż na skos od startu, a dwie pozostałe karty odkryj z talii świata (obie od 10 w górę: weź inne dwie).
+ * Siódemki to ruiny. Wróg nigdy ich nie zabiera, ani z pola, ani z talii świata.
+ * Wejście do ruin kosztuje 7. Odłóż siódemkę z gry i odkryj wierzch talii świata. Celu gry (króla, damy, dziesiątki albo waleta, zależnie od celu) i siódemki nie bierz: szukaj pierwszej innej karty, a pominięte zostaw na miejscu. W straży i u jeńców król to zwykły wróg.
+ * Czerwona: znalezisko, od razu idzie do pobitych. Czarna: potwór, staje na twoim polu i bijesz go jak każdego wroga.
+ * Znalezisko albo pobity potwór: ruiny są czyste, weź wierzchni artefakt. Leży przed tobą do końca gry i działa cały czas:
+     9♣ MŁOT: każdy twój atak jest mocny, a wroga ♠ możesz bić od razu po wejściu.
+     9♦ BUTY: wejście na wroga kosztuje 1, na cel gry (miasto, kopalnia, jaskinia, dama z jeńcem) dalej pełną cenę.
+     9♥ ZIOŁA: na początku nocy wypadają dwie twoje najsłabsze rany.
+     9♠ PŁASZCZ: za wejście na puste pole nie bierzesz rany.
+ * Możesz wyjść i wrócić do potwora później, ale w nocy wróg może go zabrać. Wtedy ruiny są puste, artefaktu nie ma.
+ * Wróg potrzebuje o jedną kartę mniej. W straży bez zmian.
+ * Dyplomata nie przekupi ruin, ale potwora tak, i też bierze artefakt.
+
+
 Dodatki [Z]
 
  Każdy osobno, można je łączyć dowolnie, także z każdym celem. Każdy oprócz krótszej partii ułatwia grę.
  * KRÓTSZA PARTIA: przy przygotowaniu odłóż bez patrzenia osiem kart świata (nie z siedmiu spodnich, a przy innych celach odłóż je, zanim wtasujesz damy, dziesiątki albo walety). Wróg potrzebuje o jedną kartę mniej.
+ * KOŃ: raz dziennie przeskocz na dowolne odkryte pole najwyżej dwa kroki stąd (bez skosów), za darmo i bez rany, choćby po drodze ktoś stał. Nie na cel gry: miasto, kopalnię, jaskinię ani damę z jeńcem. Liczy się jak zwykłe wejście, więc ♠ bijesz dopiero w następnej turze. Najbardziej skraca chodzenie.
  * POMOCNIK: przy zdobyciu pobity w dowolnym kolorze może zamiast do talii pójść na pomocnika. Wystarczy połowa jego wartości, w górę. Raz dziennie użyj go jak karty z ręki, do czego chcesz, i obróć. Zostaje przy tobie, ale „jeszcze raz” go nie dotyczy. Możesz mieć jednego: nowy od razu jest gotowy, a stary wypada z gry.
  * AWANS Z ŁUPEM: przy awansie jeden z oddanych idzie na wierzch twojej talii, reszta wypada z gry.
  * MANA: spójrz na kolory kart, które zegar zrzucił na początku tury. Raz na turę dodaj 3 do karty w jednym z tych kolorów, użytej zgodnie z kolorem (jak w kopalniach). Do jednej karty najwyżej jedna premia: z many albo z kopalni.
  * JASNE I CIEMNE DNI: dni nieparzyste są jasne, parzyste ciemne. W jasne każda ♦ i ♥ daje 2 ruchu więcej, w ciemne każda ♠ daje 2 ataku więcej.
- * Dobry początek: krótsza partia z pomocnikiem.
+ * Dobry początek: krótsza partia z pomocnikiem. Mniej chodzenia: koń, ruiny i poziom zaawansowany.
 
 
 Bohaterowie [Z]
@@ -188,6 +206,7 @@ Bohaterowie [Z]
  * UPARTY: dopóki masz najwyżej osiem kart (ręka, zagrane, odrzucone i talia, razem z ranami), „jeszcze raz” działa na jedną kartę więcej. Trzymaj małą talię i usuwaj słabe karty.
  * DYPLOMATA: zdobyciem przekupujesz wroga ze swojego albo sąsiedniego pola, za pełną wartość. Idzie na wierzch twojej talii, ale nie do pobitych, więc nie liczy się do awansu. Nie przekupisz nikogo w mieście, kopalni, jaskini ani damy z jeńcem. Pobitych nie bierzesz do talii; na zbroję i na pomocnika możesz.
  * BERSERKER: w walce, ile razy chcesz, weź ranę i dodaj 3 do ataku. To atak ♠, więc na wroga ♣ potrzebna jest jeszcze ♣. Nie można, gdy talia ran jest pusta. Każda taka rana skraca dzień i trzeba ją potem usunąć.
+ * GONIEC: wejście na wroga kosztuje 1, na cel gry (miasto, kopalnia, jaskinia, dama z jeńcem) dalej pełną cenę. W ruinach odłóż 9♦, bo butów już nie potrzebujesz. Do nocnej straży się nie nadaje.
 
 
 Podpowiedzi
@@ -222,6 +241,13 @@ Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układ
  * Krótsza partia w kopalniach: 32%, z pomocnikiem 58%. W jaskiniach: 24%, z pomocnikiem 49%. Pełne jaskinie z pomocnikiem: 71%. Jeńcy: krótsza partia 27%, z pomocnikiem 39%, pełna z pomocnikiem 66%.
  * Nocna straż: łatwy 67%, zwykły 48%, zaawansowany 32%, szybki 26% (280 partii, błąd 3), około 14 tur. Bez zdobywania 8%, bez awansu 31%. Krótsza partia 47%, z pomocnikiem 56%, pełna z pomocnikiem 59%.
  * W straży gracz odchodzi od startu najwyżej na 4-5 pól, w podstawie na 9. Przy jednym wrogu na noc do końca było 77% i kto przeżył siódmą noc, już nie przegrywał, stąd dwóch pod koniec.
+ * Ruiny (miasta, 240 partii, błąd 3): łatwy 83%, zwykły 60%, zaawansowany 47%, szybki 31%, 13 tur zamiast 18. Ruiny bez artefaktów 41-43%, więc to one są nagrodą, a nie same znaleziska.
+ * Ruiny przy innych celach (200 partii, błąd 3; w nawiasie bez ruin): kopalnie 78% (64), jaskinie 63% (53), jeńcy 73% (50), straż 54% (53).
+ * W ruinach odpadły: artefakt jako karta w talii do spalenia (gracz prawie nie spalał), artefakt dopiero na drugim piętrze (za rzadko i za późno), waga (zdobycie za połowę, nie pomagała), sakwa (ręka o kartę większa: działa, ale to tylko premia).
+ * Buty: w ruinach pomagają dopiero przy wejściu za 1 (53%, bez artefaktów 41%). Za 3 i za 5 różnicy nie widać (40 i 47%, 200 partii, błąd 3,5).
+ * Koń (miasta, 200 partii, błąd 3,5): 70%, a gdy stoi nieużywany 52%. Zagrań 88 zamiast 101, ruchu 19 zamiast 28. Zaawansowany 49%. Z ruinami 72% i 71 zagrań, na zaawansowanym 62%.
+ * Koń przy innych celach: kopalnie 92%, jaskinie 70%, jeńcy 82%, straż 57%. Gdy mógł wskoczyć na cel, było 84-98%, stąd zakaz.
+ * Goniec: miasta 64%, zaawansowany 60%, 13 tur zamiast 18, 19 wejść na wroga zamiast 14, talia 12 kart zamiast 13. Kopalnie 83%, jaskinie 68%, jeńcy 82%, ruiny 69%, straż tylko 18%: prosty gracz odchodzi za daleko od startu.
  * Bohaterowie (miasta, 300 partii, błąd 3; zwykły rycerz 52%): Uparty 61%, Dyplomata 74%, Berserker 61%. Na zaawansowanym 37%, 56% i 40%.
  * Grają inaczej: Uparty kończy z 10 kartami zamiast 13 i zdobywa 3 zamiast 5. Dyplomata przekupuje 8 wrogów na partię, atakuje o jedną trzecią rzadziej i ma 16 kart. Berserker wpada w szał 10 razy, kończy o dwie tury szybciej i częściej usuwa rany.
  * Bohaterowie przy innych celach (kopalnie, jaskinie, jeńcy, straż; 140-200 partii, błąd 3-4): Uparty 72, 57, 65, 60%, Dyplomata 85, 82, 71, 60%, Berserker 76, 74, 67, 64%.

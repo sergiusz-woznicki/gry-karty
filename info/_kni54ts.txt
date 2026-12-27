@@ -315,3 +315,20 @@ KNI54TS NA ALL IN: SZKIC (2026-12-27, NIC NIE ZMIERZONE)
  * Czternaście zejść to dużo: może 🌀 działa tylko na liczbach (10 kart).
  * Czy schodzi się różnie zależnie od sytuacji, czy zawsze albo nigdy.
  * Złożoność może tu być 5, bo to osobna pozycja. Bohaterowie i dodatki wchodzą dopiero później.
+
+
+RUINY, KOŃ, GONIEC GOTOWE (2026-12-27, na Stoliku; user: tak dla ruin, dostroić buty, pomyśleć o ruchu jako czymś stałym, bo chodzenie jest najbardziej żmudne; liczby w zasadach)
+ * Ruiny: jak w przymiarce, z różnicami: siódemka leży na skos od startu, artefakt jeden z wierzchu, w ruinach pomija się cel gry i siódemki (nie ma więc zakazu przy siedmiu kartach świata), potwora wróg może zabrać w nocy i artefakt przepada. Działają z każdym celem.
+ * Stała zniżka na wejście, bez ruin (240 partii, błąd 3; podstawa 53%): najwyżej 10: 48%, 7: 58%, 5: 64%, 3: 67%, 1: 66% i 13 tur zamiast 18.
+ * Raz dziennie za darmo: na sąsiedniego wroga 65%, na połączone puste pola 59%, puste pola i wróg za nimi 67%, dwa kroki 67%, trzy kroki 73%. Najmniej zagrań dają dwa i trzy kroki (88 i 87 zamiast 98). Wzięte dwa: prosta reguła i mniejsza premia.
+ * Buty w ruinach: próg 1. Koń to dodatek, Goniec to bohater. Do celu gry zawsze pełna cena, inaczej kopalnie i jeńcy są za łatwe (do 99%).
+ * Goniec w nocnej straży 18%: nie wiadomo, czy to wina bohatera, czy prostego gracza, który za daleko odchodzi.
+
+
+ALL IN: PIERWSZY PROTOTYP (2026-12-27, opcja ai w sim/kni54ts-trzon.mjs; miasta, zwykły, wróg wygrywa przy pięciu kartach, 160 partii, błąd 4)
+ * Zasady próby: dziewiątki dalej są artefaktami. Pobity zostawia miejsce według symboli swojej karty, działa raz i od razu: ◎ moneta (jedno „jeszcze raz” więcej, kiedy chcesz), ✋n biblioteka (z n kart świata jedna do pobitych), ⇄ handlarz (najsłabsza karta na najlepszego pobitego). 🌀 zejście: piętro za 2 ruchu, karta z ▮ to potwór, inna to znalezisko, na drugim piętrze artefakt.
+ * 72%, 13 tur, 81 zagrań. Na partię: 2,8 zejścia, 2,1 raza pierwsze piętro, 1,6 raza drugie, 1,3 artefaktu, 2,5 monety, po jednej bibliotece i handlarzu. Razem około siedmiu miejsc, więc nie jest to decyzja co turę.
+ * Zejścia mają sens: bez nich 59%. Same zejścia bez pozostałych miejsc: 47%.
+ * Artefakt na trzecim piętrze: 71%, trzecie piętro 1,3 raza na partię. Gracz czasem zawraca, więc głębokość jest decyzją.
+ * Bez artefaktów 66%: różnica 6 przy błędzie 5, więc nie wiadomo, czy są tu dość ważne.
+ * Do zrobienia: trudniej (72% to za dużo), mocniejsze albo częstsze artefakty, 👁, handlarz i biblioteka z wyborem gracza, a nie z automatu. Potem zasady i osobna pozycja w kolekcji All In.
