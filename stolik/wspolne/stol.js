@@ -20,6 +20,8 @@
 //   uklady(s) -> [[nazwa, przykład, uwaga], ...]             okno „?”: ściąga układów na górze (wspolne/uklady.js; przykład np. '7♥ 7♣', figury J Q K A)
 //   zaznacz(s, karty) -> ruch | null                            zamiast tokenów: gracz zaznacza dowolne karty z ręki, gra składa z nich ruch (null: nie da się)
 //   zaznaczalne(s) -> [karta], pola(s) -> bool                 do zaznacz: co wolno zaznaczyć, gdy nie tylko rękę (Dibble: joker i karty stołu); pola: w tej fazie jednak tokeny (dotyka się pól)
+//   bezTy: true                                             solo: bez nagłówka „Ty” nad ręką; widok().pytanie === false: bez zdania nad przyciskami
+//   dlaczego(s, ruch) -> 'html'                               do rady (G.rada): uzasadnienie podpowiedzi, pełne zdania
 //   martwe(s) -> 'html' | null                                 zamiast podpowiedzi, gdy na pewno nie da się już wygrać (solver, szybko); tekst zaczyna się od „Najlepiej”
 //   sam(s): ruch gracza jest wymuszony i oczywisty (jedyny), gra go aplikacja
 //   naraz(s): ruchy w tej kolejce są jednoczesne (GOPS): bot nie rozwija drzewa dla innych graczy, gra za nich szybki()
@@ -126,7 +128,7 @@ export function obraz(G, s, m, ja, st = {}) {
   const kon = s.koniec, gram = !kon && !st.mysli && kto(G, s) === ja, L = gram ? G.ruchy(s) : [], d = podziel(G, s, L, st.zazn || []), U = { ...pomoce({ ...d, zazn: st.zazn || [], podp: st.podp, gram, moc: (k, stol) => mocHTML(G, s, k, ja, stol), zk: x => klimatHTML(G.id, x), imiona: nazwy(G, m)?.map((_, p, t) => t[(p + ja) % t.length]) }), gram, zazn: st.zazn || [] }, w = G.widok(s, ja, U, m), N = nazwy(G, m);
   const M = G.miejsca ? G.miejsca(m) : MIEJSCA[m.n], gracze = {}; for (let i = 1; i < m.n; i++) { const p = (ja + i) % m.n, x = (w.gracze && w.gracze[p]) || {}; gracze[M[i - 1]] = `<div class="kto${!kon && s.tura === p ? ' tura' : ''}">${x.nazwa || (ja ? 'gracz ' + p : N[p])}${x.rola ? ' · ' + x.rola : ''}</div>${x.info ? `<div class="opis">${x.info}</div>` : ''}${x.karty || ''}`; }
   const ty = (w.gracze && w.gracze[ja]) || {};
-  return { w, d, L, gram, gora: (w.info || []).map(x => `<span>${x}</span>`).join(''), gracze, srodek: w.srodek || '', reka: `<div class="kto${!kon && s.tura === ja ? ' tura' : ''}">${ty.nazwa || 'Ty'}${ty.rola ? ' · ' + ty.rola : ''}${ty.info ? ` · ${ty.info}` : ''}</div>${w.reka || ''}` };
+  return { w, d, L, gram, gora: (w.info || []).map(x => `<span>${x}</span>`).join(''), gracze, srodek: w.srodek || '', reka: `${G.bezTy ? '' : `<div class="kto${!kon && s.tura === ja ? ' tura' : ''}">${ty.nazwa || 'Ty'}${ty.rola ? ' · ' + ty.rola : ''}${ty.info ? ` · ${ty.info}` : ''}</div>`}${w.reka || ''}` };
 }
 
 // G.zdarzenia(s, r, przed) -> ['html', ...]: zdarzenia po ruchu (np. serca z lewy, ruch zimy), dopisane do dziennika po wpisie o samym ruchu (s po ruchu)
@@ -203,14 +205,14 @@ export function stolik(G) {
 
   async function podpowiedz() {
     const zle = G.martwe && G.martwe(s); if (zle) { podp = null; info = zle; rysuj(); return; }
-    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(gra.msPodp, namysl() * 2), undefined, 0, G.bezOcen ? null : figury()); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
+    const g = gen; info = 'Liczę…'; rysuj(); let w; try { w = await bot(Math.max(gra.msPodp, namysl() * 2), undefined, 0, G.bezOcen && !G.dlaczego ? null : figury()); } catch (x) { if (g === gen) { info = 'Nie udało się policzyć: ' + esc(x.message); rysuj(); } return; } if (g !== gen) return;
     podp = new Map(); const naj = w.r, t = tokeny(G, s, naj); if (t) for (const x of t) podp.set(x, { naj: true, tekst: '' }); else podp.set('r' + klucz(naj), { naj: true, tekst: '' });
     const wart = w.oceny.filter(x => x.n > 3); if (!G.bezOcen) for (const x of wart) { const t = tokeny(G, s, x.r), k = t ? (t.length === 1 ? t[0] : null) : 'r' + klucz(x.r); if (k && (klucz(x.r) === klucz(naj) || !podp.get(k)?.naj)) /* karta polecanego układu zostaje podświetlona, choć da się ją zagrać i samą */ podp.set(k, { naj: klucz(x.r) === klucz(naj), tekst: wart.some(y => Math.abs(y.sr) >= 30) ? String(Math.round(x.sr)) : x.sr.toFixed(1).replace('.', ',').replace('-0,0', '0,0') }); }
-    info = `Najlepiej: <b>${nazwaRuchu(naj)}</b>${w.n && !G.bezOcen && wart.length > 1 ? ` (${w.n} ${w.n % 10 > 1 && w.n % 10 < 5 && (w.n % 100 < 12 || w.n % 100 > 14) ? 'próby' : 'prób'})${uzasadnienie(w, r => pelnaNazwa(G, s, r))}` : ''}`; rysuj(); // co znaczą liczby: Menu, pod namysłem bota
+    info = `Najlepiej: <b>${nazwaRuchu(naj)}</b>${w.n && !G.bezOcen && wart.length > 1 ? ` (${w.n} ${w.n % 10 > 1 && w.n % 10 < 5 && (w.n % 100 < 12 || w.n % 100 > 14) ? 'próby' : 'prób'})${uzasadnienie(w, r => pelnaNazwa(G, s, r))}` : ''}${w.dlaczego ? `. ${w.dlaczego}` : ''}`; rysuj(); // co znaczą liczby: Menu, pod namysłem bota
   }
   const nazwaRuchu = r => typeof r === 'number' ? C.karta(r) : etykieta(G, s, r);
 
-  const tytul = () => `${G.nazwa} · ${G.tytul ? G.tytul(mecz(), s) : `Rozdanie ${T.m.nr + 1}`}`;
+  const tytul = () => [G.nazwa, G.tytul ? G.tytul(mecz(), s) : `Rozdanie ${T.m.nr + 1}`].filter(Boolean).join(' · ');
   // postój: od twojego ostatniego ruchu stało się coś wartego obejrzenia (koniec lewy, koniec tury bota...): czeka na Dalej, także gdy teraz twój ruch
   const stoje = () => !s.koniec && (s.pauza || 0) !== pauza && !mysli;
   function rysuj() {
@@ -221,7 +223,7 @@ export function stolik(G) {
     let h = blad ? `<div class="info"><b>Coś poszło nie tak:</b> ${esc(blad)} <button data-a="ponow">Spróbuj jeszcze raz</button></div>` : ''; const stoi = stoje();
     if (T.kopia) h = `<div class="info kopia">${opisKopii()} <button data-a="wrocDoGry">Wróć do gry</button></div>` + h;
     if (log.length) h += `<div class="info log">${log.join(' · ')}</div>`;
-    h += `<div class="info">${dotk ? `${dotk}<br>` : ''}${info || (mysli ? `${nazwy(G, T.m)[s.tura]} myśli…` : o.gram ? o.w.pytanie || 'Twój ruch.' : stoi && o.w.stop ? o.w.stop : '')}</div>`;
+    h += `<div class="info">${dotk ? `${dotk}<br>` : ''}${info || (mysli ? `${nazwy(G, T.m)[s.tura]} myśli…` : o.gram ? o.w.pytanie === false ? '' : o.w.pytanie || 'Twój ruch.' : stoi && o.w.stop ? o.w.stop : '')}</div>`;
     if (o.gram && o.d.przyciski.length) { const kol = G.kolumny ? G.kolumny(s) : 0, M = G.kolejnoscMian || 'CDHSN', lic = r => kol && /^\d+[CDHSNA]$/.test(r);
       const guzik = r => { const q = podp && podp.get('r' + klucz(r)); return `<button data-r="${esc(klucz(r))}" class="${q && q.naj ? 'naj' : ''}" ${lic(r) ? `style="grid-column:${M.indexOf(r.at(-1)) + 1}"` : ''}>${etykieta(G, s, r)}${q && q.tekst ? `<small>${q.tekst}</small>` : ''}</button>`; }, P = o.d.przyciski, sa = P.some(lic), poza = sa ? P.filter(r => !lic(r)) : [], siatka = sa ? P.filter(lic) : P;
       if (poza.length) h += `<div class="rzad">${poza.map(guzik).join('')}</div>`;

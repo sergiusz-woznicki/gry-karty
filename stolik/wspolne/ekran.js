@@ -60,11 +60,15 @@ export const slabszy = () => pref('przeciwnik') === 'slabszy', namysl = ([krotki
 export const dwaKolory = (tak) => document.documentElement.classList.toggle('talia2', tak === undefined ? pref('talia') === '2' : tak);
 
 // Największy rozmiar (--u), przy którym wszystko mieści się na ekranie. W obrębie etapu (klucz) tylko maleje, żeby nic nie skakało.
-let uKlucz = '', uTeraz = 1, ostatnio = null;
+// Gra z mapą (.przewija): tekst najwyżej 1,2, a całe wolne miejsce dostaje mapa (--mapa: ile razy większe pola); w etapie też tylko maleje, dopóki mapa ma tyle samo pól.
+let uKlucz = '', uTeraz = 1, ostatnio = null, mKlucz = '', mTeraz = 2.6;
 export function dopasuj(etap) {
   const d = document.documentElement, k = [etap, d.clientWidth, d.clientHeight].join(), miesci = u => { d.style.setProperty('--u', u); return document.body.offsetHeight <= d.clientHeight && d.scrollWidth <= d.clientWidth && [...document.querySelectorAll('#stol > section, #panel')].every(e => e.hidden || e.scrollWidth <= e.clientWidth + 1); };
-  ostatnio = etap; if (k !== uKlucz) { uKlucz = k; uTeraz = 2.4; }
+  const mapa = document.querySelector('.przewija'), skala = m => d.style.setProperty('--mapa', m); if (mapa) skala(1);
+  ostatnio = etap; if (k !== uKlucz) { uKlucz = k; uTeraz = mapa ? (d.clientWidth < 560 ? 1.08 : 1.2) : 2.4; }
   while (!miesci(uTeraz) && uTeraz > .5) uTeraz = Math.round((uTeraz - (uTeraz > 1.4 ? .1 : .04)) * 100) / 100;
+  if (!mapa) return; const kl = k + mapa.dataset.wym, szer = Math.max(mapa.clientWidth, mapa.scrollWidth); if (kl !== mKlucz) { mKlucz = kl; mTeraz = 2.6; }
+  for (skala(mTeraz); mTeraz > 1 && (!miesci(uTeraz) || mapa.scrollWidth > szer); skala(mTeraz)) mTeraz = Math.max(1, Math.round((mTeraz - .05) * 100) / 100);
 }
 export const pilnujRozmiaru = () => addEventListener('resize', () => ostatnio !== null && dopasuj(ostatnio));
 

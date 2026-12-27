@@ -16,7 +16,7 @@ export const POMYLKI = .35, PROB_RADY = 12;
 export function mysl(G, s, { ms = 800, prob = Infinity, los = Math.random, slabszy = 0, plan = null } = {}) { // slabszy: szansa gorszego ruchu (0: gra najlepiej, jak umie)
   const myli = slabszy > 0 && los() < slabszy; let razem = true;
   if (G.bot) G = G.bot; // gra z ogromną listą ruchów (np. dowolne zestawy kart) podaje botowi krótszą, z tych samych ruchów
-  const rada = G.rada && G.rada(s, los); const jestRada = rada !== undefined && rada !== null; if (jestRada && (!myli || G.bezSlabszego)) return { r: rada, n: 0, oceny: [] }; if (jestRada) prob = Math.min(prob, PROB_RADY); // gra z gotową radą (np. Machiavelli: najwięcej kart na stół)
+  const rada = G.rada && G.rada(s, los); const jestRada = rada !== undefined && rada !== null; if (jestRada && (!myli || G.bezSlabszego)) return { r: rada, n: 0, oceny: [], ...(plan && G.dlaczego ? { dlaczego: G.dlaczego(s, rada) } : {}) }; if (jestRada) prob = Math.min(prob, PROB_RADY); // gra z gotową radą (np. Machiavelli: najwięcej kart na stół)
   const ja = kto(G, s), wszystkie = G.ruchy(s), L0 = G.kandydaci ? G.kandydaci(s, wszystkie) : wszystkie; if (wszystkie.length === 1 || L0.length === 1) return { r: L0[0], n: 0, oceny: [] };
   const korzen = { dzieci: new Map(), n: 0 }, dozw = new Set(L0.map(klucz)), start = performance.now(); let n = 0, min = Infinity, max = -Infinity;
   while (n < prob && !(jestRada && razem && n > 3) && (n < (jestRada ? 4 : 8) || performance.now() - start < ms)) {
