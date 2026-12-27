@@ -235,3 +235,10 @@ BOHATEROWIE, PRZYMIARKA (2026-12-27, tylko symulator: opcja boh w sim/kni54ts-tr
  * Style: żaden bohater nie potrzebuje własnego stylu. Różnice z pierwszego przebiegu (Uparty „ruch”, Zwiadowca „rany”) na nowych ziarnach zniknęły.
  * Zastrzeżenie: gracz jest prosty, a wagi pod bohaterów nie były strojone, więc „tylko premia” znaczy: nic innego nie było widać.
  Wniosek: na Stolik proponowany Uparty, ewentualnie Dyplomata. Pozostali trzej w tej postaci nie przechodzą próby różnorodności. Czeka na decyzję usera.
+
+BOHATEROWIE GOTOWI (2026-12-27, opcja „Bohater” na Stoliku; liczby w zasadach)
+ * Uparty jak w przymiarce, próg osiem kart.
+ * Dyplomata przerobiony: przekupuje też z sąsiedniego pola, ale pobitych nie bierze do talii. Dopiero to dało inną grę. Trochę za mocny na zwykłym (74%), na zaawansowanym 56%.
+ * Berserker przerobiony: rana jest walutą, 3 do ataku za ranę. Szał za 4: 70%, za 5: 78% (120 partii, błąd 4).
+ * Zwiadowca i Płatnerz: tylko łatki w sim/kni54ts-trzon.mjs, nie robić.
+ * Przy okazji naprawiony gracz komputerowy: zagrywał ♠ bokiem jako 1♣, gdy mocny atak już był, i podpowiedź radziła niedozwolony ruch.

@@ -182,6 +182,14 @@ Dodatki [Z]
  * Dobry początek: krótsza partia z pomocnikiem.
 
 
+Bohaterowie [Z]
+
+ Zamiast zwykłego rycerza wybierz jednego. Reszta zasad ta sama, z każdym celem i dodatkiem.
+ * UPARTY: dopóki masz najwyżej osiem kart (ręka, zagrane, odrzucone i talia, razem z ranami), „jeszcze raz” działa na jedną kartę więcej. Trzymaj małą talię i usuwaj słabe karty.
+ * DYPLOMATA: zdobyciem przekupujesz wroga ze swojego albo sąsiedniego pola, za pełną wartość. Idzie na wierzch twojej talii, ale nie do pobitych, więc nie liczy się do awansu. Nie przekupisz nikogo w mieście, kopalni, jaskini ani damy z jeńcem. Pobitych nie bierzesz do talii; na zbroję i na pomocnika możesz.
+ * BERSERKER: w walce, ile razy chcesz, weź ranę i dodaj 3 do ataku. To atak ♠, więc na wroga ♣ potrzebna jest jeszcze ♣. Nie można, gdy talia ran jest pusta. Każda taka rana skraca dzień i trzeba ją potem usunąć.
+
+
 Podpowiedzi
 
  * Pierwszego dnia bij małe karty i od razu bierz je do talii. ♦ są najlepsze, bo pomagają zdobyć następne.
@@ -214,4 +222,8 @@ Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układ
  * Krótsza partia w kopalniach: 32%, z pomocnikiem 58%. W jaskiniach: 24%, z pomocnikiem 49%. Pełne jaskinie z pomocnikiem: 71%. Jeńcy: krótsza partia 27%, z pomocnikiem 39%, pełna z pomocnikiem 66%.
  * Nocna straż: łatwy 67%, zwykły 48%, zaawansowany 32%, szybki 26% (280 partii, błąd 3), około 14 tur. Bez zdobywania 8%, bez awansu 31%. Krótsza partia 47%, z pomocnikiem 56%, pełna z pomocnikiem 59%.
  * W straży gracz odchodzi od startu najwyżej na 4-5 pól, w podstawie na 9. Przy jednym wrogu na noc do końca było 77% i kto przeżył siódmą noc, już nie przegrywał, stąd dwóch pod koniec.
+ * Bohaterowie (miasta, 300 partii, błąd 3; zwykły rycerz 52%): Uparty 61%, Dyplomata 74%, Berserker 61%. Na zaawansowanym 37%, 56% i 40%.
+ * Grają inaczej: Uparty kończy z 10 kartami zamiast 13 i zdobywa 3 zamiast 5. Dyplomata przekupuje 8 wrogów na partię, atakuje o jedną trzecią rzadziej i ma 16 kart. Berserker wpada w szał 10 razy, kończy o dwie tury szybciej i częściej usuwa rany.
+ * Bohaterowie przy innych celach (kopalnie, jaskinie, jeńcy, straż; 140-200 partii, błąd 3-4): Uparty 72, 57, 65, 60%, Dyplomata 85, 82, 71, 60%, Berserker 76, 74, 67, 64%.
+ * Odpadły: Berserker, którego zbroja bije co turę, ale nie chroni (48-53%, gra bez zmian), i Dyplomata płacący połowę (34%, talia puchnie od słabych kart).
  * Odpadły: usuwanie kilku kart naraz i darmowe puste pola (gra nie jest przez to krótsza), stała droga awansu (sama ręka 28%, samo „jeszcze raz” 52%, więc nie ma wyboru).
