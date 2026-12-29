@@ -36,6 +36,9 @@ const LATKI = [
   // ruch: koń i Goniec są w silniku; tu inne progi: maxw (wejście na wroga najwyżej za tyle), buty (próg artefaktu), krok (na ile pól skacze koń)
   ["s.o.boh === 'goniec' ? 1 : mam(s, 1) ? BUTY : 99", "s.o.maxw ?? (s.o.boh === 'goniec' ? 1 : mam(s, 1) ? s.o.buty ?? BUTY : 99)"],
   ["if (d[p] < KON)", "if (d[p] < (s.o.krok ?? KON))"],
+  // omdlenie jest w silniku (opcja omdl 'tak'); inny próg ran: zmienna środowiska OMDL
+  ["export const OMDL = 3,", "export const OMDL = +(process.env.OMDL || 3),"],
+  ["s.log.push(['omdlenie']);", "s.log.push(['omdlenie']); (s.li ||= {}).omdlenie = (s.li.omdlenie || 0) + 1;"],
   // podziemia (All In) są w silniku (opcja ai 'tak', reszta jak w spec/allin/podziemia.js); tu inne liczby: pietra, skarb (od którego piętra artefakt), schody jako zmienne środowiska PIETRA, SKARB, SCHODY; opcja bezm: symbole bez działania, np. 'MW5'
   ["y => /[SMW\\d]/.test(y)),", "y => /[SMW\\d]/.test(y) && !(globalThis.BEZM || '').includes(/\\d/.test(y) ? 'n' : y)),"],
   ["export const PIETRA = 3, SKARB = 2, SCHODY = 2,", "export const PIETRA = +(process.env.PIETRA || 3), SKARB = +(process.env.SKARB || 2), SCHODY = +(process.env.SCHODY || 2),"],

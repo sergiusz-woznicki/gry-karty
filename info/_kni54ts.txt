@@ -344,3 +344,12 @@ BŁĄD W RUINACH (2026-12-27, naprawiony): gracz komputerowy po pobiciu potwora 
  * Przy okazji drugi błąd tego samego gracza: zbędny atak, gdy wróg już padł (też niedozwolony). Naprawiony.
 
 PRZEWODNIK PO DODATKACH (2026-12-27, prośba usera): w obu zasadach, 130 zestawów po 300 partii (sim/kni54ts-trzon.mjs, ziarna od 20001). Zaskoczenia: krótsza partia z ruinami 17%, Goniec w Podziemiach 39% (bez niego 48%), ruiny z Berserkerem 85%.
+
+
+PO TRZECH PARTIACH USERA (2026-12-29: łatwy dwa razy wygrany, zaawansowany z trzema kartami w drugim mieście przegrany; ocena 5)
+ * Błąd z jego ostatniej tury: K♥ D♠ D♦ w mieście, cel można było zmienić tylko przed pierwszym punktem ataku. Uderzył zbroją, uzbierał 20 na króla za 25 i nie mógł przejść na damę za 20. Pobicie damy ratowało partię. Teraz cel zmienia się w trakcie ataku. Trudność bez zmian (600 partii: zwykły 49,0% przed i po, zaawansowany 26,5% przed i po).
+ * Jego pytanie: czy walka może opcjonalnie bardziej boleć, bez punktów życia. Zrobione jako dodatek OMDLENIE: trzy rany w ręce na koniec tury kończą dzień. Bez nowego licznika, bo używa ręki i zegara dnia. Próg dwa odpadł: 27%, za często.
+ * Losowa siła wroga (niejawna walka) nie robiona: to więcej losu, a nie decyzji.
+ * Opisy na ekranie tylko zwięzłe, bez opcji zwykłe/kompaktowe: pełne objaśnienia skrótów są w „?”. Licytacja i Przeciwnik znikają z Menu gier, w których nic nie robią.
+ * Scenariusze (gotowe zestawy opcji z historią) i Własne opcje jako zakładki w Menu. Pole scenariusze w opisie gry działa w każdej grze (stol.js).
+ * „Szybki” nazywa się teraz „bardzo trudny” (w kodzie dalej szybki, bo tak jest w zapisach).

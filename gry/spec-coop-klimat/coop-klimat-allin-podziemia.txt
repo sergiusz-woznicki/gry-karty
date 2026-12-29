@@ -138,7 +138,7 @@ Noc
 Miasta
 
  * Odkryty król to miasto. Do pierwszego dołóż najniższą kartę wroga w innym kolorze niż król, do drugiego najwyższą. Wróg już ich nie ma, więc zyskujesz czas.
- * W mieście wybierasz, kogo bijesz. Nadwyżka ataku przechodzi na drugiego. Symbole w mieście nie działają.
+ * W mieście wybierasz, kogo bijesz, i możesz się rozmyślić w trakcie ataku: zebrane punkty zostają. Nadwyżka ataku przechodzi na drugiego. Symbole w mieście nie działają.
  * Wszyscy, którzy zostali, uderzają. Obrona działa na każdego z nich.
  * Oba miasta puste: wygrywasz.
 
@@ -146,8 +146,8 @@ Miasta
 Warianty
 
  * Łatwy: przegrywasz przy pięciu kartach wroga.
- * Zaawansowany: cztery karty, a niepobite karty wroga w miastach dalej się liczą.
- * Dodatki i bohaterowie jak w Kni54ts (solo-kni54ts.txt): koń, pomocnik, awans z łupem, mana, jasne i ciemne dni, Uparty, Dyplomata, Berserker, Goniec. Można je łączyć.
+ * Zaawansowany: cztery karty, a karty wroga, które stoją w miastach jako obrońcy, dalej się liczą, dopóki ich nie pobijesz.
+ * Dodatki i bohaterowie jak w Kni54ts (solo-kni54ts.txt): koń, pomocnik, awans z łupem, mana, jasne i ciemne dni, omdlenie, Uparty, Dyplomata, Berserker, Goniec. Można je łączyć.
  * Goniec: z artefaktów odłóż 9♦, bo butów już nie potrzebuje.
  * Dyplomata: po przekupionym nie ma miejsca. U handlarza i w bibliotece bierze jak każdy.
 
@@ -167,6 +167,7 @@ Przewodnik po dodatkach
   jasne i ciemne dni    66      41     11   zaawansowany
   pomocnik              68      46     10   zaawansowany
   Goniec                39      34      9   trudniej, patrz niżej
+  omdlenie              33      16     12   trudno, tylko z czymś, co pomaga
   łup + Uparty          72      51     11   zaawansowany; dla budowania talii
   koń + pomocnik        72      53     10   zaawansowany; mało chodzenia
   koń + Berserker       73      54      9   zaawansowany; najkrótsza

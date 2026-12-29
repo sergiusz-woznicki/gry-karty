@@ -54,7 +54,8 @@ export const PREF = { talia: ['Talia', [['4', 'czterokolorowa'], ['2', 'dwukolor
 export const figury = () => pref('figury') === 'ang' ? 'JQKA' : 'WDKA';
 export const pref = k => { try { const v = localStorage.getItem('stolik-' + k); if (PREF[k][1].some(x => x[0] === v)) return v; } catch { /* brak */ } return PREF[k][1][0][0]; };
 export const ustawPref = (k, v) => { try { localStorage.setItem('stolik-' + k, v); } catch { /* do odświeżenia */ } };
-export const prefHTML = () => Object.entries(PREF).map(([k, [n, l]]) => `<label>${n}: <select data-pref="${k}">${l.map(([v, t]) => `<option value="${v}" ${pref(k) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('');
+// widac(k): które mają tu sens (Menu gry chowa np. Licytację tam, gdzie się nie licytuje)
+export const prefHTML = (widac = () => true) => Object.entries(PREF).filter(([k]) => widac(k)).map(([k, [n, l]]) => `<label class="op"><span>${n}</span><select data-pref="${k}">${l.map(([v, t]) => `<option value="${v}" ${pref(k) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('');
 // siła przeciwnika działa w grach Stolika (bot.js, POMYLKI), w brydżu nie; namysł w ms: gry [300, 800, 2500], brydż ma własne
 export const slabszy = () => pref('przeciwnik') === 'slabszy', namysl = ([krotki, zwykly, dlugi] = [300, 800, 2500]) => { let test = 0; try { test = +sessionStorage.getItem('test-ms'); } catch { /* brak */ } return test || { krotki, zwykly, dlugi }[pref('namysl')]; }; // test-ms: tylko testy w Chrome
 export const dwaKolory = (tak) => document.documentElement.classList.toggle('talia2', tak === undefined ? pref('talia') === '2' : tak);
