@@ -166,7 +166,7 @@ export function stolik(G) {
     const id = ++numer; czeka.set(id, [ok, zle]); W.postMessage({ id, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, ms, auto, sl, plan });
   });
   const przerwij = () => { if (!W || !czeka.size) return; W.terminate(); W = null; czeka.clear(); }; // Cofnij w trakcie myślenia: stare liczenie nie blokuje następnego
-  // Kopia do ćwiczenia (z historii, od wybranego ruchu): T.kopia = { d: data meczu, nr: rozdanie albo 0 }; gra właściwa czeka w odl. Kopia jest jedna, tylko na tym urządzeniu, poza historią i wynikami.
+  // Kopia do ćwiczenia (z historii, od wybranego ruchu, albo Cofnij na skończonym rozdaniu): T.kopia = { d: data meczu, nr: rozdanie albo 0 }; gra właściwa czeka w odl. Kopia jest jedna, tylko na tym urządzeniu, poza historią i wynikami.
   let odl = null; const glowna = () => odl || T, zapamietaj = () => pisz(T.kopia ? KOP : PAM, T), odlozKopie = () => { if (!odl) return; T = odl; odl = null; try { localStorage.removeItem(KOP); } catch { /* bez pamięci */ } };
   const zapisStolu = t => { const k = koniecMeczu(t); return H.zeStolu(G.id, t, k ? { d: t.zapis || stempel(), w: k.wygrana, t: k.tekst, p: t.m2.punkty } : null); };
   const zapiszMecz = () => H.zapisz(zapisStolu(glowna())).catch(x => console.warn('historia: ' + (x && x.message)));
@@ -195,10 +195,10 @@ export function stolik(G) {
     const t = wpis(G, s, T.m, r, p, przed, o, moj, pre, 0, r0); if (t) log.push(...t.map(x => x.replace(/^@/, (N[p] || (s.dz ? 'dziadek' : 'gracz ' + p)) + ': '))); if (log.length > 24) log.splice(0, log.length - 24); }
   function mojRuch(r) { const przed = s.pauza || 0; zagraj(r); pauza = przed; if (G.bezPauzy) pauza = s.pauza || 0; zazn = []; podp = null; dalej(); }
   function cofnij() {
-    przerwij(); T.d = Date.now(); const skonczone = T.gotowe && !T.kopia;
-    if (T.gotowe) { const k = koniecMeczu(); if (k && !T.kopia) { const a = czytaj(WYN, []), i = T.zapis ? a.findLastIndex(x => x.d === T.zapis) : a.length - 1; if (i >= 0) skresl(a.splice(i, 1)); pisz(WYN, a); } delete T.zapis; T.gotowe = false; delete T.m2; wynik = null; }
-    let n = T.ruchy.length - 1; const t = G.rozdaj(T.m, los(T.ziarno)), moje = []; for (let i = 0; i <= n; i++) { if (kto(G, t) === 0 && G.ruchy(t).length > 1) moje.push(i); G.graj(t, T.ruchy[i]); }
-    if (!moje.length) n = -1; else n = moje.at(-1); if (n < 0) return dalej(); T.ruchy.length = n; if (skonczone) zapiszMecz(); start(); pauza = s.pauza || 0; dalej();
+    przerwij(); let n = T.ruchy.length - 1; const t = G.rozdaj(T.m, los(T.ziarno)), moje = []; for (let i = 0; i <= n; i++) { if (kto(G, t) === 0 && G.ruchy(t).length > 1) moje.push(i); G.graj(t, T.ruchy[i]); }
+    if (!moje.length) return dalej(); n = moje.at(-1);
+    if (T.gotowe && !T.kopia) { const x = zapisStolu(T); odl = T; T = kopia({ v: T.v, o: T.o, m: T.m, ziarno: T.ziarno, ruchy: T.ruchy, kopia: { d: dzien(x), nr: jednoRozdanie(x) ? 0 : T.m.nr + 1 } }); } // skończone zostaje w historii i wynikach, cofa się kopia
+    T.gotowe = false; delete T.m2; T.d = Date.now(); T.ruchy.length = n; start(); pauza = s.pauza || 0; dalej();
   }
   const moznaCofnac = (x = T) => { const t = G.rozdaj(x.m, los(x.ziarno)); for (const r of x.ruchy) { if (kto(G, t) === 0 && G.ruchy(t).length > 1) return true; G.graj(t, r); } return false; };
   function nastepne() { if (!T.gotowe) return; if (koniecMeczu()) return okna.menu(); T.m = T.m2; delete T.m2; T.gotowe = false; T.ziarno = noweZiarno(); T.ruchy = []; T.d = Date.now(); start(); dalej(); }
