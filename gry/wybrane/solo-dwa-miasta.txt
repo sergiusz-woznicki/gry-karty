@@ -1,0 +1,114 @@
+DWA MIASTA
+Solo, ok. 30 min, tylko na Stoliku. Budujesz miasto na mapie z kart i ściągasz do niego ludzi. Drugie miasto, Valdrada, robi to samo. Własna, mniejsza przeróbka A Game of 2 Cities (Jan Schröder, konkurs BGG, 2026).
+Talia: 2×52k, bez jokerów, potasowane razem. As to 1.
+
+W skrócie: co rundę leżą dwie karty. Jedną bierzesz ty, drugą dostaje Valdrada, a jej kolor mówi, co ci zrobi. Potem ruszasz się tyle razy, ilu masz ludzi.
+
+
+Cel
+
+Na końcu musisz mieć więcej miejscowych niż Valdrada i spełnić cele:
+ * 🏘 3 dzielnice
+ * 🧍 8 miejscowych w mieście
+ * 🏛 5 pomników
+ * 🧱 14 kart miasta
+
+Poziom mówi, ile celów trzeba: łatwy 2, średni 3, trudny wszystkie 4. Które, wybierasz sam.
+
+
+Mapa i miasto
+
+ * Mapa ma 7 na 7 pól. Na 38 leżą karty, część zakryta. Puste pole to woda.
+ * Twoje miasto zaczyna od czterech kart, po jednej z każdego koloru, wartości 3, 4, 5, 6. Valdrada tak samo. Ma też 3 miejscowych.
+ * Na mapie stoi 6 miejscowych, na najwyższych odkrytych kartach. Przed drugą i trzecią epoką przychodzi po 3 nowych.
+
+
+Wartości miasta
+
+Wartość koloru to najwyższa karta tego koloru w mieście.
+ * ♣ ZASIĘG. Idziesz od miasta we wszystkie strony, także na skos. Przechodzisz przez karty nie wyższe niż ♣ i przez figury. Na pierwszej wyższej stajesz: jest jeszcze w zasięgu. Wody nie przejdziesz. Zakryte karty w zasięgu od razu się odkrywają.
+ * ♦ JEDZENIE. W mieście może mieszkać tylu miejscowych, ile wynosi ♦. Kart w mieście może być o 2 więcej niż ♦, a 6 zawsze. Gdy ♦ spadnie, nadmiar miejscowych odchodzi na mapę. Karty zostają.
+ * ♥ POMNIKI. Możesz je stawiać na ♥ nie wyższych niż twoje ♥.
+ * ♠ TARG. Możesz brać karty nie wyższe niż twoje ♠. Broni też przed ♠ Valdrady.
+
+
+Budowanie
+
+Kartę kładziesz na polu, które styka się bokiem z miastem, albo na własnej karcie miasta (przebudowa). Przykryta karta wypada z gry. Nie wolno na pole z miejscowym, z pomnikiem ani na Valdradę. Woda nie przeszkadza.
+ * Liczba musi różnić się o 1 od każdej karty miasta, z którą styka się bokiem.
+ * Figura pasuje wszędzie. Jej wartość to o 1 więcej niż najwyższy sąsiad, najwyżej 13. Liczy się w swoim kolorze.
+
+Przykład: na polu między 5♣ i 7♦ zmieści się każda 6. Walet ♠ będzie tam miał wartość 8, więc twoje ♠ rośnie do 8.
+
+DZIELNICA to trzy karty jednego koloru, które stykają się bokami. Najwyżej jedna w kolorze. Działa, dopóki stoi:
+ * ♣: każda odkryta karta jest przejściem.
+ * ♦: jedzenie +3, także przy liczeniu miejscowych. Kart miasta to nie zwiększa.
+ * ♥: przesiedlenie nie dokłada karty na targ.
+ * ♠: na targu możesz brać każdą kartę.
+
+
+Runda
+
+Gra ma 3 epoki po 4 rundy. Pary kart na całą epokę leżą odkryte.
+ 1. Na targ przychodzi karta z talii.
+ 2. Bierzesz jedną z dwóch kart pary: do miasta albo na targ. Druga jest dla Valdrady.
+ 3. Masz tyle akcji, ilu ludzi: jeden i po jednym za każde pełne cztery karty miasta, najwyżej 6.
+ 4. Valdrada gra swoją kartę.
+
+Akcje, w dowolnej kolejności, także kilka razy ta sama:
+ * BUDOWA: weź odkrytą kartę z mapy, z zasięgu, bez miejscowego i bez pomnika, i połóż w mieście. Zostaje po niej woda.
+ * ZAKUP: weź kartę z targu i połóż w mieście.
+ * PRZESIEDLENIE: miejscowy z zasięgu przenosi się do ciebie, jeśli jest dla niego jedzenie. Na targ idzie karta z talii.
+ * POMNIK: postaw go na ♥ w zasięgu. Tej karty nikt już nie ruszy.
+
+
+Targ i zdarzenia
+
+Na targu każdy kolor ma swoje miejsce. Trzecia karta w kolorze wywołuje zdarzenie, a te trzy karty wypadają z gry. Pierwsze zdarzenie w kolorze ma siłę 1, drugie 2, następne 3.
+ * ♣ OSUWISKO: miasto traci tyle kart, najpierw najniższe. Bezpieczne są karty, które należą do kwadratu 2 na 2. Cztery karty zawsze zostają, a miasto się nie rozpada.
+ * ♦ DROŻYZNA: w następnej turze tyle akcji mniej, ale co najmniej jedna.
+ * ♥ TĘSKNOTA: tylu miejscowych odchodzi od ciebie na mapę.
+ * ♠ WĘDRÓWKA: dwa razy tylu najbliższych miejscowych z mapy robi krok do Valdrady.
+
+Zakup nie tylko daje kartę, ale i odsuwa zdarzenie.
+
+
+Valdrada
+
+Karta podnosi jej wartość w tym kolorze o 1, figura o 2 (najwyżej 13). Potem Valdrada działa według koloru, z każdą epoką mocniej:
+ * ♣: zabiera z mapy najwyższe odkryte karty z twojego zasięgu: 1, 2, 3. Kart z miejscowym ani pomnikiem nie rusza, figury bierze najpierw.
+ * ♦: najbliżsi miejscowi, 2, 3, 4, idą do niej o dwa pola.
+ * ♥: stawia pomnik na najwyższym odkrytym ♥ nie wyższym niż jej ♥, gdziekolwiek na mapie.
+ * ♠: jeśli jej ♠ jest wyższe niż twoje, zabiera ci miejscowych: 1, 2, 2. Inaczej nic.
+
+Gdy przy ♣, ♥ albo wyższym ♠ nie ma czego zabrać, działa jak ♦. Na koniec każdy miejscowy na mapie robi krok w jej stronę. Kto dojdzie, zostaje u niej.
+
+
+Święto
+
+Każda epoka ma swój kolor, widoczny od początku. Po jej czwartej rundzie porównaj wartości w tym kolorze. Kto ma wyższą, dostaje dwóch najbliższych miejscowych z mapy (ty tylko, gdy masz jedzenie). Remis wygrywa Valdrada.
+
+
+Podpowiedzi
+
+ * Patrz na obie karty pary. Czasem bierzesz gorszą, żeby Valdrada nie dostała tej, która teraz boli.
+ * ♦ najpierw. Bez jedzenia nie ma ani ludzi, ani miejsca na karty.
+ * Figura obok wysokiej karty przenosi jej wartość do innego koloru.
+ * Dwie karty jednego koloru na targu to ostrzeżenie. Kup jedną, zanim przesiedlisz kolejnych ludzi.
+ * Miejscowi stojący blisko Valdrady odejdą pierwsi. Tych za twoim miastem możesz zabrać później.
+
+
+Co zostało z A Game of 2 Cities
+
+ * Zostało: mapa, którą się czyta, miasto z wartości różnych o 1, budynki z układu kart, karty epoki w parach, rywalka ściągająca miejscowych, kolumny zdarzeń, które są zarazem targiem.
+ * Wyleciało: planowanie, handel z ludźmi, przeciąganie cudzych ludzi, wsie, drogi, magazyn, jokery, nastrój, pionki ludzi obu miast. Mocny bot bez planowania, handlu i przeciągania wygrywał w oryginale tak samo często.
+ * Zmienione: kartę z pary wybierasz ty, a nie Valdrada. Ludzie przybywają sami, gdy miasto rośnie, więc nie da się zostać bez nikogo.
+
+
+Skąd te liczby (sim/dwamiasta.mjs)
+
+ * Wygrane, łatwy, średni, trudny: mocny bot 88%, 64%, 14% (po 160 partii, błąd do 4). Prosta reguła 62%, 40%, 8% (po 300). Przypadkowy gracz 0%.
+ * Mocny bot patrzy tylko do końca rundy, więc człowiek z planem na całą epokę może grać lepiej.
+ * Co znaczy każda reguła (średni poziom, po 80 partii na tych samych rozdaniach, błąd ok. 5): całość 76%. Bez wyboru karty z pary 36%, bez targu 48%, bez mocy dzielnic 59%, bez zdarzeń 69% (w granicach błędu), bez ruchów Valdrady 89%.
+ * Cele mocnego bota na średnim: dzielnice 92% partii, miejscowi 91%, karty 54%, pomniki 39%. Miejscowi na końcu zwykle 9 do 6.
+ * Partia to ok. 45 decyzji, a miasto kończy z 13 kartami. Trzydzieści minut to szacunek z liczby decyzji, nie pomiar.

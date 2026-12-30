@@ -1,0 +1,38 @@
+// Dwa miasta: przygotowanie, budowanie, wartości i dzielnice, zasięg, targ i zdarzenia, przesiedlenie, pomnik, Valdrada, święto, wygrana
+import assert from 'node:assert/strict'; import G, { B, CELE, N, cele, ludzie, mury, pasuje, pewna, stan, wygrana } from '../gry/dwamiasta.js'; import { K, R, S } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz, podziel } from '../wspolne/stol.js';
+const T = 0, D = 1, H = 2, P = 3, nowa = (z, poziom = '2') => G.rozdaj(nowyMecz(G, { poziom }, z), los(z)), P_ = (r, k) => r * B + k;
+for (let z = 1; z < 120; z++) { const s = nowa(z), m = s.w.filter(Boolean).sort(); assert.deepEqual(m, [3, 4, 5, 6]); assert.deepEqual(s.V.slice().sort(), [3, 4, 5, 6]); assert.equal(s.t.filter(Boolean).length, 42); assert.equal(s.m.filter(Boolean).length, 6); assert.equal(s.mV, 3); assert.equal(new Set(s.os).size, 3); assert.equal(s.pary.flat().length, 11); assert.equal(s.kol.flat().length, 1); assert.equal(new Set(G.karty(s)).size, 104); }
+// pusta mapa: miasto 5♣ 6♦ / 4♥ 5♠, reszta woda
+const stol = (x = {}, karty = {}) => { const s = nowa(3); for (const a of ['t', 'z', 'm', 'p', 'w']) s[a] = Array(N).fill(0); const M = { [P_(4, 1)]: K(T, 5), [P_(4, 2)]: K(D, 6), [P_(5, 1)]: K(H, 4), [P_(5, 2)]: K(P, 5) }; for (const c in M) { s.t[c] = M[c]; s.w[c] = R(M[c]); } for (const c in karty) s.t[c] = karty[c]; Object.assign(s, { V: [4, 4, 4, 4], kol: [[], [], [], []], X: [0, 0, 0, 0], mE: 0, mV: 0, os: [T, D, H], epoka: 0, runda: 1, faza: 'akcje', para: null, dlaV: K(P, 2), ile: 3, kara: 0, zd: [] }, x); return s; };
+// budowanie: o 1 od każdego sąsiada; figura o 1 więcej niż najwyższy; przykład z zasad
+{ const s = stol(); assert.equal(pasuje(s, K(T, 6), P_(3, 1)), 6); assert.equal(pasuje(s, K(T, 5), P_(3, 1)), 0); assert.equal(pasuje(s, K(T, 7), P_(4, 3)), 7); assert.equal(pasuje(s, K(H, 12), P_(4, 3)), 7); assert.equal(pasuje(s, K(T, 6), P_(0, 0)), 0); s.t[P_(3, 1)] = K(D, 7); s.w[P_(3, 1)] = 7; s.t[P_(3, 3)] = K(T, 5); s.w[P_(3, 3)] = 5; s.t[P_(4, 2)] = 0; s.w[P_(4, 2)] = 0; const q = stol(); q.w.fill(0); q.w[P_(0, 0)] = 5; q.w[P_(0, 2)] = 7; assert.equal(pasuje(q, K(D, 6), P_(0, 1)), 6); assert.equal(pasuje(q, K(P, 11), P_(0, 1)), 8); q.w[P_(0, 2)] = 13; assert.equal(pasuje(q, K(P, 11), P_(0, 1)), 13); }
+// ludzie i mury
+assert.deepEqual([4, 7, 8, 12, 16, 20, 40].map(ludzie), [2, 2, 3, 4, 5, 6, 6]); { const s = stol(); assert.equal(mury(stan(s)), 8); assert.equal(stan(s).je, 6); }
+// dzielnica ♦: jedzenie +3, karty bez zmian
+{ const s = stol({}, {}); for (const [c, r] of [[P_(4, 3), 7], [P_(4, 4), 8]]) { s.t[c] = K(D, r); s.w[c] = r; } const x = stan(s); assert.deepEqual(x.dz, [0, 1, 0, 0]); assert.equal(x.je, 11); assert.equal(mury(x), 10); assert.equal(cele(s)[0], 1); }
+// zasięg: 5♣ przechodzi przez 5 i figurę, staje na 9; za 9 nic; skos wolno; woda zatrzymuje; dzielnica ♣ przechodzi wszystko
+{ const s = stol({}, { [P_(3, 0)]: K(H, 5), [P_(2, 0)]: K(H, 9), [P_(1, 0)]: K(H, 2), [P_(3, 3)]: K(P, 13), [P_(2, 4)]: K(D, 8) }), z = stan(s).z; assert.ok(z[P_(3, 0)] && z[P_(2, 0)] && !z[P_(1, 0)] && z[P_(3, 3)] && z[P_(2, 4)] && !z[P_(0, 6)]); for (const [c, r] of [[P_(6, 1), 5], [P_(5, 1), 6]]) { s.t[c] = K(T, r); s.w[c] = r; } assert.equal(stan(s).dz[0], 1); assert.ok(stan(s).z[P_(1, 0)]); }
+// budowa z mapy: zostaje woda; te same dwa pola w obu kierunkach to różne ruchy
+{ const s = stol({}, { [P_(3, 1)]: K(H, 6), [P_(4, 3)]: K(D, 7) }), L = G.ruchy(s); assert.ok(L.some(r => r.b === P_(3, 1) && r.d === P_(3, 1)) === false); G.graj(s, { b: P_(4, 3), d: P_(3, 2) }); assert.equal(s.t[P_(4, 3)], 0); assert.equal(s.w[P_(3, 2)], 7); assert.equal(s.ile, 2); }
+{ const s = stol({}, { [P_(3, 1)]: K(T, 6), [P_(3, 0)]: K(T, 6), [P_(4, 0)]: K(P, 6) }), L = G.ruchy(s), a = P_(3, 1), b = P_(4, 0); assert.ok(L.some(r => r.b === a && r.d === b) && L.some(r => r.b === b && r.d === a)); assert.deepEqual(podziel(G, s, L, ['m' + a, 'm' + b]).gotowy.r, { b: a, d: b }); assert.deepEqual(podziel(G, s, L, ['m' + b, 'm' + a]).gotowy.r, { b, d: a }); }
+// targ: cena ♠, zakup; trzecia karta to zdarzenie, siła rośnie
+{ const s = stol({ kol: [[K(T, 4)], [K(D, 7)], [], []] }), g = G.ruchy(s).filter(r => r.g); assert.ok(g.some(r => r.g[0] === 0) && !g.some(r => r.g[0] === 1)); }
+{ const s = stol({ faza: 'karta', para: [K(D, 2), K(H, 3)], kol: [[], [K(D, 8), K(D, 9)], [], []] }); G.graj(s, { k: 0, targ: 1 }); assert.deepEqual(s.X, [0, 1, 0, 0]); assert.equal(s.kol[1].length, 0); assert.equal(s.ile, 1, '2 ludzi, drożyzna 1'); assert.equal(s.dlaV, K(H, 3)); }
+// osuwisko: nigdy z kwadratu 2 na 2
+{ const s = stol({ faza: 'karta', para: [K(T, 2), K(H, 3)], kol: [[K(T, 8), K(T, 9)], [], [], []] }); s.t[P_(4, 3)] = K(H, 7); s.w[P_(4, 3)] = 7; assert.ok(!pewna(s, P_(4, 3)) && pewna(s, P_(4, 1))); G.graj(s, { k: 0, targ: 1 }); assert.equal(s.w[P_(4, 3)], 0); assert.equal(stan(s).n, 4); }
+// tęsknota i przesiedlenie: jedzenie, karta na targ
+{ const c = P_(3, 1), s = stol({ mE: 5 }, { [c]: K(P, 9) }); s.m[c] = 1; s.tal = [K(T, 1), K(D, 3)]; assert.ok(G.ruchy(s).some(r => r.m === c)); assert.ok(!G.ruchy(s).some(r => r.b === c), 'spod miejscowego nie wolno'); G.graj(s, { m: c }); assert.equal(s.mE, 6); assert.deepEqual(s.kol[1], [K(D, 3)]); s.m[c] = 1; assert.ok(!G.ruchy(s).some(r => r.m !== undefined), 'brak jedzenia'); }
+{ const c = P_(3, 1), s = stol({ faza: 'karta', mE: 3, X: [0, 0, 1, 0], para: [K(H, 1), K(H, 3)], kol: [[], [], [K(H, 8), K(H, 9)], []] }, { [c]: K(P, 9), [P_(3, 2)]: K(P, 8), [P_(3, 3)]: K(P, 7) }); G.graj(s, { k: 0, targ: 1 }); assert.equal(s.mE, 1); assert.ok(s.m[c] && s.m[P_(3, 2)] && !s.m[P_(3, 3)]); }
+// pomnik: ♥ nie wyższe niż moje 4
+{ const a = P_(3, 1), b = P_(3, 2), s = stol({}, { [a]: K(H, 4), [b]: K(H, 5) }); assert.deepEqual(G.ruchy(s).filter(r => r.h !== undefined), [{ h: a }]); G.graj(s, { h: a }); assert.equal(cele(s)[2], 1); assert.ok(!G.ruchy(s).some(r => r.b === a || r.d === a)); }
+// Valdrada ♠: wyższe zabiera miejscowych, nie wyższe nic; figura +2; remis nic
+{ const s = stol({ mE: 3 }); G.graj(s, 'koniec'); assert.equal(s.V[3], 5); assert.equal(s.mE, 3); const q = stol({ mE: 3, dlaV: K(P, 11) }); G.graj(q, 'koniec'); assert.equal(q.V[3], 6); assert.equal(q.mE, 2); assert.equal(q.mV, 1); }
+// Valdrada ♥ i ♣
+{ const c = P_(0, 0), s = stol({ dlaV: K(H, 9) }, { [c]: K(H, 5), [P_(0, 1)]: K(H, 6) }); G.graj(s, 'koniec'); assert.equal(s.p[c], 2); assert.equal(s.p[P_(0, 1)], 0); const q = stol({ dlaV: K(T, 9) }, { [P_(3, 1)]: K(H, 8), [P_(3, 2)]: K(D, 9) }); G.graj(q, 'koniec'); assert.equal(q.t[P_(3, 2)], 0); assert.ok(q.t[P_(3, 1)]); }
+// Valdrada ♦: dwóch najbliższych o dwa pola, potem wszyscy o krok
+{ const tor = {}; for (let k = 0; k < 5; k++) tor[P_(1, k)] = K(D, 3); const s = stol({ dlaV: K(D, 9) }, tor); s.m[P_(1, 3)] = 1; s.m[P_(1, 0)] = 1; G.graj(s, 'koniec'); assert.equal(s.mV, 1, 'z odległości 2'); assert.ok(s.m[P_(1, 3)], 'z odległości 5 o trzy pola'); }
+// święto: wyższa wartość dostaje dwóch, remis dla Valdrady; nowa epoka: trzech nowych
+{ const c = P_(6, 6), s = stol({ runda: 4, dlaV: K(P, 2) }, { [c]: K(P, 9) }); s.m[c] = 1; G.graj(s, 'koniec'); assert.equal(s.mE, 1, '5♣ do 4'); assert.equal(s.epoka, 1); const q = stol({ runda: 4, V: [5, 4, 4, 4] }, { [c]: K(P, 9) }); q.m[c] = 1; G.graj(q, 'koniec'); assert.equal(q.mV, 1); }
+// wygrana: przewaga i tyle celów, ile wymaga poziom
+{ const s = stol({ mE: 8, mV: 7, trzeba: 1 }); assert.ok(wygrana(s)); s.trzeba = 2; assert.ok(!wygrana(s)); s.trzeba = 1; s.mV = 8; assert.ok(!wygrana(s)); assert.deepEqual(CELE, [3, 8, 5, 14]); }
+console.log('dwamiasta: zasady OK');

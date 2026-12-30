@@ -23,6 +23,7 @@
 //   uklady(s) -> [[nazwa, przykład, uwaga], ...]             okno „?”: ściąga układów na górze (wspolne/uklady.js; przykład np. '7♥ 7♣', figury J Q K A)
 //   zaznacz(s, karty) -> ruch | null                            zamiast tokenów: gracz zaznacza dowolne karty z ręki, gra składa z nich ruch (null: nie da się)
 //   zaznaczalne(s) -> [karta], pola(s) -> bool                 do zaznacz: co wolno zaznaczyć, gdy nie tylko rękę (Dibble: joker i karty stołu); pola: w tej fazie jednak tokeny (dotyka się pól)
+//   kolejno: true                                         tokeny ruchu dotyka się po kolei (skąd, dokąd: te same dwa pola w odwrotnej kolejności to inny ruch)
 //   bezTy: true                                             solo: bez nagłówka „Ty” nad ręką; widok().pytanie === false: bez zdania nad przyciskami
 //   dlaczego(s, ruch) -> 'html'                               do rady (G.rada): uzasadnienie podpowiedzi, pełne zdania
 //   martwe(s) -> 'html' | null                                 zamiast podpowiedzi, gdy na pewno nie da się już wygrać (solver, szybko); tekst zaczyna się od „Najlepiej”
@@ -63,8 +64,8 @@ export function podziel(G, s, L, zazn) {
   if (G.zaznacz && !(G.pola && G.pola(s))) { // gry, w których zaznacza się dowolne karty z ręki (wspinaczkowe): ruch składa G.zaznacz z zaznaczonych kart
     const przyciski = L.filter(r => typeof r === 'string'), m = zazn.length ? G.zaznacz(s, zazn.map(t => +t.slice(1))) : null; return { przyciski, pasuje: [], mozna: new Set(L.some(r => typeof r !== 'string') ? (G.zaznaczalne ? G.zaznaczalne(s) : s.rece[s.tura]).map(k => 'k' + k) : []), gotowy: m ? { r: m } : null }; }
   const zTokenem = [], przyciski = []; for (const r of L) { const t = tokeny(G, s, r); t ? zTokenem.push({ r, t }) : przyciski.push(r); }
-  const zawiera = t => { const a = t.slice(); for (const z of zazn) { const i = a.indexOf(z); if (i < 0) return null; a.splice(i, 1); } return a; };
-  const pasuje = zTokenem.map(x => ({ ...x, reszta: zawiera(x.t) })).filter(x => x.reszta), mozna = new Set(pasuje.flatMap(x => x.reszta)), gotowy = pasuje.find(x => !x.reszta.length);
+  const zawiera = G.kolejno ? t => zazn.every((x, i) => t[i] === x) ? t.slice(zazn.length) : null : t => { const a = t.slice(); for (const z of zazn) { const i = a.indexOf(z); if (i < 0) return null; a.splice(i, 1); } return a; };
+  const pasuje = zTokenem.map(x => ({ ...x, reszta: zawiera(x.t) })).filter(x => x.reszta), mozna = new Set(pasuje.flatMap(x => G.kolejno ? x.reszta.slice(0, 1) : x.reszta)), gotowy = pasuje.find(x => !x.reszta.length);
   return { przyciski, pasuje, mozna, gotowy };
 }
 export function pomoce({ mozna = new Set(), zazn = [], podp = null, gram = false, imiona = null, moc: zn = null, zk = () => '' } = {}) {
