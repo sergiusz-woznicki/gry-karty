@@ -63,7 +63,7 @@ const G = {
   potwierdz: (s, x) => G.etykieta(s, x), bezDziennika: true, etap: faza, jednostka: 'przewaga', bezPunktow: true,
   widok(s, ja, U) {
     const b = 1 - ja, gram = U.gram, widac = c => c.p === ja || c.odk || s.odkryte || s.koniec;
-    const pole = i => { const c = s.pole[i], cel = CELE.includes(i), tresc = !c ? (cel ? '◎' : '·') : widac(c) ? karta(c.k) : '?', opis = c && c.odk && c.p === ja ? 'jawny' : '', kl = `pole${cel ? ' celp' : ''}${c ? (c.p === ja ? ' moj' : ' jego') : ''}${s.ost && s.ost.i === i && s.ost.p !== ja ? ' traf' : ''}`;
+    const pole = i => { const c = s.pole[i], cel = CELE.includes(i), tresc = !c ? (cel ? '◎' : '·') : widac(c) ? karta(c.k) + U.moc(c.k) : '?', opis = c && c.odk && c.p === ja ? 'jawny' : '', kl = `pole${cel ? ' celp' : ''}${c ? (c.p === ja ? ' moj' : ' jego') : ''}${s.ost && s.ost.i === i && s.ost.p !== ja ? ' traf' : ''}`;
       return gram ? U.cel('g' + i, `${tresc}${opis ? `<small>${opis}</small>` : ''}`, kl) : `<span class="${kl} tk">${tresc}</span>`; };
     const kolej = ja ? [2, 1, 0] : [0, 1, 2], siatka = `<div class="rozkaz">${kolej.flatMap(r => [0, 1, 2, 3].map(c => pole(r * 4 + c))).join('')}</div>`;
     const reka = `<div class="karty male">${s.rece[ja].map(k => gram ? U.kz(k) : `<span class="karta">${karta(k)}</span>`).join('')}</div>`;

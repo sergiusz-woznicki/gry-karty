@@ -2,9 +2,9 @@ KNI54TS: PODZIEMIA
 Talia All In: Predictions. Solo, 30-45 min. Na podst. Kni54ts Aarona Zvonka (solo-kni54ts.txt), w stronę Mage Knight. Sprawdzone symulatorem.
 Talia: All In: Predictions, 54k (52 karty i dwie karty run). Do tego znacznik poziomu i kilka żetonów na monety.
 
-W skrócie: rycerz chodzi po świecie z kart i bije wrogów. Symbole na pobitym mówią, co jest na jego polu: zejście do podziemi, moneta, biblioteka albo handlarz. W podziemiach leżą artefakty, z nimi łatwiej zdobyć dwa miasta. Co noc wróg zabiera jedną kartę świata. Gdy ma cztery, przegrywasz.
+W skrócie: rycerz chodzi po świecie z kart i bije wrogów. Symbole na pobitym mówią, co jest na jego polu: zejście do podziemi, moneta, biblioteka albo handlarz. W podziemiach leżą artefakty, z nimi łatwiej zdobyć dwa miasta. Co noc wróg zabiera jedną kartę świata. Gdy ma pięć, przegrywasz.
 
-Kto zna Kni54ts: podstawa z poprawkami [Z] się nie zmienia. Nowe są rozdziały Miejsca, Podziemia i Artefakty, a wróg potrzebuje czterech kart zamiast sześciu.
+Kto zna Kni54ts: podstawa z poprawkami [Z] się nie zmienia. Nowe są rozdziały Miejsca, Podziemia i Artefakty, a wróg potrzebuje pięciu kart zamiast sześciu.
 
 Kolory: ♣ drzewo, ♦ skarabeusz, ♥ maska, ♠ zegar.
 Wartości: as 1, 2-10 jak na karcie, W 15, D 20, K 25. Karta run nic.
@@ -14,7 +14,7 @@ Trzy zegary
 
  * TURA to jedna ręka. Zagrywasz, co chcesz, i dobierasz nową.
  * DZIEŃ to talia ran. Każda tura zabiera z niej trzy karty, czasem cztery, a każda rana jeszcze jedną. Gdy kart zabraknie, trwa ostatnia tura dnia.
- * GRA to karty wroga. Co noc dostaje jedną. Czwarta kończy grę. Miasta oddalają koniec, bo każde zabiera wrogowi kartę.
+ * GRA to karty wroga. Co noc dostaje jedną. Piąta kończy grę. Miasta oddalają koniec, bo każde zabiera wrogowi kartę.
 
 
 Przygotowanie
@@ -48,7 +48,7 @@ Do czego jest karta
  * OBRONA: ♠ wartość.
  * USUWANIE: ♥ wartość.
  * ZDOBYCIE: ♦ wartość.
- * Karta bokiem: każda oprócz karty run działa jak 1 dowolnego koloru. Czyli zawsze 2 ruchu albo 1 mocnego ataku.
+ * Karta bokiem: każda oprócz karty run działa jak 1 dowolnego koloru. Czyli zawsze 2 ruchu albo 1 mocnego ataku (oprócz ♠ [Z]).
  * Kart do jednej akcji możesz zagrać kilka, wartości się dodają.
  * JESZCZE RAZ: zagranej karty możesz użyć drugi raz, tak samo albo inaczej. Ile kart na turę, mówi poziom.
  * Symbole na kartach w twojej talii nic nie robią.
@@ -61,7 +61,7 @@ Do czego jest karta
 
  Atak
  * Suma co najmniej równa wartości wroga: pobity, odłóż go do pobitych.
- * Wróg ♣: tylko mocny atak.
+ * Wróg ♣: tylko mocny atak. Same ♠ nie wystarczą, także bokiem.
  * Wróg ♠: nie w turze, w której wszedłeś na jego pole.
  * Wróg ♥: gdy padnie, odrzuć wierzch swojej talii.
  * Wróg ♦: karty ♦ też biją go pełną wartością.
@@ -93,9 +93,9 @@ Miejsca
 Podziemia
 
  * Trzy piętra. Zejście o jedno piętro kosztuje 2 ruchu. Stoisz dalej na tym samym polu.
- * Odkryj wierzch talii świata. Karta z ▮ to potwór: staje na polu i bijesz go jak każdego wroga, ♠ dopiero w następnej turze. Karta bez ▮ to znalezisko: od razu idzie do pobitych.
- * Po potworze i po znalezisku nie ma miejsc: ich symbole już nie działają.
- * Znalezisko albo pobity potwór: piętro jest czyste. Pierwsze nie daje nic więcej, drugie i trzecie po artefakcie.
+ * Odkryj wierzch talii świata. Karta z ▮ to potwór: staje na polu i bijesz go jak każdego wroga, ♠ dopiero w następnej turze. Karta bez ▮: nikogo nie ma, karta wypada z gry.
+ * Po potworze nie ma miejsc: jego symbole nie działają.
+ * Nikogo nie było albo potwór pobity: piętro jest czyste. Pierwsze nie daje nic więcej, drugie i trzecie po artefakcie.
  * Głębiej możesz zejść, gdy piętro jest czyste. Możesz też wyjść i wrócić później, podziemia czekają.
  * W talii świata nie ma już nic oprócz królów: dalej zejść się nie da. Dlatego nie odkładaj podziemi na koniec.
  * Potwora, którego zostawisz, wróg może w nocy zabrać. Artefakt z tego piętra wtedy przepada, ale głębiej dalej można zejść.
@@ -103,11 +103,11 @@ Podziemia
 
 Artefakty
 
- Weź wierzchni. Leży przed tobą do końca gry i działa cały czas:
-   9♣ MŁOT: każdy twój atak jest mocny, a wroga ♠ możesz bić od razu po wejściu.
-   9♦ BUTY: wejście na wroga kosztuje 1, do miasta dalej 25.
-   9♥ ZIOŁA: na początku nocy wypadają dwie twoje najsłabsze rany.
-   9♠ PŁASZCZ: za wejście na puste pole nie bierzesz rany.
+ Weź wierzchni. Leży przed tobą do końca gry. Raz dziennie użyj jednego ze swoich artefaktów i obróć go do nocy:
+   9♣ MŁOT: do końca tury każdy twój atak jest mocny, a wroga ♠ możesz bić od razu po wejściu.
+   9♦ BUTY: jedno wejście na wroga kosztuje 1, do miasta dalej 25.
+   9♥ ZIOŁA: na początku nocy wypadają dwie twoje najsłabsze rany, jeśli tego dnia nie użyłeś innego artefaktu.
+   9♠ PŁASZCZ: do końca tury nie bierzesz ran za wejście na puste pole.
 
 
 Rany
@@ -131,8 +131,8 @@ Awans
 Noc
 
  1. Ręka, odrzucone i reszta talii razem, potasuj, dobierz nową rękę. Potasuj wszystkie rany, także zużyte.
- 2. Wróg zabiera najwyższą odkrytą kartę spoza miast. Remis: tę bliżej startu. Nic nie leży odkryte: wierzch talii świata, ale nie króla.
- 3. Wróg ma cztery karty: przegrywasz.
+ 2. Wróg zabiera najwyższą odkrytą kartę spoza miast. Remis: tę bliżej startu. Nic nie leży odkryte: wierzch talii świata, ale nie króla. Tam też nic nie ma: jedną z kart, które wypadły z gry.
+ 3. Wróg ma pięć kart: przegrywasz.
 
 
 Miasta
@@ -145,8 +145,8 @@ Miasta
 
 Warianty
 
- * Łatwy: przegrywasz przy pięciu kartach wroga.
- * Zaawansowany: cztery karty, a karty wroga, które stoją w miastach jako obrońcy, dalej się liczą, dopóki ich nie pobijesz.
+ * Łatwy: przegrywasz przy sześciu kartach wroga. Bardzo trudny: przy czterech.
+ * Zaawansowany: pięć kart, a karty wroga, które stoją w miastach jako obrońcy, dalej się liczą, dopóki ich nie pobijesz.
  * Dodatki i bohaterowie jak w Kni54ts (solo-kni54ts.txt): koń, pomocnik, awans z łupem, mana, jasne i ciemne dni, omdlenie, Uparty, Dyplomata, Berserker, Goniec. Można je łączyć.
  * Goniec: z artefaktów odłóż 9♦, bo butów już nie potrzebuje.
  * Dyplomata: po przekupionym nie ma miejsca. U handlarza i w bibliotece bierze jak każdy.
@@ -157,26 +157,25 @@ Przewodnik po dodatkach
  Procent wygranych prostego gracza komputerowego: zwykły / zaawansowany poziom (300 partii na liczbę, te same rozdania, błąd 3). Dobry gracz wygra częściej, ważne są różnice. Gdy na zwykłym robi się 65% i więcej, weź zaawansowany.
 
                       zwykły  zaaw.   tur
-  bez dodatków          48      25     12   zwykły
-  Uparty                52      28     12   zwykły
-  Dyplomata             59      35     11   zwykły
-  Berserker             61      39     10   zwykły albo zaawansowany
-  koń                   64      40     11   zwykły albo zaawansowany
-  awans z łupem         66      42     11   zaawansowany
-  mana                  66      42     11   zaawansowany
-  jasne i ciemne dni    66      41     11   zaawansowany
-  pomocnik              68      46     10   zaawansowany
-  Goniec                39      34      9   trudniej, patrz niżej
-  omdlenie              33      16     12   trudno, tylko z czymś, co pomaga
-  łup + Uparty          72      51     11   zaawansowany; dla budowania talii
-  koń + pomocnik        72      53     10   zaawansowany; mało chodzenia
-  koń + Berserker       73      54      9   zaawansowany; najkrótsza
-  mana + Dyplomata      74      47     11   zaawansowany
+  bez dodatków          67      42     14   zwykły albo zaawansowany
+  Uparty                70      45     13   zaawansowany
+  Dyplomata             80      56     13   zaawansowany
+  Berserker             75      56     11   zaawansowany
+  koń                   73      59     12   zaawansowany
+  awans z łupem         76      58     13   zaawansowany
+  mana                  72      51     13   zaawansowany
+  jasne i ciemne dni    75      52     13   zaawansowany
+  pomocnik              76      62     12   zaawansowany
+  Goniec                65      62     10   zaawansowany; najkrótsza z jednym dodatkiem
+  omdlenie              43      25     15   trudno; dla wprawnych albo z czymś, co pomaga
+  łup + Uparty          83      71     12   bardzo trudny; dla budowania talii
+  koń + pomocnik        87      75     11   bardzo trudny; mało chodzenia
+  koń + Berserker       84      70     10   bardzo trudny; najkrótsza
+  mana + Dyplomata      88      67     13   bardzo trudny
 
- * Tu dodatki pomagają podobnie, każdy o 15-20, więc wybieraj według tego, co lubisz. Dwa naraz na zaawansowanym to dalej wyrównana gra, a w Kni54ts dwa potrafią dać 70%.
- * Goniec w Kni54ts pomaga, tu przeszkadza prostemu graczowi: schodzi o połowę rzadziej i zbiera 0,4 artefaktu na partię zamiast 1,7.
- * Dyplomata pomaga słabiej niż w Kni54ts: po przekupionym nie ma miejsca.
- * Pierwsza partia: bez dodatków, łatwy (78%) albo zwykły.
+ * Od 2026-12-30 wróg potrzebuje pięciu kart, a nie czterech, za to raz dziennie działa tylko jeden artefakt. Bardzo trudny bez dodatków: 29%.
+ * Prawie każdy dodatek pomaga o 5-20, więc wybieraj według tego, co lubisz, i bierz zaawansowany. Z dwoma naraz: bardzo trudny.
+ * Pierwsza partia: bez dodatków, łatwy (80%) albo zwykły.
 
 
 Podpowiedzi
@@ -190,8 +189,9 @@ Podpowiedzi
 
 Skąd te liczby (sim/kni54ts-trzon.mjs, opcja ai; prosty gracz: układa całą turę naraz, ale nie wybiega dalej)
 
- * Wygrywa: łatwy 78%, zwykły 49%, zaawansowany 29% (300 partii, błąd 3), około 12 tur i 6 dni, 77 zagrań. Kni54ts bez dodatków: 18 tur i 99 zagrań.
- * Na partię: 1,6 razy pierwsze piętro, 1,1 drugie, 0,8 trzecie, 1,6 artefaktu, po jednej bibliotece i handlarzu.
- * Wszystko jest potrzebne: bez artefaktów 34%, bez schodzenia 23%, bez monet, bibliotek i handlarzy 31%.
+ * Wygrywa: łatwy 80%, zwykły 67%, zaawansowany 42%, bardzo trudny 29% (300 partii, błąd 3), około 14 tur i 7 dni, 89 zagrań.
+ * Na partię: 1,8 razy pierwsze piętro, 1,3 drugie, 1,0 trzecie, 1,7 artefaktu, po jednej bibliotece i handlarzu.
+ * Bez artefaktów 56% zamiast 67%, bez schodzenia 62%: podziemia pomagają, ale można wygrać i bez nich.
+ * Przed 2026-12-30 artefakty działały cały czas, a wróg potrzebował czterech kart: zwykły 49%. Przy nowych artefaktach i czterech kartach 32%, stąd pięć.
  * W prototypie (400 partii, błąd 2,5): jeden artefakt na drugim piętrze 41%, na drugim i trzecim 50%, bez artefaktów 33%. Piętro za 4 ruchu zamiast 2: 35%.
- * Limit pięciu kart wroga na zwykłym dawał w prototypie 78%, stąd cztery.
+ * Limit pięciu kart wroga na zwykłym dawał w prototypie 78%, gdy artefakty działały cały czas.

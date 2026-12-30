@@ -95,13 +95,13 @@ const G = {
   widok(s, ja, U) {
     const gram = U.gram, k = s.karta, fig = k !== null && figura(k) && !s.tryb, odW = gram && s.wymiana && !s.tryb && !fig && !s.koniec;
     const spot = m => { const f = s.figury[m]; if (!f) return fig && gram && miejscaFigury(s, k).includes(m) ? U.cel('f' + m, '+', 'pole') : '<span class="pole pusty"></span>';
-      return `<span class="pole fig${f.martwa ? ' martwa' : ''}">${f.martwa ? '✝' : karta(f.k)}${!f.martwa && f.pancerz.length ? `<small>♥${zycie(f)}</small>` : ''}</span>`; };
+      return `<span class="pole fig${f.martwa ? ' martwa' : ''}">${f.martwa ? '✝' : karta(f.k) + U.moc(f.k)}${!f.martwa && f.pancerz.length ? `<small>♥${zycie(f)}</small>` : ''}</span>`; };
     const pole = c => { const t = gora(s, c), tresc = t === undefined ? '·' : karta(t); return gram && !fig && !s.koniec ? U.cel('c' + c, tresc, 'pole srodek') : `<span class="pole srodek">${tresc}</span>`; };
     const P = '<span></span>', w = [P, spot(0), spot(1), spot(2), P];
     for (let r = 0; r < 3; r++) w.push(spot(6 + r), pole(3 * r), pole(3 * r + 1), pole(3 * r + 2), spot(9 + r)); w.push(P, spot(3), spot(4), spot(5), P);
     const wymien = odW ? `<div class="rzad">${[0, 1, 2, 3, 4, 5, 6, 7, 8].filter(c => s.siatka[c].length).map(c => U.cel('w' + c, `wymień ${karta(gora(s, c))}`, 'mala')).join('')}</div>` : '';
     return { info: [`figury <b>${martwe(s)}</b> : 12`, `talia ${s.talia.length + s.pod.length}`, `zapas ${s.zapas.map(karta).join(' ') || '—'}`], gracze: {},
-      srodek: `<div class="gc">${w.join('')}</div>${s.ost ? `<div class="opis">${s.ost}</div>` : ''}`, reka: `<div class="karty">${k !== null && !s.koniec ? `<span class="duza">${karta(k)}</span>` : ''}</div>${wymien}`,
+      srodek: `<div class="gc">${w.join('')}</div>${s.ost ? `<div class="opis">${s.ost}</div>` : ''}`, reka: `<div class="karty">${k !== null && !s.koniec ? `<span class="duza">${karta(k)}</span>${U.moc(k)}` : ''}</div>${wymien}`,
       pytanie: !gram ? '' : s.tryb === 'as' ? 'As: wskaż stosik do zabrania na spód talii.' : s.tryb === 'joker' ? (s.joker === null ? 'Joker: wskaż stosik, z którego przenosisz wierzch.' : 'Wskaż, dokąd przenieść.') : fig ? 'Ustaw figurę (+).' : 'Połóż kartę na równej lub niższej. Na brzegu strzela w figurę naprzeciw.' };
   },
   wyjasnij: () => ['Karty 2-10 kładziesz na siatce, na równej albo niższej. Karta położona na brzegu strzela dwiema kartami z tego rzędu lub kolumny w figurę po drugiej stronie.', 'Życie: W 11, D 12, K 13. Przy W liczą się obie karty, przy D tylko tej samej barwy co dama, przy K tylko koloru króla.', 'Gdy nie ma gdzie położyć, karta staje się pancerzem najbardziej podobnej figury. As zdejmuje stosik na spód talii, joker przenosi wierzch stosiku.', 'Wygrana: 12 figur. Raz na początku można wymienić kartę siatki.'],

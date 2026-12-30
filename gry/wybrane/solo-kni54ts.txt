@@ -48,7 +48,7 @@ Do czego jest karta
  * OBRONA: ♠ wartość.
  * USUWANIE: ♥ wartość.
  * ZDOBYCIE: ♦ wartość.
- * Karta bokiem: każda oprócz jokera działa jak 1 dowolnego koloru. Czyli zawsze 2 ruchu albo 1 mocnego ataku.
+ * Karta bokiem: każda oprócz jokera działa jak 1 dowolnego koloru. Czyli zawsze 2 ruchu albo 1 mocnego ataku (oprócz ♠ [Z]).
  * Kart do jednej akcji możesz zagrać kilka, wartości się dodają.
  * Przykład: 4♥ to 8 ruchu, usunięcie karty do 4 albo bokiem 1 ataku.
  * JESZCZE RAZ: zagranej karty możesz użyć drugi raz, tak samo albo inaczej. Ile kart na turę, mówi poziom.
@@ -62,7 +62,7 @@ Do czego jest karta
  Atak
  * Suma co najmniej równa wartości wroga: pobity, odłóż go do pobitych.
  * Kilku wrogów na polu: wybierasz, kogo bijesz. Możesz się rozmyślić także w trakcie ataku, zebrane punkty zostają. Gdy ♦ biły już wroga ♦ pełną wartością, przejdziesz tylko na innego ♦. [P]
- * Wróg ♣: tylko mocny atak.
+ * Wróg ♣: tylko mocny atak. Same ♠ nie wystarczą, także bokiem [Z]; w oryginale ♠ bokiem jest jak 1♣.
  * Wróg ♠: nie w turze, w której wszedłeś na jego pole.
  * Wróg ♥: gdy padnie, odrzuć wierzch swojej talii.
  * Wróg ♦: karty ♦ też biją go pełną wartością.
@@ -102,7 +102,7 @@ Noc
 
  1. Ręka, odrzucone i reszta talii razem, potasuj, dobierz nową rękę. [P: reszta talii]
  2. Potasuj wszystkie rany, także zużyte.
- 3. Wróg zabiera najwyższą odkrytą kartę spoza miast. Remis: tę bliżej startu. Nic nie leży odkryte: wierzch talii świata, ale nie króla. [P]
+ 3. Wróg zabiera najwyższą odkrytą kartę spoza miast. Remis: tę bliżej startu. Nic nie leży odkryte: wierzch talii świata, ale nie króla. Tam też nic nie ma: jedną z kart, które wypadły z gry. [P]
  4. Wróg ma sześć kart: przegrywasz.
 
 
@@ -130,7 +130,7 @@ Cztery kopalnie zamiast miast [Z]
  Inny cel, reszta zasad ta sama. Reguł miast nie ma.
  * Przygotowanie: odłóż wszystkich królów, nie grają. Resztę świata potasuj w jedną talię.
  * Damy to kopalnie. Bijesz je jak zwykłych wrogów (wejście 20, wartość 20), idą też do pobitych. Wróg nigdy ich nie zabiera, ani z pola, ani z talii świata.
- * Pobita dama wyzwala kopalnię swojego koloru. Raz dziennie dodaj 5 do jednej karty tego koloru użytej zgodnie z kolorem: ♣ atak, ♦ ruch albo zdobycie, ♥ ruch albo usuwanie, ♠ atak albo obrona.
+ * Pobita dama wyzwala kopalnię swojego koloru. Raz dziennie jedna z wyzwolonych kopalń dodaje 5 do jednej karty swojego koloru użytej zgodnie z kolorem: ♣ atak, ♦ ruch albo zdobycie, ♥ ruch albo usuwanie, ♠ atak albo obrona.
  * Czwarta pobita dama: wygrywasz.
  * Przegrywasz przy siedmiu kartach wroga. Łatwy: ośmiu. Bardzo trudny: sześciu. Zaawansowany: siedmiu i bez premii z kopalń.
 
@@ -179,14 +179,14 @@ Ruiny z artefaktami [Z]
  * Przygotowanie: odłóż dziewiątki, potasowane i zakryte. To artefakty. Losową siódemkę połóż na skos od startu, a dwie pozostałe karty odkryj z talii świata (obie od 10 w górę: weź inne dwie).
  * Siódemki to ruiny. Wróg nigdy ich nie zabiera, ani z pola, ani z talii świata.
  * Wejście do ruin kosztuje 7. Odłóż siódemkę z gry i odkryj wierzch talii świata. Celu gry (króla, damy, dziesiątki albo waleta, zależnie od celu) i siódemki nie bierz: szukaj pierwszej innej karty, a pominięte zostaw na miejscu. W straży i u jeńców król to zwykły wróg.
- * Czerwona: znalezisko, od razu idzie do pobitych. Czarna: potwór, staje na twoim polu i bijesz go jak każdego wroga.
- * Znalezisko albo pobity potwór: ruiny są czyste, weź wierzchni artefakt. Leży przed tobą do końca gry i działa cały czas:
-     9♣ MŁOT: każdy twój atak jest mocny, a wroga ♠ możesz bić od razu po wejściu.
-     9♦ BUTY: wejście na wroga kosztuje 1, na cel gry (miasto, kopalnia, jaskinia, dama z jeńcem) dalej pełną cenę.
-     9♥ ZIOŁA: na początku nocy wypadają dwie twoje najsłabsze rany.
-     9♠ PŁASZCZ: za wejście na puste pole nie bierzesz rany.
+ * Czerwona: nikogo nie ma, karta wypada z gry. Czarna: potwór, staje na twoim polu i bijesz go jak każdego wroga.
+ * Nikogo nie było albo potwór pobity: ruiny są czyste, weź wierzchni artefakt. Leży przed tobą do końca gry.
+ * Raz dziennie użyj jednego ze swoich artefaktów i obróć go do nocy:
+     9♣ MŁOT: do końca tury każdy twój atak jest mocny, a wroga ♠ możesz bić od razu po wejściu.
+     9♦ BUTY: jedno wejście na wroga kosztuje 1. Nie na cel gry (miasto, kopalnia, jaskinia, dama z jeńcem).
+     9♥ ZIOŁA: na początku nocy wypadają dwie twoje najsłabsze rany, jeśli tego dnia nie użyłeś innego artefaktu.
+     9♠ PŁASZCZ: do końca tury nie bierzesz ran za wejście na puste pole.
  * Możesz wyjść i wrócić do potwora później, ale w nocy wróg może go zabrać. Wtedy ruiny są puste, artefaktu nie ma.
- * Wróg potrzebuje o jedną kartę mniej. W straży bez zmian.
  * Dyplomata nie przekupi ruin, ale potwora tak, i też bierze artefakt.
 
 
@@ -197,7 +197,7 @@ Dodatki [Z]
  * KOŃ: raz dziennie przeskocz na dowolne odkryte pole najwyżej dwa kroki stąd (bez skosów), za darmo i bez rany, choćby po drodze ktoś stał. Nie na cel gry: miasto, kopalnię, jaskinię ani damę z jeńcem. Liczy się jak zwykłe wejście, więc ♠ bijesz dopiero w następnej turze. Najbardziej skraca chodzenie.
  * POMOCNIK: przy zdobyciu pobity w dowolnym kolorze może zamiast do talii pójść na pomocnika. Wystarczy połowa jego wartości, w górę. Raz dziennie użyj go jak karty z ręki, do czego chcesz, i obróć. Zostaje przy tobie, ale „jeszcze raz” go nie dotyczy. Możesz mieć jednego: nowy od razu jest gotowy, a stary wypada z gry.
  * AWANS Z ŁUPEM: przy awansie jeden z oddanych idzie na wierzch twojej talii, reszta wypada z gry.
- * MANA: spójrz na kolory kart, które zegar zrzucił na początku tury. Raz na turę dodaj 3 do karty w jednym z tych kolorów, użytej zgodnie z kolorem (jak w kopalniach). Do jednej karty najwyżej jedna premia: z many albo z kopalni.
+ * MANA: spójrz na kolory kart, które zegar zrzucił na początku tury. Raz dziennie dodaj 3 do karty w jednym z tych kolorów, użytej zgodnie z kolorem (jak w kopalniach). Do jednej karty najwyżej jedna premia: z many albo z kopalni.
  * JASNE I CIEMNE DNI: dni nieparzyste są jasne, parzyste ciemne. W jasne każda ♦ i ♥ daje 2 ruchu więcej, w ciemne każda ♠ daje 2 ataku więcej.
  * OMDLENIE: gdy na koniec tury, po ciosach wrogów, masz w ręce co najmniej trzy rany, dzień się kończy i zapada noc. Liczą się też rany z pustych pól i z szału. Broń się, usuwaj rany albo zagrywaj asy i dwójki.
  * Co z czym łączyć i na jakim poziomie: Przewodnik po dodatkach.
@@ -216,33 +216,33 @@ Scenariusze [Z]
 
  Gotowe zestawy, od najłatwiejszego. Pierwsza liczba: ile partii na sto wygrywa prosty gracz komputerowy, druga: ile tur.
 
-  Pasowanie         74   19   dwa miasta, łatwy
-  Srebrne sztolnie  64   13   kopalnie, zaawansowany, ruiny
-  Pościg            60   12   jeńcy, zaawansowany, koń
+  Pasowanie         68   19   dwa miasta, łatwy
+  W głąb góry       58   11   jaskinie, zwykły, pomocnik, omdlenie
+  Pościg            57   12   jeńcy, zaawansowany, koń
   Oblężenie         56   15   miasta, bardzo trudny, drugie miasto trzy karty, koń, pomocnik
-  W głąb góry       56   11   jaskinie, zwykły, pomocnik, omdlenie
-  Długie noce       53   15   nocna straż, zaawansowany, Uparty, jasne i ciemne dni
-  Kurier            53   11   miasta, zwykły, krótsza partia, Goniec, awans z łupem
-  Krew i żelazo     51   17   miasta, zwykły, Berserker, omdlenie
-  Dwie korony       49   18   miasta, zwykły, bez dodatków
-  Relikwie          49   12   miasta, zaawansowany, Uparty, ruiny
-  Złoty język       30   16   miasta, zaawansowany, drugie miasto trzy karty, Dyplomata
+  Kurier            54   11   miasta, zwykły, krótsza partia, Goniec, awans z łupem
+  Długie noce       52   15   nocna straż, zaawansowany, Uparty, jasne i ciemne dni
+  Krew i żelazo     50   17   miasta, zwykły, Berserker, omdlenie
+  Relikwie          49   14   miasta, zaawansowany, Uparty, ruiny
+  Srebrne sztolnie  48   13   kopalnie, bardzo trudny, ruiny
+  Dwie korony       46   18   miasta, zwykły, bez dodatków
+  Złoty język       29   16   miasta, zaawansowany, drugie miasto trzy karty, Dyplomata
   Czarna korona     18   16   miasta, zaawansowany, drugie miasto trzy karty
 
 
 Przewodnik po dodatkach
 
- Procent wygranych prostego gracza komputerowego: zwykły / zaawansowany poziom (300 partii na liczbę, wszędzie te same rozdania, błąd 3). Dobry gracz wygra częściej, ale różnice między dodatkami mówią, co ile daje. Miarą jest gra bez dodatków, 55%: gdy na zwykłym robi się 65% i więcej, weź zaawansowany.
+ Procent wygranych prostego gracza komputerowego: zwykły / zaawansowany poziom (300 partii na liczbę, wszędzie te same rozdania, błąd 3). Dobry gracz wygra częściej, ale różnice między dodatkami mówią, co ile daje. Miarą jest gra bez dodatków, 52%: gdy na zwykłym robi się 65% i więcej, weź zaawansowany.
 
  Jeden dodatek albo bohater (cel: miasta)
                       zwykły  zaaw.   tur
-  bez dodatków          55      32     18
+  bez dodatków          52      27     18
   jasne i ciemne dni    66      41     17   zaawansowany
-  mana                  66      49     17   zaawansowany
+  mana                  64      48     17   zaawansowany
   awans z łupem         63      49     17   zwykły albo zaawansowany
   pomocnik              70      47     16   zaawansowany
   koń                   74      60     16   zaawansowany
-  ruiny                 55      40     13   zwykły
+  ruiny                 60      42     16   zwykły albo zaawansowany
   krótsza partia        32      15     15   tylko z czymś, co pomaga
   omdlenie              38      21     19   tylko z czymś, co pomaga
   Uparty                58      34     17   zwykły
@@ -258,35 +258,35 @@ Przewodnik po dodatkach
   omdlenie + koń          56     -     19   zwykły; trzeba uważać, ale jest czym uciec
   omdlenie + pomocnik     54     -     18   zwykły
   omdlenie + Berserker    51    32     17   zwykły; szał naprawdę ryzykowny
-  ruiny + Uparty          61    48     13   dobrze wyważone: mała talia i artefakty
-  ruiny + pomocnik        75    59     12   zaawansowany
-  ruiny + koń             71    59     13   zaawansowany; mało chodzenia, dużo szukania
-  ruiny + Goniec          69    66     11   zaawansowany; najmniej zagrań (67 zamiast 99)
-  ruiny + Dyplomata       81    65     13   zaawansowany, dalej łatwo
-  ruiny + Berserker       85    72     10   zaawansowany, dalej łatwo
+  ruiny + Uparty          68    49     15   zaawansowany; mała talia i artefakty
+  ruiny + pomocnik        73    58     14   zaawansowany
+  ruiny + koń             66    48     15   zaawansowany; mało chodzenia, dużo szukania
+  ruiny + Goniec          75    74     12   bardzo trudny; mało zagrań
+  ruiny + Dyplomata       86    75     14   zaawansowany, dalej łatwo
+  ruiny + Berserker       81    66     13   zaawansowany, dalej łatwo
   łup + Uparty            81    58     16   zaawansowany; dla budowania talii
-  mana + Dyplomata        81    64     16   bardzo trudny: 61
+  mana + Dyplomata        81    62     16   bardzo trudny: 60
   koń + Berserker         86    72     14   zaawansowany, dalej łatwo
   koń + pomocnik          86    70     15   bardzo trudny: 65
 
  Nie łączyć
- * Krótsza partia z ruinami: 17%, z koniem 23%. Oba skracają drogę wroga o kartę, zostają tylko cztery.
+ * Krótsza partia z ruinami: 16%. Schodzisz z drogi, a czasu jest mniej.
  * Goniec w nocnej straży: 18%, odchodzi za daleko od startu.
  * Goniec z koniem: obaj oszczędzają to samo, chodzenie. Niezmierzone.
  * Trzy pomoce naraz (koń, pomocnik, łup, mana, mocny bohater): już dwie dają ponad 80%. Trzecią wyrównuj krótszą partią.
 
  Inne cele (zwykły / zaawansowany)
                    sam cel     ruiny     koń       pomocnik   krótsza
-  kopalnie         60 / 47    74 / 62   87 / 75   82 / 70    38 / 25
-  jaskinie         52 / 20    56 / 26   66 / 36   75 / 44    26 / 6
-  jeńcy            47 / 25    73 / 48   82 / 59   66 / 51    28 / 7
-  nocna straż      50 / 40    50 / 38   62 / 50   64 / 53    46 / 31
+  kopalnie         54 / 47    85 / 74   86 / 75   80 / 70    33 / 25
+  jaskinie         52 / 20    65 / 26   66 / 36   75 / 44    26 / 6
+  jeńcy            47 / 25    75 / 53   82 / 59   66 / 51    28 / 7
+  nocna straż      50 / 40    41 / 30   62 / 50   64 / 53    46 / 31
  * Kopalnie są najłatwiejsze: z każdym dodatkiem bierz zaawansowany.
  * W jaskiniach zaawansowany jest naprawdę trudny (wszystkie cztery): dopiero z pomocnikiem robi się wyrównany.
  * Jeńcom najbardziej pomagają koń i ruiny.
- * W straży ruiny nie zmieniają wyniku, choć gracz zbiera po dwa artefakty na partię. Pomocnik i koń pomagają.
+ * W straży ruiny przeszkadzają: trzeba odejść od startu, a artefakt działa raz dziennie. Pomocnik i koń pomagają.
 
- Od czego zacząć: same ruiny na zwykłym, potem ruiny z Upartym. Mało czasu: krótsza partia z łupem. Nie lubisz chodzić: ruiny z koniem na zaawansowanym.
+ Od czego zacząć: same ruiny na zwykłym, potem ruiny z Upartym na zaawansowanym. Mało czasu: krótsza partia z łupem. Nie lubisz chodzić: ruiny z koniem na zaawansowanym.
 
 
 Podpowiedzi
@@ -301,7 +301,11 @@ Podpowiedzi
 
 Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układa całą turę naraz, ale nie wybiega dalej)
 
- * Z poprawkami wygrywa: łatwy 73%, zwykły 49%, zaawansowany 27%, bardzo trudny 20% (700 partii, błąd 2). W przewodniku jest 55 i 32%, bo tamte 300 rozdań wypadło trochę łatwiejszych; porównuj liczby z przewodnika tylko ze sobą.
+ * Zmiany 2026-12-30: raz dziennie jeden artefakt (przedtem wszystkie cały czas), jedna kopalnia (przedtem każda), mana raz dziennie (przedtem co turę), karta bez potwora w ruinach odpada, ♠ bokiem nie jest już ♣. W przewodniku policzone od nowa: podstawa, mana, wszystko z ruinami i kopalnie na zwykłym. Reszta pochodzi sprzed zmiany ♠, która zabiera 3-4 punkty (55 -> 52, 32 -> 27).
+ * Artefakty, ruiny na zwykłym (te same rozdania): każdy raz dziennie 76%, jeden z nich 61%, bez artefaktów 44%, bez ruin 52%. Każdy z osobna, raz dziennie, daje od 5 do 12 punktów; najwięcej młot i zioła.
+ * Kopalnie: każda raz dziennie 62%, jedna 56%. Mana: co turę 74%, raz dziennie 67% (300 partii, błąd 3).
+ * Gdy świat się kończył, wróg nie miał czego brać i jedna partia na sto trwała bez końca; stąd karta spoza gry.
+ * Z poprawkami wygrywa: zwykły 48% (1200 partii, błąd 1,5). Przed zmianą ♠: łatwy 73%, zwykły 49%, zaawansowany 27%, bardzo trudny 20% (700 partii, błąd 2). W przewodniku podstawa ma więcej, bo tamte 300 rozdań wypadło trochę łatwiejszych; porównuj liczby z przewodnika tylko ze sobą.
  * Oryginał: łatwy 46%, zwykły 25%, zaawansowany 12%, bardzo trudny 8% (1000 partii). Ile wygrałby bardzo dobry człowiek, nie wiadomo.
  * Partia to około 18 tur i 8 dni.
  * Zdobywanie jest konieczne: bez niego w oryginale 0% z 400 partii. Prosty gracz zdobywa średnio 5 kart na partię.
@@ -310,7 +314,7 @@ Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układ
  * Każdy kolor na zbroję odpadł: zbroja wypierała wtedy zdobywanie do talii.
  * Przegrupowanie zdarza się raz na partię, a bez niego wygranych jest 43% zamiast 49%.
  * Obrona jest potrzebna: bez niej 39% zamiast 50% (300 partii, błąd 3).
- * Kopalnie: łatwy 81%, zwykły 62%, zaawansowany 47%, bardzo trudny 29% (300 partii, błąd 3), około 14 tur. Bez zdobywania 45%, bez awansu 36%. Kolejność kopalń nie okazała się ważna.
+ * Kopalnie: łatwy 81%, zwykły 54%, zaawansowany 47%, bardzo trudny 28% (300 partii, błąd 3), około 14 tur. Bez zdobywania 45%, bez awansu 36%. Kolejność kopalń nie okazała się ważna.
  * Jaskinie: łatwy 72%, zwykły 49%, bardzo trudny 25%, zaawansowany 16% (280 partii, błąd 3), około 12 tur. Bez zdobywania 24%, bez awansu 29% (300 partii).
  * Niewiadoma w jaskiniach się liczy: gracz, który zna strażników, wygrywa 59% zamiast 49%. Gdy trzeba było zbadać wszystkie cztery, a strażnicy byli słabsi, wiedza dawała mało.
  * W jaskiniach odpadły: zaglądanie z sąsiedniego pola za 3 ruchu (48% wobec 46% bez niego, 600 partii, błąd 2) i utrata reszty ruchu przy wejściu (bez zmian).
@@ -320,10 +324,10 @@ Skąd te liczby (sim/kni54ts-warianty.mjs, sim/kni54ts.mjs; prosty gracz: układ
  * Krótsza partia z pomocnikiem: kopalnie 58%, jaskinie 49%, jeńcy 39%.
  * Nocna straż: łatwy 67%, zwykły 48%, zaawansowany 32%, bardzo trudny 26% (280 partii, błąd 3), około 14 tur. Bez zdobywania 8%, bez awansu 31%. Krótsza partia 47%, z pomocnikiem 56%, pełna z pomocnikiem 59%.
  * W straży gracz odchodzi od startu najwyżej na 4-5 pól, w podstawie na 9. Przy jednym wrogu na noc do końca było 77% i kto przeżył siódmą noc, już nie przegrywał, stąd dwóch pod koniec.
- * Ruiny (miasta, 300 partii, błąd 3): łatwy 74%, zwykły 55%, zaawansowany 40%, bardzo trudny 23%, 13 tur zamiast 18. Bez artefaktów 39% na zwykłym, więc to one są nagrodą, a nie same znaleziska.
+ * Ruiny (miasta, 300 partii, błąd 3): łatwy 81%, zwykły 60%, zaawansowany 42%, bardzo trudny 31%, 16 tur.
  * W ruinach odpadły: artefakt jako karta w talii do spalenia (gracz prawie nie spalał), artefakt dopiero na drugim piętrze (za rzadko i za późno), waga (zdobycie za połowę, nie pomagała), sakwa (ręka o kartę większa: działa, ale to tylko premia).
- * Buty: w ruinach pomagają dopiero przy wejściu za 1 (53%, bez artefaktów 41%). Za 3 i za 5 różnicy nie widać (40 i 47%, 200 partii, błąd 3,5).
- * Scenariusze: po 600 partii, błąd 2.
+ * Buty (gdy działały cały czas): w ruinach pomagają dopiero przy wejściu za 1 (53%, bez artefaktów 41%). Za 3 i za 5 różnicy nie widać (40 i 47%, 200 partii, błąd 3,5).
+ * Scenariusze: po 400 partii, błąd 2,5.
  * Omdlenie: 37% zamiast 49% (600 partii, błąd 2). Gracz go unika, więc zdarza się raz na dziesięć partii; gdy go nie widzi, 2,3 raza na partię i 29%. Przy dwóch ranach zamiast trzech 27%.
  * Zmiana celu w trakcie ataku nie zmienia trudności: zwykły 49,0%, zaawansowany 26,5% (600 partii, tyle samo co bez niej).
  * Koń: zagrań 87 zamiast 99. Gdy stoi nieużywany, wygranych jest tyle, co bez niego.

@@ -353,3 +353,9 @@ PO TRZECH PARTIACH USERA (2026-12-29: łatwy dwa razy wygrany, zaawansowany z tr
  * Opisy na ekranie tylko zwięzłe, bez opcji zwykłe/kompaktowe: pełne objaśnienia skrótów są w „?”. Licytacja i Przeciwnik znikają z Menu gier, w których nic nie robią.
  * Scenariusze (gotowe zestawy opcji z historią) i Własne opcje jako zakładki w Menu. Pole scenariusze w opisie gry działa w każdej grze (stol.js).
  * „Szybki” nazywa się teraz „bardzo trudny” (w kodzie dalej szybki, bo tak jest w zapisach).
+
+ARTEFAKTY RAZ DZIENNIE (2026-12-30, zgłoszenie usera: artefakty przegięte, znalezisko to cukierek za darmo)
+ * Raz dziennie jeden: z artefaktów, z kopalń, z jeńców. Ta sama reguła w trzech miejscach. Mana też raz dziennie. Karta bez potwora w ruinach i w podziemiach wypada z gry.
+ * Limit kart wroga przy ruinach wrócił do normalnego, w Podziemiach 5 zamiast 4. Pomiary: „Skąd te liczby” w obu zasadach.
+ * Przycisk ⚔♣ (♠ bokiem jako 1♣) usunięty; został tylko w regułach oryginalnych.
+ * Stare zapisy grają po staremu: wersja reguł jest w meczu (m.w = 2), w silniku nowa(s). Symulator: "stare": 1, a "kazdy": 1 to każdy artefakt raz dziennie.

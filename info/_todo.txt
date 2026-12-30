@@ -59,6 +59,12 @@ MOŻE KIEDYŚ
 - [x] ZROBIONE 2026-12-29: Cofnij na skończonej grze (i na skończonym rozdaniu w meczu) cofa w kopii do ćwiczenia; zapis, wynik i historia zostają.
 - Rozbudowa Kni54ts o bohaterów i scenariusze: szkic w info/_kni54ts.txt. User zagrał (4) i podstawa jest poprawiona 2026-12-26; najpierw trzon (decyzja usera 2026-12-26): dodatki i Kopalnie zrobione jako opcje, czekają na wrażenia; Jaskinie, Jeńcy i Nocna straż też zrobione jako cele; bohaterowie Uparty, Dyplomata i Berserker zrobieni jako opcja 2026-12-27. Czeka na wrażenia usera. User 2026-12-27: ekran i podpowiedzi dobre, gra wciąga, brakuje eksploracji (podziemia, ruiny, artefakty). Ruiny z artefaktami, koń (dodatek) i Goniec (bohater) zrobione na Stoliku 2026-12-27. All In: Kni54ts: Podziemia gotowe jako osobna gra 2026-12-27, przewodnik po dodatkach w obu zasadach. Scenariusze, omdlenie i zwięzły ekran zrobione 2026-12-29, po trzech partiach usera (ocena 5). Następne, za zgodą usera: Wyprawa (kampania, artefakty przechodzą dalej).
 
+IKONKI, DRUGI PRZEGLĄD (user 2026-12-30: gry z klimatem co najmniej lekkim)
+ [x] ZROBIONE 2026-12-30: Farmer, Swamp, Chapel, Gridcannon, Quarters, Melders High, Mgła, Peasant's Revolt, Deck of Spies, Card Capture. Reszta bez ikonek celowo: karta jest tam tylko liczbą albo kolorem.
+
+BAZY JAK KNI54TS (user 2026-12-30: Gloomhaven, Cywilizacja Poprzez Wieki, ewentualnie Race for the Galaxy)
+ [ ] Gotowej przeróbki nie ma. Siedem kandydatek z konkursu 2026 w info/_kandydaci.txt; żeby przeczytać zasady, potrzebny Chrome usera z BGG.
+
 ANGIELSKI (bardzo niski priorytet; decyzja 2026-12-18: kod nigdy, reszta opcjonalnie i dopiero po ustabilizowaniu kolekcji)
 Wycena 2026-12-18 (sesja = ok. jedna gra Muminków dziś). Poziomy 1 i 2 idą w parze: zasady w aplikacji, spis, filtry i prompt "Zapytaj" biorą tekst z gry/*.txt i info/_spis.txt.
 1. UI Stolika: ok. 3400+ napisów (70 gier 1570, Muminki i All In 1500, wspolne 120, Czwarty 170). Mechanizm: wybór języka w Menu i spisie (localStorage), funkcja napisów, figury J/Q (przełącznik Figury już jest). Czwarty najtańszy: silnik ma nazwy konwencji po angielsku, reguly-pl.js w wersji EN pominąć. Muminki: kanoniczne imiona angielskie (Snufkin, Little My, Hemulen, Groke...). Koszt ok. 15 sesji (mechanizm 2, gry 7, Muminki i All In 5, Czwarty 1). Ryzyko średnie: testy oparte na polskich napisach (audyt, ekran) w obu językach, układ ekranu, odtąd każda gra i zmiana napisu podwójnie.

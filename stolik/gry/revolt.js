@@ -96,9 +96,9 @@ const G = {
     const chl = s.chl.map(k => faza === 'gra' && U.gram ? U.kz(k) : odk(k)).join(' ');
     const seq = s.seq.map(e => e.w ? `<u>${karta(e.k)}</u>` : karta(e.k)).join(' ');
     const wT = s.tower.filter(FIG), lT = s.tower.filter(k => !FIG(k));
-    const naglowek = s.szturm ? 'Szturm na Tower' : s.fig.length ? `Wojsko króla ${s.fig.map(karta).join(' ')}` : 'Chłopi';
+    const naglowek = s.szturm ? 'Szturm na Tower' : s.fig.length ? `Wojsko króla ${s.fig.map(k => karta(k) + U.moc(k)).join(' ')}` : 'Chłopi';
     const srodek = (s.koniec && s.wygrana ? '' : faza === 'sprzataj' ? `<div class="opis">pokonane! gdzie ${karta(s.seq[0].k)}${s.seq.length > 1 ? `, potem ${karta(s.seq[1].k)}` : ''}?</div>`
-      : `<div class="opis">${naglowek}${s.szturm ? ` przeciw ${s.fig.map(karta).join(' ')}` : ''}: <b>${zagrane(s)}</b> z <b>${s.cel}</b> twoich kart</div>${chl ? `<div class="karty">${chl}</div>` : ''}<div class="opis">sekwens: ${seq ? seq + ' (podkreślone: z wyzwania)' : '—'}</div>`)
+      : `<div class="opis">${naglowek}${s.szturm ? ` przeciw ${s.fig.map(k => karta(k) + U.moc(k)).join(' ')}` : ''}: <b>${zagrane(s)}</b> z <b>${s.cel}</b> twoich kart</div>${chl ? `<div class="karty">${chl}</div>` : ''}<div class="opis">sekwens: ${seq ? seq + ' (podkreślone: z wyzwania)' : '—'}</div>`)
       + `<div class="opis">${s.ost && !s.koniec ? s.ost + '<br>' : ''}Tower: figury ${wT.length ? wT.map(karta).join(' ') : '—'} · na szturm <b>${lT.length}</b>${lT.length ? ': ' + lT.map(karta).join(' ') : ''}</div><div class="opis">poparcie (wziąć można ostatnią z kolumny)</div><div class="karty">${tab || '—'}</div>`;
     return { info: [`wyzwania <b>${s.wyz.length}</b> kart`, `twoja talia <b>${s.talia.length}</b>`, `odrzucone <b>${s.odrz.length}</b>`, `pokonane <b>${s.pokonane}</b>`], srodek,
       reka: `<div class="karty">${s.reka.slice().sort((a, b) => R(a) - R(b) || S(a) - S(b)).map(k => U.kz(k)).join('') || '—'}</div>`,
