@@ -63,7 +63,7 @@ const dobra = (s, k, d) => { const w = pasuje(s, k, d); return w && !(s.w[d] ===
 const cena = (x, k) => x.mo[3] || R(k) <= x.v[3];
 const nazwaC = ['dzielnice', 'miejscowi', 'pomniki', 'karty miasta'], ZN = ['🏘', '🧍', '🏛', '🧱'];
 const G = {
-  id: 'dwamiasta', nazwa: 'Dwa miasta', krotko: 'Budujesz miasto na mapie i ściągasz do niego ludzi, zanim zrobi to Valdrada: co rundę bierzesz jedną kartę z pary, a ona dostaje drugą (w stronę Through the Ages)', plik: 'wybrane/solo-dwa-miasta.txt',
+  id: 'dwamiasta', nazwa: 'Dwa miasta', krotko: 'Budujesz miasto na mapie i ściągasz do niego ludzi, zanim zrobi to Valdrada: co rundę bierzesz jedną kartę z pary, a ona dostaje drugą (w stronę Cywilizacji Poprzez Wieki)', plik: 'wybrane/solo-dwa-miasta.txt',
   wersja: 'solo, tylko na Stoliku. Zasięg, wartości, zdarzenia i ruchy Valdrady liczy Stolik.', kolejno: true,
   opcje: [{ id: 'poziom', nazwa: 'Poziom', lista: [['2', 'łatwy', 'Więcej miejscowych niż Valdrada i dwa z czterech celów.'], ['3', 'średni', 'Więcej miejscowych niż Valdrada i trzy z czterech celów.'], ['4', 'trudny', 'Więcej miejscowych niż Valdrada i wszystkie cztery cele.']] }],
   mecz: () => ({ n: 1 }), nazwy: () => ['Ty'],
