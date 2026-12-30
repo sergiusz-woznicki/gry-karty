@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 60, czeka 0, może 0, do decyzji 0, nieznane 15, odradzam 45, odrzucone 34.
+ Dziś: zrobione 60, czeka 2, może 0, do decyzji 0, nieznane 9, odradzam 49, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -207,14 +207,14 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Cardbury: solo, 2024. Plik solo-cardbury. Oryginał bardzo trudny (mocny 15%, prosty 4%), domyślnie małe miasto 4, 3, 2, 1: mocny 70%, prosty 30%, przypadkowy 5%. Wybór mały: 3-4 ruchy, w ponad ćwierci tur jeden.
 
 BAZY JAK KNI54TS (user 2026-12-30: szukać baz dla Gloomhaven, Cywilizacji Poprzez Wieki, ewentualnie Race for the Galaxy)
- Gotowej przeróbki na 54 karty nie znalazłem dla żadnej z trzech. Gloomholdin' (18 kart, za darmo) i Buttons & Bugs mają własne karty. Najbliżej są gry z konkursu 2026 (designcontests.eu/list/traditionaldeck/2026, 49 gier). Znam tylko ich jednozdaniowe opisy: wątki BGG odrzucają automaty, potrzebny Chrome usera.
-[NIEZNANE] A Game of 2 Cities: solo, budowa miasta przez trzy epoki, rozwój, ludność, wydarzenia. Najbliżej Poprzez Wieki. Dwie talie, 6 znaczników i ok. 30 kostek. thread/3778469
-[NIEZNANE] Caligos: solo, 54 karty; wygnańcy zakładają cywilizację na wyspie z wulkanem. thread/3765416, film youtu.be/uXxxI1pY4oI
-[NIEZNANE] Jeanne d'Arc: Siege of Orléans: solo, 52 karty; taktyka i zarządzanie ręką w oblężeniu. Najbliżej Gloomhaven. thread/3774584
-[NIEZNANE] Jack and Jill Reclaim the Hill: 1-2 os, 54 karty i dwa pionki; ograniczone karty akcji, dziesięć potworów po kolei. Też w stronę Gloomhaven. thread/3764293, film youtu.be/2TM8e_tL9Qc
-[NIEZNANE] Candlenight: solo, 54 karty; ucieczka przed bossami, lewy, życie i świeca. thread/3763852
-[NIEZNANE] Earthlings!: 2-4 os, budowanie talii. thread/3762909, wersja w przeglądarce willriceauthor.com
-[NIEZNANE] Sweet Shop: 1-4 os, premie za kolory budują silnik, ale potrzebne kości (solo co najmniej cztery). thread/3762731
+ Gotowej przeróbki na 54 karty nie znalazłem dla żadnej z trzech. Gloomholdin' (18 kart, za darmo) i Buttons & Bugs mają własne karty. Najbliżej są gry z konkursu 2026 (designcontests.eu/list/traditionaldeck/2026, 49 gier). Zasady przeczytane w Chrome 2026-12-30 (bez Jack and Jill). Żadna nie jest bazą taką jak Kni54ts; najbliżej Gloomhaven wygląda Jack and Jill.
+[CZEKA] A Game of 2 Cities (user 2026-12-30: tylko na Stolik, nie na stół, więc czas, sprzęt i obsługa nie przeszkadzają; dokończyć albo przerobić na własny projekt; po Jack and Jill i Earthlings!): solo, thread/3778469, wersja 1.2 (przeczytane 7 z 17 stron, reszta to ściągi). Dwie talie, 25-30 pionków, około 3 godzin. Mapa z kart leżących dowolnie na stole, sąsiedztwo mierzone linijką, przeciwnik i mieszkańcy ruszani z procedury. Na papier za duże. Otwarte: jaka mapa zamiast kart leżących dowolnie, wyważenie (autor: daleko do dopracowania). Do wzięcia pomysł: karty epoki leżą parami, jedną bierzesz ty, drugą przeciwnik.
+[ODRADZAM] Caligos: solo, 54 karty, thread/3765416. Mimo opisu nie ma tu cywilizacji: to pasjans. Bierzesz jeden z czterech zestawów kart i dokładasz na stosy po kolorze albo wartości.
+[ODRADZAM] Jeanne d'Arc: Siege of Orléans: solo, 52 karty, 20 min, thread/3774584. Pod sześcioma twierdzami zbierasz trójki pokerowe (kolor, sekwens, trójka, suma 31), a wróg co rundę dokłada trzy karty z talii. Porządna, ale to układanie pokera i dodawanie, bez rozwoju i bez taktyki na mapie; nie w stronę Gloomhaven.
+[NIEZNANE] Jack and Jill Reclaim the Hill: 1-2 os, 54 karty i dwa pionki, thread/3764293. Najbliżej Gloomhaven. Z opisu i rozmów w wątku: karta to ruch, atak wręcz (Jack) albo z daleka (Jill) lub odpoczynek; talia jest zarazem czasem; potwory W, D, K po kolei na torze w kółko, trafienie co do punktu jest nagradzane, każde z dwojga ma jedną zdolność na grę. Grający chwalą, partie kończą się na styk. Zasady tylko jako plik do pobrania (2 strony, 5 MB, za darmo): greggjewell.itch.io/jack-and-jill-reclaim-the-hill
+[ODRADZAM] Candlenight: solo, 54 karty, thread/3763852. Lewy przeciw talii (karta wroga w ciemno, atut to twój „rycerz”), po trzy lewy na pokój. Dwa liczniki życia, fazy księżyca, klątwy i dużo wyjątków, a o wyniku lewy w dużej mierze decyduje, co odkryje talia; autor sam pisze, że nie każdą partię da się wygrać.
+[CZEKA] Earthlings!: 1-4 os, 52 karty, 20-30 min, thread/3762909. Budowanie talii. Cztery karty z ręki, rynek 4x4: zagrana karta kładzie na bok kartę o tej samej wartości, a ty bierzesz inną z jej rzędu albo kolumny. Wysokie czerwone to punkty, niskie łatwiej wykorzystać; W wyrzuca karty z talii, D dobiera dwie, K zmienia wartość o jeden. Solo: co turę znika najwyższa karta. Krótkie zasady i prawdziwy wybór: punkty czy silnik. Nie jest to baza pod Gloomhaven ani Poprzez Wieki, tylko mała gra z talią, która rośnie. Obawa: co turę ręka losowa.
+[ODRADZAM] Sweet Shop: 1-4 os, thread/3762731. Cztery kości co turę mówią, co możesz wziąć i zjeść; premie tylko łagodzą rzut. Za dużo losu i potrzebne kości.
 
 [NIEZNANE] Augmented: konkurs 2021, 3. ogólnie, 2. w kat. 3+ os. Plik z zasadami usunięty (sprawdzone 2026-12-25). Lewy bez koloru: nie wolno powtórzyć wartości.
 [NIEZNANE] Jack's Nightmare: konkurs 2024, 6. solo. Zasad w pliku nie ma, jest tylko stół do playingcards.io (thread/3393631).

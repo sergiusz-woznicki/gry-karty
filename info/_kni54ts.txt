@@ -357,5 +357,5 @@ PO TRZECH PARTIACH USERA (2026-12-29: łatwy dwa razy wygrany, zaawansowany z tr
 ARTEFAKTY RAZ DZIENNIE (2026-12-30, zgłoszenie usera: artefakty przegięte, znalezisko to cukierek za darmo)
  * Raz dziennie jeden: z artefaktów, z kopalń, z jeńców. Ta sama reguła w trzech miejscach. Mana też raz dziennie. Karta bez potwora w ruinach i w podziemiach wypada z gry.
  * Limit kart wroga przy ruinach wrócił do normalnego, w Podziemiach 5 zamiast 4. Pomiary: „Skąd te liczby” w obu zasadach.
- * Przycisk ⚔♣ (♠ bokiem jako 1♣) usunięty; został tylko w regułach oryginalnych.
+ * Przycisk ⚔♣ (♠ bokiem jako 1♣) usunięty rano, tego samego dnia przywrócony: to ruch z oryginału, a gracz ma sam decydować, którą ♠ zagrać bokiem. Trudności nie zmienia: 48,5% z nim, 48% bez niego (1200 partii). Widać go tylko, gdy działa.
  * Stare zapisy grają po staremu: wersja reguł jest w meczu (m.w = 2), w silniku nowa(s). Symulator: "stare": 1, a "kazdy": 1 to każdy artefakt raz dziennie.

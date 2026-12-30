@@ -48,7 +48,7 @@ Do czego jest karta
  * OBRONA: ♠ wartość.
  * USUWANIE: ♥ wartość.
  * ZDOBYCIE: ♦ wartość.
- * Karta bokiem: każda oprócz karty run działa jak 1 dowolnego koloru. Czyli zawsze 2 ruchu albo 1 mocnego ataku (oprócz ♠ [Z]).
+ * Karta bokiem: każda oprócz karty run może działać jak 1 dowolnego koloru zamiast swojej wartości. Czyli zawsze 2 ruchu albo 1 mocnego ataku. ♠ na wroga ♣: albo pełna wartość, albo bokiem 1, za to atak jest mocny.
  * Kart do jednej akcji możesz zagrać kilka, wartości się dodają.
  * JESZCZE RAZ: zagranej karty możesz użyć drugi raz, tak samo albo inaczej. Ile kart na turę, mówi poziom.
  * Symbole na kartach w twojej talii nic nie robią.
@@ -61,7 +61,7 @@ Do czego jest karta
 
  Atak
  * Suma co najmniej równa wartości wroga: pobity, odłóż go do pobitych.
- * Wróg ♣: tylko mocny atak. Same ♠ nie wystarczą, także bokiem.
+ * Wróg ♣: tylko mocny atak.
  * Wróg ♠: nie w turze, w której wszedłeś na jego pole.
  * Wróg ♥: gdy padnie, odrzuć wierzch swojej talii.
  * Wróg ♦: karty ♦ też biją go pełną wartością.
@@ -157,25 +157,25 @@ Przewodnik po dodatkach
  Procent wygranych prostego gracza komputerowego: zwykły / zaawansowany poziom (300 partii na liczbę, te same rozdania, błąd 3). Dobry gracz wygra częściej, ważne są różnice. Gdy na zwykłym robi się 65% i więcej, weź zaawansowany.
 
                       zwykły  zaaw.   tur
-  bez dodatków          67      42     14   zwykły albo zaawansowany
-  Uparty                70      45     13   zaawansowany
-  Dyplomata             80      56     13   zaawansowany
-  Berserker             75      56     11   zaawansowany
-  koń                   73      59     12   zaawansowany
-  awans z łupem         76      58     13   zaawansowany
-  mana                  72      51     13   zaawansowany
-  jasne i ciemne dni    75      52     13   zaawansowany
-  pomocnik              76      62     12   zaawansowany
+  bez dodatków          66      43     14   zwykły albo zaawansowany
+  Uparty                71      45     13   zaawansowany
+  Dyplomata             78      54     13   zaawansowany
+  Berserker             75      55     11   zaawansowany
+  koń                   73      58     13   zaawansowany
+  awans z łupem         77      61     13   zaawansowany
+  mana                  72      52     13   zaawansowany
+  jasne i ciemne dni    75      53     13   zaawansowany
+  pomocnik              77      61     12   zaawansowany
   Goniec                65      62     10   zaawansowany; najkrótsza z jednym dodatkiem
-  omdlenie              43      25     15   trudno; dla wprawnych albo z czymś, co pomaga
-  łup + Uparty          83      71     12   bardzo trudny; dla budowania talii
-  koń + pomocnik        87      75     11   bardzo trudny; mało chodzenia
-  koń + Berserker       84      70     10   bardzo trudny; najkrótsza
-  mana + Dyplomata      88      67     13   bardzo trudny
+  omdlenie              42      26     15   trudno; dla wprawnych albo z czymś, co pomaga
+  łup + Uparty          84      70     12   bardzo trudny; dla budowania talii
+  koń + pomocnik        86      74     11   bardzo trudny; mało chodzenia
+  koń + Berserker       88      73     10   bardzo trudny; najkrótsza
+  mana + Dyplomata      89      67     12   bardzo trudny
 
- * Od 2026-12-30 wróg potrzebuje pięciu kart, a nie czterech, za to raz dziennie działa tylko jeden artefakt. Bardzo trudny bez dodatków: 29%.
+ * Od 2026-12-30 wróg potrzebuje pięciu kart, a nie czterech, za to raz dziennie działa tylko jeden artefakt. Bardzo trudny bez dodatków: 30%.
  * Prawie każdy dodatek pomaga o 5-20, więc wybieraj według tego, co lubisz, i bierz zaawansowany. Z dwoma naraz: bardzo trudny.
- * Pierwsza partia: bez dodatków, łatwy (80%) albo zwykły.
+ * Pierwsza partia: bez dodatków, łatwy (81%) albo zwykły.
 
 
 Podpowiedzi
@@ -189,9 +189,9 @@ Podpowiedzi
 
 Skąd te liczby (sim/kni54ts-trzon.mjs, opcja ai; prosty gracz: układa całą turę naraz, ale nie wybiega dalej)
 
- * Wygrywa: łatwy 80%, zwykły 67%, zaawansowany 42%, bardzo trudny 29% (300 partii, błąd 3), około 14 tur i 7 dni, 89 zagrań.
+ * Wygrywa: łatwy 81%, zwykły 66%, zaawansowany 43%, bardzo trudny 30% (300 partii, błąd 3), około 14 tur i 7 dni, 89 zagrań.
  * Na partię: 1,8 razy pierwsze piętro, 1,3 drugie, 1,0 trzecie, 1,7 artefaktu, po jednej bibliotece i handlarzu.
- * Bez artefaktów 56% zamiast 67%, bez schodzenia 62%: podziemia pomagają, ale można wygrać i bez nich.
- * Przed 2026-12-30 artefakty działały cały czas, a wróg potrzebował czterech kart: zwykły 49%. Przy nowych artefaktach i czterech kartach 32%, stąd pięć.
+ * Bez artefaktów 52% zamiast 66%, bez schodzenia 62%: podziemia pomagają, ale można wygrać i bez nich.
+ * Przed 2026-12-30 artefakty działały cały czas, a wróg potrzebował czterech kart: zwykły 49%. Przy nowych artefaktach i czterech kartach 30%, stąd pięć.
  * W prototypie (400 partii, błąd 2,5): jeden artefakt na drugim piętrze 41%, na drugim i trzecim 50%, bez artefaktów 33%. Piętro za 4 ruchu zamiast 2: 35%.
  * Limit pięciu kart wroga na zwykłym dawał w prototypie 78%, gdy artefakty działały cały czas.
