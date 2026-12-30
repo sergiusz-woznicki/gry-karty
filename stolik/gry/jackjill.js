@@ -34,7 +34,7 @@ function ruchyW(s, oszcz) {
 const dobierz = (s, n) => { while (n-- > 0 && s.talia.length) { const k = s.talia.pop(); s.reka.push(k); s.dob.push(k); } };
 const stan = s => { if (!s.zyw.some(Boolean)) { s.koniec = s.wygrana = true; s.pkt.push(...s.reka.splice(0), ...s.talia.splice(0)); } else if (suma(s.reka) + suma(s.talia) < zostalo(s)) { s.koniec = true; s.czemu = 'sily'; } else if (!s.reka.length) { s.koniec = true; s.czemu = 'reka'; } };
 const G = {
-  id: 'jackjill', nazwa: 'Jack and Jill', krotko: 'Jack bije z bliska, Jill strzela z daleka, a każda karta to albo krok, albo cios: dziesięć potworów na kręgu, zanim skończy się talia', plik: 'wybrane/solo-jack-and-jill.txt',
+  id: 'jackjill', nazwa: 'Jack and Jill', krotko: 'Jack bije z bliska, Jill strzela z daleka, a każda karta to albo krok, albo cios: dziesięć potworów na kręgu, zanim skończy się talia (w stronę Gloomhaven)', plik: 'wybrane/solo-jack-and-jill.txt',
   wersja: 'solo, z obiema odmianami. Odległości i sumy liczy Stolik.',
   opcje: [{ id: 'pionki', nazwa: 'Bohaterowie', lista: [['2', 'Jack i Jill osobno'], ['1', 'razem', 'Jeden pionek jest zarazem Jackiem i Jill.']] }, { id: 'korona', nazwa: 'Król z koroną', lista: [['nie', 'bez korony'], ['tak', 'z koroną', 'Pierwszy wyłożony król musi zginąć ostatni.']] }],
   mecz: () => ({ n: 1 }), nazwy: () => ['Ty'],
