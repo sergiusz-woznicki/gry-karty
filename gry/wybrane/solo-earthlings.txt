@@ -1,0 +1,99 @@
+EARTHLINGS!
+Solo albo 2-4 osoby, ok. 20 min. Obcy lądują w miasteczku. Ogłusz człowieka, przebierz się za niego i porwij kogoś z sąsiedztwa. Autor nieznany (konkurs BGG, 2026).
+Talia: 52k, bez jokerów. As to 1.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy. [Z] = moja zmiana, tylko jedna.
+
+W skrócie: każdy porwany wchodzi do twojej talii i na końcu daje punkty. Mali ludzie pomagają porywać, duzi dają punkty. Trzeba wyczuć, kiedy przejść z jednych na drugich.
+
+
+Karty
+
+ * Obcy: czarne od A do 10. Porywają, punktów nie dają.
+ * Mieszkańcy: czerwone od A do 10. Punkty: tyle, ile na karcie. W twojej talii też porywają.
+ * Policja: wszystkie figury. Punkty zależą od koloru. Nie porywają, ale pomagają.
+
+
+Przygotowanie
+
+ * Posterunek: potasuj 12 figur i połóż zakryte.
+ * Punkty za policję: wylosuj i odkryj po jednej karcie A-10 z ♣ i ♠ oraz po dwie z ♦ i ♥. Czarne i wyższe czerwone połóż przy posterunku. Tyle punktów daje każda figura tego koloru.
+ * Maszyny: dwie niższe czerwone połóż z drugiej strony. To maszyna ♦ i maszyna ♥.
+ * Miasto: pozostałe 16 czerwonych potasuj i ułóż odkryte w kwadrat 4 na 4.
+ * Statek: potasuj pozostałe czarne i daj każdemu po 4. To jego talia, zakryta. Reszta czarnych nie gra.
+ * [P] Swoich czterech obcych możesz obejrzeć przed tasowaniem.
+
+
+Tura
+
+ 1. Masz na ręce 4 karty.
+ 2. Jeśli chcesz, użyj figur z ręki, każdej raz.
+ 3. Porwij jednego człowieka, jeśli się da:
+    * PRZEBRANIE. Pokaż jedną kartę A-10 z ręki. Wybierz mieszkańca, którego może udawać, i obróć go bokiem: jest ogłuszony. Za ogłuszonego nie można się już przebrać.
+    * PORWANIE. Weź dowolną inną kartę z jego rzędu albo kolumny: mieszkańca lub figurę, przytomną albo nie. Luki nie przeszkadzają.
+ 4. Lukę w mieście zapełnij wierzchnią figurą z posterunku. Pusty posterunek: luka zostaje.
+ 5. Porwanego i wszystkie karty z ręki odłóż na swoje odrzucone. Dobierz 4 na następną turę. Gdy talia się skończy, potasuj odrzucone i dobieraj dalej.
+
+Kogo może udawać karta:
+ * Obcy: tylko mieszkańca o tej samej wartości.
+ * Mieszkaniec z twojej talii: o tej samej wartości albo większego, najwyżej o tyle, ile pokazuje maszyna jego koloru. Mniejszego nigdy.
+
+Przykład: maszyna ♦ to 3. Twoja 4♦ może udawać czerwoną 4, 5, 6 albo 7.
+
+Gdy wszyscy mieszkańcy miasta są ogłuszeni, od razu wszyscy się budzą: obróć karty prosto.
+
+
+Figury (przed porwaniem)
+
+ * WALET: odłóż na statek matkę dowolnie wiele kart z ręki. Do końca gry nie wracają, ale punkty dają. [P] Także figury i samego waleta.
+ * DAMA: dobierz do dwóch kart.
+ * KRÓL: jedna karta z ręki jest w tej turze o 1 większa albo mniejsza. Dwa króle: o 2.
+
+
+Solo
+
+ * Na początku tury zaznacz najwyższego mieszkańca miasta. [P] Przy remisie pierwszego od góry, od lewej.
+ * Po twojej turze zaznaczony ucieka: usuń go z gry. Dzieje się tak także wtedy, gdy nikogo nie porywasz.
+ * Porwałeś właśnie jego? Usuń kogoś innego: figurę do wyboru, a gdy figur w mieście nie ma, dowolnego mieszkańca.
+ * Lukę zapełnij z posterunku jak zwykle.
+ * Koniec, gdy żaden mieszkaniec nie ma już nikogo w swoim rzędzie ani kolumnie.
+
+ Trzy gotowe układy i oceny autora (tabela w oryginale jest nieczytelna, odtworzyłem ją [P]):
+    * Zwykły: figury 1, 4, 7, 10, maszyny 1 i 4. Dobrze od 90, świetnie od 100.
+    * Bogaty: figury 5, 6, 10, 10, maszyny 6 i 6. Dobrze od 100, świetnie od 110.
+    * Biedny: figury 1, 2, 3, 3, maszyny 2 i 2. Dobrze od 55, świetnie od 65.
+    * [P] Losowy: dobrze od 40 + dwa razy suma czterech kart punktów za policję. Świetnie: o 10 więcej.
+
+
+2-4 osoby
+
+ * Grajcie po kolei. Nikt nie ucieka z miasta.
+ * [Z] We dwoje: drugi gracz zaczyna z 3 punktami, bo zaczynać jest lepiej. We troje i czworo niesprawdzone.
+ * Wszyscy po kolei nikogo nie porwali, a w posterunku są karty: ogłuszeni się budzą.
+ * Koniec: gdy miasto jest puste albo gdy wszyscy po kolei nikogo nie porwali, a posterunek jest pusty. [P] Także wtedy, gdy żaden mieszkaniec nie ma nikogo w rzędzie ani kolumnie, albo po czterech kolejkach z rzędu bez porwania.
+ * Wygrywa więcej punktów. Remis: wspólna wygrana.
+ * [P] Zagraną kartę pokazujesz, resztę ręki odrzucasz zakrytą.
+
+
+Odmiana: talia tasowana co turę
+
+ Podstawowa wersja autora. Bez odrzuconych: na początku tury tasujesz całą swoją talię i bierzesz 4 karty. Mniej planowania, więcej tasowania. Wyżej opisana jest jego wersja dla zaawansowanych.
+
+
+Podpowiedzi
+
+ * Na początku bierz małe karty w kolorze większej maszyny. Dwójka przy maszynie 6 udaje prawie wszystkich.
+ * Dziesiątka daje 10 punktów, ale w talii tylko zajmuje miejsce. Walet odsyła ją na statek matkę z punktami.
+ * Obcy po kilku turach przeszkadzają. Ich też odsyłaj.
+ * Patrz, kogo ogłuszasz: przebranie za małego zabiera ci cel, za którego łatwo się było przebrać.
+ * Solo: najwyższy i tak ucieknie. Porwij go, jeśli możesz, a potem usuń najtańszą figurę.
+
+
+Skąd te liczby (sim/earthlings.mjs, bot Stolika)
+
+ * Solo, układ losowy: przypadkowy 46 punktów, prosta reguła 77, mocny (1000 prób na ruch, 100 partii) 93, błąd 1.
+ * Mocny (300 prób, 120 partii) w układach autora: zwykły 86, bogaty 101, biedny 62. Jego progi 90, 100 i 55 są więc uczciwe.
+ * O wyniku decyduje głównie suma punktów za policję, stąd próg dla układu losowego.
+ * Partia solo to ok. 14 tur i 13 porwań. Do przebrania są zwykle 3 osoby.
+ * Mocny (300 prób, 200 partii, błąd 0,8) ma 91. Bez waletów 88, bez dam 88, bez królów 91. Talia tasowana co turę: 91, tyle samo.
+ * Ta sama plansza, inne ręce: wynik zmienia się o ok. 4 punkty (prototyp).
+ * We dwoje: mocny z prostą regułą wygrywa 87% (100 partii). Dwaj mocni bez wyrównania: zaczynający wygrywa 63% (400 partii, błąd 2,5), średnio o 3 punkty. Z 3 punktami dla drugiego 54% (200 partii, błąd 3,5), czyli w granicach błędu równo.
