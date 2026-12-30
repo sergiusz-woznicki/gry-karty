@@ -1,0 +1,88 @@
+JACK AND JILL RECLAIM THE HILL
+Solo albo we dwoje razem, ok. 20 min. Wzgórze z dzieciństwa zajęły potwory. Jack bije je z bliska, Jill strzela z daleka. Autor: Gregg Jewell (2026).
+Talia: 54k, z dwoma jokerami. As to 1. Do tego dwa pionki: czarny Jack i czerwona Jill.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy. Zmian w zasadach nie ma.
+
+W skrócie: każda karta to krok albo cios. Pobij dziesięć figur stojących w kręgu, zanim zabraknie kart. Kto trafia dokładnie, zbiera punkty.
+
+
+Przygotowanie
+
+ * Studnia: potasuj karty od asa do 10 i połóż zakryte na środku.
+ * Wzgórze: potasuj 12 figur i ułóż odkryte w krąg wokół studni (5 na górze, 5 na dole, po 1 z boków).
+ * Pierwszego wyłożonego czarnego waleta zakryj: tu staje Jack. Pierwszego czerwonego zakryj: tu staje Jill. Pozostałe 10 figur to potwory.
+ * Dwa jokery połóż odkryte obok. Weź 5 kart na rękę.
+
+
+Potwory
+
+ * Obrona: walet 10, dama 15, król 20.
+ * Kolejność: najpierw wszystkie walety, potem damy, potem króle.
+ * Czarne (♣ ♠) bije tylko Jack, czerwone (♦ ♥) tylko Jill.
+ * Karty w kolorze potwora nie mogą go atakować.
+
+
+Tura: jedno z czterech
+
+ RUCH. Zagraj kartę i przesuń jedną postać dokładnie o tyle pól, w dowolną stronę. Dobierz 1. Potwory i druga postać nie przeszkadzają.
+
+ ATAK WRĘCZ (Jack). Jack stoi na polu potwora. Zagraj dowolnie wiele kart o sumie co najmniej równej obronie.
+
+ ATAK Z DALEKA (Jill). Jill nie może stać na polu potwora. Zagraj naraz dwie grupy kart:
+    * celowanie: suma dokładnie równa odległości od Jill do potwora, liczonej w dowolną stronę. Kolor dowolny.
+    * atak: inne karty, o sumie co najmniej równej obronie.
+
+ ODPOCZYNEK. Odrzuć 1 kartę, dobierz 1. [P] Przy pustej studni nie wolno.
+
+ Po każdym ataku:
+    * Potwora zakryj. Pole zostaje w kręgu.
+    * Suma ataku dokładnie równa obronie? Karty ataku idą na stos punktów. Karty celowania nigdy.
+    * Resztę zagranych kart odrzuć i dobierz do 5.
+
+ Odrzuconych się nie wtasowuje: studnia jest jedna na całą grę.
+
+Przykład: Jill stoi 2 pola od W♥. Zagrywa 2♥ na celowanie oraz 4♠ i 6♦ na atak. To dokładnie 10, więc 4♠ i 6♦ idą na punkty, a 2♥ na odrzucone.
+
+
+Jokery
+
+ Każdy działa raz w grze, potem go zakryj. Oba można dać tej samej postaci, także w jednym ataku.
+ * Jack: jedna karta ataku może być w kolorze potwora.
+ * Jill: celowanie może być o 1 za duże albo za małe. [P] Choć jedną kartą celować trzeba.
+
+
+Koniec
+
+ Wygrywasz po dziesiątym potworze. Karty z ręki i ze studni też dołóż na stos punktów. Każda karta to 1 punkt:
+ brąz od 10, srebro od 15, złoto od 20.
+ Przegrywasz, gdy pozostałymi kartami nie da się już pobić wszystkich potworów.
+
+
+We dwoje, razem
+
+ * Jedna osoba to Jack, druga Jill. Każda ma własną tajną rękę 5 kart i jednego jokera dla swojej postaci.
+ * Tury na zmianę, każdy rusza tylko swoją postacią. Wolno pasować. Studnia, odrzucone i punkty są wspólne.
+ * Gdy postacie stoją na tym samym albo sąsiednich polach, możecie pokazać sobie ręce. Wtedy jest też piąta możliwość w turze, WYMIANA: po jednej karcie z każdej ręki.
+
+
+Odmiany
+
+ * Razem (solo): jeden pionek jest zarazem Jackiem i Jill. Zaczyna na jednym z dwóch pustych pól, do wyboru. Łatwiej.
+ * Król z koroną: pierwszy wyłożony król musi zginąć ostatni. Trudniej.
+
+
+Podpowiedzi
+
+ * Wszystkie karty studni mają razem 220, a potwory 160 obrony. Te 60 to twój zapas na ruchy, celowanie i nadwyżki.
+ * Idź małymi kartami, bij dużymi. Dziewiątka wydana na ruch boli do końca gry.
+ * Jill prawie nie musi chodzić: jedną małą kartą celuje, zamiast nią iść. Chodzi głównie Jack.
+ * Patrz krok dalej: walet zabity po drodze do damy to zaoszczędzony ruch.
+
+
+Skąd te liczby (sim/jackjill.mjs, bot Stolika)
+
+ * Wygrane, Jack i Jill osobno: przypadkowy 0%, prosta reguła 39%, mocny (1000 prób na ruch) 71% (300 partii, błąd 3), z pięć razy dłuższym namysłem 87% (60 partii, błąd 4). Dlatego zasady zostają bez zmian.
+ * Mocny w odmianach: razem 89%, z koroną 48% (po 150 partii, błąd 3-4). Prosta reguła: 48 i 25%.
+ * Medale mocnego: złoto 12%, srebro 28%, brąz 22%, wygrana bez medalu 8%.
+ * Partia to ok. 18 tur: 6 ruchów Jacka, 1-2 Jill, 10 ataków (połowa w punkt), jeden odpoczynek.
+ * Bez jokerów mocny wygrywa 45%. Bez trafień w punkt 11%: nadwyżki zjadają zapas. Gdy Jill nie chodzi wcale, 75%, a bez odpoczynku 72%, czyli tyle samo co zwykle.

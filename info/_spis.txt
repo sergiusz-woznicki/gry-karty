@@ -256,6 +256,7 @@ P. BUDOWANIE TALII (zaczynasz ze słabą, zdobyte karty wchodzą do gry)
  * Deck of Spies [solo-deck-of-spies]: 1 os, 52k, średnia, S. TAL. Okazje: NS. Miary: 2·2·3 +2. Klimat: lekki. Autor/źródło: James Newman (2021). Werbujesz szpiegów, na końcu większość figur.
  * Alice's Nightmares [solo-alice]: 1 os, 54k, średnia, S. TAL RYN. Okazje: NS. Miary: 2·3·4 +3. Klimat: mocny. Autor/źródło: Ighalen, Musella (2024). Czerwoni strażnicy kupują mocniejszych albo zabijają czarne koszmary, niezabite zabierają życie.
  * The Sixth Crypt [solo-sixth-crypt]: 1 os, 54k, szybka, S. TAL MOC. Okazje: NS. Miary: 3·3·4 +2. Klimat: mocny. Autor/źródło: autor nieznany (BGG, 2025). Dawniej Ranicide. Karta walczy wartością albo działa kolorem, wróg trafiony w punkt przechodzi do ciebie.
+ * Jack and Jill [solo-jack-and-jill]: 1-2 os, 54k, średnia, S C. MAP OCZ. Okazje: ŻS. Miary: 2·2·4 +4. Klimat: mocny. Autor/źródło: Gregg Jewell (2026). Jack bije z bliska, Jill strzela z daleka: dziesięć potworów na kręgu, a talia to zarazem siła i czas.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0. Klimat: mocny. Autor/źródło: autor nieznany (BGG, 2020).
  * Kni54ts [solo-kni54ts]: 1 os, 54k, długa, S. TAL MAP SIL MOC. Okazje: S. Miary: 3·4·4 +1. Klimat: mocny. Autor/źródło: Aaron Zvonek (2022). Mały Mage Knight: świat z kart, pobici wrogowie do talii, dwa miasta na końcu, cztery kopalnie, jaskinie, jeńcy albo nocna straż; ruiny z artefaktami i koń jako dodatki; czterech bohaterów do wyboru; dwanaście gotowych scenariuszy.
 

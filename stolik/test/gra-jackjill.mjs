@@ -1,0 +1,27 @@
+// Jack and Jill: przykłady z instrukcji (ruch, atak wręcz i z daleka, w punkt), kolejność i kolor potworów, jokery, korona, jeden pionek, końce
+import assert from 'node:assert/strict'; import G, { ataki, cele, odl, rozklad, zostalo } from '../gry/jackjill.js'; import { K, R, S } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+const nowa = (z, o = {}) => G.rozdaj(nowyMecz(G, o, z), los(z)), T = K(0, 0), D = K(1, 0), H = K(2, 0), P = K(3, 0), W = 11, Q = 12, KR = 13;
+// krąg z rysunku instrukcji: W♠ (Jack), D♣, K♦, W♣, K♣, W♦ (Jill), K♠, W♥, D♠, K♥, D♦, D♥
+const TOR = [P + W, T + Q, D + KR, T + W, T + KR, D + W, P + KR, H + W, P + Q, H + KR, D + Q, H + Q];
+const stan = (reka, x = {}) => { const s = nowa(1), wszystkie = [0, 1, 2, 3].flatMap(c => Array.from({ length: 10 }, (_, i) => K(c, i + 1))).filter(k => !reka.includes(k)); return Object.assign(s, { tor: TOR.slice(), zyw: TOR.map((_, i) => i !== 0 && i !== 5), poz: [0, 5], reka: reka.slice(), talia: wszystkie, go: [], pkt: [] }, x); };
+for (let z = 1; z < 200; z++) { const s = nowa(z); assert.equal(s.zyw.filter(Boolean).length, 10); assert.equal(R(s.tor[s.poz[0]]), W); assert.ok([0, 3].includes(S(s.tor[s.poz[0]])) && [1, 2].includes(S(s.tor[s.poz[1]]))); for (let i = 0; i < 12; i++) if (R(s.tor[i]) === W && [0, 3].includes(S(s.tor[i]))) { assert.equal(i, s.poz[0], 'pierwszy czarny walet'); break; } assert.equal(zostalo(s), 160); assert.equal(s.reka.length, 5); }
+assert.equal(odl(0, 11), 1); assert.equal(odl(5, 7), 2); assert.equal(odl(0, 6), 6);
+// ruch z instrukcji: 3♦ prowadzi Jacka na W♣ (albo w drugą stronę na K♥), potem 9♠ 4♦ bije z nadwyżką
+{ const s = stan([D + 3, P + 9, D + 4, H + 2, T + 5]); assert.deepEqual(G.ruchy(s).filter(r => r.k === D + 3 && r.p === 0).map(r => r.m), [3, 9]); assert.ok(!G.ruchy(s).some(r => r.a && r.m === 3), 'z daleka Jack nie bije'); G.graj(s, { k: D + 3, p: 0, m: 3 }); assert.deepEqual(s.poz, [3, 5]); assert.equal(s.reka.length, 5); assert.deepEqual(s.go, [D + 3]);
+  const x = rozklad(s, 3, [P + 9, D + 4], 0); assert.deepEqual([x.pkt, x.nad], [0, 3]); G.graj(s, { m: 3, a: [P + 9, D + 4], j: 0 }); assert.ok(!s.zyw[3]); assert.equal(s.pkt.length, 0); assert.equal(s.reka.length, 5); assert.equal(s.go.length, 3); }
+// strzał z instrukcji: W♥ dwa pola od Jill, 2♥ celuje (kolor dowolny), 4♠ 6♦ dokładnie 10: dwie karty na punkty
+{ const s = stan([H + 2, P + 4, D + 6, H + 9, T + 1]); assert.ok(ataki(s).some(r => r.m === 7 && r.a.length === 3 && !r.j)); const x = rozklad(s, 7, [H + 2, P + 4, D + 6], 0); assert.deepEqual([x.c, x.b, x.pkt], [[H + 2], [P + 4, D + 6], 2]); G.graj(s, { m: 7, a: [H + 2, P + 4, D + 6], j: 0 }); assert.deepEqual(s.pkt, [P + 4, D + 6]); assert.deepEqual(s.go, [H + 2]); assert.deepEqual(s.poz, [0, 5]); }
+// kolor potwora nie bije; w drugą stronę 10 pól; z pola potwora Jill nie strzela
+{ const s = stan([]); assert.equal(rozklad(s, 7, [P + 2, H + 10], 0), null); assert.ok(rozklad(s, 7, [H + 10, P + 10], 0)); s.poz[1] = 7; assert.equal(rozklad(s, 7, [P + 2, T + 10], 0), null); }
+// jokery: Jack jedną kartą w kolorze na jokera, Jill o 1 obok; dwa naraz; tylko gdy coś dają
+{ const s = stan([T + 6, T + 4, H + 9, D + 1, P + 1], { poz: [3, 5] }); assert.equal(rozklad(s, 3, [T + 6, H + 9], 0), null); assert.ok(rozklad(s, 3, [T + 6, H + 9], 1)); assert.equal(rozklad(s, 3, [T + 6, T + 4], 1), null); assert.equal(rozklad(s, 3, [T + 6, T + 4], 2).pkt, 2); assert.equal(rozklad(s, 7, [D + 1, T + 6, T + 4], 0), null); assert.equal(rozklad(s, 7, [D + 1, T + 6, T + 4], 1).pkt, 2); G.graj(s, { m: 3, a: [T + 6, T + 4], j: 2 }); assert.equal(s.jok, 0); assert.ok(!G.ruchy(s).some(r => r.j)); }
+{ const s = stan([H + 4, D + 6, P + 5, P + 2, P + 1], { poz: [3, 5] }); assert.ok(!G.ruchy(s).some(r => r.a && r.m === 3 && r.j && r.a.length === 2), 'joker bez potrzeby nie jest proponowany'); }
+// najpierw walety, potem damy, potem króle; korona ostatnia
+{ const s = stan([H + 1]); assert.deepEqual(cele(s), [3, 7]); s.zyw[3] = s.zyw[7] = false; assert.deepEqual(cele(s), [1, 8, 10, 11]); for (const i of [1, 8, 10, 11]) s.zyw[i] = false; assert.deepEqual(cele(s), [2, 4, 6, 9]); s.kor = 4; assert.deepEqual(cele(s), [2, 6, 9]); s.zyw[2] = s.zyw[6] = s.zyw[9] = false; assert.deepEqual(cele(s), [4]); const k = nowa(5, { korona: 'tak' }); assert.equal(k.kor, k.tor.findIndex(c => R(c) === KR)); }
+// jeden pionek: wybór startu, rusza się razem
+{ const s = nowa(3, { pionki: '1' }), L = G.ruchy(s); assert.equal(L.length, 2); G.graj(s, L[1]); assert.deepEqual(s.poz, [L[1].st, L[1].st]); const r = G.ruchy(s).find(x => x.k !== undefined); assert.ok(!G.ruchy(s).some(x => x.p === 1)); G.graj(s, r); assert.deepEqual(s.poz, [r.m, r.m]); }
+// odpoczynek; pusta studnia; wygrana z resztą kart na punkty; przegrana, gdy brakuje siły
+{ const s = stan([T + 5, H + 1]); G.graj(s, { o: H + 1 }); assert.equal(s.reka.length, 2); assert.deepEqual(s.go, [H + 1]); s.talia = []; assert.ok(!G.ruchy(s).some(r => r.o !== undefined)); }
+{ const s = stan([D + 10, H + 10, D + 3], { poz: [4, 5], zyw: TOR.map((_, i) => i === 4), talia: [P + 1, P + 2], pkt: [T + 1] }); G.graj(s, { m: 4, a: [D + 10, H + 10], j: 0 }); assert.ok(s.wygrana); assert.equal(s.pkt.length, 6); assert.deepEqual(G.wynik(s).punkty, [6]); }
+{ const s = stan([D + 10, H + 9, D + 1], { poz: [3, 5], zyw: TOR.map((_, i) => i === 4), talia: [] }); G.graj(s, { k: D + 1, p: 0, m: 4 }); assert.ok(s.koniec && !s.wygrana); assert.equal(s.czemu, 'sily'); }
+console.log('jackjill: zasady OK');
