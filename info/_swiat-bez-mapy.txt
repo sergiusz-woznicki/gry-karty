@@ -37,6 +37,30 @@ Talia 52, solo. Cel: odwieźć do bazy zdobycz za 10 punktów, zanim skończy si
  Znane słabości: bot dochodzi do króla raz na 2-3 partie, więc końce krain mogą być za mało kuszące; w 2% partii utknął w bazie z małą ręką. Bot nie powie, czy gra wciąga.
 
 
+ZAGON, DODATKI (propozycje 2026-12-31, żadna jeszcze niezmierzona)
+Decyzja usera 2026-12-31: zrobić od razu zasady i Stolik, razem z kilkoma dodatkami. Trzon wolno dostrajać, ale nie rozdmuchiwać. Dodatki to opcje: dużo różnych, jak w Kni54ts. Potem scenariusze: gotowe kompozycje dodatków.
+ Każdy dodatek: jedno, dwa zdania reguły, da się łączyć z każdym innym, osobno włączany w prototypie i zmierzony. Co nic nie zmienia, wylatuje.
+ Cel (jeden do wyboru)
+ * Zdobycz: 10 punktów w bazie (trzon).
+ * Dwa sztandary: odwieź dwóch królów.
+ * Zwiad: stań na końcu trzech krain i wróć.
+ * Przebicie: po królu baza się przenosi, nie ma powrotu na stare miejsce.
+ Czołg (jeden do wyboru, inny pancerz albo inna mocna strona)
+ * Lekki (szybszy, cieńszy), ciężki (gruby przód, droższy skręt), niszczyciel (mocny ogień tylko na wprost, bez wieży).
+ Dodatki (dowolnie wiele)
+ * Zasadzka: działo na horyzoncie leży zakryte, dopóki nie podjedziesz na 2.
+ * Pościg: po każdym oddanym królu wchodzi dodatkowy patrol.
+ * Zwiadowca: raz na bak podejrzyj trzy karty jednej krainy.
+ * Skrzynia: raz na bak odłóż kartę i weź ją w dowolnej turze.
+ * Rozkazy: raz na bak karta działa jak w innym kolorze.
+ * Noc: co drugi bak wszyscy widzą tylko na 1.
+ * Cysterna: ♦ na polu może dać paliwo zamiast karty.
+ * Jeńcy: pobitego waleta odwozisz za dodatkowe punkty, ale zajmuje miejsce w ręce.
+ * Krótsza wyprawa: mniej punktów i mniej paliwa.
+ „Raz na bak” znaczy raz na jedno przejście talii.
+ Kolejność: silnik z trzonem na Stolik, potem dodatki po kolei, na końcu 4-6 scenariuszy na różnych poziomach trudności.
+
+
 OCENA W SKRÓCIE (pierwsze prototypy)
  * Szansa jest. Świat bez mapy działa i nie jest sztuczką: w obu prototypach położenie wyraźnie zmienia wynik.
  * Czołg jest bliżej dobrej gry. Planeta w obecnej postaci byłaby średnia: świat nie oddaje, jak w Jack and Jill (ocena usera 3).
