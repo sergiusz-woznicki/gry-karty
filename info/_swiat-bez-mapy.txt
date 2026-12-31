@@ -1,0 +1,74 @@
+ŚWIAT BEZ MAPY: SZKIC (2026-12-31)
+Zlecenie usera: otwarty świat z wymiarem przestrzennym, bez mapy z kart, pozycja tylko „wirtualna”; klimat wojenny (czołg) i/lub odkrywczy (badacz, planeta); świat z kart, moje akcje z talii, którą buduję; taktycznie i strategicznie, klimatycznie. Mogą być dwie gry na jednym trzonie.
+Stan: dwa działające prototypy, zmierzone botem. Na Stoliku nic nie ma, zasad w gry/ też nie. Dalej tylko za zgodą usera.
+Prototypy: sim/zagon.mjs (czołg), sim/planeta.mjs (badacz). Nazwy robocze.
+
+
+OCENA W SKRÓCIE
+ * Szansa jest. Świat bez mapy działa i nie jest sztuczką: w obu prototypach położenie wyraźnie zmienia wynik.
+ * Czołg jest bliżej dobrej gry. Planeta w obecnej postaci byłaby średnia: świat nie oddaje, jak w Jack and Jill (ocena usera 3).
+ * Propozycja: jedna gra, czołg jako baza, z tym, co w planecie zadziałało (kolor terenu i powrót ze zdobyczą). To połączenie NIE jest jeszcze sprawdzone.
+ * Bot mierzy tylko, czy reguły coś znaczą. Czy gra wciąga, powie dopiero partia usera.
+
+
+TRZON: TAŚMA ŚWIATA
+ * Cztery kierunki, na każdy osobna talia krainy. Karty leżą wokół ciebie: z przodu, z boków, z tyłu, w odległości 3 (horyzont), 2, 1.
+ * Jedziesz na północ: karty z północy podchodzą o jeden, na horyzoncie pojawia się nowa, a to, co za tobą, oddala się i spada na wierzch talii południowej.
+ * Dlatego droga powrotna pamięta się sama: zawracasz i mijasz te same miejsca w odwrotnej kolejności. Pozycja istnieje, a mapy nikt nie rysuje i nie musi pamiętać.
+ * Z boku jak z okna: co blisko, zostaje w tyle, co daleko, stoi na horyzoncie. Czyli skręcasz teraz albo wcale.
+ * Im dalej od startu, tym mocniejsze karty; na końcu każdej krainy król.
+ * Prostota za cenę geometrii: objazd w kółko nie wraca dokładnie w to samo miejsce. Dopóki nie ma mapy, tego nie widać. Na prawdziwym stole też się da.
+ * Karta ma dwa życia: w świecie jest wrogiem albo miejscem, a zabrana staje się kartą w mojej talii (jak w Kni54ts).
+
+
+CZOŁG (sim/zagon.mjs)
+ Talia 52. Moja: 2-4 (12 kart). Świat: 5-A, po 10 kart na kierunek. Cel: zniszczyć dwóch z czterech królów, zanim skończy się paliwo.
+ * Kolor to akcja: ♠ ogień (cała wartość), ♣ jazda (2 pola, od ósemki 3), ♥ załoga (dobierz), ♦ naprawa. Każda karta działa też słabo: 1 pole albo 2 do ognia.
+ * Karta jazdy: wybierz kierunek i jedź. Przód czołgu zostaje tam, dokąd jechałeś. Strzelasz tylko do przodu. Wstecz kosztuje podwójnie, ale przód zostaje przy wrogu.
+ * Pancerz: przód 10, bok 7, tył 4. Wróg trafia, gdy jest większy.
+ * Wróg ma jedną zasadę: strzela, jeśli przebije; jeśli nie, podjeżdża i objeżdża z boku. Zawsze wiadomo, co zrobi. ♠ to czołgi, ♣ działa, które stoją.
+ * Trafienie zabiera kartę z talii. Każde tasowanie pali jedno paliwo. Czyli mała talia szybciej się kręci, ale szybciej kończy grę, a każda zdobycz ją wydłuża.
+ * Zabranie wraku albo miejsca: stanąć na nim i odrzucić jedną kartę. ♦ to składy (karta albo paliwo), ♥ wzgórza i warsztaty.
+ * Damy to ulepszenia na stałe: wieża obrotowa, silnik, pancerz, łączność (większa ręka).
+ * Koniec tury: zachowujesz najwyżej jedną kartę, dobierasz do pięciu.
+
+ Pomiary (bot planujący całą turę, paliwo 11, po 90 partii, błąd ok. 5 punktów proc.; średnio 19 tur i 145 decyzji)
+   całość                               37%   (drugi pomiar: 39%, 44 partie)
+   bez zdobywania kart                   2%   budowa talii to serce gry
+   pancerz wszędzie taki sam (8)        17%   ustawienie czołgu się liczy
+   bez dam                              23%   ulepszenia się liczą
+   bez naprawy                          33%   ale 36% czołgów ginie (zwykle 4%)
+   bez wzgórz                           32%   w granicach błędu
+   wrogowie nie objeżdżają              42%   w granicach błędu: objazd dziś za mało groźny
+   bez jazdy wstecz                     51%   bot źle używa wstecznego, więc 37% to dolna granica
+   krainy w jednym kolorze              23%   (44 partie; mieszane 39%) ♠ i ♣ robią się murem, w miękkich nie ma czym strzelać
+ Losowy gracz: 0%.
+ Słabe strony: mało walki (ok. 2-3 pobitych na partię), trafienia bolą za mało, powrotu do domu nie ma, więc taśma za plecami służy tylko do odwrotu.
+
+
+PLANETA (sim/planeta.mjs)
+ Ta sama taśma, pieszo. Lądownik na środku, pięć „dni” (tasowań).
+ * Kolor to teren: ♠ góry, ♣ dżungla, ♦ ruiny, ♥ doliny z jaskiniami. Karta w kolorze terenu liczy się podwójnie. Czyli to, co znajdziesz, decyduje, dokąd dojdziesz.
+ * Znalezisko idzie do talii i od razu pomaga, ale punkty daje dopiero oddane w lądowniku. Oddane znika z talii.
+ * W dół: jaskinia, odkrywasz coraz głębiej, a powtórzony kolor to zawał. W górę: ze szczytu widać dalej.
+
+ Pomiary (120 partii, średnio 20 tur i 103 decyzje): całość 38 punktów (10% partii najwyżej 20, 10% od 53).
+   bez koloru terenu 9; bez jaskiń 25; bez widoku z gór 37; bez ulepszeń 36; szlak bez zniżki 36.
+ Bot wraca do bazy ok. 2 razy i dochodzi zwykle na 7 kroków z 8: wyprawy naprawdę mają kształt „tam i z powrotem”.
+ Słabe strony: nikt nie przeszkadza; góry i ulepszenia nic nie zmieniają; jaskinie prawie bez ryzyka (zawał raz na dziesięć partii).
+
+
+PROPOZYCJA: JEDNA GRA
+ Zwiad pancerny w nieznanym kraju (albo łazik na planecie, te same zasady, inne nazwy).
+ * Z czołgu: przód, boki i tył, wrogowie z jedną zasadą, talia jako życie i paliwo, damy jako ulepszenia.
+ * Z planety: kolor terenu (karta w kolorze terenu jedzie lepiej) i meldunek: zdobycz służy w talii, a liczy się dopiero odwieziona do bazy. Wtedy droga powrotna ma sens, a wrogowie, których ominąłeś, stoją na niej.
+ * Góra i dół: wzgórze daje zasięg i widok, ale widać cię z daleka; wąwóz chowa, ale nic nie widzisz. Dziś w obu prototypach góra prawie nic nie daje, więc to wymaga nowego pomysłu, a gdy nie zadziała, wyleci.
+ * Otwartość: kilka celów na końcach krain i sam wybierasz, które, w jakiej kolejności i kiedy wracasz.
+ Kiedy przerwać: jeśli po połączeniu powrót albo kolor terenu nic nie zmieni w pomiarach, albo reguły nie zmieszczą się w objętości Kni54ts.
+
+
+CZEGO UCZĄ INNE GRY (recenzje i zasady, 2026-12-31)
+ * Vantage (świat bez mapy, widok z pierwszej osoby): zachwyca odkrywaniem, ale zarzuca się mu brak zegara i skutków, „miło było” i nic więcej. Stąd paliwo i powrót.
+ * Earthborne Rangers: świat żyje, bo karty same na siebie reagują, a talia jest wytrzymałością gracza. Ma jednak mapę.
+ * Up Front: walka piechoty bez planszy, liczy się tylko odległość między grupami. Dowód, że to działa; wadą jest zawiły sposób liczenia odległości, u nas po prostu 3, 2, 1.
+ * Gotowej gry na zwykłą talię (otwarty świat, budowa talii, bez mapy) nie znalazłem.

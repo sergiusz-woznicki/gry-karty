@@ -65,6 +65,10 @@ IKONKI, DRUGI PRZEGLĄD (user 2026-12-30: gry z klimatem co najmniej lekkim)
 BAZY JAK KNI54TS (user 2026-12-30: Gloomhaven, Cywilizacja Poprzez Wieki, ewentualnie Race for the Galaxy)
  [x] Kandydatki z konkursu 2026 przeczytane. Zrobione: Jack and Jill, Earthlings! (user 2026-12-31: żadna nie oddaje ducha Gloomhaven ani Dominion, dopiski usunięte), Dwa miasta (Poprzez Wieki, własna przeróbka A Game of 2 Cities). Czekają na wrażenia usera; własny projekt w stronę Gloomhaven tylko za jego zgodą.
 
+ŚWIAT BEZ MAPY (user 2026-12-31: czołg i/lub badacz, otwarty świat, budowa talii)
+ [ ] Projekt, dwa prototypy i pomiary: info/_swiat-bez-mapy.txt. Czeka na decyzję usera: połączyć w jedną grę (propozycja), sam czołg albo sama planeta.
+ [x] Szukanie bazy pod Gloomhaven zakończone 2026-12-31: gotowej nie ma (info/_kandydaci.txt).
+
 ANGIELSKI (bardzo niski priorytet; decyzja 2026-12-18: kod nigdy, reszta opcjonalnie i dopiero po ustabilizowaniu kolekcji)
 Wycena 2026-12-18 (sesja = ok. jedna gra Muminków dziś). Poziomy 1 i 2 idą w parze: zasady w aplikacji, spis, filtry i prompt "Zapytaj" biorą tekst z gry/*.txt i info/_spis.txt.
 1. UI Stolika: ok. 3400+ napisów (70 gier 1570, Muminki i All In 1500, wspolne 120, Czwarty 170). Mechanizm: wybór języka w Menu i spisie (localStorage), funkcja napisów, figury J/Q (przełącznik Figury już jest). Czwarty najtańszy: silnik ma nazwy konwencji po angielsku, reguly-pl.js w wersji EN pominąć. Muminki: kanoniczne imiona angielskie (Snufkin, Little My, Hemulen, Groke...). Koszt ok. 15 sesji (mechanizm 2, gry 7, Muminki i All In 5, Czwarty 1). Ryzyko średnie: testy oparte na polskich napisach (audyt, ekran) w obu językach, układ ekranu, odtąd każda gra i zmiana napisu podwójnie.

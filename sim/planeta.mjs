@@ -1,0 +1,57 @@
+// Planeta (szkic, świat bez mapy: „taśma świata”): badacz, lądownik, znaleziska w talii. Opis: info/_swiat-bez-mapy.txt
+// node sim/planeta.mjs [partii] [bot: losowy|plan] [szerokość] [ziarno] [wątków]; env: DNI=, BEZ=litery wyłączonych reguł: G góry nic nie pokazują, J bez jaskiń, K kolor nic nie daje, M bez modułów, S szlak nie jest tańszy
+import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'; import { kopia } from '../stolik/wspolne/bot.js'; import { los, tasuj } from '../stolik/wspolne/los.js'; import { fileURLToPath } from 'node:url';
+const E = (k, d) => process.env[k] !== undefined ? +process.env[k] : d; export const U = { dni: E('DNI', 5), bez: process.env.BEZ || '' }; const bez = x => U.bez.includes(x);
+export const kol = c => c / 13 | 0, ran = c => c % 13 + 2, K = (k, r) => k * 13 + r - 2; // 0♠ góry, 1♣ dżungla, 2♦ ruiny, 3♥ doliny (jaskinie)
+const pietro = c => { const r = ran(c); return r === 13 ? 2 : r < 8 ? 0 : 1; }, cena = c => pietro(c) + 2, PKT = c => { const r = ran(c); return r === 13 ? 8 : r === 14 ? 5 : r === 11 ? 4 : r > 7 ? 2 : 1; };
+const sila = (k, c) => 1 + (kol(k) === kol(c) && !bez('K') ? 1 : 0) + (ran(k) > 7 ? 1 : 0);
+function stosy(l) { const T = [[5, 6, 7], [8, 9, 10]].map(R => tasuj(R.flatMap(r => [0, 1, 2, 3].map(k => K(k, r))), l)), D = tasuj([0, 1, 2, 3], l), Kr = tasuj([0, 1, 2, 3], l); // 8 na kierunek: 3 bliskie, 3 średnie z damą, król na końcu
+  return [0, 1, 2, 3].map(d => [K(Kr[d], 13), ...tasuj([K(D[d], 12), ...T[1].splice(0, 3)], l), ...T[0].splice(0, 3)].map(c => ({ c, n: 1 }))); }
+const MASKA = { c: -1 };
+export function rozdaj(l) {
+  const s = { koniec: false, O: [{ t: 'baza', c: -1, d: 0, r: 0 }], st: stosy(l), dol: tasuj([0, 1, 2, 3].flatMap(k => [K(k, 11), K(k, 14)]), l), jas: null, reka: [], tal: tasuj([0, 1, 2, 3].flatMap(k => [2, 3, 4].map(r => K(k, r))), l), odrz: [], uszk: 0, mod: [], dni: U.dni, plac: 0, na: null, odd: [], nr: 1, wid: [0, 0, 0, 0], los: l() * 2 ** 31 | 0, stat: {}, daleko: 0 };
+  for (let d = 0; d < 4; d++) s.O.push({ t: 'pole', c: s.st[d].pop().c, d, r: 1 }); dobierz(s); return s;
+}
+const rnd = s => los(s.los = (Math.imul(s.los, 1103515245) + 12345) & 0x7fffffff), ile = s => 5 + (s.mod.includes(3) ? 1 : 0);
+function dobierz(s) { let n = ile(s) - s.reka.length; while (n-- > 0 && !s.koniec) { if (!s.tal.length) { if (!s.odrz.length) return; if (--s.dni <= 0) { s.koniec = true; return; } s.tal = tasuj(s.odrz, rnd(s)); s.odrz = []; } s.reka.push(s.tal.pop()); } s.reka.sort((a, b) => a - b); }
+const pole = (s, d) => s.O.find(o => o.d === d && o.r === 1), tu = s => s.O.find(o => o.r === 0);
+export const dom = s => { const o = s.O.find(o => o.t === 'baza'); if (o) return o.r; for (const x of s.st) { let n = 0; for (let i = x.length - 1; i >= 0; i--) { n++; if (x[i].t === 'baza') return n + 1; } } return 99; };
+export const kier = s => { const o = s.O.find(o => o.t === 'baza'); return o ? o.d : s.st.findIndex(x => x.some(y => y.t === 'baza')); };
+function idz(s, d) { // widok: jedna karta w każdym kierunku; dalsze leżą na taśmach. Boczne pola zostają (idziesz pieszo, daleki widok się nie zmienia)
+  const op = (d + 2) % 4, T = tu(s), P = pole(s, d), B = pole(s, op), b = x => x ? { c: x.c, t: x.t, s: x.s } : MASKA; if (B) s.st[op].push(b(B)); s.O = s.O.filter(o => o !== T && o !== P && o !== B);
+  if (T) s.O.push({ ...T, d: op, r: 1 }); else s.O.push({ t: 'puste', c: -1, d: op, r: 1, s: 1 }); s.O.push(P ? { ...P, r: 0, d, s: 1 } : { t: 'puste', c: -1, d, r: 0, s: 1 });
+  s.wid[op]++; s.wid[d] = Math.max(0, s.wid[d] - 1); const x = s.st[d].pop(); if (x) { if (x.c >= 0 || x.t) s.O.push({ t: x.t || 'pole', c: x.c, d, r: 1, s: x.s }); } s.plac = 0; s.na = null; s.daleko = Math.max(s.daleko, dom(s));
+}
+const kosztWejscia = (s, d) => { const o = pole(s, d); if (!o || o.t !== 'pole' || (o.s && !bez('S'))) return 1; return Math.max(1, cena(o.c) - (s.mod.includes(1) ? 1 : 0)); };
+export const G = {
+  ruchy(s) { const L = ['koniec'], T = tu(s), w = [0, 1, 2, 3];
+    if (s.jas) { L.push('wyjdz'); if (s.dol.length) L.push('glebiej'); for (const c of s.reka) for (const j of s.jas) if (!s.na || s.na === 'j' + j) L.push('zbierz' + c + '/' + j); return L; }
+    for (const c of s.reka) { L.push('koniec' + c); for (const d of w) if ((pole(s, d) || s.st[d].length) && (!s.na || s.na === 'd' + d)) L.push('idz' + c + '/' + d); if (T.t === 'pole' && (!s.na || s.na === 'b')) L.push('badaj' + c); if (T.t === 'baza' && ran(c) > 4) L.push('oddaj' + c); }
+    if (T.t === 'pole' && kol(T.c) === 3 && s.dol.length && !bez('J') && !s.na && !T.j) L.push('zejdz'); return L; },
+  graj(s, r) { const a = r.match(/^[a-z]+/)[0], [n, x] = r.slice(a.length).split('/').map(Number); s.stat[a] = (s.stat[a] || 0) + 1; const zagraj = () => { s.reka.splice(s.reka.indexOf(n), 1); s.odrz.push(n); }, T = tu(s);
+    if (a === 'idz') { zagraj(); const o = pole(s, x); s.na = 'd' + x; s.plac += o && o.t === 'pole' ? sila(n, o.c) : 1; const k = kosztWejscia(s, x); if (s.plac >= k) { const z = s.plac - k; idz(s, x); if (!bez('G') && T0(s) === 0) for (let d = 0; d < 4; d++) s.wid[d] = Math.max(s.wid[d], 2 + (s.mod.includes(0) ? 2 : 0)); if (s.mod.includes(1) && z > 0) { s.plac = 0; } } }
+    else if (a === 'badaj') { zagraj(); s.na = 'b'; s.plac += sila(n, T.c) + (s.mod.includes(2) ? 1 : 0); if (s.plac >= cena(T.c)) { if (ran(T.c) === 12 && !bez('M')) s.mod.push(kol(T.c)); else s.odrz.push(T.c); T.t = 'puste'; s.plac = 0; s.na = null; s.stat.znal = (s.stat.znal || 0) + 1; } }
+    else if (a === 'oddaj') { s.reka.splice(s.reka.indexOf(n), 1); s.odd.push(n); }
+    else if (a === 'zejdz') { T.j = 1; s.jas = [s.dol.pop()]; if (s.dol.length) s.jas.push(s.dol.pop()); }
+    else if (a === 'glebiej') { const c = s.dol.pop(); if (s.jas.some(y => kol(y) === kol(c))) { s.stat.zawal = (s.stat.zawal || 0) + 1; for (let i = 0; i < 2 && s.reka.length; i++) s.reka.splice(s.reka.length * rnd(s)() | 0, 1); s.jas = null; s.na = null; s.plac = 0; } else s.jas.push(c); }
+    else if (a === 'wyjdz') { s.jas = null; s.na = null; s.plac = 0; }
+    else if (a === 'zbierz') { zagraj(); s.na = 'j' + x; s.plac += sila(n, x) + (s.mod.includes(2) ? 1 : 0); if (s.plac >= 3) { s.odrz.push(x); s.jas.splice(s.jas.indexOf(x), 1); s.plac = 0; s.na = null; s.stat.zjask = (s.stat.zjask || 0) + 1; } }
+    else if (a === 'koniec') { s.odrz.push(...s.reka.filter(c => c !== n)); s.reka = s.reka.filter(c => c === n); s.plac = 0; s.na = null; s.jas = null; s.nr++; dobierz(s); } },
+  losuj(s, l) { const d = kopia(s); d.tal = tasuj(d.tal, l); d.dol = tasuj(d.dol, l); d.los = l() * 2 ** 31 | 0; const gr = c => ran(c) === 13 ? 2 : ran(c) === 12 ? 3 : pietro(c), Q = [[], [], [], []], uk = (x, i, k) => x[i].n && x.length - i > d.wid[k];
+    d.st.forEach((x, k) => x.forEach((y, i) => { if (uk(x, i, k)) Q[gr(y.c)].push(y.c); })); Q.forEach(q => tasuj(q, l)); d.st.forEach((x, k) => { const I = x.map((y, i) => uk(x, i, k) && pietro(y.c) === 1 ? i : -1).filter(i => i >= 0), C = tasuj(I.map(i => Q[gr(x[i].c)].pop()), l), N = x.map((y, i) => uk(x, i, k) && pietro(y.c) !== 1 ? Q[gr(y.c)].pop() : null); I.forEach((i, j) => { x[i] = { c: C[j], n: 1 }; }); N.forEach((c, i) => { if (c !== null) x[i] = { c, n: 1 }; }); }); return d; }
+};
+const T0 = s => { const t = tu(s); return t && t.t !== 'baza' && t.c >= 0 ? kol(t.c) : -1; };
+export const punkty = s => s.odd.reduce((a, c) => a + PKT(c), 0) + [0, 1, 2, 3].reduce((a, k) => a + (s.odd.filter(c => kol(c) === k).length >= 3 ? 3 : 0), 0); // trójka w kolorze: 3 za kolekcję
+export function wart(s) { const p = punkty(s); if (s.koniec) return p; const N = s.reka.length + s.tal.length + s.odrz.length, tur = (s.dni - 1) * N / ile(s) + s.tal.length / ile(s), h = dom(s), krok = 1.6 + (N > 14 ? .5 : 0), luz = tur - (h + 1) / krok - 1.5; let v = p;
+  const nios = [...s.reka, ...s.tal, ...s.odrz].filter(c => ran(c) > 4), pn = nios.reduce((a, c) => a + (ran(c) === 12 ? 2.5 : PKT(c)), 0); const szansa = luz < -1 ? .1 : luz < 1 ? .45 : .8; v += pn * szansa; for (const c of nios) v += Math.min(tur, 12) * .05 * (ran(c) > 7 ? 1 : .6); v += s.mod.length * Math.min(tur, 15) * .3 + tur * .12;
+  if (luz < 2) v -= h * .5; const T = tu(s); if (T.t === 'pole') v += .3 * (ran(T.c) === 12 ? 5 : PKT(T.c)); if (T.t === 'baza') v += .2; for (let d = 0; d < 4; d++) { const o = pole(s, d); if (o && o.t === 'pole') v += .08 * PKT(o.c); for (let i = 0; i < s.st[d].length; i++) if (ran(s.st[d][i].c) === 13 && s.st[d][i].n) v -= luz > 2 ? .06 * (s.st[d].length - i) : 0; } return v; }
+const kl = s => s.reka.join() + '|' + s.na + s.plac + '|' + s.O.map(o => o.c + '.' + o.d + o.r + o.t[0]).sort().join() + '|' + s.dni + s.mod + '|' + (s.jas || '') + '|' + s.odd.length + '|' + s.odrz.length;
+export function plan(s, l, B = 10, T = 3) { const L0 = G.ruchy(s); if (L0.length === 1) return L0[0]; const suma = new Map();
+  for (let t = 0; t < T; t++) { let W = [{ s: G.losuj(s, l), p: null }]; const naj = new Map(); for (let g = 0; g < 12 && W.length; g++) { const N = new Map(); for (const w of W) for (const r of G.ruchy(w.s)) { const d = kopia(w.s); G.graj(d, r); const p = w.p || r; if (d.koniec || r.startsWith('koniec')) { const v = wart(d); if (!(naj.get(p) >= v)) naj.set(p, v); continue; } const k = kl(d), v = wart(d) + d.reka.length * .5 + d.plac * .4, x = N.get(k); if (!x || x.v < v) N.set(k, { s: d, p, v }); } W = [...N.values()].sort((a, b) => b.v - a.v).slice(0, B); }
+    const mn = Math.min(...naj.values()); for (const r of L0) suma.set(r, (suma.get(r) || 0) + (naj.get(r) ?? mn - 1)); }
+  let n = L0[0], v = -1e9; for (const [r, x] of suma) if (x > v) { v = x; n = r; } return n; }
+if (process.argv[1] === fileURLToPath(import.meta.url)) { const [N = 60, BOT = 'plan', B = 8, Z = 1, WT = 7] = isMainThread ? process.argv.slice(2) : workerData.a;
+  if (isMainThread) { const t0 = Date.now(), X = (await Promise.all(Array.from({ length: +WT }, (_, w) => new Promise((ok, zle) => { const x = new Worker(new URL(import.meta.url), { argv: process.argv.slice(2), workerData: { a: [N, BOT, B, Z, WT], w } }); x.on('message', ok); x.on('error', zle); })))).flat(), sr = f => X.reduce((a, x) => a + f(x), 0) / X.length, P = X.map(x => x.p).sort((a, b) => a - b), q = f => P[Math.floor(f * (P.length - 1))];
+    console.log(`${BOT} ${B}, dni ${U.dni}, bez "${U.bez}", partii ${X.length}, ${((Date.now() - t0) / 1000).toFixed(0)} s: PUNKTY ${sr(x => x.p).toFixed(1)} (10%: ${q(.1)}, połowa ${q(.5)}, 90%: ${q(.9)}); tur ${sr(x => x.nr).toFixed(1)}, decyzji ${sr(x => x.dec).toFixed(0)}, powrotów ${sr(x => x.pow).toFixed(1)}, najdalej ${sr(x => x.dal).toFixed(1)}, nieoddane ${sr(x => x.nio).toFixed(1)}, moduły ${sr(x => x.mod).toFixed(2)}, królów ${sr(x => x.kr).toFixed(2)}`);
+    console.log('  na partię: ' + [...new Set(X.flatMap(x => Object.keys(x.stat)))].sort().map(k => `${k} ${sr(x => x.stat[k] || 0).toFixed(1)}`).join(', ')); }
+  else { const O = []; for (let i = workerData.w; i < +N; i += +WT) { const s = rozdaj(los(+Z * 1e5 + i)), l = los(+Z * 7e5 + i); let dec = 0, pow = 0, b = true; while (!s.koniec && s.nr < 100) { const L = G.ruchy(s); dec++; G.graj(s, BOT === 'losowy' ? L[l() * L.length | 0] : plan(s, l, +B, 2)); const j = tu(s).t === 'baza'; if (j && !b) pow++; b = j; } O.push({ p: punkty(s), nr: s.nr, dec, pow, dal: s.daleko, nio: [...s.reka, ...s.tal, ...s.odrz].filter(c => ran(c) > 4).length, mod: s.mod.length, kr: s.odd.filter(c => ran(c) === 13).length, stat: s.stat }); } parentPort.postMessage(O); } }

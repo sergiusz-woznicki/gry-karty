@@ -15,7 +15,7 @@ Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e
   [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
   [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
 
- Dziś: zrobione 62, czeka 1, może 0, do decyzji 0, nieznane 8, odradzam 49, odrzucone 34.
+ Dziś: zrobione 63, czeka 0, może 0, do decyzji 0, nieznane 11, odradzam 50, odrzucone 34.
  Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
  Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
  Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
@@ -208,9 +208,10 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 
 BAZY JAK KNI54TS (user 2026-12-30: szukać baz dla Gloomhaven, Cywilizacji Poprzez Wieki, ewentualnie Race for the Galaxy)
  Gotowej przeróbki na 54 karty nie znalazłem dla żadnej z trzech. Gloomholdin' (18 kart, za darmo) i Buttons & Bugs mają własne karty. Najbliżej są gry z konkursu 2026 (designcontests.eu/list/traditionaldeck/2026, 49 gier). Zasady przeczytane w Chrome 2026-12-30 (Jack and Jill z PDF). Żadna nie jest bazą taką jak Kni54ts.
- GLOOMHAVEN, DRUGIE SZUKANIE (2026-12-31, w Chrome; miara: info/_gloomhaven.txt). Przejrzane opisy zgłoszeń z konkursów 2023, 2024 i 2025 oraz pierwsza strona listy gier solo na zwykłą talię (geeklist/264858); konkursy 2021 i 2022 nie. Żadna sprawdzona gra nie ma trzonu Gloomhaven. Fanowskiej przeróbki na zwykłą talię też nie znalazłem.
-[NIEZNANE] Standard Deck Dungeon (J. Ames, 2018): 1-2 os. Loch budowany z kart, ruch po pokojach, potwory, cele; gracze piszą „lekkie, przyjemne”. Zasady w PDF (filepage/170959, 254 KB; wersja solo z 2026: filepage/316579, 444 KB), pobranie za zgodą usera. Najbliżej lochów i scenariuszy; kart góra/dół i kurczącej się ręki w opisach nie widać.
-[NIEZNANE] Card Crawler (2016): solo, 53 karty, boardgame/216268. Loch, pokonane potwory i łupy ulepszają talię akcji, na końcu Mroczny Pan. Zasad nie czytałem.
+ GLOOMHAVEN, DRUGIE SZUKANIE (2026-12-31, w Chrome; miara: info/_gloomhaven.txt). Przejrzane opisy zgłoszeń z konkursów 2023, 2024 i 2025 oraz pierwsza strona listy gier solo na zwykłą talię (geeklist/264858); konkursy 2021 i 2022 nie. Żadna sprawdzona gra nie ma trzonu Gloomhaven. Fanowskiej przeróbki na zwykłą talię też nie znalazłem. Ciąg dalszy tego samego dnia: geeklist/264858 ma tylko jedną stronę (24 pozycje), a z konkursów 2021 i 2022 widziałem tylko to, co pokazała wyszukiwarka, nie pełne listy. Wniosek: gotowej bazy nie ma, zostaje własny projekt za zgodą usera.
+[ODRADZAM] Speleo (konkurs 2022, thread/2933670): 1-4 os. Jaskinie z dokładanych kart, łączenie czterech kart startowych. Z opisu i opinii gracza: ciągłe dodawanie punktów, solo za łatwe; bez walki i postaci.
+[ODRADZAM] Standard Deck Dungeon (J. Ames, 2018): 1-2 os. Wersja solo (J. Darwid, 1.1) przeczytana w całości, oryginał (13 stron) tylko początek, 2026-12-31. Loch z zakrytych ♠ i ♣ w stałym układzie 7x5, trzy losowe cele, wyjście. Walka i pułapki to losowanie jednej z pięciu kart (parzysta albo nieparzysta), potwory stoją, nic się nie rozwija. Z trzonu Gloomhaven są tylko pokoje.
+[NIEZNANE] Card Crawler (2016): solo, 53 karty, boardgame/216268, wątek autora thread/1511101. Loch 5x5 z zakrytych stosów, pokonane potwory i łupy ulepszają talię akcji, damy w drużynie, na końcu Mroczny Pan. Plik z zasadami usunięty (404, sprawdzone 2026-12-31).
 [NIEZNANE] Night Dungeon (Qu1rrel, konkurs 2024): 1-2 os, 52 karty. Odkrywanie lochu i zamykanie Koszmarów, które mają groźne i przydatne moce. Zasady w PDF, 89 MB (qu1rrel.itch.io/night-dungeon), pobranie za zgodą usera.
 [NIEZNANE] Death to the Goblin King (J. Propati, konkurs 2024): solo, 2 talie, thread/3371498. Loch na pięć poziomów. Zasady w PDF na Dropboxie.
 [ODRADZAM] Dungeon Crawler X (N. Hr, 2022): solo, 3 scenariusze, thread/2896446. Układy pokerowe z ręki przeciw przeszkodom, wyścig do wyjścia; potrzebny wydruk mapy i karty postaci.
