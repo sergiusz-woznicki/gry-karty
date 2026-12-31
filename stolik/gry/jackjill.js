@@ -20,6 +20,16 @@ export function rozklad(s, m, a, j) {
     if (zle) continue; const zc = Math.max(0, Math.min(Math.abs(c - d), Math.abs(c - 12 + d)) - j); if (zc > bk) continue; const x = bije(b, nb, bk - zc); if (!x) continue; x.z += zc; const e = x.pkt - x.z; if (!naj || e > naj.e || (e === naj.e && x.nad < naj.nad)) naj = { q, e, ...x }; }
   return naj && { c: a.filter((_, i) => naj.q >> i & 1), b: a.filter((_, i) => !(naj.q >> i & 1)), pkt: naj.pkt, nad: naj.nad, z: naj.z };
 }
+/** Bieżący stan zaznaczania do ataku, także gdy kart jeszcze nie starcza: celowanie i atak osobno, z ceną w punktach. Podział jak w rozklad, a gdy żaden nie wystarcza, najtańszy. */
+export function bilans(s, m, a, j) {
+  const w = s.tor[m], ob = OBR[R(w)], kol = S(w), bk = bank(s), brak = n => !n ? '' : s.moc ? `: ${pktow(n)}` : `: brakuje ${n}`;
+  const bicie = x => `atak <b>${x}</b> z ${ob}${x === ob ? ': dokładnie' : x > ob ? `: nadwyżka ${x - ob}` : brak(ob - x)}`, razem = (n, x) => s.moc && n > bk ? `${x > 1 ? `, razem ${n}` : ''} (masz ${bk})` : '';
+  if (!czer(w)) { const x = suma(a), zle = a.filter(k => S(k) === kol).length - j; return bicie(x) + razem(ob - x, 1) + (zle > 0 ? '. Karta w kolorze potwora wymaga jokera' : ''); }
+  const d = odl(s.poz[1], m), blad = c => Math.max(0, Math.min(Math.abs(c - d), Math.abs(c - 12 + d)) - j), r = rozklad(s, m, a, j); let naj = r && { c: suma(r.c), b: suma(r.b), n: r.c.length };
+  if (!naj) for (let q = 0; q < 1 << a.length; q++) { let c = 0, b = 0, n = 0, zle = false; for (let i = 0; i < a.length; i++) if (q >> i & 1) { c += R(a[i]); n++; } else { if (S(a[i]) === kol) zle = true; b += R(a[i]); }
+    if (zle) continue; const e = blad(c) + Math.max(0, ob - b) + Math.max(0, b - ob) / 100 + (n ? 0 : .5); if (!naj || e < naj.e) naj = { c, b, n, e }; }
+  const zc = blad(naj.c), zb = Math.max(0, ob - naj.b); return `celowanie ${naj.n ? `<b>${naj.c}</b> (trzeba ${d === 6 ? 6 : `${d}|${12 - d}`})${brak(zc)}` : `: brak karty (trzeba ${d === 6 ? 6 : `${d}|${12 - d}`})`}, ${bicie(naj.b)}${naj.n ? razem(zc + zb, (zc > 0) + (zb > 0)) : razem(zb, 1)}`.replace('celowanie :', 'celowanie:');
+}
 const dojdzie = (s, m) => czer(s.tor[m]) ? s.poz[1] !== m : s.poz[0] === m;
 /** Ataki; oszczednie (bot): tylko zestawy, z których nie da się nic wyjąć. */
 export function ataki(s, oszczednie) {
@@ -49,7 +59,7 @@ const G = {
   graj(s, r) {
     s.zd = []; s.dob = []; const x = r.a && rozklad(s, r.m, r.a, r.j); if (r.z) s.go.push(...s.pkt.splice(-r.z)); if (r.st !== undefined) { s.poz = [r.st, r.st]; delete s.start; return; }
     if (r.o !== undefined) { s.go.push(usun(s.reka, r.o)); dobierz(s, 1); }
-    else if (r.a) { s.jok -= r.j; for (const k of r.a) usun(s.reka, k); s.go.push(...x.c); (x.pkt ? s.pkt : s.go).push(...x.b); s.zyw[r.m] = false; s.zd.push(`pokonany ${karta(s.tor[r.m])}${x.c.length ? `: celowanie ${karty(x.c)}, atak ${karty(x.b)}` : `: ${karty(x.b)}`}; ${x.pkt ? `<b>dokładnie</b>, ${kart(x.pkt)} na punkty` : `nadwyżka ${x.nad}`}${r.z ? `, oddane: ${pktow(r.z)}` : ''}${r.j ? `; ${r.j > 1 ? 'dwa jokery' : 'joker'}` : ''}`); if (s.zyw.some(Boolean)) dobierz(s, 5 - s.reka.length); }
+    else if (r.a) { s.jok -= r.j; for (const k of r.a) usun(s.reka, k); s.go.push(...x.c); (x.pkt ? s.pkt : s.go).push(...x.b); s.zyw[r.m] = false; s.zd.push(`pokonany ${karta(s.tor[r.m])}${x.c.length ? `: celowanie ${karty(x.c)}, atak ${karty(x.b)}` : `: ${karty(x.b)}`}; ${x.pkt ? `<b>dokładnie</b>, ${kart(x.pkt)} na punkty` : (x.nad ? `nadwyżka ${x.nad}` : 'bez punktów')}${r.z ? `, oddane: ${pktow(r.z)}` : ''}${r.j ? `; ${r.j > 1 ? 'dwa jokery' : 'joker'}` : ''}`); if (s.zyw.some(Boolean)) dobierz(s, 5 - s.reka.length); }
     else { s.poz[r.p] = r.m; if (s.jeden) s.poz = [r.m, r.m]; s.go.push(usun(s.reka, r.k)); dobierz(s, 1); }
     stan(s);
   },
@@ -60,7 +70,7 @@ const G = {
   szybki(s, L, l) { return gracz(s, L, l); },
   zdarzenia: s => s.zd,
   tokeny: (s, r) => r.st !== undefined ? ['m' + r.st] : r.o !== undefined ? ['k' + r.o, 'odp'] : r.a ? [...r.a.map(k => 'k' + k), 'm' + r.m, ...['j1', 'j2'].slice(0, r.j)] : s.jeden ? ['k' + r.k, 'm' + r.m] : ['k' + r.k, 'p' + r.p, 'm' + r.m],
-  potwierdz(s, r) { if (r.st !== undefined) return 'Zacznij tutaj'; if (r.o !== undefined) return `Odpoczynek: odrzuć ${naz(r.o)}`; if (!r.a) return `Ruch za ${naz(r.k)}${r.z ? ` i ${pktow(r.z)}` : ''}: ${s.jeden ? 'Jack i Jill' : KTO[r.p]}`; const x = rozklad(s, r.m, r.a, r.j); return `${x.c.length ? `Celowanie ${x.c.map(naz).join(' ')}, atak` : 'Atak'} ${x.b.map(naz).join(' ')} na ${naz(s.tor[r.m])}: ${x.pkt ? `dokładnie, ${kart(x.pkt)} na punkty` : `nadwyżka ${x.nad}`}${r.z ? `, oddajesz ${pktow(r.z)}` : ''}`; },
+  potwierdz(s, r) { if (r.st !== undefined) return 'Zacznij tutaj'; if (r.o !== undefined) return `Odpoczynek: odrzuć ${naz(r.o)}`; if (!r.a) return `Ruch za ${naz(r.k)}${r.z ? ` i ${pktow(r.z)}` : ''}: ${s.jeden ? 'Jack i Jill' : KTO[r.p]}`; const x = rozklad(s, r.m, r.a, r.j); return `${x.c.length ? `Celowanie ${x.c.map(naz).join(' ')}, atak` : 'Atak'} ${x.b.map(naz).join(' ')} na ${naz(s.tor[r.m])}: ${x.pkt ? `dokładnie, ${kart(x.pkt)} na punkty` : (x.nad ? `nadwyżka ${x.nad}` : 'bez punktów')}${r.z ? `, oddajesz ${pktow(r.z)}` : ''}`; },
   etykieta: (s, r) => r.st !== undefined ? 'start' : r.o !== undefined ? `odpoczynek, ${karta(r.o)}` : r.a ? `atak na ${karta(s.tor[r.m])}: ${karty(r.a)}${r.j ? ' z jokerem' : ''}${za(r)}` : `ruch za ${karta(r.k)}: ${s.jeden ? 'Jack i Jill' : KTO[r.p]} na ${s.zyw[r.m] ? karta(s.tor[r.m]) : 'puste pole'}${za(r)}`,
   opis: (s, r) => r.a ? '' : r.st !== undefined ? '' : G.etykieta(s, r),
   bezPunktow: true, bezDziennika: true, bezTy: true, jednostka: 'wygrana 60 i karty punktowane, inaczej 3 za potwora', testM: 6,
@@ -68,11 +78,12 @@ const G = {
     const C = s.koniec ? [] : cele(s), start = s.start !== undefined, kto = i => start ? '' : s.jeden ? (s.poz[0] === i ? '⚔🏹' : '') : (s.poz[0] === i ? '⚔' : '') + (s.poz[1] === i ? '🏹' : ''), P = [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [5, 2], [5, 3], [4, 3], [3, 3], [2, 3], [1, 3], [1, 2]];
     const zk = U.zazn.filter(x => x[0] === 'k'), zp = U.zazn.find(x => x[0] === 'p'), koszt = i => { if (!U.gram || !s.moc || zk.length !== 1 || !(s.jeden || zp)) return 0; const p = s.jeden ? 0 : +zp[1], n = R(+zk[0].slice(1)); return i === s.poz[p] ? 0 : Math.min(odl((s.poz[p] + n) % 12, i), odl((s.poz[p] + 12 - n) % 12, i)); };
     const pole = i => { const k = s.tor[i], c = C.includes(i), d = odl(s.poz[1], i), w = kto(i), daleko = c && !start && czer(k), kz = koszt(i); return `<div class="wz${c ? ' cel1' : ''}" style="grid-area:${P[i][1]}/${P[i][0]}">${U.cel('m' + i, `<b>${s.zyw[i] ? karta(k) + (s.kor === i ? '👑' : '') : '·'}</b><i>${w ? `<span class="pion">${w}</span>` : ''}${s.zyw[i] ? `<span>${daleko ? d ? `odl. ${d === 6 ? 6 : `${d}|${12 - d}`}` : 'za blisko' : OBR[R(k)]}</span>` : ''}${kz && kz <= bank(s) ? `<span>−${kz} pkt</span>` : ''}</i>`, 'pole')}</div>`; };
+    const zm = U.zazn.find(t => t[0] === 'm' && C.includes(+t.slice(1))), atak = zm && zk.length && !zp && dojdzie(s, +zm.slice(1)) ? bilans(s, +zm.slice(1), zk.map(x => +x.slice(1)), U.zazn.filter(x => x[0] === 'j').length) : '';
     const zapas = suma(s.reka) + suma(s.talia) + bank(s) - zostalo(s), guz = !U.gram || start || !s.reka.length ? '' : (s.jeden ? '' : U.cel('p0', KTO[0], 'kosz') + U.cel('p1', KTO[1], 'kosz')) + (s.talia.length ? U.cel('odp', 'Odpoczynek', 'kosz') : '') + Array.from({ length: s.jok }, (_, i) => U.cel('j' + (i + 1), '★ joker', 'kosz')).join('');
-    return { info: [`potwory <b>${s.zyw.filter(Boolean).length}</b>`, `studnia <b>${s.talia.length}</b>`, `zapas siły <b>${zapas}</b>`, `punkty <b>${s.pkt.length}</b>`],
+    return { info: [`potwory <b>${s.zyw.filter(Boolean).length}</b>`, `studnia <b>${s.talia.length}</b>`, `zapas siły <b>${zapas}</b>`, `punkty <b>${s.pkt.length}</b>${s.moc && s.pkt.length ? ' (każdy to ±1)' : ''}`],
       srodek: `<div class="wzgorze">${s.tor.map((_, i) => pole(i)).join('')}<div class="studnia">${C.length ? `teraz: <b>${{ 11: 'walety', 12: 'damy', 13: 'króle' }[R(s.tor[C[0]])]}</b>, obrona <b>${OBR[R(s.tor[C[0]])]}</b>` : ''}</div></div>`,
       reka: s.reka.length ? `<div class="karty">${sortuj(s.reka).map(k => U.kz(k)).join('')}</div>${guz ? `<div class="karty">${guz}</div>` : ''}` : '',
-      pytanie: !U.gram ? '' : start ? 'Na którym pustym polu zaczynacie?' : !U.zazn.length ? s.jeden ? 'Karta i pole: ruch. Karty i potwór: atak.' : 'Karta, postać i pole: ruch. Karty i potwór: atak.' : U.zazn.some(t => t[0] === 'p') ? 'Dokąd?' : U.zazn.some(t => t[0] === 'm' && s.zyw[t.slice(1)]) ? 'Dobierz karty do ataku.' : 'Więcej kart, potwór, postać albo odpoczynek.' };
+      pytanie: !U.gram ? '' : start ? 'Na którym pustym polu zaczynacie?' : !U.zazn.length ? s.jeden ? 'Karta i pole: ruch. Karty i potwór: atak.' : 'Karta, postać i pole: ruch. Karty i potwór: atak.' : atak ? atak[0].toUpperCase() + atak.slice(1) + '.' : U.zazn.some(t => t[0] === 'p') ? 'Dokąd?' : U.zazn.some(t => t[0] === 'm' && s.zyw[t.slice(1)]) ? 'Dobierz karty do ataku.' : 'Więcej kart, potwór, postać albo odpoczynek.' };
   },
   wyjasnij: s => ['Liczba pod kartą to <b>obrona</b> potwora. Najpierw giną wszystkie walety (10), potem damy (15), potem króle (20). Teraz można bić pola w grubej ramce.',
     '<b>⚔ Jack</b> bije czarne ♣ ♠, gdy stoi na ich polu. Karty w kolorze potwora się nie liczą.', '<b>🏹 Jill</b> bije czerwone ♦ ♥, gdy <b>nie</b> stoi na ich polu. Pod celem są dwie odległości, np. „odl. 3|9”: jedną z nich trzeba dokładnie ułożyć z kart (celowanie, kolor dowolny), a resztą kart uderzyć. Zaznacz wszystkie karty naraz: Stolik sam podzieli je tak, żeby dały najwięcej punktów.',

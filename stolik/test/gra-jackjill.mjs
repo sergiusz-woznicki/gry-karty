@@ -1,5 +1,5 @@
 // Jack and Jill: przykłady z instrukcji (ruch, atak wręcz i z daleka, w punkt), kolejność i kolor potworów, jokery, korona, jeden pionek, końce
-import assert from 'node:assert/strict'; import G, { ataki, cele, odl, rozklad, zostalo } from '../gry/jackjill.js'; import { K, R, S } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
+import assert from 'node:assert/strict'; import G, { ataki, bilans, cele, odl, rozklad, zostalo } from '../gry/jackjill.js'; import { K, R, S } from '../wspolne/karty.js'; import { los } from '../wspolne/los.js'; import { nowyMecz } from '../wspolne/stol.js';
 const nowa = (z, o = {}) => G.rozdaj(nowyMecz(G, o, z), los(z)), T = K(0, 0), D = K(1, 0), H = K(2, 0), P = K(3, 0), W = 11, Q = 12, KR = 13;
 // krąg z rysunku instrukcji: W♠ (Jack), D♣, K♦, W♣, K♣, W♦ (Jill), K♠, W♥, D♠, K♥, D♦, D♥
 const TOR = [P + W, T + Q, D + KR, T + W, T + KR, D + W, P + KR, H + W, P + Q, H + KR, D + Q, H + Q];
@@ -31,4 +31,8 @@ const zPkt = (reka, pkt, x = {}) => stan(reka, { moc: true, pkt: pkt.slice(), ..
 { const s = zPkt([H + 3, P + 4, D + 6, H + 9, T + 1], [T + 7]), r = ataki(s).find(r => r.m === 7 && r.z === 1 && r.a.length === 3 && [H + 3, P + 4, D + 6].every(k => r.a.includes(k))); assert.ok(r, 'celowanie 3 na 2 za punkt'); G.graj(s, r); assert.deepEqual(s.pkt.slice().sort(), [P + 4, D + 6].sort()); }
 { const s = zPkt([P + 9, H + 1, D + 1], [T + 7, T + 8], { poz: [3, 5] }); assert.deepEqual([rozklad(s, 3, [P + 9], 0).z, rozklad(s, 3, [P + 9], 0).pkt], [1, 0]); assert.equal(rozklad(s, 3, [P + 9, H + 1], 0).pkt, 2); assert.equal(rozklad({ ...s, pkt: [] }, 3, [P + 9], 0), null); G.graj(s, { m: 3, a: [P + 9], j: 0, z: 1 }); assert.equal(s.pkt.length, 1); assert.ok(!s.zyw[3]); }
 { const s = zPkt([D + 10, H + 10], [T + 1], { poz: [4, 5], zyw: TOR.map((_, i) => i === 4), talia: [P + 1] }); G.graj(s, { m: 4, a: [D + 10, H + 10], j: 0 }); assert.ok(s.koniec && !s.wygrana); assert.equal(s.czemu, 'malo'); assert.deepEqual(G.wynik(s).punkty, [0]); }
+// zaznaczanie do ataku: cena celowania i ataku osobno, także gdy kart albo punktów jeszcze brakuje (Jill 9|3 pola od D♥)
+{ const s = zPkt([P + 8, P + 5, P + 4, D + 9, T + 5], [T + 7, T + 8, T + 9], { poz: [0, 8] }), b = (...a) => bilans(s, 11, a, 0).replace(/<\/?b>/g, '');
+  assert.equal(b(P + 4, P + 8, P + 5), 'celowanie 4 (trzeba 3|9): 1 punkt, atak 13 z 15: 2 punkty'); assert.equal(b(P + 4, P + 8, D + 9), 'celowanie 4 (trzeba 3|9): 1 punkt, atak 17 z 15: nadwyżka 2'); assert.equal(b(P + 4, P + 8), 'celowanie: brak karty (trzeba 3|9), atak 12 z 15: 3 punkty');
+  assert.equal(b(H + 4, T + 5), 'celowanie 4 (trzeba 3|9): 1 punkt, atak 5 z 15: 10 punktów, razem 11 (masz 3)'); s.moc = false; assert.equal(b(P + 4, P + 8), 'celowanie: brak karty (trzeba 3|9), atak 12 z 15: brakuje 3'); s.poz[0] = 8; assert.equal(bilans(s, 8, [T + 5, D + 9], 0).replace(/<\/?b>/g, ''), 'atak 14 z 15: brakuje 1'); }
 console.log('jackjill: zasady OK');

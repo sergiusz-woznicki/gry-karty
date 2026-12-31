@@ -66,7 +66,7 @@ BAZY JAK KNI54TS (user 2026-12-30: Gloomhaven, Cywilizacja Poprzez Wieki, ewentu
  [x] Kandydatki z konkursu 2026 przeczytane. Zrobione: Jack and Jill, Earthlings! (user 2026-12-31: żadna nie oddaje ducha Gloomhaven ani Dominion, dopiski usunięte), Dwa miasta (Poprzez Wieki, własna przeróbka A Game of 2 Cities). Czekają na wrażenia usera; własny projekt w stronę Gloomhaven tylko za jego zgodą.
 
 JACK AND JILL (zgoda usera 2026-12-31)
- [ ] Pokazać na ekranie oddawanie punktów: przy liczniku i na bieżąco przy zaznaczaniu kart do ataku (celowanie i atak osobno).
+ [x] 2026-12-31: Pokazać na ekranie oddawanie punktów: przy liczniku i na bieżąco przy zaznaczaniu kart do ataku (celowanie i atak osobno).
 
 ZAGON, świat bez mapy (nazwa robocza; user 2026-12-31: czołg i/lub badacz, otwarty świat, budowa talii)
  [ ] Projekt, dwa prototypy i pomiary: info/_swiat-bez-mapy.txt. Decyzja usera 2026-12-31: jedna gra, czołg na zwiadzie z kolorem terenu i powrotem do bazy ze zdobyczą. Najpierw mocny trzon (prototyp, pomiary, słabe punkty), skórka i dodatki później.
