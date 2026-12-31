@@ -1,6 +1,6 @@
 ŚWIAT BEZ MAPY: SZKIC (2026-12-31)
 Zlecenie usera: otwarty świat z wymiarem przestrzennym, bez mapy z kart, pozycja tylko „wirtualna”; klimat wojenny (czołg) i/lub odkrywczy (badacz, planeta); świat z kart, moje akcje z talii, którą buduję; taktycznie i strategicznie, klimatycznie. Mogą być dwie gry na jednym trzonie.
-Stan: dwa działające prototypy, zmierzone botem. Na Stoliku nic nie ma, zasad w gry/ też nie. Dalej tylko za zgodą usera.
+Stan 2026-12-31: Zagon jest na Stoliku (stolik/gry/zagon.js), zasady i pomiary w gry/wybrane/solo-zagon.txt. Reszta tego pliku to historia projektu.
 Prototypy: sim/zagon2.mjs (AKTUALNY trzon Zagonu), wcześniejsze: sim/zagon.mjs (czołg), sim/planeta.mjs (badacz).
 Nazwa robocza wspólnej gry: ZAGON (głęboki rajd pancerny). Decyzja usera 2026-12-31: robić jedną grę, według propozycji na końcu.
 
@@ -37,7 +37,12 @@ Talia 52, solo. Cel: odwieźć do bazy zdobycz za 10 punktów, zanim skończy si
  Znane słabości: bot dochodzi do króla raz na 2-3 partie, więc końce krain mogą być za mało kuszące; w 2% partii utknął w bazie z małą ręką. Bot nie powie, czy gra wciąga.
 
 
-ZAGON, DODATKI (propozycje 2026-12-31, żadna jeszcze niezmierzona)
+ZAGON, DODATKI: CO WYSZŁO (2026-12-31, 126-196 partii na liczbę, bez dodatków 52%)
+ Odrzucone, bo nic nie zmieniały: noc (57%, a gdy tylko gracz widzi gorzej, 49%), skrzynia (53%), zwiadowca (54%), dwa sztandary (0%), pościg po zabraniu króla (49%), jedna dama na start (53%), cysterna za 1 paliwa (56%), rozkaz raz na bak (56%).
+ Zostały w mocniejszej postaci: pościg, sprzęt, cysterna, rozkaz, mgła.
+
+
+ZAGON, DODATKI (pierwotne propozycje)
 Decyzja usera 2026-12-31: zrobić od razu zasady i Stolik, razem z kilkoma dodatkami. Trzon wolno dostrajać, ale nie rozdmuchiwać. Dodatki to opcje: dużo różnych, jak w Kni54ts. Potem scenariusze: gotowe kompozycje dodatków.
  Każdy dodatek: jedno, dwa zdania reguły, da się łączyć z każdym innym, osobno włączany w prototypie i zmierzony. Co nic nie zmienia, wylatuje.
  Cel (jeden do wyboru)

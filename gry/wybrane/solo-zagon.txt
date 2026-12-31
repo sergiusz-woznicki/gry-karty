@@ -1,0 +1,188 @@
+ZAGON
+Solo, ok. 30 min. Czołg w nieznanym kraju: jedziesz w głąb, zbierasz zdobycz i musisz z nią wrócić. Pomysł własny (2026).
+Talia: 52k, bez jokerów. Do tego kartka na położenie bazy i paliwo albo dwie kostki. Najwygodniej na Stoliku.
+
+W skrócie: mapy nie ma. Karty leżą wokół ciebie i podjeżdżają, gdy jedziesz. Zdobycz idzie do twojej talii i od razu pomaga, ale punkty daje dopiero oddana w bazie.
+
+
+Cel
+
+Oddaj w bazie karty za 10 punktów, zanim skończy się paliwo.
+ * król 4, as 2, walet 2, karty 8, 9 i 10 po 1, reszta 0.
+Paliwo na początku: 13 na łatwym poziomie, 11 na średnim, 9 na trudnym. Każde tasowanie twojej talii pali jedno. Gdy spadnie do zera, przegrywasz.
+
+
+Przygotowanie
+
+ 1. Twoja talia: wszystkie 2, 3 i 4 (12 kart). Dobierz pięć.
+ 2. Kraj: ułóż cztery stosy po 8 kart, po jednym na każdy kierunek. Od spodu: król i as (potasowane), potem dama i trzy karty z 8-10 (potasowane), na wierzchu dwie karty z 5-7.
+ 3. Rezerwa patroli: walety i pozostałe cztery karty z 5-7, potasowane i zakryte.
+ 4. Z każdego stosu połóż w jego stronę trzy odkryte karty: najbliższą, średnią i na horyzoncie. To odległości 1, 2 i 3.
+ 5. Stoisz w bazie, przodem na północ.
+
+Im dalej, tym mocniejsze karty. Na końcu każdego kierunku czeka król.
+
+
+Co leży w kraju
+
+ * ♠ to CZOŁG: jeździ i strzela. Każdy patrol z rezerwy to też czołg, bez względu na kolor.
+ * ♣ to DZIAŁO: stoi i strzela.
+ * KRÓL stoi i strzela, w każdym kolorze.
+ * ♦, ♥ i każda DAMA to miejsca. Nikt ich nie broni.
+Pobity wróg zostaje na polu jako wrak. Wrak i miejsce można zabrać.
+
+
+Tura
+
+Zagrywasz karty, ile chcesz i w dowolnej kolejności. Każda karta to jedna rzecz z tej listy. Zagrane idą na odrzucone.
+
+JAZDA (każda karta)
+ * Wybierz kierunek i obróć tam przód czołgu. Masz 1 pole. ♣ daje o 1 więcej. Karta w kolorze tej, na którą właśnie wjeżdżasz, też o 1 więcej.
+ * Pola kolejnych kart w tym samym kierunku się sumują. Nie musisz jechać od razu ani do końca. Skręt kasuje resztę.
+ * Na wroga nie wjedziesz, najpierw go pobij. Na wrak i miejsce możesz. Leży tam kilka kart: zostaje najwyższa, reszta idzie na spód rezerwy.
+ * WSTECZ: jedno pole do tyłu kosztuje dwa, ale przód zostaje na miejscu.
+
+OGIEŃ (każda karta)
+ * Do najbliższego wroga z przodu, nie dalej niż 2.
+ * ♠ bije całą wartością, inne karty za 2. Z odległości 1 dodaj 3, raz na cel.
+ * Suma w jednej turze co najmniej równa wartości wroga: pobity. Jazda albo koniec tury kasuje to, co zebrałeś.
+
+ZABRANIE (każda karta)
+ * Weź kartę, na której stoisz, i połóż na swoje odrzucone. Od teraz jest w twojej talii.
+ * Dama nie idzie do talii. To sprzęt na stałe: D♠ wieża (strzelasz w każdą stronę), D♣ silnik (1 pole na początku tury, w stronę przodu), D♦ pancerz (+2 z każdej strony), D♥ łączność (jedna karta więcej na ręce).
+
+ZAŁOGA (tylko ♥): dobierz 2 karty, od ósemki 3.
+NAPRAWA (tylko ♦): usuń 2 trafienia, od ósemki 3.
+
+Koniec tury
+ 1. Zachowaj najwyżej jedną kartę, resztę odrzuć.
+ 2. Ruszają się wrogowie.
+ 3. Dobierz do pięciu. Talia pusta: potasuj odrzucone i spal jedno paliwo.
+
+
+Jak jedzie świat
+
+Gdy jedziesz o jedno pole:
+ * karty z przodu podchodzą o jedno pole. Karta z odległości 1 leży teraz pod tobą.
+ * karty z tyłu i ta, na której stałeś, oddalają się o jedno pole. Co wyjdzie poza horyzont, wraca na wierzch swojego stosu. Nic nie wyszło: połóż tam zakryty znacznik pustego miejsca.
+ * karty z boku w odległości 2 i 3 zostają na swoich miejscach. Z odległości 1 zostają w tyle: czołg i król jadą za tobą (odległość 1 z tyłu), reszta idzie na spód rezerwy.
+ * na horyzoncie z przodu odkryj następną kartę stosu. Puste miejsce: wjeżdża tam patrol z rezerwy.
+Dlatego droga powrotna to te same miejsca w odwrotnej kolejności, tylko że pustki po zabranych kartach zajęły patrole.
+
+Położenie bazy zapisuj dwiema liczbami, np. „3 na południe, 2 na wschód”.
+Stos jest pusty i z przodu nic nie leży: dalej nie pojedziesz.
+
+
+Wrogowie
+
+Pancerz: przód 10, bok 7, tył 4. Liczy się strona, z której stoi wróg.
+Po kolei, od najbliższych, każdy wróg robi jedną rzecz:
+ 1. Jest większy od pancerza z tej strony i nie dalej niż 2: TRAFIA.
+ 2. Nie trafił, a jest czołgiem:
+    na horyzoncie: podjeżdża na odległość 2.
+    z przodu albo z boku: objeżdża cię o ćwierć koła, w stronę tyłu. Z przodu nieparzysty jedzie w prawo, parzysty w lewo, z twojej perspektywy.
+    z tyłu: podjeżdża na odległość 1.
+ 3. Działa i królowie stoją.
+Przykład: 9♠ z przodu nic ci nie zrobi (przód 10), więc objeżdża na bok. W następnej turze trafi, bo bok to 7.
+
+LAS: stoisz na karcie ♣. Widać cię tylko z odległości 1. Czołg z odległości 2 podjeżdża.
+
+TRAFIENIE: odłóż wierzchnią kartę swojej talii na bok (talia pusta: wierzch odrzuconych). Dopóki jej nie naprawisz, dobierasz o jedną kartę mniej, ale zawsze do co najmniej dwóch. Naprawiona idzie na odrzucone. Piąte trafienie naraz to koniec. Mniej niż pięć kart w talii, ręce i odrzuconych razem: też.
+
+
+Baza
+
+ * Dopóki w niej stoisz, wrogowie nic nie robią.
+ * Możesz oddać dowolne karty z całej talii: z ręki, z talii i z odrzuconych. Nie kosztuje to karty. Oddane wypadają z gry, więc talia słabnie. Musi ci zostać pięć kart, chyba że właśnie wygrywasz.
+ * Na koniec tury w bazie wszystkie trafienia są naprawione.
+
+
+Inne cele
+
+ * SZTANDAR: przywieź do bazy jednego króla. Nic innego się nie liczy.
+ * ZWIAD: oddal się od bazy na 6 pól w trzech z czterech kierunków, a potem wróć. Liczy się położenie względem bazy, nie to, co po drodze.
+ * PRZEBICIE: oddaj karty za 13 punktów. Gdy zabierasz króla, baza przenosi się tam, gdzie stoisz.
+
+
+Czołgi
+
+ * ZWYKŁY: pancerz 10, 7, 4.
+ * LEKKI: pancerz 9, 6, 4. Każda karta jazdy daje o 1 pole więcej.
+ * CIĘŻKI: pancerz 12, 9, 5. Karta jazdy, którą skręcasz, daje o 1 pole mniej.
+ * NISZCZYCIEL: pancerz 10, 5, 3. Do każdego celu dodajesz 2, z bliska razem 5. Wieży się nie obraca: D♠ daje mu zamiast tego kolejne +2.
+
+
+Dodatki
+
+Można je dowolnie łączyć.
+Utrudniają:
+ * DALEKIE DZIAŁA: działa i królowie strzelają też z horyzontu.
+ * POŚCIG: po każdym tasowaniu twojej talii patrol z rezerwy wjeżdża na horyzont za tobą.
+ * KRÓTSZA WYPRAWA: cel o 4 punkty mniejszy, paliwa o 4 mniej. W zwiadzie wystarczy oddalić się na 5 pól, w sztandarze zmienia się tylko paliwo.
+Zmieniają grę:
+ * MGŁA: nowe karty leżą zakryte, dopóki nie podejdą na odległość 1. Zakrytego wroga nie możesz bić, ale on trafia jak zwykle i wtedy się odkrywa. Patrole widać od razu.
+ * JEŃCY: walet jest wart 4, ale nie da się go zagrać. Do bazy zajmuje miejsce w talii i na ręce.
+ * ROZKAZ: raz na turę następna karta działa tak, jakby miała każdy kolor naraz.
+ * LEPSZY SPRZĘT: zaczynasz z dwiema losowymi damami. Ich miejsca w kraju zajmują karty z rezerwy.
+Pomagają:
+ * ARTYLERIA: raz między tasowaniami jeden odkryty wróg do 10, który stoi w odległości 2 albo 3, jest pobity. Kierunek dowolny.
+ * CYSTERNA: ♦ z pola (nie damę) możesz wlać do baku: 2 paliwa więcej, a karta wypada z gry.
+
+
+Scenariusze
+
+Gotowe zestawy, od najłatwiejszego. Liczby: ile partii na sto wygrywa gracz komputerowy i ile trwa tur.
+
+  Pierwszy wypad       81   30   łatwy, artyleria
+  Przebicie frontu     71   17   przebicie, ciężki czołg, pościg
+  Twarda skóra         57   23   ciężki czołg, dalekie działa
+  Zwiad we mgle        56   15   zwiad, lekki czołg, mgła
+  Bez dodatków         52   25   podstawowa gra
+  Na oparach           49   27   trudny, cysterna, dalekie działa
+  Łowca sztandarów     46   20   sztandar, niszczyciel
+  Szybki wypad         43   14   krótsza wyprawa
+  Po jeńców            38   25   lekki czołg, jeńcy
+  Bez odwrotu          15   19   trudny, pościg, dalekie działa
+
+
+Przewodnik po dodatkach
+
+Procent wygranych gracza komputerowego na średnim poziomie, gdy zmienia się tylko jedna rzecz. Punkt odniesienia to 52, błąd 4. Dobry gracz wygra częściej.
+
+  poziom łatwy         58
+  poziom trudny        35
+  zwiad                55
+  przebicie            37
+  sztandar             27   najtrudniejszy cel
+  lekki czołg          34
+  ciężki czołg         60
+  niszczyciel          70   najłatwiejszy
+  dalekie działa       36
+  pościg               45
+  krótsza wyprawa      45   partia o połowę krótsza
+  rozkaz               52   czołg ginie w 3% partii, a nie w 20%
+  lepszy sprzęt        51   czołg ginie w 8% partii, a nie w 20%
+  jeńcy                60
+  mgła                 62   komputer się jej nie boi, człowiekowi będzie trudniej
+  cysterna             66   partia o jedną trzecią dłuższa
+  artyleria            71
+
+Dwa utrudnienia naraz zrównoważ jednym ułatwieniem albo ciężkim czołgiem. Wygrywasz łatwo: weź trudny poziom.
+
+
+Podpowiedzi
+
+ * Zanim skończysz turę, policz, kto stoi z boku i z tyłu. Obrót przodem do najsilniejszego często wystarcza zamiast naprawy.
+ * Patrole to kłopot, ale i zdobycz: walet wart jest 2, a sam do ciebie przyjeżdża.
+ * Karta w kolorze drogi jedzie dalej. Zostaw ją na ten jeden raz.
+ * Damy bierz wcześnie. Oddawaj dopiero wtedy, gdy masz dość do wygranej albo gdy i tak jesteś w bazie na naprawie: oddana karta już nie pomoże.
+
+
+Skąd te liczby (sim/zagon-stolik.mjs)
+
+ * Gracz komputerowy układa całą turę naraz. Po 126-196 partii na liczbę, błąd ok. 4.
+ * Lepsza gra dużo daje: gdy planuje pobieżnie, wygrywa 6%, zwykle 52%, a gdy liczy szerzej 71%.
+ * Bez jednej reguły: bez patroli 21%, bez dam 34%, bez wstecznego 42%, bez naprawy 43% (i czołg ginie prawie dwa razy częściej), bez lasu 45%, pancerz wszędzie równy 44%, bez koloru terenu 48%, bez objazdów 56%. Pewny jest wpływ patroli i dam. Różnice do 10 punktów są na granicy błędu albo w niej.
+ * Partia to ok. 25 tur i 180 decyzji. Trzydzieści minut to szacunek z liczby decyzji, nie pomiar.
+ * Odpadły, bo nic nie zmieniały: noc, skrzynia na jedną kartę, zwiadowca. Dwa sztandary zamiast jednego: 0% wygranych.
+ * Czy gra wciąga, komputer nie powie.

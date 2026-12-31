@@ -260,6 +260,7 @@ P. BUDOWANIE TALII (zaczynasz ze słabą, zdobyte karty wchodzą do gry)
  * Earthlings! [solo-earthlings]: 1-4 os, 52k, średnia, K S. TAL RYN MOC. Okazje: SD. Miary: 2·2·4 +4. Klimat: mocny. Autor/źródło: autor nieznany (BGG, 2026). Obcy w przebraniu porywają ludzi z miasta 4 na 4, a porwani wchodzą do talii.
  * Peasant's Revolt [solo-peasants-revolt]: 1 os, 52k, długa, S. TAL SIL TAB. Okazje: S. Miary: 3·3·3 +0. Klimat: mocny. Autor/źródło: autor nieznany (BGG, 2020).
  * Kni54ts [solo-kni54ts]: 1 os, 54k, długa, S. TAL MAP SIL MOC. Okazje: S. Miary: 3·4·4 +1. Klimat: mocny. Autor/źródło: Aaron Zvonek (2022). Mały Mage Knight: świat z kart, pobici wrogowie do talii, dwa miasta na końcu, cztery kopalnie, jaskinie, jeńcy albo nocna straż; ruiny z artefaktami i koń jako dodatki; czterech bohaterów do wyboru; dwanaście gotowych scenariuszy.
+ * Zagon [solo-zagon]: 1 os, 52k, średnia, S. TAL MAP SIL. Okazje: S. Miary: 2·4·4 +2. Klimat: mocny. Autor/źródło: pomysł własny (2026). Czołg w kraju bez mapy: karty podjeżdżają i mijają cię, pobici wrogowie wzmacniają talię, punkty daje dopiero powrót do bazy; cztery cele, cztery czołgi, dodatki i gotowe scenariusze.
  * Dwa miasta [solo-dwa-miasta]: 1 os, 2×52k, średnia, S. MAP TAB RYN SIL. Okazje: S. Miary: 2·4·4 +2. Klimat: mocny. Autor/źródło: pomysł własny, Jan Schröder (2026). Tylko na Stoliku. Mniejsza przeróbka A Game of 2 Cities: miasto rośnie na mapie, jedną kartę z pary bierzesz ty, drugą rywalka.
 
 
