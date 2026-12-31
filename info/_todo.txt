@@ -69,7 +69,7 @@ JACK AND JILL (zgoda usera 2026-12-31)
  [x] 2026-12-31: Pokazać na ekranie oddawanie punktów: przy liczniku i na bieżąco przy zaznaczaniu kart do ataku (celowanie i atak osobno).
 
 ZAGON, świat bez mapy (nazwa robocza; user 2026-12-31: czołg i/lub badacz, otwarty świat, budowa talii)
- [ ] Projekt, dwa prototypy i pomiary: info/_swiat-bez-mapy.txt. Decyzja usera 2026-12-31: jedna gra, czołg na zwiadzie z kolorem terenu i powrotem do bazy ze zdobyczą. Najpierw mocny trzon (prototyp, pomiary, słabe punkty), skórka i dodatki później.
+ [ ] Projekt, dwa prototypy i pomiary: info/_swiat-bez-mapy.txt. Decyzja usera 2026-12-31: jedna gra, czołg na zwiadzie z kolorem terenu i powrotem do bazy ze zdobyczą. Trzon gotowy i zmierzony (sim/zagon2.mjs, wszystkie reguły oprócz wstecznego wyraźnie działają). Czeka na decyzję usera: zasady w gry/ i Stolik. Skórka i dodatki później.
  [x] Szukanie bazy pod Gloomhaven zakończone 2026-12-31: gotowej nie ma (info/_kandydaci.txt). Wątek zamknięty przez usera.
 
 ANGIELSKI (bardzo niski priorytet; decyzja 2026-12-18: kod nigdy, reszta opcjonalnie i dopiero po ustabilizowaniu kolekcji)

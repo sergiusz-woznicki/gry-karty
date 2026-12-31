@@ -1,14 +1,46 @@
 ŚWIAT BEZ MAPY: SZKIC (2026-12-31)
 Zlecenie usera: otwarty świat z wymiarem przestrzennym, bez mapy z kart, pozycja tylko „wirtualna”; klimat wojenny (czołg) i/lub odkrywczy (badacz, planeta); świat z kart, moje akcje z talii, którą buduję; taktycznie i strategicznie, klimatycznie. Mogą być dwie gry na jednym trzonie.
 Stan: dwa działające prototypy, zmierzone botem. Na Stoliku nic nie ma, zasad w gry/ też nie. Dalej tylko za zgodą usera.
-Prototypy: sim/zagon.mjs (czołg), sim/planeta.mjs (badacz). 
+Prototypy: sim/zagon2.mjs (AKTUALNY trzon Zagonu), wcześniejsze: sim/zagon.mjs (czołg), sim/planeta.mjs (badacz).
 Nazwa robocza wspólnej gry: ZAGON (głęboki rajd pancerny). Decyzja usera 2026-12-31: robić jedną grę, według propozycji na końcu.
 
 
-OCENA W SKRÓCIE
+ZAGON, DRUGI TRZON (2026-12-31, sim/zagon2.mjs): połączenie sprawdzone i działa
+Talia 52, solo. Cel: odwieźć do bazy zdobycz za 10 punktów, zanim skończy się paliwo (11).
+ Szkic zasad
+ * Twoja talia: 2-4 (12 kart). Świat: na każdy kierunek 8 kart: dwie z 5-7, potem trzy z 8-10 i dama, na końcu as i król. Widać po trzy karty w każdą stronę. Rezerwa patroli: walety i cztery karty z 5-7.
+ * Jedziesz: karty z przodu podchodzą, z tyłu się oddalają i wracają na wierzch talii. Bliska karta z boku zostaje w tyle: wrogi czołg jedzie za tobą, reszta idzie na spód rezerwy. Położenie bazy pokazują dwie liczby, np. 3 na południe, 2 na wschód.
+ * Zagrana karta to jedna akcja. Jazda: 1 pole, ♣ o 1 dalej, a w kolorze karty, na którą jedziesz, o 1 dalej. Pola jednej jazdy w tym samym kierunku się sumują. Wstecz kosztuje podwójnie, ale przód zostaje na miejscu.
+ * Ogień przed siebie, zasięg 2: ♠ całą wartością, inne za 2, z bliska +3. Trzeba w jednej turze dobić do wartości wroga.
+ * ♥ załoga: dobierz 2 (od ósemki 3). ♦ naprawa: 2 trafienia (od ósemki 3). Dowolna karta: zabierz to, na czym stoisz, do swojej talii.
+ * Damy to ulepszenia na stałe: wieża obrotowa, silnik, pancerz, łączność.
+ * Wróg strzela, gdy jest większy od pancerza (przód 10, bok 7, tył 4) i nie dalej niż 2. Inaczej czołg podjeżdża albo objeżdża z boku. ♠, patrole to czołgi, ♣ to działa, które stoją.
+ * Trafienie zabiera kartę z talii, a ręka jest o jedną mniejsza, dopóki jej nie naprawisz. Pięć naraz to koniec.
+ * Las (stoisz na ♣): widać cię tylko z odległości 1.
+ * Puste miejsce, które wraca na horyzont, zajmuje patrol z rezerwy. Dlatego powrót nie jest pusty.
+ * Baza: nikt nie strzela, na koniec tury wszystko naprawione. Oddajesz karty z całej talii: król 4, as i walet 2, 8-10 po 1. Oddane znikają z talii.
+ * Koniec tury: zostaje najwyżej jedna karta, dobierasz do pięciu. Każde tasowanie pali jedno paliwo.
+
+ Pomiary (bot planujący całą turę, po 128 partii, błąd ok. 4 punktów proc.; średnio 27 tur, 160 decyzji)
+   całość                              37%   przegrane: paliwo 34%, zniszczony 27%
+   głupszy bot 2%, mądrzejszy 68%            (szerokość planu 3, 8, 20; ostatni 96 partii): lepsza gra daje bardzo dużo
+   bez bazy (liczy się od razu)        59%   (64 partie, wobec 34%) powrót jest prawdziwym kosztem
+   bez patroli                          9%   (jw.) patrole to kłopot, ale i zdobycz
+   bez dam                             19%   (jw.)
+   bez lasu                            23%
+   bez naprawy 27%, bez koloru terenu 27%
+   bez objazdu 43%, a wtedy równy pancerz 30%: przód, boki i tył się liczą, objazd utrudnia
+   bez wstecznego                      33%   w granicach błędu, bot już go nie psuje
+ Walki: 9-11 pobitych na partię (w pierwszym trzonie 2-3), 4 trafienia, 1-2 powroty do bazy, najdalej 9-10 pól.
+ Samo zbieranie blisko bazy: 16% wygranych, uparte polowanie na króla: 27%, mieszane: 37%.
+ Odrzucone: wzgórze (zasięg 3 albo +2 do ognia: 35% wobec 37% bez niego, nic nie daje), objazd z natychmiastowym strzałem (przód czołgu traci sens), trafienie bez mniejszej ręki (wtedy pancerz, las i naprawa nic nie znaczą), wracanie patroli na spód rezerwy (jazdą tam i z powrotem losowało się nowe).
+ Znane słabości: bot dochodzi do króla raz na 2-3 partie, więc końce krain mogą być za mało kuszące; w 2% partii utknął w bazie z małą ręką. Bot nie powie, czy gra wciąga.
+
+
+OCENA W SKRÓCIE (pierwsze prototypy)
  * Szansa jest. Świat bez mapy działa i nie jest sztuczką: w obu prototypach położenie wyraźnie zmienia wynik.
  * Czołg jest bliżej dobrej gry. Planeta w obecnej postaci byłaby średnia: świat nie oddaje, jak w Jack and Jill (ocena usera 3).
- * Propozycja: jedna gra, czołg jako baza, z tym, co w planecie zadziałało (kolor terenu i powrót ze zdobyczą). To połączenie NIE jest jeszcze sprawdzone.
+ * Propozycja: jedna gra, czołg jako baza, z tym, co w planecie zadziałało (kolor terenu i powrót ze zdobyczą). Sprawdzone, zob. wyżej.
  * Bot mierzy tylko, czy reguły coś znaczą. Czy gra wciąga, powie dopiero partia usera.
 
 
@@ -65,7 +97,7 @@ PROPOZYCJA: JEDNA GRA
  * Z planety: kolor terenu (karta w kolorze terenu jedzie lepiej) i meldunek: zdobycz służy w talii, a liczy się dopiero odwieziona do bazy. Wtedy droga powrotna ma sens, a wrogowie, których ominąłeś, stoją na niej.
  * Góra i dół: wzgórze daje zasięg i widok, ale widać cię z daleka; wąwóz chowa, ale nic nie widzisz. Dziś w obu prototypach góra prawie nic nie daje, więc to wymaga nowego pomysłu, a gdy nie zadziała, wyleci.
  * Otwartość: kilka celów na końcach krain i sam wybierasz, które, w jakiej kolejności i kiedy wracasz.
- Kiedy przerwać: jeśli po połączeniu powrót albo kolor terenu nic nie zmieni w pomiarach, albo reguły nie zmieszczą się w objętości Kni54ts.
+ Kiedy przerwać (warunek nie zaszedł): jeśli po połączeniu powrót albo kolor terenu nic nie zmieni w pomiarach, albo reguły nie zmieszczą się w objętości Kni54ts.
 
 
 CZEGO UCZĄ INNE GRY (recenzje i zasady, 2026-12-31)
