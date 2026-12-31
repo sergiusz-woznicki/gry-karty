@@ -48,12 +48,12 @@ WZORY (gry, które user lubi; środki tarczy, nie granice)
  * Brydż, drugi biegun: więcej zasad i złożoności, ale gra na lata, z technikami, strategią i teorią do szlifowania. Nawet pamiętanie, co zeszło, nie odstraszyło.
  * Mage Knight (inspiracja, „może być kulą w płot”): karty robią wszystko i można je grać na różne sposoby (słaba zawsze jako 1), napięcie, trochę losu, świat, przygoda. Nie: godziny grania, mapa, kości. Z małych partii da się złożyć kampanię, ale bez 15 minut rozkładania i zapisu.
 
-OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 35, ostatnia zmiana 2026-12-28)
+OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 37, ostatnia zmiana 2026-12-30)
  3 znaczy „mocny środek”, a nie „miernota”.
  6: Brydż, Patroni, The Crew
  5: Brydż z automą, Cuttle, Industry, Kni54ts, Półbrydż
  4: Feast Regale, Front, Jacks' Dream, Kamienice, Ninety-Nine, Pogranicze, Quarters, Rozkaz, Skyway, Slim Tricks
- 3: Court, Cross Purposes, Haggis, Łańcuch, Optrita, Sąsiedzi
+ 3: Court, Cross Purposes, Earthlings!, Haggis, Jack and Jill, Łańcuch, Optrita, Sąsiedzi
  2: Delfy, German Whist, Machiavelli, Oh Hell, Remik z rynkiem, Scopa i Scopone
  1: GOPS, Kwadrat, Mgła, Regicide, Zaciąg
  * Zaciąg, dlaczego nie (słowa usera): rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf. Miał być jak Star Realms; może na 54 kartach nie da się oddać różnorodności jego talii. Czy da się go uratować, nikt nie badał.
@@ -207,11 +207,21 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
 [ZROBIONE] Cardbury: solo, 2024. Plik solo-cardbury. Oryginał bardzo trudny (mocny 15%, prosty 4%), domyślnie małe miasto 4, 3, 2, 1: mocny 70%, prosty 30%, przypadkowy 5%. Wybór mały: 3-4 ruchy, w ponad ćwierci tur jeden.
 
 BAZY JAK KNI54TS (user 2026-12-30: szukać baz dla Gloomhaven, Cywilizacji Poprzez Wieki, ewentualnie Race for the Galaxy)
- Gotowej przeróbki na 54 karty nie znalazłem dla żadnej z trzech. Gloomholdin' (18 kart, za darmo) i Buttons & Bugs mają własne karty. Najbliżej są gry z konkursu 2026 (designcontests.eu/list/traditionaldeck/2026, 49 gier). Zasady przeczytane w Chrome 2026-12-30 (Jack and Jill z PDF). Żadna nie jest bazą taką jak Kni54ts; najbliżej Gloomhaven wygląda Jack and Jill.
+ Gotowej przeróbki na 54 karty nie znalazłem dla żadnej z trzech. Gloomholdin' (18 kart, za darmo) i Buttons & Bugs mają własne karty. Najbliżej są gry z konkursu 2026 (designcontests.eu/list/traditionaldeck/2026, 49 gier). Zasady przeczytane w Chrome 2026-12-30 (Jack and Jill z PDF). Żadna nie jest bazą taką jak Kni54ts.
+ GLOOMHAVEN, DRUGIE SZUKANIE (2026-12-31, w Chrome; miara: info/_gloomhaven.txt). Przejrzane opisy zgłoszeń z konkursów 2023, 2024 i 2025 oraz pierwsza strona listy gier solo na zwykłą talię (geeklist/264858); konkursy 2021 i 2022 nie. Żadna sprawdzona gra nie ma trzonu Gloomhaven. Fanowskiej przeróbki na zwykłą talię też nie znalazłem.
+[NIEZNANE] Standard Deck Dungeon (J. Ames, 2018): 1-2 os. Loch budowany z kart, ruch po pokojach, potwory, cele; gracze piszą „lekkie, przyjemne”. Zasady w PDF (filepage/170959, 254 KB; wersja solo z 2026: filepage/316579, 444 KB), pobranie za zgodą usera. Najbliżej lochów i scenariuszy; kart góra/dół i kurczącej się ręki w opisach nie widać.
+[NIEZNANE] Card Crawler (2016): solo, 53 karty, boardgame/216268. Loch, pokonane potwory i łupy ulepszają talię akcji, na końcu Mroczny Pan. Zasad nie czytałem.
+[NIEZNANE] Night Dungeon (Qu1rrel, konkurs 2024): 1-2 os, 52 karty. Odkrywanie lochu i zamykanie Koszmarów, które mają groźne i przydatne moce. Zasady w PDF, 89 MB (qu1rrel.itch.io/night-dungeon), pobranie za zgodą usera.
+[NIEZNANE] Death to the Goblin King (J. Propati, konkurs 2024): solo, 2 talie, thread/3371498. Loch na pięć poziomów. Zasady w PDF na Dropboxie.
+[ODRADZAM] Dungeon Crawler X (N. Hr, 2022): solo, 3 scenariusze, thread/2896446. Układy pokerowe z ręki przeciw przeszkodom, wyścig do wyjścia; potrzebny wydruk mapy i karty postaci.
+[ODRADZAM] Edgar Shovelhands (K. Woffinden, konkurs 2025): solo. Czysta arytmetyka: różnica dwóch kart ma równać się trzeciej, ±1 za punkty.
+[ODRADZAM] Checkmate in Your Pocket (K. Woffinden, konkurs 2024): solo, 32 karty. Szachy w jednym rzędzie na ręce, przeciwnik gra według stałej reguły. Nie Gloomhaven.
+[ODRADZAM] Dungeon Bounty, Clear the Dungeon: z opisów na BGG, dobieranie kart i zbijanie figur, bez mapy.
+ Mamy już Hex (inne-hex): trzy postacie z klas, a karta to życie, cios, czar albo odłożona akcja. Nie ma mapy ani scenariuszy, ale to najbliższy krewny trzonu w kolekcji.
 [ZROBIONE] A Game of 2 Cities (Jan Schröder, 2026), jako mniejsza przeróbka Dwa miasta, tylko na Stoliku. Plik solo-dwa-miasta, sim/dwamiasta.mjs. Oryginał: thread/3778469, notatki _ref/zasady/2-cities.txt, prototyp i pomiary sim/2cities.mjs: mocniejszy bot wygrywa w nim średnio ok. 30%, a bez planowania, handlu i przeciągania ludzi tak samo często (32% do 25%, 72 partie), więc te zasady wyleciały.
 [ODRADZAM] Caligos: solo, 54 karty, thread/3765416. Mimo opisu nie ma tu cywilizacji: to pasjans. Bierzesz jeden z czterech zestawów kart i dokładasz na stosy po kolorze albo wartości.
 [ODRADZAM] Jeanne d'Arc: Siege of Orléans: solo, 52 karty, 20 min, thread/3774584. Pod sześcioma twierdzami zbierasz trójki pokerowe (kolor, sekwens, trójka, suma 31), a wróg co rundę dokłada trzy karty z talii. Porządna, ale to układanie pokera i dodawanie, bez rozwoju i bez taktyki na mapie; nie w stronę Gloomhaven.
-[ZROBIONE] Jack and Jill Reclaim the Hill: 1-2 os (na Stoliku solo), 2026. Plik solo-jack-and-jill. Zasady bez zmian: mocny 71%, prosta reguła 39%, przypadkowy 0%; razem 89%, z koroną 48%. Jako baza w stronę Gloomhaven: dobry zalążek (dwie postacie bijące inaczej, talia jako czas, karta to krok albo cios), ale potwory stoją i nie oddają, a nic nie rośnie. Brakuje ruchów wroga, życia, mocy postaci i scenariuszy; to byłby osobny projekt, tylko za zgodą usera. Słabość: Jill prawie nie musi chodzić.
+[ZROBIONE] Jack and Jill Reclaim the Hill: 1-2 os (na Stoliku solo), 2026. Plik solo-jack-and-jill. User 2026-12-31 (ocena 3): decyzje płaskie, oczywiste albo żadne; dodane oddawanie punktów za ±1 (jego pomysł) z progiem 10 do wygranej. Nie jest bazą pod Gloomhaven (decyzja usera): potwory stoją i nie oddają, nic nie rośnie. Słabość: Jill prawie nie musi chodzić.
 [ODRADZAM] Candlenight: solo, 54 karty, thread/3763852. Lewy przeciw talii (karta wroga w ciemno, atut to twój „rycerz”), po trzy lewy na pokój. Dwa liczniki życia, fazy księżyca, klątwy i dużo wyjątków, a o wyniku lewy w dużej mierze decyduje, co odkryje talia; autor sam pisze, że nie każdą partię da się wygrać.
 [ZROBIONE] Earthlings!: 1-4 os (na Stoliku solo i przeciw botowi), 2026. Plik solo-earthlings. Zasady solo bez zmian, we dwoje drugi gracz dostaje 3 punkty (bez tego zaczynający wygrywa 63%). Solo: przypadkowy 46, prosta reguła 77, mocny 93 (autor: 90 dobrze, 100 świetnie); inne ręce na tej samej planszy zmieniają wynik o ok. 4 punkty. Nie jest to baza pod Gloomhaven ani Poprzez Wieki, tylko mała gra z talią, która rośnie.
 [ODRADZAM] Sweet Shop: 1-4 os, thread/3762731. Cztery kości co turę mówią, co możesz wziąć i zjeść; premie tylko łagodzą rzut. Za dużo losu i potrzebne kości.

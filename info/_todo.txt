@@ -63,7 +63,7 @@ IKONKI, DRUGI PRZEGLĄD (user 2026-12-30: gry z klimatem co najmniej lekkim)
  [x] ZROBIONE 2026-12-30: Farmer, Swamp, Chapel, Gridcannon, Quarters, Melders High, Mgła, Peasant's Revolt, Deck of Spies, Card Capture. Reszta bez ikonek celowo: karta jest tam tylko liczbą albo kolorem.
 
 BAZY JAK KNI54TS (user 2026-12-30: Gloomhaven, Cywilizacja Poprzez Wieki, ewentualnie Race for the Galaxy)
- [x] Kandydatki z konkursu 2026 przeczytane. Zrobione: Jack and Jill (Gloomhaven), Earthlings! (Dominion), Dwa miasta (Poprzez Wieki, własna przeróbka A Game of 2 Cities). Czekają na wrażenia usera; własny projekt w stronę Gloomhaven tylko za jego zgodą.
+ [x] Kandydatki z konkursu 2026 przeczytane. Zrobione: Jack and Jill, Earthlings! (user 2026-12-31: żadna nie oddaje ducha Gloomhaven ani Dominion, dopiski usunięte), Dwa miasta (Poprzez Wieki, własna przeróbka A Game of 2 Cities). Czekają na wrażenia usera; własny projekt w stronę Gloomhaven tylko za jego zgodą.
 
 ANGIELSKI (bardzo niski priorytet; decyzja 2026-12-18: kod nigdy, reszta opcjonalnie i dopiero po ustabilizowaniu kolekcji)
 Wycena 2026-12-18 (sesja = ok. jedna gra Muminków dziś). Poziomy 1 i 2 idą w parze: zasady w aplikacji, spis, filtry i prompt "Zapytaj" biorą tekst z gry/*.txt i info/_spis.txt.

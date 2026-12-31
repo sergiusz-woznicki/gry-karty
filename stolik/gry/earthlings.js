@@ -32,7 +32,7 @@ function poPorwaniu(s) { // solo: ucieka zaznaczony, a gdy go już nie ma, wybra
   if (!s.m.some(Boolean)) { s.koniec = true; return; } s.faza = 'usun'; }
 const naPas = 'pas', udaje = (s, i) => { const g = s.g[s.tura], k = kim(s, g, i), a = R(k), b = R(s.m[i]), m = czer(k) ? s.ma[S(k)] : 0; return { k, jak: a === b ? '' : b > a && b <= a + m ? 'z maszyną' : b > a && m ? 'z maszyną i królem' : 'z królem' }; };
 const G = {
-  id: 'earthlings', nazwa: 'Earthlings!', krotko: 'Obcy w przebraniu porywają ludzi z miasteczka, a porwani pomagają porywać następnych (w stronę Dominion)', plik: 'wybrane/solo-earthlings.txt', wraca: true,
+  id: 'earthlings', nazwa: 'Earthlings!', krotko: 'Obcy w przebraniu porywają ludzi z miasteczka, a porwani pomagają porywać następnych', plik: 'wybrane/solo-earthlings.txt', wraca: true,
   wersja: 'solo albo przeciw botowi, z budową talii. Króle i maszyny liczą się same, dama dobiera od razu dwie karty.',
   opcje: [{ id: 'osob', nazwa: 'Gracze', lista: [['1', 'solo'], ['2', 'przeciw botowi']] },
     { id: 'uklad', nazwa: 'Punkty i maszyny', gdy: o => o.osob === '1', lista: [['los', 'losowe punkty i maszyny'], ['zwykly', 'układ zwykły', 'Figury 1, 4, 7, 10, maszyny 1 i 4. Autor: 90 dobrze, 100 świetnie.'], ['bogaty', 'układ bogaty', 'Figury 5, 6, 10, 10, maszyny 6 i 6. Autor: 100 dobrze, 110 świetnie.'], ['biedny', 'układ biedny', 'Figury 1, 2, 3, 3, maszyny 2 i 2. Autor: 55 dobrze, 65 świetnie.']] },

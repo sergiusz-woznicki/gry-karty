@@ -1,9 +1,9 @@
 JACK AND JILL RECLAIM THE HILL
 Solo albo we dwoje razem, ok. 20 min. Wzgórze z dzieciństwa zajęły potwory. Jack bije je z bliska, Jill strzela z daleka. Autor: Gregg Jewell (2026).
 Talia: 54k, z dwoma jokerami. As to 1. Do tego dwa pionki: czarny Jack i czerwona Jill.
-[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy. Zmian w zasadach nie ma.
+[P] = dopowiedziane przeze mnie tam, gdzie oryginał milczy. [Z] = moja zmiana, jedyna: oddawanie punktów. Bez niej grasz po staremu (odmiana Punkty na koniec).
 
-W skrócie: każda karta to krok albo cios. Pobij dziesięć figur stojących w kręgu, zanim zabraknie kart. Kto trafia dokładnie, zbiera punkty.
+W skrócie: każda karta to krok albo cios. Pobij dziesięć figur stojących w kręgu, zanim zabraknie kart. Kto trafia dokładnie, zbiera punkty, a punktami łata to, czego kartom brakuje.
 
 
 Przygotowanie
@@ -39,9 +39,16 @@ Tura: jedno z czterech
     * Suma ataku dokładnie równa obronie? Karty ataku idą na stos punktów. Karty celowania nigdy.
     * Resztę zagranych kart odrzuć i dobierz do 5.
 
+ [Z] ODDAWANIE PUNKTÓW. W ruchu i w ataku możesz odrzucić karty ze stosu punktów. Każda zmienia o 1, w górę albo w dół:
+    * długość ruchu,
+    * sumę celowania,
+    * sumę ataku. Atak dopłacony punktami sam nie punktuje; dopłata tylko do celowania w tym nie przeszkadza.
+ Oddajesz to, co leżało na stosie przed tą akcją. Jedną kartę z ręki zawsze trzeba zagrać.
+
  Odrzuconych się nie wtasowuje: studnia jest jedna na całą grę.
 
 Przykład: Jill stoi 2 pola od W♥. Zagrywa 2♥ na celowanie oraz 4♠ i 6♦ na atak. To dokładnie 10, więc 4♠ i 6♦ idą na punkty, a 2♥ na odrzucone.
+Gdyby zamiast 2♥ miała 3♥, mogłaby oddać 1 punkt i też trafić.
 
 
 Jokery
@@ -55,6 +62,7 @@ Koniec
 
  Wygrywasz po dziesiątym potworze. Karty z ręki i ze studni też dołóż na stos punktów. Każda karta to 1 punkt:
  brąz od 10, srebro od 15, złoto od 20.
+ [Z] Poniżej 10 punktów to przegrana. Punkty są więc i zapasem, i celem.
  Przegrywasz, gdy pozostałymi kartami nie da się już pobić wszystkich potworów.
 
 
@@ -67,6 +75,7 @@ We dwoje, razem
 
 Odmiany
 
+ * Punkty na koniec: zasady oryginału, bez oddawania punktów i bez progu 10. Trudniej o wygraną i częściej nie ma co zrobić.
  * Razem (solo): jeden pionek jest zarazem Jackiem i Jill. Zaczyna na jednym z dwóch pustych pól, do wyboru. Łatwiej.
  * Król z koroną: pierwszy wyłożony król musi zginąć ostatni. Trudniej.
 
@@ -76,13 +85,16 @@ Podpowiedzi
  * Wszystkie karty studni mają razem 220, a potwory 160 obrony. Te 60 to twój zapas na ruchy, celowanie i nadwyżki.
  * Idź małymi kartami, bij dużymi. Dziewiątka wydana na ruch boli do końca gry.
  * Jill prawie nie musi chodzić: jedną małą kartą celuje, zamiast nią iść. Chodzi głównie Jack.
+ * Punkt oddany za dojście do celu to zwykle zaoszczędzona karta i tura. Licz jednak, czy na końcu zostanie 10.
  * Patrz krok dalej: walet zabity po drodze do damy to zaoszczędzony ruch.
 
 
 Skąd te liczby (sim/jackjill.mjs, bot Stolika)
 
- * Wygrane, Jack i Jill osobno: przypadkowy 0%, prosta reguła 39%, mocny (1000 prób na ruch) 71% (300 partii, błąd 3), z pięć razy dłuższym namysłem 87% (60 partii, błąd 4). Dlatego zasady zostają bez zmian.
- * Mocny w odmianach: razem 89%, z koroną 48% (po 150 partii, błąd 3-4). Prosta reguła: 48 i 25%.
- * Medale mocnego: złoto 12%, srebro 28%, brąz 22%, wygrana bez medalu 8%.
- * Partia to ok. 18 tur: 6 ruchów Jacka, 1-2 Jill, 10 ataków (połowa w punkt), jeden odpoczynek.
- * Bez jokerów mocny wygrywa 45%. Bez trafień w punkt 11%: nadwyżki zjadają zapas. Gdy Jill nie chodzi wcale, 75%, a bez odpoczynku 72%, czyli tyle samo co zwykle.
+ * Wygrane, Jack i Jill osobno: przypadkowy 0%, prosta reguła 66%, mocny (1000 prób na ruch) 86% (150 partii, błąd 3). Z koroną: prosta 57%, mocny 73% (60 partii, błąd 6). Razem: prosta 66%, mocny 82% (60 partii, błąd 5).
+ * Medale mocnego: złoto 5%, srebro 37%, brąz 45%. W partii oddaje ok. 7 punktów.
+ * Po co oddawanie punktów: tury bez ataku i bez dojścia Jacka do celu to w oryginale 22% (prosta reguła), a z punktami 7%. U mocnego 8% i 1%. Tur z co najmniej dwiema takimi możliwościami jest 54% zamiast 36% (prosta reguła).
+ * Próg 10: bez niego prosta reguła wygrywa 94%, bo punkty można wydać do zera.
+ * Odrzucone: atak dopłacony punktami też punktuje. Prosta reguła wygrywa wtedy 92-95%, a mocny wszystko (72 partie).
+ * Partia to ok. 19 tur: 6-7 ruchów Jacka, 1-2 Jill, 10 ataków, jeden odpoczynek.
+ * Oryginał (punkty na koniec): prosta reguła 40%, mocny 71% (300 partii, błąd 3), z pięć razy dłuższym namysłem 87% (60 partii, błąd 4). Razem 89%, z koroną 48%. Bez jokerów 45%, bez trafień w punkt 11%.
