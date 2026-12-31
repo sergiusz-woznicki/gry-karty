@@ -1,7 +1,8 @@
 ŚWIAT BEZ MAPY: SZKIC (2026-12-31)
 Zlecenie usera: otwarty świat z wymiarem przestrzennym, bez mapy z kart, pozycja tylko „wirtualna”; klimat wojenny (czołg) i/lub odkrywczy (badacz, planeta); świat z kart, moje akcje z talii, którą buduję; taktycznie i strategicznie, klimatycznie. Mogą być dwie gry na jednym trzonie.
 Stan: dwa działające prototypy, zmierzone botem. Na Stoliku nic nie ma, zasad w gry/ też nie. Dalej tylko za zgodą usera.
-Prototypy: sim/zagon.mjs (czołg), sim/planeta.mjs (badacz). Nazwy robocze.
+Prototypy: sim/zagon.mjs (czołg), sim/planeta.mjs (badacz). 
+Nazwa robocza wspólnej gry: ZAGON (głęboki rajd pancerny). Decyzja usera 2026-12-31: robić jedną grę, według propozycji na końcu.
 
 
 OCENA W SKRÓCIE
