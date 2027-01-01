@@ -1,0 +1,32 @@
+CARD CRAWLER I WARIANT POGŁĘBIONY (2027-01-01): przymiarka, bez decyzji usera
+Prototyp i pomiary: sim/crawler.mjs (opis ustawień na górze pliku). Zasady oryginału: _ref/zasady/card-crawler.txt.
+User: „5-10 minut brzmi jak pryszczyk bez głębi”, od razu myśleć nad wariantem pogłębionym.
+
+1. ORYGINAŁ: ZA ŁATWY I W JEDNĄ STRONĘ
+ * Wygrane: przypadkowy bot 0%, prosta reguła 91%, bot planujący 120 na 120. Zostaje gra o wynik: prosta reguła średnio 130, planujący 150 z 200.
+ * Talia ma jeden kierunek: wyższa karta jest lepsza do wszystkiego, kolor w ręce nic nie znaczy.
+ * O drodze decydujesz w ciemno.
+ * Luka: dama kier leczy 1 na każdy obieg talii, a dama karo obniża koszt obiegu do 1, więc można krążyć bez końca.
+
+2. WARIANT (robocza nazwa Trzy zamki)
+ W. Widok: wchodząc na pole, odkrywasz pola sąsiednie.
+ K. Kolory: trefl bije pełną wartością, pik blokuje pełną wartością, karo zagrane na ruch daje drugi krok za darmo (i punkty). Karta w cudzej roli liczy się jako 2. Pełny blok: piki użyte do bloku ranią potwora, a rany zostają, dopóki blokujesz w całości.
+ Z. Trzy zamki: po zabiciu Władcy następny zamek powstaje z kart, których nie masz (24 i Władca, silniejszy o 3). Talia i damy przechodzą dalej, leczysz 4. Oddane słabe karty wracają jako słabe łupy, a niezabrani królowie jako wrogowie.
+ D. Dama kier leczy raz 3 i odchodzi z gry (zamyka lukę).
+
+3. POMIARY WARIANTU, prosta reguła (obrona potwora 2x siła, chyba że napisano inaczej)
+ * Cały wariant 33% (800-1500 partii, błąd ok. 3 punktów); obrona 1,5x siła: 63%; dwa zamki zamiast trzech: 56%.
+ * Bez widoku 15%. Bez kolorów 81%. Bez nowej damy kier 21%, ale tam prosty bot wpada w chodzenie bez końca, więc to nie mówi o trudności.
+ * Jednostronna talia jest gorsza od mieszanej. Obrona 2x: mieszana 33%, piki 28%, trefle 11%, kara 0%. Obrona 1,5x: 63%, 49%, 43%, 1%.
+ * Nie zabierasz królów: 22%. Nie zabierasz dam: 1%. Nie zabierasz łupów: 0%.
+ * Ucieczka (bez niej 33%) i leczenie usuwaniem kart (bez niego 32%) prostej regule nic nie dają.
+ * Bot planujący: 87% (60 partii, błąd ok. 9 punktów), prosta reguła na tych samych rozdaniach 23%. W 39 ze 171 decyzji na partię odchodzi od prostej reguły z wyraźnym zyskiem; częściej blokuje pikami i częściej usuwa karty. W oryginale na ok. 110 decyzji różnica to 100% do 91%.
+
+4. CO JESZCZE NIE GRA
+ * Damy są obowiązkowe (bez nich 1%), a powinny być wyborem.
+ * Kara są za słabe jako własna droga (0%).
+ * Talia bota chudnie z 18 do 7 kart: usuwanie słabych kart może być zawsze dobre. Sprawdzić próg albo koszt.
+ * Długość: ok. 170 drobnych kroków na partię, czasu przy człowieku nie zmierzono. Potwory nadal są do siebie podobne.
+
+5. NIGHT DUNGEON NA LEKKO (pytanie usera, pomysł Claude'a, niemierzone)
+ Stolik podświetla dostępne pola; walet zamienia przejście tylko z polem obok, dama wypuszcza tylko z sąsiedztwa; przyciąga tylko król i można mu się oprzeć za pęknięcie; plansza 3x3 z oryginału.
