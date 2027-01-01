@@ -13,9 +13,9 @@ Kolejność:
  [ ] 1. Geeklista 202663 (tematyczne pasjanse na zwykłą talię), potem 301657 i 222958.
  [ ] 2. Traditional Deck 2021-2022: pełne listy zgłoszeń. Przy okazji nagrody za klimat ze wszystkich lat.
  [ ] 3. 54-Card rok po roku: wszystkie zgłoszenia na zwykłą talię, nie tylko zwycięzcy.
- [ ] 4. Traditional Deck 2023-2026 jeszcze raz, z opisów, pod klimat i scenariusze. Razem z tym gry z sekcji 3.
+ [ ] 4. Traditional Deck 2023-2026 jeszcze raz, z opisów, pod klimat i scenariusze. Razem z tym gry z sekcji 3 i odradzane z sekcji 4: czy któraś ma trzon albo pomysł wart przeróbki.
  [ ] 5. Reszta list z tabeli niżej, od góry.
-Wynik każdego kroku: poprawić tabelę, obiecujące gry wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
+Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
 
 KONKURSY NA BGG
  Konkurs            Rok        Zwycięzcy   Pozostałe zgłoszenia              Pod klimat i scenariusze
@@ -71,6 +71,7 @@ SŁOWA I DECYZJE USERA
  * Los jest jak sól do zupy: trochę zawsze dobrze, dużo nie. Bez niego robią się szachy i excel, z nim można zaryzykować i pójść w ciemno.
  * Mnóstwo małych zasad i wyjątków: raczej nie, chyba że Stolik może w nich odciążyć.
  * Ani duży los, ani dużo wyjątków nie skreśla gry z góry: oryginalny Mage Knight user lubił mimo mnóstwa małych zasad. To wady do zważenia z resztą.
+ * Nie tylko gotowce: szukamy też inspiracji i ciekawych pomysłów. Gra z wadami jest warta uwagi, gdy jej trzon albo jeden pomysł nadaje się na przeróbkę (jak Trzy zamki z Card Crawler, Nocny obchód z Night Dungeon, Dwa miasta z A Game of 2 Cities).
  * Dlaczego lekko: po dniu programowania gra ma dać odpocząć. Gdy liczba możliwości przytłacza i boli głowa, gra odpada (Kwadrat, Machiavelli).
  * Ciekawe decyzje: radość z budowania (buildery) albo z obrania słusznej drogi (brydż).
  * Budowanie talii i silnika: coś rośnie dzięki moim decyzjom i daje coraz większy efekt.
@@ -100,6 +101,7 @@ OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 38, ostatnia zmia
  * Zaciąg, dlaczego nie (słowa usera): rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf.
 
 PYTANIA DO KAŻDEGO KANDYDATA
+ * Czy warto wziąć całość, sam trzon do przeróbki, czy jeden pomysł? Wady oryginału (los, wyjątki, długość) skreślają grę dopiero, gdy trzon też nic nie daje.
  * Kim jestem i co robię? Czy zasady robią to, co temat, czy klimat jest tylko w nazwach?
  * Czy trzon uniesie nowe cele, postacie i scenariusze bez przerabiania zasad?
  * Czy w kolejnych partiach gram inaczej, bo karty i sytuacja pchają mnie w inną stronę?
@@ -126,6 +128,9 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, bez decyzji)
 DO SPRAWDZENIA PONOWNIE (Claude odradzał przed zmianą akcentu; zasady jeszcze raz pod klimat i scenariusze)
  * Dungeon Crawler X (N. Hr, 2022): solo, 3 scenariusze, thread/2896446. Układy pokerowe z ręki przeciw przeszkodom, wyścig do wyjścia. Odpadł m.in. przez wydruk mapy i karty postaci, a na Stoliku to nie problem.
  * Jeanne d'Arc: Siege of Orléans (2026): solo, 20 min, thread/3774584. Sześć twierdz, pod każdą zbierasz trójki pokerowe, wróg co rundę dokłada trzy karty. Porządna, ale układanie pokera i dodawanie, bez rozwoju. Pytanie, czy trzon uniesie scenariusze.
+ * Candlenight (2026): solo, 54 karty, thread/3763852. Lewy przeciw talii, po trzy na pokój; atut to twój „rycerz”, do tego dwa liczniki życia, fazy księżyca i klątwy. Dużo klimatu, ale karta wroga idzie w ciemno, więc dużo losu, i wiele wyjątków. Pytanie, czy trzon jest wart przeróbki, np. z odkrytą kartą wroga (pomysł Claude'a, niesprawdzony).
+
+INSPIRACJE (same pomysły do wzięcia, bez całej gry): jeszcze nic.
 
 DO DECYZJI USERA: nic.
 
@@ -165,7 +170,6 @@ ODRADZANE: LOCHY I PRZYGODA (zdanie Claude'a, można przywrócić)
  * Standard Deck Dungeon (J. Ames, 2018): 1-2 os. Wersja solo (J. Darwid, 1.1) przeczytana w całości, oryginał (13 stron) tylko początek, 2026-12-31. Loch z zakrytych ♠ i ♣ w stałym układzie 7x5, trzy losowe cele, wyjście. Walka i pułapki to losowanie jednej z pięciu kart (parzysta albo nieparzysta), potwory stoją, nic się nie rozwija. Z trzonu Gloomhaven są tylko pokoje.
  * Death to the Goblin King (J. Propati, konkurs 2024): solo, 2 talie, thread/3371498. Zasady (V5, 9 stron) przeczytane 2027-01-01. Cztery poziomy po 12 zakrytych kart w siatce 4x3: znajdź klucz i drzwi, pokonaj szefa, na końcu król. Walka to losowanie po jednej karcie 1-6 na stronę, aż ktoś padnie, bez ucieczki; pułapki też na los. Decyzje: którą zakrytą kartę odkryć (w ciemno), kiedy zużyć zwój albo miksturę, co kupić na bazarze. Przedmioty dają +1 albo +2, więc prawie nic nie rośnie.
  * Dungeon Bounty, Clear the Dungeon: z opisów na BGG, dobieranie kart i zbijanie figur, bez mapy.
- * Candlenight: solo, 54 karty, thread/3763852. Lewy przeciw talii (karta wroga w ciemno, atut to twój „rycerz”), po trzy lewy na pokój. Dwa liczniki życia, fazy księżyca, klątwy i dużo wyjątków, a o wyniku lewy w dużej mierze decyduje, co odkryje talia; autor sam pisze, że nie każdą partię da się wygrać.
  * Ascension: pagat, koop 2 os. Dwie talie, walka z potworami przez porównywanie kart; w stronę Regicide (ocena 1).
  * Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). Walka z figurami, w stronę Regicide (ocena 1), a decydują kości. Zasady czytane częściowo.
 
