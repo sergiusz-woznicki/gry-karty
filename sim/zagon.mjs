@@ -1,4 +1,4 @@
-// Zagon (szkic, świat bez mapy: „taśma świata”): czołg jedzie przez cztery krainy, po jednej talii na kierunek. Opis: info/_swiat-bez-mapy.txt
+// Zagon (szkic, świat bez mapy: „taśma świata”): czołg jedzie przez cztery krainy, po jednej talii na kierunek. Opis: info/szkice/_swiat-bez-mapy.txt
 // node sim/zagon.mjs [partii] [bot: losowy|prosty|mocny|plan] [próby, a przy plan szerokość] [ziarno] [wątków]; opcje w env: CELE=ile króli, PALIWO=, KRAJE=1 krainy w swoim kolorze (gorzej), BEZ=litery wyłączonych reguł:
 //   P pancerz wszędzie taki sam, F wrogowie nie objeżdżają, H wzgórza nic nie dają, M dam nie da się brać, Z nic nie bierzesz do talii, W wstecz niedozwolone, N naprawa nic nie daje
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'; import { mysl, kopia } from '../stolik/wspolne/bot.js'; import { los, tasuj } from '../stolik/wspolne/los.js'; import { fileURLToPath } from 'node:url';

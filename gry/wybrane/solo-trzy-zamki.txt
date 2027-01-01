@@ -1,0 +1,117 @@
+TRZY ZAMKI
+Solo, ok. 30 min. Zdobywasz trzy zamki, po jednym naraz. Po drodze zmieniasz karty w talii i z każdym zamkiem trafiasz na silniejszego Władcę.
+Talia: 43 karty: ♣ ♦ ♠ od asa do króla, z ♥ tylko J Q K, i jeden joker (Władca). As i dwójka liczą się jako 2. Do tego pionek i licznik życia.
+Pogłębiona przeróbka gry Card Crawler (J.-B. Vincent, 2016).
+
+W skrócie: karta to krok, cios, tarcza albo okup. Trefl bije, pik osłania, karo przekupuje. Znajdź Władcę i zabij go, zanim się wykrwawisz.
+
+
+Przygotowanie
+
+ * Twoja talia: A-6 ♣ ♦ ♠ (18 kart). Potasuj, weź 5 na rękę.
+ * Zamek: pozostałe 25 kart, czyli 7-10 ♣ ♦ ♠, wszystkie figury i Władca. Potasuj i ułóż zakryte w kwadrat 5x5.
+ * Masz 10 życia. Więcej mieć nie można.
+
+
+Tura
+
+ Rób, ile chcesz i na ile starczy kart. Zagrane karty idą na odrzucone.
+
+ KROK. Odrzuć dowolną kartę i wejdź na pole obok (nie po skosie). Pierwszy krok w zamku: na dowolne pole na brzegu.
+    * Odkryj pole, na które wchodzisz, i wszystkie obok niego.
+    * Zapłacone ♦ A-10? Następny krok w tej turze jest za darmo.
+    * Stoi tu żywy potwór? Dalej nie pójdziesz: pokonaj go, przekup albo ucieknij.
+
+ CIOS. Zagraj karty o sumie co najmniej równej obronie potwora. Ginie.
+
+ OKUP. Zagraj ♦ o sumie co najmniej równej sile potwora. Odchodzi na dobre, bez łupu. Władcy przekupić się nie da.
+
+ ŁUP. Na polu leży pokonany potwór, dama albo zwykła karta? Połóż tam kartę z ręki, a tę weź na odrzucone: jest już w twojej talii. Kto zostawia pokonanego potwora, traci go.
+
+ LECZENIE. Usuń kartę z ręki z gry: +1 życia. Q♥ daje +3.
+
+ KONIEC TURY. Stoisz przy żywym potworze? Atakuje. Potem dobierz do 5 kart.
+ Talia się skończyła? Przetasuj odrzucone. Kosztuje to 2 życia.
+
+
+Ile liczy się karta
+
+                 cios       blok       okup
+   ♣ A-10        cała       2          -
+   ♦ A-10        2          2          cała
+   ♠ A-10        2          cała       -
+
+ Figury nie biją i nie osłaniają. Nadają się na krok.
+ Władcę także ♦ biją w całości.
+
+
+Potwory: piki A-10, króle i Władca
+
+ * Siła: piki tyle, ile liczba (as 1), król 10, Władca 15, a w każdym następnym zamku o 2 więcej.
+ * Czujne (parzyste piki i K♣): obrona równa sile, ale atakują też od razu, gdy wejdziesz.
+ * Pozostałe: obrona półtora raza większa od siły, w górę. Siódemka ma 11, dziewiątka 14, król 15, Władca 23, 26 i 29.
+ * K♦ przekupisz za 5. K♥ nie ma ran z bloku. Przed K♠ nie ma ucieczki.
+
+ ATAK POTWORA. Zagraj karty na blok. Ile siły nie zablokujesz, tyle tracisz życia.
+ RANY. Zablokowałeś wszystko? ♠ użyte w bloku ranią potwora na tyle, ile są warte. O tyle mniej trzeba do ciosu, a gdy rany dojdą do obrony, potwór ginie. Gdy choć raz nie zablokujesz całości albo odejdziesz, rany znikają.
+ UCIECZKA. Dopiero gdy potwór raz już cię zaatakował. Usuń kartę z ręki z gry, strać 1 życia i przejdź na odkryte pole obok, na którym nie ma potwora. Z pola, którym wszedłeś, możesz też wyjść z zamku i wejść od nowa.
+
+Przykład: wchodzisz na 8♠. Parzysta, więc atakuje od razu z siłą 8. Blokujesz 6♠ i 3♦: 6 + 2 = 8, pełny blok, 8♠ ma 6 ran. Do zabicia brakuje 2.
+
+
+Walety, damy, króle
+
+ Walet działa raz, gdy wejdziesz na jego pole. Potem pole jest puste.
+    J♥ leczy 1.
+    J♦ odkrywa swój rząd i swoją kolumnę.
+    J♣ podnosi alarm: atakuje najsilniejszy odkryty potwór obok.
+    J♠ to zasadzka: strać 1 życia albo usuń kartę z ręki z gry.
+
+ Dama ♣, ♦ albo ♠ wzięta jako łup zostaje twoją towarzyszką i leży przed tobą. Karty A-10 jej koloru liczą się w całości w każdej roli: bije nimi, osłania i przekupuje. Towarzyszka jest jedna. Nowa zastępuje starą, a stara odchodzi z gry.
+ Q♥ idzie do talii i czeka na leczenie.
+
+ Król wzięty jako łup też idzie do talii. Daje punkty, ale w ręce nadaje się tylko na krok.
+
+
+Następny zamek
+
+ Władca zabity? Zamek zdobyty.
+ * +4 życia. Cała talia, ręka i towarzyszka zostają z tobą. Przetasuj karty i weź 5.
+ * Nowy zamek ułóż z Władcy i 24 losowych kart spośród tych, których nie masz. Wracają więc karty usunięte i oddane, także słabe ♠ jako słabe potwory.
+
+
+Koniec
+
+ Wygrywasz po trzecim Władcy. Przegrywasz, gdy spadniesz do 0 życia albo zostaniesz bez kart.
+ Punkty po wygranej: życie, do tego liczby wszystkich ♦ A-10 w talii i po 10 za króla.
+
+
+Odmiany
+
+ * Dwa zamki albo jeden: krócej i łatwiej.
+ * Silniejszy Władca: w każdym następnym zamku o 4 więcej.
+
+
+Podpowiedzi
+
+ * Pierwsza dama zmienia grę. Zbieraj potem karty jej koloru. Najsłabsza jest dama ♠: gdy trafisz inną, rozważ zamianę.
+ * Mała talia jest mocna, ale częściej się tasuje. Usuwanie kart kosztuje więc i życie, i punkty.
+ * Widzisz pola obok. Do czujnego wchodź z kartami na blok, do pozostałych z kartami na cios.
+ * Władca nie ucieknie. Najpierw się wzmocnij, ale nie krąż bez celu: każde tasowanie boli.
+
+
+Zmiany względem pierwowzoru
+
+ Od Card Crawlera różnią ją: trzy zamki zamiast jednego, odkrywanie pól obok, role kolorów, okup, rany z bloku, czujne potwory, moce królów, jedna towarzyszka zamiast czterech stałych mocy dam, nowe J♦ i J♣ oraz punktacja.
+
+
+Skąd te liczby (sim/trzyzamki.mjs, bot Stolika)
+
+ * Wygrane, trzy zamki: bot planujący 93% (160 partii, błąd 4), prosta reguła 68% (2000 partii, błąd 2), przypadkowy gracz 0%.
+ * Silniejszy Władca: planujący 75% (64 partie, błąd 11), prosta reguła 43%.
+ * Krócej, prosta reguła: dwa zamki 80%, jeden 87%.
+ * Co znaczą reguły (prosta reguła, całość 68%): bez łupów 0%, bez dam 22%, bez okupu 63%, bez zabierania królów 68%.
+ * Damy: gdy prostej regule wolno brać tylko ♣, wygrywa 69%, tylko ♦ 67%, tylko ♠ 36%. Dama ♠ jest najsłabsza.
+ * Zbieranie jednego koloru: ♦ 62%, ♠ 57%, ♣ 54%, po równo 68%.
+ * Leczenie usuwaniem kart nie jest konieczne: bez niego planujący wygrywa tak samo (94%), a punktów ma więcej, średnio 50 zamiast 37.
+ * Partia planującego to ok. 50 tur i 148 decyzji, licząc każdy krok. Trzydzieści minut to szacunek, nie pomiar.

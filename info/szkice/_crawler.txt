@@ -1,4 +1,4 @@
-CARD CRAWLER I WARIANT POGŁĘBIONY (2027-01-01): przymiarka, bez decyzji usera
+CARD CRAWLER I WARIANT POGŁĘBIONY (2027-01-01): przymiarka. ZROBIONE 2027-01-01 za zgodą usera: Trzy zamki [solo-trzy-zamki] i Nocny obchód [solo-nocny-obchod]. Końcowe reguły i liczby są w ich zasadach; niżej stan sprzed dostrojenia.
 Prototyp i pomiary: sim/crawler.mjs (opis ustawień na górze pliku). Zasady oryginału: _ref/zasady/card-crawler.txt.
 User: „5-10 minut brzmi jak pryszczyk bez głębi”, od razu myśleć nad wariantem pogłębionym.
 
@@ -28,5 +28,5 @@ User: „5-10 minut brzmi jak pryszczyk bez głębi”, od razu myśleć nad war
  * Talia bota chudnie z 18 do 7 kart: usuwanie słabych kart może być zawsze dobre. Sprawdzić próg albo koszt.
  * Długość: ok. 170 drobnych kroków na partię, czasu przy człowieku nie zmierzono. Potwory nadal są do siebie podobne.
 
-5. NIGHT DUNGEON NA LEKKO (pytanie usera, pomysł Claude'a, niemierzone)
+5. NIGHT DUNGEON NA LEKKO (pytanie usera; zrobione jako Nocny obchód)
  Stolik podświetla dostępne pola; walet zamienia przejście tylko z polem obok, dama wypuszcza tylko z sąsiedztwa; przyciąga tylko król i można mu się oprzeć za pęknięcie; plansza 3x3 z oryginału.

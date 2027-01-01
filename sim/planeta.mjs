@@ -1,4 +1,4 @@
-// Planeta (szkic, świat bez mapy: „taśma świata”): badacz, lądownik, znaleziska w talii. Opis: info/_swiat-bez-mapy.txt
+// Planeta (szkic, świat bez mapy: „taśma świata”): badacz, lądownik, znaleziska w talii. Opis: info/szkice/_swiat-bez-mapy.txt
 // node sim/planeta.mjs [partii] [bot: losowy|plan] [szerokość] [ziarno] [wątków]; env: DNI=, BEZ=litery wyłączonych reguł: G góry nic nie pokazują, J bez jaskiń, K kolor nic nie daje, M bez modułów, S szlak nie jest tańszy
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'; import { kopia } from '../stolik/wspolne/bot.js'; import { los, tasuj } from '../stolik/wspolne/los.js'; import { fileURLToPath } from 'node:url';
 const E = (k, d) => process.env[k] !== undefined ? +process.env[k] : d; export const U = { dni: E('DNI', 5), bez: process.env.BEZ || '' }; const bez = x => U.bez.includes(x);

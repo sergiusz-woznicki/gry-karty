@@ -1,0 +1,81 @@
+NOCNY OBCHÓD
+Solo, ok. 10 min. Jesteś strażnikiem lochu we śnie. Korytarze co noc prowadzą gdzie indziej, a zamknięte Koszmary krzyczą. Zamknij wszystkie, zanim sen pęknie.
+Talia: 36 kart: A-7 i 10 J Q K w ♠ ♦ ♣ (bez 8 i 9) oraz A-9 ♥. Do tego pionek.
+Lżejsza wersja gry Night Dungeon (Qu1rr3l i jego brat, 2024), na małej planszy 3x3.
+
+W skrócie: chodzisz korytarzami i na każdym pustym polu zamykasz Koszmara. Sen musi w końcu pęknąć, ale dopiero wtedy, gdy wszystko jest odkryte i zamknięte.
+
+
+Przygotowanie
+
+ * Pola (9 kart): A♠ A♦ A♣ 2♠ 3♠ 4♦ 5♦ 6♣ 7♣. Ułóż odkryte 3x3. A♠ w lewym górnym rogu, A♦ na prawo od środka, A♣ pośrodku na dole, reszta losowo.
+ * Koszmary (9 figur ♠ ♦ ♣): odłóż po jednym królu, damie i walecie. Potasuj je i ułóż w rząd: to krążące. Pozostałe sześć połóż losowo na polach, po jednym, ale nie na asach.
+ * Korytarze (9 kart): 2♦ 3♦ 4♣ 5♣ 6♠ 7♠ 10♠ 10♦ 10♣. Potasuj i połóż po jednym zakrytym na każdym polu.
+ * Pęknięcia: dziewięć kart ♥, obok planszy.
+ * Zacznij na wybranym asie i od razu rozegraj tam turę od punktu 2.
+
+
+Dokąd prowadzi korytarz
+
+ * Liczba 2-7 prowadzi na dwa pola: na pole z tą samą liczbą i na pole obok w stronę koloru: ♠ w górę, ♦ w prawo, ♣ w dół.
+ * Dziesiątka prowadzi na każde inne pole swojego koloru.
+ * Plansza się zawija: nad górnym rzędem jest dolny, na prawo od prawej kolumny lewa.
+
+
+Tura
+
+ 1. IDŹ na pole, do którego prowadzi korytarz pod tobą. Zakryty korytarz na nowym polu odkryj.
+    Król przyciąga: gdy korytarz prowadzi do króla, musisz iść do króla. Możesz się oprzeć i pójść gdzie indziej, ale wtedy pęka pole, na które idziesz. Gdy już jest pęknięte, oprzeć się nie da.
+
+ 2. KOSZMAR.
+    * Pole puste: zamknij na nim jednego z trzech pierwszych krążących. Krzyczy.
+    * Pole zajęte: krzyczy ten, kto tu siedzi. Potem możesz go wypuścić na koniec rzędu krążących.
+
+ 3. PĘKNIĘCIE. Stoisz na pękniętym polu? Pęka jeszcze jedno, dowolne.
+
+ Pęknięcie: połóż ♥ pod polem, które jeszcze nie pękło.
+
+
+Krzyki
+
+ * Walet: zamień korytarz pod tobą z korytarzem pola obok. Jeśli tamten był zakryty, odkryj go.
+ * Dama: wypuść Koszmara z pola obok na koniec rzędu krążących. Nie ma tam nikogo? Nic się nie dzieje.
+ * Król: pęka pole obok, które wybierzesz. Wszystkie obok już pękły? Dowolne inne.
+
+ Obok to w górę, w dół, w lewo i w prawo, także przez brzeg.
+
+
+Koniec
+
+ Gra kończy się, gdy pęknie dziewiąte pole. Wygrywasz, jeśli wszystkie korytarze są wtedy odkryte i nikt nie krąży.
+ Przegrywasz też, gdy nie masz dokąd pójść.
+
+
+Trudniej
+
+ Zacznij z jednym albo dwoma losowymi polami już pękniętymi.
+
+
+Podpowiedzi
+
+ * Pęknięć jest dziewięć i każde w końcu musi się zdarzyć. Nie chodzi o to, żeby ich unikać, tylko żeby ostatnie przyszło w dobrej chwili.
+ * Walet odkrywa korytarz, na którym nie musisz stawać, i od razu daje ci nową drogę.
+ * Damę zamykaj tam, gdzie obok jest pusto.
+ * Pęknięte pole kosztuje przy każdej wizycie. Niech pękają te, na które już nie wrócisz.
+
+
+Zmiany względem pierwowzoru
+
+ Night Dungeon ma planszę 3x4, a wariant 3x3 jest w nim dla jednej osoby. Tutaj:
+ * walet nikogo nie odpycha i zamienia tylko korytarz pod tobą z sąsiednim (tam dowolne dwa poza twoim),
+ * dama i król działają na pola obok (tam na dowolne),
+ * królowi można się oprzeć.
+
+
+Skąd te liczby (sim/obchod.mjs, bot Stolika)
+
+ * Wygrane: bot planujący 77% (200 partii, błąd 6), a gdy myśli ponad trzy razy dłużej, 87% (60 partii, błąd 9). Prosta reguła, która patrzy na jeden ruch, 1%, przypadkowy gracz 0%.
+ * Pęknięcia na starcie: jedno 62%, dwa 40% (po 200 partii, błąd 7).
+ * Partia to ok. 9 tur i 28 decyzji, średnio z 2,9 możliwości. Co czwarty ruch po korytarzach jest wymuszony.
+ * Planujący opiera się królowi raz na partię, czyli w ponad połowie przypadków, gdy może. Zamkniętego Koszmara wypuszcza raz na osiem partii.
+ * Przymiarka na tym samym planie 3x3 (60 partii, błąd do 13): oryginalne reguły dają ruch wymuszony w 55% przypadków i 50% wygranych, lżejsze 16% i 83%.

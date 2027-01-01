@@ -1,4 +1,4 @@
-// Zagon, drugi trzon: czołg + kolor terenu + baza (zdobycz działa w talii, liczy się dopiero odwieziona) + patrole w drodze powrotnej. Opis: info/_swiat-bez-mapy.txt; pierwszy trzon: sim/zagon.mjs
+// Zagon, drugi trzon: czołg + kolor terenu + baza (zdobycz działa w talii, liczy się dopiero odwieziona) + patrole w drodze powrotnej. Opis: info/szkice/_swiat-bez-mapy.txt; pierwszy trzon: sim/zagon.mjs
 // node sim/zagon2.mjs [partii] [bot: losowy|plan] [szerokość] [ziarno] [wątków]; env: CEL= punkty do odwiezienia, PALIWO=, REKA=, RANA= co ile trafień ręka mniejsza o kartę (0: wcale), PANCE= przy ilu takich koniec, KROL= punkty za króla, BEZ=litery wyłączonych reguł:
 //   K kolor terenu nic nie daje, B bazy nie ma (zdobycz liczy się od razu), R puste miejsca zostają puste (bez patroli), P pancerz wszędzie 8, F wrogowie nie objeżdżają, W bez wstecznego, L las nie kryje, D bez dam, N bez naprawy, Z nic nie bierzesz do talii
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'; import { los, tasuj } from '../stolik/wspolne/los.js'; import { fileURLToPath } from 'node:url';
