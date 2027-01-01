@@ -1,5 +1,5 @@
 ZAGON
-Solo, ok. 30 min. Czołg w nieznanym kraju: jedziesz w głąb, zbierasz zdobycz i musisz z nią wrócić. Pomysł własny (2026).
+Zagon pancerny: wypad czołgiem na tyły wroga. Solo, ok. 30 min. Jedziesz w głąb nieznanego kraju, zbierasz zdobycz i musisz z nią wrócić. Pomysł własny (2026).
 Talia: 52k, bez jokerów. Do tego kartka na położenie bazy i paliwo albo dwie kostki. Najwygodniej na Stoliku.
 
 W skrócie: mapy nie ma. Karty leżą wokół ciebie i podjeżdżają, gdy jedziesz. Zdobycz idzie do twojej talii i od razu pomaga, ale punkty daje dopiero oddana w bazie.
@@ -64,13 +64,18 @@ Jak jedzie świat
 
 Gdy jedziesz o jedno pole:
  * karty z przodu podchodzą o jedno pole. Karta z odległości 1 leży teraz pod tobą.
- * karty z tyłu i ta, na której stałeś, oddalają się o jedno pole. Co wyjdzie poza horyzont, wraca na wierzch swojego stosu. Nic nie wyszło: połóż tam zakryty znacznik pustego miejsca.
+ * karty z tyłu i ta, na której stałeś, oddalają się o jedno pole. Co wyjdzie poza horyzont, wraca na wierzch swojego stosu. Wychodzi kilka kart z jednego pola: wraca najwyższa, reszta idzie na spód rezerwy. Nic nie wyszło: połóż tam zakryty znacznik pustego miejsca.
  * karty z boku w odległości 2 i 3 zostają na swoich miejscach. Z odległości 1 zostają w tyle: czołg i król jadą za tobą (odległość 1 z tyłu), reszta idzie na spód rezerwy.
  * na horyzoncie z przodu odkryj następną kartę stosu. Puste miejsce: wjeżdża tam patrol z rezerwy.
 Dlatego droga powrotna to te same miejsca w odwrotnej kolejności, tylko że pustki po zabranych kartach zajęły patrole.
 
 Położenie bazy zapisuj dwiema liczbami, np. „3 na południe, 2 na wschód”.
-Stos jest pusty i z przodu nic nie leży: to koniec kraju, dalej nie pojedziesz.
+
+KRAJ DOOKOŁA (zwykła gra)
+ * Kraj nie ma końca. Gdy stos z przodu jest pusty, odkryj kartę od spodu stosu z przeciwnej strony. Za królem i asem zaczyna się więc dalszy koniec kraju po drugiej stronie bazy.
+ * Po 17 polach w jedną stronę jesteś znowu w tym samym miejscu. Położenie bazy zapisuj krótszą drogą: 9 na południe to 8 na północ.
+KRAJ Z KOŃCEM (do wyboru)
+ * Stos jest pusty i z przodu nic nie leży: dalej nie pojedziesz. Od bazy do końca jest 8 pól.
 
 
 Wrogowie
@@ -103,6 +108,10 @@ Inne cele
  * SZTANDAR: przywieź do bazy jednego króla. Nic innego się nie liczy.
  * ZWIAD: oddal się od bazy na 6 pól w trzech z czterech kierunków, a potem wróć. Liczy się położenie względem bazy, nie to, co po drodze.
  * PRZEBICIE: oddaj karty za 13 punktów. Gdy zabierasz króla, baza przenosi się tam, gdzie stoisz.
+W trzech następnych punktów nie liczysz. Wykonaj zadanie i wróć do bazy:
+ * BOMBA: stań na asie (wrogiego najpierw pobij) i zagraj dowolną kartę: ładunek podłożony, as wypada z gry. Wybucha na koniec trzeciej tury, licząc tę. Musisz być wtedy co najmniej 4 pola dalej, inaczej przegrywasz.
+ * ODBICIE JEŃCÓW: dwaj jeńcy siedzą pod dwiema z czterech dziesiątek, potrzebni są obaj. Zabierasz dziesiątkę i wtedy sprawdzasz. Bez Stolika: weź z drugiej talii dwie czarne i dwie czerwone karty, połóż po jednej zakrytej przy nazwie każdego koloru, czarna to jeniec. Od pierwszego odbitego na koniec każdej tury poza bazą na horyzont za tobą wjeżdża patrol z rezerwy.
+ * KONWÓJ: W♥ wyjmij z rezerwy, to konwój. Wylosuj kierunek. Konwój startuje 8 pól od bazy po przeciwnej stronie i na koniec każdej twojej tury jedzie o 1 pole w tym kierunku, drogą przez bazę. Zapisuj jego położenie tak jak bazy. Widać go, gdy stoisz na tej drodze nie dalej niż 3. Nie strzela, ale blokuje przejazd, a gdy najedzie na ciebie, przeskakuje na drugą stronę. Żeby go pobić, dobij do 22. Potem zabierz wrak i wróć. W kraju dookoła jedzie bez końca, w kraju z końcem ucieka po 17 turach i przegrywasz.
 
 
 Czołgi
@@ -120,7 +129,16 @@ Utrudniają:
  * DALEKIE DZIAŁA: działa i królowie strzelają też z horyzontu.
  * POŚCIG: po każdym tasowaniu twojej talii patrol z rezerwy wjeżdża na horyzont za tobą.
  * KRÓTSZA WYPRAWA: cel o 4 punkty mniejszy, paliwa o 4 mniej. W zwiadzie wystarczy oddalić się na 5 pól, w sztandarze zmienia się tylko paliwo.
+ * ZASADZKI: w ruinach i wrakach ktoś może siedzieć. Gdy zabierasz kartę poza bazą, odkryj wierzch rezerwy. Patrol mniejszy od zabranej karty wyjeżdża tuż obok, z prawego boku czołgu, inny wraca na spód. Możesz najpierw przeszukać pole: zagraj dowolną kartę, a zasadzki tu nie będzie. Piątkom nic nie grozi, przy damie i królu uważaj zawsze.
 Zmieniają grę:
+ * CZOŁG-AS: W♠ wyjmij z rezerwy. Po pierwszym tasowaniu wjeżdża na horyzont za tobą. Strzela jak walet, ale żeby go pobić, dobij do 14. Pobity ucieka bez wraku i wraca po następnym tasowaniu, tak samo gdy go zgubisz za horyzontem. Za trzecim razem jest pobity na dobre i zostaje wrak.
+ * MINY: ♥ od 5 do 10 leżące w kraju to miny (w rezerwie nie). Widać je z daleka.
+   Wjeżdżasz na minę: trafienie. Mina znika, zostaje zwykłe miejsce, które możesz zabrać.
+   ♦ zdejmuje minę spod ciebie albo z odległości 1, z dowolnej strony. To cała akcja tej karty. Kartę z miną połóż obok czołgu.
+   W dowolnej swojej turze poza bazą możesz ją za darmo postawić na polu w odległości 1 albo 2, z dowolnej strony, byle nie było tam wroga, miny ani zakrytej karty.
+   Wrogi czołg, który na koniec tury wjedzie na pole z miną, jest pobity. Podjeżdża i objeżdża zawsze według tych samych reguł, więc możesz tak stanąć, żeby trafił na minę.
+   Co czwarta mina nie odpala: odkryj kartę z drugiej talii, ♦ znaczy, że nic się nie dzieje i mina leży dalej.
+ * LOSOWE STARCIA: do każdej karty ognia i do każdego strzału wroga odkryj kartę z drugiej talii: czarna +1, czerwona -1. Wróg strzela, gdy z +1 przebiłby pancerz, więc równy pancerzowi albo o 1 większy trafia w połowie przypadków. Kto pudłuje, już się w tej turze nie rusza.
  * MGŁA: nowe karty leżą zakryte, dopóki nie podejdą na odległość 1. Zakrytego wroga nie możesz bić, ale on trafia jak zwykle i wtedy się odkrywa. Patrole widać od razu.
  * JEŃCY: walet jest wart 4, ale nie da się go zagrać. Do bazy zajmuje miejsce w talii i na ręce.
  * ROZKAZ: raz na turę następna karta działa tak, jakby miała każdy kolor naraz.
@@ -134,39 +152,56 @@ Scenariusze
 
 Gotowe zestawy, od najłatwiejszego. Liczby: ile partii na sto wygrywa gracz komputerowy i ile trwa tur.
 
-  Pierwszy wypad       81   30   łatwy, artyleria
-  Przebicie frontu     71   17   przebicie, ciężki czołg, pościg
-  Twarda skóra         57   23   ciężki czołg, dalekie działa
-  Zwiad we mgle        56   15   zwiad, lekki czołg, mgła
-  Bez dodatków         52   25   podstawowa gra
-  Na oparach           49   27   trudny, cysterna, dalekie działa
-  Łowca sztandarów     46   20   sztandar, niszczyciel
-  Szybki wypad         43   14   krótsza wyprawa
-  Po jeńców            38   25   lekki czołg, jeńcy
-  Bez odwrotu          15   19   trudny, pościg, dalekie działa
+  Pierwszy wypad       84   28   łatwy, artyleria
+  Polowanie na asa     80   23   czołg-as, artyleria, miny
+  Przebicie frontu     67   17   przebicie, ciężki czołg, pościg
+  Ładunek              62   16   bomba, miny
+  Dwaj we mgle         59   16   odbicie jeńców, mgła
+  Twarda skóra         58   23   ciężki czołg, dalekie działa
+  Trzy tury do wybuchu 55   13   bomba, trudny, czołg-as
+  Konwój o świcie      54   19   konwój, miny, losowe starcia
+  Zwiad we mgle        52   15   zwiad, lekki czołg, mgła
+  Szybki wypad         51   14   krótsza wyprawa
+  Na oparach           50   26   trudny, cysterna, dalekie działa
+  Bez dodatków         45   25   podstawowa gra
+  Miasto ruin          42   26   ciężki czołg, zasadzki
+  Łowca sztandarów     41   22   sztandar, niszczyciel
+  Po jeńców            37   24   lekki czołg, jeńcy
+  Bez odwrotu          27   18   trudny, pościg, dalekie działa
 
 
 Przewodnik po dodatkach
 
-Procent wygranych gracza komputerowego na średnim poziomie, gdy zmienia się tylko jedna rzecz. Punkt odniesienia to 52, błąd 4. Dobry gracz wygra częściej.
+Procent wygranych gracza komputerowego na średnim poziomie, w kraju dookoła, gdy zmienia się tylko jedna rzecz. Punkt odniesienia to 45, błąd 4. Dobry gracz wygra częściej.
 
-  poziom łatwy         58
-  poziom trudny        35
-  zwiad                55
-  przebicie            37
-  sztandar             27   najtrudniejszy cel
-  lekki czołg          34
-  ciężki czołg         60
-  niszczyciel          70   najłatwiejszy
-  dalekie działa       36
-  pościg               45
-  krótsza wyprawa      45   partia o połowę krótsza
-  rozkaz               52   czołg ginie w 3% partii, a nie w 20%
-  lepszy sprzęt        51   czołg ginie w 8% partii, a nie w 20%
-  jeńcy                60
-  mgła                 62   komputer się jej nie boi, człowiekowi będzie trudniej
-  cysterna             66   partia o jedną trzecią dłuższa
-  artyleria            71
+  kraj z końcem        38
+  poziom łatwy         47
+  poziom trudny        33
+Cele:
+  bomba                66   najłatwiejszy, partia krótsza o jedną trzecią
+  konwój               59
+  odbicie jeńców       58   partia krótsza o jedną trzecią
+  zwiad                51
+  przebicie            29
+  sztandar             21   najtrudniejszy
+Czołgi:
+  niszczyciel          72   najłatwiejszy
+  ciężki               61
+  lekki                27
+Dodatki:
+  zasadzki             28   najmocniejsze utrudnienie
+  dalekie działa       43
+  rozkaz               45   czołg ginie w 6% partii, a nie w 19%
+  pościg               46
+  losowe starcia       49   czołg ginie w 11% partii
+  czołg-as             50   trafień więcej, wygranych nie mniej
+  krótsza wyprawa      51   partia prawie o połowę krótsza
+  lepszy sprzęt        53   czołg ginie w 5% partii, a nie w 19%
+  jeńcy                54
+  miny                 57   na minach ginie średnio ponad dwa czołgi na partię
+  cysterna             58   partia o jedną trzecią dłuższa
+  mgła                 66   komputer się jej nie boi, człowiekowi będzie trudniej
+  artyleria            80
 
 Dwa utrudnienia naraz zrównoważ jednym ułatwieniem albo ciężkim czołgiem. Wygrywasz łatwo: weź trudny poziom.
 
@@ -181,9 +216,12 @@ Podpowiedzi
 
 Skąd te liczby (sim/zagon-stolik.mjs)
 
- * Gracz komputerowy układa całą turę naraz. Po 126-196 partii na liczbę, błąd ok. 4.
+ * Gracz komputerowy układa całą turę naraz. Procenty w scenariuszach i w przewodniku: po 196 partii na liczbę, błąd ok. 4, kraj dookoła.
+ * Dwa następne punkty są z wcześniejszej wersji, z kraju z końcem, gdzie zwykła gra dawała 52%. Dla kraju dookoła nie były powtarzane.
  * Lepsza gra dużo daje: gdy planuje pobieżnie, wygrywa 6%, zwykle 52%, a gdy liczy szerzej 71%.
  * Bez jednej reguły: bez patroli 21%, bez dam 34%, bez wstecznego 42%, bez naprawy 43% (i czołg ginie prawie dwa razy częściej), bez lasu 45%, pancerz wszędzie równy 44%, bez koloru terenu 48%, bez objazdów 56%. Pewny jest wpływ patroli i dam. Różnice do 10 punktów są na granicy błędu albo w niej.
  * Partia to ok. 25 tur i 180 decyzji. Trzydzieści minut to szacunek z liczby decyzji, nie pomiar.
+ * Miny: gdy czołgi na nie nie wpadają, komputer wygrywa 37% zamiast 57%. Zwabianie się więc opłaca.
+ * Konwój: przy sile 20 wygrywa 88%, przy 24 35%, stąd 22. Odbicie tylko jednego jeńca było za łatwe (80%).
  * Odpadły, bo nic nie zmieniały: noc, skrzynia na jedną kartę, zwiadowca. Dwa sztandary zamiast jednego: 0% wygranych.
  * Czy gra wciąga, komputer nie powie.

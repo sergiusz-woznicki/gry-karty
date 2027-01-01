@@ -7,11 +7,10 @@ const posortuj = t => t.slice().sort((a, b) => a - b), widok = (G, s, m, ja) => 
 // każdy legalny ruch gracza da się wyklikać tak jak na ekranie: jego znaczniki są na ekranie i aktywne po kolei, a na końcu wybiera się właśnie on
 // (tak wyszedł bug kupna w Zaciągu: rynek miał inne znaczniki niż ruchy, a klikający losowo test w Chrome klikał wtedy „Koniec zakupów”)
 function klikalne(G, s, m, rnd) {
-  if ((G.zaznacz && !(G.pola && G.pola(s))) || kto(G, s) !== 0) return; const L = G.ruchy(s); if (L.length < 2) return; const o = obraz(G, s, m, 0, {}), html = o.gora + Object.values(o.gracze).join('') + o.srodek + o.reka, jest = new Set([...html.matchAll(/data-t="([^"]+)"/g)].map(x => x[1]));
+  if ((G.zaznacz && !(G.pola && G.pola(s))) || kto(G, s) !== 0) return; const L = G.ruchy(s); if (L.length < 2) return; const naEkranie = zazn => { const o = obraz(G, s, m, 0, zazn.length ? { zazn } : {}), html = o.gora + Object.values(o.gracze).join('') + o.srodek + o.reka; return new Set([...html.matchAll(/data-t="([^"]+)"/g)].map(x => x[1])); }, jest = naEkranie([]);
   const proba = L.length > 30 ? Array.from({ length: 30 }, () => L[Math.floor(rnd() * L.length)]) : L;
   for (const r of proba) { const t = tokeny(G, s, r); if (!t) continue; const nazwa = () => `ruch „${String(G.etykieta ? G.etykieta(s, r) : r).replace(/<[^>]*>/g, '')}” (${t.join(' ')})`;
-    const brak = t.filter(x => !jest.has(x)); if (brak.length) assert.fail(`${nazwa()}: na ekranie nie ma ${brak.join(' ')}`);
-    const z = []; for (const x of t) { const d = podziel(G, s, L, z); if (!d.mozna.has(x) && !z.includes(x)) assert.fail(`${nazwa()}: po ${z.join(' ') || 'niczym'} nie da się kliknąć ${x}`); z.push(x); }
+    const z = []; for (const x of t) { if (!jest.has(x) && !naEkranie(z).has(x)) assert.fail(`${nazwa()}: po ${z.join(' ') || 'niczym'} na ekranie nie ma ${x}`); /* cel może się pojawić dopiero po wybraniu karty (mina w Zagonie) */ const d = podziel(G, s, L, z); if (!d.mozna.has(x) && !z.includes(x)) assert.fail(`${nazwa()}: po ${z.join(' ') || 'niczym'} nie da się kliknąć ${x}`); z.push(x); }
     const d = podziel(G, s, L, z); if (!d.gotowy || klucz(d.gotowy.r) !== klucz(r)) assert.fail(`${nazwa()}: po kliknięciu wszystkich wybiera się ${d.gotowy ? `inny ruch (${klucz(d.gotowy.r)})` : 'nic'}`); }
 }
 // tekst ekranu gracza 0 i wszystkie karty jako tekst (dziennik bota nie może wymienić karty, której gracz nie widzi)

@@ -27,6 +27,20 @@ ZAGON PO PIERWSZEJ PARTII USERA (2027-01-01, ocena 5; gra „obiecująca i warta
  Bot nie uwzględnia losowości starć przy ocenie zagrożenia, więc jego procenty ze starciami są zaniżone.
 
 
+ZAGON, WDROŻENIE DECYZJI USERA (2027-01-01): wszystko jest w stolik/gry/zagon.js jako opcje; G.v 2
+ Pomiary na module, 196 partii na liczbę, błąd ok. 4, szerokość 12; kraj dookoła, poziom średni, procent wygranych i tury. Te same liczby są w zasadach i w SCENARIUSZE; „bez jednej reguły” w zasadach zostało z kraju z końcem.
+   bez dodatków 45% 25 tur (zniszczony 19%) | kraj z końcem 38% 25 | łatwy 47% 31 | trudny 33% 20
+   zwiad 51% 19 | przebicie 29% 25 | sztandar 21% 24 | bomba 66% 16 | konwój (siła 22) 59% 18
+   lekki 27% | ciężki 61% | niszczyciel 72%
+   dalekie działa 43% | pościg 46% | krótsza 51% 14 | rozkaz 45% (ginie 6%) | sprzęt 53% (ginie 5%) | jeńcy 54% | mgła 66% | cysterna 58% 34 | artyleria 80%
+   starcia 49% (ginie 11%) | miny 57% | zasadzki 28% 26 | czołg-as 50% (4,9 trafienia na partię)
+   scenariusze: Pierwszy wypad 84% 28 | Przebicie frontu 67% 17 | Twarda skóra 58% 23 | Zwiad we mgle 52% 15 | Na oparach 50% 26 | Łowca sztandarów 41% 22 | Po jeńców 37% 24 | Bez odwrotu 27% 18 | Szybki wypad = krótsza | Bez dodatków 45%
+ Miny: samo wjeżdżanie na leżące nie opłacało się (0,9 czołgu na partię, 52% wobec 47% bez wpadania). Teraz ♦ zdejmuje minę na pancerz i stawia się ją za darmo do 2 pól: 2,4 czołgu na partię, 57% wobec 37%, gdy czołgi na miny nie wpadają.
+ Konwój: siła 16 100% (14 partii), 20 88%, 24 35% (po 48 partii). Zasadzka z tyłu 22%, z boku 28%. Czołg-as do pobicia za 11: 47%, za 14: 50%; nie utrudnia, tylko zmienia grę.
+ Odbicie jednego jeńca było za łatwe (80%, 12 tur), teraz dwóch jeńców: 58%, 16 tur.
+ Nowe scenariusze: Polowanie na asa 80% 23 | Ładunek 62% 16 | Dwaj we mgle 59% 16 | Trzy tury do wybuchu 55% 13 | Konwój o świcie 54% 19 | Miasto ruin 42% 26. Nieużyte: as i miny 47% 23, konwój i lekki czołg 22% 23 (komputer czeka przy bazie, średnio 0,4 trafienia na partię).
+
+
 ZAGON, DRUGI TRZON (2026-12-31, sim/zagon2.mjs): połączenie sprawdzone i działa
 Talia 52, solo. Cel: odwieźć do bazy zdobycz za 10 punktów, zanim skończy się paliwo (11).
  Szkic zasad
