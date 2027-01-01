@@ -15,7 +15,8 @@ Kolejność:
  [x] 3. 54-Card 2018-2026: przejrzane opisy wszystkich zgłoszeń, zasady albo wątki najciekawszych gier na zwykłą talię przeczytane; wynik w sekcjach 3 i 4. Na zwykłą talię jest tam tylko po kilka gier rocznie.
  [x] 4. Traditional Deck 2023-2026: przejrzane opisy wszystkich zgłoszeń, wątki albo zasady najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Trzy gry do ponownego sprawdzenia rozstrzygnięte. Pod 51. Stan, Osadników i Agricolę nic nie ma.
  [x] 5. Zwycięzcy solo i In-Hand na zwykłą talię, geeklista 279192, konkursy Solitaire i Two Player 2026: przejrzane, wynik w sekcjach 3 i 4. Najlepszy krok do tej pory: trzy gry do prototypów na później.
- [ ] 6. Reszta list z tabeli niżej, od góry. Przy okazji sprawdzić jeszcze raz gry odradzane za podobieństwo do Regicide: Ascension, Royal Rescue, Peak Warrior, One More Card?! (samo podobieństwo nie jest wadą, patrz sekcja 2).
+ [x] 6. Reszta list z tabeli i gry odradzane dawniej za podobieństwo do Regicide: przejrzane, wynik w sekcjach 3 i 4. Trzy gry do decyzji usera: Smuggle the Goods, Ascension i One More Card?!.
+ [ ] 7. Wybór pierwszego prototypu (decyzja usera). W tabeli niżej zostały już tylko listy z klasyką, raczej bez klimatu.
 Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
 
 KONKURSY NA BGG
@@ -41,11 +42,15 @@ LISTY I STRONY
  geeklista 301657, My big book of solo (53)            początki opisów; prawie to samo co 202663
  geeklista 222958, solo na zwykłą talię (130)          tytuły; prawie to samo co 202663
  konkursy solo i In-Hand, kategoria zwykłej talii      zwycięzcy z geeklisty 207777: wątki przejrzane
- wiki BGG, standard_deck_playing_card_games            nie ruszona
+ wiki BGG, standard_deck_playing_card_games            przejrzana, sama klasyka
  geeklista 279192, przeróbki lochu Scoundrel (12)      przejrzana, głównie aplikacje; nic nowego
- geeklisty 171804, 35075, 335582, wątek 2779344        nie ruszone
- geeklista 276783, solo lewowe                         nie ruszona
- gry sklepowe grywalne zwykłą talią                    nie szukane
+ geeklisty 171804 i 35075, wątek 2779344               przejrzane, sama klasyka
+ geeklista 335582, ulubione solo lewowe (19)           wszystkie opisy; nic nowego na zwykłą talię
+ geeklista 276783, solo lewowe (61)                    wszystkie opisy; nic nowego na zwykłą talię
+ geeklista 359346, solo na zwykłą talię (64)           wszystkie opisy; stąd Space Piracy
+ geeklista 326756, wyzwanie 52 gier                    część tytułów, głównie klasyka i gry już znane
+ wątek 3262222, gry w stylu TCG                        przeczytany; Duel 52, Hezzop i 52 Duels tylko z opisu
+ gry sklepowe grywalne zwykłą talią: geeklista 14369   wszystkie 377 pozycji, z tytułów i krótkich uwag
  geeklista 264858, nowoczesne solo (24 gry)            przejrzana, tylko pod Gloomhaven
  geeklista 357483                                      przejrzana prawie cała
  geeklisty 385605 i 350190                             pierwsze strony, głównie klasyka
@@ -61,10 +66,11 @@ LISTY I STRONY
 
 Droga gry: przeczytać zasady -> decyzja usera -> prototyp i pomiary -> zasady w gry/, Stolik, _spis.
 
-WĄTKI ZAMKNIĘTE
+WĄTKI ZAMKNIĘTE I OTWARTE
  * Gotowa baza pod Gloomhaven: nie ma (user 2026-12-31). Własny projekt tylko za jego zgodą.
  * Cywilizacja Poprzez Wieki: zrobione jako Dwa miasta. Race for the Galaxy: jest Industry.
  * Gry bez dostępnych zasad: sekcja 4.
+ * Vampire Tower (JG Guimarães, 2026): 1-4 os, 20-45 min, wieża wampirów, cztery postacie z rozwojem. Otwarte: zasady v1.3 są tylko w pliku do pobrania z BGG (filepage/332034), potrzebna zgoda usera.
 
 ==============================================
 2. CZEGO SZUKAMY
@@ -163,6 +169,30 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry). Ocena usera 2027-01-01: 
  * Pivot Pilot (J. Rose i G. Fischer, Solitaire 2026): solo, 54 własne karty, thread/3737333. Opis i początek wątku. Talia leży w pętli wokół statku: karta wsunięta pod inną uruchamia ją, a na koniec rundy zostają na wierzchu karty ze spodu, więc sam ustawiasz akcje na następną rundę.
  * Blockhead Adventures (A. Cannon, Solitaire 2026): solo, drukowane arkusze, thread/3731556. Opis i początek wątku. Drużyna na siatce w stronę Gloomhaven: odpoczynek oddaje siły, ale na stałe zabiera jedną akcję. Pięć scenariuszy.
 
+ Z kroku 6 (bez oceny usera):
+ * Space Piracy (J. Krebs, 2025): solo, kampania z pięciu różnych gier na jedną talię, thread/3474273. Zasady przeczytane, oprócz kilku stron z samymi obrazkami. Na początku wybierasz jeden z trzech statków, a on zmienia zasady w każdej z pięciu gier; kogo nie znajdziesz w grze 2, temu nie sprzedasz w grze 3; słaby wynik psuje następny start. Wzór na kampanię: jedna decyzja i jej skutki w kilku małych grach. Trzecia gra, Smuggle the Goods, osobno niżej; pozostałe cztery to pasjans, chodzenie w ciemno i dodawanie.
+ * Going Knowhere (G. Jewell, 2025): solo, 20-40 min, thread/3546467. Przeczytany opis i dwie strony wątku, bez pliku zasad. Każda wyprawa się kończy, ale za zdobyte kamienie kupujesz stałe umiejętności na następne; gracz pisze, że chce się zagrać jeszcze raz, żeby wypróbować nową. Sama gra to trafianie dokładnie w sumę, więc do wzięcia tylko rozwój między wyprawami.
+ * 52 Realms: Adventures (Postmark Games, 2024, płatna): solo, 20 min, thread/3767904. Tylko opis i dwie recenzje. Ta sama karta bywa potworem, jego ruchem, przedmiotem albo umiejętnością, a talia jest zegarem: każda runda walki i każde zboczenie z drogi ją skraca. Cztery lochy, każdy z jedną własną zasadą (labirynt wyrzuca na obrzeża, katedrę zalewa woda). Recenzent narzeka na los i na samo zbieranie punktów.
+ * Ripples and Branches (Matt, 2022): solo, 20 min, thread/2861040. Przeczytany opis i początek wątku. Poeta krąży po wsi, polu, lesie i nad strumieniem, zbiera natchnienie i oddaje haiku mecenasowi, a mecenasi się zmieniają. Spokojny klimat przewozu bez wrogów, blisko Muminków.
+ * Akuryō Taiji (ruri ruri games, 2019): solo, lewy, tylko opis z BGG. Demon gra z wierzchu swojej talii, a wygranymi kartami zamykasz pieczęcie, każda z innym warunkiem (trzy takie same, po dwie z dwóch kolorów). W każdej rundzie dochodzi nowy kolor.
+
+DO DECYZJI USERA (z kroku 6, nic nie zmierzone)
+ * Smuggle the Goods (J. Krebs, 2025, trzecia gra ze Space Piracy): solo, 15-25 min, thread/3474273. Zasady przeczytane prawie w całości, bez dwóch stron o ruchach wroga.
+   Trzon: przemytnik lata po siatce 3x3 z odkrytych kart. Talia startowa to same ♥. Kartami z ręki płacisz za ruch (suma nieparzysta: góra i dół, parzysta: lewo i prawo) i za towar (suma większa niż jego wartość). Towar wchodzi do twojej talii, więc wozisz go i nim płacisz, aż dowieziesz go do odbiorcy: ten chce swojego koloru i małych, średnich albo dużych kart. Dowiezione karty wypadają z talii na punkty. Wrogi statek sam wybiera cele i zabiera towar, a asem można go zestrzelić. Trzy przetasowania wroga i koniec.
+   Za: coś rośnie, a zakup i dostawa bolą (najlepsze karty są naraz napędem i punktami), rywal jest widoczny na mapie i da się go przewidzieć. Scenariusze: inny statek, inni odbiorcy, pościg, towar z terminem. Do tego gotowy wzór kampanii.
+   Przeciw: ciągłe dodawanie i parzystość (Stolik pokaże dostępne ruchy), ruchy wroga mają dużo drobnych zasad, sam autor pisze, że gra jest złożona.
+   Zdanie Claude'a: najlepsza z kroku 6, obok Pocket Spire najbliżej tego, czego szukamy.
+ * Ascension (pagat, invented): koop 2 os, 2 talie. Zasady aktu I przeczytane w całości; akt II tylko zapowiedziany. Dawny powód odradzania (podobieństwo do Regicide) był nietrafiony, to inna gra.
+   Trzon: każdy gracz to klasa z talią 13 kart jednego koloru: wojownik atakuje także ranami, łotrzyk za dwie karty zabija każdego, paladyn leczy, mag bije dwa razy. Na stole zawsze cztery potwory. Jedna karta bije jednego, gdy jest co najmniej równa, bez sumowania. Potwory twojej barwy oddają, a każda rana wchodzi do twojej talii jako martwa karta. Za zabicie potwora swojego koloru wyrzucasz z talii ranę albo słabą kartę. Co czwarta karta to figura, czyli mocniejszy wróg.
+   Za: talia, która się psuje i którą sam czyścisz, jak w Mage Knight; cztery różne postacie; prawie bez liczenia; scenariusze to inna talia potworów i inny szef. Solo można prowadzić dwie postacie.
+   Przeciw: ręka tylko trzech kart, więc los pewnie duży, a nowych kart się nie zdobywa; talia tylko chudnie. Nie znalazłem opinii graczy.
+   Zdanie Claude'a: dobry trzon do przeróbki: dołożyć zdobywanie kart i trasę. Łatwy do zmierzenia.
+ * One More Card?! (B. Rafael, Solitaire 2026): solo, 40 min, w aplikacji 20, thread/3761527, gra w sieci: one-more-card-eight.vercel.app. Zasady v0.65 przeczytane w całości.
+   Trzon: odkrywasz karty po jednej, aż powiesz dość; powtórzona liczba zeruje siłę ataku. Im więcej kart leży, tym mocniej działają kolory (leczenie, siła, osłona, wybór z kilku kart). Ostatnia karta decyduje o sile odwetu, ale zostaje na stałe jako legenda i wzmacnia swój kolor. Pokonani wrogowie (cztery piątki, potem szóstki, aż do króla) wchodzą do twojej talii.
+   Za: ryzyko wybierasz sam, talia i stałe moce rosną, a ostatnia karta to ciekawy dylemat: słaba mniej boli, a mocy daje tyle samo.
+   Przeciw: dużo dodawania i cztery liczniki (Stolik policzy), droga wrogów zawsze ta sama, klimat tylko w nazwach. Jeden gracz pisał, że wykonuje zasady zamiast decydować, drugi bawił się świetnie.
+   Zdanie Claude'a: niezła mała gra na Stolik, ale pod scenariusze słabsza od dwóch poprzednich.
+
 PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na wszystkie sześć, ale najpierw zbierać dalej)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
    Trzon: mapa z 18 zakrytych kart, talia startowa z samych dwójek i trójek, cztery karty na rękę. Kolor to zasób: ♦ odkrywa i rusza, ♠ walczy, ♣ przeszukuje, ♥ leczy albo dobiera; każda karta zakryta to 1 czegokolwiek. Pokonana karta wchodzi do twojej talii, figury zostają jako sojusznicy i dają zasób co turę, as podwaja. Zegar: co turę promieniowanie zabiera trzy karty z talii, która jest twoim życiem.
@@ -245,16 +275,17 @@ ODRADZANE: LOCHY I PRZYGODA (zdanie Claude'a, można przywrócić)
  * Bohatyrchuk (A. Wohlwill, konkurs 2021): solo, thread/2754410. Zasady przeczytane. Szpieg werbuje cele: suma zakrytych kart ma trafić w liczbę; dodawanie w ciemno.
  * Into the Crypt (M. Erceg, 54-Card 2022): solo, 10 min, thread/2817074. Z wątku: przeróbka Scoundrel, w każdej sali bierzesz trzy z czterech kart: potwór, broń albo leczenie. Gracz testowy wygrał raz na 30 partii, bo o wyniku decyduje tasowanie; autor wycofał grę.
  * Dungeon Bounty, Clear the Dungeon: z opisów na BGG, dobieranie kart i zbijanie figur, bez mapy.
- * Ascension: pagat, koop 2 os. Dwie talie, walka z potworami przez porównywanie kart; w stronę Regicide (ocena 1).
- * Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). Walka z figurami, w stronę Regicide (ocena 1), a decydują kości. Zasady czytane częściowo.
+ * Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). Z wątku: najciekawsze jest zbieranie armii i dawanie sobie znaków bez słów, a to w solo odpada; potem rzuty kostkami, na które masz mało wpływu, i dużo tabel.
  * Gob Crawl (S. Guerra, Traditional 2026): solo, 10-15 min, thread/3762020. Zasady przeczytane bez towarzyszy i wariantu bez końca. Dwa piętra po 12 odkrytych kart i ścieżka z kluczy; wszystko widać i wolno ją przebudowywać do skutku, czyli samo liczenie wariantów.
- * Peak Warrior (S. Spoelders, Traditional 2024): solo, thread/3400297. Z wątku: piramida szefów różniących się tylko życiem, w stronę Regicide (ocena 1).
+ * Peak Warrior (S. Spoelders, Traditional 2024): solo, 10-15 min, thread/3400297. Zasady v0.51 przeczytane w całości. Piramida figur, a na każdą sumujesz pięć kart do 15-25; trzy karty w kolorze dają małą premię. Gracz wygrał trzy na trzy, a wrogowie różnią się tylko życiem; nic nie rośnie.
  * Dead Ducks from Outer Space (D. Scurlock, Traditional 2023): solo, thread/3176455. Z wątku: zasady mają dziury, a gracz testowy przez trzecią część dnia dokładał karty bez znaczenia.
 
  * Omens & Bones (K. Woffinden, Solitaire 2026): solo, 20 min, thread/3716966. Zasady przeczytane bez ostatnich przykładów. Loch tylko w opowieści: dwiema kartami albo kostkami trafiasz w sumę z dokładnością do 3.
- * One More Card?! (B. Rafael, Solitaire 2026): solo, 40 min, thread/3761527. Z wątku: dobierasz, aż się powtórzy liczba; gracz pisze, że wykonuje zasady zamiast decydować. W stronę Regicide (ocena 1).
  * Zapanhak (A. Obren, 2019): solo, 15-30 min, thread/2231882. Z opisu i wątku: stwory z dwóch kart, atak i obrona, przeciw hordzie z talii; ciągłe dodawanie, nic nie rośnie.
  * Rest in Peace (T. More, 2018): solo, 15 min, thread/2020244. Z wątku: nawiedzony dom, ale oprócz zwykłej talii trzeba 29 drukowanych kart; którą salę się zamknie, mówią dobrane karty.
+
+ * Dueling Nobles (J. Carlucci, 2004): 2 os, kostki i żetony. Przeczytana większość zasad. Trzy figury na gracza, a pojedynek to figura, karta i rzut kostką; dodawanie, a autorzy list sami piszą, że dużo liczenia.
+ * Haunted Solitaire (K. Woffinden, 2024), Dead Center, Diavolo, Kinga, OverThrone: solo. Z opisów: zbijanie figur parami i sumami albo pozbywanie się kart; bez świata i scenariuszy.
 
 ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * 638 Squadron: 2026, solo, 10-15 min (thread/3761120). Z wątku: oczko, dobierasz do wartości celu; misje różnią się tylko liczbą celów.
@@ -265,6 +296,9 @@ ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * 22 Offerings: 2020, wymaga talii tarota.
  * Reszta Solitaire 2026, z samych opisów, i Two Player 2026, z początków wątków: własne karty, plansze, kostki albo kartka do rysowania. W Two Player nie znalazłem żadnej na zwykłą talię.
  * 13: 54, 2023. Z opisu: siatka 4x4 bez powtórzeń, sumy do 13; w stronę Kwadratu. Plik z zasadami zamknięty.
+ * Army Ants: 2008, 2 os. Ze streszczenia zasad: wszystkie karty odkryte na siatce, wyższa bije niższą; pełna informacja, samo liczenie.
+ * Druid's Duel, Viking Funeral, Cosmic Tilt: 2 os. Z opisów: zgadywanie wyboru rywala; zabawa w niszczenie kart; potrzebne karty postaci i notatki.
+ * Dracula vs Van Helsing: 2023, sklepowa, 2 os, da się zagrać zwykłą talią. Z opisu: pięć kart na pięć dzielnic, dobierasz i podmieniasz; spór o miejsca mamy lepszy w Patronach i Froncie.
  * Abroad: konkurs 2024, 10. solo. Trasa po oczkach kart i liczenie punktów co turę; samo optymalizowanie, 36 kostek.
  * Against The Clock: konkurs 2025, 3. solo. Dobieranie do dokładnej sumy, oczko w przebraniu wyścigu.
  * ACE Lobbyist: 54, 2018, solo, 10 min (thread/1932057). Z wątku: przekonywanie czterech posłów kartami; autor sam pisze, że to w dużej mierze los.
