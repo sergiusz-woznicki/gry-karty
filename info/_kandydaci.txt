@@ -140,7 +140,7 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, bez decyzji)
 3. KANDYDACI
 ==============================================
 
-INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warfare, Sandman, Megalithic, Samarra, the Gam & the Chase i Intercept userowi się podobają, 2027-01-01)
+INSPIRACJE (same pomysły do wzięcia, bez całej gry). Ocena usera 2027-01-01: wszystkie super, ze wszystkich kroków.
  * Card Hunter (Zakimos, 2016), thread/1540300: potwór to kilka stosów: głowa, skrzydła, szpony, ogon. Karty są naraz jego życiem i atakami, a ty wybierasz, przy której części stoisz i którą bijesz. Każdy potwór to inny układ stosów i własny szał, więc scenariusze robią się same (gryf odlatuje, bestia idzie na wioskę). Plik zasad na zwykłą talię i plik zasad podstawowych usunięte z sieci, jest tylko opis.
  * Aces of Warfare (M. Heiman, 2023), thread/3147429: jeden krótki trzon i 10 bitew, każda na jednej stronie z własnym celem i dwiema, trzema zasadami. Wzór na scenariusze. Sam trzon słaby: dwie karty mają się różnić dokładnie o 1, czyli odejmowanie. Przeczytane zasady ogólne i pierwsza bitwa.
  * Sentinel.exe (Wil Su, 2019), thread/2320787: obrona, która przegrywa, zmienia się, a ta, która wygrywa, zostaje; wróg sam dopasowuje się do gracza. Autor i gracz piszą, że gra się co partię tak samo.
@@ -155,7 +155,7 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warf
  * the Gam & the Chase (T. O'Brien, 54-Card 2026): 2 os, 20 min, thread/3783494. Przeczytany opis, wątek i 3 z 11 stron zasad. Zbieranie kart ze stołu jak w Cassino, w stronę Scopy (ocena 2), i własne karty. Pomysł: złowione karty to punkty albo zapłata za załogę z mocami, a załogę można postawić na jeden rzut w Białego Wieloryba: trafisz i wygrywasz od razu, chybisz i tracisz ludzi.
  * Intercept (M. Bishop, 54-Card 2025): koop 1-4 os, 20 min, geeklista 360114, własne karty. Tylko opis: mały oddział na mapie z czterech kart, a karta, którą wydajesz rozkaz, mówi też, co w tej turze zrobi wróg. Ten pomysł pasuje do Zagonu i Kni54ts.
 
- Z kroku 4 (bez reakcji usera):
+ Z kroku 4 (super):
  * Measure and Tempo (J. Zimmerman, Traditional 2024): 2 os, 10-30 min, thread/3376640. Zasady przeczytane w całości. Szermierka: całą grę masz tę samą rękę siedmiu kart. Najpierw krążycie: wymieniasz karty albo wystawiasz gardę, a wyższa garda wyznacza atut. Potem ktoś atakuje i gracie lewy; zwycięzca każdej lewy decyduje, czy odskoczyć z przewagą, czy bić dalej. Po starciu karty wracają na ręce, więc coraz lepiej znasz rękę rywala. Przeciw: gracz testowy boi się, że najlepiej wygrać jedną lewę i od razu odskoczyć. Nie na scenariusze, ale ciekawy pomysł na małą grę lewową.
  * Undergrowth (J. Mather, Traditional 2025): solo, 10-15 min, thread/3577980. Zasady przeczytane w całości. Jeże idą przez zarośla: w lewie są zawsze cztery kolory, każdy z innego miejsca (ręka, piramida, pętla, rząd), a kolor, który wygra, robi coś swojego: jeże dobierają, ptaki odsłaniają drogę, lis się wzmacnia, kolce mieszają ścieżkę. Figury to losowane utrudnienia i pomoce na partię. Sama gra to dodawanie i przeliczanie wariantów; do wzięcia kolor lewy jako skutek na mapie.
  * Dungeon Crawler X (N. Hr, 2022): solo, 3 scenariusze, thread/2896446. Przeczytane 3 z 7 stron zasad. Talii nigdy się nie tasuje: sam układasz odrzucane karty i przez to planujesz następne ręce, a rany zabierają karty z wierzchu. Losu nie ma wcale, więc całość to liczenie i powtarzanie na pamięć; do wzięcia samo układanie odrzutów.
