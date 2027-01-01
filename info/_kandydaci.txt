@@ -12,7 +12,7 @@ Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na po
 Kolejność:
  [x] 1. Geeklisty 202663, 301657 i 222958 (pasjanse na zwykłą talię): przejrzane, wynik w sekcjach 3 i 4.
  [x] 2. Traditional Deck 2021-2022: wszystkie 78 zgłoszeń przejrzane z opisów, zasady albo wątki najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Nagrody za klimat: 2023 Sandcastle Solitaire i 2024 Chapel (obie mamy), w 2021 i 2022 takiej nagrody nie było.
- [ ] 3. 54-Card rok po roku: wszystkie zgłoszenia na zwykłą talię, nie tylko zwycięzcy.
+ [x] 3. 54-Card 2018-2026: przejrzane opisy wszystkich zgłoszeń, zasady albo wątki najciekawszych gier na zwykłą talię przeczytane; wynik w sekcjach 3 i 4. Na zwykłą talię jest tam tylko po kilka gier rocznie.
  [ ] 4. Traditional Deck 2023-2026 jeszcze raz, z opisów, pod klimat i scenariusze. Razem z tym gry z sekcji 3 i odradzane z sekcji 4: czy któraś ma trzon albo pomysł wart przeróbki.
  [ ] 5. Reszta list z tabeli niżej, od góry.
 Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
@@ -26,10 +26,10 @@ KONKURSY NA BGG
  Traditional Deck   2024       sprawdzeni  opisy, tylko pod Gloomhaven       nie
  Traditional Deck   2025       sprawdzeni  opisy, tylko pod Gloomhaven       nie
  Traditional Deck   2026       brak        lista 49 gier, kilka przeczytane  częściowo
- 54-Card            2018-2025  sprawdzeni  nie                               nie
- 54-Card            2026       brak        nie                               nie
+ 54-Card            2018-2025  sprawdzeni  wszystkie opisy                   tak
+ 54-Card            2026       brak        wszystkie opisy (39 gier)         tak
  Zwycięzcy: czołówka każdej kategorii, w 54-Card tylko kategoria zwykłej talii. „Brak” przy 2026: wyników jeszcze nie sprawdzałem. Lat sprzed 2018 nie szukałem.
- Adresy: pełne listy zgłoszeń z opisami to geeklisty: 2021 289270, 2022 303649, 2023 321105, 2024 341924, 2025 363173; wyniki w geekliście 207777, s. 4-7; Traditional 2025 thread/3569158 (s. 5), 2026 thread/3761810 i designcontests.eu/list/traditionaldeck/2026 (starszych lat tam nie ma); 54-Card 2025 thread/3536713, głosowanie 2026 thread/3746297, inne lata thread/2159824 i wyszukiwarka forum 974620.
+ Adresy: pełne listy zgłoszeń z opisami to geeklisty: 2021 289270, 2022 303649, 2023 321105, 2024 341924, 2025 363173; wyniki w geekliście 207777, s. 4-7; Traditional 2025 thread/3569158 (s. 5), 2026 thread/3761810 i designcontests.eu/list/traditionaldeck/2026 (starszych lat tam nie ma); 54-Card, listy z opisami: 2018 thread/1893921, 2019 thread/2159824, 2020 thread/2313149 (drugi post), 2021 geeklista 283529, 2022 291068, 2023 317372, 2024 338815, 2025 360114, 2026 designcontests.eu/list/54card/2026. Na designcontests.eu są też listy 2026 innych konkursów, m.in. Solitaire (71 gier, /list/solitaire/2026) i Two Player (42, /list/twoplayer/2026).
 
 LISTY I STRONY
  Źródło                                                Stan
@@ -39,6 +39,8 @@ LISTY I STRONY
  geeklista 222958, solo na zwykłą talię (130)          tytuły; prawie to samo co 202663
  konkursy solo i In-Hand, kategoria zwykłej talii      tylko tytuły zwycięzców, lista pod tabelą
  wiki BGG, standard_deck_playing_card_games            nie ruszona
+ geeklista 279192, przeróbki lochu Scoundrel           nie ruszona; poleca ją Wil Su
+ konkursy Solitaire i Two Player 2026                  nie ruszone; adresy pod tabelą konkursów
  geeklisty 171804, 35075, 335582, wątek 2779344        nie ruszone
  geeklista 276783, solo lewowe                         nie ruszona
  gry sklepowe grywalne zwykłą talią                    nie szukane
@@ -149,6 +151,18 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warf
  * Invasion (2022): solo, 10-15 min, thread/2991061. Zasady przeczytane. Armia robotów idzie na miasto, a 12 figur to hakerzy: przejmujesz kartę wroga i uderzasz nią w jej sąsiadów, każdy kolor inaczej (wybuch wokół, cięcie w linii, rozbicie par, łańcuch coraz słabszych). Pomysł świetny na scenariusze (inny szyk armii, inni hakerzy), ale samej grze blisko do liczenia wariantów: pierwsze trzy rzędy odkryte i szukanie najdłuższego łańcucha.
  * Tosk, dawniej Hault (G. Jewell, 2021), thread/2760281: pojedynek na 2 osoby. Karta kosztuje tyle energii, ile ma oczek, a za energię, której nie wydasz, dobierasz karty: mocny cios teraz albo lepsza ręka potem. Sama gra to dodawanie ataku i obrony co rundę. Przeczytany opis i początek wątku, bez zasad.
 
+ * Megalithic (QuadNines, 54-Card 2023): 2-4 os, 20-40 min, thread/3130287. Zasady v1.6 przeczytane, bez opisów pojedynczych kart. Plemię z epoki kamienia: trzy osoby, każda robi jedną rzecz na turę. Za budowlę albo naukę płacisz kartami z ręki, a karta wsunięta pod osobę uczy ją: dwie takie same umiejętności otwierają nową akcję, trzecia i czwarta ją wzmacniają. Ta sama karta to więc zapłata, budowla albo umiejętność, w stronę Race for the Galaxy. Przeciw: każda karta ma własny tekst (na stole ściąga, na Stoliku to nie problem), walka i handel z targowaniem to dużo drobnych zasad, a autor nie zdążył dostroić. Zdanie Claude'a: do wzięcia sam pomysł z ludźmi, których uczy się kartami; nadaje się też na drużynę w scenariuszach.
+ * Samarra (M. Goadrich, 54-Card 2026): 2 os, 30 min, thread/3747043. Zasady v0.6.1 przeczytane w całości. Talia z dwóch talii: 5-10 po dwie. Śmierć zbiera karty tej samej wartości, Kupiec sekwensy w kolorze; Śmierć co rundę oddaje mu dwie karty i w tajemnicy typuje miasto, do którego on ucieknie. Dwie partie z zamianą ról. Klimat i nierówne role świetne, ale trzon to mały remik ze zgadywaniem jednego z czterech kolorów (GOPS i Mgła mają 1). Do wzięcia: wróg, który karmi cię kartami i przez to wie, dokąd pójdziesz.
+ * the Gam & the Chase (T. O'Brien, 54-Card 2026): 2 os, 20 min, thread/3783494. Przeczytany opis, wątek i 3 z 11 stron zasad. Zbieranie kart ze stołu jak w Cassino, w stronę Scopy (ocena 2), i własne karty. Pomysł: złowione karty to punkty albo zapłata za załogę z mocami, a załogę można postawić na jeden rzut w Białego Wieloryba: trafisz i wygrywasz od razu, chybisz i tracisz ludzi.
+ * Intercept (M. Bishop, 54-Card 2025): koop 1-4 os, 20 min, geeklista 360114, własne karty. Tylko opis: mały oddział na mapie z czterech kart, a karta, którą wydajesz rozkaz, mówi też, co w tej turze zrobi wróg. Ten pomysł pasuje do Zagonu i Kni54ts.
+
+NAJLEPSZY Z KROKU 3, CZEKA NA ZDANIE USERA
+ * Heart of the Spy (Ch. Butler, 54-Card 2022, wyróżnienie jury): solo, 15 min na misję, thread/2858372. Zasady v3.1 przeczytane w całości. Lewy szpiega przeciw trzem kolumnom kart.
+   Trzon: dwie rundy po pięć lew. Kolumny zawsze grają swoją odkrytą dolną kartę, ty dokładasz do koloru. Przed lewą możesz użyć umiejętności koloru, który leży odkryty: ♦ kradnie kartę na rękę, ♥ podmienia kartę w układzie misji, ♠ podgląda zakryte, ♣ przestawia karty w kolumnach.
+   Misja to układ 6-10 kart na stole. Jedna z nich mówi, ile dokładnie lew masz wziąć, a cały układ ma na koniec wyglądać tak, jak każe misja: same ♥, po dwie z każdego koloru, bez powtórek w rzędach. Kampania to 5 misji, trening i ucieczka po porażce; zebrane dowody wymieniasz na atut albo dodatkową umiejętność w następnej misji.
+   Za: dokładna liczba lew jak w The Crew i Ninety-Nine, umiejętności pasują do szpiega, a nowa misja to nowy układ i jedno zdanie celu, więc scenariusze robią się prawie same.
+   Przeciw: gracz testowy przeszedł kampanię za pierwszym razem i pisze, że karty można przekładać prawie bez końca, aż się zgodzą; to grozi liczeniem wariantów. Jest też zapamiętywanie. Pewnie trzeba ograniczyć liczbę umiejętności na lewę (pomysł Claude'a, niesprawdzony). Poza dowodami nic nie rośnie. Nic nie zmierzone.
+
 PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (user 2027-01-01: „brzmi świetnie”, ale najpierw zbierać dalej)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
    Trzon: mapa z 18 zakrytych kart, talia startowa z samych dwójek i trójek, cztery karty na rękę. Kolor to zasób: ♦ odkrywa i rusza, ♠ walczy, ♣ przeszukuje, ♥ leczy albo dobiera; każda karta zakryta to 1 czegokolwiek. Pokonana karta wchodzi do twojej talii, figury zostają jako sojusznicy i dają zasób co turę, as podwaja. Zegar: co turę promieniowanie zabiera trzy karty z talii, która jest twoim życiem.
@@ -204,6 +218,7 @@ ODRADZANE: LOCHY I PRZYGODA (zdanie Claude'a, można przywrócić)
  * Jack and the Joker Brothers' Den (K. Forbes, konkurs 2021): solo, thread/2785835. Z wątku: loch z odkrywanych po kolei kart; gracz testowy zginął od drugiej karty.
  * Crawlitaire (G. Jewell, konkurs 2021): solo, thread/2767432. Z wątku: zbijanie potworów parami, sekwensami i oczkiem; gracze piszą, że lochu nie czuć i mało się decyduje.
  * Bohatyrchuk (A. Wohlwill, konkurs 2021): solo, thread/2754410. Zasady przeczytane. Szpieg werbuje cele: suma zakrytych kart ma trafić w liczbę; dodawanie w ciemno.
+ * Into the Crypt (M. Erceg, 54-Card 2022): solo, 10 min, thread/2817074. Z wątku: przeróbka Scoundrel, w każdej sali bierzesz trzy z czterech kart: potwór, broń albo leczenie. Gracz testowy wygrał raz na 30 partii, bo o wyniku decyduje tasowanie; autor wycofał grę.
  * Dungeon Bounty, Clear the Dungeon: z opisów na BGG, dobieranie kart i zbijanie figur, bez mapy.
  * Ascension: pagat, koop 2 os. Dwie talie, walka z potworami przez porównywanie kart; w stronę Regicide (ocena 1).
  * Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). Walka z figurami, w stronę Regicide (ocena 1), a decydują kości. Zasady czytane częściowo.
@@ -212,6 +227,7 @@ ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * 13: 54, 2023. Z opisu: siatka 4x4 bez powtórzeń, sumy do 13; w stronę Kwadratu. Plik z zasadami zamknięty.
  * Abroad: konkurs 2024, 10. solo. Trasa po oczkach kart i liczenie punktów co turę; samo optymalizowanie, 36 kostek.
  * Against The Clock: konkurs 2025, 3. solo. Dobieranie do dokładnej sumy, oczko w przebraniu wyścigu.
+ * ACE Lobbyist: 54, 2018, solo, 10 min (thread/1932057). Z wątku: przekonywanie czterech posłów kartami; autor sam pisze, że to w dużej mierze los.
  * Alchemy: konkurs 2025, 8. solo. Co dzień jedna z czterech kart, cel zawsze ten sam (ósemki, dziewiątki, dziesiątki); jedna droga, dużo notowania.
  * Angler Solitaire: konkurs 2022, 5. solo. Składanie kart w jednakowe sumy do 13 na wiele sposobów; samo liczenie.
  * Auction Game: konkurs 2023, 2. wieloosobowa. 3-4 os, żetony; autor sam jeszcze wybierał między wersjami zasad.
@@ -226,10 +242,14 @@ ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * Edgar Shovelhands (K. Woffinden, konkurs 2025): solo. Czysta arytmetyka: różnica dwóch kart ma równać się trzeciej, ±1 za punkty.
  * Fano: 54, 2019. Tabela siedmiu kółek „kto kogo bije”, trudna do zapamiętania; reszta to zbieranie 8, 9 i 10.
  * FIRE: konkurs 2025, 8. wieloosobowa. Pożar szerzy się z dobranych kart, wybierasz tylko, którą zgasić; decyduje los.
+ * Gens: 54, 2018, 2-4 os (thread/1897051). Z wątku: rody rzymskie walczą o przewagę w kolorach, a karta oddana świątyni zwiększa szansę, że kolor zapunktuje. Częste remisy rozstrzyga kolejność; spór o te same miejsca mamy lepszy w Patronach i Froncie.
+ * Harvest: 54, 2021, 2-4 os (thread/2632898). Zasady przeczytane. Podawanie ręki sąsiadowi i zbieranie trójek siew, pielęgnacja, zbiór; gracz testowy wygrywał, zagrywając po prostu najdroższą pasującą kartę.
  * Hide and Seek: isaludo (Wil Su). Zgadywanie kolorów zakrytych figur; sama dedukcja z dużym losem.
  * Island of Cards: konkurs 2021, 2. solo. Z opisu autora: dokładanie karty o jeden wyższej albo niższej na siatce 7x7; decyduje dobieranie.
  * Jungle: pagat. Dwie talie; pojedynki na wyższą kartę, decyduje dobieranie.
+ * Karda: 54, 2026, 2 os (thread/3758578). Zasady przeczytane. Zajmowanie pól na siatce 5x5 z ruchami figur jak w szachach; abstrakt, dużo liczenia pól.
  * Mate, Besikovich's Game, Stucco, Parity, Abstrac, Packnstack: pełna informacja, samo liczenie.
+ * Mirus: 54, 2022, 2 os, 20 min (thread/2829461). Zasady przeczytane. Cywilizacja tylko w nazwach: zdejmowanie odkrytych kart z układu jak w 7 Cudach Świata: Pojedynek, a na koniec sumy i sekwensy na punkty; nic się nie buduje, mamy Dwa miasta.
  * Polarité: konkurs 2025, 3. wieloosobowa (thread/3569377). Pełna informacja, samo liczenie.
  * Portraits: pagat, solo, rynek. Płacenie sumą w kolorze, a szósty portret w złym momencie od razu kończy grę; mamy Card Capture i Deck of Spies.
  * QUINT: konkurs 2024, 7. wieloosobowa. Tylko 3-5 os; pozbywanie się kart z wyborem, za co punkty. Zasad nie czytałem, tylko opis.
@@ -238,6 +258,7 @@ ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * River Black: konkurs 2025, 6. solo. Oczko na trzech stosach: samo dodawanie do 21.
  * RoboRummy: konkurs 2024, 5. wieloosobowa. Zbieranie grup i sekwensów, czyli remik, z walką w ciemno.
  * Roofs: konkurs 2024, 6. wieloosobowa. Dokładasz do domu albo go zabierasz; kto pierwszy nie wytrzyma, najlepiej od 3 osób.
+ * Royal Influence: 54, 2018, 2 os (thread/1890987). Zasady przeczytane. Budowa talii: suma kart kupuje droższą, a reszta ręki idzie w ciemno na bitwę o figurę. Samo dodawanie, po połowie gry rynek pusty; w stronę Zaciągu.
  * Royal Lines: pagat. Jednoczesna licytacja w ciemno, jak GOPS; najlepiej na 3-4 osoby.
  * S.O.L. Six Orbit Lockdown: konkurs 2025, 9. solo, 5. wieloosobowa. Suma małych kart wybiera planetę, druga suma bije wroga; dodawanie i układy pokerowe na punkty.
  * Sagebrush Symbiosis: 54, 2023. Prawie każde położenie karty jest przymusowe.
@@ -248,6 +269,7 @@ ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * Germ War: Invaders: konkurs 2022, solo (thread/2936046). Zajmowanie szalki bakteriami; gracz testowy: najlepszy ruch zwykle jeden, a wróg gra z losu.
  * Civil Discourse: konkurs 2022, solo, 10 min (thread/2936970). Łamigłówka z przesuwaniem stosów w lewo, w prawo, w górę i w dół; polityka tylko w nazwach. Zasad nie czytałem, tylko wątek.
  * Reszta zgłoszeń 2021-2022, z samych opisów: gry na 3+ osoby, blef, remiki, tenis i kręgle z kart, pasjanse bez rozwoju; nic pod klimat i scenariusze.
+ * Reszta zgłoszeń 54-Card 2018-2026, z samych opisów: większość ma własne karty z tekstem; na zwykłą talię zostały remiki, lewowe bez klimatu, gry na 3+ osoby i abstrakty. Nic pod klimat i scenariusze. Beam Them Up! (2023): zasady na 2 osoby usunięte, wersja 2026 jest od 3 osób.
  * Sweet Shop: 1-4 os, thread/3762731. Cztery kości co turę mówią, co możesz wziąć i zjeść; premie tylko łagodzą rzut. Za dużo losu i potrzebne kości.
  * Syndicate: isaludo (Wil Su). Wszystko odkryte, a następca pasuje według ostatniej cyfry sumy albo iloczynu; samo liczenie.
  * The Four Musketeers: konkurs 2025, 7. solo (thread/3575515). Rozdzielanie kart do sumy najwyżej 11 i ciągnięcie dalej; dodawanie i los.
