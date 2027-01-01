@@ -5,6 +5,20 @@ Prototypy: sim/zagon2.mjs (AKTUALNY trzon Zagonu), wcześniejsze: sim/zagon.mjs 
 Nazwa robocza wspólnej gry: ZAGON (głęboki rajd pancerny). Decyzja usera 2026-12-31: robić jedną grę, według propozycji na końcu.
 
 
+ZAGON PO PIERWSZEJ PARTII USERA (2027-01-01, ocena 5; gra „obiecująca i warta dopracowania”, łatwy poziom za łatwy)
+ Poprawione: pole z kilkoma kartami rysowało się jak kilka pól (5♦ i 9♠ na ▼1 wyglądały jak ▼1 i ▼2); teraz jedna ramka, napis, co blokuje drogę, i Opisy wrogów w Menu.
+ CZEKA NA DECYZJĘ USERA: otwarcie kraju, losowe starcia, nowe cele, nazwa. Nic z tego nie jest w grze.
+ Przymiarka sim/zagon-swiat.mjs (156 partii na liczbę, błąd ok. 4; średni poziom, bez dodatków):
+   dziś, 8 pól na kierunek          51%   koniec kraju zatrzymał choć raz w 24% partii, najdalej 9,7 pola od bazy
+   pętla (za końcem przeciwny)      45%   nikogo nie zatrzymuje, przejazd przez koniec co kilka partii; żadnych nowych kart
+   drugi kraj za królem, 16 pól     37%   najdalej 10,4: bot prawie tam nie jeździ
+   16 pól, królowie na końcu        22%   30 tur zamiast 24, zniszczony 38% zamiast 15%
+   starcia +1/-1                    37%   zmieniony wynik co dziewiątego strzału wroga
+   starcia -1, 0, 0, +1             39%   co szesnastego
+   starcia -3, -1, +1, +3           40%   co szóstego
+ Bot nie uwzględnia losowości starć przy ocenie zagrożenia, więc jego procenty ze starciami są zaniżone.
+
+
 ZAGON, DRUGI TRZON (2026-12-31, sim/zagon2.mjs): połączenie sprawdzone i działa
 Talia 52, solo. Cel: odwieźć do bazy zdobycz za 10 punktów, zanim skończy się paliwo (11).
  Szkic zasad

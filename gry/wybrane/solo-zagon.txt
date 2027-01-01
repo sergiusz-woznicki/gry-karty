@@ -70,7 +70,7 @@ Gdy jedziesz o jedno pole:
 Dlatego droga powrotna to te same miejsca w odwrotnej kolejności, tylko że pustki po zabranych kartach zajęły patrole.
 
 Położenie bazy zapisuj dwiema liczbami, np. „3 na południe, 2 na wschód”.
-Stos jest pusty i z przodu nic nie leży: dalej nie pojedziesz.
+Stos jest pusty i z przodu nic nie leży: to koniec kraju, dalej nie pojedziesz.
 
 
 Wrogowie
@@ -83,6 +83,7 @@ Po kolei, od najbliższych, każdy wróg robi jedną rzecz:
     z przodu albo z boku: objeżdża cię o ćwierć koła, w stronę tyłu. Z przodu nieparzysty jedzie w prawo, parzysty w lewo, z twojej perspektywy.
     z tyłu: podjeżdża na odległość 1.
  3. Działa i królowie stoją.
+Czołg zawsze wjeżdża na pole, nigdy między pola. Może tam już leżeć miejsce, wrak albo inny wróg: wtedy na jednym polu leży kilka kart. Dopóki stoi tam wróg, nie wjedziesz, choć obok leży miejsce.
 Przykład: 9♠ z przodu nic ci nie zrobi (przód 10), więc objeżdża na bok. W następnej turze trafi, bo bok to 7.
 
 LAS: stoisz na karcie ♣. Widać cię tylko z odległości 1. Czołg z odległości 2 podjeżdża.

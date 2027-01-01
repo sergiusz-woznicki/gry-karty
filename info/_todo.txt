@@ -70,6 +70,7 @@ JACK AND JILL (zgoda usera 2026-12-31)
 
 ZAGON, świat bez mapy (nazwa robocza; user 2026-12-31: czołg i/lub badacz, otwarty świat, budowa talii)
  [x] ZROBIONE 2026-12-31: Zagon na Stoliku (solo-zagon), cztery cele, cztery czołgi, dziewięć dodatków, dziesięć scenariuszy. Projekt i historia: info/_swiat-bez-mapy.txt. Czeka na wrażenia usera; trzonu nie rozdmuchiwać.
+- [ ] Po pierwszej partii usera (2027-01-01): czeka na jego decyzje o otwarciu kraju, losowych starciach, nowych celach i nazwie; pomiary w info/_swiat-bez-mapy.txt.
  [x] Szukanie bazy pod Gloomhaven zakończone 2026-12-31: gotowej nie ma (info/_kandydaci.txt). Wątek zamknięty przez usera.
 
 ANGIELSKI (bardzo niski priorytet; decyzja 2026-12-18: kod nigdy, reszta opcjonalnie i dopiero po ustabilizowaniu kolekcji)
