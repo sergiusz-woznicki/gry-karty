@@ -10,7 +10,7 @@ TERAZ: szukanie gier klimatycznych, które da się rozbudowywać w scenariusze (
 Kolejka gier do zrobienia: pusta.
 
 Kolejność:
- [ ] 1. Geeklista 202663 (tematyczne pasjanse na zwykłą talię), potem 301657 i 222958.
+ [x] 1. Geeklisty 202663, 301657 i 222958 (pasjanse na zwykłą talię): przejrzane, wynik w sekcjach 3 i 4.
  [ ] 2. Traditional Deck 2021-2022: pełne listy zgłoszeń. Przy okazji nagrody za klimat ze wszystkich lat.
  [ ] 3. 54-Card rok po roku: wszystkie zgłoszenia na zwykłą talię, nie tylko zwycięzcy.
  [ ] 4. Traditional Deck 2023-2026 jeszcze raz, z opisów, pod klimat i scenariusze. Razem z tym gry z sekcji 3 i odradzane z sekcji 4: czy któraś ma trzon albo pomysł wart przeróbki.
@@ -34,9 +34,9 @@ KONKURSY NA BGG
 LISTY I STRONY
  Źródło                                                Stan
  ----------------------------------------------------  ----------------------------------------
- geeklista 202663, tematyczne pasjanse                 nie ruszona, krok 1
- geeklista 301657, My big book of solo                 nie ruszona, krok 1
- geeklista 222958, solo na zwykłą talię                nie ruszona, krok 1
+ geeklista 202663, tematyczne pasjanse (175)           wszystkie opisy; zasady tylko wybranych
+ geeklista 301657, My big book of solo (53)            początki opisów; prawie to samo co 202663
+ geeklista 222958, solo na zwykłą talię (130)          tytuły; prawie to samo co 202663
  wiki BGG, standard_deck_playing_card_games            nie ruszona
  geeklisty 171804, 35075, 335582, wątek 2779344        nie ruszone
  geeklista 276783, solo lewowe                         nie ruszona
@@ -130,9 +130,19 @@ DO SPRAWDZENIA PONOWNIE (Claude odradzał przed zmianą akcentu; zasady jeszcze 
  * Jeanne d'Arc: Siege of Orléans (2026): solo, 20 min, thread/3774584. Sześć twierdz, pod każdą zbierasz trójki pokerowe, wróg co rundę dokłada trzy karty. Porządna, ale układanie pokera i dodawanie, bez rozwoju. Pytanie, czy trzon uniesie scenariusze.
  * Candlenight (2026): solo, 54 karty, thread/3763852. Lewy przeciw talii, po trzy na pokój; atut to twój „rycerz”, do tego dwa liczniki życia, fazy księżyca i klątwy. Dużo klimatu, ale karta wroga idzie w ciemno, więc dużo losu, i wiele wyjątków. Pytanie, czy trzon jest wart przeróbki, np. z odkrytą kartą wroga (pomysł Claude'a, niesprawdzony).
 
-INSPIRACJE (same pomysły do wzięcia, bez całej gry): jeszcze nic.
+INSPIRACJE (same pomysły do wzięcia, bez całej gry)
+ * Card Hunter (Zakimos, 2016), thread/1540300: potwór to kilka stosów: głowa, skrzydła, szpony, ogon. Karty są naraz jego życiem i atakami, a ty wybierasz, przy której części stoisz i którą bijesz. Każdy potwór to inny układ stosów i własny szał, więc scenariusze robią się same (gryf odlatuje, bestia idzie na wioskę). Plik zasad na zwykłą talię i plik zasad podstawowych usunięte z sieci, jest tylko opis.
+ * Aces of Warfare (M. Heiman, 2023), thread/3147429: jeden krótki trzon i 10 bitew, każda na jednej stronie z własnym celem i dwiema, trzema zasadami. Wzór na scenariusze. Sam trzon słaby: dwie karty mają się różnić dokładnie o 1, czyli odejmowanie. Przeczytane zasady ogólne i pierwsza bitwa.
+ * Sentinel.exe (Wil Su, 2019), thread/2320787: obrona, która przegrywa, zmienia się, a ta, która wygrywa, zostaje; wróg sam dopasowuje się do gracza. Autor i gracz piszą, że gra się co partię tak samo.
+ * Sandman Dreamscape (K. Woffinden, 2024), thread/3290806: lewy solo na dwie ręce; część lew masz wygrać ty, część druga ręka, części nie wolno wygrać. Błąd nie kończy gry, tylko wzmacnia finał. Jest kampania na 10 rozdziałów, a projekt idzie dalej jako Shuffled Path: Dungeon of Fate (nieczytane). Blisko The Crew i The Emissary.
+ * Judgement Quest (L. Stemkoski, 2021), thread/2573955: cztery zadania losowane po jednym z czterech rodzajów: przynieś, usuń, odkryj, pokonaj. Sam loch w stronę Standard Deck Dungeon.
 
-DO DECYZJI USERA: nic.
+DO DECYZJI USERA
+ * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
+   Trzon: mapa z 18 zakrytych kart, talia startowa z samych dwójek i trójek, cztery karty na rękę. Kolor to zasób: ♦ odkrywa i rusza, ♠ walczy, ♣ przeszukuje, ♥ leczy albo dobiera; każda karta zakryta to 1 czegokolwiek. Pokonana karta wchodzi do twojej talii, figury zostają jako sojusznicy i dają zasób co turę, as podwaja. Zegar: co turę promieniowanie zabiera trzy karty z talii, która jest twoim życiem.
+   Za: świat, rosnąca talia i czas, który kosztuje; w stronę Mage Knighta i Kni54ts, mało zasad. Scenariusze: inny cel, inna mapa, inne zagrożenie, postać na start.
+   Przeciw: dodawanie zasobów co turę, mapa w ciemno, a autor sam jeszcze stroił liczby. Nic nie zmierzone.
+   Zdanie Claude'a: najlepszy kandydat z kroku 1, robić prototyp i pomiary.
 
 ==============================================
 4. GRY ZAŁATWIONE
@@ -166,6 +176,13 @@ ZAMKNIĘTE, BRAK ZASAD (nie szukać dalej; wrócić tylko, gdy zasady same się 
  * Fold 'em i Captain Jack (54, 2024), Klondike TrickTaker (geeklista 357483): zasad nie znalazłem.
 
 ODRADZANE: LOCHY I PRZYGODA (zdanie Claude'a, można przywrócić)
+ * 3 Heroes in a Deck (D. Llort, 2019): solo, 30-60 min, thread/2246272. Trzy figury z mocami koloru i rangi przeciw 12 falom. Klimat drużyny jest, ale atak wroga i większość mocy rozstrzyga jedna losowa karta, a rozwój to tylko +1 do ataku.
+ * RTRG, Roguelike Tomb Raiding Game (M. Erceg, konkurs 2022): solo, thread/2946110. Siatka 3x3, wrogowie i skarby pojawiają się z losu, walka to odkrywanie kart; nic nie rośnie.
+ * Way of the Warrior (C. Mestdagh, 2017): solo, 45 min, thread/1791182. Ładna opowieść o uczniu, ale walka to rzuty garścią kostek. Przeczytane 3 z 7 stron.
+ * The Mountain (J. Jumbles, 2017): solo, thread/1796944. Zdejmowanie kart z piramidy parami i trójkami w kolorze; temat dowolny, nic nie rośnie.
+ * Castle Raid (N. Hr, konkurs 2021): solo, thread/2735464. Karta bije kartę w kolorze, a reszta to notowanie, co wyszło.
+ * By Gods and Kings (ScribbCrib, 2019), thread/2293695: gra fabularna dla drużyny z podręcznikiem i tekstem scenariuszy, nie karcianka. Tylko opis.
+ * Heist (D. Albin, 2020), thread/2509458: plik z zasadami usunięty.
  * Speleo (konkurs 2022, thread/2933670): 1-4 os. Jaskinie z dokładanych kart, łączenie czterech kart startowych. Z opisu i opinii gracza: ciągłe dodawanie punktów, solo za łatwe; bez walki i postaci.
  * Standard Deck Dungeon (J. Ames, 2018): 1-2 os. Wersja solo (J. Darwid, 1.1) przeczytana w całości, oryginał (13 stron) tylko początek, 2026-12-31. Loch z zakrytych ♠ i ♣ w stałym układzie 7x5, trzy losowe cele, wyjście. Walka i pułapki to losowanie jednej z pięciu kart (parzysta albo nieparzysta), potwory stoją, nic się nie rozwija. Z trzonu Gloomhaven są tylko pokoje.
  * Death to the Goblin King (J. Propati, konkurs 2024): solo, 2 talie, thread/3371498. Zasady (V5, 9 stron) przeczytane 2027-01-01. Cztery poziomy po 12 zakrytych kart w siatce 4x3: znajdź klucz i drzwi, pokonaj szefa, na końcu król. Walka to losowanie po jednej karcie 1-6 na stronę, aż ktoś padnie, bez ucieczki; pułapki też na los. Decyzje: którą zakrytą kartę odkryć (w ciemno), kiedy zużyć zwój albo miksturę, co kupić na bazarze. Przedmioty dają +1 albo +2, więc prawie nic nie rośnie.
