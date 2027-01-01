@@ -6,8 +6,8 @@ Dłuższe opisy, pomiary i historia: git show 25a5272:info/_kandydaci.txt. Gry o
 1. PLAN
 ==============================================
 
-TERAZ: szukanie gier klimatycznych, które da się rozbudowywać w scenariusze (wzór: Kni54ts i Zagon). Potrzebny Chrome usera z loginem do BGG.
-Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na potem: Into the Wasteland, Heart of the Spy, Deep Sea Jacks, Pocket Spire, War of the Worlds i Treasure, in Spades.
+TERAZ: prototyp Pocket Spire (zgoda usera 2027-01-01). Szukanie gier klimatycznych pod scenariusze (wzór: Kni54ts i Zagon) skończone.
+Potem, też za zgodą usera: Smuggle the Goods i Ascension (polecane), One More Card?! (mała gra), Into the Wasteland, Heart of the Spy, Deep Sea Jacks, War of the Worlds i Treasure, in Spades.
 
 Kolejność:
  [x] 1. Geeklisty 202663, 301657 i 222958 (pasjanse na zwykłą talię): przejrzane, wynik w sekcjach 3 i 4.
@@ -15,8 +15,9 @@ Kolejność:
  [x] 3. 54-Card 2018-2026: przejrzane opisy wszystkich zgłoszeń, zasady albo wątki najciekawszych gier na zwykłą talię przeczytane; wynik w sekcjach 3 i 4. Na zwykłą talię jest tam tylko po kilka gier rocznie.
  [x] 4. Traditional Deck 2023-2026: przejrzane opisy wszystkich zgłoszeń, wątki albo zasady najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Trzy gry do ponownego sprawdzenia rozstrzygnięte. Pod 51. Stan, Osadników i Agricolę nic nie ma.
  [x] 5. Zwycięzcy solo i In-Hand na zwykłą talię, geeklista 279192, konkursy Solitaire i Two Player 2026: przejrzane, wynik w sekcjach 3 i 4. Najlepszy krok do tej pory: trzy gry do prototypów na później.
- [x] 6. Reszta list z tabeli i gry odradzane dawniej za podobieństwo do Regicide: przejrzane, wynik w sekcjach 3 i 4. Trzy gry do decyzji usera: Smuggle the Goods, Ascension i One More Card?!.
- [ ] 7. Wybór pierwszego prototypu (decyzja usera). W tabeli niżej zostały już tylko listy z klasyką, raczej bez klimatu.
+ [x] 6. Reszta list z tabeli i gry odradzane dawniej za podobieństwo do Regicide: przejrzane, wynik w sekcjach 3 i 4. Trzy gry do prototypów: Smuggle the Goods, Ascension i One More Card?!.
+ [ ] 7. Pobrać z BGG zasady Vampire Tower (filepage/332034, PDF 4,4 MB, zgoda usera 2027-01-01), przeczytać i ocenić.
+ [ ] 8. Pocket Spire: prototyp i pomiary, potem zasady i Stolik. W tabeli niżej zostały już tylko listy z klasyką, raczej bez klimatu.
 Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
 
 KONKURSY NA BGG
@@ -70,7 +71,7 @@ WĄTKI ZAMKNIĘTE I OTWARTE
  * Gotowa baza pod Gloomhaven: nie ma (user 2026-12-31). Własny projekt tylko za jego zgodą.
  * Cywilizacja Poprzez Wieki: zrobione jako Dwa miasta. Race for the Galaxy: jest Industry.
  * Gry bez dostępnych zasad: sekcja 4.
- * Vampire Tower (JG Guimarães, 2026): 1-4 os, 20-45 min, wieża wampirów, cztery postacie z rozwojem. Otwarte: zasady v1.3 są tylko w pliku do pobrania z BGG (filepage/332034), potrzebna zgoda usera.
+ * Vampire Tower (JG Guimarães, 2026): 1-4 os, 20-45 min, wieża wampirów, cztery postacie z rozwojem. Otwarte: zasady v1.3 do pobrania z BGG, patrz krok 7.
 
 ==============================================
 2. CZEGO SZUKAMY
@@ -176,7 +177,7 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry). Ocena usera 2027-01-01: 
  * Ripples and Branches (Matt, 2022): solo, 20 min, thread/2861040. Przeczytany opis i początek wątku. Poeta krąży po wsi, polu, lesie i nad strumieniem, zbiera natchnienie i oddaje haiku mecenasowi, a mecenasi się zmieniają. Spokojny klimat przewozu bez wrogów, blisko Muminków.
  * Akuryō Taiji (ruri ruri games, 2019): solo, lewy, tylko opis z BGG. Demon gra z wierzchu swojej talii, a wygranymi kartami zamykasz pieczęcie, każda z innym warunkiem (trzy takie same, po dwie z dwóch kolorów). W każdej rundzie dochodzi nowy kolor.
 
-DO DECYZJI USERA (z kroku 6, nic nie zmierzone)
+Z KROKU 6, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01, nic nie zmierzone)
  * Smuggle the Goods (J. Krebs, 2025, trzecia gra ze Space Piracy): solo, 15-25 min, thread/3474273. Zasady przeczytane prawie w całości, bez dwóch stron o ruchach wroga.
    Trzon: przemytnik lata po siatce 3x3 z odkrytych kart. Talia startowa to same ♥. Kartami z ręki płacisz za ruch (suma nieparzysta: góra i dół, parzysta: lewo i prawo) i za towar (suma większa niż jego wartość). Towar wchodzi do twojej talii, więc wozisz go i nim płacisz, aż dowieziesz go do odbiorcy: ten chce swojego koloru i małych, średnich albo dużych kart. Dowiezione karty wypadają z talii na punkty. Wrogi statek sam wybiera cele i zabiera towar, a asem można go zestrzelić. Trzy przetasowania wroga i koniec.
    Za: coś rośnie, a zakup i dostawa bolą (najlepsze karty są naraz napędem i punktami), rywal jest widoczny na mapie i da się go przewidzieć. Scenariusze: inny statek, inni odbiorcy, pościg, towar z terminem. Do tego gotowy wzór kampanii.
@@ -193,7 +194,7 @@ DO DECYZJI USERA (z kroku 6, nic nie zmierzone)
    Przeciw: dużo dodawania i cztery liczniki (Stolik policzy), droga wrogów zawsze ta sama, klimat tylko w nazwach. Jeden gracz pisał, że wykonuje zasady zamiast decydować, drugi bawił się świetnie.
    Zdanie Claude'a: niezła mała gra na Stolik, ale pod scenariusze słabsza od dwóch poprzednich.
 
-PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na wszystkie sześć, ale najpierw zbierać dalej)
+PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na wszystkie sześć; pierwszy Pocket Spire)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
    Trzon: mapa z 18 zakrytych kart, talia startowa z samych dwójek i trójek, cztery karty na rękę. Kolor to zasób: ♦ odkrywa i rusza, ♠ walczy, ♣ przeszukuje, ♥ leczy albo dobiera; każda karta zakryta to 1 czegokolwiek. Pokonana karta wchodzi do twojej talii, figury zostają jako sojusznicy i dają zasób co turę, as podwaja. Zegar: co turę promieniowanie zabiera trzy karty z talii, która jest twoim życiem.
    Za: świat, rosnąca talia i czas, który kosztuje; w stronę Mage Knighta i Kni54ts, mało zasad. Scenariusze: inny cel, inna mapa, inne zagrożenie, postać na start.
