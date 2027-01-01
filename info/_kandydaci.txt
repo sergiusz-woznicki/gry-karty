@@ -7,7 +7,7 @@ Dłuższe opisy, pomiary i historia: git show 25a5272:info/_kandydaci.txt. Gry o
 ==============================================
 
 TERAZ: szukanie gier klimatycznych, które da się rozbudowywać w scenariusze (wzór: Kni54ts i Zagon). Potrzebny Chrome usera z loginem do BGG.
-Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na potem: Into the Wasteland i Heart of the Spy.
+Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na potem: Into the Wasteland, Heart of the Spy i Deep Sea Jacks.
 
 Kolejność:
  [x] 1. Geeklisty 202663, 301657 i 222958 (pasjanse na zwykłą talię): przejrzane, wynik w sekcjach 3 i 4.
@@ -140,13 +140,6 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, bez decyzji)
 3. KANDYDACI
 ==============================================
 
-DO DECYZJI USERA
- * Deep Sea Jacks (FinalBossEnergy, Traditional 2026): solo albo koop 2 os, 20-30 min, thread/3806483. Zasady przeczytane bez listy 20 wyzwań. Czterech braci nurków schodzi po kolei pod wodę po okazy.
-   Trzon: głębokość mówi, które karty możesz wziąć: siódemkę z talii dopiero od 700 m, a z odkrytego dna dokładnie na 700 m. Trzy akcje na turę: płynąć, dobierać, zbierać z dna. Co turę ubywa tlenu i prąd robi coś niespodziewanego, a trzeba jeszcze wrócić na statek, bo inaczej nurek przepada z całym łupem. Każdy nurek ma jeden przyrząd na jedno użycie: harpun, kompas, balast, sonar.
-   Za: zasady robią to, co temat; czas kosztuje; ryzyko wybierasz sam; kilka opcji na turę. Scenariusze same się proszą: inne dno, inne prądy, wrak do przeszukania, rozbitek do wyciągnięcia, inna załoga.
-   Przeciw: łup to układy pokerowe na punkty, nic nie rośnie, a dwóch graczy pisze, że potwora na dnie talii po prostu się omija. Nic nie zmierzone.
-   Zdanie Claude'a: najlepszy z kroku 4, wart prototypu jako przeróbka: trzon z głębokością i tlenem zostaje, a zamiast pokera są cele misji, łup zaś kupuje lepszy sprzęt na następne zejście (pomysł Claude'a, niesprawdzony).
-
 INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warfare, Sandman, Megalithic, Samarra, the Gam & the Chase i Intercept userowi się podobają, 2027-01-01)
  * Card Hunter (Zakimos, 2016), thread/1540300: potwór to kilka stosów: głowa, skrzydła, szpony, ogon. Karty są naraz jego życiem i atakami, a ty wybierasz, przy której części stoisz i którą bijesz. Każdy potwór to inny układ stosów i własny szał, więc scenariusze robią się same (gryf odlatuje, bestia idzie na wioskę). Plik zasad na zwykłą talię i plik zasad podstawowych usunięte z sieci, jest tylko opis.
  * Aces of Warfare (M. Heiman, 2023), thread/3147429: jeden krótki trzon i 10 bitew, każda na jednej stronie z własnym celem i dwiema, trzema zasadami. Wzór na scenariusze. Sam trzon słaby: dwie karty mają się różnić dokładnie o 1, czyli odejmowanie. Przeczytane zasady ogólne i pierwsza bitwa.
@@ -170,7 +163,7 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warf
  * The 12 Jurors (R. Lenherr, Traditional 2023): koop 1-5 os, thread/3157289. Z opisu autora: osiem poziomów, a każda wygrana sprawa dodaje na stałe nową akcję. Sama gra to dokładanie kart w kolorze; do wzięcia kampania, która uczy zasad po kawałku.
  * Goddess of the Nile (FinalBossEnergy, 2026, poza konkursem): solo, 20 min, thread/3817412. Zasady przeczytane w całości. Cztery cuda Aleksandrii to cztery różne akcje opłacane kartami swojego koloru, a każda karta wzięta z rzeki przyspiesza koniec gry. Reszta to dodawanie do 15 albo 20, z nagrodą za dokładne trafienie.
 
-PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na obie, ale najpierw zbierać dalej)
+PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na wszystkie trzy, ale najpierw zbierać dalej)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
    Trzon: mapa z 18 zakrytych kart, talia startowa z samych dwójek i trójek, cztery karty na rękę. Kolor to zasób: ♦ odkrywa i rusza, ♠ walczy, ♣ przeszukuje, ♥ leczy albo dobiera; każda karta zakryta to 1 czegokolwiek. Pokonana karta wchodzi do twojej talii, figury zostają jako sojusznicy i dają zasób co turę, as podwaja. Zegar: co turę promieniowanie zabiera trzy karty z talii, która jest twoim życiem.
    Za: świat, rosnąca talia i czas, który kosztuje; w stronę Mage Knighta i Kni54ts, mało zasad. Scenariusze: inny cel, inna mapa, inne zagrożenie, postać na start.
@@ -181,6 +174,11 @@ PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na obie, ale naj
    Misja to układ 6-10 kart na stole. Jedna z nich mówi, ile dokładnie lew masz wziąć, a cały układ ma na koniec wyglądać tak, jak każe misja: same ♥, po dwie z każdego koloru, bez powtórek w rzędach. Kampania to 5 misji, trening i ucieczka po porażce; zebrane dowody wymieniasz na atut albo dodatkową umiejętność w następnej misji.
    Za: dokładna liczba lew jak w The Crew i Ninety-Nine, umiejętności pasują do szpiega, a nowa misja to nowy układ i jedno zdanie celu, więc scenariusze robią się prawie same.
    Przeciw: gracz testowy przeszedł kampanię za pierwszym razem i pisze, że karty można przekładać prawie bez końca, aż się zgodzą; to grozi liczeniem wariantów. Jest też zapamiętywanie. Pewnie trzeba ograniczyć liczbę umiejętności na lewę (pomysł Claude'a, niesprawdzony). Poza dowodami nic nie rośnie. Nic nie zmierzone.
+ * Deep Sea Jacks (FinalBossEnergy, Traditional 2026): solo albo koop 2 os, 20-30 min, thread/3806483. Zasady przeczytane bez listy 20 wyzwań. Czterech braci nurków schodzi po kolei pod wodę po okazy.
+   Trzon: głębokość mówi, które karty możesz wziąć: siódemkę z talii dopiero od 700 m, a z odkrytego dna dokładnie na 700 m. Trzy akcje na turę: płynąć, dobierać, zbierać z dna. Co turę ubywa tlenu i prąd robi coś niespodziewanego, a trzeba jeszcze wrócić na statek, bo inaczej nurek przepada z całym łupem. Każdy nurek ma jeden przyrząd na jedno użycie: harpun, kompas, balast, sonar.
+   Za: zasady robią to, co temat; czas kosztuje; ryzyko wybierasz sam; kilka opcji na turę. Scenariusze same się proszą: inne dno, inne prądy, wrak do przeszukania, rozbitek do wyciągnięcia, inna załoga.
+   Przeciw: łup to układy pokerowe na punkty, nic nie rośnie, a dwóch graczy pisze, że potwora na dnie talii po prostu się omija. Nic nie zmierzone.
+   Zdanie Claude'a: najlepszy z kroku 4, wart prototypu jako przeróbka: trzon z głębokością i tlenem zostaje, a zamiast pokera są cele misji, łup zaś kupuje lepszy sprzęt na następne zejście (pomysł Claude'a, niesprawdzony).
 
 ==============================================
 4. GRY ZAŁATWIONE
