@@ -1,52 +1,93 @@
-KANDYDACI DO KOLEKCJI
-Uporządkowane 2026-12-22. Kolejno: 1. stan w skrócie, 2. wytyczne, 3. jedna lista gier ze stanami, 4. źródła. To jedyne miejsce ze stanem kandydatów.
-Dłuższe opisy, tabele pomiarów i historia sprzed porządków: git show 7b675e2:info/_kandydaci.txt
-
-
-==============================================
-1. STAN W SKRÓCIE
-==============================================
- Każda gra ma jeden stan:
-  [ZROBIONE]     zasady w gry/ i gra na Stoliku. Pomiary są w pliku zasad, „Skąd te liczby”.
-  [CZEKA]        zaakceptowane przez usera, jeszcze niezrobione.
-  [DO DECYZJI]   coś o grze wiadomo, ale user nie powiedział ani tak, ani nie.
-  [MOŻE]         user odłożył na później: po kolejce, bez obietnicy.
-  [NIEZNANE]     sama nazwa albo jedno zdanie opisu. Najpierw trzeba przeczytać zasady.
-  [ODRADZAM]     Claude odradza po zasadach albo opisie. To nie jest decyzja usera, można przywrócić.
-  [ODRZUCONE]    decyzja usera. Nie wracać, nie proponować.
-
- Dziś: zrobione 63, czeka 0, może 0, do decyzji 1, nieznane 8, odradzam 52, odrzucone 34.
- Zgoda usera z 2026-12-22 na osiem gier [CZEKA], z 2026-12-23 na Paparazzi, Black Snake osiem gier z dawnej listy [DO DECYZJI] (siedem odrzucił) i Gauntlet (na koniec); kolejność ustala Claude i jest taka jak na liście. Najpierw te, które nie wymagają Chrome z loginem do BGG (wyłączony; user włączy na prośbę). Potem research.
- Plan (user 2026-12-22): jedna sesja z Chrome na doczytanie wszystkich zasad, potem osobna, już bez Chrome, na robienie gier. Pełne teksty zbieram w _ref/zasady/ (poza gitem). Zasady wszystkich [CZEKA] są zebrane, Chrome niepotrzebny.
- Stan z 2026-12-22: user nie grał jeszcze w pierwszą piątkę (Packs Kingdoms, Court & Crown, Olm, Quarters, Crisps!). Z nowych gier ocenił na razie Jacks' Dream: 3, „jest spoko”.
-
- Droga gry: NIEZNANE -> przeczytać zasady -> DO DECYZJI albo ODRADZAM -> symulacja -> zasady w gry/, Stolik, _spis -> ZROBIONE.
- Gry odrzucone wcześniej i odradzane klasyki: info/_spis.txt, sekcje S i T. Tutaj ich nie powtarzam.
-
+KANDYDACI DO KOLEKCJI: PLAN I STAN
+Aktualny plan wzbogacania kolekcji i to, co z niego zrobione. Nie dziennik: wpis, który się zdezaktualizował, poprawić albo usunąć, nie dopisywać pod spodem.
+Dłuższe opisy, pomiary i historia: git show 25a5272:info/_kandydaci.txt. Gry odrzucone dawniej i odradzane klasyki: info/_spis.txt, sekcje S i T.
 
 ==============================================
-2. WYTYCZNE
+1. PLAN
 ==============================================
 
-CZEGO SZUKAMY (słowa i decyzje usera)
+TERAZ: szukanie gier klimatycznych, które da się rozbudowywać w scenariusze (wzór: Kni54ts i Zagon). Potrzebny Chrome usera z loginem do BGG.
+Kolejka gier do zrobienia: pusta.
+
+Kolejność:
+ [ ] 1. Geeklista 202663 (tematyczne pasjanse na zwykłą talię), potem 301657 i 222958.
+ [ ] 2. Traditional Deck 2021-2022: pełne listy zgłoszeń. Przy okazji nagrody za klimat ze wszystkich lat.
+ [ ] 3. 54-Card rok po roku: wszystkie zgłoszenia na zwykłą talię, nie tylko zwycięzcy.
+ [ ] 4. Traditional Deck 2023-2026 jeszcze raz, z opisów, pod klimat i scenariusze. Razem z tym gry z sekcji 3.
+ [ ] 5. Reszta list z tabeli niżej, od góry.
+Wynik każdego kroku: poprawić tabelę, obiecujące gry wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
+
+KONKURSY NA BGG
+ Konkurs            Rok        Zwycięzcy   Pozostałe zgłoszenia              Pod klimat i scenariusze
+ -----------------  ---------  ----------  --------------------------------  ------------------------
+ Traditional Deck   2021       sprawdzeni  tylko to, co dała wyszukiwarka    nie
+ Traditional Deck   2022       sprawdzeni  tylko to, co dała wyszukiwarka    nie
+ Traditional Deck   2023       sprawdzeni  opisy, tylko pod Gloomhaven       nie
+ Traditional Deck   2024       sprawdzeni  opisy, tylko pod Gloomhaven       nie
+ Traditional Deck   2025       sprawdzeni  opisy, tylko pod Gloomhaven       nie
+ Traditional Deck   2026       brak        lista 49 gier, kilka przeczytane  częściowo
+ 54-Card            2018-2025  sprawdzeni  nie                               nie
+ 54-Card            2026       brak        nie                               nie
+ Zwycięzcy: czołówka każdej kategorii, w 54-Card tylko kategoria zwykłej talii. „Brak” przy 2026: wyników jeszcze nie sprawdzałem. Lat sprzed 2018 nie szukałem.
+ Adresy: wyniki w geekliście 207777, s. 4-7; Traditional 2025 thread/3569158 (s. 5), 2026 thread/3761810 i designcontests.eu/list/traditionaldeck/2026 (sprawdzić, czy są tam starsze lata); 54-Card 2025 thread/3536713, głosowanie 2026 thread/3746297, inne lata thread/2159824 i wyszukiwarka forum 974620.
+
+LISTY I STRONY
+ Źródło                                                Stan
+ ----------------------------------------------------  ----------------------------------------
+ geeklista 202663, tematyczne pasjanse                 nie ruszona, krok 1
+ geeklista 301657, My big book of solo                 nie ruszona, krok 1
+ geeklista 222958, solo na zwykłą talię                nie ruszona, krok 1
+ wiki BGG, standard_deck_playing_card_games            nie ruszona
+ geeklisty 171804, 35075, 335582, wątek 2779344        nie ruszone
+ geeklista 276783, solo lewowe                         nie ruszona
+ gry sklepowe grywalne zwykłą talią                    nie szukane
+ geeklista 264858, nowoczesne solo (24 gry)            przejrzana, tylko pod Gloomhaven
+ geeklista 357483                                      przejrzana prawie cała
+ geeklisty 385605 i 350190                             pierwsze strony, głównie klasyka
+ geeklista 154272, lewowe                              tylko tytuły
+ blog PlayingCardDecks 124842 (2 os), cbc.ca           częściowo, głównie klasyka
+ pagat, polecane na 2 i 3 os                           częściowo, klasyka; na 4 os nie ruszone
+ pagat, invented                                       opisy, filtr po słowach
+ blog PlayingCardDecks 87815, thesimplethings.com      przejrzane
+ metasyn.pw/traditional-deck                           przejrzane
+ Parlett (parlettgames.uk/oricards)                    przejrzane
+ Femtitvå (S. Huntington), cała broszura               przejrzane
+ Pijanowski, dwa tomy (_ref/pasj)                      przejrzane
+
+Droga gry: przeczytać zasady -> decyzja usera -> prototyp i pomiary -> zasady w gry/, Stolik, _spis.
+
+WĄTKI ZAMKNIĘTE
+ * Gotowa baza pod Gloomhaven: nie ma (user 2026-12-31). Własny projekt tylko za jego zgodą.
+ * Cywilizacja Poprzez Wieki: zrobione jako Dwa miasta. Race for the Galaxy: jest Industry.
+ * Gry bez dostępnych zasad: sekcja 4.
+
+==============================================
+2. CZEGO SZUKAMY
+==============================================
+
+SŁOWA I DECYZJE USERA
  * GŁÓWNE KRYTERIUM: „głębia, ale na lekko”. Głębia jest, ale bez przeciążenia kalkulusem. Różne stopnie lekkości i złożoności, zawsze w granicach „non-excel-like”.
- * Dlaczego lekko: po dniu programowania gra ma dać odpocząć. Gdy liczba możliwości przytłacza i boli głowa, gra odpada (Kwadrat, Machiavelli). Lżejsza wersja Machiavellego, Remik-rozbójnik (bez przebudowy stołu, tylko skrajne karty układów), jest już w porządku.
- * Los jest jak sól do zupy. Bez niego robią się szachy i excel. Z nim można popuścić cugle, zaryzykować, pójść w ciemno, intuicyjnie. Ale nie wszystko oddane losowi.
- * Musi zostać miejsce na ciekawe decyzje: radość z budowania (buildery) albo z obrania słusznej drogi (brydż).
- * Budowanie talii i silnika: coś rośnie dzięki moim decyzjom, kumuluje się i daje coraz większy efekt. (Zaciąg się nie udał, ale to wada Zaciągu, nie gatunku.)
- * „Zakup boli”: płacę kartami, które sam chciałbym zagrać. Działa w RftG i w Ninety-Nine, ale tam jest już na granicy frustracji (wiązanie rąk).
- * Dynamika: krótkie tury, mało czekania, gra się rozpędza. Głębia ważniejsza.
- * Interakcja NIE jest warunkiem. „Każdy sobie” jest w porządku, byle było ciekawe.
- * Szukać szeroko, wyznacznikiem jest cała kolekcja. Podobieństwo do lubianych gier (Sąsiedzi, Łańcuch, Haggis) to zaleta.
- * Standardowa talia: bez kupowania i drukowania specjalnych kart. Wydrukowana karta pomocy ze ściągą jest w porządku, a moce kart (MOC) bywają w dobrych grach.
- * Najchętniej do 1 h i bez rozkładania. Liczby zasad user się nie boi.
+ * AKCENT od 2027-01-01: gry klimatyczne i dające się modułowo rozbudowywać w scenariusze, według wzoru z Kni54ts i Zagonu: mały trzon, a na nim cele, dodatki, postacie i scenariusze.
+ * Los jest jak sól do zupy: trochę zawsze dobrze, dużo nie. Bez niego robią się szachy i excel, z nim można zaryzykować i pójść w ciemno.
+ * Mnóstwo małych zasad i wyjątków: raczej nie, chyba że Stolik może w nich odciążyć.
+ * Ani duży los, ani dużo wyjątków nie skreśla gry z góry: oryginalny Mage Knight user lubił mimo mnóstwa małych zasad. To wady do zważenia z resztą.
+ * Dlaczego lekko: po dniu programowania gra ma dać odpocząć. Gdy liczba możliwości przytłacza i boli głowa, gra odpada (Kwadrat, Machiavelli).
+ * Ciekawe decyzje: radość z budowania (buildery) albo z obrania słusznej drogi (brydż).
+ * Budowanie talii i silnika: coś rośnie dzięki moim decyzjom i daje coraz większy efekt.
+ * „Zakup boli”: płacę kartami, które sam chciałbym zagrać. W Ninety-Nine już na granicy frustracji (wiązanie rąk).
+ * Dynamika: krótkie tury, gra się rozpędza. Głębia ważniejsza.
+ * Interakcja nie jest warunkiem. „Każdy sobie” jest w porządku, byle było ciekawe.
+ * Podobieństwo do lubianych gier to zaleta. Wyznacznikiem jest cała kolekcja.
+ * Zwykła talia, bez kupowania i drukowania kart; karta pomocy może być. Gra z długą obsługą może być tylko na Stoliku.
+ * Najchętniej do 1 h i bez rozkładania.
 
 WZORY (gry, które user lubi; środki tarczy, nie granice)
- * Race for the Galaxy: silnik, zakup, który boli, kilka dróg do punktów, sam decydujesz, kiedy kończyć. Długo ulubiona.
- * Star Realms: mała, szybka, zajmująca budowa talii, ale bez głębi. Cel: głębia RftG przy tempie Star Realms.
- * War Chest: jak szachy, ale z domieszką losu, więc na lekko. Dokładnie ten poziom kombinowania; dlatego Rozkaz jest trafiony.
- * Brydż, drugi biegun: więcej zasad i złożoności, ale gra na lata, z technikami, strategią i teorią do szlifowania. Nawet pamiętanie, co zeszło, nie odstraszyło.
- * Mage Knight (inspiracja, „może być kulą w płot”): karty robią wszystko i można je grać na różne sposoby (słaba zawsze jako 1), napięcie, trochę losu, świat, przygoda. Nie: godziny grania, mapa, kości. Z małych partii da się złożyć kampanię, ale bez 15 minut rozkładania i zapisu.
+ * Kni54ts i Zagon: trzon z talią, która rośnie, świat z kart i scenariusze.
+ * Race for the Galaxy: silnik, zakup, który boli, kilka dróg do punktów; ręka startowa pcha w inną strategię. Długo ulubiona.
+ * Star Realms: mała, szybka budowa talii, ale bez głębi. Cel: głębia RftG przy tempie Star Realms.
+ * War Chest: jak szachy, ale z domieszką losu, więc na lekko.
+ * Brydż, drugi biegun: złożony, ale gra na lata, z teorią do szlifowania.
+ * Mage Knight: karty robią wszystko i na różne sposoby, napięcie, świat, przygoda. Nie: godziny grania i rozkładanie.
 
 OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 38, ostatnia zmiana 2027-01-01)
  3 znaczy „mocny środek”, a nie „miernota”.
@@ -56,309 +97,152 @@ OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 38, ostatnia zmia
  3: Court, Cross Purposes, Earthlings!, Haggis, Jack and Jill, Łańcuch, Optrita, Sąsiedzi
  2: Delfy, German Whist, Machiavelli, Oh Hell, Remik z rynkiem, Scopa i Scopone
  1: GOPS, Kwadrat, Mgła, Regicide, Zaciąg
- * Zaciąg, dlaczego nie (słowa usera): rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf. Miał być jak Star Realms; może na 54 kartach nie da się oddać różnorodności jego talii. Czy da się go uratować, nikt nie badał.
+ * Zaciąg, dlaczego nie (słowa usera): rozbalansowany i płytki, idziemy łeb w łeb tą samą drogą, a kto dojdzie pierwszy, decyduje traf.
 
-PYTANIA DO KAŻDEGO KANDYDATA (Claude, z powyższego)
- * Czy w kolejnych partiach gram inaczej, bo karty i sytuacja pchają mnie w inną stronę? Czy wszystko prowadzi jedną drogą, jak w Zaciągu?
- * Czy wybór coś kosztuje? Czy poświęcenie daje coś w zamian, a nie tylko odbiera?
- * Czy opcji na turę jest kilka, a trudność leży w ocenie, nie w wyliczaniu? Czy da się zagrać na wyczucie i nie żałować?
+PYTANIA DO KAŻDEGO KANDYDATA
+ * Kim jestem i co robię? Czy zasady robią to, co temat, czy klimat jest tylko w nazwach?
+ * Czy trzon uniesie nowe cele, postacie i scenariusze bez przerabiania zasad?
+ * Czy w kolejnych partiach gram inaczej, bo karty i sytuacja pchają mnie w inną stronę?
+ * Czy wybór coś kosztuje, a poświęcenie daje coś w zamian?
+ * Czy opcji na turę jest kilka, a trudność leży w ocenie, nie w wyliczaniu?
  * Czy coś rośnie i się kumuluje? A jeśli nie, czy jest technika, którą można szlifować?
- * Czy los daje lekkość i ryzyko do wyboru, czy po prostu rozstrzyga?
- * Czy arytmetykę albo wypatrywanie może przejąć aplikacja?
+ * Czy los daje ryzyko do wyboru, czy po prostu rozstrzyga?
+ * Ile jest małych zasad i wyjątków i czy Stolik może je przejąć, tak jak arytmetykę i wypatrywanie?
 
 WNIOSKI CLAUDE'A Z OCEN (hipotezy, nie słowa usera)
- * Na górze: spór o te same rzeczy (Patroni, Front, Rozkaz, Kamienice), zobowiązanie do wypełnienia (brydż, Ninety-Nine, Crew, Slim Tricks), czytanie drugiej osoby z niepełnych danych.
+ * Na górze: spór o te same rzeczy (Patroni, Front, Rozkaz, Kamienice), zobowiązanie do wypełnienia (brydż, Ninety-Nine, The Crew, Slim Tricks), świat i rosnąca talia (Kni54ts, Zagon).
  * Na dole: wyścig obok siebie (Zaciąg), samo zgadywanie (GOPS, Mgła), samo liczenie (Kwadrat).
  * Miód nie przewiduje oceny: Machiavelli +7 ma 2, Kwadrat +6 ma 1, Zaciąg +4 ma 1.
- * W RftG trzymać może też to, że ręka startowa pcha w inną strategię, a z wybranej fazy korzystają inni. User to potwierdza.
 
-POMYSŁY NA WŁASNĄ GRĘ (Claude, niesprawdzone, bez decyzji)
+POMYSŁY NA WŁASNĄ GRĘ (Claude, bez decyzji)
  * Karta działa mocniej z kartą tego samego koloru albo liczby zagraną w turze: z tych samych 54 kart wychodzą różne talie.
- * Z Mage Knight: kolor = rodzaj akcji, liczba = siła, każda karta bokiem = 1; mana = dorzucona karta tego samego koloru; rana = zakryta karta zapychająca rękę; koniec talii = koniec rundy; kampania = talia zostaje między partiami.
- * Z Mage Lite (wątek autora): bez zegara opłacało się czekać na dobrą rękę i napięcie ginęło. Czas musi kosztować.
- * Z Court & Crown: karta wydana na akcję przepada dla walki.
- * Do przeczytania: zasady Mage Knight i Mage Lite (boardgamegeek.com/thread/2737330, filepage/230216; przed pobraniem pliku zapytać usera). Najbliżej w kolekcji: Latarnie, Card Capture, Scoundrel, Melodia Włóczykija.
-
+ * Kampania: talia zostaje między partiami.
+ * Czas musi kosztować: bez zegara opłaca się czekać na dobrą rękę i napięcie ginie.
 
 ==============================================
-3. LISTA GIER
-==============================================
- „Konkurs” to Traditional Deck Contest na BGG (tylko zwykła talia), „54” to 54-Card Contest, kategoria zwykłej talii. Liczba przy roku to miejsce na liście zwycięzców.
- W grupie DO DECYZJI najciekawsze są na górze (zdanie Claude'a).
- W grupie ZROBIONE procenty to wygrane mocnego programu albo podpowiedzi Stolika.
-
-[ZROBIONE] Packs Kingdoms: 1-4 os, konkurs 2024, 1. solo i 1. wieloosobowa. Plik inne-packs-kingdoms.
-   + mało opcji, każda z ceną, bez liczenia, los prawie nie przesądza. - prawie zawsze wykłada się wszystkie kolory, więc raczej taktyka niż różne strategie.
-   Zmiany względem oryginału: ręka 2, ♥ daje akcję, 44 karty we dwoje, jedna akcja na początek (wyrównuje też 3 os).
-[ZROBIONE] Court & Crown: 2 os, 2025. Plik inne-court-crown.
-   + każda karta ma kilka użyć, dobrą boli wydać. - w symulacji wypadła słabo: jedna droga (kto nie ulepsza, nie wygrywa), oryginał długi. User: spróbujmy mimo to. Dodana krótka gra do jednej twierdzy.
-[ZROBIONE] Olm: 2 os, konkurs 2025, 1. wieloosobowa. Plik inne-olm.
-   + dużo głębi, atak wzmacnia rywala. - dużo zasad i stanów kart; czy to kalkulus, okaże się w grze.
-[ZROBIONE] Quarters: 2 os, konkurs 2024, 9. wieloosobowa, w stronę 7 Cudów. Plik inne-quarters.
-   + draft bliski Sąsiadom i Łańcuchowi. - sumy przy asach.
-[ZROBIONE] Crisps!: 2 os, 2025. Plik wsp-crisps.
-   + lżejszy krewny Haggis; kto bierze lewę, pierwszy wybiera nową kartę. - w rozdaniu sporo zależy od kart.
-[ZROBIONE] Jacks' Dream: solo, konkurs 2025, 1. solo. Plik solo-jacks-dream.
-   + zawsze da się ułożyć, ok. 6 ruchów do wyboru, bez planu 0%.
-[ZROBIONE] Feast Regale: solo. Plik solo-feast-regale.
-   + co najmniej 92% rozdań do wygrania, bez planu 4%. - do 48 ustawień na kartę, bliżej kalkulusu. Odmiany 2-4 os nie badałem.
-[ZROBIONE] Seven Waters: 2 os i solo, konkurs 2021, 2. ogólnie, w stronę 7 Cudów Świata: Pojedynek. Plik inne-seven-waters.
-   + każda karta pasuje w kilka miejsc, spór o piramidę. - dokładne sumy.
-[ZROBIONE] Deck of Spies: solo, konkurs 2021, 1. ogólnie i 1. solo. Plik solo-deck-of-spies. Wygrane 63%.
-   + budowa talii, wydana karta boli. - dodawanie do 13, podobne do Card Capture.
-[ZROBIONE] Cardello: 2 os, konkurs 2025, w stronę Mindbug. Plik inne-cardello.
-   + każdy mechanizm coś daje, żaden nie rozstrzyga; strony równe.
-[ZROBIONE] Club♣Fight: solo, konkurs 2023, 1. solo. Plik solo-club-fight. Wygrane 87%.
-[ZROBIONE] Swamp: solo, konkurs 2025. Plik solo-swamp. Wygrane 71%.
-   + bez liczenia, 5-7 ruchów do wyboru.
-[ZROBIONE] Puzzle Poker: 2 os, konkurs 2024, 2. wieloosobowa. Plik inne-puzzle-poker.
-   - planowanie daje niewiele (67% z graczem chciwym), szukanie układów na siatce w stronę Kwadratu.
-[ZROBIONE] Alpine Solitaire: solo, konkurs 2022, 3. solo. Plik solo-alpine. Wygrane 42%.
-   + sam wybierasz cenę zagrania kolorem ostatniej karty, 14 wypraw. - sporo zasad, dużo tras przy pełnej ręce.
-[ZROBIONE] Skyway: solo (isaludo, Wil Su). Plik solo-skyway. Wygrane 94%, z celem po 6 kart 5%.
-   + bardzo krótkie zasady. - 27 ustawień na turę; wypatrywanie dróg robi za ciebie Stolik.
-[ZROBIONE] Loot the Loop: solo (isaludo, Wil Su). Plik solo-loot-the-loop. Wygrane 30%.
-   + oryginalne, liczy się plan. - ok. 11% partii przegranych przed pierwszym marszem; liczenie kart robi Stolik.
-[ZROBIONE] River Rats: solo i koop 1-4 (na Stoliku do 2), konkurs 2024, 8. solo i 10. wieloosobowa. Plik tt-river-rats. Wygrane solo 38%, we dwoje 34%.
-   + koop z niepełną wiedzą, moce postaci. - przydaje się karta pomocy (moce i zdolności).
-[ZROBIONE] Hex: 2 os (Plesznivy, autor Olm). Plik inne-hex.
-   + najbliżej War Chest; karta to życie, cios, czar albo odłożona akcja; klasy wyrównane, myślenie dużo daje (88%). - sporo wyjątków, przydaje się karta pomocy.
-   Zmiana względem oryginału: pierwsza tura tylko z dużą akcją (bez tego zaczynający 69%, z nią 54%).
-[ZROBIONE] Paparazzi: 2-4 os (Femtitvå, Scott Huntington; z Samurai Knizii). Plik inne-paparazzi.
-   + bardzo krótkie zasady, spór o te same rzeczy, karta działa na dwie gwiazdy naraz; planowanie dużo daje (75% ze słabszym sobą). - ok. 60 zagrań do wyboru na początku; sumy liczy Stolik.
-   Zmiana względem oryginału: we dwoje remis wygrywa zaczynający (drugi ma ostatnie słowo).
-[ZROBIONE] Galapagos: 2 os (Parlett, 1995). Plik inne-galapagos.
-   + licytacja o karty, którymi potem grasz lewy, a karty z licytacji zrzucasz na końcu; myślenie dużo daje (74% ze słabszym sobą), żadna część nie rozstrzyga sama. - długa, sporo punktowania (liczy Stolik); licytacja naraz, jak w GOPS, a GOPS ma u usera 1.
-   Zmiana względem oryginału: karty z licytacji leżą odkryte.
-[ZROBIONE] Industry: 2 os (Femtitvå, Scott Huntington, 2013; z Race for the Galaxy). Plik inne-industry. Zrobione na życzenie usera mimo symulacji.
-   + bardzo krótkie zasady, zakup boli, miasto rośnie. - w oryginale jedna droga, biura (kto ma ich więcej po 3 turach, wygrywa 91-95%); myślenie daje niewiele (58% ze słabszym sobą).
-   Krótka wyrównana [Z]: dwa biura na start, dobierasz do 4, dom za 3, drugi zaczyna z 4 kartami (zaczynający 57% -> 47%, różnica wyniku 15 -> 8).
-   Duża [Z], 2026-12-24 na życzenie usera (ocena 4): koniec przy 18 kartach w mieście, figury działają podwójnie, dobierasz 3 i za biura, najwyżej 5. Biura po 3 turach 76% -> 55%, myślenie 60% -> 71%.
-[ZROBIONE] Duck Soup: 2 os (Parlett). Plik tt-duck-soup.
-   + myślenie bardzo dużo daje (76% z czterokrotnie słabszym sobą), iloczyn wymusza równowagę, każda karta dobra kiedy indziej; krótkie zasady. - warto pamiętać, które wartości już zeszły; mnożenie na końcu (liczy Stolik).
-[ZROBIONE] Less Than Three: 2 os, prostsze od Haggis. Plik wsp-less-than-three.
-   + krótkie zasady, pukać czy iść po wszystko, dwie miotły na całą partię. - blisko Haggis i Crisps!, sporo zależy od kart.
-[ZROBIONE] Concerto: 4 os w parach (Parlett). Plik inne-concerto.
-   + czytanie partnera z samych kart, resztki trzymają w napięciu do końca, przeciwnicy nie przeszkadzają. - partner bot czyta twoje karty tylko ogólnie, nie zna tabeli autora; najwięcej da z żywym partnerem.
-[ZROBIONE] Court: 2-4 os (Femtitvå, Scott Huntington). Plik inne-court (nie Court & Crown).
-   + najszybszy draft w kolekcji, krótkie zasady, myślenie bardzo dużo daje. - prostszy od Sąsiadów i Łańcucha, trochę sumowania (liczy Stolik); we dwoje od drugiej tury znacie obie ręce.
-[ZROBIONE] Base of Spades: solo (Gregg Jewell, 2024, 2. solo w konkursie). Plik solo-base-of-spades.
-   + prawie każdą partię da się wygrać (99%), ale bez planu tylko 1%; krótkie zasady. - ciągnie w liczenie ruchów naprzód; tabela rozkazów (na Stoliku na ekranie).
-[ZROBIONE] Black Snake: 2-4 os (Femtitvå, Scott Huntington). Plik inne-black-snake.
-   + bardzo proste, czekać na dłuższy ciąg czy brać teraz, rywal zmienia tor. - blisko remika, sporo dobierania.
-   Zmiana [Z]: równa liczba tur (zaczynający 63% -> 46%), oryginał w opcji.
-[ZROBIONE] Melders High: 2-4 os (Ákos Plesznivy). Plik inne-melders-high. Solo tylko w zasadach.
-   + każda karta pasuje do kilku grup, kolejność grup to decyzja, krótka, zaczynanie i nauczyciele wyrównane. - cztery różne punktacje do zapamiętania (liczy Stolik); dłuższe planowanie daje już mało.
-[ZROBIONE] Vidrasso: 2 os, lewy (Sean Ross, 2021). Plik tt-vidrasso.
-   + karta mocna jest mało warta, a cenna słaba; myślenie dużo daje, zaczynanie wyrównane. - 17 lew w rozdaniu, oczka liczy Stolik.
-[ZROBIONE] Dilemma: 2 os, lewy z czterech kart (David Parlett). Plik tt-dilemma.
-   + przebić i oddać ostatnią kartę czy odpuścić i ją zagrać; myślenie dużo daje, zaczynanie wyrównane. - w każdej lewie porównanie dwóch sum (na Stoliku są przy kartach).
-[ZROBIONE] Saint Poker: 2-5 os (R. Rix, 2018). Plik inne-saint-poker.
-   + ręka przez całą grę, rundy coraz droższe, przegrany wybiera pierwszy, więc prowadzenie nie przesądza. - dwa wybory naraz w rundzie; w większym gronie bez fulla rzadko się wygrywa.
-[ZROBIONE] Stary samotnik: pasjans (Pijanowski). Plik solo-stary-samotnik.
-   + swobodniejszy niż Bisley, na Stoliku tylko rozdania, które wychodzą. - otwarty, więc plan i liczenie; bez planu psuje się w drugim ruchu.
-[ZROBIONE] Wiatrak: pasjans na dwie talie (Pijanowski). Plik solo-wiatrak.
-   + dobra gra wygrywa prawie zawsze, gra bez planu 9 razy na 200; porządek z jednego rozłożenia procentuje w następnym. - długi (ok. 150 ruchów), dużo kart na ekranie.
-[ZROBIONE] Optrita, Lonely Hearts, Area 52: w kolekcji od dawna, tu tylko dlatego, że są w źródłach.
-
-(Niżej gry zaakceptowane przez usera 2026-12-23. Teksty zasad w _ref/zasady/.)
-[ZROBIONE] Shadow Market: 3-4 os (Drew Grgich, 2025). Plik inne-shadow-market.
-   + przegrana stawka wraca, wygrana przepada, więc liczy się wyczucie, ile kto da. - dużo pasów i zbierania, licytacji ze trzy na partię; z mocy opłaca się prawie tylko ♣.
-[ODRZUCONE] A Matter of Honor (Edin Mujadžević, konkurs 2023, 1. wieloosobowa, thread/3199688): 2 os, 52k, 15 min, pojedynek z budową talii. Zasady przeczytane w całości 2026-12-23: _ref/zasady/a-matter-of-honor.txt. Claude: TAK, najpierw symulacja.
-   Draft ośmiu kart 2-5 na startową talię. Co turę jedna karta: ♦ kupno, ♣ atak, ♥ leczenie, ♠ obrona w turze rywala, albo wyrzucasz słabą kartę z gry. Figury zostają na stole i wzmacniają kolor, as je zdejmuje. Brakujące pieniądze dopłacasz życiem, ceny figur rosną z zakupami.
-   + kilka dróg, prawie bez losu, „zakup boli”; recenzent w wątku 8/10. - inny tester: opłaca się tylko od razu atakować (wada Zaciągu), to trzeba zmierzyć; rynek zawsze ten sam.
-   Zmierzone 2026-12-23 (sim/honor.mjs, po 16-40 partii): sam atak nie działa (2 wygrane na 30 z botem). Ale dwaj dobrzy gracze w 31-43% partii się blokują: ♣ i ♠ w kółko, bez końca. Rynek prawie martwy: 4 zakupy na partię u obu razem, figury i asy rzadko.
-   Poprawka „♠ użyty do obrony wypada z gry”: pat 5%, partia około 15 tur na osobę, ale zakupów jeszcze mniej (2,6). Odrzucone przez usera 2026-12-23: budowę talii w pojedynku mamy w Zaciągu i Pograniczu, tu płytsza.
-[ZROBIONE] Gauntlet: The Twenty Trials: solo, dwa tryby (Lee Stemkoski, 2025). Plik solo-gauntlet.
-   + krótka, dobra gra wygrywa prawie zawsze, losowa rzadko; drugi tryb: ty układasz próby. - ciągłe dodawanie i odejmowanie, na Stoliku pasujące karty są podświetlone. Pojedynek dla dwojga z oryginału niezrobiony.
-
-(KOLEJKA, zgoda usera 2026-12-25: robić po kolei, od góry. Teksty zasad: _ref/zasady/nieznane/, PDF-y w podfolderze pdf.)
-[ZROBIONE] Kni54ts: solo, konkurs 2022, 1. solo (thread/2946002), 30-50 min. Plik solo-kni54ts.
-   Mały Mage Knight na 54 kartach: wędrujesz po odkrywanym świecie, bijesz wrogów, pokonanych bierzesz do talii, każda karta bokiem działa jako 1, rany zapychają rękę, awans daje mocniejsze zagrania, na końcu dwa miasta. Czas ucieka: wróg co dzień zabiera kartę.
-   + dokładnie twoja inspiracja, wszystko z samych kart, talia rośnie. - dużo zasad, dodawanie wartości (policzy Stolik), dużo miejsca na stole.
-   Zmierzone 2026-12-25: prosty gracz wygrywa 46% na łatwym, 25% na zwykłym; bez awansów 6%, zbroja prawie bez znaczenia.
-[ZROBIONE] Hi MiLo!: koop 3-5 i solo, 2022. Plik tt-hi-milo. Wygrane rozdania: 5 os 71%, 4 os 93%, 3 os i solo 99% (pierwsza symulacja dawała 47% na 5 os, bo zapowiedzi były w niej prawie losowe).
-[ZROBIONE] Dibble: 2 os, 2026. Plik wsp-dibble. Mocny wygrywa 95% meczów; joker i podgląd dają najwięcej, zgadywanie w ciemno prawie nic.
-[ZROBIONE] Equilibriscola: 4 os w parach albo 2 os, 2022. Plik tt-equilibriscola. W oryginale „wszystkie atu” wygrywają 91% licytacji; po zmianie (stawka się nie kasuje) kolor 69%, BA 12%, WA 20%. Mocny wygrywa we dwoje 98% meczów, w parach 82%.
-[ZROBIONE] Deprived: 2-4 os, 2020. Plik inne-deprived. We dwoje trzy z czterech dróg ważne (serca zbędne), mocny wygrywa 82%. Na 3-4 os w oryginale rządziły medale; miecze bijące wszystkich to naprawiły.
-[ZROBIONE] Finesse: 4 os w parach, 1990. Plik tt-finesse. Mocna para wygrywa 69% rozdań i 91% meczów; bez wychodzenia ze stołu 28% rozdań. Bez atu prawie nic nie zmienia.
-[ZROBIONE] Sacrifice: 2 os, 2021. Plik inne-sacrifice. Mocny wygrywa 81% partii; bez kupowania 1%, zawsze jedna ofiara 35%, inne ograniczenia 36-44%. Krótsza o 8 trofeów: 43 decyzje zamiast 74.
-[ZROBIONE] Skyline 54: 2-4 os, 2018. Plik inne-skyline-54. Mocny wygrywa we dwoje 91%; bez dużych stosów 8%, bez wysokich wież 16%, bez premii 22%, ulice i talia bez znaczenia. Krótsza: 36 decyzji zamiast 61.
-[ZROBIONE] Spandauer: 2 os, 2026. Plik wsp-spandauer. Mocny wygrywa 81% rozdań i 95% meczów; tylko pojedyncze karty 12%, bez dokładania 18%, bez przestawiania 41%. Kostka działa: oddane co piąte rozdanie.
-[ZROBIONE] Across the Night: 2 os, 2022. Plik inne-across. W oryginale dobry detektyw wygrywa 100%; z pytaniem za kartę i 5 kartami na start zbieg wygrywa 66%. Ruchy zbiega i bomby ukryte, Stolik zaznacza możliwe miejsca.
-[ZROBIONE] Sandcastle Solitaire: solo, 2023. Plik solo-sandcastle. Mocny wygrywa 90%, z ozdobami 75%; przypadkowe układanie 4%, zawsze 4 karty 28%, bez odwracania 70%.
-[ZROBIONE] The Farmer and the Deal: solo, 2022. Plik solo-farmer. Mocny wygrywa 84%, pięć lat z rzędu 62%; bez odkładania pary 11%, bez przekopania gleby 37%. Stolik pokazuje odłożone karty, drugi sezon rada liczy dokładnie.
-[ZROBIONE] Android Whist: 2 os, 2014. Plik tt-android-whist. Mocny wygrywa 80% meczów do 5, 93% do 7; w jednym rozdaniu karty znaczą więcej niż gra. Stolik pokazuje, jakie karty może mieć twój android.
-[ZROBIONE] Chapel: solo, 2024. Plik solo-chapel. Do wygranej 20 punktów (oryginalne „więcej niż 0” mocny osiąga w 99%): mocny 81%, bez namysłu 1%; z oboma trudniejszymi wariantami próg 15 i 66%.
-
-[ZROBIONE] Teutons: 2-4 os, 2023. Plik inne-teutons. Mocny wygrywa z prostym 65% rozdań, bez brania z puli 34%, bez oddawania figur 22%. W oryginale rozdanie może się nie skończyć, stąd karta z talii do puli po okrążeniu bez dobierania.
-[ZROBIONE] Realms & Royals: 2-4 os, 2021. Plik inne-realms. Mocny wygrywa z prostym 86%, bez figur 19%, bez talii 31%. We dwoje słabsza ręka, która zaczyna, wygrywała 38%, stąd karta z rynku na start.
-
-[ZROBIONE] Clearing: solo, 2021. Plik solo-clearing. Oryginał za łatwy (mocny 98%, prosty 90%); z trzema wrogami po dobraniu mocny 47%, prosty 24%. Oryginał i trudniejsze starty w opcji.
-
-[ZROBIONE] Lepidoptery: 2 os. Plik wsp-lepidoptery. Mocny wygrywa z prostym 93%, pięć razy dłuższy namysł 83%. Kto nie patrzy na czwórki: 4%, kto nie używa jokera: 34%. Zaczynający wygrywał 62%, stąd na starcie ma zużytego jokera (53%).
-[ZROBIONE] Alice's Nightmares: solo, 2024. Plik solo-alice. Oryginał bez zmian: mocny 55%, prosty 9%, przypadkowy 0%; bez kupowania i bez zabijania 0%, bez osłon 14% i bez wygnania 18% (przy 30% z tym samym namysłem). 50 życia w opcji: mocny 77%.
-[ZROBIONE] The Sixth Crypt (dawniej Ranicide): solo, 2025 (thread/3549419). Plik solo-sixth-crypt. Oryginał za trudny (0%): winne zakrywanie karty co rundę. Złagodzony: bez zakrywania w rundzie z pokonaną grupą i 2 życia po krypcie: mocny 52% (60 partii), prosty 26%. Oryginał w opcji. Zostaje: następca Regicide, a Regicide ma u ciebie 1.
-[ZROBIONE] Mancarda Rummy: 2 os, 2022. Plik uk-mancarda. Mocny z graczem dwuruchowym 90%; bez mankali 24%, bez mocy figur 30%, bez ręki 4%; ruch jedną kartą i joker nic nie zmieniają. Krócej w opcji: do 7 meldunków. Zostaje: remik, a remiki user ocenia nisko.
-
-(Słabsze, bez decyzji usera; wrócić po kolejce.)
-[ZROBIONE] The Franciscan Diamond: 2-4 os, 2022. Plik tt-franciscan-diamond. Obawa „we dwoje szybko widać, kim kto jest” nie potwierdzona: po 1. rozdaniu trafnie ok. 70%, pewnie ok. 30%. Kto nie zgaduje ról, wygrywa 16% (2 os), 19% (3 i 4 os). Mocny ze słabszym 78%. Role na 3-4 os wyrównane mnożnikami (Złodziejka ×4, we czworo też Detektyw ×4), oryginalne w opcji.
-[ZROBIONE] Bubble Gum: 2 os, 2024. Plik tt-bubble-gum. Mocny z losowym 86%, z prostą regułą 91%; kto zawsze bierze, 45%; kto zawsze odrzuca wziętą kartę, 42%.
-[ZROBIONE] Cardbury: solo, 2024. Plik solo-cardbury. Oryginał bardzo trudny (mocny 15%, prosty 4%), domyślnie małe miasto 4, 3, 2, 1: mocny 70%, prosty 30%, przypadkowy 5%. Wybór mały: 3-4 ruchy, w ponad ćwierci tur jeden.
-
-BAZY JAK KNI54TS (user 2026-12-30: szukać baz dla Gloomhaven, Cywilizacji Poprzez Wieki, ewentualnie Race for the Galaxy)
- Gotowej przeróbki na 54 karty nie znalazłem dla żadnej z trzech. Gloomholdin' (18 kart, za darmo) i Buttons & Bugs mają własne karty. Najbliżej są gry z konkursu 2026 (designcontests.eu/list/traditionaldeck/2026, 49 gier). Zasady przeczytane w Chrome 2026-12-30 (Jack and Jill z PDF). Żadna nie jest bazą taką jak Kni54ts.
- GLOOMHAVEN, DRUGIE SZUKANIE (2026-12-31, w Chrome; miara: info/szkice/_gloomhaven.txt). Przejrzane opisy zgłoszeń z konkursów 2023, 2024 i 2025 oraz pierwsza strona listy gier solo na zwykłą talię (geeklist/264858); konkursy 2021 i 2022 nie. Żadna sprawdzona gra nie ma trzonu Gloomhaven. Fanowskiej przeróbki na zwykłą talię też nie znalazłem. Ciąg dalszy tego samego dnia: geeklist/264858 ma tylko jedną stronę (24 pozycje), a z konkursów 2021 i 2022 widziałem tylko to, co pokazała wyszukiwarka, nie pełne listy. Wniosek: gotowej bazy nie ma, zostaje własny projekt za zgodą usera.
-[ODRADZAM] Speleo (konkurs 2022, thread/2933670): 1-4 os. Jaskinie z dokładanych kart, łączenie czterech kart startowych. Z opisu i opinii gracza: ciągłe dodawanie punktów, solo za łatwe; bez walki i postaci.
-[ODRADZAM] Standard Deck Dungeon (J. Ames, 2018): 1-2 os. Wersja solo (J. Darwid, 1.1) przeczytana w całości, oryginał (13 stron) tylko początek, 2026-12-31. Loch z zakrytych ♠ i ♣ w stałym układzie 7x5, trzy losowe cele, wyjście. Walka i pułapki to losowanie jednej z pięciu kart (parzysta albo nieparzysta), potwory stoją, nic się nie rozwija. Z trzonu Gloomhaven są tylko pokoje.
-[ZROBIONE] Card Crawler (J.-B. Vincent, 2016): solo, 53 karty, 5-10 min, boardgame/216268, zasady filepage/141157 (2 strony, przeczytane 2027-01-01), notatki _ref/zasady/card-crawler.txt. Loch 5x5 z zakrytych kart. Ręka 5 kart robi wszystko: ruch, cios, obrona, leczenie (karta znika z gry), a za łup oddajesz kartę z ręki, więc talia 18 kart nie puchnie, tylko się poprawia. Każde przetasowanie to 2 rany. Zakup boli: królowie dają po 20 punktów, ale w walce są bezużyteczni, a niskie kara to punkty i słabe karty. Za: krótka, lekka, talia rośnie, zawsze jest co poświęcić. Przeciw: autor wygrywa ok. 80% i zostaje gra o wynik (do 200); gracz z wątku narzeka na marsz po siatce w ciemno, za podobne potwory i władcę spotkanego za wcześnie; walka to dodawanie. Zmierzone: prosta reguła wygrywa 91%, planujący 120 na 120, więc oryginał za płytki. Zrobiony wariant pogłębiony (zgoda usera 2027-01-01): Trzy zamki, plik solo-trzy-zamki, historia w info/szkice/_crawler.txt.
-[ZROBIONE] Night Dungeon (Qu1rrel, konkurs 2024): 1-2 os, 52 karty, 10-30 min, thread/3387624. Zasady z 2024-11-25 przeczytane 2027-01-01, tekst w _ref/zasady/night-dungeon.txt. Siatka 3x4, każde pole łączy się z 1-3 innymi według karty, która na nim leży; król przyciąga, walet odpycha, więc ruch jest często wymuszony. Krzyk waleta zamienia dwie karty przejść, damy wypuszcza Koszmar, króla dodaje pęknięcie. Wygrana: wszystko odkryte i zamknięte, zanim każde pole pęknie. Oryginalne, ale to łamigłówka z wyliczaniem trasy na kilka ruchów (autor sam pisze o „brain-burning planning”), blisko Kwadratu; nic nie rośnie, a tester nie był pewien, czy ma wpływ na wynik. Oryginał odradzany; zrobiona lżejsza wersja (zgoda usera 2027-01-01): Nocny obchód, plik solo-nocny-obchod.
-[ODRADZAM] Death to the Goblin King (J. Propati, konkurs 2024): solo, 2 talie, thread/3371498. Zasady (V5, 9 stron) przeczytane 2027-01-01. Cztery poziomy po 12 zakrytych kart w siatce 4x3: znajdź klucz i drzwi, pokonaj szefa, na końcu król. Walka to losowanie po jednej karcie 1-6 na stronę, aż ktoś padnie, bez ucieczki; pułapki też na los. Decyzje: którą zakrytą kartę odkryć (w ciemno), kiedy zużyć zwój albo miksturę, co kupić na bazarze. Przedmioty dają +1 albo +2, więc prawie nic nie rośnie.
-[ODRADZAM] Dungeon Crawler X (N. Hr, 2022): solo, 3 scenariusze, thread/2896446. Układy pokerowe z ręki przeciw przeszkodom, wyścig do wyjścia; potrzebny wydruk mapy i karty postaci.
-[ODRADZAM] Edgar Shovelhands (K. Woffinden, konkurs 2025): solo. Czysta arytmetyka: różnica dwóch kart ma równać się trzeciej, ±1 za punkty.
-[ODRADZAM] Checkmate in Your Pocket (K. Woffinden, konkurs 2024): solo, 32 karty. Szachy w jednym rzędzie na ręce, przeciwnik gra według stałej reguły. Nie Gloomhaven.
-[ODRADZAM] Dungeon Bounty, Clear the Dungeon: z opisów na BGG, dobieranie kart i zbijanie figur, bez mapy.
- Mamy już Hex (inne-hex): trzy postacie z klas, a karta to życie, cios, czar albo odłożona akcja. Nie ma mapy ani scenariuszy, ale to najbliższy krewny trzonu w kolekcji.
-[ZROBIONE] A Game of 2 Cities (Jan Schröder, 2026), jako mniejsza przeróbka Dwa miasta, tylko na Stoliku. Plik solo-dwa-miasta, sim/dwamiasta.mjs. Oryginał: thread/3778469, notatki _ref/zasady/2-cities.txt, prototyp i pomiary sim/2cities.mjs: mocniejszy bot wygrywa w nim średnio ok. 30%, a bez planowania, handlu i przeciągania ludzi tak samo często (32% do 25%, 72 partie), więc te zasady wyleciały.
-[ODRADZAM] Caligos: solo, 54 karty, thread/3765416. Mimo opisu nie ma tu cywilizacji: to pasjans. Bierzesz jeden z czterech zestawów kart i dokładasz na stosy po kolorze albo wartości.
-[ODRADZAM] Jeanne d'Arc: Siege of Orléans: solo, 52 karty, 20 min, thread/3774584. Pod sześcioma twierdzami zbierasz trójki pokerowe (kolor, sekwens, trójka, suma 31), a wróg co rundę dokłada trzy karty z talii. Porządna, ale to układanie pokera i dodawanie, bez rozwoju i bez taktyki na mapie; nie w stronę Gloomhaven.
-[ZROBIONE] Jack and Jill Reclaim the Hill: 1-2 os (na Stoliku solo), 2026. Plik solo-jack-and-jill. User 2026-12-31 (ocena 3): decyzje płaskie, oczywiste albo żadne; dodane oddawanie punktów za ±1 (jego pomysł) z progiem 10 do wygranej. Nie jest bazą pod Gloomhaven (decyzja usera): potwory stoją i nie oddają, nic nie rośnie. Słabość: Jill prawie nie musi chodzić.
-[ODRADZAM] Candlenight: solo, 54 karty, thread/3763852. Lewy przeciw talii (karta wroga w ciemno, atut to twój „rycerz”), po trzy lewy na pokój. Dwa liczniki życia, fazy księżyca, klątwy i dużo wyjątków, a o wyniku lewy w dużej mierze decyduje, co odkryje talia; autor sam pisze, że nie każdą partię da się wygrać.
-[ZROBIONE] Earthlings!: 1-4 os (na Stoliku solo i przeciw botowi), 2026. Plik solo-earthlings. Zasady solo bez zmian, we dwoje drugi gracz dostaje 3 punkty (bez tego zaczynający wygrywa 63%). Solo: przypadkowy 46, prosta reguła 77, mocny 93 (autor: 90 dobrze, 100 świetnie); inne ręce na tej samej planszy zmieniają wynik o ok. 4 punkty. Nie jest to baza pod Gloomhaven ani Poprzez Wieki, tylko mała gra z talią, która rośnie.
-[ODRADZAM] Sweet Shop: 1-4 os, thread/3762731. Cztery kości co turę mówią, co możesz wziąć i zjeść; premie tylko łagodzą rzut. Za dużo losu i potrzebne kości.
-
-[NIEZNANE] Augmented: konkurs 2021, 3. ogólnie, 2. w kat. 3+ os. Plik z zasadami usunięty (sprawdzone 2026-12-25). Lewy bez koloru: nie wolno powtórzyć wartości.
-[NIEZNANE] Jack's Nightmare: konkurs 2024, 6. solo. Zasad w pliku nie ma, jest tylko stół do playingcards.io (thread/3393631).
-[NIEZNANE] Starships: konkurs 2024, 4. wieloosobowa. Zasady usunięte przez autora (sprawdzone 2026-12-25). Statki z ruchem i blefem, 2 os.
-[NIEZNANE] Secret Agent: 54, 2019. Plik z zasadami usunięty (sprawdzone 2026-12-25). Lewy z dedukcją, 2-4 os.
-[NIEZNANE] Dragonscale: 54, 2020. Dokumenty z zasadami niedostępne (sprawdzone 2026-12-25).
-[NIEZNANE] Fold 'em: 54, 2024. Wątku z zasadami nie znalazłem (2026-12-25).
-[NIEZNANE] Captain Jack: 54, 2024. Wątku z zasadami nie znalazłem (2026-12-25).
-[NIEZNANE] Klondike TrickTaker: solo, lewy, geeklista 357483. Zasad w sieci nie znalazłem (2026-12-25).
-
-[ODRADZAM] Shadow Solitaire: konkurs 2025, 2. solo (thread/3581665). Dobierasz po jednej i dopasowujesz do zagrożeń; decyduje, co przyjdzie.
-[ODRADZAM] Island of Cards: konkurs 2021, 2. solo. Z opisu autora: dokładanie karty o jeden wyższej albo niższej na siatce 7x7; decyduje dobieranie.
-[ODRADZAM] Rainbows & Unicorns: konkurs 2023, 3. solo. Cztery stosy po cztery karty tego samego albo różnych kolorów; wygrana raz na dziesięć, mało do decydowania.
-[ODRADZAM] Auction Game: konkurs 2023, 2. wieloosobowa. 3-4 os, żetony; autor sam jeszcze wybierał między wersjami zasad.
-[ODRADZAM] Abroad: konkurs 2024, 10. solo. Na rulespal jak Teutons. Trasa po oczkach kart i liczenie punktów co turę; samo optymalizowanie, 36 kostek.
-[ODRADZAM] RoboRummy: konkurs 2024, 5. wieloosobowa. Zbieranie grup i sekwensów, czyli remik, z walką w ciemno.
-[ODRADZAM] Roofs: konkurs 2024, 6. wieloosobowa. Dokładasz do domu albo go zabierasz; kto pierwszy nie wytrzyma, najlepiej od 3 osób.
-[ODRADZAM] You see what I must dream: konkurs 2024, 8. wieloosobowa. Skojarzenia słowne, tylko z żywą osobą; na Stoliku się nie da.
-[ODRADZAM] River Black: konkurs 2025, 6. solo. Oczko na trzech stosach: samo dodawanie do 21.
-[ODRADZAM] The Four Musketeers: konkurs 2025, 7. solo (thread/3575515). Rozdzielanie kart do sumy najwyżej 11 i ciągnięcie dalej; dodawanie i los.
-[ODRADZAM] Alchemy: konkurs 2025, 8. solo. Na rulespal jak Teutons. Co dzień jedna z czterech kart, cel zawsze ten sam (ósemki, dziewiątki, dziesiątki); jedna droga, dużo notowania.
-[ODRADZAM] Candles & Cannons: konkurs 2025, 10. solo, nagroda za pomysł. Przestawianie kart na siatce 4x4 i sumowanie dział, w stronę Kwadratu.
-[ODRADZAM] FIRE: konkurs 2025, 8. wieloosobowa. Na rulespal jak Teutons. Pożar szerzy się z dobranych kart, wybierasz tylko, którą zgasić; decyduje los.
-[ODRADZAM] Board Game Smugglers: 54, 2018. Zgadywanie, które kolory wybrał rywal, jak w GOPS i Mgle.
-[ODRADZAM] Regicide: A Dozen Ways to Die: 54, 2019. Sprawdzić, czy to nie Regicide, które mamy (ocena usera 1). To pierwsza wersja Regicide, które mamy (ocena 1).
-[ODRADZAM] Ascension: pagat, koop 2 os. Dwie talie, walka z potworami przez porównywanie kart; w stronę Regicide (ocena 1).
-[ODRADZAM] Royal Lines: pagat. Jednoczesna licytacja w ciemno, jak GOPS; najlepiej na 3-4 osoby.
-[ODRADZAM] Portraits: pagat, solo, rynek. Płacenie sumą w kolorze, a szósty portret w złym momencie od razu kończy grę; mamy Card Capture i Deck of Spies.
-[ODRADZAM] Jungle: pagat. Dwie talie; pojedynki na wyższą kartę, decyduje dobieranie.
-[ODRADZAM] Trifle: 2 os, geeklista 357483. Uproszczona Briscola, a Briscolę odrzuciłeś. Pełnych zasad autora nie widziałem, tylko opis.
-[ODRADZAM] Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). - potrzebuje 6 kości; walka z figurami, a Regicide ma u usera 1. Zasady czytane częściowo: potrzeba 7 kości i to one decydują.
-[ODRADZAM] Triangulations: konkurs 2022, 2. solo. Odliczanie kroków pionków na siatce 5x5, żeby zebrać grupy i sekwensy; w stronę Kwadratu i remika.
-[ODRADZAM] Bread: konkurs 2021, 3. w kat. 2 os i 3+ os. Obecna wersja jest dla 3-6 osób na własnej talii 108 kart.
-[ODRADZAM] Angler Solitaire: konkurs 2022, 5. solo. Składanie kart w jednakowe sumy do 13 na wiele sposobów; samo liczenie.
-[ODRADZAM] Black Diamond: konkurs 2024, 4. solo. Karta musi być sumą, różnicą, iloczynem albo ilorazem sąsiadów; arytmetyka.
-[ODRADZAM] Troll Forest: konkurs 2024, 9. solo. Trzymasz karty o sumie 13 na trolle; decyduje, kiedy przyjdą.
-[ODRADZAM] QUINT: konkurs 2024, 7. wieloosobowa. Tylko 3-5 os; pozbywanie się kart z wyborem, za co punkty. Zasad nie czytałem, tylko opis.
-[ODRADZAM] Against The Clock: konkurs 2025, 3. solo. Dobieranie do dokładnej sumy, oczko w przebraniu wyścigu.
-[ODRADZAM] S.O.L. Six Orbit Lockdown: konkurs 2025, 9. solo, 5. wieloosobowa. Suma małych kart wybiera planetę, druga suma bije wroga; dodawanie i układy pokerowe na punkty.
-[ODRADZAM] Fano: 54, 2019. Tabela siedmiu kółek „kto kogo bije”, trudna do zapamiętania; reszta to zbieranie 8, 9 i 10.
-[ODRADZAM] Solitaire Legends: Tiger Lily: 54, 2022. Trzy walety w linii pod zakrytymi kartami; decyduje, gdzie leżą.
-[ODRADZAM] Solitaire Legends: Guinevere: 54, 2023. Zdejmowanie par tej samej wartości i odkrywanie; decyduje, co leży pod spodem.
-[ODRADZAM] 13: 54, 2023. Z opisu: siatka 4x4 bez powtórzeń, sumy do 13; w stronę Kwadratu. Plik z zasadami zamknięty.
-[ODRADZAM] Sagebrush Symbiosis: 54, 2023. Prawie każde położenie karty jest przymusowe.
-[ODRADZAM] Blackjack Lite: 54, 2024. Zwykłe oczko z krupierem, na 11 wygranych.
-[ODRADZAM] Bet and Bridle: 54, 2025. 3-5 os, wyścig koni z lew; po jednej karcie na lewę niewiele zależy od ciebie, a liczenia dużo.
-[ODRADZAM] Syndicate: isaludo (Wil Su). _spis, sekcja S: „odpuszczone” z resztą Isaludo, ale Skyway i Loot the Loop z tej reszty wyszły dobrze. Zasady przeczytane: wszystko odkryte, a następca pasuje według ostatniej cyfry sumy albo iloczynu; samo liczenie.
-[ODRADZAM] Hide and Seek: isaludo (Wil Su). Jak Syndicate. Zasady przeczytane: zgadywanie kolorów zakrytych figur; sama dedukcja z dużym losem.
-[ODRADZAM] Polarité: konkurs 2025, 3. wieloosobowa (thread/3569377). Pełna informacja, samo liczenie.
-[ODRADZAM] Mate, Besikovich's Game, Stucco, Parity, Abstrac, Packnstack: pełna informacja, samo liczenie.
-
-[ODRZUCONE] Jackhammer (Femtitvå, user się zgadza, p12): z Hey, That's My Fish. Chodzenie po siatce 6x6, wszystko odkryte, samo liczenie; ważny najsłabszy kolor.
-[ODRZUCONE] Time of Death (Femtitvå, user się zgadza, p13-14): z Sleuth. Zgadywanie dwóch kart rywala pytaniami tak/nie, z notatkami; sama dedukcja.
-[ODRZUCONE] Turncoat (Femtitvå, user się zgadza, p8): 2-4 os, misje i ukryty zdrajca. We dwoje nie ma kogo podejrzewać; jedno oskarżenie kończy grę.
-[ODRZUCONE] Break In (Femtitvå, user się zgadza, p9): z Diamant. Odkrywasz karty i uciekasz przed strażnikiem; sam los i odwaga.
-[ODRZUCONE] Virus (Femtitvå, user się zgadza, p15-16): z Cash 'n Guns. Jednoczesne gesty, samo zgadywanie, zabawa towarzyska.
-[ODRZUCONE] Hatchet (Femtitvå, user się zgadza, p18): zakrywanie symboli na kartach; dobierasz i kładziesz, na Stoliku bez sensu.
-[ODRZUCONE] The Four Winds: koop 3-4 os, konkurs 2025. Karty szybko się kończą, gra się na oślep.
-[ODRZUCONE] Chowdah: konkurs 2024, 3. wieloosobowa (thread/3361126). Dwie talie, remik.
-[ODRZUCONE] Revolution / Mitch: pagat, 3-5 os. Proste układanie, zawiła punktacja.
-[ODRZUCONE] Tartli: 2 os, tradycyjna, wiele meldunków.
-[ODRZUCONE] Szal francuski: pasjans, dubluje Mahjong pasjans.
-[ODRZUCONE] Klamra, Kolej żelazna, Brylant, Uwaga: pasjanse z zakrytym talonem.
-[ODRZUCONE] Briscola, Golf, Spite & Malice, Speed, Blitz, Palace, Crazy Eights, Red Dog, Knockout Whist: dużo losu albo zręczność.
-
-[ODRZUCONE] Beanstalks (Mark, konkurs 2025, thread/3570031): 2 os, 54k, 10 min. Zasady przeczytane w całości 2026-12-23: _ref/zasady/beanstalks.txt. User 2026-12-23.
-   Wyścig, kto pierwszy ułoży A-10 w jednej barwie; dwie łodygi naraz. Dobierasz 2 i odrzucasz 1 albo bierzesz odrzuconą; możesz przyciąć łodygę za lepsze dobranie. W wymienia kartę z rywalem, D szuka następnej, K zmienia barwę.
-   + sprytne przycinanie i wymiana na ślepo. - w stronę gry dla dzieci (autor daje 6+), decyduje dobieranie.
-[ODRZUCONE] Dreamkeepers (ZASAD NIE MA, sprawdzone w Chrome 2026-12-23) (R. Stokkel, konkurs 2023, 2. za klimat, thread/3152890; potem Dream Guardians): 1-4 os, koop, budowa talii.
-   Strona zasad, przebieg tury i obie wersje online usunięte, w archiwum internetu też nic. Zostały strzępy: _ref/zasady/dreamkeepers.txt. User 2026-12-23: skreślić.
-[ODRZUCONE] Bredulia: pasjans, 52k, Pijanowski (_ref/pasj 1, s. 52). Claude: raczej nie.
-   Asy na bazach, 16 kupek po 3, odkryte. W dół tym samym kolorem, puste miejsca zostają puste. Gdy utkniesz, tasujesz resztę i rozkładasz od nowa (dwa razy). - mało ruchów do wyboru, ratuje tasowanie, czyli los.
-[ODRZUCONE] Pasjans turecki: 104k, Pijanowski (_ref/pasj 2, s. 70). Claude: raczej nie.
-   13 kolumn po 8, bazy od asów i od króli, przekładanie w kolorze w obie strony, puste zostają puste, potem ponowne rozłożenia po 6 i po 4. Książka: „najtrudniejszy, byle pomyłka gmatwa karty”. - jak Bisley, tylko dwa razy większy.
-[ODRZUCONE] Le Truc: 2 os, 32k. Mam pełne zasady odmiany katalońskiej (_ref/zasady/truc.txt), francuskiej tylko w skrócie. Claude: raczej nie.
-   Po trzy karty, trzy lewy bez obowiązku koloru, wygrywa kto weźmie dwie. W każdej chwili możesz podbić stawkę, a rywal gra dalej albo oddaje rozdanie. + szybki blef jak w pokerze. - z trzema kartami prawie sam los i odwaga.
-[ODRZUCONE] Infiltraitors (J. i L. Kean, konkurs 2021, 1. w kat. 2 os i 3+ os): koop, dedukcja, 2-5 os. Claude: nie.
-   Każdy trzyma zakrytego podejrzanego, reszta zgaduje kolor i liczbę. Wskazówka to karta z ręki: pasuje, gdy ma ten sam kolor, tę samą liczbę albo jest jej wielokrotnością lub dzielnikiem. Mało strzałów.
-   - sama dedukcja z tabliczką mnożenia; wydana wersja ma 70 kart (2-15 w pięciu kolorach, _ref/zasady/infiltraitors.txt), konkursowej na zwykłą talię nie widziałem.
-[ODRZUCONE] Necromancer: lewy z zapowiedzią, 4-5 os. Claude: raczej nie, mamy już kilka takich, a ta nie jest na dwie osoby.
-   Zasad drugi raz nie znalazłem (2026-12-23); gra o tej nazwie na rulespal to plansza z żetonami, nie ta.
-[ODRZUCONE] Soluna: solo, 24 karty, konkurs 2025, 4. solo. User 2026-12-22. Zgadywanie następnej karty; mocny program 45%, sztuka to pamiętanie, co wyszło (sim/soluna.mjs).
-[ODRZUCONE] Sniper: 2 os, konkurs 2025, 7. wieloosobowa. User 2026-12-22. Samo dopasowywanie sum.
-
-
-==============================================
-4. ŹRÓDŁA
+3. KANDYDACI
 ==============================================
 
-JAK CZYTAĆ
- * rulespal.com/<nazwa>/rulebook przez curl. Uwaga na inne gry o tej samej nazwie. Zwycięzców konkursów bez zasad już tam szukałem (2026-12-22), bez wyniku: zostają wątki BGG w Chrome usera.
- * Google Docs bez Chrome: adres dokumentu + /export?format=txt (bez obrazków).
+DO SPRAWDZENIA PONOWNIE (Claude odradzał przed zmianą akcentu; zasady jeszcze raz pod klimat i scenariusze)
+ * Dungeon Crawler X (N. Hr, 2022): solo, 3 scenariusze, thread/2896446. Układy pokerowe z ręki przeciw przeszkodom, wyścig do wyjścia. Odpadł m.in. przez wydruk mapy i karty postaci, a na Stoliku to nie problem.
+ * Jeanne d'Arc: Siege of Orléans (2026): solo, 20 min, thread/3774584. Sześć twierdz, pod każdą zbierasz trójki pokerowe, wróg co rundę dokłada trzy karty. Porządna, ale układanie pokera i dodawanie, bez rozwoju. Pytanie, czy trzon uniesie scenariusze.
 
-JAK CZYTAĆ WĄTKI BGG (sprawdzone 2026-12-25)
- * W Chrome usera, na otwartej stronie BGG: fetch('https://api.geekdo.com/api/article?threadid=<numer>&pageid=1') daje posty wątku, .../api/listitem?listid=<numer>&page=1 pozycje geeklisty. Odnośniki do zasad są w pierwszym poście.
- * Dokumenty Google przez /export?format=txt, zawartość folderu Drive przez drive.google.com/embeddedfolderview?id=<id>. Pobranie PDF-ów za zgodą usera, potem pdftotext.
- * Konkurs 54, 2025: thread/3536713.
+DO DECYZJI USERA: nic.
 
-PRZEJRZANE
- * _ref/pasj (Pijanowski, dwa tomy)
- * PlayingCardDecks, „40+ great card games for all occasions”: boardgamegeek.com/blog/165/blogpost/87815
- * thesimplethings.com/blog/cardschool
- * pagat, invented: tylko opisy, filtr po słowach
- * spis gier Parletta: parlettgames.uk/oricards
- * Femtitvå 1.2 (Scott Huntington): cała broszura, 10 gier, każda z jednego pomysłu znanej planszówki. PDF: _ref/, strony jako obrazy: _ref/zasady/femtitva/strony/
-   Przedmowa w skrócie: autor od niedawna projektuje gry i zachwycają go (z nutą zazdrości) sprytne mechanizmy. Nowe pomysły biorą się z ulepszania starych: draft z turniejów Magica trafił do 7 Wonders. Na zwykłą talię prawie nikt nowych gier nie robi, bo nie ma na czym zarobić, a szkoda, bo ma ją prawie każdy. Przeniósł więc na nią mechanizmy z planszówek: żeby oswoić z nimi rodzinę, wypróbować pomysł przed kupnem gry albo podsunąć inspirację do własnej.
- * metasyn.pw/traditional-deck
- * geeklista 357483 (prawie cała)
- * geeklista 207777, strony 4-7: zwycięzcy konkursów. Nazwy są na liście wyżej, samych gier w większości nie czytałem.
-   Wątki: konkurs 2025 thread/3569158 (s. 5), konkurs 2026 trwa thread/3761810.
+==============================================
+4. GRY ZAŁATWIONE
+==============================================
 
-CZĘŚCIOWO
- * PlayingCardDecks, „The best two player games with a standard deck”: boardgamegeek.com/blog/165/blogpost/124842
- * cbc.ca/life/culture/the-best-card-games-to-play-with-a-standard-deck-1.5836447
- * geeklista 154272, ulubione gry lewowe na zwykłą talię: tylko tytuły
- * info/_links.txt: część adresów
- * geeklisty 385605 i 350190: pierwsze strony, głównie klasyka
- * pagat, polecane na 2 i 3 os: klasyka
- * 54-Card Contest (user: przeszukać systematycznie, rok po roku): spisani tylko zwycięzcy 2018-2025. 2026: głosowanie do 31 grudnia, thread/3746297.
-   Inne wątki: boardgamegeek.com/thread/2159824/article/32484401 ; wyszukiwarka: boardgamegeek.com/forums/search?searchTerm=54-Card%20Game%20Design%20Contest&forumuid=974620
+ZROBIONE (zasady, pomiary i zmiany względem oryginału: pliki w gry/)
+ Traditional Deck
+  2021: Deck of Spies, Seven Waters, Optrita
+  2022: Kni54ts, Alpine Solitaire, Lonely Hearts, The Franciscan Diamond, Mancarda Rummy, Across the Night, Equilibriscola
+  2023: Club♣Fight, Sandcastle Solitaire, Teutons
+  2024: Packs Kingdoms, Base of Spades, Cardbury, Alice's Nightmares, Chapel, River Rats, Puzzle Poker, Quarters, Nocny obchód (z Night Dungeon)
+  2025: Jacks' Dream, Swamp, Olm, Shadow Market, Cardello
+  2026: Jack and Jill, Earthlings!, Dwa miasta (z A Game of 2 Cities)
+ 54-Card
+  2018: Skyline 54, Saint Poker
+  2020: Deprived!
+  2021: Clearing, Sacrifice, Realms & Royals
+  2022: The Farmer and the Deal, Hi MiLo!
+  2025: The Sixth Crypt (dawniej Ranicide), Gauntlet
+ Geeklista 357483: Vidrasso, Dibble, Bubble Gum, Less Than Three, Spandauer, Lepidoptery
+ Femtitvå: Industry, Court, Paparazzi, Black Snake
+ Parlett: Galapagos, Duck Soup, Concerto, Dilemma
+ Isaludo (Wil Su): Skyway, Loot the Loop, Area 52
+ Pijanowski: Stary samotnik, Wiatrak
+ Inne: Hex, Feast Regale, Melders High, Crisps!, Court & Crown, Finesse, Android Whist, Trzy zamki (z Card Crawler)
 
-NIE RUSZONE
- * wiki BGG, gry na zwykłą talię: boardgamegeek.com/wiki/page/standard_deck_playing_card_games (zadane przez usera)
- * pagat, polecane na 4 os
- * geeklisty 171804, 35075, 276783, 335582, wątek 2779344
- * tematy: gry sklepowe grywalne zwykłą talią, koop, nowoczesne lewowe
+ZAMKNIĘTE, BRAK ZASAD (nie szukać dalej; wrócić tylko, gdy zasady same się znajdą)
+ * Augmented (konkurs 2021), Starships (konkurs 2024), Secret Agent (54, 2019): zasady usunięte.
+ * Dragonscale (54, 2020): dokumenty niedostępne.
+ * Jack's Nightmare (konkurs 2024): jest tylko stół do playingcards.io, thread/3393631.
+ * Fold 'em i Captain Jack (54, 2024), Klondike TrickTaker (geeklista 357483): zasad nie znalazłem.
 
-ADRESY ZASAD GIER ZROBIONYCH (pozostałe w plikach zasad)
- * Packs Kingdoms: docs.google.com/presentation/d/1S0AjfJPcq_dJfJz0qeISDzcb3UOgDSgqnk_7NQwJLFY ; thread/3367319
- * Court & Crown: docs.google.com/document/d/19BrxfnzU8p5EcFX9C-llE3LPIq1-PEHyoAkAHC7Py-o ; thread/3576802
- * Olm, Quarters, Hex: deck.unlessgames.com/olm , /quarters , /hex ; Quarters thread/3415510
- * Seven Waters: thread/2730519 (instrukcja w folderze autora, link w wątku)
- * Cardello: docs.google.com/document/d/1ww-AEXKouZ-IkQTLxyVjD4kVc2hJspgukwO1k31Y8hw
- * Swamp: docs.google.com/document/d/1b_qAVxnY8amahzmgwYy4db-67nL7yt8G_GtZALYzYto
- * Puzzle Poker: docs.google.com/document/d/1Q7r3_UwhVfU8NIAnZwcaaCgkwQFB0fxWFy4t4i9Egq0
- * River Rats: thread/3360328
+ODRADZANE: LOCHY I PRZYGODA (zdanie Claude'a, można przywrócić)
+ * Speleo (konkurs 2022, thread/2933670): 1-4 os. Jaskinie z dokładanych kart, łączenie czterech kart startowych. Z opisu i opinii gracza: ciągłe dodawanie punktów, solo za łatwe; bez walki i postaci.
+ * Standard Deck Dungeon (J. Ames, 2018): 1-2 os. Wersja solo (J. Darwid, 1.1) przeczytana w całości, oryginał (13 stron) tylko początek, 2026-12-31. Loch z zakrytych ♠ i ♣ w stałym układzie 7x5, trzy losowe cele, wyjście. Walka i pułapki to losowanie jednej z pięciu kart (parzysta albo nieparzysta), potwory stoją, nic się nie rozwija. Z trzonu Gloomhaven są tylko pokoje.
+ * Death to the Goblin King (J. Propati, konkurs 2024): solo, 2 talie, thread/3371498. Zasady (V5, 9 stron) przeczytane 2027-01-01. Cztery poziomy po 12 zakrytych kart w siatce 4x3: znajdź klucz i drzwi, pokonaj szefa, na końcu król. Walka to losowanie po jednej karcie 1-6 na stronę, aż ktoś padnie, bez ucieczki; pułapki też na los. Decyzje: którą zakrytą kartę odkryć (w ciemno), kiedy zużyć zwój albo miksturę, co kupić na bazarze. Przedmioty dają +1 albo +2, więc prawie nic nie rośnie.
+ * Dungeon Bounty, Clear the Dungeon: z opisów na BGG, dobieranie kart i zbijanie figur, bez mapy.
+ * Candlenight: solo, 54 karty, thread/3763852. Lewy przeciw talii (karta wroga w ciemno, atut to twój „rycerz”), po trzy lewy na pokój. Dwa liczniki życia, fazy księżyca, klątwy i dużo wyjątków, a o wyniku lewy w dużej mierze decyduje, co odkryje talia; autor sam pisze, że nie każdą partię da się wygrać.
+ * Ascension: pagat, koop 2 os. Dwie talie, walka z potworami przez porównywanie kart; w stronę Regicide (ocena 1).
+ * Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). Walka z figurami, w stronę Regicide (ocena 1), a decydują kości. Zasady czytane częściowo.
+
+ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
+ * 13: 54, 2023. Z opisu: siatka 4x4 bez powtórzeń, sumy do 13; w stronę Kwadratu. Plik z zasadami zamknięty.
+ * Abroad: konkurs 2024, 10. solo. Trasa po oczkach kart i liczenie punktów co turę; samo optymalizowanie, 36 kostek.
+ * Against The Clock: konkurs 2025, 3. solo. Dobieranie do dokładnej sumy, oczko w przebraniu wyścigu.
+ * Alchemy: konkurs 2025, 8. solo. Co dzień jedna z czterech kart, cel zawsze ten sam (ósemki, dziewiątki, dziesiątki); jedna droga, dużo notowania.
+ * Angler Solitaire: konkurs 2022, 5. solo. Składanie kart w jednakowe sumy do 13 na wiele sposobów; samo liczenie.
+ * Auction Game: konkurs 2023, 2. wieloosobowa. 3-4 os, żetony; autor sam jeszcze wybierał między wersjami zasad.
+ * Bet and Bridle: 54, 2025. 3-5 os, wyścig koni z lew; po jednej karcie na lewę niewiele zależy od ciebie, a liczenia dużo.
+ * Black Diamond: konkurs 2024, 4. solo. Karta musi być sumą, różnicą, iloczynem albo ilorazem sąsiadów; arytmetyka.
+ * Blackjack Lite: 54, 2024. Zwykłe oczko z krupierem, na 11 wygranych.
+ * Board Game Smugglers: 54, 2018. Zgadywanie, które kolory wybrał rywal, jak w GOPS i Mgle.
+ * Bread: konkurs 2021, 3. w kat. 2 os i 3+ os. Obecna wersja jest dla 3-6 osób na własnej talii 108 kart.
+ * Caligos: solo, 54 karty, thread/3765416. Mimo opisu nie ma tu cywilizacji: to pasjans. Bierzesz jeden z czterech zestawów kart i dokładasz na stosy po kolorze albo wartości.
+ * Candles & Cannons: konkurs 2025, 10. solo, nagroda za pomysł. Przestawianie kart na siatce 4x4 i sumowanie dział, w stronę Kwadratu.
+ * Checkmate in Your Pocket (K. Woffinden, konkurs 2024): solo, 32 karty. Szachy w jednym rzędzie na ręce, przeciwnik gra według stałej reguły. Nie Gloomhaven.
+ * Edgar Shovelhands (K. Woffinden, konkurs 2025): solo. Czysta arytmetyka: różnica dwóch kart ma równać się trzeciej, ±1 za punkty.
+ * Fano: 54, 2019. Tabela siedmiu kółek „kto kogo bije”, trudna do zapamiętania; reszta to zbieranie 8, 9 i 10.
+ * FIRE: konkurs 2025, 8. wieloosobowa. Pożar szerzy się z dobranych kart, wybierasz tylko, którą zgasić; decyduje los.
+ * Hide and Seek: isaludo (Wil Su). Zgadywanie kolorów zakrytych figur; sama dedukcja z dużym losem.
+ * Island of Cards: konkurs 2021, 2. solo. Z opisu autora: dokładanie karty o jeden wyższej albo niższej na siatce 7x7; decyduje dobieranie.
+ * Jungle: pagat. Dwie talie; pojedynki na wyższą kartę, decyduje dobieranie.
+ * Mate, Besikovich's Game, Stucco, Parity, Abstrac, Packnstack: pełna informacja, samo liczenie.
+ * Polarité: konkurs 2025, 3. wieloosobowa (thread/3569377). Pełna informacja, samo liczenie.
+ * Portraits: pagat, solo, rynek. Płacenie sumą w kolorze, a szósty portret w złym momencie od razu kończy grę; mamy Card Capture i Deck of Spies.
+ * QUINT: konkurs 2024, 7. wieloosobowa. Tylko 3-5 os; pozbywanie się kart z wyborem, za co punkty. Zasad nie czytałem, tylko opis.
+ * Rainbows & Unicorns: konkurs 2023, 3. solo. Cztery stosy po cztery karty tego samego albo różnych kolorów; wygrana raz na dziesięć, mało do decydowania.
+ * Regicide: A Dozen Ways to Die: 54, 2019. Pierwsza wersja Regicide, które mamy (ocena 1).
+ * River Black: konkurs 2025, 6. solo. Oczko na trzech stosach: samo dodawanie do 21.
+ * RoboRummy: konkurs 2024, 5. wieloosobowa. Zbieranie grup i sekwensów, czyli remik, z walką w ciemno.
+ * Roofs: konkurs 2024, 6. wieloosobowa. Dokładasz do domu albo go zabierasz; kto pierwszy nie wytrzyma, najlepiej od 3 osób.
+ * Royal Lines: pagat. Jednoczesna licytacja w ciemno, jak GOPS; najlepiej na 3-4 osoby.
+ * S.O.L. Six Orbit Lockdown: konkurs 2025, 9. solo, 5. wieloosobowa. Suma małych kart wybiera planetę, druga suma bije wroga; dodawanie i układy pokerowe na punkty.
+ * Sagebrush Symbiosis: 54, 2023. Prawie każde położenie karty jest przymusowe.
+ * Shadow Solitaire: konkurs 2025, 2. solo (thread/3581665). Dobierasz po jednej i dopasowujesz do zagrożeń; decyduje, co przyjdzie.
+ * Solitaire Legends: Guinevere: 54, 2023. Zdejmowanie par tej samej wartości i odkrywanie; decyduje, co leży pod spodem.
+ * Solitaire Legends: Tiger Lily: 54, 2022. Trzy walety w linii pod zakrytymi kartami; decyduje, gdzie leżą.
+ * Sweet Shop: 1-4 os, thread/3762731. Cztery kości co turę mówią, co możesz wziąć i zjeść; premie tylko łagodzą rzut. Za dużo losu i potrzebne kości.
+ * Syndicate: isaludo (Wil Su). Wszystko odkryte, a następca pasuje według ostatniej cyfry sumy albo iloczynu; samo liczenie.
+ * The Four Musketeers: konkurs 2025, 7. solo (thread/3575515). Rozdzielanie kart do sumy najwyżej 11 i ciągnięcie dalej; dodawanie i los.
+ * Triangulations: konkurs 2022, 2. solo. Odliczanie kroków pionków na siatce 5x5, żeby zebrać grupy i sekwensy; w stronę Kwadratu i remika.
+ * Trifle: 2 os, geeklista 357483. Uproszczona Briscola, a Briscolę odrzuciłeś. Pełnych zasad autora nie widziałem, tylko opis.
+ * Troll Forest: konkurs 2024, 9. solo. Trzymasz karty o sumie 13 na trolle; decyduje, kiedy przyjdą.
+ * You see what I must dream: konkurs 2024, 8. wieloosobowa. Skojarzenia słowne, tylko z żywą osobą; na Stoliku się nie da.
+
+ODRZUCONE PRZEZ USERA (nie wracać, nie proponować)
+ * A Matter of Honor (konkurs 2023): 2 os, pojedynek z budową talii. Zmierzone (sim/honor.mjs): dobrzy gracze w 31-43% partii blokują się bez końca, rynek martwy; talię w pojedynku mamy w Zaciągu i Pograniczu.
+ * Beanstalks (konkurs 2025): 2 os, wyścig A-10 w jednej barwie. Gra dla dzieci, decyduje dobieranie.
+ * Break In (Femtitvå, user się zgadza, p9): z Diamant. Odkrywasz karty i uciekasz przed strażnikiem; sam los i odwaga.
+ * Bredulia: pasjans, mało ruchów do wyboru, ratuje tasowanie.
+ * Briscola, Golf, Spite & Malice, Speed, Blitz, Palace, Crazy Eights, Red Dog, Knockout Whist: dużo losu albo zręczność.
+ * Chowdah: konkurs 2024, 3. wieloosobowa (thread/3361126). Dwie talie, remik.
+ * Dreamkeepers, potem Dream Guardians (konkurs 2023, 2. za klimat): koop, budowa talii. Zasady usunięte z sieci, także z archiwum.
+ * Hatchet (Femtitvå, user się zgadza, p18): zakrywanie symboli na kartach; dobierasz i kładziesz, na Stoliku bez sensu.
+ * Infiltraitors (konkurs 2021): koop 2-5 os, sama dedukcja z tabliczką mnożenia, wydana na własnej talii.
+ * Jackhammer (Femtitvå, user się zgadza, p12): z Hey, That's My Fish. Chodzenie po siatce 6x6, wszystko odkryte, samo liczenie; ważny najsłabszy kolor.
+ * Klamra, Kolej żelazna, Brylant, Uwaga: pasjanse z zakrytym talonem.
+ * Le Truc: 2 os, trzy karty na rękę, prawie sam los i odwaga.
+ * Necromancer: lewy z zapowiedzią, 4-5 os; mamy kilka takich.
+ * Pasjans turecki: jak Bisley, tylko dwa razy większy.
+ * Revolution / Mitch: pagat, 3-5 os. Proste układanie, zawiła punktacja.
+ * Sniper: 2 os, konkurs 2025, 7. wieloosobowa. User 2026-12-22. Samo dopasowywanie sum.
+ * Soluna: solo, 24 karty, konkurs 2025, 4. solo. User 2026-12-22. Zgadywanie następnej karty; mocny program 45%, sztuka to pamiętanie, co wyszło (sim/soluna.mjs).
+ * Szal francuski: pasjans, dubluje Mahjong pasjans.
+ * Tartli: 2 os, tradycyjna, wiele meldunków.
+ * The Four Winds: koop 3-4 os, konkurs 2025. Karty szybko się kończą, gra się na oślep.
+ * Time of Death (Femtitvå, user się zgadza, p13-14): z Sleuth. Zgadywanie dwóch kart rywala pytaniami tak/nie, z notatkami; sama dedukcja.
+ * Turncoat (Femtitvå, user się zgadza, p8): 2-4 os, misje i ukryty zdrajca. We dwoje nie ma kogo podejrzewać; jedno oskarżenie kończy grę.
+ * Virus (Femtitvå, user się zgadza, p15-16): z Cash 'n Guns. Jednoczesne gesty, samo zgadywanie, zabawa towarzyska.
+
+==============================================
+5. JAK CZYTAĆ ŹRÓDŁA
+==============================================
+
+ * BGG: tylko w Chrome usera, zwykłe strony. Wątek: thread/<numer>/page/1, pierwszy post ma odnośniki do zasad; geeklista: ?page=N. Po wejściu odczekać 7-8 s. Dłuższy tekst przez javascript_tool, w kawałkach do 990 znaków.
+ * Google Docs bez Chrome: adres dokumentu + /export?format=txt; prezentacje /htmlpresent; folder Drive: drive.google.com/embeddedfolderview?id=<id>.
+ * rulespal.com/<nazwa>/rulebook przez curl; uwaga na inne gry o tej samej nazwie.
+ * PDF-y: pobierać za zgodą usera, potem pdftotext. Teksty zasad zbierać w _ref/zasady/ (poza gitem).
