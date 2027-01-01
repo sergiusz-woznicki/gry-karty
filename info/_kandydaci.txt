@@ -7,15 +7,15 @@ Dłuższe opisy, pomiary i historia: git show 25a5272:info/_kandydaci.txt. Gry o
 ==============================================
 
 TERAZ: szukanie gier klimatycznych, które da się rozbudowywać w scenariusze (wzór: Kni54ts i Zagon). Potrzebny Chrome usera z loginem do BGG.
-Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na potem: Into the Wasteland, Heart of the Spy i Deep Sea Jacks.
+Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na potem: Into the Wasteland, Heart of the Spy, Deep Sea Jacks, Pocket Spire, War of the Worlds i Treasure, in Spades.
 
 Kolejność:
  [x] 1. Geeklisty 202663, 301657 i 222958 (pasjanse na zwykłą talię): przejrzane, wynik w sekcjach 3 i 4.
  [x] 2. Traditional Deck 2021-2022: wszystkie 78 zgłoszeń przejrzane z opisów, zasady albo wątki najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Nagrody za klimat: 2023 Sandcastle Solitaire i 2024 Chapel (obie mamy), w 2021 i 2022 takiej nagrody nie było.
  [x] 3. 54-Card 2018-2026: przejrzane opisy wszystkich zgłoszeń, zasady albo wątki najciekawszych gier na zwykłą talię przeczytane; wynik w sekcjach 3 i 4. Na zwykłą talię jest tam tylko po kilka gier rocznie.
  [x] 4. Traditional Deck 2023-2026: przejrzane opisy wszystkich zgłoszeń, wątki albo zasady najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Trzy gry do ponownego sprawdzenia rozstrzygnięte. Pod 51. Stan, Osadników i Agricolę nic nie ma.
- [x] 5. Zwycięzcy solo i In-Hand na zwykłą talię, geeklista 279192, konkursy Solitaire i Two Player 2026: przejrzane, wynik w sekcjach 3 i 4. Najlepszy krok do tej pory: trzy gry do decyzji.
- [ ] 6. Reszta list z tabeli niżej, od góry.
+ [x] 5. Zwycięzcy solo i In-Hand na zwykłą talię, geeklista 279192, konkursy Solitaire i Two Player 2026: przejrzane, wynik w sekcjach 3 i 4. Najlepszy krok do tej pory: trzy gry do prototypów na później.
+ [ ] 6. Reszta list z tabeli niżej, od góry. Przy okazji sprawdzić jeszcze raz gry odradzane za podobieństwo do Regicide: Ascension, Royal Rescue, Peak Warrior, One More Card?! (samo podobieństwo nie jest wadą, patrz sekcja 2).
 Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
 
 KONKURSY NA BGG
@@ -157,30 +157,13 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry). Ocena usera 2027-01-01: 
  * The 12 Jurors (R. Lenherr, Traditional 2023): koop 1-5 os, thread/3157289. Z opisu autora: osiem poziomów, a każda wygrana sprawa dodaje na stałe nową akcję. Sama gra to dokładanie kart w kolorze; do wzięcia kampania, która uczy zasad po kawałku.
  * Goddess of the Nile (FinalBossEnergy, 2026, poza konkursem): solo, 20 min, thread/3817412. Zasady przeczytane w całości. Cztery cuda Aleksandrii to cztery różne akcje opłacane kartami swojego koloru, a każda karta wzięta z rzeki przyspiesza koniec gry. Reszta to dodawanie do 15 albo 20, z nagrodą za dokładne trafienie.
 
- Z kroku 5 (user jeszcze nie oceniał):
+ Z kroku 5 (super):
  * The Assassination of Caesar (F. Fresquez, In-Hand 2023): solo, thread/2956356. Przeczytane 6 z 10 stron zasad, w tym skrót całości. Brutus werbuje senatorów za ♦ i ♥, zanim Cezar, odkryta karta w talii, przejdzie trzeci raz. Do wzięcia: każdy spiskowiec wzmacnia zamach, ale im ich więcej, tym groźniejsze śledztwo; widać też, jak wróg zbliża się w talii. Sama gra to dodawanie do 52 i wróżenie z układu znaczków na karcie.
  * Sheep Leap (B. Röscheisen, In-Hand 2022): solo, 10 min, 17 kart, thread/2814840. Tylko opis, bez zasad. Mały trzon i sześć dodatków po jednej karcie (pies, czarna owca, zła wróżka): wzór na dodatki, które tylko dokładają kartę.
  * Pivot Pilot (J. Rose i G. Fischer, Solitaire 2026): solo, 54 własne karty, thread/3737333. Opis i początek wątku. Talia leży w pętli wokół statku: karta wsunięta pod inną uruchamia ją, a na koniec rundy zostają na wierzchu karty ze spodu, więc sam ustawiasz akcje na następną rundę.
  * Blockhead Adventures (A. Cannon, Solitaire 2026): solo, drukowane arkusze, thread/3731556. Opis i początek wątku. Drużyna na siatce w stronę Gloomhaven: odpoczynek oddaje siły, ale na stałe zabiera jedną akcję. Pięć scenariuszy.
 
-DO DECYZJI USERA (krok 5, konkurs Solitaire 2026; nic nie zmierzone)
- * Pocket Spire (Raphaël M): solo, 30 min, 2 talie i kostki, thread/3647926. Zasady v2.1.1 i tabela kart przeczytane w całości. Mała wersja Slay the Spire: wspinaczka przez 9 pięter do szefa.
-   Trzon: zaczynasz z ośmioma słabymi kartami. Kolor mówi, co karta robi (atak, obrona, siła i leczenie, dodatkowe ruchy), a ranga, jak mocno: 2-5 startowe, 6-10 zwykłe, figury rzadsze, asy najrzadsze. Co turę 4 karty na rękę. Talia jest twoim życiem: każda rana to karta, którą sam wybierasz i odkładasz, więc słabnąc, masz talię coraz lepszą. Po walce bierzesz jedną z trzech kart; kuźnia wzmacnia cały rodzaj kart, a rytuał wymienia kartę na lepszą za rany.
-   Za: budowa talii i silnika w tempie Star Realms, liczby małe (1-6), wybory na turę nieliczne, droga i szefowie dają się wymieniać, więc scenariusze i postacie (inna talia startowa) robią się prawie same. Wróg na zmianę robi dwie znane rzeczy, więc da się planować.
-   Przeciw: 16 różnych działań kart plus ulepszenia, autor sam obawia się o balans, a graczka pisze, że trudno to spamiętać; na Stoliku opis może być przy karcie. Kopiuje cudzą grę, więc potrzebny własny świat i nazwy.
-   Zdanie Claude'a: najlepszy kandydat z całego szukania; na Stolik.
- * War of the Worlds: The Journey (P. Gooch i D. Wright): solo, 15 min według autora, 52 karty, thread/3727954, gra w sieci: journeyengine.cards. Przeczytany skrót zasad ze strony gry, bez pełnej instrukcji i kart misji.
-   Trzon: droga przez Anglię w czasie inwazji Marsjan. ♥ to miejsca, w których zbierasz karty, odzyskujesz je albo chowasz na powrót; ♠ to Marsjanie: walczysz, kryjesz się (ryzyko do wyboru) albo uciekasz, ale wtedy wróg wraca do talii i czeka dalej. Na końcu Maszyna Bojowa, której nie da się ukryć. Dodatki: towarzysze z wadami i zaletami, droga powrotna przez te same miejsca, 12 wydarzeń w kronice.
-   Za: najmocniejszy klimat z całego szukania, każda karta jest kimś albo czymś; dwóch graczy chwali głębię, a jeden pisze, że o wyniku rzadko decyduje tasowanie.
-   Przeciw: sama walka jest jak w Regicide (ocena 1): zbijasz życie wroga i osłaniasz się sumą kart, a dokładne trafienie daje nagrodę. Gracz pisze też, że po nauczeniu robi się za bezpiecznie.
-   Zdanie Claude'a: wziąć podróż, ukrywanie, ucieczkę, schowki i powrót, a walkę zrobić inną.
- * Treasure, in Spades (D. Teuber), zwycięzca całego konkursu: solo, 10-15 min, 54 karty, thread/3717627. Zasady przeczytane w całości.
-   Trzon: kopiesz w siatce 5x8 zakrytych kart. ♣ to ziemia, ♥ skały, ♦ skarby, jokery to pułapki, a 13 ♠ to twoje siły: sonda, usunięcie skały, zasypanie dziury. Pułapka wybucha, gdy obok są dwa puste pola, więc trzeba zasypywać, czasem własną drogę powrotną. Za skarby odzyskujesz siły.
-   Za: zasady robią to, co temat, prawie bez liczenia, ryzyko do wyboru, dużo pochwał graczy. Scenariusze: inny kształt kopalni, podziemna rzeka, zawał, grobowiec, zakładnik do wyniesienia.
-   Przeciw: nic nie rośnie, gra jest mała, a część porażek to ślepy traf; gracze wygrywają 2 z 6 i 4 z 8 partii.
-   Zdanie Claude'a: najłatwiejszy do zrobienia, dobra mała gra już w oryginale.
-
-PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na wszystkie trzy, ale najpierw zbierać dalej)
+PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na wszystkie sześć, ale najpierw zbierać dalej)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
    Trzon: mapa z 18 zakrytych kart, talia startowa z samych dwójek i trójek, cztery karty na rękę. Kolor to zasób: ♦ odkrywa i rusza, ♠ walczy, ♣ przeszukuje, ♥ leczy albo dobiera; każda karta zakryta to 1 czegokolwiek. Pokonana karta wchodzi do twojej talii, figury zostają jako sojusznicy i dają zasób co turę, as podwaja. Zegar: co turę promieniowanie zabiera trzy karty z talii, która jest twoim życiem.
    Za: świat, rosnąca talia i czas, który kosztuje; w stronę Mage Knighta i Kni54ts, mało zasad. Scenariusze: inny cel, inna mapa, inne zagrożenie, postać na start.
@@ -196,6 +179,21 @@ PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na wszystkie trz
    Za: zasady robią to, co temat; czas kosztuje; ryzyko wybierasz sam; kilka opcji na turę. Scenariusze same się proszą: inne dno, inne prądy, wrak do przeszukania, rozbitek do wyciągnięcia, inna załoga.
    Przeciw: łup to układy pokerowe na punkty, nic nie rośnie, a dwóch graczy pisze, że potwora na dnie talii po prostu się omija. Nic nie zmierzone.
    Zdanie Claude'a: najlepszy z kroku 4, wart prototypu jako przeróbka: trzon z głębokością i tlenem zostaje, a zamiast pokera są cele misji, łup zaś kupuje lepszy sprzęt na następne zejście (pomysł Claude'a, niesprawdzony).
+ * Pocket Spire (Raphaël M): solo, 30 min, 2 talie i kostki, thread/3647926. Zasady v2.1.1 i tabela kart przeczytane w całości. Mała wersja Slay the Spire: wspinaczka przez 9 pięter do szefa.
+   Trzon: zaczynasz z ośmioma słabymi kartami. Kolor mówi, co karta robi (atak, obrona, siła i leczenie, dodatkowe ruchy), a ranga, jak mocno: 2-5 startowe, 6-10 zwykłe, figury rzadsze, asy najrzadsze. Co turę 4 karty na rękę. Talia jest twoim życiem: każda rana to karta, którą sam wybierasz i odkładasz, więc słabnąc, masz talię coraz lepszą. Po walce bierzesz jedną z trzech kart; kuźnia wzmacnia cały rodzaj kart, a rytuał wymienia kartę na lepszą za rany.
+   Za: budowa talii i silnika w tempie Star Realms, liczby małe (1-6), wybory na turę nieliczne, droga i szefowie dają się wymieniać, więc scenariusze i postacie (inna talia startowa) robią się prawie same. Wróg na zmianę robi dwie znane rzeczy, więc da się planować.
+   Przeciw: 16 różnych działań kart plus ulepszenia, autor sam obawia się o balans, a graczka pisze, że trudno to spamiętać. Gra głównie albo tylko na Stolik, co userowi nie przeszkadza; opis może być tam przy karcie. Kopiuje cudzą grę, więc potrzebny własny świat i nazwy.
+   Zdanie Claude'a: najlepszy kandydat z całego szukania; na Stolik.
+ * War of the Worlds: The Journey (P. Gooch i D. Wright): solo, 15 min według autora, 52 karty, thread/3727954, gra w sieci: journeyengine.cards. Przeczytany skrót zasad ze strony gry, bez pełnej instrukcji i kart misji.
+   Trzon: droga przez Anglię w czasie inwazji Marsjan. ♥ to miejsca, w których zbierasz karty, odzyskujesz je albo chowasz na powrót; ♠ to Marsjanie: walczysz, kryjesz się (ryzyko do wyboru) albo uciekasz, ale wtedy wróg wraca do talii i czeka dalej. Na końcu Maszyna Bojowa, której nie da się ukryć. Dodatki: towarzysze z wadami i zaletami, droga powrotna przez te same miejsca, 12 wydarzeń w kronice.
+   Za: najmocniejszy klimat z całego szukania, każda karta jest kimś albo czymś; dwóch graczy chwali głębię, a jeden pisze, że o wyniku rzadko decyduje tasowanie.
+   Walka jak w Regicide: zbijasz życie wroga i osłaniasz się sumą kart, a dokładne trafienie daje nagrodę. Userowi to nie przeszkadza, byle losowość całości była mniejsza; to sprawdzić w pomiarach.
+   Przeciw: gracz pisze, że po nauczeniu robi się za bezpiecznie.
+ * Treasure, in Spades (D. Teuber), zwycięzca całego konkursu: solo, 10-15 min, 54 karty, thread/3717627. Zasady przeczytane w całości.
+   Trzon: kopiesz w siatce 5x8 zakrytych kart. ♣ to ziemia, ♥ skały, ♦ skarby, jokery to pułapki, a 13 ♠ to twoje siły: sonda, usunięcie skały, zasypanie dziury. Pułapka wybucha, gdy obok są dwa puste pola, więc trzeba zasypywać, czasem własną drogę powrotną. Za skarby odzyskujesz siły.
+   Za: zasady robią to, co temat, prawie bez liczenia, ryzyko do wyboru, dużo pochwał graczy. Scenariusze: inny kształt kopalni, podziemna rzeka, zawał, grobowiec, zakładnik do wyniesienia.
+   Przeciw: nic nie rośnie (user: może wadzić, ale i tak warto spróbować), gra jest mała, a część porażek to ślepy traf; gracze wygrywają 2 z 6 i 4 z 8 partii.
+   Zdanie Claude'a: najłatwiejszy do zrobienia, dobra mała gra już w oryginale.
 
 ==============================================
 4. GRY ZAŁATWIONE
