@@ -13,7 +13,7 @@ Kolejność:
  [x] 1. Geeklisty 202663, 301657 i 222958 (pasjanse na zwykłą talię): przejrzane, wynik w sekcjach 3 i 4.
  [x] 2. Traditional Deck 2021-2022: wszystkie 78 zgłoszeń przejrzane z opisów, zasady albo wątki najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Nagrody za klimat: 2023 Sandcastle Solitaire i 2024 Chapel (obie mamy), w 2021 i 2022 takiej nagrody nie było.
  [x] 3. 54-Card 2018-2026: przejrzane opisy wszystkich zgłoszeń, zasady albo wątki najciekawszych gier na zwykłą talię przeczytane; wynik w sekcjach 3 i 4. Na zwykłą talię jest tam tylko po kilka gier rocznie.
- [ ] 4. Traditional Deck 2023-2026 jeszcze raz, z opisów, pod klimat i scenariusze. Razem z tym gry z sekcji 3 i odradzane z sekcji 4: czy któraś ma trzon albo pomysł wart przeróbki.
+ [x] 4. Traditional Deck 2023-2026: przejrzane opisy wszystkich zgłoszeń, wątki albo zasady najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Trzy gry do ponownego sprawdzenia rozstrzygnięte. Pod 51. Stan, Osadników i Agricolę nic nie ma.
  [ ] 5. Reszta list z tabeli niżej, od góry.
 Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
 
@@ -22,10 +22,10 @@ KONKURSY NA BGG
  -----------------  ---------  ----------  --------------------------------  ------------------------
  Traditional Deck   2021       sprawdzeni  wszystkie opisy (37 gier)         tak
  Traditional Deck   2022       sprawdzeni  wszystkie opisy (41 gier)         tak
- Traditional Deck   2023       sprawdzeni  opisy, tylko pod Gloomhaven       nie
- Traditional Deck   2024       sprawdzeni  opisy, tylko pod Gloomhaven       nie
- Traditional Deck   2025       sprawdzeni  opisy, tylko pod Gloomhaven       nie
- Traditional Deck   2026       brak        lista 49 gier, kilka przeczytane  częściowo
+ Traditional Deck   2023       sprawdzeni  wszystkie opisy                   tak
+ Traditional Deck   2024       sprawdzeni  wszystkie opisy                   tak
+ Traditional Deck   2025       sprawdzeni  wszystkie opisy                   tak
+ Traditional Deck   2026       brak        wszystkie opisy                   tak
  54-Card            2018-2025  sprawdzeni  wszystkie opisy                   tak
  54-Card            2026       brak        wszystkie opisy (39 gier)         tak
  Zwycięzcy: czołówka każdej kategorii, w 54-Card tylko kategoria zwykłej talii. „Brak” przy 2026: wyników jeszcze nie sprawdzałem. Lat sprzed 2018 nie szukałem.
@@ -140,10 +140,12 @@ POMYSŁY NA WŁASNĄ GRĘ (Claude, bez decyzji)
 3. KANDYDACI
 ==============================================
 
-DO SPRAWDZENIA PONOWNIE (Claude odradzał przed zmianą akcentu; zasady jeszcze raz pod klimat i scenariusze)
- * Dungeon Crawler X (N. Hr, 2022): solo, 3 scenariusze, thread/2896446. Układy pokerowe z ręki przeciw przeszkodom, wyścig do wyjścia. Odpadł m.in. przez wydruk mapy i karty postaci, a na Stoliku to nie problem.
- * Jeanne d'Arc: Siege of Orléans (2026): solo, 20 min, thread/3774584. Sześć twierdz, pod każdą zbierasz trójki pokerowe, wróg co rundę dokłada trzy karty. Porządna, ale układanie pokera i dodawanie, bez rozwoju. Pytanie, czy trzon uniesie scenariusze.
- * Candlenight (2026): solo, 54 karty, thread/3763852. Lewy przeciw talii, po trzy na pokój; atut to twój „rycerz”, do tego dwa liczniki życia, fazy księżyca i klątwy. Dużo klimatu, ale karta wroga idzie w ciemno, więc dużo losu, i wiele wyjątków. Pytanie, czy trzon jest wart przeróbki, np. z odkrytą kartą wroga (pomysł Claude'a, niesprawdzony).
+DO DECYZJI USERA
+ * Deep Sea Jacks (FinalBossEnergy, Traditional 2026): solo albo koop 2 os, 20-30 min, thread/3806483. Zasady przeczytane bez listy 20 wyzwań. Czterech braci nurków schodzi po kolei pod wodę po okazy.
+   Trzon: głębokość mówi, które karty możesz wziąć: siódemkę z talii dopiero od 700 m, a z odkrytego dna dokładnie na 700 m. Trzy akcje na turę: płynąć, dobierać, zbierać z dna. Co turę ubywa tlenu i prąd robi coś niespodziewanego, a trzeba jeszcze wrócić na statek, bo inaczej nurek przepada z całym łupem. Każdy nurek ma jeden przyrząd na jedno użycie: harpun, kompas, balast, sonar.
+   Za: zasady robią to, co temat; czas kosztuje; ryzyko wybierasz sam; kilka opcji na turę. Scenariusze same się proszą: inne dno, inne prądy, wrak do przeszukania, rozbitek do wyciągnięcia, inna załoga.
+   Przeciw: łup to układy pokerowe na punkty, nic nie rośnie, a dwóch graczy pisze, że potwora na dnie talii po prostu się omija. Nic nie zmierzone.
+   Zdanie Claude'a: najlepszy z kroku 4, wart prototypu jako przeróbka: trzon z głębokością i tlenem zostaje, a zamiast pokera są cele misji, łup zaś kupuje lepszy sprzęt na następne zejście (pomysł Claude'a, niesprawdzony).
 
 INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warfare, Sandman, Megalithic, Samarra, the Gam & the Chase i Intercept userowi się podobają, 2027-01-01)
  * Card Hunter (Zakimos, 2016), thread/1540300: potwór to kilka stosów: głowa, skrzydła, szpony, ogon. Karty są naraz jego życiem i atakami, a ty wybierasz, przy której części stoisz i którą bijesz. Każdy potwór to inny układ stosów i własny szał, więc scenariusze robią się same (gryf odlatuje, bestia idzie na wioskę). Plik zasad na zwykłą talię i plik zasad podstawowych usunięte z sieci, jest tylko opis.
@@ -159,6 +161,14 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warf
  * Samarra (M. Goadrich, 54-Card 2026): 2 os, 30 min, thread/3747043. Zasady v0.6.1 przeczytane w całości. Talia z dwóch talii: 5-10 po dwie. Śmierć zbiera karty tej samej wartości, Kupiec sekwensy w kolorze; Śmierć co rundę oddaje mu dwie karty i w tajemnicy typuje miasto, do którego on ucieknie. Dwie partie z zamianą ról. Klimat i nierówne role świetne, ale trzon to mały remik ze zgadywaniem jednego z czterech kolorów (GOPS i Mgła mają 1). Do wzięcia: wróg, który karmi cię kartami i przez to wie, dokąd pójdziesz.
  * the Gam & the Chase (T. O'Brien, 54-Card 2026): 2 os, 20 min, thread/3783494. Przeczytany opis, wątek i 3 z 11 stron zasad. Zbieranie kart ze stołu jak w Cassino, w stronę Scopy (ocena 2), i własne karty. Pomysł: złowione karty to punkty albo zapłata za załogę z mocami, a załogę można postawić na jeden rzut w Białego Wieloryba: trafisz i wygrywasz od razu, chybisz i tracisz ludzi.
  * Intercept (M. Bishop, 54-Card 2025): koop 1-4 os, 20 min, geeklista 360114, własne karty. Tylko opis: mały oddział na mapie z czterech kart, a karta, którą wydajesz rozkaz, mówi też, co w tej turze zrobi wróg. Ten pomysł pasuje do Zagonu i Kni54ts.
+
+ Z kroku 4 (bez reakcji usera):
+ * Measure and Tempo (J. Zimmerman, Traditional 2024): 2 os, 10-30 min, thread/3376640. Zasady przeczytane w całości. Szermierka: całą grę masz tę samą rękę siedmiu kart. Najpierw krążycie: wymieniasz karty albo wystawiasz gardę, a wyższa garda wyznacza atut. Potem ktoś atakuje i gracie lewy; zwycięzca każdej lewy decyduje, czy odskoczyć z przewagą, czy bić dalej. Po starciu karty wracają na ręce, więc coraz lepiej znasz rękę rywala. Przeciw: gracz testowy boi się, że najlepiej wygrać jedną lewę i od razu odskoczyć. Nie na scenariusze, ale ciekawy pomysł na małą grę lewową.
+ * Undergrowth (J. Mather, Traditional 2025): solo, 10-15 min, thread/3577980. Zasady przeczytane w całości. Jeże idą przez zarośla: w lewie są zawsze cztery kolory, każdy z innego miejsca (ręka, piramida, pętla, rząd), a kolor, który wygra, robi coś swojego: jeże dobierają, ptaki odsłaniają drogę, lis się wzmacnia, kolce mieszają ścieżkę. Figury to losowane utrudnienia i pomoce na partię. Sama gra to dodawanie i przeliczanie wariantów; do wzięcia kolor lewy jako skutek na mapie.
+ * Dungeon Crawler X (N. Hr, 2022): solo, 3 scenariusze, thread/2896446. Przeczytane 3 z 7 stron zasad. Talii nigdy się nie tasuje: sam układasz odrzucane karty i przez to planujesz następne ręce, a rany zabierają karty z wierzchu. Losu nie ma wcale, więc całość to liczenie i powtarzanie na pamięć; do wzięcia samo układanie odrzutów.
+ * Candlenight (2026): solo, thread/3763852. Trzon niewart przeróbki: dużo wyjątków i dwa liczniki życia. Do wzięcia budowa kampanii: każdy przeciwnik (wampiry, mumia) to kilka zdań zmieniających zasady podstawowe, na trzech poziomach trudności. Druga część zasad przeczytana tylko na początku.
+ * The 12 Jurors (R. Lenherr, Traditional 2023): koop 1-5 os, thread/3157289. Z opisu autora: osiem poziomów, a każda wygrana sprawa dodaje na stałe nową akcję. Sama gra to dokładanie kart w kolorze; do wzięcia kampania, która uczy zasad po kawałku.
+ * Goddess of the Nile (FinalBossEnergy, 2026, poza konkursem): solo, 20 min, thread/3817412. Zasady przeczytane w całości. Cztery cuda Aleksandrii to cztery różne akcje opłacane kartami swojego koloru, a każda karta wzięta z rzeki przyspiesza koniec gry. Reszta to dodawanie do 15 albo 20, z nagrodą za dokładne trafienie.
 
 PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na obie, ale najpierw zbierać dalej)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
@@ -224,6 +234,9 @@ ODRADZANE: LOCHY I PRZYGODA (zdanie Claude'a, można przywrócić)
  * Dungeon Bounty, Clear the Dungeon: z opisów na BGG, dobieranie kart i zbijanie figur, bez mapy.
  * Ascension: pagat, koop 2 os. Dwie talie, walka z potworami przez porównywanie kart; w stronę Regicide (ocena 1).
  * Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). Walka z figurami, w stronę Regicide (ocena 1), a decydują kości. Zasady czytane częściowo.
+ * Gob Crawl (S. Guerra, Traditional 2026): solo, 10-15 min, thread/3762020. Zasady przeczytane bez towarzyszy i wariantu bez końca. Dwa piętra po 12 odkrytych kart i ścieżka z kluczy; wszystko widać i wolno ją przebudowywać do skutku, czyli samo liczenie wariantów.
+ * Peak Warrior (S. Spoelders, Traditional 2024): solo, thread/3400297. Z wątku: piramida szefów różniących się tylko życiem, w stronę Regicide (ocena 1).
+ * Dead Ducks from Outer Space (D. Scurlock, Traditional 2023): solo, thread/3176455. Z wątku: zasady mają dziury, a gracz testowy przez trzecią część dnia dokładał karty bez znaczenia.
 
 ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * 13: 54, 2023. Z opisu: siatka 4x4 bez powtórzeń, sumy do 13; w stronę Kwadratu. Plik z zasadami zamknięty.
@@ -272,6 +285,17 @@ ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * Civil Discourse: konkurs 2022, solo, 10 min (thread/2936970). Łamigłówka z przesuwaniem stosów w lewo, w prawo, w górę i w dół; polityka tylko w nazwach. Zasad nie czytałem, tylko wątek.
  * Reszta zgłoszeń 2021-2022, z samych opisów: gry na 3+ osoby, blef, remiki, tenis i kręgle z kart, pasjanse bez rozwoju; nic pod klimat i scenariusze.
  * Reszta zgłoszeń 54-Card 2018-2026, z samych opisów: większość ma własne karty z tekstem; na zwykłą talię zostały remiki, lewowe bez klimatu, gry na 3+ osoby i abstrakty. Nic pod klimat i scenariusze. Beam Them Up! (2023): zasady na 2 osoby usunięte, wersja 2026 jest od 3 osób.
+ * Jeanne d'Arc: Siege of Orléans: 2026, solo, 20 min (thread/3774584). Zasady przeczytane jeszcze raz w całości. Trójki pokerowe i suma 31 pod sześcioma twierdzami, wróg wzmacnia najsłabszą; dodawanie, a scenariusz mógłby zmienić tylko liczby.
+ * Space Trucker: 2026, solo, 20-30 min (thread/3800411). Przeczytane 3 z 4 stron zasad. Pozycja i prędkość statku, rozpędzanie się o planety; temat świetny, ale każdy ruch to planowanie sum z plusem i minusem.
+ * Sigil of Fate: 2026, solo (thread/3789657). Zasady przeczytane. Trzon z Edgara Shovelhandsa: różnica dwóch kart ma równać się trzeciej.
+ * Council of Dragons: 2025, solo, lewy (thread/3583048). Zasady przeczytane. Trzy karty na dzień przeciw zakrytym kartom trzech smoków; prawie na ślepo.
+ * Rules of Engagement: 2025, 2 os (thread/3571024). Zasady przeczytane. Siedem pól bitwy i sumy, a zmienne karty zerują wartości; dodawanie, Front mamy lepszy.
+ * MOLE: 2024, 2 os (thread/3362089). Z wątku: trójki pokerowe o miejsca, szpiedzy tylko w nazwach.
+ * Tower Defender: 2026, solo (thread/3762092). Ze streszczenia zasad: cztery mosty, na które idą karty z losu, i mnóstwo wyjątków na każdą figurę.
+ * The Lost Station, Relic Solitaire, Grazer, Treasure Solitaire, Red Stain Cleaner: 2023-2026, solo. Z wątków (Relic z pełnych zasad): układanie grup, sekwensów i wzorów albo dedukcja; temat w nazwach.
+ * Flock Rocks, Card Invaders: 2025 i 2026, koop, lewy. Z wątków: na 2 osoby pierwsza się psuje, a w drugiej drugi gracz rzadko ma wybór.
+ * Spellslinger Cowboys: 2023, 2 os, budowa talii (thread/3156384). Autor wycofał grę i usunął zasady.
+ * Reszta zgłoszeń 2023-2026, z samych opisów: gry na 3+ osoby, blef, remiki, pozbywanie się kart, pojedynki na sumy, pasjanse bez rozwoju; nic pod klimat i scenariusze.
  * Sweet Shop: 1-4 os, thread/3762731. Cztery kości co turę mówią, co możesz wziąć i zjeść; premie tylko łagodzą rzut. Za dużo losu i potrzebne kości.
  * Syndicate: isaludo (Wil Su). Wszystko odkryte, a następca pasuje według ostatniej cyfry sumy albo iloczynu; samo liczenie.
  * The Four Musketeers: konkurs 2025, 7. solo (thread/3575515). Rozdzielanie kart do sumy najwyżej 11 i ciągnięcie dalej; dodawanie i los.
