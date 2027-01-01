@@ -14,7 +14,8 @@ Kolejność:
  [x] 2. Traditional Deck 2021-2022: wszystkie 78 zgłoszeń przejrzane z opisów, zasady albo wątki najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Nagrody za klimat: 2023 Sandcastle Solitaire i 2024 Chapel (obie mamy), w 2021 i 2022 takiej nagrody nie było.
  [x] 3. 54-Card 2018-2026: przejrzane opisy wszystkich zgłoszeń, zasady albo wątki najciekawszych gier na zwykłą talię przeczytane; wynik w sekcjach 3 i 4. Na zwykłą talię jest tam tylko po kilka gier rocznie.
  [x] 4. Traditional Deck 2023-2026: przejrzane opisy wszystkich zgłoszeń, wątki albo zasady najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Trzy gry do ponownego sprawdzenia rozstrzygnięte. Pod 51. Stan, Osadników i Agricolę nic nie ma.
- [ ] 5. Reszta list z tabeli niżej, od góry.
+ [x] 5. Zwycięzcy solo i In-Hand na zwykłą talię, geeklista 279192, konkursy Solitaire i Two Player 2026: przejrzane, wynik w sekcjach 3 i 4. Najlepszy krok do tej pory: trzy gry do decyzji.
+ [ ] 6. Reszta list z tabeli niżej, od góry.
 Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
 
 KONKURSY NA BGG
@@ -28,8 +29,10 @@ KONKURSY NA BGG
  Traditional Deck   2026       brak        wszystkie opisy                   tak
  54-Card            2018-2025  sprawdzeni  wszystkie opisy                   tak
  54-Card            2026       brak        wszystkie opisy (39 gier)         tak
+ Solitaire          2026       częściowo   wszystkie opisy (71 gier)         tak
+ Two Player         2026       brak        początki wątków (42 gry)          tak
  Zwycięzcy: czołówka każdej kategorii, w 54-Card tylko kategoria zwykłej talii. „Brak” przy 2026: wyników jeszcze nie sprawdzałem. Lat sprzed 2018 nie szukałem.
- Adresy: pełne listy zgłoszeń z opisami to geeklisty: 2021 289270, 2022 303649, 2023 321105, 2024 341924, 2025 363173; wyniki w geekliście 207777, s. 4-7; Traditional 2025 thread/3569158 (s. 5), 2026 thread/3761810 i designcontests.eu/list/traditionaldeck/2026 (starszych lat tam nie ma); 54-Card, listy z opisami: 2018 thread/1893921, 2019 thread/2159824, 2020 thread/2313149 (drugi post), 2021 geeklista 283529, 2022 291068, 2023 317372, 2024 338815, 2025 360114, 2026 designcontests.eu/list/54card/2026. Na designcontests.eu są też listy 2026 innych konkursów, m.in. Solitaire (71 gier, /list/solitaire/2026) i Two Player (42, /list/twoplayer/2026).
+ Adresy: pełne listy zgłoszeń z opisami to geeklisty: 2021 289270, 2022 303649, 2023 321105, 2024 341924, 2025 363173; wyniki w geekliście 207777, s. 4-7; Traditional 2025 thread/3569158 (s. 5), 2026 thread/3761810 i designcontests.eu/list/traditionaldeck/2026 (starszych lat tam nie ma); 54-Card, listy z opisami: 2018 thread/1893921, 2019 thread/2159824, 2020 thread/2313149 (drugi post), 2021 geeklista 283529, 2022 291068, 2023 317372, 2024 338815, 2025 360114, 2026 designcontests.eu/list/54card/2026. Solitaire i Two Player 2026: designcontests.eu/list/solitaire/2026 i /list/twoplayer/2026 (przy Two Player brak opisów, trzeba wchodzić w wątki).
 
 LISTY I STRONY
  Źródło                                                Stan
@@ -37,10 +40,9 @@ LISTY I STRONY
  geeklista 202663, tematyczne pasjanse (175)           wszystkie opisy; zasady tylko wybranych
  geeklista 301657, My big book of solo (53)            początki opisów; prawie to samo co 202663
  geeklista 222958, solo na zwykłą talię (130)          tytuły; prawie to samo co 202663
- konkursy solo i In-Hand, kategoria zwykłej talii      tylko tytuły zwycięzców, lista pod tabelą
+ konkursy solo i In-Hand, kategoria zwykłej talii      zwycięzcy z geeklisty 207777: wątki przejrzane
  wiki BGG, standard_deck_playing_card_games            nie ruszona
- geeklista 279192, przeróbki lochu Scoundrel           nie ruszona; poleca ją Wil Su
- konkursy Solitaire i Two Player 2026                  nie ruszone; adresy pod tabelą konkursów
+ geeklista 279192, przeróbki lochu Scoundrel (12)      przejrzana, głównie aplikacje; nic nowego
  geeklisty 171804, 35075, 335582, wątek 2779344        nie ruszone
  geeklista 276783, solo lewowe                         nie ruszona
  gry sklepowe grywalne zwykłą talią                    nie szukane
@@ -56,14 +58,6 @@ LISTY I STRONY
  Parlett (parlettgames.uk/oricards)                    przejrzane
  Femtitvå (S. Huntington), cała broszura               przejrzane
  Pijanowski, dwa tomy (_ref/pasj)                      przejrzane
-
- Zwycięzcy kategorii „zwykła talia, tarot albo Decktet” (z geeklisty 207777). Nieczytane; najpierw sprawdzić, które są na zwykłą talię. Bez gier, które już mamy albo oceniliśmy (Card Capture, 3 Heroes in a Deck, Heist).
-  Solo 2018: Rest In Peace, Around the World in Eighty Days
-  Solo 2019: Zapanhak, Gold Rush 1849
-  Solo 2020: 22 Offerings, Unsuspected
-  Solo 2021: Lubeck, Guitar Solo
-  In-Hand 2022: Sheep Leap, Burgle Time, Give Me Sum
-  In-Hand 2023: The Assassination of Caesar, The Magnificent
 
 Droga gry: przeczytać zasady -> decyzja usera -> prototyp i pomiary -> zasady w gry/, Stolik, _spis.
 
@@ -163,6 +157,29 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry). Ocena usera 2027-01-01: 
  * The 12 Jurors (R. Lenherr, Traditional 2023): koop 1-5 os, thread/3157289. Z opisu autora: osiem poziomów, a każda wygrana sprawa dodaje na stałe nową akcję. Sama gra to dokładanie kart w kolorze; do wzięcia kampania, która uczy zasad po kawałku.
  * Goddess of the Nile (FinalBossEnergy, 2026, poza konkursem): solo, 20 min, thread/3817412. Zasady przeczytane w całości. Cztery cuda Aleksandrii to cztery różne akcje opłacane kartami swojego koloru, a każda karta wzięta z rzeki przyspiesza koniec gry. Reszta to dodawanie do 15 albo 20, z nagrodą za dokładne trafienie.
 
+ Z kroku 5 (user jeszcze nie oceniał):
+ * The Assassination of Caesar (F. Fresquez, In-Hand 2023): solo, thread/2956356. Przeczytane 6 z 10 stron zasad, w tym skrót całości. Brutus werbuje senatorów za ♦ i ♥, zanim Cezar, odkryta karta w talii, przejdzie trzeci raz. Do wzięcia: każdy spiskowiec wzmacnia zamach, ale im ich więcej, tym groźniejsze śledztwo; widać też, jak wróg zbliża się w talii. Sama gra to dodawanie do 52 i wróżenie z układu znaczków na karcie.
+ * Sheep Leap (B. Röscheisen, In-Hand 2022): solo, 10 min, 17 kart, thread/2814840. Tylko opis, bez zasad. Mały trzon i sześć dodatków po jednej karcie (pies, czarna owca, zła wróżka): wzór na dodatki, które tylko dokładają kartę.
+ * Pivot Pilot (J. Rose i G. Fischer, Solitaire 2026): solo, 54 własne karty, thread/3737333. Opis i początek wątku. Talia leży w pętli wokół statku: karta wsunięta pod inną uruchamia ją, a na koniec rundy zostają na wierzchu karty ze spodu, więc sam ustawiasz akcje na następną rundę.
+ * Blockhead Adventures (A. Cannon, Solitaire 2026): solo, drukowane arkusze, thread/3731556. Opis i początek wątku. Drużyna na siatce w stronę Gloomhaven: odpoczynek oddaje siły, ale na stałe zabiera jedną akcję. Pięć scenariuszy.
+
+DO DECYZJI USERA (krok 5, konkurs Solitaire 2026; nic nie zmierzone)
+ * Pocket Spire (Raphaël M): solo, 30 min, 2 talie i kostki, thread/3647926. Zasady v2.1.1 i tabela kart przeczytane w całości. Mała wersja Slay the Spire: wspinaczka przez 9 pięter do szefa.
+   Trzon: zaczynasz z ośmioma słabymi kartami. Kolor mówi, co karta robi (atak, obrona, siła i leczenie, dodatkowe ruchy), a ranga, jak mocno: 2-5 startowe, 6-10 zwykłe, figury rzadsze, asy najrzadsze. Co turę 4 karty na rękę. Talia jest twoim życiem: każda rana to karta, którą sam wybierasz i odkładasz, więc słabnąc, masz talię coraz lepszą. Po walce bierzesz jedną z trzech kart; kuźnia wzmacnia cały rodzaj kart, a rytuał wymienia kartę na lepszą za rany.
+   Za: budowa talii i silnika w tempie Star Realms, liczby małe (1-6), wybory na turę nieliczne, droga i szefowie dają się wymieniać, więc scenariusze i postacie (inna talia startowa) robią się prawie same. Wróg na zmianę robi dwie znane rzeczy, więc da się planować.
+   Przeciw: 16 różnych działań kart plus ulepszenia, autor sam obawia się o balans, a graczka pisze, że trudno to spamiętać; na Stoliku opis może być przy karcie. Kopiuje cudzą grę, więc potrzebny własny świat i nazwy.
+   Zdanie Claude'a: najlepszy kandydat z całego szukania; na Stolik.
+ * War of the Worlds: The Journey (P. Gooch i D. Wright): solo, 15 min według autora, 52 karty, thread/3727954, gra w sieci: journeyengine.cards. Przeczytany skrót zasad ze strony gry, bez pełnej instrukcji i kart misji.
+   Trzon: droga przez Anglię w czasie inwazji Marsjan. ♥ to miejsca, w których zbierasz karty, odzyskujesz je albo chowasz na powrót; ♠ to Marsjanie: walczysz, kryjesz się (ryzyko do wyboru) albo uciekasz, ale wtedy wróg wraca do talii i czeka dalej. Na końcu Maszyna Bojowa, której nie da się ukryć. Dodatki: towarzysze z wadami i zaletami, droga powrotna przez te same miejsca, 12 wydarzeń w kronice.
+   Za: najmocniejszy klimat z całego szukania, każda karta jest kimś albo czymś; dwóch graczy chwali głębię, a jeden pisze, że o wyniku rzadko decyduje tasowanie.
+   Przeciw: sama walka jest jak w Regicide (ocena 1): zbijasz życie wroga i osłaniasz się sumą kart, a dokładne trafienie daje nagrodę. Gracz pisze też, że po nauczeniu robi się za bezpiecznie.
+   Zdanie Claude'a: wziąć podróż, ukrywanie, ucieczkę, schowki i powrót, a walkę zrobić inną.
+ * Treasure, in Spades (D. Teuber), zwycięzca całego konkursu: solo, 10-15 min, 54 karty, thread/3717627. Zasady przeczytane w całości.
+   Trzon: kopiesz w siatce 5x8 zakrytych kart. ♣ to ziemia, ♥ skały, ♦ skarby, jokery to pułapki, a 13 ♠ to twoje siły: sonda, usunięcie skały, zasypanie dziury. Pułapka wybucha, gdy obok są dwa puste pola, więc trzeba zasypywać, czasem własną drogę powrotną. Za skarby odzyskujesz siły.
+   Za: zasady robią to, co temat, prawie bez liczenia, ryzyko do wyboru, dużo pochwał graczy. Scenariusze: inny kształt kopalni, podziemna rzeka, zawał, grobowiec, zakładnik do wyniesienia.
+   Przeciw: nic nie rośnie, gra jest mała, a część porażek to ślepy traf; gracze wygrywają 2 z 6 i 4 z 8 partii.
+   Zdanie Claude'a: najłatwiejszy do zrobienia, dobra mała gra już w oryginale.
+
 PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na wszystkie trzy, ale najpierw zbierać dalej)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
    Trzon: mapa z 18 zakrytych kart, talia startowa z samych dwójek i trójek, cztery karty na rękę. Kolor to zasób: ♦ odkrywa i rusza, ♠ walczy, ♣ przeszukuje, ♥ leczy albo dobiera; każda karta zakryta to 1 czegokolwiek. Pokonana karta wchodzi do twojej talii, figury zostają jako sojusznicy i dają zasób co turę, as podwaja. Zegar: co turę promieniowanie zabiera trzy karty z talii, która jest twoim życiem.
@@ -236,7 +253,19 @@ ODRADZANE: LOCHY I PRZYGODA (zdanie Claude'a, można przywrócić)
  * Peak Warrior (S. Spoelders, Traditional 2024): solo, thread/3400297. Z wątku: piramida szefów różniących się tylko życiem, w stronę Regicide (ocena 1).
  * Dead Ducks from Outer Space (D. Scurlock, Traditional 2023): solo, thread/3176455. Z wątku: zasady mają dziury, a gracz testowy przez trzecią część dnia dokładał karty bez znaczenia.
 
+ * Omens & Bones (K. Woffinden, Solitaire 2026): solo, 20 min, thread/3716966. Zasady przeczytane bez ostatnich przykładów. Loch tylko w opowieści: dwiema kartami albo kostkami trafiasz w sumę z dokładnością do 3.
+ * One More Card?! (B. Rafael, Solitaire 2026): solo, 40 min, thread/3761527. Z wątku: dobierasz, aż się powtórzy liczba; gracz pisze, że wykonuje zasady zamiast decydować. W stronę Regicide (ocena 1).
+ * Zapanhak (A. Obren, 2019): solo, 15-30 min, thread/2231882. Z opisu i wątku: stwory z dwóch kart, atak i obrona, przeciw hordzie z talii; ciągłe dodawanie, nic nie rośnie.
+ * Rest in Peace (T. More, 2018): solo, 15 min, thread/2020244. Z wątku: nawiedzony dom, ale oprócz zwykłej talii trzeba 29 drukowanych kart; którą salę się zamknie, mówią dobrane karty.
+
 ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
+ * 638 Squadron: 2026, solo, 10-15 min (thread/3761120). Z wątku: oczko, dobierasz do wartości celu; misje różnią się tylko liczbą celów.
+ * Lübeck: 2021, solo (thread/2689559). Z wątku: handel jako przeróbka pasjansa Royal Assassin, zbieranie kart w kolorze na rynku, który rzadko daje to, czego trzeba.
+ * Guitar Solo: 2021, solo, 20 min (thread/2687426). Z wątku: chodzenie po siatce i zbieranie czterech muzyków na punkty.
+ * Around the World in Eighty Days, Gold Rush 1849, Unsuspected: 2018-2020, solo, Iffix Santaph. Z wątków: kolejno 13 kart na trasę, dokładanie do torów na punkty, zgadywanie ostatniej karty z pamięci.
+ * Burgle Time, The Magnificent, Give Me Sum: In-Hand 2022-2023. Z wątków: pięć minut i decyduje dobieranie; sztuczka z przesuwaniem karty w talii; gra towarzyska na sumy.
+ * 22 Offerings: 2020, wymaga talii tarota.
+ * Reszta Solitaire 2026, z samych opisów, i Two Player 2026, z początków wątków: własne karty, plansze, kostki albo kartka do rysowania. W Two Player nie znalazłem żadnej na zwykłą talię.
  * 13: 54, 2023. Z opisu: siatka 4x4 bez powtórzeń, sumy do 13; w stronę Kwadratu. Plik z zasadami zamknięty.
  * Abroad: konkurs 2024, 10. solo. Trasa po oczkach kart i liczenie punktów co turę; samo optymalizowanie, 36 kostek.
  * Against The Clock: konkurs 2025, 3. solo. Dobieranie do dokładnej sumy, oczko w przebraniu wyścigu.
