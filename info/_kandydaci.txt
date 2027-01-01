@@ -7,7 +7,7 @@ Dłuższe opisy, pomiary i historia: git show 25a5272:info/_kandydaci.txt. Gry o
 ==============================================
 
 TERAZ: szukanie gier klimatycznych, które da się rozbudowywać w scenariusze (wzór: Kni54ts i Zagon). Potrzebny Chrome usera z loginem do BGG.
-Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na potem: Into the Wasteland.
+Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na potem: Into the Wasteland i Heart of the Spy.
 
 Kolejność:
  [x] 1. Geeklisty 202663, 301657 i 222958 (pasjanse na zwykłą talię): przejrzane, wynik w sekcjach 3 i 4.
@@ -100,6 +100,9 @@ WZORY (gry, które user lubi; środki tarczy, nie granice)
  * War Chest: jak szachy, ale z domieszką losu, więc na lekko.
  * Brydż, drugi biegun: złożony, ale gra na lata, z teorią do szlifowania.
  * Mage Knight: karty robią wszystko i na różne sposoby, napięcie, świat, przygoda. Nie: godziny grania i rozkładanie.
+ Niższy priorytet (user 2027-01-01):
+ * 51. Stan (Ultimate Edition, ze wszystkimi dodatkami) i Osadnicy: Narodziny Imperium: proste euro z niezłą głębią. Kartę zagrywa się na trzy sposoby: budowa (koszt i własna premia karty), umowa (uproszczona budowa: stały koszt i płaska premia) albo plądrowanie (jednorazowy zysk, karta odpada). Do tego surowce, a w 51. Stanie jeszcze dystans.
+ * Klasyka euro, np. Agricola.
 
 OCENY USERA (z jego repo; odświeża node info/oceny.mjs; gier 38, ostatnia zmiana 2027-01-01)
  3 znaczy „mocny środek”, a nie „miernota”.
@@ -129,6 +132,7 @@ WNIOSKI CLAUDE'A Z OCEN (hipotezy, nie słowa usera)
 
 POMYSŁY NA WŁASNĄ GRĘ (Claude, bez decyzji)
  * Karta działa mocniej z kartą tego samego koloru albo liczby zagraną w turze: z tych samych 54 kart wychodzą różne talie.
+ * Jak w 51. Stanie, na zwykłej talii: każdą kartę można zbudować (koszt z rangi, premia z koloru), wziąć jako umowę (stały mały zysk co rundę) albo splądrować (jednorazowy zysk, karta odpada). Łączy się z ludźmi uczonymi kartami z Megalithic.
  * Kampania: talia zostaje między partiami.
  * Czas musi kosztować: bez zegara opłaca się czekać na dobrą rękę i napięcie ginie.
 
@@ -141,7 +145,7 @@ DO SPRAWDZENIA PONOWNIE (Claude odradzał przed zmianą akcentu; zasady jeszcze 
  * Jeanne d'Arc: Siege of Orléans (2026): solo, 20 min, thread/3774584. Sześć twierdz, pod każdą zbierasz trójki pokerowe, wróg co rundę dokłada trzy karty. Porządna, ale układanie pokera i dodawanie, bez rozwoju. Pytanie, czy trzon uniesie scenariusze.
  * Candlenight (2026): solo, 54 karty, thread/3763852. Lewy przeciw talii, po trzy na pokój; atut to twój „rycerz”, do tego dwa liczniki życia, fazy księżyca i klątwy. Dużo klimatu, ale karta wroga idzie w ciemno, więc dużo losu, i wiele wyjątków. Pytanie, czy trzon jest wart przeróbki, np. z odkrytą kartą wroga (pomysł Claude'a, niesprawdzony).
 
-INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warfare i Sandman userowi się podobają, 2027-01-01)
+INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warfare, Sandman, Megalithic, Samarra, the Gam & the Chase i Intercept userowi się podobają, 2027-01-01)
  * Card Hunter (Zakimos, 2016), thread/1540300: potwór to kilka stosów: głowa, skrzydła, szpony, ogon. Karty są naraz jego życiem i atakami, a ty wybierasz, przy której części stoisz i którą bijesz. Każdy potwór to inny układ stosów i własny szał, więc scenariusze robią się same (gryf odlatuje, bestia idzie na wioskę). Plik zasad na zwykłą talię i plik zasad podstawowych usunięte z sieci, jest tylko opis.
  * Aces of Warfare (M. Heiman, 2023), thread/3147429: jeden krótki trzon i 10 bitew, każda na jednej stronie z własnym celem i dwiema, trzema zasadami. Wzór na scenariusze. Sam trzon słaby: dwie karty mają się różnić dokładnie o 1, czyli odejmowanie. Przeczytane zasady ogólne i pierwsza bitwa.
  * Sentinel.exe (Wil Su, 2019), thread/2320787: obrona, która przegrywa, zmienia się, a ta, która wygrywa, zostaje; wróg sam dopasowuje się do gracza. Autor i gracz piszą, że gra się co partię tak samo.
@@ -156,19 +160,17 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warf
  * the Gam & the Chase (T. O'Brien, 54-Card 2026): 2 os, 20 min, thread/3783494. Przeczytany opis, wątek i 3 z 11 stron zasad. Zbieranie kart ze stołu jak w Cassino, w stronę Scopy (ocena 2), i własne karty. Pomysł: złowione karty to punkty albo zapłata za załogę z mocami, a załogę można postawić na jeden rzut w Białego Wieloryba: trafisz i wygrywasz od razu, chybisz i tracisz ludzi.
  * Intercept (M. Bishop, 54-Card 2025): koop 1-4 os, 20 min, geeklista 360114, własne karty. Tylko opis: mały oddział na mapie z czterech kart, a karta, którą wydajesz rozkaz, mówi też, co w tej turze zrobi wróg. Ten pomysł pasuje do Zagonu i Kni54ts.
 
-NAJLEPSZY Z KROKU 3, CZEKA NA ZDANIE USERA
- * Heart of the Spy (Ch. Butler, 54-Card 2022, wyróżnienie jury): solo, 15 min na misję, thread/2858372. Zasady v3.1 przeczytane w całości. Lewy szpiega przeciw trzem kolumnom kart.
-   Trzon: dwie rundy po pięć lew. Kolumny zawsze grają swoją odkrytą dolną kartę, ty dokładasz do koloru. Przed lewą możesz użyć umiejętności koloru, który leży odkryty: ♦ kradnie kartę na rękę, ♥ podmienia kartę w układzie misji, ♠ podgląda zakryte, ♣ przestawia karty w kolumnach.
-   Misja to układ 6-10 kart na stole. Jedna z nich mówi, ile dokładnie lew masz wziąć, a cały układ ma na koniec wyglądać tak, jak każe misja: same ♥, po dwie z każdego koloru, bez powtórek w rzędach. Kampania to 5 misji, trening i ucieczka po porażce; zebrane dowody wymieniasz na atut albo dodatkową umiejętność w następnej misji.
-   Za: dokładna liczba lew jak w The Crew i Ninety-Nine, umiejętności pasują do szpiega, a nowa misja to nowy układ i jedno zdanie celu, więc scenariusze robią się prawie same.
-   Przeciw: gracz testowy przeszedł kampanię za pierwszym razem i pisze, że karty można przekładać prawie bez końca, aż się zgodzą; to grozi liczeniem wariantów. Jest też zapamiętywanie. Pewnie trzeba ograniczyć liczbę umiejętności na lewę (pomysł Claude'a, niesprawdzony). Poza dowodami nic nie rośnie. Nic nie zmierzone.
-
-PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (user 2027-01-01: „brzmi świetnie”, ale najpierw zbierać dalej)
+PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01 na obie, ale najpierw zbierać dalej)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
    Trzon: mapa z 18 zakrytych kart, talia startowa z samych dwójek i trójek, cztery karty na rękę. Kolor to zasób: ♦ odkrywa i rusza, ♠ walczy, ♣ przeszukuje, ♥ leczy albo dobiera; każda karta zakryta to 1 czegokolwiek. Pokonana karta wchodzi do twojej talii, figury zostają jako sojusznicy i dają zasób co turę, as podwaja. Zegar: co turę promieniowanie zabiera trzy karty z talii, która jest twoim życiem.
    Za: świat, rosnąca talia i czas, który kosztuje; w stronę Mage Knighta i Kni54ts, mało zasad. Scenariusze: inny cel, inna mapa, inne zagrożenie, postać na start.
    Przeciw: dodawanie zasobów co turę, mapa w ciemno, a autor sam jeszcze stroił liczby. Nic nie zmierzone.
    Zdanie Claude'a: najlepszy kandydat z kroku 1.
+ * Heart of the Spy (Ch. Butler, 54-Card 2022, wyróżnienie jury): solo, 15 min na misję, thread/2858372. Zasady v3.1 przeczytane w całości. Lewy szpiega przeciw trzem kolumnom kart.
+   Trzon: dwie rundy po pięć lew. Kolumny zawsze grają swoją odkrytą dolną kartę, ty dokładasz do koloru. Przed lewą możesz użyć umiejętności koloru, który leży odkryty: ♦ kradnie kartę na rękę, ♥ podmienia kartę w układzie misji, ♠ podgląda zakryte, ♣ przestawia karty w kolumnach.
+   Misja to układ 6-10 kart na stole. Jedna z nich mówi, ile dokładnie lew masz wziąć, a cały układ ma na koniec wyglądać tak, jak każe misja: same ♥, po dwie z każdego koloru, bez powtórek w rzędach. Kampania to 5 misji, trening i ucieczka po porażce; zebrane dowody wymieniasz na atut albo dodatkową umiejętność w następnej misji.
+   Za: dokładna liczba lew jak w The Crew i Ninety-Nine, umiejętności pasują do szpiega, a nowa misja to nowy układ i jedno zdanie celu, więc scenariusze robią się prawie same.
+   Przeciw: gracz testowy przeszedł kampanię za pierwszym razem i pisze, że karty można przekładać prawie bez końca, aż się zgodzą; to grozi liczeniem wariantów. Jest też zapamiętywanie. Pewnie trzeba ograniczyć liczbę umiejętności na lewę (pomysł Claude'a, niesprawdzony). Poza dowodami nic nie rośnie. Nic nie zmierzone.
 
 ==============================================
 4. GRY ZAŁATWIONE
