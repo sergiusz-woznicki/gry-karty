@@ -77,7 +77,8 @@ Zlecone przez usera 2027-01-01 (szczegóły i pomiary: info/_swiat-bez-mapy.txt,
 - [ ] Cel: odbicie jeńca.
 - [ ] Cel: konwój.
 - [ ] Utrudnienie: czołg-as, który wraca po pobiciu.
-- [ ] Utrudnienie: miny, ale nie czysto losowe: coś za coś.
+- [ ] Utrudnienie: miny, coś za coś: odkryte, rozbrajane ♦, można zwabić na nie czołg i to ma się opłacać; mogą nie odpalić.
+- [ ] Utrudnienie: zasadzki we wrakach i miejscach (ruiny, zniszczone), nadające im charakter.
 - [ ] Nazwa: „Zagon” zostaje, z dopiskiem „Zagon pancerny” (id zagon bez zmian).
  [x] Szukanie bazy pod Gloomhaven zakończone 2026-12-31: gotowej nie ma (info/_kandydaci.txt). Wątek zamknięty przez usera.
 
