@@ -11,7 +11,7 @@ Najpierw zbieramy dalej (user 2027-01-01), prototypy później. Odłożone na po
 
 Kolejność:
  [x] 1. Geeklisty 202663, 301657 i 222958 (pasjanse na zwykłą talię): przejrzane, wynik w sekcjach 3 i 4.
- [ ] 2. Traditional Deck 2021-2022: pełne listy zgłoszeń. Przy okazji nagrody za klimat ze wszystkich lat.
+ [x] 2. Traditional Deck 2021-2022: wszystkie 78 zgłoszeń przejrzane z opisów, zasady albo wątki najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Nagrody za klimat: 2023 Sandcastle Solitaire i 2024 Chapel (obie mamy), w 2021 i 2022 takiej nagrody nie było.
  [ ] 3. 54-Card rok po roku: wszystkie zgłoszenia na zwykłą talię, nie tylko zwycięzcy.
  [ ] 4. Traditional Deck 2023-2026 jeszcze raz, z opisów, pod klimat i scenariusze. Razem z tym gry z sekcji 3 i odradzane z sekcji 4: czy któraś ma trzon albo pomysł wart przeróbki.
  [ ] 5. Reszta list z tabeli niżej, od góry.
@@ -20,8 +20,8 @@ Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać
 KONKURSY NA BGG
  Konkurs            Rok        Zwycięzcy   Pozostałe zgłoszenia              Pod klimat i scenariusze
  -----------------  ---------  ----------  --------------------------------  ------------------------
- Traditional Deck   2021       sprawdzeni  tylko to, co dała wyszukiwarka    nie
- Traditional Deck   2022       sprawdzeni  tylko to, co dała wyszukiwarka    nie
+ Traditional Deck   2021       sprawdzeni  wszystkie opisy (37 gier)         tak
+ Traditional Deck   2022       sprawdzeni  wszystkie opisy (41 gier)         tak
  Traditional Deck   2023       sprawdzeni  opisy, tylko pod Gloomhaven       nie
  Traditional Deck   2024       sprawdzeni  opisy, tylko pod Gloomhaven       nie
  Traditional Deck   2025       sprawdzeni  opisy, tylko pod Gloomhaven       nie
@@ -29,7 +29,7 @@ KONKURSY NA BGG
  54-Card            2018-2025  sprawdzeni  nie                               nie
  54-Card            2026       brak        nie                               nie
  Zwycięzcy: czołówka każdej kategorii, w 54-Card tylko kategoria zwykłej talii. „Brak” przy 2026: wyników jeszcze nie sprawdzałem. Lat sprzed 2018 nie szukałem.
- Adresy: wyniki w geekliście 207777, s. 4-7; Traditional 2025 thread/3569158 (s. 5), 2026 thread/3761810 i designcontests.eu/list/traditionaldeck/2026 (sprawdzić, czy są tam starsze lata); 54-Card 2025 thread/3536713, głosowanie 2026 thread/3746297, inne lata thread/2159824 i wyszukiwarka forum 974620.
+ Adresy: pełne listy zgłoszeń z opisami to geeklisty: 2021 289270, 2022 303649, 2023 321105, 2024 341924, 2025 363173; wyniki w geekliście 207777, s. 4-7; Traditional 2025 thread/3569158 (s. 5), 2026 thread/3761810 i designcontests.eu/list/traditionaldeck/2026 (starszych lat tam nie ma); 54-Card 2025 thread/3536713, głosowanie 2026 thread/3746297, inne lata thread/2159824 i wyszukiwarka forum 974620.
 
 LISTY I STRONY
  Źródło                                                Stan
@@ -37,6 +37,7 @@ LISTY I STRONY
  geeklista 202663, tematyczne pasjanse (175)           wszystkie opisy; zasady tylko wybranych
  geeklista 301657, My big book of solo (53)            początki opisów; prawie to samo co 202663
  geeklista 222958, solo na zwykłą talię (130)          tytuły; prawie to samo co 202663
+ konkursy solo i In-Hand, kategoria zwykłej talii      tylko tytuły zwycięzców, lista pod tabelą
  wiki BGG, standard_deck_playing_card_games            nie ruszona
  geeklisty 171804, 35075, 335582, wątek 2779344        nie ruszone
  geeklista 276783, solo lewowe                         nie ruszona
@@ -53,6 +54,14 @@ LISTY I STRONY
  Parlett (parlettgames.uk/oricards)                    przejrzane
  Femtitvå (S. Huntington), cała broszura               przejrzane
  Pijanowski, dwa tomy (_ref/pasj)                      przejrzane
+
+ Zwycięzcy kategorii „zwykła talia, tarot albo Decktet” (z geeklisty 207777). Nieczytane; najpierw sprawdzić, które są na zwykłą talię. Bez gier, które już mamy albo oceniliśmy (Card Capture, 3 Heroes in a Deck, Heist).
+  Solo 2018: Rest In Peace, Around the World in Eighty Days
+  Solo 2019: Zapanhak, Gold Rush 1849
+  Solo 2020: 22 Offerings, Unsuspected
+  Solo 2021: Lubeck, Guitar Solo
+  In-Hand 2022: Sheep Leap, Burgle Time, Give Me Sum
+  In-Hand 2023: The Assassination of Caesar, The Magnificent
 
 Droga gry: przeczytać zasady -> decyzja usera -> prototyp i pomiary -> zasady w gry/, Stolik, _spis.
 
@@ -136,6 +145,9 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry; Card Hunter, Aces of Warf
  * Sentinel.exe (Wil Su, 2019), thread/2320787: obrona, która przegrywa, zmienia się, a ta, która wygrywa, zostaje; wróg sam dopasowuje się do gracza. Autor i gracz piszą, że gra się co partię tak samo.
  * Sandman Dreamscape (K. Woffinden, 2024), thread/3290806: lewy solo na dwie ręce; część lew masz wygrać ty, część druga ręka, części nie wolno wygrać. Błąd nie kończy gry, tylko wzmacnia finał. Jest kampania na 10 rozdziałów, a projekt idzie dalej jako Shuffled Path: Dungeon of Fate (nieczytane). Blisko The Crew i The Emissary.
  * Judgement Quest (L. Stemkoski, 2021), thread/2573955: cztery zadania losowane po jednym z czterech rodzajów: przynieś, usuń, odkryj, pokonaj. Sam loch w stronę Standard Deck Dungeon.
+ * Kayak Challenge: Black Club River (M. Hanna, 2022): solo, 10 min, thread/2961098. Zasady v3 przeczytane w całości. Spływ rzeką z kart, widać tylko dwa rzędy naprzód. Dwa rodzaje wody pytają o co innego: nurt (♣) chce karty co najmniej tak silnej, skały (♦) jak najbliższej, a każdy punkt różnicy zabiera kartę z talii, która jest twoim czasem. ♥ płynie dalej, ♠ trzyma w miejscu, trzecie ♠ wywraca kajak; skręt kosztuje kartę. Zadania na partię losuje figura. Za: zasady robią to, co temat, kilka opcji na turę, łatwo o inne rzeki i cele. Przeciw: nic nie rośnie, odejmowanie na skałach (Stolik policzy), można utknąć bez ruchu. Zdanie Claude'a: najlepsza z kroku 2, dobry mały trzon na scenariusze. Nic nie zmierzone.
+ * Invasion (2022): solo, 10-15 min, thread/2991061. Zasady przeczytane. Armia robotów idzie na miasto, a 12 figur to hakerzy: przejmujesz kartę wroga i uderzasz nią w jej sąsiadów, każdy kolor inaczej (wybuch wokół, cięcie w linii, rozbicie par, łańcuch coraz słabszych). Pomysł świetny na scenariusze (inny szyk armii, inni hakerzy), ale samej grze blisko do liczenia wariantów: pierwsze trzy rzędy odkryte i szukanie najdłuższego łańcucha.
+ * Tosk, dawniej Hault (G. Jewell, 2021), thread/2760281: pojedynek na 2 osoby. Karta kosztuje tyle energii, ile ma oczek, a za energię, której nie wydasz, dobierasz karty: mocny cios teraz albo lepsza ręka potem. Sama gra to dodawanie ataku i obrony co rundę. Przeczytany opis i początek wątku, bez zasad.
 
 PODOBA SIĘ USEROWI, PROTOTYP PÓŹNIEJ (user 2027-01-01: „brzmi świetnie”, ale najpierw zbierać dalej)
  * Into the Wasteland (B. Huntley, konkurs 2023): solo, 20 min, 54 karty, thread/3196602. Zasady v0.3 przeczytane w całości 2027-01-01. Uciekasz z rozbitego schronu i szukasz na mapie twierdzy bandytów.
@@ -186,6 +198,12 @@ ODRADZANE: LOCHY I PRZYGODA (zdanie Claude'a, można przywrócić)
  * Speleo (konkurs 2022, thread/2933670): 1-4 os. Jaskinie z dokładanych kart, łączenie czterech kart startowych. Z opisu i opinii gracza: ciągłe dodawanie punktów, solo za łatwe; bez walki i postaci.
  * Standard Deck Dungeon (J. Ames, 2018): 1-2 os. Wersja solo (J. Darwid, 1.1) przeczytana w całości, oryginał (13 stron) tylko początek, 2026-12-31. Loch z zakrytych ♠ i ♣ w stałym układzie 7x5, trzy losowe cele, wyjście. Walka i pułapki to losowanie jednej z pięciu kart (parzysta albo nieparzysta), potwory stoją, nic się nie rozwija. Z trzonu Gloomhaven są tylko pokoje.
  * Death to the Goblin King (J. Propati, konkurs 2024): solo, 2 talie, thread/3371498. Zasady (V5, 9 stron) przeczytane 2027-01-01. Cztery poziomy po 12 zakrytych kart w siatce 4x3: znajdź klucz i drzwi, pokonaj szefa, na końcu król. Walka to losowanie po jednej karcie 1-6 na stronę, aż ktoś padnie, bez ucieczki; pułapki też na los. Decyzje: którą zakrytą kartę odkryć (w ciemno), kiedy zużyć zwój albo miksturę, co kupić na bazarze. Przedmioty dają +1 albo +2, więc prawie nic nie rośnie.
+ * Hiding in the Stars (A. Charlie, konkurs 2021): 1-4 os, koop, thread/2733520. Zasady przeczytane. Łowcy nagród najpierw tropią cel, potem z nim walczą, ale każda tura to dwie grupy kart o możliwie równej sumie i zmęczenie za różnicę; samo dodawanie.
+ * Vampires and Villagers (D. Scurlock, konkurs 2021): koop 2 os, thread/2770115. Zasady przeczytane prawie całe. Siatka 3x3: czerwone minus czarne w rzędzie ma dać dokładnie wartość figury; w stronę Kwadratu.
+ * Night Crawlers (D. Scurlock, konkurs 2022): solo, thread/2978829. Z wątku: układy z czterech kart (pary, sekwensy, suma 15, jak w Cribbage); dwóch graczy pisze, że nie da się przegrać.
+ * Jack and the Joker Brothers' Den (K. Forbes, konkurs 2021): solo, thread/2785835. Z wątku: loch z odkrywanych po kolei kart; gracz testowy zginął od drugiej karty.
+ * Crawlitaire (G. Jewell, konkurs 2021): solo, thread/2767432. Z wątku: zbijanie potworów parami, sekwensami i oczkiem; gracze piszą, że lochu nie czuć i mało się decyduje.
+ * Bohatyrchuk (A. Wohlwill, konkurs 2021): solo, thread/2754410. Zasady przeczytane. Szpieg werbuje cele: suma zakrytych kart ma trafić w liczbę; dodawanie w ciemno.
  * Dungeon Bounty, Clear the Dungeon: z opisów na BGG, dobieranie kart i zbijanie figur, bez mapy.
  * Ascension: pagat, koop 2 os. Dwie talie, walka z potworami przez porównywanie kart; w stronę Regicide (ocena 1).
  * Royal Rescue (R. Lenherr): koop 1-4, konkurs 2022, 1. wieloosobowa (thread/2964000). Walka z figurami, w stronę Regicide (ocena 1), a decydują kości. Zasady czytane częściowo.
@@ -226,6 +244,10 @@ ODRADZANE: POZOSTAŁE (zdanie Claude'a, można przywrócić)
  * Shadow Solitaire: konkurs 2025, 2. solo (thread/3581665). Dobierasz po jednej i dopasowujesz do zagrożeń; decyduje, co przyjdzie.
  * Solitaire Legends: Guinevere: 54, 2023. Zdejmowanie par tej samej wartości i odkrywanie; decyduje, co leży pod spodem.
  * Solitaire Legends: Tiger Lily: 54, 2022. Trzy walety w linii pod zakrytymi kartami; decyduje, gdzie leżą.
+ * Supreme Court Decision: konkurs 2021, solo, lewy o głosy sędziów (thread/2728360). Gracz testowy: zawsze grasz drugi, więc wybór karty jest oczywisty.
+ * Germ War: Invaders: konkurs 2022, solo (thread/2936046). Zajmowanie szalki bakteriami; gracz testowy: najlepszy ruch zwykle jeden, a wróg gra z losu.
+ * Civil Discourse: konkurs 2022, solo, 10 min (thread/2936970). Łamigłówka z przesuwaniem stosów w lewo, w prawo, w górę i w dół; polityka tylko w nazwach. Zasad nie czytałem, tylko wątek.
+ * Reszta zgłoszeń 2021-2022, z samych opisów: gry na 3+ osoby, blef, remiki, tenis i kręgle z kart, pasjanse bez rozwoju; nic pod klimat i scenariusze.
  * Sweet Shop: 1-4 os, thread/3762731. Cztery kości co turę mówią, co możesz wziąć i zjeść; premie tylko łagodzą rzut. Za dużo losu i potrzebne kości.
  * Syndicate: isaludo (Wil Su). Wszystko odkryte, a następca pasuje według ostatniej cyfry sumy albo iloczynu; samo liczenie.
  * The Four Musketeers: konkurs 2025, 7. solo (thread/3575515). Rozdzielanie kart do sumy najwyżej 11 i ciągnięcie dalej; dodawanie i los.
