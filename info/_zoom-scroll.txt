@@ -1,0 +1,50 @@
+POWIĘKSZANIE I PRZEWIJANIE STOŁU W KAŻDEJ GRZE: ZLECENIE I PLAN
+Aktualny plan i stan, nie dziennik: co się zdezaktualizowało, poprawić albo usunąć.
+
+==============================================
+1. ZLECENIE USERA (2027-01-02)
+==============================================
+
+ * W Kni54ts główny obszar stołu jest przewijany, bo przy większej liczbie kart robiły się za małe. Można z tego zrobić ogólny mechanizm powiększania i przewijania dla każdej gry.
+ * Kiedy: w nowej sesji, po samouczkach (info/_tutor.txt).
+
+==============================================
+2. JAK JEST TERAZ
+==============================================
+
+ * Wszystkie gry: dopasuj() w stolik/wspolne/ekran.js szuka największej skali --u (od 2,4 w dół do 0,5), przy której cały ekran mieści się bez przewijania. W obrębie etapu skala tylko maleje, żeby nic nie skakało. Gdy kart przybywa, maleje wszystko naraz: karty, tekst i przyciski.
+ * Kni54ts i Kni54ts: Podziemia (to ten sam widok): mapa stoi w oknie .przewija, które ma własną skalę --mapa (1-2,6). Tekst dostaje najwyżej 1,2, a całe wolne miejsce bierze mapa.
+   data-wym: wymiary mapy; gdy się zmienią, skala liczy się od nowa.
+   data-klucz: gdzie stoi gracz; dopóki stoi, przewinięcie zostaje, jak je ustawił, a po ruchu okno ustawia się na jego polu (.ja). Robi to przewin() w stolik/wspolne/stol.js.
+ * Czego brakuje: okno jest tylko jedno na ekran, wysokość i pola są zaszyte w stylach Kni54ts, skali nie da się zmienić ręcznie, a każda inna gra musiałaby to pisać od nowa.
+ * Brydż (stolik/czwarty/) używa tego samego dopasuj(), więc każda zmiana dotyka i jego.
+
+==============================================
+3. PROJEKT (Claude, do sprawdzenia)
+==============================================
+
+ZASADA
+ * Przewijanie dopiero wtedy, gdy bez niego karty byłyby za małe. Gra, która mieści się czytelnie, wygląda dokładnie tak jak dziś.
+ * Przewija się tylko główny obszar stołu. Ręka, przyciski, pytanie i liczniki zawsze widoczne i w czytelnym rozmiarze.
+
+MECHANIZM
+ * Gra tylko wskazuje obszar, resztę robi wspólny kod. Do tego opis w nagłówku stol.js i przeniesienie Kni54ts na wspólną wersję, żeby nie było dwóch.
+ * Próg: najmniejszy czytelny rozmiar karty. Dopóki da się go utrzymać, działa dzisiejsze dopasowanie; poniżej progu skala staje, a obszar zaczyna się przewijać. Wartość progu ustalić na zrzutach z telefonu i dużego ekranu.
+ * Powiększanie ręczne: przyciski + i − przy obszarze (na e-ink pewniejsze niż gest), do tego „dopasuj”. Szczypanie palcami tylko, jeśli nie gryzie się z przewijaniem i klikaniem kart. Wybór pamiętany osobno dla gry i urządzenia, bez synchronizacji.
+ * Ma być widać, że jest coś dalej: wyraźna krawędź albo strzałka z tej strony, gdzie obszar się ciągnie, nie sam pasek przewijania.
+ * Po ruchu na ekranie ma być to, co ważne: pole gracza, nowa karta, ruch bota, podpowiedź. Ręcznie ustawione miejsce zostaje, dopóki nic ważnego nie wydarzy się poza nim.
+ * E-ink: bez płynnych animacji, przewijanie skokiem.
+
+DO ROZSTRZYGNIĘCIA NA PRÓBIE
+ * Gry, w których trzeba widzieć cały stół naraz (pasjanse, układanki): przewijanie ukrywa możliwe ruchy. Tam może lepsze mniejsze karty albo inny układ, a + i − tylko na życzenie.
+ * Ruchy z jednego końca stołu na drugi (skąd, dokąd): zaznaczenie musi przetrwać przewinięcie.
+
+KOLEJNOŚĆ
+ [ ] 1. Lista gier, których to dotyczy: node test/ekran.mjs wypisuje dla każdej „najmniejszy rozmiar”. Posortować i obejrzeć zrzuty najgorszych, na telefonie i na dużym ekranie.
+ [ ] 2. Wspólny mechanizm, Kni54ts i Podziemia przeniesione na niego bez zmiany wyglądu (porównać zrzuty przed i po).
+ [ ] 3. Próba na dwóch, trzech najgorszych grach różnego rodzaju (mapa, pasjans, długie rzędy kart).
+ [ ] 4. Pozostałe gry spod progu, potem przyciski + i − wszędzie, gdzie mają sens.
+ [ ] 5. Samouczki: zaznaczony element sam przewija się na widok (korzystają z tego samego ekranu).
+
+TESTY (stolik/test/ekran.mjs)
+ * Karty nie mniejsze niż próg na wszystkich rozmiarach ekranu; każdy legalny ruch da się wyklikać po przewinięciu; ręka i przyciski zawsze na ekranie; gry, które mieściły się czytelnie, bez zmian.

@@ -6,7 +6,7 @@ Dłuższe opisy, pomiary i historia: git show 25a5272:info/_kandydaci.txt. Gry o
 1. PLAN
 ==============================================
 
-TERAZ: przerwa na samouczki gier (decyzja usera 2027-01-02, info/_tutor.txt). Gry z tej listy później, pierwsza Pocket Spire (zgoda usera 2027-01-01). Szukanie gier klimatycznych pod scenariusze (wzór: Kni54ts i Zagon) skończone.
+TERAZ: przerwa na samouczki gier, potem powiększanie i przewijanie stołu (decyzja usera 2027-01-02, info/_tutor.txt i info/_zoom-scroll.txt). Gry z tej listy później, pierwsza Pocket Spire (zgoda usera 2027-01-01). Szukanie gier klimatycznych pod scenariusze (wzór: Kni54ts i Zagon) skończone.
 Potem, też za zgodą usera: Smuggle the Goods i Ascension (polecane), One More Card?! (mała gra), Into the Wasteland, Heart of the Spy, Deep Sea Jacks, War of the Worlds i Treasure, in Spades.
 
 Kolejność:
