@@ -1,0 +1,6 @@
+// Pisanie samouczków: node test/krok.mjs <id> [krok od 1]   wypisuje kroki (ekran jako tekst, dziennik); dla wybranego kroku także legalne ruchy i radę bota (MS=czas). SPEC=mumin|allin dla kolekcji.
+import { LISTA } from './lista.mjs'; import { scena, wszystkie } from '../wspolne/samouczek.js'; import { mysl } from '../wspolne/bot.js'; import { krok, ekranKroku, bezHTML } from './samouczki.mjs'; import { etykieta } from '../wspolne/stol.js';
+const [id, nr] = process.argv.slice(2), g = LISTA.find(x => x.id === id), G = (await import(g.sciezka)).default, S = (await import(`../samouczki/${id}.js`)).default;
+for (const [i, k] of wszystkie(S).entries()) { if (nr && i !== nr - 1) continue;
+  const { s, m } = krok(G, S, i), e = ekranKroku(G, S, i); console.log(`\n=== ${i + 1}${i >= S.kroki.length ? ' (wariant)' : ''}  ${JSON.stringify(scena(S, i).o)}\nTEKST: ${k.t}\nEKRAN: ${e.tekst}\nDZIENNIK: ${e.log}`);
+  if (nr && !s.koniec) { const L = G.ruchy(s); console.log(L.slice(0, +process.env.ILE || 60).map(r => JSON.stringify(r) + '  ' + bezHTML(etykieta(G, s, r))).join('\n'), L.length); const w = mysl(G, s, { ms: +process.env.MS || 1500 }); console.log('RADA', JSON.stringify(w.r), bezHTML(etykieta(G, s, w.r)), w.oceny.slice(0, 8).map(x => `${bezHTML(etykieta(G, s, x.r))} ${x.sr.toFixed(1)} (${x.n})`).join(' | ')); void m; } }

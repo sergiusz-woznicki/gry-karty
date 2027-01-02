@@ -14,7 +14,7 @@ export function zmienMotyw() { const c = document.documentElement.classList.togg
 
 // Nagłówek każdej gry: powrót do spisu, tytuł, „?” (dodatkowy), Menu tej gry, jasny / ciemny: ta sama kolejność co na stronie głównej.
 const spis = () => location.protocol === 'file:' ? '../index.html' : '../';
-export const naglowek = (tytul, info = '', dodatkowy = '') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${dodatkowy}<button class="menu" data-a="menu">Menu</button>${przelacznik()}</span>`;
+export const naglowek = (tytul, info = '', dodatkowy = '', menu = '<button class="menu" data-a="menu">Menu</button>') => `<a class="wroc" href="${spis()}">‹ Stolik</a><b>${tytul}</b>${info}<span class="nav">${dodatkowy}${menu}${przelacznik()}</span>`;
 
 // okna na cały ekran; stanOkien.nr: okno liczone z opóźnieniem nie może przykryć nowszego
 // historia: otwarte okno to wpis w historii, wstecz przeglądarki je zamyka; × u góry i Zamknij na dole. Okno otwarte z Menu (podstrona) to drugi wpis:

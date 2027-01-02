@@ -25,23 +25,23 @@ KIEDY
  * W następnej sesji, bez Chrome usera. Gry zaplanowane w info/_kandydaci.txt dopiero potem.
 
 ==============================================
-2. PROJEKT (Claude, do sprawdzenia na pierwszych grach)
+2. PROJEKT (sprawdzony na pilotażu)
 ==============================================
 
-WYBÓR: forma a, ale obrazki robi silnik
- * Ekran gry powstaje w całości ze stanu (G.widok, obraz() w stolik/wspolne/stol.js), a stan z ziarna i listy ruchów (odtworz()). Krok samouczka to więc nie zrzut ani ręcznie rysowany stół, tylko prawdziwy stan prawdziwej partii i kilka zdań pod nim.
- * Dzięki temu forma a dostaje za darmo zysk z formy b: po zmianie wyglądu samouczek zmienia się sam, a po zmianie zasad test pokaże, który krok przestał się zgadzać. Teksty trzeba wtedy poprawić ręcznie.
- * Forma b tylko na koniec: ostatni ekran ma przycisk „Zacznij grę”. Prowadzenia za rękę w żywej partii nie robić, chyba że user poprosi.
+ZASADA
+ * Krok to prawdziwy stan prawdziwej partii (ziarno i ruchy) i kilka zdań pod stołem. Zmiana wyglądu gry zmienia samouczek sama. Po zmianie zasad test pokaże krok, który przestał się zgadzać; teksty poprawia się ręcznie.
+ * Ostatni ekran ma „Zacznij grę” (z polecanymi opcjami na start). Prowadzenia za rękę w żywej partii nie robić, chyba że user poprosi.
 
-DANE (propozycja, sprawdzić na pilotażu)
- * Osobny plik na grę: stolik/samouczki/<id>.js, żeby plik gry nie puchł. Zawiera opcje, ziarno i kroki.
- * Krok: ruchy do zagrania od poprzedniego kroku, tekst, elementy do zaznaczenia na ekranie. Może zacząć nową scenę z innym ziarnem, gdy mechanika trafia się rzadko.
- * Stół w samouczku jest tylko do oglądania: nie zapisuje się, nie rusza trwającej partii, wyników, historii ani synchronizacji.
+JAK TO DZIAŁA
+ * Treść: stolik/samouczki/<id>.js, opis pól: góra stolik/wspolne/samouczek.js, rysowanie: rysujSamouczek w stol.js.
+ * Wejście: „Samouczek” w Menu gry; gdy gra nie była jeszcze grana, na pierwszym miejscu. Nigdy nie otwiera się sam. ×, Esc i wstecz wracają do Menu, strzałki przewijają.
+ * Ramka (pokaz) to gruba linia, widoczna na e-ink. Wstecz i Dalej zawsze na samym dole.
 
-EKRAN
- * Wejście: przycisk „Samouczek” w Menu gry; przy pierwszym wejściu do gry, w którą user nie grał, wyraźnie widoczny. Nigdy nie otwiera się sam.
- * U góry stół, pod nim tekst kroku, na dole Wstecz, „3 z 9”, Dalej. × i wstecz przeglądarki wracają do Menu. Strzałki na klawiaturze też działają.
- * Zaznaczenie na e-ink: gruba ramka, nie sam kolor ani bladość. Zaznaczony element ma być widoczny bez przewijania, także na telefonie.
+JAK PISAĆ NASTĘPNY (sprawdzona kolejność)
+  1. Przeczytać zasady i kod gry, zagrać botem kilka partii z różnych ziaren i wybrać taką, w której mechaniki trafiają się po kolei.
+  2. Wpisać same ruchy, obejrzeć stany: node test/krok.mjs <id> [krok].
+  3. Radę „warto / nie warto” zmierzyć w tym samym stanie (rada bota albo odsetek wygranych po każdym ruchu). W Nocnym obchodzie pomiar odwrócił pierwszy pomysł: dama na start 87% wygranych, walet 50%.
+  4. Teksty, potem node test/samouczki.mjs <id>, budowa i node test/samouczki-ekran.mjs <id> ze zrzutami (KAT).
 
 TREŚĆ: układ ekranów (punkt wyjścia, dopasować do gry)
   1. Kim jestem i o co gram: cel i koniec gry, jedno, dwa zdania.
@@ -62,11 +62,9 @@ WARIANTY, SCENARIUSZE, DODATKI, OPCJE
  * Bez ekranu: inna wielkość celu, poziom trudności, liczba kart, długość partii, siła bota. Opis w Menu wystarczy.
  * Zwykle jeden ekran na wariant. Kni54ts i Zagon mają ich dużo (cele, bohaterowie, dodatki): pogrupować, a ekran dać tylko tym z własną mechaniką; scenariusze to gotowe zestawy opcji, więc osobno ich nie tłumaczyć.
 
-TESTY (stolik/test/samouczki.mjs, do npm test)
- * Kroki wariantów grają z opcjami swojego wariantu. Każdy ruch kroku jest legalny, każdy zaznaczony element istnieje na ekranie, partia dochodzi do ostatniego kroku.
- * Na ekranie i w tekście nie ma kart, których gracz nie może znać.
- * Każda gra ze spisu ma samouczek (włączyć dopiero, gdy wszystkie będą gotowe).
- * Chrome: kroki mieszczą się na telefonie i na dużym ekranie, zrzuty do obejrzenia przed oddaniem.
+TESTY
+ * stolik/test/samouczki.mjs (w npm test): ruchy legalne, ramki istnieją, karty i pogrubione liczby z tekstu widać na stole, długość tekstu. Gry bez samouczka tylko wypisuje; gdy będą wszystkie, ma ich brak zgłaszać jako błąd.
+ * stolik/test/samouczki-ekran.mjs (Chrome, ręcznie): sześć rozmiarów bez przewijania, nawigacja, „Zacznij grę”.
 
 ==============================================
 3. KOLEJNOŚĆ I STAN
@@ -74,10 +72,11 @@ TESTY (stolik/test/samouczki.mjs, do npm test)
 
 ZAKRES: 164 gry na Stoliku: 137 z kolekcji głównej, Brydż, 20 muminkowych, 6 All In. Gier tylko na papierze i odrzuconych (info/_spis.txt, sekcja T) nie dotyczy.
 
- [ ] 1. Mechanizm i pilotaż na trzech różnych grach, w które user jeszcze nie grał albo ich nie ocenił: Trzy zamki, Nocny obchód, Dwa miasta. Wypchnąć i pokazać userowi; robić dalej, nie czekając, ale uwagi wprowadzić też wstecz.
+ [x] 1. Mechanizm i pilotaż: Trzy zamki, Nocny obchód, Dwa miasta. Uwagi usera wprowadzać też wstecz.
  [ ] 2. Reszta gier klimatycznych i solo bez oceny usera: tam zasady blokują najbardziej.
  [ ] 3. Gry na dwie osoby i więcej bez oceny, rodzinami (pojedynki, drafty, układanie, lewowe).
  [ ] 4. Muminki i All In.
  [ ] 5. Gry już ocenione, od najwyższej oceny. Te user zna, więc są na końcu.
  [ ] 6. Brydż: ma własny ekran (stolik/czwarty/), więc osobne podejście; zacząć od sprawdzenia, czego potrzebuje ktoś, kto zna Półbrydż.
+ * Krok 2, zrobione: Alpine Solitaire, Chapel. Zostały, klimat mocny najpierw: Alice's Nightmares, The Sixth Crypt, The Emissary, Loot the Loop, Sandcastle, The Farmer and the Deal, Swamp, Cardbury, Scoundrel, Peasant's Revolt, 8 Zamków; lekki albo bez klimatu: Base of Spades, Deck of Spies, Clearing, Gauntlet, Area 52, Card Capture, River Rats, Hi MiLo!, Gridcannon, Gongor Whist, Club♣Fight, Lonely Hearts, Cztery stosy, Stary samotnik, Wiatrak, FreeCell, Bisley, Beleaguered Castle, Black Hole, Mahjong pasjans.
  * Oceny: node info/oceny.mjs. Po każdej partii gier: testy, commit, push, odhaczyć tutaj.
