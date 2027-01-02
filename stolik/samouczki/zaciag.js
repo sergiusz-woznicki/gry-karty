@@ -1,0 +1,13 @@
+// Zaciąg. Ziarno 1 we dwoje (przegrana) i koop; ruchy z rady bota.
+export default {
+  kroki: [
+    { z: 1, ruchy: [{ z: [162] }, 'koniec', 183, 'nie'], log: false, t: 'Budujesz talię, w stronę Star Realms. Liczba to siła, kolor to jej rodzaj: ♦ złoto, ♠ atak, ♥ leczenie, ♣ mury. Zaczynasz z asami i dwójkami, a mocniejsze karty kupujesz z rynku.', pokaz: ['k185'] },
+    { wybrane: ['k1', 'k2', 'k33', 'k34', 'k49', 'k50'], t: 'Zagrywasz całą rękę. Karta działa w swoim kolorze albo daje 1 złoto. Zaznaczasz te, które idą w złoto. Tu wszystkie: z ♦ robi się 9 i stać cię na 9♠.', pokaz: ['k1', 'k2', 'k33', 'k34', 'k49', 'k50'] },
+    { ruchy: [{ z: [1, 2, 33, 34, 49, 50] }, 185, 'koniec'], log: false, wybrane: ['k2'], t: 'Po zakupach możesz wyrzucić na zawsze jedną zagraną kartę. Pozbywaj się asów i dwójek, a silne karty będą przychodzić częściej. Kupione idą na zużyte i wrócą po tasowaniu.', pokaz: ['k2'] },
+    { ruchy: [2, { z: [130, 161, 162, 177, 178] }, 41, 'koniec', 162], log: false, wybrane: ['k1'], t: 'Siła koloru to najwyższa karta i po 1 za każdą następną: 9♠, 2♠ i A♠ to 11. Atak burzy najpierw najwyższy mur, jeśli jest od niego nie mniejszy, a reszta rani. Dwie karty koloru dobierają jedną.', pokaz: ['k1'] },
+    { ruchy: [{ z: [1, 49, 50] }, 20, 'koniec', 1, { z: [161] }, 148, 'koniec', 145, { z: [33, 49, 50] }, 163, 149, 'koniec', 18, { z: [161] }, 151, 'koniec', 177, 'wszystko', 13, 'koniec', 50, 'wszystko', 166, 3, 'koniec', 178, { z: [13, 33, 49, 163] }, 138, 'koniec', 33, 'wszystko', 131, 7, 'koniec', 161, 'wszystko', 180, 179, 'koniec', 17, { z: [166] }, 139, 27, 'koniec', 146, { z: [34, 49, 179, 180, 185] }, 'koniec', 36, 34, { z: [129, 130, 166] }, 'koniec', 132, 148, { z: [49, 163, 179, 180] }, 61, 5, 'koniec', 163, { z: [41, 129, 130, 131, 166] }, 58, 186, 'koniec', 130, 'wszystko', 'koniec', 43, 180, { z: [58, 129, 131, 186] }, 'koniec', 54, 131, 'wszystko', 24, 'koniec', 20, { z: [129] }, 60, 'koniec', 151, 'wszystko', 154, 'koniec', 24, 'wszystko', 'koniec', 157, 'nie', 'wszystko', 51, 'koniec', 149, { z: [7] }], log: false, t: 'Przegrana. Typowy błąd to słaby atak: mniejszy od muru przepada w całości, więc daj te karty w złoto. Na początku kupuj ♦ i ♣, mury dają złoto co turę. Figura podwaja siłę swojego koloru.' },
+  ],
+  warianty: [
+    { z: 1, o: { tryb: 'k1' }, ruchy: [{ z: [1, 33, 34, 49] }, 183, 'koniec'], log: false, t: 'Koop i solo: razem przeciw wrogowi z dużym życiem. Po każdej turze zabiera z rynku dwie karty z lewej. ♠ atakuje, ♥ go leczy, ♣ staje jako mur, ♦ tylko znika. Widać, co weźmie, więc groźnego ♠ kup wcześniej.' },
+  ],
+};

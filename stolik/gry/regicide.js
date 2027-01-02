@@ -53,7 +53,7 @@ const G = {
   kandydaci: (s, L) => L.length <= 12 ? L : L.map(x => [oko(s, x), x]).sort((a, b) => b[0] - a[0]).slice(0, 12).map(x => x[1]),
   tokeny: (s, x) => typeof x === 'object' ? x.g.map(k => 'k' + k) : null,
   etykieta: (s, x) => x === 'pas' ? 'Pas' : x === 'joker' ? `Joker: nowa ręka (zostało ${s.jokery})` : typeof x === 'number' ? `odrzuć ${karta(x)}` : /^n\d$/.test(x) ? `Następny: ${G.nazwy({ n: s.n })[+x[1]]}` : `${x.g.map(karta).join(' ')}`,
-  potwierdz: (s, x) => `Zagraj (${suma(x.g)})`,
+  potwierdz: (s, x) => typeof x === 'number' ? 'Odrzuć' : `Zagraj (${suma(x.g)})`,
   opis: (s, x) => typeof x === 'object' ? `${x.g.map(karta).join(' ')} (${suma(x.g)})` : x === 'pas' ? 'pas' : x === 'joker' ? 'joker, nowa ręka' : typeof x === 'number' ? `odrzucona ${karta(x)}` : `następny: ${G.nazwy({ n: s.n })[+x[1]]}`,
   kolumny: s => s.faza === 'kto' ? 4 : 0,
   etap: s => s.faza, bezPunktow: true, bezDziennika: true, jednostka: 'wygrana (solo: medal 1-3)', tytul: () => 'Regicide', testM: 6,

@@ -70,7 +70,7 @@ let pam = null; const G = {
   },
   kandydaci: (s, L) => s.faza === 'wymiana' ? propozycje(s.rece[s.tura], limit(s)) : L,
   szybki(s, L, los) { if (s.faza !== 'wymiana') return szybkaKarta(G, s, L, los); const l = limit(s); return ruch(odrzucaj(s.rece[s.tura], los() < .9 ? l : 1 + Math.floor(los() * l))); },
-  tokeny: (s, r) => r.o.map(k => 'k' + k), etykieta: (s, r) => typeof r === 'number' ? karta(r) : `Wymieniam ${r.o.length}: ${karty(r.o)}`, potwierdz: (s, r) => `Wymień ${kart(r.o.length)}`,
+  tokeny: (s, r) => r.o.map(k => 'k' + k), etykieta: (s, r) => typeof r === 'number' ? karta(r) : `Wymieniam ${r.o.length}: ${karty(r.o)}`, potwierdz: (s, r) => typeof r === 'number' ? 'Zagraj' : `Wymień ${kart(r.o.length)}`,
   opis: (s, r) => typeof r === 'number' ? null : `wymienia ${r.o.length} ${r.o.length === 1 ? 'kartę' : r.o.length < 5 ? 'karty' : 'kart'}`, etap: s => s.faza,
   zdarzenia(s) { if (s.faza !== 'gra') return []; if (!s.zeszlo.length) return [`deklaracje starszego: ${s.dek[s.starszy]}`]; if (s.zeszlo.length === 1) return [`deklaracje młodszego: ${s.dek[mlodszy(s)]}`, ...(s.repik >= 0 ? ['repik, +60'] : [])]; return []; },
   widok(s, ja, U) {
