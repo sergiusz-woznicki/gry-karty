@@ -18,6 +18,9 @@ FORMA
  b) Alternatywa albo uzupełnienie: nauka na żywej grze. Silnik gry działa, a ekran dostaje teksty wprowadzające: tu jest twój cel, kliknij to, żeby zrobić to, potem tamto. User ma wtedy więcej możliwości niż Dalej / Wstecz.
     Zdanie usera: pewnie trudniejsze, a skutek ten sam; jedyny zysk to brak rozjazdu między kodem a opisem przy zmianach. Chyba nie warto, samouczek pewnie prostszy.
 
+WARIANTY (user 2027-01-02)
+ * Na końcu samouczka ekran albo kilka o wariantach, też z ilustracjami ich własnych mechanik, ale tylko tam, gdzie wariant istotnie tego wymaga. Wariant, który zmienia samą wielkość celu, samouczka nie potrzebuje.
+
 KIEDY
  * W następnej sesji, bez Chrome usera. Gry zaplanowane w info/_kandydaci.txt dopiero potem.
 
@@ -53,11 +56,14 @@ TREŚĆ: układ ekranów (punkt wyjścia, dopasować do gry)
  * Gry w stronę znanego wzoru: na początku jedno zdanie, co jest tak samo, a co inaczej. Gier rodzinnie bliskich nie tłumaczyć od zera, ale samouczek każdej ma działać sam.
  * Rady „warto / nie warto” sprawdzać: podpowiedzią bota albo symulacją w tym samym stanie, nie na wyczucie. Gdy bot mówi „prawie to samo”, wybrać inny przykład.
 
-SCENARIUSZE, DODATKI, OPCJE
- * Samouczek uczy podstawowej gry. Dodatki Kni54ts i Zagonu: najwyżej jeden ekran „co dalej”.
+WARIANTY, SCENARIUSZE, DODATKI, OPCJE
+ * Najpierw podstawowa gra, a po niej część o wariantach. Przycisk „Zacznij grę” jest już na końcu podstawy, więc warianty można pominąć i wrócić do nich później z Menu.
+ * Ekran dostaje wariant, który dodaje albo zmienia mechanikę: nowy ruch, nowy rodzaj karty albo wroga, inny sposób walki, zdobywania czy wygrywania. Pokazuje tylko to, co inne niż w podstawie, na prawdziwym stole z włączoną opcją.
+ * Bez ekranu: inna wielkość celu, poziom trudności, liczba kart, długość partii, siła bota. Opis w Menu wystarczy.
+ * Zwykle jeden ekran na wariant. Kni54ts i Zagon mają ich dużo (cele, bohaterowie, dodatki): pogrupować, a ekran dać tylko tym z własną mechaniką; scenariusze to gotowe zestawy opcji, więc osobno ich nie tłumaczyć.
 
 TESTY (stolik/test/samouczki.mjs, do npm test)
- * Każdy ruch kroku jest legalny, każdy zaznaczony element istnieje na ekranie, partia dochodzi do ostatniego kroku.
+ * Kroki wariantów grają z opcjami swojego wariantu. Każdy ruch kroku jest legalny, każdy zaznaczony element istnieje na ekranie, partia dochodzi do ostatniego kroku.
  * Na ekranie i w tekście nie ma kart, których gracz nie może znać.
  * Każda gra ze spisu ma samouczek (włączyć dopiero, gdy wszystkie będą gotowe).
  * Chrome: kroki mieszczą się na telefonie i na dużym ekranie, zrzuty do obejrzenia przed oddaniem.

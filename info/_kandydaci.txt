@@ -181,7 +181,7 @@ Z KROKU 7
    Trzon: odkrywasz kartę: broń ♠ (wraca po walce), kołek ♣ (przepada), eliksir ♥, złoto ♦, as to stałe +1 do koloru. Figura to walka: sumujesz obrażenia do 5, 10 albo 15 (w 3-4 os 7, 13, 21), a ostatni cios musi być kołkiem; każda runda walki zabiera wszystkim życie. Dwa razy w partii jest kupiec.
    Do wzięcia: (1) cztery postacie z małym drzewkiem: przy awansie skreślasz jedną z czterech umiejętności albo wzmacniasz starą, np. kapłan używa ♥ jako kołków, alchemik ♦ jako każdego koloru; (2) cios kończący musi być kartą, która przepada, więc mocna broń sama nie wystarcza; (3) kolor wampira to jedna zasada na walkę: nie wolno leczyć, każdy cios boli, nadwyżka wraca do ciebie, wszystkie użyte karty przepadają. To gotowy wzór na postacie i wrogów do Zagonu, Trzech zamków i Pocket Spire.
    Przeciw całej grze: na ręce tylko dwie karty, a odkrywa się po jednej w ciemno, więc wybór to zwykle wziąć albo wyrzucić, a resztę robi los i dodawanie. Trasa zawsze ta sama. Tryb solo autor sam oznaczył jako niedokończony (dwie postacie, 4 karty, 3 akcje), a to dla nas główny tryb. Nic nie zmierzone.
-   Zdanie Claude'a: klimat i postacie świetne, trzon płytszy niż w Pocket Spire, Smuggle the Goods i Ascension. Prototypu nie robić, pomysły wziąć.
+   Zdanie Claude'a: klimat i postacie świetne, trzon płytszy niż w Pocket Spire, Smuggle the Goods i Ascension. Prototypu nie robić, pomysły wziąć. User 2027-01-02: pomysły super.
 
 Z KROKU 6, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01, nic nie zmierzone)
  * Smuggle the Goods (J. Krebs, 2025, trzecia gra ze Space Piracy): solo, 15-25 min, thread/3474273. Zasady przeczytane prawie w całości, bez dwóch stron o ruchach wroga.
