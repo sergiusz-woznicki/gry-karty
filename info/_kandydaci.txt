@@ -6,7 +6,7 @@ Dłuższe opisy, pomiary i historia: git show 25a5272:info/_kandydaci.txt. Gry o
 1. PLAN
 ==============================================
 
-TERAZ: prototyp Pocket Spire (zgoda usera 2027-01-01). Szukanie gier klimatycznych pod scenariusze (wzór: Kni54ts i Zagon) skończone.
+TERAZ: przerwa na samouczki gier (decyzja usera 2027-01-02, info/_tutor.txt). Gry z tej listy później, pierwsza Pocket Spire (zgoda usera 2027-01-01). Szukanie gier klimatycznych pod scenariusze (wzór: Kni54ts i Zagon) skończone.
 Potem, też za zgodą usera: Smuggle the Goods i Ascension (polecane), One More Card?! (mała gra), Into the Wasteland, Heart of the Spy, Deep Sea Jacks, War of the Worlds i Treasure, in Spades.
 
 Kolejność:
@@ -16,8 +16,8 @@ Kolejność:
  [x] 4. Traditional Deck 2023-2026: przejrzane opisy wszystkich zgłoszeń, wątki albo zasady najbardziej klimatycznych przeczytane; wynik w sekcjach 3 i 4. Trzy gry do ponownego sprawdzenia rozstrzygnięte. Pod 51. Stan, Osadników i Agricolę nic nie ma.
  [x] 5. Zwycięzcy solo i In-Hand na zwykłą talię, geeklista 279192, konkursy Solitaire i Two Player 2026: przejrzane, wynik w sekcjach 3 i 4. Najlepszy krok do tej pory: trzy gry do prototypów na później.
  [x] 6. Reszta list z tabeli i gry odradzane dawniej za podobieństwo do Regicide: przejrzane, wynik w sekcjach 3 i 4. Trzy gry do prototypów: Smuggle the Goods, Ascension i One More Card?!.
- [ ] 7. Pobrać z BGG zasady Vampire Tower (filepage/332034, PDF 4,4 MB, zgoda usera 2027-01-01), przeczytać i ocenić.
- [ ] 8. Pocket Spire: prototyp i pomiary, potem zasady i Stolik. W tabeli niżej zostały już tylko listy z klasyką, raczej bez klimatu.
+ [x] 7. Zasady Vampire Tower przeczytane i ocenione: do wzięcia pomysły, nie cała gra (sekcja 3, inspiracje).
+ [ ] 8. Po samouczkach. Pocket Spire: prototyp i pomiary, potem zasady i Stolik. W tabeli niżej zostały już tylko listy z klasyką, raczej bez klimatu.
 Wynik każdego kroku: poprawić tabelę, obiecujące gry i same pomysły wpisać do sekcji 3, odpadające do sekcji 4 jednym zdaniem.
 
 KONKURSY NA BGG
@@ -71,7 +71,6 @@ WĄTKI ZAMKNIĘTE I OTWARTE
  * Gotowa baza pod Gloomhaven: nie ma (user 2026-12-31). Własny projekt tylko za jego zgodą.
  * Cywilizacja Poprzez Wieki: zrobione jako Dwa miasta. Race for the Galaxy: jest Industry.
  * Gry bez dostępnych zasad: sekcja 4.
- * Vampire Tower (JG Guimarães, 2026): 1-4 os, 20-45 min, wieża wampirów, cztery postacie z rozwojem. Otwarte: zasady v1.3 do pobrania z BGG, patrz krok 7.
 
 ==============================================
 2. CZEGO SZUKAMY
@@ -176,6 +175,13 @@ INSPIRACJE (same pomysły do wzięcia, bez całej gry). Ocena usera 2027-01-01: 
  * 52 Realms: Adventures (Postmark Games, 2024, płatna): solo, 20 min, thread/3767904. Tylko opis i dwie recenzje. Ta sama karta bywa potworem, jego ruchem, przedmiotem albo umiejętnością, a talia jest zegarem: każda runda walki i każde zboczenie z drogi ją skraca. Cztery lochy, każdy z jedną własną zasadą (labirynt wyrzuca na obrzeża, katedrę zalewa woda). Recenzent narzeka na los i na samo zbieranie punktów.
  * Ripples and Branches (Matt, 2022): solo, 20 min, thread/2861040. Przeczytany opis i początek wątku. Poeta krąży po wsi, polu, lesie i nad strumieniem, zbiera natchnienie i oddaje haiku mecenasowi, a mecenasi się zmieniają. Spokojny klimat przewozu bez wrogów, blisko Muminków.
  * Akuryō Taiji (ruri ruri games, 2019): solo, lewy, tylko opis z BGG. Demon gra z wierzchu swojej talii, a wygranymi kartami zamykasz pieczęcie, każda z innym warunkiem (trzy takie same, po dwie z dwóch kolorów). W każdej rundzie dochodzi nowy kolor.
+
+Z KROKU 7
+ * Vampire Tower (JG Guimarães, 2026): koop 1-4 os, 30 min, filepage/332034. Zasady v1.3 z kartami postaci przeczytane w całości (_ref/zasady/vampire-tower.txt). Drużyna idzie przez wieżę, czyli talię, i ma zabić wszystkie 12 figur.
+   Trzon: odkrywasz kartę: broń ♠ (wraca po walce), kołek ♣ (przepada), eliksir ♥, złoto ♦, as to stałe +1 do koloru. Figura to walka: sumujesz obrażenia do 5, 10 albo 15 (w 3-4 os 7, 13, 21), a ostatni cios musi być kołkiem; każda runda walki zabiera wszystkim życie. Dwa razy w partii jest kupiec.
+   Do wzięcia: (1) cztery postacie z małym drzewkiem: przy awansie skreślasz jedną z czterech umiejętności albo wzmacniasz starą, np. kapłan używa ♥ jako kołków, alchemik ♦ jako każdego koloru; (2) cios kończący musi być kartą, która przepada, więc mocna broń sama nie wystarcza; (3) kolor wampira to jedna zasada na walkę: nie wolno leczyć, każdy cios boli, nadwyżka wraca do ciebie, wszystkie użyte karty przepadają. To gotowy wzór na postacie i wrogów do Zagonu, Trzech zamków i Pocket Spire.
+   Przeciw całej grze: na ręce tylko dwie karty, a odkrywa się po jednej w ciemno, więc wybór to zwykle wziąć albo wyrzucić, a resztę robi los i dodawanie. Trasa zawsze ta sama. Tryb solo autor sam oznaczył jako niedokończony (dwie postacie, 4 karty, 3 akcje), a to dla nas główny tryb. Nic nie zmierzone.
+   Zdanie Claude'a: klimat i postacie świetne, trzon płytszy niż w Pocket Spire, Smuggle the Goods i Ascension. Prototypu nie robić, pomysły wziąć.
 
 Z KROKU 6, PROTOTYP PÓŹNIEJ (zgoda usera 2027-01-01, nic nie zmierzone)
  * Smuggle the Goods (J. Krebs, 2025, trzecia gra ze Space Piracy): solo, 15-25 min, thread/3474273. Zasady przeczytane prawie w całości, bez dwóch stron o ruchach wroga.

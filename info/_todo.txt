@@ -1,3 +1,6 @@
+SAMOUCZKI (user 2027-01-02)
+ [ ] Samouczek „pierwsza gra” dla każdej gry na Stoliku, przed grami z info/_kandydaci.txt. Zlecenie, projekt i kolejność: info/_tutor.txt.
+
 DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
  [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści
 

@@ -1,0 +1,77 @@
+SAMOUCZEK „PIERWSZA GRA”: ZLECENIE I PLAN
+Aktualny plan i stan, nie dziennik: co się zdezaktualizowało, poprawić albo usunąć.
+
+==============================================
+1. ZLECENIE USERA (2027-01-02)
+==============================================
+
+PO CO
+ * Czytanie zasad jest blokerem: kosztuje czas i jest abstrakcyjne.
+ * Po samouczku mam mieć wystarczające rozeznanie, żeby od razu zacząć grać. Szczegóły sprawdzam potem, już w trakcie gry, w zasadach i w „?”.
+
+CO
+ * Samouczek dla każdej gry z kolekcji. Na ekranie gry pokazuje wszystkie kluczowe mechaniki, przejścia i to, na czym z grubsza gra polega.
+
+FORMA
+ a) Kreator Dalej / Wstecz z ekranami, które pokazują sam stół gry: wróg porusza się tak, atakuje tak, twoje wybory: ruszasz się tak, zdobywasz to, warto, bo coś tam, tamtego teraz nie warto, lepiej później.
+    To kierunek, nie konkretne wytyczne. Szczegóły dopracować osobno dla każdej gry; treść, kolejność i układ opracowuje Claude.
+ b) Alternatywa albo uzupełnienie: nauka na żywej grze. Silnik gry działa, a ekran dostaje teksty wprowadzające: tu jest twój cel, kliknij to, żeby zrobić to, potem tamto. User ma wtedy więcej możliwości niż Dalej / Wstecz.
+    Zdanie usera: pewnie trudniejsze, a skutek ten sam; jedyny zysk to brak rozjazdu między kodem a opisem przy zmianach. Chyba nie warto, samouczek pewnie prostszy.
+
+KIEDY
+ * W następnej sesji, bez Chrome usera. Gry zaplanowane w info/_kandydaci.txt dopiero potem.
+
+==============================================
+2. PROJEKT (Claude, do sprawdzenia na pierwszych grach)
+==============================================
+
+WYBÓR: forma a, ale obrazki robi silnik
+ * Ekran gry powstaje w całości ze stanu (G.widok, obraz() w stolik/wspolne/stol.js), a stan z ziarna i listy ruchów (odtworz()). Krok samouczka to więc nie zrzut ani ręcznie rysowany stół, tylko prawdziwy stan prawdziwej partii i kilka zdań pod nim.
+ * Dzięki temu forma a dostaje za darmo zysk z formy b: po zmianie wyglądu samouczek zmienia się sam, a po zmianie zasad test pokaże, który krok przestał się zgadzać. Teksty trzeba wtedy poprawić ręcznie.
+ * Forma b tylko na koniec: ostatni ekran ma przycisk „Zacznij grę”. Prowadzenia za rękę w żywej partii nie robić, chyba że user poprosi.
+
+DANE (propozycja, sprawdzić na pilotażu)
+ * Osobny plik na grę: stolik/samouczki/<id>.js, żeby plik gry nie puchł. Zawiera opcje, ziarno i kroki.
+ * Krok: ruchy do zagrania od poprzedniego kroku, tekst, elementy do zaznaczenia na ekranie. Może zacząć nową scenę z innym ziarnem, gdy mechanika trafia się rzadko.
+ * Stół w samouczku jest tylko do oglądania: nie zapisuje się, nie rusza trwającej partii, wyników, historii ani synchronizacji.
+
+EKRAN
+ * Wejście: przycisk „Samouczek” w Menu gry; przy pierwszym wejściu do gry, w którą user nie grał, wyraźnie widoczny. Nigdy nie otwiera się sam.
+ * U góry stół, pod nim tekst kroku, na dole Wstecz, „3 z 9”, Dalej. × i wstecz przeglądarki wracają do Menu. Strzałki na klawiaturze też działają.
+ * Zaznaczenie na e-ink: gruba ramka, nie sam kolor ani bladość. Zaznaczony element ma być widoczny bez przewijania, także na telefonie.
+
+TREŚĆ: układ ekranów (punkt wyjścia, dopasować do gry)
+  1. Kim jestem i o co gram: cel i koniec gry, jedno, dwa zdania.
+  2. Co leży na stole: tylko to, co potrzebne na start.
+  3. Moja tura: jeden zwykły ruch od początku do końca i co się po nim zmieniło.
+  4-7. Po jednej mechanice na ekran: wróg albo rywal, walka, zdobywanie, moce kolorów, koniec rundy i punkty.
+  8. Jedna decyzja: dwie możliwości na prawdziwym stole, którą warto i dlaczego, a którą lepiej później.
+  9. Typowy błąd początkującego i od czego zacząć pierwszą partię (poziom, opcje), przycisk „Zacznij grę”.
+ * 6-10 ekranów, przy prostych grach mniej; na ekran najwyżej 2-3 krótkie zdania. Całość do przejścia w 2-3 minuty.
+ * Pominięte szczegóły nazwać jednym zdaniem i odesłać do zasad albo „?”. Nie przepisywać zasad.
+ * Te same nazwy co na ekranie, w podpowiedziach i w zasadach.
+ * Gry w stronę znanego wzoru: na początku jedno zdanie, co jest tak samo, a co inaczej. Gier rodzinnie bliskich nie tłumaczyć od zera, ale samouczek każdej ma działać sam.
+ * Rady „warto / nie warto” sprawdzać: podpowiedzią bota albo symulacją w tym samym stanie, nie na wyczucie. Gdy bot mówi „prawie to samo”, wybrać inny przykład.
+
+SCENARIUSZE, DODATKI, OPCJE
+ * Samouczek uczy podstawowej gry. Dodatki Kni54ts i Zagonu: najwyżej jeden ekran „co dalej”.
+
+TESTY (stolik/test/samouczki.mjs, do npm test)
+ * Każdy ruch kroku jest legalny, każdy zaznaczony element istnieje na ekranie, partia dochodzi do ostatniego kroku.
+ * Na ekranie i w tekście nie ma kart, których gracz nie może znać.
+ * Każda gra ze spisu ma samouczek (włączyć dopiero, gdy wszystkie będą gotowe).
+ * Chrome: kroki mieszczą się na telefonie i na dużym ekranie, zrzuty do obejrzenia przed oddaniem.
+
+==============================================
+3. KOLEJNOŚĆ I STAN
+==============================================
+
+ZAKRES: 164 gry na Stoliku: 137 z kolekcji głównej, Brydż, 20 muminkowych, 6 All In. Gier tylko na papierze i odrzuconych (info/_spis.txt, sekcja T) nie dotyczy.
+
+ [ ] 1. Mechanizm i pilotaż na trzech różnych grach, w które user jeszcze nie grał albo ich nie ocenił: Trzy zamki, Nocny obchód, Dwa miasta. Wypchnąć i pokazać userowi; robić dalej, nie czekając, ale uwagi wprowadzić też wstecz.
+ [ ] 2. Reszta gier klimatycznych i solo bez oceny usera: tam zasady blokują najbardziej.
+ [ ] 3. Gry na dwie osoby i więcej bez oceny, rodzinami (pojedynki, drafty, układanie, lewowe).
+ [ ] 4. Muminki i All In.
+ [ ] 5. Gry już ocenione, od najwyższej oceny. Te user zna, więc są na końcu.
+ [ ] 6. Brydż: ma własny ekran (stolik/czwarty/), więc osobne podejście; zacząć od sprawdzenia, czego potrzebuje ktoś, kto zna Półbrydż.
+ * Oceny: node info/oceny.mjs. Po każdej partii gier: testy, commit, push, odhaczyć tutaj.
