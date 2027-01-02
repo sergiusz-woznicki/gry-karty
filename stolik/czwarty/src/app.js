@@ -1,4 +1,4 @@
-import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js';
+import * as G from './gra.js'; import * as B from './baza.js'; import * as U from './tutor.js'; import { regulaPL } from './reguly-pl.js'; import { ROZDAN, RODZAJE, porownaj, stanZapisu } from './zapis.js'; import { STOLOW, grajStoly } from './boczne.js'; import * as SAM from './samouczek.js';
 import { PLIKI_WATKOW, watek } from './watki.js'; import { KTO, OPIS, ZNAK, karta, kolor, odz, ranga, poPolsku, regula, brak, ustawFigury } from './napisy.js';
 import { $, bezInternetu, doSpisu, dopasuj, wejscie, dwaKolory, esc, figury, liczba, naglowek, odmiana, okno, pilnujRozmiaru, poWstecz, namysl, pref, prefHTML, prz, stanOkien, stempel, ustawPref, znaczniki, pokrewne, zamknijOkno, zmienMotyw, zZnakiem } from '../../wspolne/ekran.js'; import { noweZiarno as nowe } from '../../wspolne/los.js'; import * as Kopia from '../../wspolne/synchro.js';
 ustawFigury(figury()); // preferencja Figury (W D K A albo J Q K A)
@@ -181,23 +181,45 @@ function wyjdzZPrzegladu() { if (!P) return; const { r } = P; czysc(); sam = T.s
 
 // --- ekran ---
 function rysujReke(p, l, s) {
-  const wKoncu = l.koniec && (l.pas || s.koniec), widac = P || p === 2 || wKoncu || (s && ((s.dziadekWidoczny && p === s.dziadek) || (p === 0 && moj(0, l) && (l.rozgrywajacy === 0 || s.dziadekWidoczny))));
+  const wKoncu = l.koniec && (l.pas || s.koniec), widac = (P && !wSam()) || p === 2 || wKoncu || (s && ((s.dziadekWidoczny && p === s.dziadek) || (p === 0 && moj(0, l) && (l.rozgrywajacy === 0 || s.dziadekWidoczny))));
   const reka = wKoncu ? rece()[p] : s ? s.zostalo[p] : rece()[p], tura = !wKoncu && (s ? s.tura : l.tura) === p, rola = s && !wKoncu ? (p === l.rozgrywajacy ? ' · rozgrywa' : p === s.dziadek ? ' · dziadek' : '') : '';
-  let h = `<div class="kto${tura ? ' tura' : ''}">${OPIS[p]}${rola}${wKoncu || P || p === 2 ? ` · ${G.PH(rece()[p])} PH` : ''}</div>`;
+  let h = `<div class="kto${tura ? ' tura' : ''}">${OPIS[p]}${rola}${wKoncu || (P && !wSam()) || p === 2 ? ` · ${G.PH(rece()[p])} PH` : ''}</div>`;
   const tekstem = p === 1 || p === 3 || wKoncu;
   if (widac) {
-    const gram = !P && s && tura && moj(p, l) && !mysli && !sam, ok = gram || (P && tura && s) ? G.dozwolone(reka, s.lewa) : [], teraz = P && tura ? P.z[P.n] : null;
+    const gram = !P && s && tura && moj(p, l) && !mysli && !sam, ok = gram || (P && tura && s) ? G.dozwolone(reka, s.lewa) : [], teraz = P && tura && s ? P.z[P.n] : null;
     h += '<div class="karty">' + [3, 2, 0, 1].map(c => {
       const k = reka.filter(x => x.s === c); if (!k.length && !tekstem) return '';
       return `<div class="kolor"><b class="k${c}">${ZNAK[c]}</b>` + (k.length ? k.map(x => {
         const to = teraz && G.taSama(x, teraz);
         if (tekstem) return `<span class="k${c}${to ? ' to' : ''}">${ranga(x.r)}</span>`;
         const moze = ok.some(y => G.taSama(x, y)), q = podp && podp.karty && moze && podp.karty.find(y => G.taSama(y.k, x));
-        return `<button class="karta k${c}${gram && !moze ? ' nie' : ''}${to ? ' to' : ''}${q && podp.karty[0].zapis - q.zapis < 0.01 ? ' naj' : ''}" ${P ? '' : `data-k="${c},${x.r}"`} ${moze && !P ? '' : 'aria-disabled="true"'}>${ranga(x.r)}${q ? `<small>${liczba(q.lewy)}<br>(${q.otwarte})</small>` : ''}</button>`;
+        return `<button class="karta k${c}${gram && !moze ? ' nie' : ''}${to ? ' to' : ''}${q && podp.karty[0].zapis - q.zapis < 0.01 ? ' naj' : ''}" ${P ? '' : `data-k="${c},${x.r}"`} ${(moze && !P) || wSam() ? '' : 'aria-disabled="true"'}>${ranga(x.r)}${q ? `<small>${liczba(q.lewy)}<br>(${q.otwarte})</small>` : ''}</button>`;
       }).join('') : '–') + '</div>';
     }).join('') + '</div>';
   } else if (p !== 0 || s) h += `<div>${reka.length} ${odmiana(reka.length, 'karta', 'karty', 'kart')}</div>`;
   $(KTO[p]).innerHTML = h; $(KTO[p]).classList.toggle('odkryte', wKoncu);
+}
+/** samouczek (samouczek.js): przegląd gotowego rozdania z tekstem; w historii przeglądarki podstrona Menu (puste okno 'samouczek') */
+const wSam = () => !!P && P.sam !== undefined, WID = 'czwarty-samouczek', widziany = () => { try { return !!localStorage.getItem(WID); } catch { return true; } };
+function samouczek(i) {
+  const k = SAM.KROKI[i]; if (!k) return; const r = SAM.ROZDANIA[k.r], z = U.karty(r.z), stara = P ? P.pauza : pauza, n = k.n || 0;
+  P = { sam: i, pauza: stara, r, z, n, x: { ziarno: r.ziarno, dealer: r.dealer, zal: r.zal, odzywki: r.o.slice(0, k.o ?? r.o.length), zagrania: z.slice(0, n) } }; gen++; podp = null; wybrana = -1; mysli = false; blad = ''; info = ''; poziom = +(/data-b="(\d)/.exec((k.pokaz || []).join(''))?.[1] || 0) || null; rysuj();
+}
+function wyjdzZSam() { const x = P.pauza; czysc(); pauza = x; sam = T.samOd !== null && !T.rec; document.body.classList.remove('samouczek'); dalej(); }
+function panelSam(l) {
+  const i = P.sam, n = SAM.KROKI.length, k = SAM.KROKI[i];
+  $('panel').innerHTML = `${l.koniec ? '' : `<div class="atrapa">${przyciskiOdzywek(l)}</div>`}<div class="krok"><p>${SAM.tekst(k.t)}</p></div><div class="nawig">${prz('samWstecz', 'Wstecz', 0, i ? '' : 'disabled')}<span>${i + 1} z ${n}</span>${i === n - 1 ? prz('samGraj', 'Zacznij grę', 1) : prz('samDalej', 'Dalej', 1)}</div>`;
+  for (const p of k.pokaz || []) for (const e of document.querySelectorAll(p)) e.classList.add('wskaz'); for (const e of document.querySelectorAll('#stol .to')) if (e.closest('.reka')) e.classList.add('wskaz');
+}
+/** przyciski odzywek pod stołem */
+function przyciskiOdzywek(l) {
+  let h = '';
+  const moja = l.tura === 2 && !mysli, p = (o, t) => `<button data-b="${o}" ${moja && G.wolno(X().odzywki, X().dealer, o) ? '' : 'disabled'} class="${o.length === 2 && o !== 'XX' ? `k${G.KOLORY.indexOf(o[1])}` : ''}${podp && podp.o === o ? ' naj' : ''}">${t}</button>`, od = l.kontrakt ? l.wysokosc + (l.miano === 4 ? 1 : 0) : 1;
+  if (pref('licytacja') === 'kompakt') { const wys = [1, 2, 3, 4, 5, 6, 7].filter(w => w >= od && [0, 1, 2, 3, 4].some(m => G.wolno(X().odzywki, X().dealer, w + G.KOLORY[m]))); if (!wys.includes(poziom)) poziom = null; const pn = podp && /^\d/.test(podp.o) ? +podp.o[0] : 0;
+    h += `<div class="kompakt"><div>${wys.map(w => `<button data-poziom="${w}" ${moja ? '' : 'disabled'} class="${poziom === w ? 'glowny' : ''}${pn === w ? ' naj' : ''}">${w}</button>`).join('')}</div><div>${[0, 1, 2, 3, 4].map(m => poziom ? p(poziom + G.KOLORY[m], m === 4 ? 'BA' : kolor(m)) : `<button disabled>${m === 4 ? 'BA' : kolor(m)}</button>`).join('')}</div></div><div class="odzywki dol">`; }
+  else h += '<div class="odzywki">' + [1, 2, 3, 4, 5, 6, 7].filter(w => w >= od).map(w => [0, 1, 2, 3, 4].map(m => p(w + G.KOLORY[m], odz(w + G.KOLORY[m]))).join('')).join('') + '</div><div class="odzywki dol">';
+  h += p('P', 'pas') + p('X', 'kontra') + p('XX', 'rekontra') + '</div>';
+  return h;
 }
 function tabelaLicytacji() {
   const x = X(), kol = [3, 0, 1, 2], pola = [...Array(kol.indexOf(x.dealer)).fill(null), ...x.odzywki.map((o, i) => [o, i])]; if (!L().koniec) pola.push('?');
@@ -207,21 +229,21 @@ function tabelaLicytacji() {
 }
 function tytul() { return 'Brydż · ' + podtytul(); }
 function podtytul() {
-  if (P) return P.stol ? `Boczny stół ${P.stol}` : 'Przegląd'; if (T.cw) return 'Ćwiczenie'; if (T.gra.rodzaj === 'pojedyncze') return `Rozdanie ${T.nr}`;
+  if (wSam()) return 'Samouczek'; if (P) return P.stol ? `Boczny stół ${P.stol}` : 'Przegląd'; if (T.cw) return 'Ćwiczenie'; if (T.gra.rodzaj === 'pojedyncze') return `Rozdanie ${T.nr}`;
   if (T.gra.rodzaj === 'rober') return `Rober, rozdanie ${T.nr}`; if (naIMP()) return `Rozdanie ${T.nr} z ${ROZDAN}`;
   const n = zapis().rozdan, skonczone = T.rec && !T.rozdania.at(-1).pas; return `Chicago, rozdanie ${skonczone ? n : n + 1} z 4`;
 }
 pilnujRozmiaru();
 function rysuj() {
-  const l = L(), kon = l.koniec && (l.pas || S().koniec), k = document.body.classList; k.toggle('licytuje', !l.koniec && !P); k.toggle('koniec', !!kon); rysujStol(); dopasuj((P ? 'p' : !l.koniec ? 'l' : kon ? 'k' : 'g') + X().ziarno);
+  const l = L(), kon = l.koniec && (l.pas || S().koniec), k = document.body.classList; k.toggle('licytuje', !l.koniec && (!P || wSam())); k.toggle('samouczek', wSam()); k.toggle('koniec', !!kon); rysujStol(); dopasuj((wSam() ? 's' : P ? 'p' : !l.koniec ? 'l' : kon ? 'k' : 'g') + X().ziarno);
 }
 function rysujStol() {
   const x = X(), l = L(), s = l.koniec && !l.pas ? S() : null, kon = l.koniec && (l.pas || s.koniec), [a, b] = x.zal;
   $('gora').innerHTML = naglowek(tytul(), `<span>rozdaje ${KTO[x.dealer]}</span><span>po partii: ${a && b ? 'wszyscy' : a ? 'wy' : b ? 'oni' : 'nikt'}</span>`
-    + (s ? `<span>kontrakt <b>${odz(l.kontrakt)}${[' ', ' ktr ', ' rktr '][l.kontra]}${KTO[l.rozgrywajacy]}</b></span><span>lewy wy <b>${s.lewy[0]}</b>, oni <b>${s.lewy[1]}</b></span>` : ''), P ? '' : '<button class="menu" data-a="pomoc" aria-label="Wyjaśnij">?</button>');
+    + (s ? `<span>kontrakt <b>${odz(l.kontrakt)}${[' ', ' ktr ', ' rktr '][l.kontra]}${KTO[l.rozgrywajacy]}</b></span><span>lewy wy <b>${s.lewy[0]}</b>, oni <b>${s.lewy[1]}</b></span>` : ''), wSam() ? '<button class="menu" data-a="zamknij" aria-label="Zamknij samouczek">×</button>' : P ? '' : '<button class="menu" data-a="pomoc" aria-label="Wyjaśnij">?</button>');
   for (const p of [0, 1, 2, 3]) rysujReke(p, l, s);
   let c = '';
-  if (kon) c = wynik(l, s);
+  if (kon) c = wSam() ? `<div class="wynik"><b>${opisWyniku(l, s.lewy[0])}</b></div>` : wynik(l, s);
   else if (!s) c = tabelaLicytacji();
   else {
     const ost = !s.lewa.length && s.historia.length ? s.historia.at(-1) : null, pokaz = ost ? ost.lewa : s.lewa;
@@ -231,19 +253,14 @@ function rysujStol() {
   $('srodek').innerHTML = c;
   // panel
   let h = blad ? `<div class="info"><b>Coś poszło nie tak:</b> ${esc(blad)} <button data-a="ponow">Spróbuj jeszcze raz</button></div>` : '';
+  if (wSam()) return panelSam(l);
   if (P) {
     h += `<div class="info">${info}</div><div class="rzad">${prz('p-lewa', '‹ Lewa')}${prz('p-1', '‹ Karta')}${prz('p+1', 'Karta ›')}${prz('p+lewa', 'Lewa ›')}</div><div class="rzad">`
       + (P.r.analiza && P.r.analiza.karty.some(k => k.i > P.n) ? prz('p-blad', 'Następna uwaga', 1) : '') + (!kon && moj(s.tura, l) ? prz('podpowiedz', 'Podpowiedź') : '') + (kon ? '' : prz('zagraj-stad', 'Zagraj stąd')) + prz('licytacja', 'Licytacja') + prz('wyjdz', 'Wyjdź') + '</div>';
     $('panel').innerHTML = h; return;
   }
   h += `<div class="info">${info || (mysli ? (pomiar.odzywka.length || l.koniec ? `${KTO[s ? s.tura : l.tura]} myśli…` : `Wczytuję, pierwszy raz trwa to kilka sekund. ${KTO[l.tura]} myśli…`) : !l.koniec && l.tura === 2 ? 'Twoja odzywka. Dotknij odzywki w tabeli, żeby zobaczyć jej znaczenie.' : s && !kon && moj(s.tura, l) ? `Grasz z ręki ${KTO[s.tura]}.` : '')}</div>`;
-  if (!l.koniec) {
-    const moja = l.tura === 2 && !mysli, p = (o, t) => `<button data-b="${o}" ${moja && G.wolno(T.odzywki, T.dealer, o) ? '' : 'disabled'} class="${o.length === 2 && o !== 'XX' ? `k${G.KOLORY.indexOf(o[1])}` : ''}${podp && podp.o === o ? ' naj' : ''}">${t}</button>`, od = l.kontrakt ? l.wysokosc + (l.miano === 4 ? 1 : 0) : 1;
-    if (pref('licytacja') === 'kompakt') { const wys = [1, 2, 3, 4, 5, 6, 7].filter(w => w >= od && [0, 1, 2, 3, 4].some(m => G.wolno(T.odzywki, T.dealer, w + G.KOLORY[m]))); if (!wys.includes(poziom)) poziom = null; const pn = podp && /^\d/.test(podp.o) ? +podp.o[0] : 0;
-      h += `<div class="kompakt"><div>${wys.map(w => `<button data-poziom="${w}" ${moja ? '' : 'disabled'} class="${poziom === w ? 'glowny' : ''}${pn === w ? ' naj' : ''}">${w}</button>`).join('')}</div><div>${[0, 1, 2, 3, 4].map(m => poziom ? p(poziom + G.KOLORY[m], m === 4 ? 'BA' : kolor(m)) : `<button disabled>${m === 4 ? 'BA' : kolor(m)}</button>`).join('')}</div></div><div class="odzywki dol">`; }
-    else h += '<div class="odzywki">' + [1, 2, 3, 4, 5, 6, 7].filter(w => w >= od).map(w => [0, 1, 2, 3, 4].map(m => p(w + G.KOLORY[m], odz(w + G.KOLORY[m]))).join('')).join('') + '</div><div class="odzywki dol">';
-    h += p('P', 'pas') + p('X', 'kontra') + p('XX', 'rekontra') + '</div>';
-  }
+  if (!l.koniec) h += przyciskiOdzywek(l);
   const moja = !mysli && !kon && (l.koniec ? moj(s.tura, l) : l.tura === 2);
   h += '<div class="rzad">' + (kon ? (T.cw ? prz('wroc', 'Wróć do gry', 1) : zapis().koniec ? prz('nowa', 'Nowa gra', 1) : prz('nastepne', 'Następne rozdanie', 1)) + prz('analiza', 'Analiza') + (T.cw ? '' : prz('zapis', 'Mecz')) + prz('powtorz', 'To samo jeszcze raz') : '')
     + (s && !kon && pauza && !moj(s.tura, l) && !sam ? prz('dalej', 'Dalej', 1) : '') + (moja ? prz('podpowiedz', 'Podpowiedź') : '') + (moznaCofnac() ? prz('cofnij', 'Cofnij') : '')
@@ -312,11 +329,13 @@ const okna = {
     if (nr !== stanOkien.nr) return; opis(zn); const p = $('pomoc-stan'); if (p) p.textContent = 'Opis gotowy, ze znaczeniami odzywek.';
   },
   // Menu = strona główna gry: tu się wchodzi ze spisu, tu wracają podstrony (zapis, historia, kopia); wybór nowej gry tutaj
+  samouczek() { try { localStorage.setItem(WID, '1'); } catch { /* bez pamięci */ } okno('samouczek', ''); samouczek(0); },
   menu(x) { // x === true: bez wpisu w historii (wejście, powrót z podstrony)
+    if (wSam()) wyjdzZSam(); const pierwszy = !widziany() && !T.rozdania.length;
     zMenu = true; const m = [sred(pomiar.odzywka), sred(pomiar.zagranie), sred(pomiar.losowan)], n = T.rozdania.length, trwa = (n || T.odzywki.length) && !zapis().koniec;
-    okno('menu', `<h2>Brydż</h2>${znaczniki()}${pokrewne()}${trwa ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}<h3>Nowa gra</h3>${trwa && n ? `<p>Trwa ${RODZAJE[T.gra.rodzaj].toLowerCase()} (${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')}). Nowa gra kończy ją w tym miejscu; rozegrane rozdania zostają w historii.</p>` : ''}
+    okno('menu', `<h2>Brydż</h2>${znaczniki()}${pokrewne()}${trwa ? `<div class="rzad lewo">${prz('wznow', 'Wznów aktualną grę', 1)}</div>` : ''}${pierwszy ? `<div class="rzad lewo">${prz('samouczek', 'Samouczek', 1)}</div>` : ''}<h3>Nowa gra</h3>${trwa && n ? `<p>Trwa ${RODZAJE[T.gra.rodzaj].toLowerCase()} (${n} ${odmiana(n, 'rozdanie', 'rozdania', 'rozdań')}). Nowa gra kończy ją w tym miejscu; rozegrane rozdania zostają w historii.</p>` : ''}
 <div class="wybor"><button data-a="graj" data-r="rober"><b>Rober</b><br>do dwóch partii, zwykle 4-8 rozdań</button><button data-a="graj" data-r="chicago"><b>Chicago</b><br>zawsze 4 rozdania, założenia z góry</button><button data-a="graj" data-r="porownawczy"><b>Porównawczy</b><br>${ROZDAN} rozdań; te same karty grają ${STOLOW} stoły samych botów, liczy się różnica (IMP)</button><button data-a="graj" data-r="pojedyncze"><b>Rozdania pojedyncze</b><br>bez końca, każde liczone osobno (zapis turniejowy)</button></div>
-<div class="rzad lewo">${prz('zapis', 'Mecz')}${prz('historia', 'Historia')}</div>
+<div class="rzad lewo">${prz('zapis', 'Mecz')}${prz('historia', 'Historia')}${pierwszy ? '' : prz('samouczek', 'Samouczek')}</div>
 ${prefHTML()}<p><small>Namysł dotyczy rozgrywki. Słabszy przeciwnik działa w innych grach, w brydżu nie.</small></p><label>System licytacji (wszyscy przy stole): <select id="system">${SYSTEMY_LISTA.map(([v, t]) => `<option value="${v}" ${v === T.ust.system ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
 <p>Ty grasz na S, partner na N. Gdy rozgrywacie wy, prowadzisz obie ręce. A as, K król, D dama, W walet, BA bez atu, PH punkty honorowe.</p>
 <p><small>Na tym urządzeniu: ${m[0] === null ? 'jeszcze bez pomiaru' : `odzywka ${m[0]} ms${m[1] === null ? '' : `, zagranie ${m[1]} ms, losowań ${m[2]}`}`}. Wersja ${window.WERSJA}.</small></p>`, { wpis: x === true ? 0 : 1 });
@@ -370,7 +389,7 @@ let pomocTekst = null; const pytanie = () => ($('pytanie') ? $('pytanie').value.
 const zBazy = f => d => B.wez(d.id).then(r => r && f(r, d));
 const A = {
   ...okna, analiza: () => okna.analiza(), 'analiza-z': d => okna.analiza(d.id), wiecej() { T.ileGrup = (T.ileGrup || 12) + 20; okna.historia(); }, zamknij() { if (zMenu && $('okno').dataset.co !== 'menu') return okna.menu(true); if (doSpisu()) return; zMenu = false; zamknijOkno(); rysuj(); }, wznow() { zMenu = false; zamknijOkno(); rysuj(); },
-  motyw() { zmienMotyw(); rysuj(); },
+  motyw() { zmienMotyw(); rysuj(); }, samDalej: () => samouczek(P.sam + 1), samWstecz: () => samouczek(P.sam - 1), samGraj() { okna.menu(true); A.graj({ r: 'pojedyncze' }); },
   'pomoc-claude'() { if (!pomocTekst) return; const u = U.link(pomocTekst.claude + pytanie(), repa()); window.open(u, '_blank', 'noopener'); },
   'pomoc-gemini'() { if (!pomocTekst) return; const t = pomocTekst.gemini + pytanie(), k = navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject(); window.open('https://gemini.google.com/app', '_blank', 'noopener'); k.then(() => { $('kopia').textContent = 'Skopiowane: wklej w Gemini (Ctrl+V).'; }, () => kopiuj(t).then(ok => { $('kopia').textContent = ok ? 'Skopiowane: wklej w Gemini (Ctrl+V).' : 'Nie udało się skopiować.'; })); },
   podpowiedz, cofnij, nastepne, wroc: wrocDoGry, ponow: dalej, dalej() { pauza = false; dalej(); },
@@ -392,7 +411,7 @@ const A = {
 };
 const GRAM = ['cofnij', 'nastepne', 'wroc', 'powtorz', 'od-nowa', 'zagraj-stad', 'sam'];
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; if (wSam() && !d.a) return;
   if (d.b || d.k || GRAM.includes(d.a)) T.d = Date.now(); // ostatni ruch gracza, dla kopii: z dwóch urządzeń zostaje późniejszy
   if (d.a) { if ($('okno').hidden) zMenu = false; return A[d.a](d); }
   if (d.o !== undefined) { objasnij(+d.o).then(() => { if ($('okno').dataset.co === 'licytacja') okna.licytacja(); }); return; }
@@ -406,9 +425,10 @@ document.addEventListener('change', e => {
   if (e.target.dataset.pref) { ustawPref(e.target.dataset.pref, e.target.value); dwaKolory(); poziom = null; ustawFigury(figury()); }
 });
 
+document.addEventListener('keydown', e => { if (!wSam() || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; const i = P.sam + (e.key === 'ArrowRight' ? 1 : -1); if (SAM.KROKI[i]) samouczek(i); });
 let zMenu = false; poWstecz((co, doMenu) => { if (doMenu) okna.menu(true); else { zMenu = false; rysuj(); } }); let poziom = null; // wstecz z podstrony Menu: z powrotem do Menu
 wczytaj(); sam = T.samOd !== null && !T.rec;
-window.czwarty = { stan: () => T, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !Kopia.stan.trwa }; // do testów
+window.czwarty = { stan: () => T, samouczek: i => { if (!wSam()) okna.samouczek(); samouczek(i); }, krokow: SAM.KROKI.length, przeglad: () => P && { n: P.n, id: P.r.id }, baza: B, ziarno(z) { if (T.cw) wrocDoGry(); if (T.rec) poczatek(z); else Object.assign(T, { ziarno: z, odzywki: [], zagrania: [], samOd: null }); zamknijOkno(); czysc(); dalej(); grajBoczne(); }, spokoj: () => !pracuje && !graBoczne && !Kopia.stan.trwa }; // do testów
 dalej(); wejscie(); okna.menu(true); setTimeout(() => { analizujKolejke(); grajBoczne(); }, 3000); synchro(); document.addEventListener('visibilitychange', () => synchro()); document.addEventListener('ocena', () => synchro());
 
 bezInternetu(location.pathname.includes('/czwarty/') ? 'czwarty' : 'brydz', PLIKI_WATKOW);
