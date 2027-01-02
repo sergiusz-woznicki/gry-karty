@@ -16,7 +16,7 @@ function sprawdz(G, S) {
     for (const p of k.pokaz || []) { const jest = /^r:/.test(p) ? e.przyciski.some(r => String(klucz(r)) === p.slice(2)) : /^info:\d+$/.test(p) ? +p.slice(5) < e.info.length : /^[a-zA-Z]+-?\d*$/.test(p) ? e.h.includes(`data-t="${p}"`) : /^[.#]/.test(p); assert.ok(jest, `${gdzie}: nie ma na ekranie ${p}`); }
     if (k.wybrane) assert.ok(e.gotowy || k.wybrane.every(t => e.h.includes(`data-t="${t}"`)), `${gdzie}: nie da się zaznaczyć ${k.wybrane}`);
     if (k.wybrane) for (const p of k.pokaz || []) assert.ok(!/^k\d+$/.test(p) || k.wybrane.includes(p), `${gdzie}: ramka na niezaznaczonej karcie ${p} wygląda jak zaznaczenie`);
-    const widac = ciasno(e.caly), ogol = new Set(k.ogolnie || []); for (const [x, r, z] of goly.matchAll(KARTA)) assert.ok(ogol.has(x) || widac.includes(ciasno(tekst(x))) || e.h.includes(`data-t="k${'♣♦♥♠'.indexOf(z) * 16 + ({ J: 11, Q: 12, K: 13 }[r] || +r)}"`), `${gdzie}: karty ${x} nie widać na stole (ogolnie: ['${x}'], gdy to zdanie o regule)`);
+    const widac = ciasno(e.caly), ogol = new Set(k.ogolnie || []); for (const [x, r, z] of goly.matchAll(KARTA)) assert.ok(ogol.has(x) || widac.includes(ciasno(tekst(x))) || ({ A: [1, 14], J: [11], Q: [12], K: [13] }[r] || [+r]).some(x => e.h.includes(`data-t="k${'♣♦♥♠'.indexOf(z) * 16 + x}"`)), `${gdzie}: karty ${x} nie widać na stole (ogolnie: ['${x}'], gdy to zdanie o regule)`);
     for (const [, x] of k.t.matchAll(/<b>([^<]*\d[^<]*)<\/b>/g)) assert.ok(widac.includes(ciasno(tekst(x))), `${gdzie}: nie widać na stole „${x}”`); }
   return W.length; }
 if (process.argv[1] === fileURLToPath(import.meta.url)) { const tylko = process.argv.slice(2), bez = []; let n = 0, kr = 0;
