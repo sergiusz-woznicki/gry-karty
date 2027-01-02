@@ -1,0 +1,10 @@
+// Sąsiedzi. Ziarno 1 na 4 osoby (34 punkty, wygrana rywala z 38); ruchy z rady bota.
+export default {
+  kroki: [
+    { z: 1, wybrane: ['k3'], t: 'Draft w stronę 7 Cudów. Wybierasz kartę, resztę ręki oddajesz sąsiadowi. Budujesz cztery kolumny, po jednej na kolor. Na pustej możesz zacząć od asa, 2 albo 3, więc 3♣ jest dobra.', pokaz: ['k3'] },
+    { ruchy: [{ k: 3, z: 0 }, { k: 2, z: 0 }, { k: 35, z: 0 }, { k: 51, z: 0 }], log: false, wybrane: ['k4'], t: 'Następna karta w kolorze musi być o 1, 2 albo 3 wyższa od wierzchu. 4♣ na trójkę to mały krok, ale liczy się długość kolumny, a nie wysokość kart.', pokaz: ['k4'] },
+    { ruchy: [{ k: 4, z: 0 }, { k: 34, z: 0 }, { k: 1, z: 0 }, { k: 19, z: 0 }], log: false, wybrane: ['k52'], t: 'Nie masz żadnej ♠, a 4♠ byłaby za wysoka na początek. Prawy ma jednak 3♠, więc dajesz mu monetę i budujesz tak, jakby była twoja. Kupujesz tylko od sąsiadów z lewej i z prawej.', pokaz: ['k52'] },
+    { ruchy: [{ k: 52, z: 0 }, { k: 5, z: 0 }, { k: 37, z: 0 }, { k: 53, z: 0 }, { k: 33, z: 0 }, { k: 18, z: 0 }, { k: 49, z: 0 }, { k: 21, z: 0 }, { k: 36, z: 0 }, { k: 20, z: 0 }, { k: 17, z: 0 }, { k: 50, z: 1 }], log: false, t: 'Druga epoka: karty od 6 do 10. Nie da się wybudować niczego dobrego? Odrzuć kartę i weź dwie monety. Trzecia epoka to figury, dlatego zostaw sobie kolumny, które do nich dosięgną.', pokaz: ['kosz'] },
+    { ruchy: [{ k: 23, z: 0 }, { k: 7, z: 0 }, { k: 39, z: 0 }, { k: 24, z: 0 }, { k: 55, z: 0 }, { k: 10, z: 0 }, { k: 42, z: 0 }, { k: 56, z: 0 }, { k: 57, z: 0 }, { k: 22, z: 0 }, { k: 41, z: 1 }, { k: 38, z: 1 }, { k: 40, z: 1 }, { k: 8, z: 1 }, { k: 58, z: 0 }, { k: 26, z: 0 }, { k: 25, z: 0 }, { k: 9, z: 1 }, { k: 6, z: 1 }, { k: 54, z: 1 }, { k: 61, z: 1 }, { k: 12, z: 0 }, { k: 60, z: 0 }, { k: 28, z: 0 }, { k: 59, z: 0 }, { k: 44, z: 0 }, { k: 27, z: 1 }, { k: 43, z: 0 }, { k: 11, z: 1 }, { k: 13, z: 1 }, { k: 29, z: 1 }, { k: 45, z: 0 }], log: false, t: 'Po każdej epoce porównujesz każdy kolor z obu sąsiadami: dłuższa kolumna daje 1, 2, a na końcu 3 punkty. Do tego punkt za każdą kartę. Typowy błąd to skakać po trzy: kolumna jest wtedy za krótka.' },
+  ],
+};
