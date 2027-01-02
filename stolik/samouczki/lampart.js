@@ -1,0 +1,9 @@
+// Lampart. Ziarno 1, jedno rozdanie (14:3); ruchy z rady bota.
+export default {
+  kroki: [
+    { z: 1, ruchy: [{ k: 147, q: 1, i: 2 }], wybrane: ['k153', 'm8'], t: 'Każdy buduje swój kwadrat trzy na trzy. Karta od asa do 9 pasuje tylko na pole o swoim numerze, więc 9♦ idzie na pole 9. Trzy w jednej linii w tym samym kolorze to 3 punkty.', ogolnie: ['9♦'], pokaz: ['k153', 'm8'] },
+    { ruchy: [{ k: 153, q: 0, i: 8 }, { k: 146, q: 1, i: 1 }, { k: 30, q: 0, i: 0 }, { k: 183, q: 0, i: 6 }, { k: 35, q: 0, i: 2 }, { k: 8, q: 0, i: 7 }], log: false, wybrane: ['k142', 'b0'], t: 'Co turę dobierasz kartę i jedną kładziesz: u siebie albo u bota, żeby mu przeszkodzić. Bot zbiera ♦ w górnym rzędzie, a A♣ na jego polu 1 psuje tę linię.', ogolnie: ['A♣'], pokaz: ['k142', 'b0'] },
+    { ruchy: [{ k: 142, q: 1, i: 0 }, { k: 138, q: 1, i: 6 }, { k: 150, q: 0, i: 5 }, { k: 53, q: 0, i: 4 }, { k: 50, q: 0, i: 1 }, { k: 136, q: 1, i: 7 }, { k: 189, q: 0, i: 2 }, { k: 22, q: 1, i: 5 }, { k: 44, q: 0, i: 8 }, { k: 27, q: 0, i: 4 }, { k: 57, q: 0, i: 8 }, { k: 51, o: 1 }, 'stos'], log: false, wybrane: ['k43', 'b2'], t: 'Walet kasuje: kładziesz go zakrytego na dowolną kartę, także u bota, i pole znów jest wolne. Dama robi to samo, ale tylko u ciebie. Król wejdzie na każde twoje pole, dziesiątka na każde wolne.', pokaz: ['k43', 'b2'] },
+    { ruchy: [{ k: 181, q: 0, i: 4 }, { k: 187, q: 0, i: 4 }, { k: 186, q: 0, i: 4 }, { k: 14, o: 1 }, 'talia', { k: 43, q: 0, i: 0 }, 'talia', { k: 131, o: 1 }, 'talia', { k: 58, q: 0, i: 0 }, 'talia', { k: 141, q: 1, i: 3 }, 'stos', 'koniec'], log: false, t: 'Od 7 punktów możesz zakończyć rozdanie, a każdy punkt ponad 7 liczy się podwójnie. Trzy czarne albo trzy czerwone w linii też dają punkt. Typowy błąd to budować tylko swoje: patrz, czego brakuje botowi.' },
+  ],
+};

@@ -1,0 +1,9 @@
+// Crisps! Ziarno 1, jedno rozdanie (wygrane); ruchy z rady bota.
+export default {
+  kroki: [
+    { z: 1, ruchy: [{ t: 's', n: 1, hi: 7, k: [55] }, 'pas', 'talia', { t: 's', n: 1, hi: 2, k: [2] }, 'pas'], log: false, t: 'Pozbywasz się kart: pojedynczo, parami, ciągami od trzech kart albo schodami z par. Przebijasz tym samym rodzajem i liczbą kart, a równa wartość wystarczy. As jest najwyższy.' },
+    { ruchy: ['odkryta', { t: 's', n: 1, hi: 3, k: [3] }], log: false, wybrane: ['k35'], t: 'Bot dał trójkę, a ty możesz położyć 3♥, bo równa też przebija. Tak pozbywasz się najsłabszych kart. Pas od razu kończy kolejkę i obaj dobieracie po karcie.', pokaz: ['k35'] },
+    { ruchy: [{ t: 's', n: 1, hi: 3, k: [35] }, 'pas'], log: false, t: 'Bot spasował, więc ty wybierasz: odkryta 9♠ albo nieznana z talii. Bot dostanie tę drugą. 9♠ da ci parę dziewiątek, a potem zaczynasz kolejkę, czym chcesz.', pokaz: ['r:odkryta'] },
+    { ruchy: ['odkryta', { t: 's', n: 1, hi: 5, k: [37] }, 'pas', 'odkryta', { t: 'c', n: 5, hi: 6, k: [34, 51, 52, 21, 38] }, { t: 'c', n: 5, hi: 10, k: [6, 7, 40, 9, 58] }, 'pas', 'odkryta', { t: 's', n: 1, hi: 2, k: [18] }, { t: 's', n: 1, hi: 5, k: [53] }, { t: 's', n: 1, hi: 6, k: [22] }, { t: 's', n: 1, hi: 14, k: [62] }, { t: 's', n: 1, hi: 14, k: [46] }, { t: 's', n: 1, hi: 14, k: [14] }, { t: 'z', n: 3, hi: 4, k: [4, 20, 36] }, 'pas', 'talia', { t: 'p', n: 2, hi: 7, k: [39, 23] }, { t: 'p', n: 2, hi: 8, k: [24, 56] }, 'pas', { t: 'x', n: 4, hi: 10, k: [41, 57, 42, 26] }, 'pas', { t: 's', n: 1, hi: 14, k: [30] }, 'pas', { t: 's', n: 1, hi: 6, k: [54] }], log: false, t: 'Kto pierwszy pozbędzie się kart, wygrywa rozdanie, a gracie do trzech. Trójka i czwórka przebijają asa. Typowy błąd to rozrywać ciągi: zaczynaj najdłuższym układem, gdy masz wyjście.' },
+  ],
+};
