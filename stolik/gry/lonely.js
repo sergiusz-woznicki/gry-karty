@@ -51,7 +51,7 @@ const G = {
     return L.reduce((a, b) => koszt(b) < koszt(a) ? b : a);
   },
   horyzont: 100, testM: 24,
-  tokeny: (s, x) => x.x.map(k => 'k' + k), etykieta: (s, x) => x === 'bez' ? 'Bez wymiany' : `Wymieniam ${x.x.map(karta).join(' ')}`,
+  tokeny: (s, x) => x.x.map(k => 'k' + k), etykieta: (s, x) => typeof x === 'number' ? karta(x) : x === 'bez' ? 'Bez wymiany' : `Wymieniam ${x.x.map(karta).join(' ')}`,
   potwierdz: (s, x) => G.etykieta(s, x), bezDziennika: true, etap: s => s.faza, jednostka: 'punkty', bezPunktow: true,
   zdarzenia: (s, r, przed) => s.ost && s.ost !== przed ? [`lewę bierze ${s.ost.moja ? 'Ty' : 'Bot'}`] : [], jawny: () => true,
   widok(s, ja, U) {

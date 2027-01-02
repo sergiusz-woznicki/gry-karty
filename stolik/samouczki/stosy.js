@@ -1,0 +1,19 @@
+// Cztery stosy. Ziarno 2 solo (wygrana), ziarno 1 z botem; ruchy z rady bota. Zmierzone (2000 dogrywek), wygrane: krok 4, 6♣ na ↑ 1 85%, na ↑ 2 42%; krok 6, koniec tury 97%, 4♠ na ↑ 2 82%.
+export default {
+  start: { osob: '1', poziom: 'normalny' },
+  kroki: [
+    { z: 2, t: 'Kładziesz całą talię na cztery stosy. Dwa rosną, więc przyjmują tylko karty wyższe od wierzchu. Dwa maleją i przyjmują tylko niższe. Przegrywasz, gdy nie masz czego położyć.', pokaz: ['p0', 'p1', 'p2', 'p3'] },
+    { ruchy: [{ k: 19, p: 0 }, { k: 34, p: 1 }], t: '3♦ i 2♥ leżą na stosach w górę. Przy równych liczbach decyduje kolor: ♣, ♦, ♥, ♠, od najniższego. W turze kładziesz co najmniej dwie karty i dopiero potem dobierasz do pełnej ręki.', pokaz: ['r:dosc', 'info:1'] },
+    { ruchy: [{ k: 21, p: 0 }, { k: 37, p: 0 }, { k: 46, p: 2 }, { k: 53, p: 0 }], t: 'Możesz położyć więcej. 5♦, 5♥ i 5♠ poszły jedna po drugiej na ten sam stos i prawie nic nie kosztowały. Liczy się właśnie to, ile miejsca stos traci przy każdej karcie.', pokaz: ['p0'] },
+    { wybrane: ['k6', 'p0'], t: '6♣ połóż na 5♠, bo to tylko jeden stopień. Na 2♥ też wolno, ale wtedy przepadają wszystkie trójki, czwórki i piątki z tego stosu. Różnica jest ogromna: 85% wygranych i 42%.', pokaz: ['k6', 'p0'] },
+    { ruchy: [{ k: 61, p: 2 }, { k: 27, p: 2 }, { k: 10, p: 2 }], wybrane: ['k42', 'p2'], t: 'Cofka to najważniejsza sztuczka: kartę tej samej liczby co wierzch wolno położyć w drugą stronę. Ten stos maleje, a 10♥ na 10♣ go podnosi. Stos odzyskuje miejsce.', pokaz: ['k42', 'p2'] },
+    { ruchy: [{ k: 42, p: 2 }, 'dosc', { k: 6, p: 0 }, { k: 41, p: 2 }, { k: 7, p: 0 }, { k: 55, p: 0 }, { k: 56, p: 2 }, { k: 40, p: 2 }, { k: 14, p: 3 }, { k: 62, p: 3 }, { k: 57, p: 0 }], t: 'Trzy karty już leżą. 4♠ na 2♥ byłaby dużym skokiem, a nic cię do niej nie zmusza. Skończ turę i dobierz: 97% wygranych zamiast 82%. Nowe karty zwykle dają tańszy ruch.', pokaz: ['r:dosc'] },
+    { ruchy: ['dosc'], wybrane: ['k2', 'p1'], t: 'I rzeczywiście: przyszła 2♣, więc cofasz 2♥, a potem 3♣ wejdzie na nią prawie bez straty. Dlatego warto trzymać karty tej samej liczby co wierzch stosu.', pokaz: ['k2', 'p1'] },
+    { ruchy: [{ k: 2, p: 1 }, { k: 3, p: 1 }, 'dosc', { k: 30, p: 3 }, { k: 13, p: 3 }, { k: 29, p: 3 }, 'dosc', { k: 44, p: 3 }, { k: 36, p: 1 }, { k: 20, p: 1 }, { k: 52, p: 1 }, { k: 28, p: 3 }, { k: 5, p: 1 }, { k: 24, p: 2 }, { k: 9, p: 0 }, { k: 12, p: 3 }, 'dosc', { k: 35, p: 2 }, { k: 54, p: 1 }, { k: 38, p: 1 }, 'dosc', { k: 60, p: 3 }, { k: 43, p: 3 }, 'dosc', { k: 26, p: 0 }, { k: 22, p: 1 }, 'dosc', { k: 11, p: 3 }, { k: 59, p: 3 }, 'dosc', { k: 58, p: 0 }, { k: 25, p: 3 }, 'dosc', { k: 51, p: 2 }, { k: 23, p: 1 }, { k: 39, p: 1 }, 'dosc'], t: 'Talia jest pusta. Od teraz wystarczy jedna karta w turze, ale ręka już się nie uzupełnia. Zostało pięć kart: sprawdź, czy dla każdej znajdzie się stos i w jakiej kolejności je położyć.', pokaz: ['info:0'] },
+    { ruchy: [{ k: 8, p: 1 }, { k: 50, p: 2 }, { k: 45, p: 0 }, { k: 18, p: 2 }, { k: 4, p: 3 }], t: 'Wszystko położone: wygrana. Typowy błąd to kłaść wszystko, co się da. Kładź dwie karty, a więcej tylko wtedy, gdy pasują prawie bez straty. Zacznij solo na normalnym poziomie.' },
+  ],
+  warianty: [
+    { z: 1, o: { osob: '2' }, ruchy: [{ k: 34, p: 0 }, { k: 2, p: 0 }, 'dosc', { k: 36, p: 0 }, { k: 18, p: 1 }, 'dosc'], t: 'Z botami gracie razem, ale o kartach się nie mówi. Wolno tylko jedno: znak ⚑ przy stosie, czyli „nie ruszajcie”. Bot położył 4♥ i prosi, by zostawić ten stos, bo ma do niego dobrą kartę.', pokaz: ['p0'] },
+    { ruchy: [{ k: 59, p: 2 }, { k: 57, p: 2 }, { k: 25, p: 2 }, 'dosc', { k: 20, p: 0 }, { k: 53, p: 0 }, { k: 62, p: 3 }, 'dosc'], t: 'Stos został nietknięty, więc bot cofnął go 4♦, a potem dołożył 5♠. Ty też możesz dać znak, raz w swojej turze: kliknij ⚑ i stos. Rób to, gdy masz kartę tuż przy wierzchu. Boty go uszanują.', pokaz: ['sig'] },
+  ],
+};
