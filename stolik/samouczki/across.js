@@ -1,0 +1,17 @@
+// Across the Night. Ziarno 1, pierwsza partia jako detektyw (przegrana 3:2); ruchy z rady bota.
+export default {
+  start: { rola: 'detektyw' },
+  kroki: [
+    { z: 1, t: 'Jesteś detektywem. Zbieg krąży w ukryciu po tej mapie i podkłada bomby. Trzy wybuchy i ucieka, trzy rozbrojone albo jego złapanie i wygrywasz ty. Twoje karty to pytania, skoki i narzędzia do bomb.', pokaz: ['k41', 'k36', 'k28', 'k22', 'k19'] },
+    { ruchy: [{ w: [19, 36] }, { w: [147, 162] }, { p: 6 }, { p: 10 }, { b: 150 }, { p: 20 }], log: false, t: 'W turze masz ruch, pytanie i szukanie, po jednym razie. Pytanie kosztuje kartę: czy zbieg albo bomba jest do tylu pól od ciebie. Liczba przy przycisku mówi, ile możliwych miejsc pasuje. Najlepiej pytać o połowę.', pokaz: ['b2', 'k22'] },
+    { ruchy: [{ q: 'b', x: 2, k: 22 }, { d: 4 }, { s: 11 }, { p: 25 }, { q: 'b', x: 5, k: 38 }], log: false, t: 'Odpowiedź zawsze jest prawdziwa, a Stolik sam skreśla miejsca. ? znaczy, że mógł tu być zbieg, a ○, że może tu leżeć bomba. Nie musisz iść? Zostań i dobierz kartę, bo szybko się kończą.' },
+    { ruchy: ['dobierz', { s: 11 }, { p: 24 }, { t: 145 }, { b: 145 }, { q: 'b', x: 2, k: 19 }, 'dobierz', { s: 3 }, { p: 19 }, { q: 'b', x: 4, k: 20 }, 'dobierz', { s: 3 }, { p: 5 }, { q: 'z', x: 3, k: 41 }], log: false, wybrane: ['k29', 'p23'], t: 'Jeden ruch to jedno albo dwa pola. Możesz też odrzucić kartę i skoczyć na pole z tą samą liczbą: K♦ przenosi cię na K♣. As przenosi wszędzie.', pokaz: ['k29', 'p23'] },
+    { ruchy: [{ k: 29, p: 23 }, { s: 24 }], log: false, wybrane: ['k17'], t: 'Szukasz na swoim albo sąsiednim polu. Na A♣ leży bomba A♦. Rozbrajasz ją kartami, które razem dają co najmniej jej liczbę. As to 1, więc wystarczy A♦. Król wymaga aż 13.', pokaz: ['k17'] },
+    { ruchy: [{ z: [17] }, { p: 4 }, { b: 169 }], log: false, t: 'Bomba wybucha po czterech ruchach zbiega, liczba z minusem pokazuje, jak dawno tam był. Zbieg może też skoczyć na drugie pole z tą samą liczbą. Złapiesz go, gdy przebijesz wszystkie bomby z jego ręki.', pokaz: ['p23'] },
+    { ruchy: [{ d: 17 }, { s: 17 }, 'koniec', { p: 3 }, { t: 172 }, { d: 12 }, { s: 6 }, 'koniec', { p: 22 }, 'dobierz', { q: 'b', x: 3, k: 33 }, { s: 13 }, { p: 21 }, { d: 7 }, { s: 8 }, 'koniec', { p: 20 }, { d: 9 }, { s: 14 }, 'koniec', { p: 25 }, { t: 165 }, { b: 164 }, 'dobierz', { q: 'b', x: 3, k: 42 }, { s: 8 }, { p: 7 }, 'dobierz', { q: 'b', x: 5, k: 40 }, { s: 8 }, { p: 8 }, { d: 7 }, { s: 7 }, 'koniec', { p: 1 }, { b: 172 }, { d: 2 }, { s: 1 }, { z: [28] }, { u: 171 }, 'zostaw', { p: 2 }], log: false, t: 'Tym razem uciekł: trzy wybuchy, dwie rozbrojone. Typowy błąd to wydać wszystkie karty na pytania i nie mieć czym rozbroić bomby. Zostawiaj sobie jedną wysoką.' },
+  ],
+  warianty: [
+    { z: 1, o: { rola: 'zbieg' }, ruchy: [{ w: [19, 36] }, { w: [147, 162] }, { p: 6 }, { p: 10 }, { b: 150 }], log: false, t: 'Grasz zbiegiem. Co turę idziesz na sąsiednie pole albo na drugie z tą samą liczbą. Tam, gdzie wejdziesz, możesz podłożyć bombę z tą samą liczbą, co trzeci ruch. Nie wejdziesz na pole ze swojego ostatniego śladu.' },
+    { ruchy: [{ p: 20 }, { q: 'b', x: 2, k: 22 }, { d: 4 }, { s: 11 }, { p: 25 }, { q: 'b', x: 5, k: 38 }, 'dobierz', { s: 11 }, { p: 24 }, { t: 145 }, { b: 145 }, { q: 'b', x: 2, k: 19 }, 'dobierz', { s: 3 }, { p: 19 }], log: false, t: 'Ślad ma cztery kolumny i po każdym rzędzie bierzesz bombę z zegara. Gdy wracasz do tej samej kolumny, bomba sprzed czterech ruchów wybucha. Wysoką trudniej rozbroić, a kart nie wydawaj do zera: bronią cię przed złapaniem.' },
+  ],
+};

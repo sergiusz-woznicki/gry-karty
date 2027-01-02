@@ -21,4 +21,4 @@ export const KARTA = /(10|[2-9AJQK])([♣♦♥♠])/g;
 /** tekst kroku jako HTML: karty i znaki kolorów jak na stole */
 export const tekst = t => t.replace(/(10|[2-9AJQK])?([♣♦♥♠])/g, (_, r, z) => { const c = '♣♦♥♠'.indexOf(z); return r ? karta(K(c, RANGI[r] || +r)) : kolor(c); });
 /** selektor elementu do obwiedzenia */
-export const selektor = p => /^r:/.test(p) ? `#panel [data-r="${p.slice(2).replace(/["\\]/g, '\\$&')}"]` : /^info:\d+$/.test(p) ? `#gora > span:nth-of-type(${+p.slice(5) + 1})` : /^[a-zA-Z]+-?\d*$/.test(p) ? `[data-t="${p}"]` : p;
+export const selektor = p => /^r:/.test(p) ? `#panel [data-r="${p.slice(2).replace(/["\\]/g, '\\$&')}"]` : /^info:\d+$/.test(p) ? `#gora > span:nth-of-type(${+p.slice(5) + 1})` : /^[a-zA-Z]+-?\d*(_\d+)?$/.test(p) ? `[data-t="${p}"]` : p;

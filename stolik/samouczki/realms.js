@@ -1,0 +1,11 @@
+// Realms & Royals. Ziarno 1 we dwoje (wygrana 90:70); ruchy z rady bota.
+export default {
+  kroki: [
+    { z: 1, ruchy: [{ a: 'kup', k: 55, m: [25] }], wybrane: ['k5', 'k24'], t: 'Płacisz kartami za lepsze karty i figury. Cena to liczba na karcie, a strzałka obok mówi, jakim kolorem wolno płacić. 5♣ kupisz za 8♦. Reszty nie ma, a 8♦ kładziesz przed sobą jako wydaną.', pokaz: ['k5', 'k24'] },
+    { ruchy: [{ a: 'kup', k: 5, m: [24] }, { a: 'kup', k: 53, m: [21] }, { a: 'kup', k: 42, m: [58] }, { a: 'tal', m: [53] }, { a: 'kup', k: 23, m: [42] }, { a: 'tal', m: [6] }], log: false, wybrane: ['talia', 'k5'], t: 'Karta z talii kosztuje co najmniej 5 dowolnymi kartami i jest niespodzianką. To najtańszy sposób na większą rękę. Płać najlepiej najniższymi.', pokaz: ['talia', 'k5'] },
+    { ruchy: [{ a: 'tal', m: [5] }, { a: 'kup', k: 10, m: [55, 56] }, { a: 'kup', k: 19, m: [37] }, { a: 'kup', k: 26, m: [10] }, { a: 'kup', k: 9, m: [19, 23] }, 'wez', { a: 'tal', m: [9] }, { a: 'fig', k: 60, m: [55, 56] }], log: false, t: 'Ręka prawie pusta, więc pora zebrać wydane: wszystkie karty, którymi płaciłeś, wracają do ciebie. To kosztuje całą turę, dlatego nie rób tego po każdym zakupie.', pokaz: ['r:wez'] },
+    { ruchy: ['wez', { a: 'kup', k: 36, m: [53] }, { a: 'tal', m: [37] }, 'wez'], log: false, wybrane: ['k44', 'k41', 'k42'], t: 'Figury kupujesz tylko kartami ich koloru: walet 10, dama 15, król 20. Tyle samo dają punktów. 9♥ i 10♥ wystarczą na Q♥. Ta wróci z nawiązką: płacąc kierami, masz od teraz 1 gratis.', pokaz: ['k44', 'k41', 'k42'] },
+    { ruchy: [{ a: 'fig', k: 44, m: [41, 42] }, { a: 'fig', k: 12, m: [6, 10] }, { a: 'fig', k: 28, m: [23, 24] }, { a: 'tal', m: [21] }, { a: 'tal', m: [2, 19] }, { a: 'tal', m: [53] }, 'wez', { a: 'fig', k: 43, m: [34, 35, 36, 65] }], log: false, wybrane: ['k45', 'k41', 'k42'], t: 'Następna figura tej samej rangi kosztuje o 1 mniej, a zapłata w kolorze twojej figury jest warta o 1 więcej. Dlatego 9♥ i 10♥ starczą teraz nawet na K♥ za 20.', pokaz: ['k45', 'k41', 'k42'] },
+    { ruchy: [{ a: 'fig', k: 45, m: [41, 42] }], log: false, t: 'Gdy ktoś ma 40 za figury, kończycie kolejkę. Potem przewagi: największa suma liczb w ♥ daje 25, w ♦ 20, w ♣ 15, w ♠ 10. Typowy błąd to o nich zapomnieć: dwa kolory są warte więcej niż król.' },
+  ],
+};

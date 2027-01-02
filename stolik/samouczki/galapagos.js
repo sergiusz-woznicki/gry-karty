@@ -1,0 +1,12 @@
+// Galapagos. Ziarno 1, jedno rozdanie (190:45); ruchy z rady bota.
+export default {
+  kroki: [
+    { z: 1, wybrane: ['k54'], t: 'Trzy gry w jednej. Najpierw licytujecie kartami z ręki o nowe karty, 13 razy. 10♦ nie jest dla ciebie ważna, więc dajesz niską 6♠. Zagrana karta nie przepada: wróci na końcu.', pokaz: ['k54'] },
+    { ruchy: [54, 60, 'biore', 8, 56], log: false, t: 'Wygrałeś, bo przy równych bierze karta bliższa kolorem. Zwycięzca wybiera: odkryta A♣ albo następna zakryta ze stosu. Drugi dostaje to, co zostanie. Słabą odkrytą lepiej oddać.', pokaz: ['r:biore', 'r:oddaje'] },
+    { ruchy: ['biore', 51, 26, 'biore', 14, 6, 'biore', 61, 5], log: false, t: 'Zbierasz rękę do punktów i lew. ♦ od asa w dół po kolei to meldunek, a długi kolor będzie świetnym atutem. Karty odłożone w licytacji leżą obok i też się jeszcze przydadzą.' },
+    { ruchy: ['oddaje', 55, 41, 'biore', 12, 58, 'biore', 52, 7, 'oddaje', 45, 42, 'oddaje', 37, 24, 'oddaje', 43, 53, 'biore', 25, 10, 'biore', 34, 9, 'oddaje', 'atu2'], log: false, t: 'Ręka gotowa. Każdy wybiera własny atut i pokazuje układy: trzy po kolei w kolorze 10, cztery 20, pięć 50, trzy równe 15. Masz dziewięć ♦, więc wybór jest prosty.', pokaz: ['r:atu1'] },
+    { ruchy: ['atu1', 36, 39], log: false, wybrane: ['k28'], t: 'Druga gra to 13 lew. Dokładasz do koloru, a atutem bijesz tylko wtedy, gdy koloru nie masz. Kto ma nieparzystą liczbę lew, dostaje po 10 za każdą, drugi po 5. Siedem lew to więc 70, osiem tylko 40.', pokaz: ['k28'] },
+    { ruchy: [28, 19, 30, 59, 11, 13, 57, 62, 29, 50, 27, 35, 18, 4, 20, 38, 46, 23, 40, 21, 44, 22, 3, 2, { t: 's', n: 6, r: 10, k: [5, 6, 7, 56, 41, 26] }, 'pas', { t: 'x', n: 3, r: 10, k: [58, 42, 10] }, 'pas', { t: 'x', n: 1, r: 5, k: [53] }, { t: 'x', n: 1, r: 13, k: [61] }, 'pas'], log: false, wybrane: ['k14', 'k34', 'k51', 'k52', 'k37', 'k54', 'k55', 'k8', 'k25'], t: 'Trzecia gra: zrzucasz karty z licytacji. Układ to równe karty albo co najmniej trzy po kolei, a rywal musi dać tyle samo, ale wyżej. Dziewięć kart po kolei znika jednym ruchem.', pokaz: ['k14', 'k34', 'k51', 'k52', 'k37', 'k54', 'k55', 'k8', 'k25'] },
+    { ruchy: [{ t: 's', n: 9, r: 9, k: [14, 34, 51, 52, 37, 54, 55, 8, 25] }, 'pas', { t: 's', n: 3, r: 13, k: [43, 12, 45] }], log: false, t: '190 : 45. Kto pierwszy dojdzie do setki, ma jeszcze premię. Typowy błąd to licytować samymi asami i królami. Licytuj tak, żeby odłożone karty ułożyły się po kolei.' },
+  ],
+};
