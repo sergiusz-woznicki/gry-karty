@@ -74,7 +74,7 @@ ZAKRES: 164 gry na Stoliku: 137 z kolekcji głównej, Brydż, 20 muminkowych, 6 
 
  [x] 1. Mechanizm i pilotaż: Trzy zamki, Nocny obchód, Dwa miasta. User przejrzał Trzy zamki: w porządku, tak samo robić dla wszystkich (2027-01-02).
  [x] 2. Reszta gier klimatycznych i solo bez oceny usera: tam zasady blokują najbardziej.
- [ ] 3. Następne (user 2027-01-02), mimo że ocenione: Industry, Kni54ts, Zagon, Jack and Jill, Earthlings!.
+ [ ] 3. Następne (user 2027-01-02), mimo że ocenione: zrobione Industry, Jack and Jill, Earthlings!; zostały Zagon i Kni54ts.
  [ ] 4. Gry na dwie osoby i więcej bez oceny, rodzinami (pojedynki, drafty, układanie, lewowe); najpierw dodane po Kni54ts.
  [ ] 5. Reszta gier już ocenionych, od najwyższej oceny. Te user zna.
  [ ] 6. Brydż: ma własny ekran (stolik/czwarty/), więc osobne podejście; zacząć od sprawdzenia, czego potrzebuje ktoś, kto zna Półbrydż.

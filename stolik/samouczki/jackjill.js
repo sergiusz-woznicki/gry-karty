@@ -1,0 +1,12 @@
+// Jack and Jill. Ziarno 1 (wygrana); ruchy z rady bota.
+export default {
+  kroki: [
+    { z: 1, t: 'Na wzgórzu stoi krąg dziesięciu potworów. Pobij wszystkie, zanim zabraknie kart. Jack ⚔ bije z bliska i tylko czarne, Jill 🏹 strzela z daleka i tylko w czerwone.', pokaz: ['m10', 'm5'] },
+    { wybrane: ['k6', 'p0', 'm10'], t: 'Ruch: karta, postać i pole. 6♣ przesuwa Jacka dokładnie o 6 pól, w dowolną stronę, prosto na J♣. Potem dobierasz kartę. Na ruch wydawaj małe karty, duże przydadzą się do bicia.', pokaz: ['k6', 'p0', 'm10'] },
+    { ruchy: [{ k: 6, p: 0, m: 10 }], wybrane: ['k26', 'm10'], t: 'Jack stoi na polu potwora, więc może bić. Walet ma obronę 10, a 10♦ to dokładnie tyle. Trafienie co do punktu daje karty ataku na stos punktów. Karta w kolorze potwora atakować nie może.', pokaz: ['k26', 'm10'] },
+    { ruchy: [{ m: 10, a: [26], j: 0 }, { m: 5, a: [10, 24], j: 2 }, { m: 11, a: [22, 57, 3], j: 0, z: 1 }, { k: 37, p: 1, m: 10 }], log: false, wybrane: ['k9', 'k54', 'k18', 'm0'], t: 'Jill najpierw celuje: karta musi równać się odległości do potwora, tu 2♦ na dwa pola. Reszta bije: 9♣ i 6♠ to razem 15, czyli dokładnie obrona damy. Jill nie musi więc chodzić, byle nie stała na polu celu.', pokaz: ['k9', 'k54', 'k18', 'm0'] },
+    { ruchy: [{ m: 0, a: [9, 54, 18], j: 0 }, { k: 33, p: 0, m: 11 }, { k: 2, p: 0, m: 1 }, { m: 1, a: [8, 39], j: 0 }, { k: 35, p: 1, m: 7 }, { k: 5, p: 0, m: 6 }, { m: 6, a: [20, 56, 19], j: 0 }], log: false, t: 'Kolejność jest stała: najpierw wszystkie walety (10), potem damy (15), na końcu króle (20). Zostały cztery króle. Dobrze jest ustawić Jacka przy następnym celu, zanim przyjdzie jego kolej.', pokaz: ['m7', 'm8', 'm9', 'm2'] },
+    { ruchy: [{ k: 49, p: 0, m: 7 }], log: false, wybrane: ['k4', 'k51', 'k38', 'k58', 'm9'], t: 'Brakuje odrobiny? Oddaj punkt. Każda karta ze stosu punktów zmienia o 1 długość ruchu, celowanie albo atak. Tu 3♠ celuje na 2 pola za jeden punkt, a 4♣ 6♥ 10♠ biją równo za 20.', pokaz: ['k4', 'k51', 'k38', 'k58', 'm9'] },
+    { ruchy: [{ m: 9, a: [4, 51, 38, 58], j: 0, z: 1 }, { m: 7, a: [17, 41, 21, 36], j: 0, z: 1 }, { m: 8, a: [25, 52, 34, 23], j: 0, z: 1 }, { k: 7, p: 0, m: 2 }, { m: 2, a: [42, 53, 55], j: 0 }], log: false, t: 'Wszystkie potwory pobite i 16 punktów. Poniżej 10 byłaby przegrana, więc punktów nie rozdawaj bez liczenia. Dwa jokery działają po razie: Jack bije też kartą w kolorze potwora, Jill chybia o 1. Typowy błąd to chodzić dużymi kartami.' },
+  ],
+};
