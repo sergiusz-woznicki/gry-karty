@@ -38,7 +38,7 @@ JAK TO DZIAŁA
  * Ramka (pokaz) to gruba linia, widoczna na e-ink. Wstecz i Dalej zawsze na samym dole.
 
 JAK PISAĆ NASTĘPNY (sprawdzona kolejność)
-  1. Przeczytać zasady i kod gry, zagrać botem kilka partii z różnych ziaren i wybrać taką, w której mechaniki trafiają się po kolei.
+  1. Przeczytać zasady (kod tylko w razie potrzeby), zagrać botem: node test/partia.mjs <id> <ziarno> [ile ruchów]. Wypisuje ruchy gotowe do wklejenia. Wybrać partię, w której mechaniki trafiają się po kolei.
   2. Wpisać same ruchy, obejrzeć stany: node test/krok.mjs <id> [krok].
   3. Radę „warto / nie warto” zmierzyć w tym samym stanie (rada bota albo odsetek wygranych po każdym ruchu). W Nocnym obchodzie pomiar odwrócił pierwszy pomysł: dama na start 87% wygranych, walet 50%.
   4. Teksty, potem node test/samouczki.mjs <id>, budowa i node test/samouczki-ekran.mjs <id> ze zrzutami (KAT).
@@ -72,11 +72,13 @@ TESTY
 
 ZAKRES: 164 gry na Stoliku: 137 z kolekcji głównej, Brydż, 20 muminkowych, 6 All In. Gier tylko na papierze i odrzuconych (info/_spis.txt, sekcja T) nie dotyczy.
 
- [x] 1. Mechanizm i pilotaż: Trzy zamki, Nocny obchód, Dwa miasta. Uwagi usera wprowadzać też wstecz.
+ [x] 1. Mechanizm i pilotaż: Trzy zamki, Nocny obchód, Dwa miasta. User przejrzał Trzy zamki: w porządku, tak samo robić dla wszystkich (2027-01-02).
  [ ] 2. Reszta gier klimatycznych i solo bez oceny usera: tam zasady blokują najbardziej.
  [ ] 3. Gry na dwie osoby i więcej bez oceny, rodzinami (pojedynki, drafty, układanie, lewowe).
  [ ] 4. Muminki i All In.
  [ ] 5. Gry już ocenione, od najwyższej oceny. Te user zna, więc są na końcu.
  [ ] 6. Brydż: ma własny ekran (stolik/czwarty/), więc osobne podejście; zacząć od sprawdzenia, czego potrzebuje ktoś, kto zna Półbrydż.
  * Krok 2, zrobione: Alpine Solitaire, Chapel. Zostały, klimat mocny najpierw: Alice's Nightmares, The Sixth Crypt, The Emissary, Loot the Loop, Sandcastle, The Farmer and the Deal, Swamp, Cardbury, Scoundrel, Peasant's Revolt, 8 Zamków; lekki albo bez klimatu: Base of Spades, Deck of Spies, Clearing, Gauntlet, Area 52, Card Capture, River Rats, Hi MiLo!, Gridcannon, Gongor Whist, Club♣Fight, Lonely Hearts, Cztery stosy, Stary samotnik, Wiatrak, FreeCell, Bisley, Beleaguered Castle, Black Hole, Mahjong pasjans.
+ * Zaczęte, tylko wybór partii: Alice's Nightmares, The Sixth Crypt i The Emissary, w każdej ziarno 1.
+   Alice: kupno 10♦ z asem w ruchu 1, osłona w 3, wygnanie w 19, czarny as zabity w 26. Crypt: dokładnie w punkt z ♣ w ruchach 1-4, nadwyżka w 6, nagroda w 16, zakrywanie w 22. Emissary: królestwo 6♥ zdobyte, 6 z 6 debat; brakuje sceny z doradcą.
  * Oceny: node info/oceny.mjs. Po każdej partii gier: testy, commit, push, odhaczyć tutaj.

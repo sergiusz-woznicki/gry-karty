@@ -1,6 +1,10 @@
 NASTĘPNE, po kolei (user 2027-01-02)
  [ ] 1. Samouczek „pierwsza gra” dla każdej gry na Stoliku, przed grami z info/_kandydaci.txt. Zlecenie, projekt i kolejność: info/_tutor.txt.
- [ ] 2. Powiększanie i przewijanie stołu dla każdej gry, na wzór mapy w Kni54ts, też przed kandydatami. Zlecenie i plan: info/_zoom-scroll.txt.
+ [ ] 2. Przegląd ikonek: wszystkie gry, wszystkie ikonki (user 2027-01-02). Po samouczkach, przed przewijaniem.
+     Na pewno do wymiany: chłopek 🧍 (Trzy zamki, Nocny obchód, Dwa miasta). Na małym ekranie to chuda kreska. Lepiej czytelne popiersie niż cała postać, której nie widać.
+     Z innymi może być podobnie, dlatego przegląd pełny: obejrzeć każdą w prawdziwym rozmiarze na telefonie i na szaro (e-ink). Drobne, chude i mało kontrastowe wymienić.
+     Ten sam znak nadal znaczy to samo w każdej grze i ma własne tło (sekcja IKONKI niżej). Po wymianie poprawić też znaki w tekstach samouczków, zasad i „?”.
+ [ ] 3. Powiększanie i przewijanie stołu dla każdej gry, na wzór mapy w Kni54ts, też przed kandydatami. Zlecenie i plan: info/_zoom-scroll.txt.
 
 DO DOSTARCZENIA PRZEZE MNIE (skany; nic pilnego)
  [ ] Jackowska, "Gry w karty dla każdego": na początek spis treści

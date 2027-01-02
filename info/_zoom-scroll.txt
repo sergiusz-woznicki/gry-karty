@@ -6,7 +6,7 @@ Aktualny plan i stan, nie dziennik: co się zdezaktualizowało, poprawić albo u
 ==============================================
 
  * W Kni54ts główny obszar stołu jest przewijany, bo przy większej liczbie kart robiły się za małe. Można z tego zrobić ogólny mechanizm powiększania i przewijania dla każdej gry.
- * Kiedy: w nowej sesji, po samouczkach (info/_tutor.txt).
+ * Kiedy: w nowej sesji, po samouczkach (info/_tutor.txt) i po przeglądzie ikonek (info/_todo.txt).
 
 ==============================================
 2. JAK JEST TERAZ
