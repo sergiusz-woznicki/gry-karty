@@ -1,0 +1,15 @@
+// The Farmer and the Deal. d0-d2: działki; karty: kolor * 16 + ranga (♣ 0, ♦ 1, ♥ 2, ♠ 3). Ruchy z rady bota (ziarno 1).
+export default {
+  start: { czynsz: '15' },
+  kroki: [
+    { z: 1, t: 'Dzierżawisz trzy działki i masz dwa sezony, żeby zarobić na czynsz: 20 diamentów. Są też dwa warunki: co najmniej jedna sprzedaż w pierwszym sezonie i co najmniej jeden kompost w drugim.', pokaz: ['.grzadki', 'info:2', 'info:3'] },
+    { ruchy: ['spod'], t: 'Co turę odkrywasz dwie karty. Używasz jednej, a druga przepada, albo obie odkładasz na spód. Para 7♥ A♣ na nic się nie przydała, więc poszła na spód i wróci w drugim sezonie, w tej samej kolejności.', pokaz: ['r:spod', '.kolejka'] },
+    { ruchy: [{ k: 58, m: 'd0' }, 'spod', { k: 61, m: 'd1' }], log: false, t: '♠ kopie działkę. Masz już dwie: 10♠ i K♠. Każda następna karta na działce musi być równa albo niższa, więc zaczynaj wysoko. Para 6♦ 4♠ jest teraz słaba: czwórka zamknęłaby działkę na drobne. Lepiej ją odłożyć.', pokaz: ['.grzadki', 'r:spod'] },
+    { ruchy: ['spod', 'spod', 'spod'], log: false, wybrane: ['k10'], t: '♣ sieje na wykopanej działce, a potem ♥ ją pielęgnuje. 10♣ na 10♠ to ideał: równa karta nic nie traci. Na K♠ straciłbyś trzy stopnie. A♠ przepadnie i nie szkoda go.', pokaz: ['k10', 'd0'] },
+    { ruchy: [{ k: 10, m: 'd0' }, 'spod', { k: 57, m: 'd2' }, 'spod', { k: 13, m: 'd1' }, 'spod', { k: 8, m: 'd2' }], log: false, wybrane: ['k45'], t: 'Kilka tur później wszystkie trzy działki są posiane. K♥ na K♣ i druga działka dojrzeje. Gdy karta pasuje w kilka miejsc, daj ją tam, gdzie najmniej stracisz.', pokaz: ['k45', 'd1'] },
+    { ruchy: [{ k: 45, m: 'd1' }, 'spod', 'spod', { k: 40, m: 'd2' }, 'spod', 'spod', { k: 42, m: 'd0' }, 'spod', 'spod', 'spod'], log: false, wybrane: ['k27'], t: '♦ sprzedaje dojrzałą działkę i jest wart tyle, ile ma na sobie. J♦ na K♥ da 11 diamentów i spełni pierwszy warunek. To ostatnia para sezonu: bez sprzedaży gra skończyłaby się tu przegraną.', pokaz: ['k27', 'd1', 'info:3'] },
+    { ruchy: [{ k: 27, m: 'd1' }, { k: 54, m: 'd1' }], log: false, t: 'Między sezonami przekopujesz glebę: z sześciu ostatnio odrzuconych kart możesz użyć dwóch. Poszło już 6♠ na nową działkę, a teraz 10♦ sprzeda pierwszą. Pod koniec sezonu odrzucaj więc to, co jeszcze się przyda.', pokaz: ['k26', 'd0'] },
+    { ruchy: [{ k: 26, m: 'd0' }, 'dosc', 'spod', 'spod', { k: 52, m: 'd0' }, { k: 24, m: 'd2' }], log: false, t: 'Drugi sezon to karty odłożone w pierwszym, w znanej kolejności, więc planuj naprzód. Co teraz odłożysz, przepada. Czynsz już jest, brakuje kompostu: to działka z ♥, która sama dojdzie na wierzch talii.', pokaz: ['.kolejka', 'info:2'] },
+    { ruchy: ['spod', { k: 3, m: 'd0' }, 'spod', 'spod', { k: 34, m: 'd0' }, { k: 18, m: 'd0' }, { k: 4, m: 'd1' }, 'spod', { k: 36, m: 'd1' }, 'spod', 'spod'], log: false, t: 'Kompost z 4♥, warunki spełnione, czynsz zapłacony. Na kompost nadaje się tylko działka wykopana w pierwszym sezonie, więc zostaw jedną, najlepiej późną. To typowy błąd: sprzedać wszystko i zostać bez kompostu. Zacznij z czynszem 15.', pokaz: ['info:2'] },
+  ],
+};

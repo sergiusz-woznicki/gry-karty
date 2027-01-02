@@ -1,0 +1,16 @@
+// Alice's Nightmares. Karty: kolor * 16 + ranga (♣ 0, ♦ 1, ♥ 2, ♠ 3); miejsca p0 (odchodzi), p1, p2 (lewa). Ruchy z rady bota (ziarno 1), pierwsza tura z dłuższego namysłu.
+export default {
+  start: { zycie: '50' },
+  kroki: [
+    { z: 1, t: 'Alicja śpi. Czarne karty to koszmary, czerwone to strażnicy. Zabij wszystkie czarne od dwójki do króla, jest ich <b>24</b>, zanim życie spadnie z <b>40</b> do zera. Grasz kartami z ręki, a talię budujesz po drodze.', pokaz: ['info:0', 'info:1'] },
+    { wybrane: ['k21', 'k33'], t: 'Strażnika kupujesz: kładziesz pod nim karty o sumie co najmniej takiej jak jego wartość. Czerwony as sam ma 0, ale podwaja resztę. 5♦ z asem to 10, więc 10♦ jest twoje. Trafi do talii, a zagrane karty też do niej wrócą.', pokaz: ['k21', 'k33', 'p0'] },
+    { ruchy: [{ p: 0, k: [21, 33] }], wybrane: ['k19'], t: 'W tej samej turze możesz grać też pod innymi kartami. Koszmar zabijasz sumą <b>większą</b> od jego wartości, a nie równą. 3♦ zabije więc 2♣. Niezabity koszmar co turę zabiera Alicji tyle życia, ile ma.', pokaz: ['k19', 'p1'] },
+    { ruchy: [{ p: 1, k: [19] }, 'koniec'], t: 'Po turze stół przesuwa się w prawo, a skrajna prawa karta odchodzi. Koszmar stamtąd kiedyś wróci, strażnik przepada na zawsze. Lewa karta poczeka więc jeszcze dwie tury. Dobierasz do czterech kart, a z pustą ręką tylko trzy.', pokaz: ['p0', 'p2'] },
+    { ruchy: [{ p: 1, k: [37, 34, 18] }, 'koniec', { p: 0, k: [36, 20, 35, 18] }, 'koniec', { p: 0, k: [41] }, { p: 2, k: [37] }, 'koniec', { p: 0, k: [26, 19] }, { p: 1, k: [21] }, 'koniec'], log: false, wybrane: ['k36', 'k19', 'k33'], t: 'Kilka tur później. Pod koszmar wolno położyć tylko dwie karty, a as może być trzecią. 4♥ i 3♦ z asem dają 14 i zabijają Q♠. Zabita figura oddaje Alicji 3 życia. Asy oszczędzaj na takie chwile.', pokaz: ['k36', 'k19', 'k33', 'p0'] },
+    { ruchy: [{ p: 0, k: [36, 19, 33] }, { p: 2, k: [34] }], t: 'Osłona: 2♥ nie zabije 7♠, ale zabierze mu 2 siły. Zamiast 7 stracisz <b>5</b> życia. Siódemka jednak nie ginie i za turę znów uderzy, więc osłona tylko kupuje czas.', pokaz: ['.noc .sen:first-child'] },
+    { ruchy: ['koniec'], t: 'Decyzja. Możesz kupić 6♥, które zaraz odejdzie, albo zabić 10♣ kartami 9♥ i 3♥, a 4♦ dać na osłonę. Lepiej zabić: 10♣ biłaby za 10 przez kilka tur. Słabego strażnika łatwo zastąpić, życia już nie.', pokaz: ['p0', 'p2'] },
+    { ruchy: [{ p: 1, k: [20] }, { p: 2, k: [41, 35] }, 'koniec'], t: 'Gdy koszmaru nie udźwigniesz, możesz go raz na turę wygnać: oddajesz kartę i 5 życia, a on wróci później. Opłaca się to przy wysokich, na przykład K♠, a nie przy 7♠. Ratuje też faza REM, raz w grze, gdy masz najwyżej 10 życia.', pokaz: ['wyg'], ogolnie: ['K♠'] },
+    { ruchy: [{ p: 0, k: [21] }, { p: 1, k: [26] }, 'koniec', { p: 1, k: [27, 18] }, 'koniec', { p: 0, k: [37, 20, 18] }, 'koniec'], log: false, t: 'Czarny as nie bije, ale póki leży, wszystkie twoje sumy są o połowę mniejsze. Zdobędziesz go tylko jedną czerwoną figurą albo jednym czerwonym asem. Masz A♥, więc zabij go od razu, zanim zepsuje następne tury.', pokaz: ['p2', 'k33'] },
+    { t: 'Typowy błąd: z początku tylko się bronić. Małymi kartami nie zabijesz figur, więc kupuj od pierwszej tury. Przegrywasz też, gdy przepadnie wszystkich sześć czerwonych figur. Jokery opisuje „?”. Zacznij z 50 życia.', pokaz: ['info:3'] },
+  ],
+};
