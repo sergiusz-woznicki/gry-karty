@@ -1,0 +1,14 @@
+// Clearing. Pola: p i numer (rząd * 64 + kolumna). Ruchy z rady bota (ziarno 1). Zmierzone: krok 2, as na 8♥ 33% wygranych, na 4♠ 26%; krok 4, walet nad Q♠ 38%, pod Q♦ 19%, dobranie z dwiema kartami 20%.
+export default {
+  kroki: [
+    { z: 1, t: 'Trzy figury na środku to twoja grupa. Karty wroga ją otaczają. Wygrywasz, gdy skończy się talia, a przy grupie jest jeszcze wolne miejsce. Gdy wolnych miejsc zabraknie, przegrywasz.', pokaz: ['.pole.moja', 'info:1'] },
+    { wybrane: ['k17', 'p2144'], t: 'Przeszkodę zbija większa suma, na 8♥ trzeba więc co najmniej 9. A♦ daje 11 i jeszcze 1 premii, bo obok leży twoja figura w tym samym kolorze, Q♦. Na 4♠ szkoda asa, wystarczy 8♣.', pokaz: ['k17', 'p2144'] },
+    { ruchy: [{ k: 17, p: 2144 }, { k: 8, p: 2016 }], t: 'Obie przeszkody zbite. Została ci jednak dokładnie jedna karta, a wtedy wchodzi wróg. Staje na wolnym miejscu najbliżej ostatnio położonej karty. Numery pokazują, gdzie staną następni.', pokaz: ['.pole.nowa', '.pole.wolne'] },
+    { wybrane: ['k27', 'p2015'], t: 'Figurę dokładasz do grupy. J♦ nad Q♠ otwiera nowe miejsca i daje 38% wygranych. Na polu pod Q♦ nie otwiera prawie nic: 19%. Linii trzech figur nie wolno przedłużyć czwartą.', pokaz: ['k27', 'p2015'] },
+    { ruchy: [{ k: 27, p: 2015 }, 'd'], t: 'Ręka pusta, więc dobrałeś trzy karty. Za to weszło trzech wrogów, tylu samo, ile przy dobraniu jednej karty. Dlatego dobieraj z pustą ręką, a przedtem miej co najmniej cztery wolne miejsca.', pokaz: ['.pole.nowa', 'info:1'] },
+    { ruchy: [{ k: 22, p: 2078 }, { k: 66, p: 2143 }, { k: 43, p: 1951 }, 'd'], log: false, wybrane: ['k65', 'p2143'], t: 'K♦ wroga to bariera. Biją ją tylko karty z premią, a suma musi być większa od 11. Joker daje 11 i premię ma zawsze, razem 12, więc zbije ją sam.', pokaz: ['k65', 'p2143'] },
+    { ruchy: [{ k: 65, p: 2143 }], t: 'Zbita bariera przechodzi na twoją stronę. K♦ należy teraz do grupy i od razu otworzył nowe miejsca: wolnych jest <b>7</b>. Bariera to więc bardziej szansa niż kłopot.', pokaz: ['info:1'] },
+    { ruchy: [{ k: 39, p: 1952 }, { k: 11, p: 2142 }, 'd', { k: 61, p: 2141 }, { k: 50, p: 2082 }], wybrane: ['k18', 'p2082'], t: 'Przeszkodę można zbijać na raty. 2♠ dała tylko 2, więc została na 2♥ i czeka. Teraz 2♦ dołoży resztę i przeszkoda zniknie. Przy karcie wroga zawsze widać, ile jeszcze brakuje.', pokaz: ['k18', 'p2082'] },
+    { ruchy: [{ k: 18, p: 2082 }, 'd', { k: 45, p: 2205 }, { k: 6, p: 2077 }, { k: 10, p: 1952 }, 'd', { k: 1, p: 2145 }, { k: 5, p: 2078 }, { k: 37, p: 1950 }, 'd', { k: 21, p: 2140 }, { k: 53, p: 2017 }, { k: 26, p: 1950 }, 'd'], log: false, t: 'Talia się skończyła, a wolne są jeszcze <b>3</b> miejsca: wygrana. Typowy błąd: dobierać z kartami na ręce. Gdy jest za trudno, wybierz w Menu oryginał, wtedy po dobraniu wchodzi dwóch wrogów zamiast trzech.', pokaz: ['info:1'] },
+  ],
+};

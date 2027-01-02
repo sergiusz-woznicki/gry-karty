@@ -38,7 +38,7 @@ const G = {
     return z.reduce((a, b) => (chce === wyg.includes(z[0]) ? R(b) < R(a) : R(b) > R(a)) ? b : a);
   },
   horyzont: 40, testM: 24,
-  etykieta: (s, x) => x === 'krec' ? 'Twiddle: następny as' : x === 'nie' ? 'Zostaw atu' : x.slice(1), bezDziennika: true, etap: s => s.faza, jednostka: 'trafienie 10', bezPunktow: true,
+  etykieta: (s, x) => typeof x === 'number' ? karta(x) : x === 'krec' ? 'Twiddle: następny as' : x === 'nie' ? 'Zostaw atu' : x.slice(1), bezDziennika: true, etap: s => s.faza, jednostka: 'trafienie 10', bezPunktow: true,
   tytul: m => `Rozdanie ${m.nr + 1} z 8`,
   widok(s, ja, U, m) {
     const at = atu(s), t = s.wyj !== null ? `<div class="wynik">Zakryta ręka: <strong>${karta(s.wyj)}</strong>${s.moja !== null ? ` · ty <strong>${karta(s.moja)}</strong> → ${bije(s.wyj, s.moja, at) ? 'twoja' : 'jej'}` : ''}</div>` : s.ost ? `<div class="wynik">${karta(s.ost.a)} · ${karta(s.ost.b)} → ${s.ost.moja ? 'twoja' : 'jej'}</div>` : '';
